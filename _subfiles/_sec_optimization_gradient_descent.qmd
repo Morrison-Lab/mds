@@ -1,241 +1,31 @@
-{{< include mds/_subfiles/vector-calc/_def-gradient-descent.qmd >}}
+## Defining gradient descent {#sec-gd-definition}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_definition.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_rem-gradient-descent-newton.qmd >}}
+## Moving in a descent direction {#sec-gd-descent-direction}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_descent_direction.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_def-gradient-ascent.qmd >}}
+## Following the gradient flow {#sec-gd-gradient-flow}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_flow.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_def-line-search.qmd >}}
+## Stopping the descent {#sec-gd-stopping}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_stopping.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_def-descent-direction.qmd >}}
+## Recognizing hard cost surfaces {#sec-gd-hard-surfaces}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_hard_surfaces.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-descent-directions.qmd >}}
+## Choosing the step length {#sec-gd-step-length}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_step_length.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-descent-direction.qmd >}}
+## Adding momentum and adaptive steps {#sec-gd-momentum-adaptive}
 
-{{< slidebreak >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_momentum_adaptive.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-descent-direction.qmd >}}
+## Scheduling the step length {#sec-gd-schedules}
 
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-gd-zigzag.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-gd-zigzag.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-gd-zigzag-3d.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-gradient-flow.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-gradient-flow.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-gradient-flow-euler.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-relative-change-stopping-criterion.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-relative-change-stopping-criterion.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-rosenbrock-function.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-rosenbrock-function.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-rosenbrock-function.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-rosenbrock-function-3d.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-basin-of-attraction.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-basin-of-attraction.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_prp-double-well-divergence.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_cor-double-well-basin-bound.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-double-well-divergence.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-plateau.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-plateau.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-plateau.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-armijo-condition.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-backtracking-line-search.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_thm-gd-quadratic-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-gd-quadratic-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_thm-best-constant-step.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-best-constant-step.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_fig-best-constant-step.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exr-step-length-range.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_sol-step-length-range.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exr-best-step-length.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_sol-best-step-length.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exr-best-step-factor.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_sol-best-step-factor.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exr-best-step-count.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_sol-best-step-count.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-momentum-coefficient.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-momentum-coefficient.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-momentum.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-momentum.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-adaptive-method.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-adaptive-method.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-adaptive-method-history.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-adam.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-adam.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-piecewise-constant-schedule.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-piecewise-constant-schedule.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-linear-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-linear-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-exponential-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-exponential-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_def-cosine-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-cosine-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-cosine-restarts.qmd >}}
+{{< include mds/_subfiles/_sec_optimization_gradient_descent_schedules.qmd >}}

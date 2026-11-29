@@ -1,0 +1,13 @@
+{{< include mds/_subfiles/vector-calc/_def-gradient-descent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_rem-gradient-descent-newton.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_def-gradient-ascent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_def-line-search.qmd >}}
