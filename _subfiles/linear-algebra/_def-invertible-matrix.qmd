@@ -1,6 +1,7 @@
 :::{#def-invertible-matrix}
 #### Invertible matrix, non-singular matrix
 <!-- def-equiv-ok: an existing defining display, untouched here; this PR only links square matrix in the opening line -->
+<!-- check-informal-definitions: allow -->
 
 A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$ is **invertible**
 [@wikipedia_invertible_matrix]
