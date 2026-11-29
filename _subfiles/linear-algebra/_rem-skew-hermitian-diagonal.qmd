@@ -1,5 +1,6 @@
 :::{#rem-skew-hermitian-diagonal}
 #### The diagonal of a skew-Hermitian matrix
+<!-- check-results-in-remarks: allow -->
 
 Every entry of a skew-Hermitian matrix satisfies $a_{jk} = -\overline{a_{kj}}$.
 In particular, its diagonal entries satisfy $a_{jj} = -\overline{a_{jj}}$,

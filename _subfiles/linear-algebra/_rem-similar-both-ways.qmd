@@ -1,5 +1,6 @@
 :::{#rem-similar-both-ways}
 #### Similarity read both ways
+<!-- check-results-in-remarks: allow -->
 
 If $\matr{P}$ is invertible, then $\matr{P}^{-1}$ is invertible with inverse $\matr{P}$:
 

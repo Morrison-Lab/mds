@@ -1,5 +1,6 @@
 :::{#rem-invertible-inverse}
 #### Invertible matrices and inverses
+<!-- check-results-in-remarks: allow -->
 
 Let $\matr{A}$ be a $p \times p$ matrix,
 and suppose that two $p \times p$ matrices $\matr{B}$ and $\matr{C}$

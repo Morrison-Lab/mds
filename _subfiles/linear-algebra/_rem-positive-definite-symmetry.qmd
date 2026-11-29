@@ -1,5 +1,6 @@
 :::{#rem-positive-definite-symmetry}
 #### Why the definition requires symmetry
+<!-- check-results-in-remarks: allow -->
 
 A positive definite matrix is positive semidefinite
 (@def-positive-semidefinite):
