@@ -21,7 +21,7 @@ $$
 \ea
 $$ {#eq-mahalanobis-symmetric-example}
 
-That value equals $\mahal_{\matr{\covmat}}(\vu, \vzero)^2$ from @exm-mahalanobis,
+That value equals $\mahal_{\matr{\covmat}}(\vu, \vzero)^2$ from @exm-mahalanobis, <!-- check-term-links: allow: equality of two real numbers, not the matrix or complex-number equality the checker links -->
 as @thm-mahalanobis-symmetric says.
 
 <!-- no-figure: the example repeats one distance of @fig-mahalanobis-contours with the two points swapped -->

@@ -3,10 +3,10 @@
 
 Take the [positive definite matrix](#def-positive-definite)
 $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$,
-whose inverse @exm-pd-inverse computes as
+whose [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) @exm-pd-inverse computes as
 $\inv{\matr{\covmat}} = \frac{1}{3} \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$,
 and take the center $\vecf{\mean} = \vzero$.
-The points $\vu = (1, 1)$ and $\vv = (1, -1)$
+The [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vu = (1, 1)$ and $\vv = (1, -1)$
 are both at [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) $\sqrt{2}$ from $\vzero$.
 Their [Mahalanobis distances](#def-mahalanobis) from $\vzero$ with respect to $\matr{\covmat}$ differ:
 
@@ -41,8 +41,8 @@ $$
 $$ {#eq-mahalanobis-example}
 
 So $\mahal_{\matr{\covmat}}(\vu, \vzero) = \sqrt{2/3}$ and $\mahal_{\matr{\covmat}}(\vv, \vzero) = \sqrt{2}$:
-$\vu$ lies along the direction $(1, 1)$ that $\matr{\covmat}$ stretches most,
-and it is closer to $\vzero$ in Mahalanobis distance than $\vv$ is.
+$\vu$ is an [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) of $\matr{\covmat}$ for its larger [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue), $3$ (@exm-spectral),
+and $\vu$ is closer to $\vzero$ in Mahalanobis distance than $\vv$ is.
 @fig-mahalanobis-contours draws the points at Mahalanobis distance $1$ and $\sqrt{2}$ from $\vzero$,
 and the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ through both points.
 
@@ -118,7 +118,7 @@ curves |>
   ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
 ```
 
-Points at [Mahalanobis distance](#def-mahalanobis) $1$ and $\sqrt{2}$ from $\vzero$
+[Points](linear-algebra-vectors.qmd#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ and $\sqrt{2}$ from $\vzero$
 with respect to $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ (solid),
 and the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ (dashed).
 The points $\vu$ and $\vv$ are both on the circle,
