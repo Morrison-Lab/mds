@@ -1,35 +1,34 @@
 :::{#thm-det-scalar-multiple}
-#### Determinant of a scalar multiple
+#### Determinant of a scalar multiple: the determinant of $c\matr{A}$ is $c^p$ times the determinant of $\matr{A}$
 
-Multiplying a $p \times p$ matrix by a number $c$
-multiplies its determinant (@def-determinant) by $c^p$.
+The [determinant](#def-determinant) of the [scalar multiple](linear-algebra-matrices.qmd#def-scalar-mult) of a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) by a number $c$
+is $c^p$ times the determinant of that matrix.
 For every $p \times p$ matrix $\matr{A}$ and every number $c$,
 
 $$
 \det(c\matr{A}) = c^p \det(\matr{A}).
-$$
+$$ {#eq-det-scalar-multiple}
 
 :::
 
 ::: proof
 
-The matrix $c\,\matr{I}_p$ is diagonal
-(@def-diagonal-matrix),
-with every diagonal entry equal to $c$.
-Multiplying $\matr{A}$ on the left by $c\,\matr{I}_p$
-multiplies every entry of $\matr{A}$ by $c$:
+Each entry of $(c\,\matr{I}_p)\matr{A}$ is $c$ times the matching entry of $\matr{A}$,
+so $(c\,\matr{I}_p)\matr{A}$ is the [scalar multiple](linear-algebra-matrices.qmd#def-scalar-mult) $c\matr{A}$:
 
 $$
 (c\,\matr{I}_p)\matr{A} = c\matr{A}.
-$$
+$$ {#eq-scaled-identity-times-matrix}
 
+Also, $c\,\matr{I}_p$ is a [diagonal matrix](linear-algebra-special-matrices.qmd#def-diagonal-matrix),
+with every [diagonal entry](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) equal to $c$. <!-- check-term-links: allow: equal compares two numbers here, not two matrices -->
 So:
 
 $$
 \ba
 \det(c\matr{A})
 &= \detf{(c\,\matr{I}_p)\matr{A}}
-&& \text{(write } c\matr{A} \text{ as a product)}
+&& \text{(@eq-scaled-identity-times-matrix)}
 \\
 &= \detf{c\,\matr{I}_p} \det(\matr{A})
 && \text{(@thm-det-product)}
@@ -40,6 +39,6 @@ $$
 &= c^p \det(\matr{A})
 && \text{(a product of } p \text{ copies of } c \text{)}
 \ea
-$$
+$$ {#eq-det-scalar-multiple-steps}
 
 :::
