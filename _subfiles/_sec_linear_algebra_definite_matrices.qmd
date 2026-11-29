@@ -125,6 +125,24 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_def-mahalanobis.qmd >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-mahalanobis-defined.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_thm-mahalanobis-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_cor-pd-transpose-product.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,14 @@
+:::{#rem-mahalanobis-defined}
+#### Why the Mahalanobis distance is defined
+
+The [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$ exists and is [positive definite](#def-positive-definite) (@thm-pd-inverse),
+so the quadratic form in @eq-mahalanobis is positive unless $\vx = \vecf{\mean}$,
+and its square root is defined.
+The [Mahalanobis distance](#def-mahalanobis) has the form of a [matrix-induced norm](#def-matrix-induced-norm),
+with $\inv{\matr{\covmat}}$ in the role of the matrix and $\vx - \vecf{\mean}$ in the role of the vector.
+
+In statistics, $\vecf{\mean}$ is usually the mean of a random vector
+and $\matr{\covmat}$ is its variance matrix;
+the [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) uses the Mahalanobis distance that way.
+
+:::

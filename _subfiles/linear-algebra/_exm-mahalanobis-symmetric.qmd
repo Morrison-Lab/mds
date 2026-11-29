@@ -1,0 +1,29 @@
+:::{#exm-mahalanobis-symmetric}
+#### Swapping the two points of a Mahalanobis distance
+
+Take $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\vu = (1, 1)$ from @exm-mahalanobis.
+The [Mahalanobis distance](#def-mahalanobis) from $\vzero$ to $\vu$ uses the difference $\vzero - \vu = (-1, -1)$:
+
+$$
+\ba
+\mahal_{\matr{\covmat}}(\vzero, \vu)^2
+&= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
+\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+\begin{bmatrix} -1 \\ -1 \end{bmatrix}
+&& \text{(@eq-mahalanobis, squared)}
+\\
+&= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
+\begin{bmatrix} -1 \\ -1 \end{bmatrix}
+&& \text{(@def-matvec-mult)}
+\\
+&= \frac{2}{3}.
+&& \text{(multiply and add)}
+\ea
+$$
+
+That value equals $\mahal_{\matr{\covmat}}(\vu, \vzero)^2$ from @exm-mahalanobis,
+as @thm-mahalanobis-symmetric says.
+
+<!-- no-figure: the example repeats one distance of @fig-mahalanobis-contours with the two points swapped -->
+
+:::
