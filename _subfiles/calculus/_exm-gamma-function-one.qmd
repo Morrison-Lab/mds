@@ -23,7 +23,7 @@ $$
 &= 1
 && (\e{-b} \to 0 \text{ as } b \to \infty)
 \end{aligned}
-$$
+$$ {#eq-gamma-function-one}
 
 @fig-gamma-function shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\gammafn$ passes through $(1, 1)$.
 
