@@ -22,7 +22,8 @@ $$ {#eq-mahalanobis-metric}
 
 By @thm-pd-inverse, $\inv{\matr{\covmat}}$ is [positive definite](#def-positive-definite),
 so it has a [matrix-induced norm](#def-matrix-induced-norm) $\norm{\cdot}_{\inv{\matr{\covmat}}}$,
-which is a [norm](linear-algebra-inner-products.qmd#def-norm) because it is [induced](linear-algebra-inner-products.qmd#def-induced-norm) by an [inner product](linear-algebra-inner-products.qmd#def-inner-product).
+which is a [norm](linear-algebra-inner-products.qmd#def-norm)
+because it is [induced](linear-algebra-inner-products.qmd#def-induced-norm) by an [inner product](linear-algebra-inner-products.qmd#def-inner-product).
 For $\vx$ and $\vecf{\mean}$ in $\reals^p$:
 
 $$
