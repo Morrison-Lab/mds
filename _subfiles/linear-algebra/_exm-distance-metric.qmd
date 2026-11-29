@@ -1,7 +1,7 @@
 :::{#exm-distance-metric}
 #### Absolute difference is a metric, and squared difference is not
 
-The [absolute value](https://morrison-lab.github.io/mcs/algebra.html#def-absolute-value) of a difference,
+The [absolute value](algebra.qmd#def-absolute-value) of a difference,
 $d(x, y) = \abs{x - y}$,
 is a [metric](#def-distance-metric) on $\reals$:
 
