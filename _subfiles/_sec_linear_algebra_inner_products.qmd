@@ -76,14 +76,6 @@
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-euclidean-distance-metric.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exm-euclidean-distance-metric.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include mds/_subfiles/linear-algebra/_def-norm.qmd >}}
 
 {{< slidebreak >}}
@@ -113,6 +105,22 @@
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/linear-algebra/_exm-vector-p-norm-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_thm-norm-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-norm-metric-l1.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_cor-euclidean-distance-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-euclidean-distance-metric.qmd >}}
 
 {{< slidebreak >}}
 

@@ -19,7 +19,7 @@ $$ {#eq-euclidean-distance-metric-example}
 
 Swapping the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) changes the sign of each difference and not its [norm](linear-algebra-vectors.qmd#def-euclidean-norm),
 so $d(\vy, \vx) = 1$,
-as @thm-euclidean-distance-metric says.
+as @cor-euclidean-distance-metric says.
 The [triangle inequality](#thm-triangle-inequality) holds strictly:
 $d(\vx, \vz) = \sqrt{2} \approx 1.41$,
 which is less than $d(\vx, \vy) + d(\vy, \vz) = 2$.
