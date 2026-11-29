@@ -26,10 +26,12 @@ $$ {#eq-mahalanobis-diagonal}
 
 Two special cases follow.
 
-- If $\matr{\covmat} = \matr{I}_p$, every $\varpar_i = 1$,
+- If $\matr{\covmat} = \matr{I}_p$,
+  every $\varpar_i = 1$,
   so $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2 = \sumip (x_i - \mean_i)^2$.
   The [Mahalanobis distance](#def-mahalanobis) is then the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) from $\vx$ to $\vecf{\mean}$.
-- If $\matr{\covmat} = \ss \matr{I}_p$ with $\sdpar > 0$, every $\varpar_i = \ss$,
+- If $\matr{\covmat} = \ss \matr{I}_p$ with $\sdpar > 0$,
+  every $\varpar_i = \ss$,
   so $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$ is the Euclidean distance divided by $\sdpar$.
 
 In general, @eq-mahalanobis-diagonal measures the difference in coordinate $i$ <!-- check-term-links: allow: verb, not the measure-theory term -->

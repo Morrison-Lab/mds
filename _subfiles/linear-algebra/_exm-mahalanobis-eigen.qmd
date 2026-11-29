@@ -5,7 +5,8 @@ Take $\vecf{\mean} = \vzero$ and $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 
 @exm-spectral gives its [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) $3$ and $1$,
 with [eigenvectors](linear-algebra-decompositions.qmd#def-eigenvector)
 $\vecf{q}_1 = \frac{1}{\sqrt{2}}(1, 1)$ and $\vecf{q}_2 = \frac{1}{\sqrt{2}}(1, -1)$.
-Then $\tp{\vecf{q}_1}\vx = (x_1 + x_2)/\sqrt{2}$ and $\tp{\vecf{q}_2}\vx = (x_1 - x_2)/\sqrt{2}$,
+Then $\tp{\vecf{q}_1}\vx = (x_1 + x_2)/\sqrt{2}$
+and $\tp{\vecf{q}_2}\vx = (x_1 - x_2)/\sqrt{2}$,
 so @thm-mahalanobis-eigen gives
 
 $$

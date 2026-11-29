@@ -28,8 +28,10 @@ $$
 $$ {#eq-mahalanobis-nonneg-example}
 
 Each of the three [squares](algebra-basics.qmd#def-square) is at least $0$,
-so the quadratic form is at least $0$, as @lem-mahalanobis-nonneg says.
-It is $0$ only when $a = 0$ and $b = 0$, that is, when $\vx = \vecf{\mean}$.
+so the quadratic form is at least $0$,
+as @lem-mahalanobis-nonneg says.
+It is $0$ only when $a = 0$ and $b = 0$,
+that is, when $\vx = \vecf{\mean}$.
 
 <!-- no-figure: the example is one algebraic identity; @fig-mahalanobis-contours draws this matrix's Mahalanobis distance -->
 
