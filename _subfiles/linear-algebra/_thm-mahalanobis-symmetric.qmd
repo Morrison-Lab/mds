@@ -37,8 +37,9 @@ $$
 \ea
 $$ {#eq-mahalanobis-symmetric-proof}
 
-Both [Mahalanobis distances](#def-mahalanobis) are nonnegative [square roots](algebra-basics.qmd#def-square-root),
-and two nonnegative numbers whose [squares](algebra-basics.qmd#def-square) agree are the same number,
-so the two Mahalanobis distances agree.
+Both [Mahalanobis distances](#def-mahalanobis) are nonnegative [square roots](algebra-basics.qmd#def-square-root).
+Two nonnegative numbers are the same number
+when their [squares](algebra-basics.qmd#def-square) agree.
+So the two Mahalanobis distances agree.
 
 :::

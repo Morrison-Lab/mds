@@ -1,12 +1,13 @@
 :::{#def-mahalanobis}
 #### Mahalanobis distance
 
-Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite),
-and let $\vx$ and $\vecf{\mean}$ be vectors in [real coordinate space](linear-algebra-vectors.qmd#def-real-coordinate-space) $\reals^p$.
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite).
+Let $\vx$ and $\vecf{\mean}$ be vectors in [real coordinate space](linear-algebra-vectors.qmd#def-real-coordinate-space) $\reals^p$.
 The **Mahalanobis distance** $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
 from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$
 [@wikipedia_mahalanobis_distance]
-is the [square root](algebra-basics.qmd#def-square-root) of the [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form)
+is the [square root](algebra-basics.qmd#def-square-root)
+of the [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form)
 of the [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$
 at the difference $\vx - \vecf{\mean}$:
 

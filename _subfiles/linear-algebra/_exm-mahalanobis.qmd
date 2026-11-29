@@ -40,11 +40,12 @@ $$
 \ea
 $$ {#eq-mahalanobis-example}
 
-So $\mahal_{\matr{\covmat}}(\vu, \vzero) = \sqrt{2/3}$ and $\mahal_{\matr{\covmat}}(\vv, \vzero) = \sqrt{2}$:
-$\vu$ is an [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) of $\matr{\covmat}$ for its larger [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue), $3$ (@exm-spectral),
-and $\vu$ is closer to $\vzero$ in Mahalanobis distance than $\vv$ is.
-@fig-mahalanobis-contours draws the points at Mahalanobis distance $1$ and $\sqrt{2}$ from $\vzero$,
-and the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ through both points.
+So $\mahal_{\matr{\covmat}}(\vu, \vzero) = \sqrt{2/3}$.
+Also $\mahal_{\matr{\covmat}}(\vv, \vzero) = \sqrt{2}$.
+$\vu$ is an [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) of $\matr{\covmat}$ for its larger [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue), $3$ (@exm-spectral).
+$\vu$ is closer to $\vzero$ in Mahalanobis distance than $\vv$ is.
+@fig-mahalanobis-contours draws the points at Mahalanobis distance $1$ and $\sqrt{2}$ from $\vzero$.
+It also draws the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ through both points.
 
 :::{#fig-mahalanobis-contours}
 
