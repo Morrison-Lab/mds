@@ -1,0 +1,24 @@
+:::{#exm-positive-semidefinite}
+#### A positive semidefinite matrix
+
+Let $\matr{B} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$,
+which is symmetric.
+For any $\vx = (x_1, x_2)$:
+
+$$
+\ba
+\qform{\matr{B}}{\vx}
+&= x_1^2 + x_1 x_2 + x_2 x_1 + x_2^2
+&& \text{(multiply out the quadratic form)}
+\\
+&= (x_1 + x_2)^2
+&& \text{(complete the square)}
+\\
+&\ge 0
+&& \text{(a square is non-negative)}
+\ea
+$$
+
+So $\matr{B}$ is positive semidefinite.
+
+:::

@@ -1,0 +1,7 @@
+:::{#def-geometric-multiplicity}
+#### Geometric multiplicity
+
+The dimension (@def-dimension) of the eigenspace $\mathcal{E}_\eigval$ (@def-eigenspace)
+of an eigenvalue $\eigval$ is the **geometric multiplicity** of $\eigval$.
+
+:::

@@ -1,0 +1,25 @@
+:::{#exm-projection-matrix}
+#### An orthogonal projection and an oblique one
+
+$\matr{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$
+is symmetric, and $\matr{P}^2 = \matr{P}$,
+so $\matr{P}$ is an orthogonal projection matrix;
+it maps $(v_1, v_2)$ to $(v_1, 0)$.
+
+$\matr{Q} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$
+is idempotent:
+
+$$
+\begin{aligned}
+\matr{Q}^2
+&= \begin{bmatrix} 1 \cd 1 + 1 \cd 0 & 1 \cd 1 + 1 \cd 0 \\ 0 \cd 1 + 0 \cd 0 & 0 \cd 1 + 0 \cd 0 \end{bmatrix} \\
+&= \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix} \\
+&= \matr{Q},
+\end{aligned}
+$$
+
+but $\tp{\matr{Q}} \neq \matr{Q}$,
+so $\matr{Q}$ is an oblique projection,
+not an orthogonal projection matrix.
+
+:::

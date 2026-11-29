@@ -1,0 +1,33 @@
+:::{#rem-real-eigenvalues}
+#### Real and complex eigenvalues
+
+These notes take $\eigval$ and $\vecf{v}$ to be real.
+@banerjee2014linear [Chapter 11, Definition 11.1, pp. 312-313]
+also allows [complex](algebra.qmd#def-complex-number) eigenvalues and eigenvectors,
+because some real matrices, such as a rotation by $90$ degrees,
+have no real eigenvalues
+[@banerjee2014linear, Chapter 11, Example 11.2, p. 312].
+
+For example,
+$\matr{R} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$
+rotates each vector in the plane counterclockwise by $90$ degrees:
+$\matr{R}\,(v_1, v_2) = (-v_2, v_1)$.
+Suppose $\matr{R}\vecf{v} = \eigval\vecf{v}$ for a real number $\eigval$.
+Matching entries gives $-v_2 = \eigval v_1$ and $v_1 = \eigval v_2$.
+Substituting the second equation into the first gives
+$-v_2 = \eigval^2 v_2$,
+so $(1 + \eigval^2)\, v_2 = 0$.
+Since $1 + \eigval^2 > 0$, $v_2 = 0$,
+and then
+
+$$
+\begin{aligned}
+v_1 &= \eigval v_2 \\
+&= 0.
+\end{aligned}
+$$
+
+So the only solution is $\vecf{v} = \vzero$,
+and $\matr{R}$ has no real eigenvalue.
+
+:::

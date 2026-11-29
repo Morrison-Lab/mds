@@ -1,0 +1,52 @@
+:::{#rem-positive-definite-symmetry}
+#### Why the definition requires symmetry
+<!-- check-results-in-remarks: allow -->
+
+A positive definite matrix is positive semidefinite
+(@def-positive-semidefinite):
+$\qform{\matr{A}}{\vx} > 0$ for every $\vx \neq \vzero$,
+and $\tp{\vzero}\matr{A}\vzero = 0$.
+For example, $\matr{I}_p$ in @exm-positive-definite is both.
+
+Some sources drop the symmetry condition from both definitions.
+These notes keep it,
+because without it a matrix can pass the quadratic-form condition
+and still have no real eigenvalues (@def-eigenvalue).
+For example, $\matr{C} = \begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}$
+is not symmetric, and for any $\vx = (x_1, x_2)$:
+
+$$
+\ba
+\qform{\matr{C}}{\vx}
+&= x_1 (x_1 + x_2) + x_2 (-x_1 + x_2)
+&& \text{(multiply out the quadratic form)}
+\\
+&= x_1^2 + x_1 x_2 - x_2 x_1 + x_2^2
+&& \text{(distribute)}
+\\
+&= x_1^2 + x_2^2
+&& \text{(the middle terms cancel)}
+\ea
+$$
+
+which is positive for every $\vx \neq \vzero$.
+But suppose $\matr{C}\vecf{v} = \eigval\vecf{v}$ for a real number $\eigval$.
+Matching entries gives $v_1 + v_2 = \eigval v_1$
+and $-v_1 + v_2 = \eigval v_2$,
+so $v_2 = (\eigval - 1)\, v_1$ and $-v_1 = (\eigval - 1)\, v_2$.
+Substituting the first into the second gives
+$-v_1 = (\eigval - 1)^2 v_1$,
+so $\paren{1 + (\eigval - 1)^2} v_1 = 0$.
+Since $1 + (\eigval - 1)^2 > 0$, $v_1 = 0$,
+and then
+
+$$
+\begin{aligned}
+v_2 &= (\eigval - 1)\, v_1 \\
+&= 0.
+\end{aligned}
+$$
+
+So no real $\eigval$ has an eigenvector $\vecf{v} \neq \vzero$.
+
+:::

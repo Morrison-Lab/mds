@@ -1,74 +1,11 @@
 :::{#def-eigenspace}
 #### Eigenspace
 
-Let $\eigval$ be an eigenvalue of a $p \times p$ matrix $\matr{A}$ (@def-eigenvalue).
+Let $\eigval$ be an [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$.
 The **eigenspace**
 [@wikipedia_eigenvalues_and_eigenvectors]
 of $\eigval$ is
 $\mathcal{E}_\eigval \eqdef \mathcal{N}(\matr{A} - \eigval\,\matr{I}_p)$.
 It is a subspace of $\reals^p$ (@thm-null-space-subspace).
-
-:::
-
-{{< slidebreak >}}
-
-:::{#def-geometric-multiplicity}
-#### Geometric multiplicity
-
-The dimension (@def-dimension) of the eigenspace $\mathcal{E}_\eigval$ (@def-eigenspace)
-of an eigenvalue $\eigval$ is the **geometric multiplicity** of $\eigval$.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-eigenspace}
-#### Eigenspaces of two matrices
-
-- For $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ of @exm-eigenvalue,
-  $\matr{A} - 3\,\matr{I}_2 = \begin{bmatrix} -1 & 1 \\ 1 & -1 \end{bmatrix}$
-  sends $\vecf{v}$ to $(v_2 - v_1)\,(1, -1)$,
-  so $\mathcal{E}_3 = \operatorname{span}\cb{(1, 1)}$, with geometric multiplicity $1$.
-- For $\matr{J} = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$,
-  $\matr{J} \vecf{v} = (v_2, 0)$.
-
-  $$
-  \begin{aligned}
-  \matr{J}\,(1, 0) &= (0, 0) \\
-  &= 0\,(1, 0),
-  \end{aligned}
-  $$
-
-  so $0$ is an eigenvalue.
-  If $\matr{J} \vecf{v} = \eigval \vecf{v}$ with $\eigval \ne 0$,
-  the second entry gives $\eigval v_2 = 0$, so $v_2 = 0$,
-  and then the first gives $\eigval v_1 = 0$, so $\vecf{v} = \vzero$.
-  So $0$ is the only eigenvalue,
-  and
-
-  $$
-  \begin{aligned}
-  \mathcal{E}_0 &= \mathcal{N}(\matr{J}) \\
-  &= \cb{(t, 0) : t \in \reals},
-  \end{aligned}
-  $$
-
-  with geometric multiplicity $1$.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-not-eigenspace}
-#### A number that is not an eigenvalue has no eigenspace
-
-For $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\eigval = 2$,
-$\matr{A} - 2\,\matr{I}_2 = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$
-sends $\vecf{v}$ to $(v_2, v_1)$, which is $\vzero$ only for $\vecf{v} = \vzero$,
-so $\mathcal{N}(\matr{A} - 2\,\matr{I}_2) = \cb{\vzero}$.
-And $2$ is not an eigenvalue (@def-eigenvalue):
-$\matr{A} \vecf{v} = 2\vecf{v}$ reads $(2v_1 + v_2, v_1 + 2v_2) = (2v_1, 2v_2)$,
-so $v_2 = 0$ and $v_1 = 0$.
-So @def-eigenspace does not apply to $2$.
 
 :::

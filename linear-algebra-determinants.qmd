@@ -18,6 +18,16 @@ format:
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-determinant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-determinant-cofactor-expansion.qmd >}}
+
+{{< include mds/_subfiles/linear-algebra/_notes-determinant.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_note-video-determinant.qmd >}}
 
 # Diagonal matrices {#sec-det-diagonal}

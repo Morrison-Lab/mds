@@ -1,0 +1,3 @@
+::: notes
+See also [@wikipedia_definite_matrix].
+:::

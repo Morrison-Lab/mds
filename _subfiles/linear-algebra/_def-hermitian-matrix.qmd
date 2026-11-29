@@ -1,22 +1,11 @@
 :::{#def-hermitian-matrix}
 #### Hermitian matrix, self-adjoint matrix
 
-A square complex matrix $\matr{A} \in \mathbb{C}^{n \times n}$ is **Hermitian**
+A [square](linear-algebra-matrix-multiplication.qmd#def-square-matrix) [complex matrix](#def-complex-matrix) $\matr{A} \in \mathbb{C}^{n \times n}$ is **Hermitian**
 [@wikipedia_hermitian_matrix]
 (or **self-adjoint**)
 if it equals its conjugate transpose (@def-conjugate-transpose):
 
 $$\matr{A}^{\mathsf{H}} = \matr{A}.$$
-
-:::
-
-{{< slidebreak >}}
-
-:::{#rem-hermitian-self-adjoint}
-#### Why "self-adjoint"
-
-The term *self-adjoint* comes directly from @thm-adjoint-inner-product:
-when $\matr{A}$ is Hermitian, $\iprod{\matr{A}\vecf{u}}{\vecf{v}} = \iprod{\vecf{u}}{\matr{A}\vecf{v}}$ for all $\vecf{u}, \vecf{v} \in \mathbb{C}^n$.
-The linear operator moves across the inner product without change.
 
 :::
