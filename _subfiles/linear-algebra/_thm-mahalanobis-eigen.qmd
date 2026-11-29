@@ -23,7 +23,7 @@ $$ {#eq-mahalanobis-eigen}
 Let $\vecf{y} = \tp{\matr{Q}}(\vx - \vecf{\mean})$,
 whose $i$th entry is $y_i = \tp{\vecf{q}_i}(\vx - \vecf{\mean})$.
 By @thm-pd-inverse,
-$\inv{\matr{\covmat}} = \matr{Q}\matr{\Eigvals}^{-1}\tp{\matr{Q}}$,
+$\inv{\matr{\covmat}} = \matr{Q}\inv{\matr{\Eigvals}}\tp{\matr{Q}}$,
 with every $\eigval_i > 0$.
 So:
 
@@ -33,14 +33,14 @@ $$
 &= \tp{(\vx - \vecf{\mean})} \inv{\matr{\covmat}} (\vx - \vecf{\mean})
 && \text{(@eq-mahalanobis, squared)}
 \\
-&= \tp{(\vx - \vecf{\mean})} \matr{Q}\matr{\Eigvals}^{-1}\tp{\matr{Q}} (\vx - \vecf{\mean})
+&= \tp{(\vx - \vecf{\mean})} \matr{Q}\inv{\matr{\Eigvals}}\tp{\matr{Q}} (\vx - \vecf{\mean})
 && \text{(@thm-pd-inverse)}
 \\
-&= \tp{\vecf{y}} \matr{\Eigvals}^{-1} \vecf{y}
+&= \tp{\vecf{y}} \inv{\matr{\Eigvals}} \vecf{y}
 && \text{(} \tp{(\vx - \vecf{\mean})}\matr{Q} = \tp{\vecf{y}} \text{)}
 \\
 &= \sumip \frac{y_i^2}{\eigval_i}.
-&& \text{(} \matr{\Eigvals}^{-1} \text{ is diagonal)}
+&& \text{(} \inv{\matr{\Eigvals}} \text{ is diagonal)}
 \ea
 $$ {#eq-mahalanobis-eigen-proof}
 

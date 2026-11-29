@@ -19,10 +19,12 @@ $$ {#eq-mahalanobis-nonneg}
 
 The [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$ exists <!-- check-term-links: allow: ordinary verb, not the existential quantifier -->
 and is [positive definite](#def-positive-definite), by @thm-pd-inverse.
-If $\vx \neq \vecf{\mean}$, then $\vx - \vecf{\mean} \neq \vzero$,
+If $\vx \neq \vecf{\mean}$,
+then $\vx - \vecf{\mean} \neq \vzero$,
 so the [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form) is positive,
 by the definition of a [positive definite matrix](#def-positive-definite).
-If $\vx = \vecf{\mean}$, then $\vx - \vecf{\mean} = \vzero$,
+If $\vx = \vecf{\mean}$,
+then $\vx - \vecf{\mean} = \vzero$,
 and the quadratic form is $0$.
 
 :::
