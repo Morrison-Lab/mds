@@ -120,7 +120,7 @@ curves |>
 
 Points at [Mahalanobis distance](#def-mahalanobis) $1$ and $\sqrt{2}$ from $\vzero$
 with respect to $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ (solid),
-and the circle of Euclidean radius $\sqrt{2}$ (dashed).
+and the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ (dashed).
 The points $\vu$ and $\vv$ are both on the circle,
 but only $\vv$ is on the outer solid curve.
 :::
