@@ -25,3 +25,7 @@ Calculus and a worked example from probability.
 ## Gamma function
 
 {{< include mds/_subfiles/calculus/_def-gamma-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus/_exm-gamma-function-one.qmd >}}
