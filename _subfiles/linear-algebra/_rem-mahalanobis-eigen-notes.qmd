@@ -1,0 +1,17 @@
+:::{#rem-mahalanobis-eigen-notes}
+#### The contours of the Mahalanobis distance are ellipses
+
+In @eq-mahalanobis-eigen, $\tp{\vecf{q}_i}(\vx - \vecf{\mean})$ is the coordinate of $\vx - \vecf{\mean}$
+along the [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) $\vecf{q}_i$.
+So the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.qmd#def-real-coordinate-space)
+at [Mahalanobis distance](#def-mahalanobis) $\mahaldist$ from $\vecf{\mean}$
+is an [ellipse](linear-algebra-vectors.qmd#def-ellipse) ($p = 2$) or an ellipsoid ($p > 2$)
+centered at $\vecf{\mean}$,
+with its axes along the eigenvectors of $\matr{\covmat}$
+and half-length $\mahaldist\sqrt{\eigval_i}$ along $\vecf{q}_i$.
+@fig-mahalanobis-contours draws these ellipses for one $\matr{\covmat}$.
+For a [diagonal](linear-algebra-special-matrices.qmd#def-diagonal-matrix) $\matr{\covmat}$,
+the eigenvectors can be taken along the coordinate axes,
+and @eq-mahalanobis-eigen reduces to @eq-mahalanobis-diagonal.
+
+:::
