@@ -1,0 +1,70 @@
+:::{#rem-invertible-inverse}
+#### Invertible matrices and inverses
+
+Let $\matr{A}$ be a $p \times p$ matrix,
+and suppose that two $p \times p$ matrices $\matr{B}$ and $\matr{C}$
+satisfy
+
+$$
+\begin{aligned}
+\matr{A}\matr{B} &= \matr{B}\matr{A} \\
+&= \matr{I}_p
+\end{aligned}
+$$
+
+and
+
+$$
+\begin{aligned}
+\matr{A}\matr{C} &= \matr{C}\matr{A} \\
+&= \matr{I}_p.
+\end{aligned}
+$$
+
+Then
+
+$$
+\ba
+\matr{B}
+&= \matr{B}\,\matr{I}_p
+&& \text{(identity matrix)}
+\\
+&= \matr{B}(\matr{A}\matr{C})
+&& \text{(} \matr{A}\matr{C} = \matr{I}_p \text{)}
+\\
+&= (\matr{B}\matr{A})\matr{C}
+&& \text{(matrix multiplication is associative)}
+\\
+&= \matr{I}_p\,\matr{C}
+&& \text{(} \matr{B}\matr{A} = \matr{I}_p \text{)}
+\\
+&= \matr{C}
+&& \text{(identity matrix)}
+\ea
+$$
+
+The steps use @thm-matmul-assoc and @thm-identity.
+Since $\matr{B} = \matr{C}$,
+at most one matrix satisfies these equations,
+which is the uniqueness that @def-matrix-inverse asserts.
+When $\matr{A}$ is invertible,
+the matrix $\matr{B}$ in @def-invertible-matrix
+is therefore the inverse $\matr{A}^{-1}$ of $\matr{A}$,
+and $\matr{A}$ is invertible exactly when it has an inverse.
+For example,
+for $\matr{A} = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$
+in @exm-invertible-matrix,
+$\begin{bmatrix} 0.5 & -0.5 \\ 0 & 1 \end{bmatrix}$
+is the only $2 \times 2$ matrix $\matr{B}$
+with
+
+$$
+\begin{aligned}
+\matr{A}\matr{B} &= \matr{B}\matr{A} \\
+&= \matr{I}_2,
+\end{aligned}
+$$
+
+so it is $\matr{A}^{-1}$.
+
+:::

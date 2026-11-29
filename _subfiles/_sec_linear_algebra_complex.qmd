@@ -46,6 +46,10 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_rem-hermitian-self-adjoint.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_exm-hermitian-matrix.qmd >}}
 
 {{< slidebreak >}}
@@ -55,6 +59,10 @@
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/linear-algebra/_def-skew-hermitian-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-skew-hermitian-diagonal.qmd >}}
 
 {{< slidebreak >}}
 

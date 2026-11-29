@@ -1,0 +1,44 @@
+:::{#rem-eigenvector-multiples}
+#### Multiples of an eigenvector
+
+Multiplying by $\matr{A}$ rescales an eigenvector by $\eigval$
+and does not change the line it lies on.
+Any nonzero multiple $c\,\vecf{v}$ of an eigenvector
+is also an eigenvector for the same $\eigval$:
+
+$$
+\ba
+\matr{A}(c\,\vecf{v})
+&= c\,\matr{A}\vecf{v}
+&& \text{(move the scalar } c \text{ to the front)}
+\\
+&= c\,\eigval\vecf{v}
+&& \text{(} \vecf{v} \text{ is an eigenvector for } \eigval \text{)}
+\\
+&= \eigval\,(c\,\vecf{v})
+&& \text{(multiplication of numbers is commutative)}
+\ea
+$$
+
+For example, in @exm-eigenvalue,
+$2\,(1, 1) = (2, 2)$ is also an eigenvector for the eigenvalue $3$:
+
+$$
+\ba
+\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}
+\begin{bmatrix} 2 \\ 2 \end{bmatrix}
+&= \begin{bmatrix} 2 \cd 2 + 1 \cd 2 \\ 1 \cd 2 + 2 \cd 2 \end{bmatrix}
+&& \text{(definition of matrix-vector multiplication)}
+\\
+&= \begin{bmatrix} 4 + 2 \\ 2 + 4 \end{bmatrix}
+&& \text{(multiply)}
+\\
+&= \begin{bmatrix} 6 \\ 6 \end{bmatrix}
+&& \text{(add)}
+\\
+&= 3 \begin{bmatrix} 2 \\ 2 \end{bmatrix}
+&& \text{(factor out } 3 \text{)}
+\ea
+$$
+
+:::

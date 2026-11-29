@@ -1,0 +1,16 @@
+:::{#exm-not-eigenvector}
+#### A vector that is not an eigenvector
+
+For the same $\matr{A}$,
+$(1, 0)$ is not an eigenvector:
+
+$$
+\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}
+\begin{bmatrix} 1 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 2 \\ 1 \end{bmatrix},
+$$
+
+and no number $\eigval$ gives $(2, 1) = \eigval\,(1, 0)$,
+because the second entries would need $1 = \eigval \cd 0$.
+
+:::

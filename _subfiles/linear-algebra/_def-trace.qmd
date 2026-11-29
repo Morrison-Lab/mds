@@ -10,19 +10,3 @@ is the sum of its diagonal entries:
 $$\tr(\matr{M}) \eqdef \sumip M_{ii}$$
 
 :::
-
-{{< slidebreak >}}
-
-:::{#exm-trace}
-
-#### The trace of a $2 \times 2$ matrix
-
-$$
-\begin{aligned}
-\trf{\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}}
-&= 1 + 4 \\
-&= 5
-\end{aligned}
-$$
-
-:::

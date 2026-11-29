@@ -2,6 +2,10 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-trace.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_thm-trace-cyclic.qmd >}}
 
 {{< slidebreak >}}

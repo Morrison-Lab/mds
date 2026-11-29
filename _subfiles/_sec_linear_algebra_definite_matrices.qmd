@@ -7,6 +7,10 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-positive-semidefinite.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_thm-gram-properties.qmd >}}
 
 {{< slidebreak >}}
@@ -27,11 +31,25 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-positive-definite.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-positive-definite-symmetry.qmd >}}
+
+{{< include mds/_subfiles/linear-algebra/_notes-positive-definite.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_thm-definite-eigenvalues.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/linear-algebra/_def-condition-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-condition-number.qmd >}}
 
 {{< slidebreak >}}
 

@@ -28,6 +28,14 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-invertible-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-invertible-inverse.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_thm-inverse-product.qmd >}}
 
 {{< slidebreak >}}
@@ -52,7 +60,28 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-idempotent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-not-idempotent.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_def-projection-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_def-oblique-projection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-projection-matrix.qmd >}}
+
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-projection-matrix-terminology.qmd >}}
 
 {{< slidebreak >}}
 
@@ -77,6 +106,18 @@
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/linear-algebra/_def-orthogonal-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-orthogonal-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-not-orthogonal-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-orthogonal-matrix-columns.qmd >}}
 
 {{< slidebreak >}}
 

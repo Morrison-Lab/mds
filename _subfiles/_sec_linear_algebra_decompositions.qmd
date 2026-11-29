@@ -2,6 +2,26 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_def-eigenvector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-eigenvalue.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-eigenvector-multiples.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-not-eigenvector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-real-eigenvalues.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_note-video-eigenvalues.qmd >}}
 
 {{< slidebreak >}}
@@ -19,6 +39,14 @@
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/linear-algebra/_def-eigendecomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-spectral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-eigendecomposition-not-unique.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,6 @@
+:::{#def-eigenvector}
+#### Eigenvector
+
+In @def-eigenvalue, any such $\vecf{v}$ is an **eigenvector** of $\matr{A}$ for $\eigval$.
+
+:::
