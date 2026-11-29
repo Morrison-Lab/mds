@@ -1,7 +1,7 @@
 :::{#def-diagonal-matrix}
 #### Diagonal matrix
 
-A square matrix $\matr{D}$ is a **diagonal matrix**
+A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{D}$ is a **diagonal matrix**
 [@wikipedia_diagonal_matrix]
 if all off-diagonal entries are zero:
 $d_{ij} = 0$ whenever $i \neq j$:

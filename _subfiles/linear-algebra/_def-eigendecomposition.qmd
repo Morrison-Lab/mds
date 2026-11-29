@@ -1,7 +1,7 @@
 :::{#def-eigendecomposition}
 #### Eigendecomposition, spectral decomposition
 
-Let $\matr{A}$ be a $p \times p$ symmetric matrix with real entries.
+Let $\matr{A}$ be a $p \times p$ [symmetric matrix](linear-algebra-special-matrices.qmd#def-symmetric-matrix) with [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) entries.
 An **eigendecomposition**
 [@wikipedia_eigendecomposition_of_a_matrix], or **spectral decomposition**, of $\matr{A}$
 is a factorization

@@ -1,7 +1,7 @@
 :::{#def-orthogonal-matrix}
 #### Orthogonal matrix
 
-A $p \times p$ matrix $\matr{Q}$ is **orthogonal**
+A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{Q}$ is **orthogonal** <!-- check-term-links: allow: this div defines orthogonal for matrices; the bold word is the defined term -->
 [@wikipedia_orthogonal_matrix]
 if
 

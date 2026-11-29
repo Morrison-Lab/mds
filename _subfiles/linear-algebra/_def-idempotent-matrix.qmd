@@ -1,7 +1,7 @@
 :::{#def-idempotent-matrix}
 #### Idempotent matrix
 
-A square matrix $\matr{A}$ is **idempotent**
+A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$ is **idempotent**
 [@wikipedia_idempotent_matrix]
 if
 

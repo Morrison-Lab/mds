@@ -1,7 +1,7 @@
 :::{#def-hermitian-matrix}
 #### Hermitian matrix, self-adjoint matrix
 
-A square complex matrix $\matr{A} \in \mathbb{C}^{n \times n}$ is **Hermitian**
+A [square](linear-algebra-matrix-multiplication.qmd#def-square-matrix) [complex matrix](#def-complex-matrix) $\matr{A} \in \mathbb{C}^{n \times n}$ is **Hermitian**
 [@wikipedia_hermitian_matrix]
 (or **self-adjoint**)
 if it equals its conjugate transpose (@def-conjugate-transpose):

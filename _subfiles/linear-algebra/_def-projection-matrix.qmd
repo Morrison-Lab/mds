@@ -1,7 +1,7 @@
 :::{#def-projection-matrix}
 #### Orthogonal projection matrix
 
-A square matrix $\matr{P}$ is an **orthogonal projection matrix**
+A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{P}$ is an **orthogonal projection matrix**
 (also called an **orthogonal projector**)
 if it is both symmetric (@def-symmetric-matrix)
 and idempotent (@def-idempotent-matrix):

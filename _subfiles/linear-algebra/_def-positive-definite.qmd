@@ -1,7 +1,7 @@
 :::{#def-positive-definite}
 #### Positive definite matrix
 
-A $p \times p$ matrix $\matr{A}$ is **positive definite**
+A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$ is **positive definite**
 [@wikipedia_definite_matrix]
 if it satisfies both conditions:
 

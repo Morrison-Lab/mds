@@ -1,7 +1,7 @@
 :::{#def-eigenspace}
 #### Eigenspace
 
-Let $\eigval$ be an eigenvalue of a $p \times p$ matrix $\matr{A}$ (@def-eigenvalue).
+Let $\eigval$ be an [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$.
 The **eigenspace**
 [@wikipedia_eigenvalues_and_eigenvectors]
 of $\eigval$ is

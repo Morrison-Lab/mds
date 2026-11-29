@@ -1,7 +1,7 @@
 :::{#def-symmetric-matrix}
 #### Symmetric matrix
 
-A square matrix $\matr{A}$ is **symmetric**
+A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$ is **symmetric**
 [@wikipedia_symmetric_matrix]
 if
 $\tp{\matr{A}} = \matr{A}$,

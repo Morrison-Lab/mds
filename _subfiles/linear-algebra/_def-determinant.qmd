@@ -3,7 +3,7 @@
 
 The **determinant**
 [@wikipedia_determinant]
-of a $p \times p$ matrix $\matr{A}$
+of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$
 with entries $a_{ij}$,
 written $\det(\matr{A})$ or $\abs{\matr{A}}$,
 is the number defined recursively in $p$:
