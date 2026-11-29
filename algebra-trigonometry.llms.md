@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-28 21:24:45 (PST)
+Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
@@ -56,6 +56,71 @@ Last modified: 2026-11-28 21:24:45 (PST)
 
 > **NOTE:**
 >
+> *Remark 1* (The circle constant $\tau$). Robert Palais [\[3\]](#ref-palais2001pi) and Michael Hartl [\[4\]](#ref-hartl2010tau) argue that the more natural [circle](linear-algebra-vectors.llms.md#def-circle) constant is $\tau = 2\pi \approx 6.28318$, the [ratio](algebra-sums.llms.md#def-ratio) of a circle’s circumference to its radius rather than to its diameter. Palais first made the case, and Hartl’s *Tau Manifesto* named the constant $\tau$.
+>
+> Their main argument is that $\tau$ is the [radian](#def-radian) measure of one full turn, so each [fraction](algebra-sums.llms.md#def-fraction) of a turn is the same fraction of $\tau$: a quarter turn is $\tau/4$ radians, whereas with $\pi$ it is $\pi/2$ radians. [Figure 1](#fig-tau-turns) marks several [angles](#def-angle-unit-circle) on the [unit circle](#def-unit-circle) both ways. They also note how often the factor $2\pi$ appears elsewhere, for example in the constant $1/\sqrt{2\pi}$ of the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+>
+> These notes keep $\pi$.
+
+> **NOTE:**
+>
+> Show code
+>
+> ``` downlit
+> # fractions of a turn, and each angle written with tau and with pi
+> fraction <- c(1 / 12, 1 / 8, 1 / 6, 1 / 4, 1 / 2, 3 / 4)
+> tau_label <- c("tau/12", "tau/8", "tau/6", "tau/4", "tau/2", "3*tau/4")
+> pi_label <- c("pi/6", "pi/4", "pi/3", "pi/2", "pi", "3*pi/2")
+>
+> # each angle in radians, its point on the unit circle,
+> # and label positions just outside the circle
+> turns <- tibble::tibble(fraction, tau_label, pi_label) |>
+>   dplyr::mutate(
+>     angle = 2 * pi * fraction,
+>     x1 = cos(angle),
+>     x2 = sin(angle),
+>     label_x1 = 1.3 * x1,
+>     tau_label_x2 = 1.3 * x2 + 0.08,
+>     pi_label_x2 = 1.3 * x2 - 0.08
+>   )
+>
+> # points around the whole circle
+> t <- seq(0, 2 * pi, length.out = 200)
+> circle <- tibble::tibble(t) |>
+>   dplyr::mutate(x1 = cos(t), x2 = sin(t))
+>
+> plot_limits <- c(-1.5, 1.5)
+>
+> circle |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x1, y = x2) +
+>   ggplot2::geom_path() +
+>   ggplot2::geom_segment(
+>     data = turns,
+>     ggplot2::aes(x = 0, y = 0, xend = x1, yend = x2),
+>     colour = "grey50"
+>   ) +
+>   ggplot2::geom_point(data = turns) +
+>   ggplot2::geom_text(
+>     data = turns,
+>     ggplot2::aes(x = label_x1, y = tau_label_x2, label = tau_label),
+>     parse = TRUE, colour = "firebrick"
+>   ) +
+>   ggplot2::geom_text(
+>     data = turns,
+>     ggplot2::aes(x = label_x1, y = pi_label_x2, label = pi_label),
+>     parse = TRUE, colour = "steelblue"
+>   ) +
+>   ggplot2::coord_equal(xlim = plot_limits, ylim = plot_limits) +
+>   ggplot2::theme_minimal()
+> ```
+>
+> [![The unit circle with radii to six points, at angles of one twelfth, one eighth, one sixth, one quarter, one half and three quarters of a turn. Each point is labeled with its angle written with tau (tau/12, tau/8, tau/6, tau/4, tau/2, 3 tau/4) and, below it, with pi (pi/6, pi/4, pi/3, pi/2, pi, 3 pi/2).](algebra-trigonometry_files/figure-html/unnamed-chunk-1-1.png)](algebra-trigonometry_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Angles on the unit circle. Each point’s upper, red label writes its angle with \tau,  and its lower, blue label writes the angle with \pi. With \tau, each label is the fraction of a turn times \tau.")
+>
+> Figure 1: [Angles](#def-angle-unit-circle) on the [unit circle](#def-unit-circle). Each point’s upper, red label writes its angle with $\tau$, and its lower, blue label writes the angle with $\pi$. With $\tau$, each label is the [fraction](algebra-sums.llms.md#def-fraction) of a turn times $\tau$.
+
+> **NOTE:**
+>
 > **Proposition 1 (Range of an angle on the unit circle)** An [angle](#def-angle-unit-circle) between two points of the [unit circle](#def-unit-circle) is at least $0$, at most $\pi$ ([Definition 2](#def-pi)).
 
 > **NOTE:**
@@ -64,7 +129,7 @@ Last modified: 2026-11-28 21:24:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Cosine)** For a real number $\theta$, start at the point $(1, 0)$ of the unit circle ([Definition 1](#def-unit-circle)) and move a distance $\mathopen{}\left|\theta\right|\mathclose{}$ along the circle, counterclockwise if $\theta\ge 0$ and clockwise if $\theta< 0$. The first coordinate of the point reached is the **cosine** of $\theta$ [\[3\]](#ref-wikipedia_sine_and_cosine), written $\cos\theta$.
+> **Definition 5 (Cosine)** For a real number $\theta$, start at the point $(1, 0)$ of the unit circle ([Definition 1](#def-unit-circle)) and move a distance $\mathopen{}\left|\theta\right|\mathclose{}$ along the circle, counterclockwise if $\theta\ge 0$ and clockwise if $\theta< 0$. The first coordinate of the point reached is the **cosine** of $\theta$ [\[5\]](#ref-wikipedia_sine_and_cosine), written $\cos\theta$.
 
 > **NOTE:**
 >
@@ -79,7 +144,7 @@ Last modified: 2026-11-28 21:24:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Sine)** For a real number $\theta$, the second coordinate of the point reached from $(1, 0)$ by moving a distance $\mathopen{}\left|\theta\right|\mathclose{}$ along the unit circle ([Definition 5](#def-cosine-sine)) is the **sine** of $\theta$ [\[3\]](#ref-wikipedia_sine_and_cosine), written $\sin\theta$. The sine is one of the trigonometric functions [\[4\]](#ref-wikipedia_trigonometric_functions).
+> **Definition 6 (Sine)** For a real number $\theta$, the second coordinate of the point reached from $(1, 0)$ by moving a distance $\mathopen{}\left|\theta\right|\mathclose{}$ along the unit circle ([Definition 5](#def-cosine-sine)) is the **sine** of $\theta$ [\[5\]](#ref-wikipedia_sine_and_cosine), written $\sin\theta$. The sine is one of the trigonometric functions [\[6\]](#ref-wikipedia_trigonometric_functions).
 
 > **NOTE:**
 >
@@ -92,7 +157,7 @@ Last modified: 2026-11-28 21:24:45 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (The Pythagorean identity)** For every real number $\theta$ [\[5\]](#ref-wikipedia_pythagorean_trigonometric_identity),
+> **Theorem 1 (The Pythagorean identity)** For every real number $\theta$ [\[7\]](#ref-wikipedia_pythagorean_trigonometric_identity),
 >
 > $$\cos^2\theta+ \sin^2\theta= 1.$$
 
@@ -102,7 +167,7 @@ Last modified: 2026-11-28 21:24:45 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The unit circle and the angle** $\pi/3$) Take $\theta= \pi/3$, one sixth of the way round the circle. [Figure 1](#fig-cosine-sine-unit-circle) shows the point reached, $(\cos\theta, \sin\theta)$, and its two coordinates. The point is a vertex of a regular hexagon inscribed in the unit circle, whose sides have the same length as its radius, so the point is at distance $1$ from $(1, 0)$. Writing $(x_1, x_2) = (\cos\theta, \sin\theta)$,
+> **Example 7 (The unit circle and the angle** $\pi/3$) Take $\theta= \pi/3$, one sixth of the way round the circle. [Figure 2](#fig-cosine-sine-unit-circle) shows the point reached, $(\cos\theta, \sin\theta)$, and its two coordinates. The point is a vertex of a regular hexagon inscribed in the unit circle, whose sides have the same length as its radius, so the point is at distance $1$ from $(1, 0)$. Writing $(x_1, x_2) = (\cos\theta, \sin\theta)$,
 >
 > $$\begin{aligned}
 > 1 &= (x_1 - 1)^2 + x_2^2 \\
@@ -166,7 +231,7 @@ Last modified: 2026-11-28 21:24:45 (PST)
 > > }
 > > ```
 > >
-> > Figure 1: The unit circle with the point at angle $\pi/3$. Its horizontal coordinate is the cosine and its vertical coordinate is the sine.
+> > Figure 2: The unit circle with the point at angle $\pi/3$. Its horizontal coordinate is the cosine and its vertical coordinate is the sine.
 
 > **NOTE:**
 >
@@ -187,6 +252,11 @@ Last modified: 2026-11-28 21:24:45 (PST)
 > - The [arccosine](#def-arccosine) of one is $\arccos 1 = 0$, because the [cosine](#def-cosine-sine) of zero is $\cos 0 = 1$.
 > - The arccosine of zero is $\arccos 0 = \pi/2$, because the cosine of a quarter turn is $\cos(\pi/2) = 0$.
 > - The arccosine of minus one is $\arccos(-1) = \pi$, because the cosine of a half turn is $\cos\pi = -1$.
+
+# Further reading
+
+- Palais [\[3\]](#ref-palais2001pi) — the article that first argued for $2\pi$ as the [circle](linear-algebra-vectors.llms.md#def-circle) constant
+- Hartl [\[4\]](#ref-hartl2010tau) — *The Tau Manifesto*, which names that constant $\tau$
 
 # Definitions on this page
 
@@ -212,12 +282,20 @@ Wikipedia contributors, “Pi — Wikipedia, the free encyclopedia.” 2026. Ava
 
 \[3\]
 
-Wikipedia contributors, “Sine and cosine — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sine_and_cosine>
+R. Palais, “$\pi$ is wrong!” *The Mathematical Intelligencer*, vol. 23, no. 3, pp. 7–8, 2001, doi: [10.1007/BF03026846](https://doi.org/10.1007/BF03026846).
 
 \[4\]
 
-Wikipedia contributors, “Trigonometric functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Trigonometric_functions>
+M. Hartl, “The tau manifesto.” 2010. Available: <https://www.tauday.com/tau-manifesto>
 
 \[5\]
+
+Wikipedia contributors, “Sine and cosine — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sine_and_cosine>
+
+\[6\]
+
+Wikipedia contributors, “Trigonometric functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Trigonometric_functions>
+
+\[7\]
 
 Wikipedia contributors, “Pythagorean trigonometric identity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pythagorean_trigonometric_identity>
