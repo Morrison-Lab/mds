@@ -22,6 +22,12 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/algebra/_rem-tau.qmd >}}
+
+{{< include mds/_subfiles/algebra/_fig-tau-turns.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/algebra/_prp-angle-unit-circle-range.qmd >}}
 
 {{< slidebreak >}}
