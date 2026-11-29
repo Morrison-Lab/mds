@@ -1,0 +1,67 @@
+:::{#thm-euclidean-distance-metric}
+#### Euclidean distance is a metric
+
+The [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) $d(\vx, \vy) = \norm{\vx - \vy}$
+is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $\reals^p$.
+That is, [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) vectors $\vx$, $\vy$ and $\vz$ in $\reals^p$:
+
+$$
+\begin{gathered}
+d(\vx, \vy) = 0 \iff \vx = \vy,
+\\
+d(\vx, \vy) = d(\vy, \vx),
+\\
+d(\vx, \vz) \le d(\vx, \vy) + d(\vy, \vz).
+\end{gathered}
+$$ {#eq-euclidean-distance-metric}
+
+:::
+
+::: proof
+
+Let $\vx$, $\vy$ and $\vz$ be vectors in $\reals^p$.
+Each step below checks one condition of a [metric](linear-algebra-vectors.qmd#def-distance-metric).
+
+Part 1 of @thm-norm-properties gives @eq-metric-zero:
+$\norm{\vx - \vy} = 0$ exactly when $\vx - \vy = \vzero$,
+that is, when $\vx = \vy$.
+
+Part 2 of @thm-norm-properties, with $c = -1$, gives @eq-metric-symmetric:
+
+$$
+\ba
+d(\vy, \vx)
+&= \norm{\vy - \vx}
+&& \text{(@eq-euclidean-distance)}
+\\
+&= \norm{(-1)(\vx - \vy)}
+&& \text{(} \vy - \vx = (-1)(\vx - \vy) \text{)}
+\\
+&= \abs{-1}\,\norm{\vx - \vy}
+&& \text{(@thm-norm-properties, part 2)}
+\\
+&= d(\vx, \vy).
+&& \text{(} \abs{-1} = 1 \text{, and @eq-euclidean-distance)}
+\ea
+$$ {#eq-euclidean-distance-symmetric}
+
+@thm-triangle-inequality gives @eq-metric-triangle:
+
+$$
+\ba
+d(\vx, \vz)
+&= \norm{\vx - \vz}
+&& \text{(@eq-euclidean-distance)}
+\\
+&= \norm{(\vx - \vy) + (\vy - \vz)}
+&& \text{(add and subtract } \vy \text{)}
+\\
+&\le \norm{\vx - \vy} + \norm{\vy - \vz}
+&& \text{(@thm-triangle-inequality)}
+\\
+&= d(\vx, \vy) + d(\vy, \vz).
+&& \text{(@eq-euclidean-distance)}
+\ea
+$$ {#eq-euclidean-distance-triangle}
+
+:::

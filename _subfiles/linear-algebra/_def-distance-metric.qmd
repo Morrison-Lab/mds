@@ -1,0 +1,34 @@
+:::{#def-distance-metric}
+#### Metric (distance function)
+<!-- def-equiv-ok: the three displays are the three defining conditions of a metric, not equalities derived from a definition -->
+<!-- no-graph: a metric on an arbitrary set has no single graph; @fig-squared-difference-not-metric draws one function on three points -->
+
+Let $S$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set).
+A **metric** (or **distance function**) on $S$
+[@wikipedia_metric_space]
+is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function)
+$d : S \times S \to \reals$
+from the [Cartesian product](https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product) of $S$ with itself
+to the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers)
+that meets three conditions [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x$, $y$ and $z$ in $S$.
+The distance from a point to a different point is never zero, <!-- check-term-links: allow: the value of d at two elements of S, the sense this div defines, not graph distance or a point of real coordinate space -->
+and the distance from a point to itself is zero: <!-- check-term-links: allow: a value of d, the sense this div defines -->
+
+$$
+d(x, y) = 0 \iff x = y.
+$$ {#eq-metric-zero}
+
+The distance from $x$ to $y$ is the distance from $y$ to $x$:
+
+$$
+d(x, y) = d(y, x).
+$$ {#eq-metric-symmetric}
+
+The distance from $x$ to $z$ is at most the distance from $x$ to $y$
+plus the distance from $y$ to $z$:
+
+$$
+d(x, z) \le d(x, y) + d(y, z).
+$$ {#eq-metric-triangle}
+
+:::
