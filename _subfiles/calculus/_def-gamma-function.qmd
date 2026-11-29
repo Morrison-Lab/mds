@@ -24,7 +24,6 @@ curve |>
   ggplot2::ggplot() +
   ggplot2::aes(x = s, y = gamma) +
   ggplot2::geom_line() +
-  ggplot2::labs(x = "s", y = "Gamma(s)") +
   ggplot2::theme_minimal()
 ```
 
