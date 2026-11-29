@@ -60,30 +60,43 @@ and the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sq
 #|   The point (1, -1) lies on the circle and on the outer oval.
 #| fig-height: 4.5
 #| fig-width: 5
-covmat <- matrix(c(2, 1, 1, 2), nrow = 2)
-# If z runs over the unit circle and covmat = L L^T, then x = L z runs over
-# the points whose Mahalanobis distance from 0 is 1.
-lower_factor <- t(chol(covmat))
+covmat <- c(2, 1, 1, 2) |> matrix(nrow = 2)
+# chol() gives the upper triangular factor with covmat = t(upper) %*% upper.
+# If z runs over the unit circle, x = t(upper) %*% z runs over the points
+# whose Mahalanobis distance from 0 is 1.
+upper <- chol(covmat)
+top_left <- upper[1, 1] # nolint: base_subset_linter. upper is a matrix.
+top_right <- upper[1, 2] # nolint: base_subset_linter. upper is a matrix.
+bottom_right <- upper[2, 2] # nolint: base_subset_linter. upper is a matrix.
 angle <- seq(0, 2 * pi, length.out = 400)
-unit_circle <- rbind(cos(angle), sin(angle))
-unit_contour <- lower_factor %*% unit_circle
-curves <- dplyr::bind_rows(
-  tibble::tibble(
-    x1 = unit_contour[1, ],
-    x2 = unit_contour[2, ],
+unit_contour <- tibble::tibble(angle) |>
+  dplyr::mutate(
+    unit_x1 = top_left * cos(angle),
+    unit_x2 = top_right * cos(angle) + bottom_right * sin(angle)
+  )
+inner <- unit_contour |>
+  dplyr::mutate(
+    x1 = unit_x1,
+    x2 = unit_x2,
     curve = "Mahalanobis distance 1"
-  ),
-  tibble::tibble(
-    x1 = sqrt(2) * unit_contour[1, ],
-    x2 = sqrt(2) * unit_contour[2, ],
+  )
+outer <- unit_contour |>
+  dplyr::mutate(
+    x1 = sqrt(2) * unit_x1,
+    x2 = sqrt(2) * unit_x2,
     curve = "Mahalanobis distance sqrt(2)"
-  ),
-  tibble::tibble(
+  )
+circle <- unit_contour |>
+  dplyr::mutate(
     x1 = sqrt(2) * cos(angle),
     x2 = sqrt(2) * sin(angle),
     curve = "Euclidean distance sqrt(2)"
   )
-)
+curves <- dplyr::bind_rows(inner, outer, circle) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
 points <- tibble::tribble(
   ~x1, ~x2, ~label,
   1, 1, "u = (1, 1)",
@@ -105,16 +118,12 @@ curves |>
   ggplot2::geom_text(
     data = points,
     mapping = ggplot2::aes(label = label),
-    nudge_x = 0.55
+    nudge_x = 0.6,
+    nudge_y = 0.15
   ) +
   ggplot2::scale_linetype_manual(values = linetypes) +
   ggplot2::coord_fixed() +
-  ggplot2::labs(
-    x = "first coordinate",
-    y = "second coordinate",
-    colour = NULL,
-    linetype = NULL
-  ) +
+  ggplot2::labs(colour = NULL, linetype = NULL) +
   ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
 ```
 
