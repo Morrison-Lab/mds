@@ -32,6 +32,14 @@ format:
 
 {{< include mds/_subfiles/linear-algebra/_thm-det-product.qmd >}}
 
+# Scalar multiples {#sec-det-scalar-multiple}
+
+{{< include mds/_subfiles/linear-algebra/_thm-det-scalar-multiple.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-det-scalar-multiple.qmd >}}
+
 # Eigenvalues {#sec-det-eigenvalues}
 
 {{< include mds/_subfiles/linear-algebra/_thm-det-eigenvalues.qmd >}}
