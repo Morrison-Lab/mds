@@ -38,7 +38,7 @@ $$
 &= 2.
 && \text{(multiply and add)}
 \ea
-$$
+$$ {#eq-mahalanobis-example}
 
 So $\mahal_{\matr{\covmat}}(\vu, \vzero) = \sqrt{2/3}$ and $\mahal_{\matr{\covmat}}(\vv, \vzero) = \sqrt{2}$:
 $\vu$ lies along the direction $(1, 1)$ that $\matr{\covmat}$ stretches most,

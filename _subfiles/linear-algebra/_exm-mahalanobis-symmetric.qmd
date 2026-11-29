@@ -19,7 +19,7 @@ $$
 &= \frac{2}{3}.
 && \text{(multiply and add)}
 \ea
-$$
+$$ {#eq-mahalanobis-symmetric-example}
 
 That value equals $\mahal_{\matr{\covmat}}(\vu, \vzero)^2$ from @exm-mahalanobis,
 as @thm-mahalanobis-symmetric says.

@@ -1,7 +1,7 @@
 :::{#rem-mahalanobis-defined}
 #### Why the Mahalanobis distance is defined
 
-The [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$ exists and is [positive definite](#def-positive-definite) (@thm-pd-inverse),
+The [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$ [exists and is positive definite](#thm-pd-inverse),
 so the quadratic form in @eq-mahalanobis is positive unless $\vx = \vecf{\mean}$,
 and its square root is defined.
 The [Mahalanobis distance](#def-mahalanobis) has the form of a [matrix-induced norm](#def-matrix-induced-norm),

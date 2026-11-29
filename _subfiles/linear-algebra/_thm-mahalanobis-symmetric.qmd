@@ -4,11 +4,11 @@
 Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite),
 and let $\vx$ and $\vecf{\mean}$ be vectors in $\reals^p$.
 The [Mahalanobis distance](#def-mahalanobis) from $\vx$ to $\vecf{\mean}$
-equals the Mahalanobis distance from $\vecf{\mean}$ to $\vx$:
+equals the Mahalanobis distance from $\vecf{\mean}$ to $\vx$: <!-- check-term-links: allow: equality of two real numbers, not the matrix or complex-number equality the checker links -->
 
 $$
 \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}) = \mahal_{\matr{\covmat}}(\vecf{\mean}, \vx).
-$$
+$$ {#eq-mahalanobis-symmetric}
 
 :::
 
@@ -35,9 +35,10 @@ $$
 &= \mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2.
 && \text{(@eq-mahalanobis, squared)}
 \ea
-$$
+$$ {#eq-mahalanobis-symmetric-proof}
 
-Both distances are nonnegative square roots,
-so equal squares give equal distances.
+Both [Mahalanobis distances](#def-mahalanobis) are nonnegative [square roots](algebra-basics.qmd#def-square-root),
+and two nonnegative numbers whose [squares](algebra-basics.qmd#def-square) agree are the same number,
+so the two Mahalanobis distances agree.
 
 :::
