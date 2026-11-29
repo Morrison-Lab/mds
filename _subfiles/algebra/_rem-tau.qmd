@@ -1,0 +1,20 @@
+:::{#rem-tau}
+#### The circle constant $\tau$
+
+Robert Palais [-@palais2001pi] and Michael Hartl [-@hartl2010tau] argue
+that the more natural circle constant is $\tau = 2\pi \approx 6.28318$,
+the ratio of a circle's circumference to its radius rather than to its diameter.
+Palais first made the case,
+and Hartl's *Tau Manifesto* named the constant $\tau$.
+
+Their main argument is that $\tau$ is the [radian](#def-radian) measure of one full turn,
+so each fraction of a turn is the same fraction of $\tau$:
+a quarter turn is $\tau/4$ radians,
+where with $\pi$ it is $\pi/2$ radians.
+They also note how often the factor $2\pi$ appears elsewhere,
+for example in the constant $1/\sqrt{2\pi}$ of the
+[standard normal density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+
+These notes use $\pi$, as most textbooks and software do.
+
+:::
