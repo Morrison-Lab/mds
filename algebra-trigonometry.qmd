@@ -18,5 +18,5 @@ format:
 
 # Further reading {.unnumbered}
 
--   @palais2001pi --- the article that first argued for $2\pi$ as the circle constant
--   @hartl2010tau --- *The Tau Manifesto*, which names that constant $\tau$
+-   @palais2001pi --- the article that first argued for $2\pi$ as the [circle](linear-algebra-vectors.qmd#def-circle) constant <!-- no-figure: a reading list, and @fig-tau-turns draws the turns --> <!-- check-term-links: allow: "circle constant" names a number, not a constant function or vector -->
+-   @hartl2010tau --- *The Tau Manifesto*, which names that constant $\tau$ <!-- check-term-links: allow: "constant" names a number, not a constant function or vector -->
