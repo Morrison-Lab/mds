@@ -1,0 +1,32 @@
+:::{#exm-gamma-function-one}
+#### The gamma function at 1
+
+At $s = 1$, the [gamma function](#def-gamma-function) is $1$:
+
+$$
+\begin{aligned}
+\gammafn(1)
+&= \int_0^\infty u^{1 - 1} \e{-u} \, du
+&& (\text{@eq-gamma-function at } s = 1) \\
+&= \int_0^\infty u^{0} \e{-u} \, du
+&& (1 - 1 = 0) \\
+&= \int_0^\infty \e{-u} \, du
+&& (u^{0} = 1) \\
+&= \lim_{b \to \infty} \int_0^b \e{-u} \, du
+&& (\text{definition of an improper integral}) \\
+&= \lim_{b \to \infty} \sb{-\e{-u}}_0^b
+&& (\text{an antiderivative of } \e{-u} \text{ is } -\e{-u}) \\
+&= \lim_{b \to \infty} \paren{-\e{-b} + \e{0}}
+&& (\text{evaluating at the limits}) \\
+&= \lim_{b \to \infty} \paren{1 - \e{-b}}
+&& (\e{0} = 1) \\
+&= 1
+&& (\e{-b} \to 0 \text{ as } b \to \infty)
+\end{aligned}
+$$ {#eq-gamma-function-one}
+
+@fig-gamma-function shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\gammafn$ passes through $(1, 1)$.
+
+<!-- no-figure: the definition's figure, @fig-gamma-function, graphs the gamma function through this point -->
+
+:::
