@@ -1,0 +1,45 @@
+:::{#thm-det-scalar-multiple}
+#### Determinant of a scalar multiple
+
+Multiplying a $p \times p$ matrix by a number $c$
+multiplies its determinant (@def-determinant) by $c^p$.
+For every $p \times p$ matrix $\matr{A}$ and every number $c$,
+
+$$
+\det(c\matr{A}) = c^p \det(\matr{A}).
+$$
+
+:::
+
+::: proof
+
+The matrix $c\,\matr{I}_p$ is diagonal
+(@def-diagonal-matrix),
+with every diagonal entry equal to $c$.
+Multiplying $\matr{A}$ on the left by $c\,\matr{I}_p$
+multiplies every entry of $\matr{A}$ by $c$:
+
+$$
+(c\,\matr{I}_p)\matr{A} = c\matr{A}.
+$$
+
+So:
+
+$$
+\ba
+\det(c\matr{A})
+&= \detf{(c\,\matr{I}_p)\matr{A}}
+&& \text{(write } c\matr{A} \text{ as a product)}
+\\
+&= \detf{c\,\matr{I}_p} \det(\matr{A})
+&& \text{(@thm-det-product)}
+\\
+&= \paren{\prod_{i=1}^p c} \det(\matr{A})
+&& \text{(@thm-det-diagonal)}
+\\
+&= c^p \det(\matr{A})
+&& \text{(a product of } p \text{ copies of } c \text{)}
+\ea
+$$
+
+:::
