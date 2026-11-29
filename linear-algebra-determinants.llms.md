@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:11:31 (PST)
+Last modified: 2026-11-29 02:31:25 (PST)
 
 # 1 Definition
 
 > **NOTE:**
 >
-> **Definition 1 (Determinant)** The **determinant** [\[1\]](#ref-wikipedia_determinant) of a $p \times p$ matrix $\mathbf{A}$ with entries $a_{ij}$, written $\det(\mathbf{A})$ or $\mathopen{}\left|\mathbf{A}\right|\mathclose{}$, is the number defined recursively in $p$:
+> **Definition 1 (Determinant)** The **determinant** [\[1\]](#ref-wikipedia_determinant) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ with entries $a_{ij}$, written $\det(\mathbf{A})$ or $\mathopen{}\left|\mathbf{A}\right|\mathclose{}$, is the number defined recursively in $p$:
 >
 > - For $p = 1$, $\det(\mathbf{A}) = a_{11}$.
 > - For $p \ge 2$, $$\det(\mathbf{A}) = \sum_{j=1}^p(-1)^{1+j}\, a_{1j} {\det\mathopen{}\left(\mathbf{A}_{(1j)}\right)\mathclose{}},$$ where $\mathbf{A}_{(1j)}$ is the $(p-1) \times (p-1)$ matrix left after deleting row $1$ and column $j$ of $\mathbf{A}$.
@@ -138,11 +138,66 @@ See also [\[1\]](#ref-wikipedia_determinant).
 
 See also [\[1\]](#ref-wikipedia_determinant).
 
-# 4 Eigenvalues
+# 4 Scalar multiples
 
 > **NOTE:**
 >
-> **Theorem 3 (The determinant of a symmetric matrix is the product of its eigenvalues)** Let $\mathbf{A}$ be a $p \times p$ symmetric matrix with real entries, with eigendecomposition $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$ ([Definition 3 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition)) and eigenvalues $\lambda_1, \ldots, \lambda_p$ on the diagonal of $\mathbf{\Lambda}$. Then
+> **Theorem 3 (Determinant of a scalar multiple: the determinant of** $c\mathbf{A}$ is $c^p$ times the determinant of $\mathbf{A}$) The [determinant](#def-determinant) of the [scalar multiple](linear-algebra-matrices.llms.md#def-scalar-mult) of a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) by a number $c$ is $c^p$ times the determinant of that matrix. For every $p \times p$ matrix $\mathbf{A}$ and every number $c$,
+>
+> $$\det(c\mathbf{A}) = c^p \det(\mathbf{A}).
+> \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. Each entry of $(c\,\mathbf{I}_p)\mathbf{A}$ is $c$ times the matching entry of $\mathbf{A}$, so $(c\,\mathbf{I}_p)\mathbf{A}$ is the [scalar multiple](linear-algebra-matrices.llms.md#def-scalar-mult) $c\mathbf{A}$:
+>
+> $$(c\,\mathbf{I}_p)\mathbf{A} = c\mathbf{A}.
+> \tag{2}$$
+>
+> Also, $c\,\mathbf{I}_p$ is a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix), with every [diagonal entry](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) equal to $c$. So:
+>
+> $$\begin{aligned}
+> \det(c\mathbf{A})
+> &= {\det\mathopen{}\left((c\,\mathbf{I}_p)\mathbf{A}\right)\mathclose{}}
+> && \text{(}\href{#eq-scaled-identity-times-matrix}{\text{Equation~2}}\text{)}
+> \\
+> &= {\det\mathopen{}\left(c\,\mathbf{I}_p\right)\mathclose{}} \det(\mathbf{A})
+> && \text{(}\href{#thm-det-product}{\text{Theorem~2}}\text{)}
+> \\
+> &= \mathopen{}\left(\prod_{i=1}^p c\right)\mathclose{} \det(\mathbf{A})
+> && \text{(}\href{#thm-det-diagonal}{\text{Theorem~1}}\text{)}
+> \\
+> &= c^p \det(\mathbf{A})
+> && \text{(a product of } p \text{ copies of } c \text{)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 4 (Doubling a** $2 \times 2$ matrix)  
+>
+> For $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, [Example 1](#exm-determinant) gives $\det(\mathbf{A}) = 3$. Doubling $\mathbf{A}$ gives
+>
+> $$2\mathbf{A} = \begin{bmatrix} 4 & 2 \\ 2 & 4 \end{bmatrix},
+> \tag{4}$$
+>
+> with
+>
+> $$\begin{aligned}
+> \det(2\mathbf{A}) &= 4 \cdot 4 - 2 \cdot 2 \\
+> &= 12 \\
+> &= 2^2 \cdot 3 \\
+> &= 2^2 \det(\mathbf{A}),
+> \end{aligned}
+> \tag{5}$$
+>
+> as [Theorem 3](#thm-det-scalar-multiple) says for $p = 2$. The [determinant](#def-determinant) grows by a factor of $4$, not $2$, because doubling the [matrix](linear-algebra-matrices.llms.md#def-matrix) doubles each of its two [rows](linear-algebra-matrices.llms.md#def-matrix-row).
+
+# 5 Eigenvalues
+
+> **NOTE:**
+>
+> **Theorem 4 (The determinant of a symmetric matrix is the product of its eigenvalues)** Let $\mathbf{A}$ be a $p \times p$ symmetric matrix with real entries, with eigendecomposition $\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$ ([Definition 3 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition)) and eigenvalues $\lambda_1, \ldots, \lambda_p$ on the diagonal of $\mathbf{\Lambda}$. Then
 >
 > $$\det(\mathbf{A}) = \prod_{i=1}^p \lambda_i.$$
 
@@ -190,11 +245,11 @@ See also [\[1\]](#ref-wikipedia_determinant).
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 2 in Definite Matrices](linear-algebra-definite-matrices.llms.md#thm-definite-eigenvalues), every eigenvalue of $\mathbf{A}$ is positive, so their product, which is $\det(\mathbf{A})$ by [Theorem 3](#thm-det-eigenvalues), is positive.
+> *Proof*. By [Theorem 2 in Definite Matrices](linear-algebra-definite-matrices.llms.md#thm-definite-eigenvalues), every eigenvalue of $\mathbf{A}$ is positive, so their product, which is $\det(\mathbf{A})$ by [Theorem 4](#thm-det-eigenvalues), is positive.
 
 > **NOTE:**
 >
-> **Example 4 (Two ways to the same determinant)** $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has eigenvalues $3$ and $1$ ([Example 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#exm-eigenvalue)), so [Theorem 3](#thm-det-eigenvalues) gives
+> **Example 5 (Two ways to the same determinant)** $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has eigenvalues $3$ and $1$ ([Example 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#exm-eigenvalue)), so [Theorem 4](#thm-det-eigenvalues) gives
 >
 > $$\begin{aligned}
 > \det(\mathbf{A}) &= 3 \cdot 1 \\

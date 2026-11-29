@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:11:31 (PST)
+Last modified: 2026-11-29 02:31:25 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -18,11 +18,11 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Upper triangular matrix)** A square matrix $\mathbf{U}$ is **upper triangular** [\[3\]](#ref-wikipedia_triangular_matrix) if every entry below the diagonal is $0$: $u_{ij} = 0$ whenever $i > j$.
+> **Definition 1 (Upper triangular matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{U}$ is **upper triangular** [\[3\]](#ref-wikipedia_triangular_matrix) if every entry below the diagonal is $0$: $u_{ij} = 0$ whenever $i > j$.
 
 > **NOTE:**
 >
-> **Definition 2 (Lower triangular matrix)** A square matrix $\mathbf{L}$ is **lower triangular** if every entry above the diagonal is $0$: $\ell_{ij} = 0$ whenever $i < j$.
+> **Definition 2 (Lower triangular matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{L}$ is **lower triangular** if every entry above the diagonal is $0$: $\ell_{ij} = 0$ whenever $i < j$.
 
 > **NOTE:**
 >

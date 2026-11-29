@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:11:31 (PST)
+Last modified: 2026-11-29 02:31:25 (PST)
 
 > **NOTE:**
 >
@@ -287,7 +287,7 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Hermitian matrix, self-adjoint matrix)** A square complex matrix $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **Hermitian** [\[3\]](#ref-wikipedia_hermitian_matrix) (or **self-adjoint**) if it equals its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
+> **Definition 5 (Hermitian matrix, self-adjoint matrix)** A [square](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) [complex matrix](#def-complex-matrix) $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **Hermitian** [\[3\]](#ref-wikipedia_hermitian_matrix) (or **self-adjoint**) if it equals its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
 >
 > $$\mathbf{A}^{\mathsf{H}} = \mathbf{A}.$$
 
@@ -326,13 +326,15 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Skew-Hermitian matrix, anti-Hermitian matrix)** A square complex matrix $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **skew-Hermitian** [\[4\]](#ref-wikipedia_skew_hermitian_matrix) (or **anti-Hermitian**) if it equals the negative of its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
+> **Definition 6 (Skew-Hermitian matrix, anti-Hermitian matrix)** A [square](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) [complex matrix](#def-complex-matrix) $\mathbf{A} \in \mathbb{C}^{n \times n}$ is **skew-Hermitian** [\[4\]](#ref-wikipedia_skew_hermitian_matrix) (or **anti-Hermitian**) if it equals the negative of its conjugate transpose ([Definition 4](#def-conjugate-transpose)):
 >
 > $$\mathbf{A}^{\mathsf{H}} = -\mathbf{A}.$$
 
 > **NOTE:**
 >
-> *Remark 5* (The diagonal of a skew-Hermitian matrix). Every entry of a skew-Hermitian matrix satisfies $a_{jk} = -\overline{a_{kj}}$. In particular, its diagonal entries satisfy $a_{jj} = -\overline{a_{jj}}$, which means
+> *Remark 5* (The diagonal of a skew-Hermitian matrix).
+>
+> Every entry of a skew-Hermitian matrix satisfies $a_{jk} = -\overline{a_{kj}}$. In particular, its diagonal entries satisfy $a_{jj} = -\overline{a_{jj}}$, which means
 >
 > $$\begin{aligned}
 > a_{jj} + \overline{a_{jj}} &= 2\operatorname{Re}(a_{jj}) \\

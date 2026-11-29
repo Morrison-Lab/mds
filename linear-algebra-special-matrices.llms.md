@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:11:31 (PST)
+Last modified: 2026-11-29 02:31:25 (PST)
 
 # 1 Special Matrices
 
@@ -54,7 +54,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 3 (Symmetric matrix)** A square matrix $\mathbf{A}$ is **symmetric** [\[1\]](#ref-wikipedia_symmetric_matrix) if ${\mathbf{A}}^{\top} = \mathbf{A}$, i.e., $a_{ij} = a_{ji}$ for all $i$ and $j$.
+> **Definition 3 (Symmetric matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **symmetric** [\[1\]](#ref-wikipedia_symmetric_matrix) if ${\mathbf{A}}^{\top} = \mathbf{A}$, i.e., $a_{ij} = a_{ji}$ for all $i$ and $j$.
 
 > **NOTE:**
 >
@@ -74,7 +74,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 4 (Diagonal matrix)** A square matrix $\mathbf{D}$ is a **diagonal matrix** [\[2\]](#ref-wikipedia_diagonal_matrix) if all off-diagonal entries are zero: $d_{ij} = 0$ whenever $i \neq j$:
+> **Definition 4 (Diagonal matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{D}$ is a **diagonal matrix** [\[2\]](#ref-wikipedia_diagonal_matrix) if all off-diagonal entries are zero: $d_{ij} = 0$ whenever $i \neq j$:
 >
 > $$\mathbf{D} =
 > \begin{bmatrix}
@@ -98,7 +98,9 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 5 (Matrix inverse)** For a square $p \times p$ matrix $\mathbf{A}$, the **inverse** $\mathbf{A}^{-1}$ (if it exists) is the unique matrix satisfying:
+> **Definition 5 (Matrix inverse)**  
+>
+> For a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$, the **inverse** $\mathbf{A}^{-1}$ (if it exists) is the unique matrix satisfying:
 >
 > $$\begin{aligned}
 > \mathbf{A}\,\mathbf{A}^{-1}
@@ -108,7 +110,9 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 6 (Invertible matrix, non-singular matrix)** A $p \times p$ matrix $\mathbf{A}$ is **invertible** [\[3\]](#ref-wikipedia_invertible_matrix) (or **non-singular**) if some $p \times p$ matrix $\mathbf{B}$ satisfies
+> **Definition 6 (Invertible matrix, non-singular matrix)**  
+>
+> A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **invertible** [\[3\]](#ref-wikipedia_invertible_matrix) (or **non-singular**) if some $p \times p$ matrix $\mathbf{B}$ satisfies
 >
 > $$\begin{aligned}
 > \mathbf{A}\mathbf{B}
@@ -131,7 +135,9 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 3* (Invertible matrices and inverses). Let $\mathbf{A}$ be a $p \times p$ matrix, and suppose that two $p \times p$ matrices $\mathbf{B}$ and $\mathbf{C}$ satisfy
+> *Remark 3* (Invertible matrices and inverses).
+>
+> Let $\mathbf{A}$ be a $p \times p$ matrix, and suppose that two $p \times p$ matrices $\mathbf{B}$ and $\mathbf{C}$ satisfy
 >
 > $$\begin{aligned}
 > \mathbf{A}\mathbf{B} &= \mathbf{B}\mathbf{A} \\
@@ -371,7 +377,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 7 (Idempotent matrix)** A square matrix $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix) if
+> **Definition 7 (Idempotent matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix) if
 >
 > $$\mathbf{A}^2 = \mathbf{A}$$
 
@@ -406,7 +412,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 8 (Orthogonal projection matrix)** A square matrix $\mathbf{P}$ is an **orthogonal projection matrix** (also called an **orthogonal projector**) if it is both symmetric ([Definition 3](#def-symmetric-matrix)) and idempotent ([Definition 7](#def-idempotent-matrix)):
+> **Definition 8 (Orthogonal projection matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{P}$ is an **orthogonal projection matrix** (also called an **orthogonal projector**) if it is both symmetric ([Definition 3](#def-symmetric-matrix)) and idempotent ([Definition 7](#def-idempotent-matrix)):
 >
 > $${\mathbf{P}}^{\top} = \mathbf{P}
 > \qquad \text{and} \qquad
@@ -520,7 +526,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 10 (Orthogonal matrix)** A $p \times p$ matrix $\mathbf{Q}$ is **orthogonal** [\[5\]](#ref-wikipedia_orthogonal_matrix) if
+> **Definition 10 (Orthogonal matrix)** A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{Q}$ is **orthogonal** [\[5\]](#ref-wikipedia_orthogonal_matrix) if
 >
 > $$\underbrace{{\mathbf{Q}}^{\top}}_{p \times p}\,\underbrace{\mathbf{Q}}_{p \times p} = \mathbf{I}_p$$
 
@@ -882,7 +888,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 14 (Symmetric part of a square matrix)** The **symmetric part** of a $p \times p$ matrix $\mathbf{S}$ is
+> **Definition 14 (Symmetric part of a square matrix)** The **symmetric part** of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{S}$ is
 >
 > $$\frac{1}{2}\mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{}$$
 
@@ -962,7 +968,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 15 (Trace)** The **trace** [\[9\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ matrix $\mathbf{M}$ is the sum of its diagonal entries:
+> **Definition 15 (Trace)** The **trace** [\[9\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{M}$ is the sum of its diagonal entries:
 >
 > $$\operatorname{tr}(\mathbf{M}) \stackrel{\text{def}}{=}\sum_{i=1}^pM_{ii}$$
 

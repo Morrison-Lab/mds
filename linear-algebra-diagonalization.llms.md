@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:11:31 (PST)
+Last modified: 2026-11-29 02:31:25 (PST)
 
 # 1 Similarity and diagonalization
 
@@ -72,7 +72,7 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Eigenspace)** Let $\lambda$ be an eigenvalue of a $p \times p$ matrix $\mathbf{A}$ ([Definition 1 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#def-eigenvalue)). The **eigenspace** [\[2\]](#ref-wikipedia_eigenvalues_and_eigenvectors) of $\lambda$ is $\mathcal{E}_\lambda\stackrel{\text{def}}{=}\mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)$. It is a subspace of $\mathbb{R}^p$ ([Theorem 2 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-null-space-subspace)).
+> **Definition 1 (Eigenspace)** Let $\lambda$ be an [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$. The **eigenspace** [\[2\]](#ref-wikipedia_eigenvalues_and_eigenvectors) of $\lambda$ is $\mathcal{E}_\lambda\stackrel{\text{def}}{=}\mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)$. It is a subspace of $\mathbb{R}^p$ ([Theorem 2 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-null-space-subspace)).
 
 > **NOTE:**
 >
@@ -310,11 +310,13 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Similar matrices)** Two $p \times p$ matrices $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
+> **Definition 3 (Similar matrices)** Two $p \times p$ [square matrices](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ and $\mathbf{B}$ are **similar** [\[3\]](#ref-wikipedia_matrix_similarity) if $\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}$ for some invertible $p \times p$ matrix $\mathbf{P}$ ([Definition 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-invertible-matrix)).
 
 > **NOTE:**
 >
-> *Remark 1* (Similarity read both ways). If $\mathbf{P}$ is invertible, then $\mathbf{P}^{-1}$ is invertible with inverse $\mathbf{P}$:
+> *Remark 1* (Similarity read both ways).
+>
+> If $\mathbf{P}$ is invertible, then $\mathbf{P}^{-1}$ is invertible with inverse $\mathbf{P}$:
 >
 > $$\begin{aligned}
 > \mathbf{P}^{-1} \mathbf{P} &= \mathbf{P} \mathbf{P}^{-1} \\
@@ -496,7 +498,9 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Diagonalizable matrix)** A $p \times p$ matrix $\mathbf{A}$ is **diagonalizable** [\[4\]](#ref-wikipedia_diagonalizable_matrix) if $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ for some invertible $p \times p$ matrix $\mathbf{X}$ and diagonal $p \times p$ matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)); by [Remark 1](#rem-similar-both-ways), that is the same as $\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$, so a diagonalizable matrix is one similar to a diagonal matrix ([Definition 3](#def-similar)).
+> **Definition 4 (Diagonalizable matrix)**  
+>
+> A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **diagonalizable** [\[4\]](#ref-wikipedia_diagonalizable_matrix) if $\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}$ for some invertible $p \times p$ matrix $\mathbf{X}$ and diagonal $p \times p$ matrix $\mathbf{\Lambda}$ ([Definition 4 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#def-diagonal-matrix)); by [Remark 1](#rem-similar-both-ways), that is the same as $\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}$, so a diagonalizable matrix is one similar to a diagonal matrix ([Definition 3](#def-similar)).
 
 > **NOTE:**
 >

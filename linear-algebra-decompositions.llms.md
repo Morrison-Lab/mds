@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-11-29 01:11:31 (PST)
+Last modified: 2026-11-29 02:31:25 (PST)
 
 # 1 Matrix Decompositions
 
 > **NOTE:**
 >
-> **Definition 1 (Eigenvalue)** Let $\mathbf{A}$ be a $p \times p$ matrix. A real number $\lambda$ is an **eigenvalue** of $\mathbf{A}$ if some real vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of length $p$ satisfies
+> **Definition 1 (Eigenvalue)** Let $\mathbf{A}$ be a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix). A real number $\lambda$ is an **eigenvalue** of $\mathbf{A}$ if some real vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of length $p$ satisfies
 >
 > $$\underbrace{\mathbf{A}}_{p \times p}\,\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{p \times 1}
 > = \lambda\,\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{p \times 1}$$
@@ -261,7 +261,7 @@ Last modified: 2026-11-29 01:11:31 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Eigendecomposition, spectral decomposition)** Let $\mathbf{A}$ be a $p \times p$ symmetric matrix with real entries. An **eigendecomposition** [\[2\]](#ref-wikipedia_eigendecomposition_of_a_matrix), or **spectral decomposition**, of $\mathbf{A}$ is a factorization
+> **Definition 3 (Eigendecomposition, spectral decomposition)** Let $\mathbf{A}$ be a $p \times p$ [symmetric matrix](linear-algebra-special-matrices.llms.md#def-symmetric-matrix) with [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) entries. An **eigendecomposition** [\[2\]](#ref-wikipedia_eigendecomposition_of_a_matrix), or **spectral decomposition**, of $\mathbf{A}$ is a factorization
 >
 > $$\mathbf{A} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$$
 >

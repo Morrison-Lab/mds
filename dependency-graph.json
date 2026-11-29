@@ -2160,6 +2160,15 @@
    "external": false
   },
   {
+   "id": "mds/calculus-integration#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "Gamma function",
+   "external": false
+  },
+  {
    "id": "mds/calculus-integration#def-indefinite-integral",
    "site": "mds",
    "page": "calculus-integration",
@@ -3210,6 +3219,15 @@
    "div": "thm-det-product",
    "kind": "thm",
    "title": "Determinant of a product",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "site": "mds",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-scalar-multiple",
+   "kind": "thm",
+   "title": "Determinant of a scalar multiple: the determinant of $c\\matr{A}$ is $c^p$ times the determinant of $\\matr{A}$",
    "external": false
   },
   {
@@ -6939,6 +6957,15 @@
    "external": false
   },
   {
+   "id": "mds/vector-calculus-gradients#def-contour-plot",
+   "site": "mds",
+   "page": "vector-calculus-gradients",
+   "div": "def-contour-plot",
+   "kind": "def",
+   "title": "Contour plot",
+   "external": false
+  },
+  {
    "id": "mds/vector-calculus-gradients#def-direction",
    "site": "mds",
    "page": "vector-calculus-gradients",
@@ -7990,6 +8017,14 @@
    "mds/calculus-integration#def-continuous"
   ],
   [
+   "mds/calculus-integration#def-gamma-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-integration#def-gamma-function",
+   "mcs/functions#def-graph"
+  ],
+  [
    "mds/calculus-integration#def-indefinite-integral",
    "mds/calculus-integration#def-antiderivative"
   ],
@@ -8351,11 +8386,27 @@
   ],
   [
    "mds/linear-algebra-complex#def-hermitian-matrix",
+   "mds/linear-algebra-complex#def-complex-matrix"
+  ],
+  [
+   "mds/linear-algebra-complex#def-hermitian-matrix",
    "mds/linear-algebra-complex#def-conjugate-transpose"
+  ],
+  [
+   "mds/linear-algebra-complex#def-hermitian-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-complex#def-skew-hermitian-matrix",
+   "mds/linear-algebra-complex#def-complex-matrix"
   ],
   [
    "mds/linear-algebra-complex#def-skew-hermitian-matrix",
    "mds/linear-algebra-complex#def-conjugate-transpose"
+  ],
+  [
+   "mds/linear-algebra-complex#def-skew-hermitian-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-complex#thm-hermitian-adjoint-properties",
@@ -8372,6 +8423,18 @@
   [
    "mds/linear-algebra-complex#thm-zhz-sum-squares",
    "mds/linear-algebra-complex#def-conjugate-transpose"
+  ],
+  [
+   "mds/linear-algebra-decompositions#def-eigendecomposition",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/linear-algebra-decompositions#def-eigendecomposition",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-decompositions#def-eigenvalue",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-decompositions#def-eigenvector",
@@ -8498,6 +8561,14 @@
    "mds/linear-algebra-inner-products#def-induced-norm"
   ],
   [
+   "mds/linear-algebra-definite-matrices#def-positive-definite",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-positive-semidefinite",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
    "mds/linear-algebra-definite-matrices#def-well-conditioned",
    "mds/linear-algebra-definite-matrices#def-ill-conditioned"
   ],
@@ -8554,6 +8625,10 @@
    "mds/linear-algebra-determinants#thm-det-eigenvalues"
   ],
   [
+   "mds/linear-algebra-determinants#def-determinant",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
    "mds/linear-algebra-determinants#thm-det-diagonal",
    "mcs/proof-writing#def-proof-by-induction"
   ],
@@ -8570,6 +8645,34 @@
    "mds/linear-algebra-determinants#thm-det-product"
   ],
   [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-determinants#thm-det-diagonal"
+  ],
+  [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "mds/linear-algebra-determinants#thm-det-scalar-multiple",
+   "mds/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
    "mds/linear-algebra-diagonalization#cor-distinct-diagonalizable",
    "mds/linear-algebra-diagonalization#thm-diagonalizable"
   ],
@@ -8582,8 +8685,24 @@
    "mds/linear-algebra-diagonalization#def-similar"
   ],
   [
+   "mds/linear-algebra-diagonalization#def-diagonalizable",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-diagonalization#def-eigenspace",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/linear-algebra-diagonalization#def-eigenspace",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
    "mds/linear-algebra-diagonalization#def-geometric-multiplicity",
    "mds/linear-algebra-diagonalization#def-eigenspace"
+  ],
+  [
+   "mds/linear-algebra-diagonalization#def-similar",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-diagonalization#thm-diagonalizable",
@@ -9014,6 +9133,10 @@
    "mds/linear-algebra-inner-products#def-norm"
   ],
   [
+   "mds/linear-algebra-least-squares#def-lower-triangular-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
    "mds/linear-algebra-least-squares#def-lu",
    "mds/linear-algebra-least-squares#def-triangular-matrix"
   ],
@@ -9024,6 +9147,10 @@
   [
    "mds/linear-algebra-least-squares#def-normal-equations",
    "mds/linear-algebra-least-squares#def-least-squares"
+  ],
+  [
+   "mds/linear-algebra-least-squares#def-triangular-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-least-squares#def-unit-lower-triangular-matrix",
@@ -9678,8 +9805,24 @@
    "mds/linear-algebra-vectors#def-scalar"
   ],
   [
+   "mds/linear-algebra-special-matrices#def-diagonal-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
    "mds/linear-algebra-special-matrices#def-frobenius-norm",
    "mds/linear-algebra-special-matrices#def-matrix-inner-product"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-idempotent-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-invertible-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-matrix-inverse",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-special-matrices#def-oblique-projection",
@@ -9688,6 +9831,14 @@
   [
    "mds/linear-algebra-special-matrices#def-oblique-projection",
    "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-orthogonal-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-projection-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-special-matrices#def-projection-matrix",
@@ -9708,6 +9859,18 @@
   [
    "mds/linear-algebra-special-matrices#def-symmetric-bilinear-form",
    "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-symmetric-part",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-trace",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/linear-algebra-special-matrices#thm-inverse-product",
@@ -11244,6 +11407,18 @@
   [
    "mds/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
    "mds/vector-calculus-derivative-rules#def-row-vector-derivative"
+  ],
+  [
+   "mds/vector-calculus-gradients#def-contour-plot",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/vector-calculus-gradients#def-contour-plot",
+   "mds/algebra-exponentials#def-contour-line"
+  ],
+  [
+   "mds/vector-calculus-gradients#def-contour-plot",
+   "mds/vector-calculus-gradients#def-level-curve"
   ],
   [
    "mds/vector-calculus-gradients#def-level-curve",
