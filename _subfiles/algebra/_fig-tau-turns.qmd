@@ -14,45 +14,51 @@
 #|   tau/8, tau/6, tau/4, tau/2, 3 tau/4) and, below it, with pi
 #|   (pi/6, pi/4, pi/3, pi/2, pi, 3 pi/2).
 
-# fractions of a turn, and the angle each one is in radians
-turns <- data.frame(
-  fraction = c(1 / 12, 1 / 8, 1 / 6, 1 / 4, 1 / 2, 3 / 4),
-  tau_label = c("tau/12", "tau/8", "tau/6", "tau/4", "tau/2", "3*tau/4"),
-  pi_label = c("pi/6", "pi/4", "pi/3", "pi/2", "pi", "3*pi/2")
-)
-turns$angle <- 2 * pi * turns$fraction
-turns$x1 <- cos(turns$angle)
-turns$x2 <- sin(turns$angle)
+# fractions of a turn, and each angle written with tau and with pi
+fraction <- c(1 / 12, 1 / 8, 1 / 6, 1 / 4, 1 / 2, 3 / 4)
+tau_label <- c("tau/12", "tau/8", "tau/6", "tau/4", "tau/2", "3*tau/4")
+pi_label <- c("pi/6", "pi/4", "pi/3", "pi/2", "pi", "3*pi/2")
 
-# label positions, just outside the circle
-turns$lx1 <- 1.3 * turns$x1
-turns$lx2 <- 1.3 * turns$x2
+# each angle in radians, its point on the unit circle,
+# and label positions just outside the circle
+turns <- tibble::tibble(fraction, tau_label, pi_label) |>
+  dplyr::mutate(
+    angle = 2 * pi * fraction,
+    x1 = cos(angle),
+    x2 = sin(angle),
+    label_x1 = 1.3 * x1,
+    tau_label_x2 = 1.3 * x2 + 0.08,
+    pi_label_x2 = 1.3 * x2 - 0.08
+  )
 
 # points around the whole circle
-circle <- data.frame(t = seq(0, 2 * pi, length.out = 200))
-circle$x1 <- cos(circle$t)
-circle$x2 <- sin(circle$t)
+t <- seq(0, 2 * pi, length.out = 200)
+circle <- tibble::tibble(t) |>
+  dplyr::mutate(x1 = cos(t), x2 = sin(t))
 
-ggplot2::ggplot() +
-  ggplot2::geom_path(data = circle, ggplot2::aes(x1, x2)) +
+plot_limits <- c(-1.5, 1.5)
+
+circle |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_path() +
   ggplot2::geom_segment(
     data = turns,
     ggplot2::aes(x = 0, y = 0, xend = x1, yend = x2),
     colour = "grey50"
   ) +
-  ggplot2::geom_point(data = turns, ggplot2::aes(x1, x2)) +
+  ggplot2::geom_point(data = turns) +
   ggplot2::geom_text(
     data = turns,
-    ggplot2::aes(lx1, lx2 + 0.08, label = tau_label),
+    ggplot2::aes(x = label_x1, y = tau_label_x2, label = tau_label),
     parse = TRUE, colour = "firebrick"
   ) +
   ggplot2::geom_text(
     data = turns,
-    ggplot2::aes(lx1, lx2 - 0.08, label = pi_label),
+    ggplot2::aes(x = label_x1, y = pi_label_x2, label = pi_label),
     parse = TRUE, colour = "steelblue"
   ) +
-  ggplot2::coord_equal(xlim = c(-1.5, 1.5), ylim = c(-1.5, 1.5)) +
-  ggplot2::labs(x = "First coordinate, x1", y = "Second coordinate, x2") +
+  ggplot2::coord_equal(xlim = plot_limits, ylim = plot_limits) +
   ggplot2::theme_minimal()
 ```
 
