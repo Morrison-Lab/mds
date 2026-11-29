@@ -21,3 +21,7 @@ Calculus and a worked example from probability.
 ## Fundamental Theorem of Calculus
 
 {{< include mds/_subfiles/_calc_integrals_ftc.qmd >}}
+
+## Gamma function
+
+{{< include mds/_subfiles/calculus/_def-gamma-function.qmd >}}
