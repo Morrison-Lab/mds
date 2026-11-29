@@ -1,0 +1,90 @@
+:::{#exm-mahalanobis-special}
+#### Mahalanobis distance for diagonal matrices
+
+Let $\matr{\covmat}$ be a
+[diagonal matrix](linear-algebra-special-matrices.qmd#def-diagonal-matrix)
+with positive [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) $\varpar_1, \ldots, \varpar_p$.
+Its [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) $\inv{\matr{\covmat}}$
+is diagonal with diagonal entries $1/\varpar_1, \ldots, 1/\varpar_p$,
+because the [product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) of the two diagonal matrices is $\matr{I}_p$.
+The [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form) in @eq-mahalanobis
+then has no cross terms:
+
+$$
+\ba
+\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2
+&= \qform{\inv{\matr{\covmat}}}{(\vx - \vecf{\mean})}
+&& \text{(@eq-mahalanobis, squared)}
+\\
+&= \sumip \frac{1}{\varpar_i} (x_i - \mean_i)^2
+&& \text{(} \inv{\matr{\covmat}} \text{ is diagonal)}
+\\
+&= \sumip \frac{(x_i - \mean_i)^2}{\varpar_i}.
+&& \text{(write each term as one fraction)}
+\ea
+$$ {#eq-mahalanobis-diagonal}
+
+Two special cases follow.
+
+- If $\matr{\covmat} = \matr{I}_p$, every $\varpar_i = 1$,
+  so $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2 = \sumip (x_i - \mean_i)^2$.
+  The [Mahalanobis distance](#def-mahalanobis) is then the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) from $\vx$ to $\vecf{\mean}$.
+- If $\matr{\covmat} = \ss \matr{I}_p$ with $\sdpar > 0$, every $\varpar_i = \ss$,
+  so $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$ is the Euclidean distance divided by $\sdpar$.
+
+In general, @eq-mahalanobis-diagonal measures the difference in coordinate $i$ <!-- check-term-links: allow: verb, not the measure-theory term -->
+in units of $\sdpar_i = \sqrt{\varpar_i}$.
+In statistics, $\varpar_i$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of coordinate $i$,
+so each difference is measured in standard deviations.
+@fig-mahalanobis-diagonal draws the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) at Mahalanobis distance $1$ from $\vzero$
+for $\matr{\covmat} = \matr{I}_2$ and for a diagonal $\matr{\covmat}$ with $\varpar_1 = 4$ and $\varpar_2 = 1$.
+
+:::{#fig-mahalanobis-diagonal}
+
+```{r}
+#| label: mahalanobis-diagonal-plot
+#| fig-alt: >-
+#|   Two closed curves centered at the origin, drawn on equal axes.
+#|   A circle of radius 1 is the set of points at Mahalanobis distance 1
+#|   for the identity matrix. An ellipse with semi-axes 2 along the first
+#|   coordinate and 1 along the second is the set of points at Mahalanobis
+#|   distance 1 for the diagonal matrix with diagonal entries 4 and 1.
+#|   The ellipse's axes lie along the coordinate axes.
+#| fig-height: 3.5
+#| fig-width: 5.5
+angle <- seq(0, 2 * pi, length.out = 400)
+cos_angle <- cos(angle)
+sin_angle <- sin(angle)
+wide_cos <- 2 * cos_angle
+identity_curve <- tibble::tibble(
+  x1 = cos_angle,
+  x2 = sin_angle,
+  curve = "identity matrix"
+)
+diagonal_curve <- tibble::tibble(
+  x1 = wide_cos,
+  x2 = sin_angle,
+  curve = "diagonal entries 4 and 1"
+)
+curves <- dplyr::bind_rows(identity_curve, diagonal_curve) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
+
+curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2, colour = curve, linetype = curve) +
+  ggplot2::geom_path() +
+  ggplot2::coord_fixed() +
+  ggplot2::labs(colour = NULL, linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Points](linear-algebra-vectors.qmd#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ from $\vzero$
+for $\matr{\covmat} = \matr{I}_2$ (a [circle](linear-algebra-vectors.qmd#def-circle))
+and for the diagonal $\matr{\covmat}$ with [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) $4$ and $1$
+(an [ellipse](linear-algebra-vectors.qmd#def-ellipse) with its axes along the coordinate axes).
+:::
+
+:::
