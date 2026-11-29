@@ -10,7 +10,8 @@ is a [metric](#def-distance-metric) on $\reals$:
 - $\abs{x - z} = \abs{(x - y) + (y - z)} \le \abs{x - y} + \abs{y - z}$,
   by the triangle inequality for numbers [@wikipedia_triangle_inequality]. <!-- check-term-links: allow: the inequality for real numbers, cited, while the vector theorem mds links comes on a later page -->
 
-The squared difference, $e(x, y) = (x - y)^2$, meets the first two conditions but not the third.
+The squared difference, $e(x, y) = (x - y)^2$, meets the first two conditions
+but not the third.
 Take the [points](#def-real-coordinate-space) $0$, $1$ and $2$ of $\reals$:
 
 $$
@@ -29,7 +30,8 @@ e(0, 1) + e(1, 2) &= (0 - 1)^2 + (1 - 2)^2
 \ea
 $$ {#eq-squared-difference-not-metric}
 
-Since $4 > 2$, @eq-metric-triangle fails for $e$,
+Since $4 > 2$,
+@eq-metric-triangle fails for $e$,
 so $e$ is not a metric.
 @fig-squared-difference-not-metric draws the three points with both [functions'](https://morrison-lab.github.io/mcs/functions.html#def-function) values.
 
