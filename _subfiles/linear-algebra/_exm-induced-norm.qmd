@@ -24,7 +24,7 @@ which is the [length](#def-euclidean-norm) that @exm-euclidean-norm found.
 
 Every [inner product space](#def-inner-product-space) $(V, \iprod{\cdot}{\cdot})$
 has an induced norm,
-which has all four properties of a [norm](#def-norm).
+which satisfies all three axioms of a [norm](#def-norm).
 
 <!-- no-figure: the example computes one number, for the vector that @exm-euclidean-norm already uses -->
 

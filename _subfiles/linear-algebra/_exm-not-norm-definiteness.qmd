@@ -1,0 +1,12 @@
+:::{#exm-not-norm-definiteness}
+#### A function with positivity but not definiteness
+
+<!-- no-figure: the counterexample is a check at one vector, with nothing to plot -->
+
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \reals^2 \to \reals$ defined by $f(\vx) \eqdef \abs{x_1}$,
+the [absolute value](algebra-basics.qmd#def-absolute-value) of the first entry of $\vx$,
+has [positivity](#def-norm-positivity) but not [definiteness](#def-norm-definiteness):
+the vector $\vx = (0, 1)$ is not the [zero vector](linear-algebra-vectors.qmd#def-zero-vector),
+but $f(\vx) = \abs{0} = 0$.
+
+:::

@@ -41,11 +41,10 @@ Thus $\norm{\vx}_k \to M = \norm{\vx}_\infty$.
 
 **Part 3, finite $k$.**
 
-- *[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness).*
+- *Positivity and definiteness.*
   Each term $\abs{x_i}^k$ is at least $0$, so $\norm{\vx}_k \ge 0$.
   The sum $\sumip \abs{x_i}^k$ is $0$ exactly when every term is $0$, that is, when $\vx = \vzero$.
-- *[Absolute homogeneity](#def-norm-absolute-homogeneity).*
-  For a number $c$,
+- *Absolute homogeneity.* For a number $c$,
 
   $$
   \ba
@@ -60,7 +59,7 @@ Thus $\norm{\vx}_k \to M = \norm{\vx}_\infty$.
   && \text{(take the } 1/k \text{ power of each factor)}
   \ea
   $$
-- *[Triangle inequality](#def-norm-subadditivity).*
+- *Triangle inequality.*
   Let $\vy \in \reals^p$.
   If $\vx = \vzero$ or $\vy = \vzero$, both sides of $\norm{\vx + \vy}_k \le \norm{\vx}_k + \norm{\vy}_k$ are equal.
   Otherwise, let $a \eqdef \norm{\vx}_k > 0$, $b \eqdef \norm{\vy}_k > 0$,
