@@ -1,0 +1,34 @@
+# Temporary test of gha#1420's parallel-formats on a branch, with no deploy.
+# The merged site is left as the quarto-publish-site artifact so it can be
+# compared with the live gh-pages before publish.yml turns the input on.
+# Second run: after gha#2235, which keeps the website profile in the docx
+# and revealjs renders. Remove this file before merging.
+name: Quarto Publish (parallel test)
+
+on:
+  push:
+    branches: claude/project-thread-9dhbty
+
+jobs:
+  publish:
+    permissions:
+      contents: write
+    uses: Morrison-Lab/gha/.github/workflows/quarto-publish.yml@v3
+    with:
+      setup-r: true
+      r-packages: |
+        deps::.
+        any::knitr
+        any::reticulate
+        any::rmarkdown
+        any::tibble
+      tinytex: true
+      formats: 'html revealjs docx'
+      per-file-formats: pdf
+      parallel-formats: true
+      per-file-shards: 4
+      timezone: America/Los_Angeles
+      timeout-minutes: 180
+      freeze-cache: true
+      checkout-submodules: true
+      deploy: false
