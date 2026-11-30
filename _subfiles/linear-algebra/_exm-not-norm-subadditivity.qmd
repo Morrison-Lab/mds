@@ -1,0 +1,13 @@
+:::{#exm-not-norm-subadditivity}
+#### A function without subadditivity
+
+<!-- no-figure: the counterexample is a check at one pair of vectors, with nothing to plot -->
+
+The squared [Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm),
+the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \reals^2 \to \reals$ defined by $f(\vx) \eqdef \norm{\vx}^2$,
+does not have [subadditivity](#def-norm-subadditivity):
+at $\vx = \vy = (1, 0)$,
+$f(\vx + \vy) = \norm{(2, 0)}^2 = 4$,
+but $f(\vx) + f(\vy) = 1 + 1 = 2$.
+
+:::
