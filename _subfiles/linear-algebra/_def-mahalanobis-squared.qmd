@@ -16,7 +16,7 @@ $$ {#eq-mahalanobis-squared}
 
 The notation agrees with @eq-mahalanobis:
 the quadratic form is nonnegative by @lem-mahalanobis-nonneg,
-so it is the square of its own [square root](algebra-basics.qmd#def-square-root),
+so it is the [square](algebra-basics.qmd#def-square) of its own [square root](algebra-basics.qmd#def-square-root),
 the [Mahalanobis distance](#def-mahalanobis) $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$.
 
 :::
