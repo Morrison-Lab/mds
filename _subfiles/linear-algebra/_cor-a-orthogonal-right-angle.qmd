@@ -59,4 +59,6 @@ By the [corollary that a right angle means orthogonal](linear-algebra-inner-prod
 applied to the nonzero vectors $\matr{W}\vx$ and $\matr{W}\vy$,
 their dot product is zero exactly when their angle is $\pi/2$.
 
+<!-- no-figure: the proof is general; @exm-a-orthogonal-right-angle computes a case -->
+
 :::
