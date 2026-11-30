@@ -1,0 +1,62 @@
+:::{#exm-a-orthogonal-right-angle}
+#### A right angle after whitening, but not before
+
+Take $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\vx = (1, 0)$ and $\vy = (1, -2)$,
+which are $\matr{A}$-orthogonal by @exm-a-orthogonal.
+The matrix
+
+$$
+\matr{W} = \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}
+$$
+
+satisfies $\tp{\matr{W}}\matr{W} = \matr{A}$:
+
+$$
+\ba
+\tp{\matr{W}}\matr{W}
+&= \begin{bmatrix} \sqrt{2} & 0 \\ 1/\sqrt{2} & \sqrt{3/2} \end{bmatrix} \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}
+&& \text{(transpose } \matr{W} \text{)}
+\\
+&= \begin{bmatrix} 2 & 1 \\ 1 & 1/2 + 3/2 \end{bmatrix}
+&& \text{(multiply)}
+\\
+&= \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}.
+&& \text{(add)}
+\ea
+$$
+
+The transformed vectors are
+
+$$
+\ba
+\matr{W}\vx &= (\sqrt{2}, 0),
+\\
+\matr{W}\vy &= (\sqrt{2} - 2/\sqrt{2}, -2\sqrt{3/2})
+\\
+&= (0, -\sqrt{6}).
+\ea
+$$
+
+The vector $\matr{W}\vx$ lies on the first coordinate axis and $\matr{W}\vy$ on the second,
+so the angle between them is $\pi/2$, as @cor-a-orthogonal-right-angle says.
+The angle $\angpar$ between $\vx$ and $\vy$ themselves is not a right angle:
+
+$$
+\ba
+\cos\angpar
+&= \frac{\vx \cdot \vy}{\norm{\vx}\,\norm{\vy}}
+&& \text{([cosine similarity](linear-algebra-inner-products.qmd#def-cosine-similarity))}
+\\
+&= \frac{1}{1 \cd \sqrt{5}}
+&& \text{(@exm-a-orthogonal, and } \norm{\vy} = \sqrt{1 + 4} \text{)}
+\\
+&= \frac{1}{\sqrt{5}},
+&& \text{(multiply)}
+\ea
+$$
+
+so $\angpar = \arccos(1/\sqrt{5}) \approx 1.11$ radians, about $63$ degrees.
+
+<!-- no-figure: the example transforms two vectors and computes one angle -->
+
+:::

@@ -144,6 +144,10 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_rem-zero-vector-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_thm-inner-product-sign.qmd >}}
 
 {{< slidebreak >}}

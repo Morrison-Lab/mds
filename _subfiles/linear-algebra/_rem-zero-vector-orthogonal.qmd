@@ -1,0 +1,12 @@
+:::{#rem-zero-vector-orthogonal}
+#### The zero vector is orthogonal to every vector but has no angle
+
+Every entry of $\vzero$ is $0$, so $\vzero \cdot \vy = 0$ for every vector $\vy$ of the same length.
+So $\vzero$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to every vector, itself included.
+But @def-angle needs both vectors to be nonzero,
+so $\vzero$ has no angle with any vector,
+as the last case of @exm-angle shows.
+So @cor-right-angle-orthogonal needs its hypothesis that the vectors are nonzero:
+orthogonality alone does not give a right angle.
+
+:::
