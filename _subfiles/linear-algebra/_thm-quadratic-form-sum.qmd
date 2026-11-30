@@ -1,0 +1,45 @@
+:::{#thm-quadratic-form-sum}
+#### The quadratic form of a sum of vectors has a cross term
+
+If $\matr{S}$ is a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix)
+and $\vx, \vy \in \reals^p$,
+then the [quadratic form](#def-quadratic-form) of $\matr{S}$ at $\vx + \vy$ is
+
+$$
+\qform{\matr{S}}{(\vx + \vy)}
+= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \tp{\vx}\paren{\matr{S} + \tp{\matr{S}}}\vy.
+$$ {#eq-quadratic-form-sum}
+
+<!-- no-figure: the theorem is an algebraic identity between numbers -->
+
+:::
+
+::: proof
+
+The proof uses the [distributive law for matrix products](linear-algebra-matrix-multiplication.qmd#thm-matmul-distrib)
+and the fact that [a $1 \times 1$ product equals its own transpose](linear-algebra-matrix-multiplication.qmd#thm-scalar-transpose):
+
+$$
+\ba
+\qform{\matr{S}}{(\vx + \vy)}
+&= \paren{\tp{\vx} + \tp{\vy}}\matr{S}\paren{\vx + \vy}
+&& \text{(the transpose of a sum is the sum of the transposes)}
+\\
+&= \tp{\vx}\matr{S}\paren{\vx + \vy} + \tp{\vy}\matr{S}\paren{\vx + \vy}
+&& \text{(distribute on the left)}
+\\
+&= \qform{\matr{S}}{\vx} + \tp{\vx}\matr{S}\vy + \tp{\vy}\matr{S}\vx + \qform{\matr{S}}{\vy}
+&& \text{(distribute on the right)}
+\\
+&= \qform{\matr{S}}{\vx} + \tp{\vx}\matr{S}\vy + \tp{\vx}\tp{\matr{S}}\vy + \qform{\matr{S}}{\vy}
+&& \text{(a } 1 \times 1 \text{ product equals its own transpose)}
+\\
+&= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \tp{\vx}\matr{S}\vy + \tp{\vx}\tp{\matr{S}}\vy
+&& \text{(reorder the terms)}
+\\
+&= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \tp{\vx}\paren{\matr{S} + \tp{\matr{S}}}\vy.
+&& \text{(distribute in reverse)}
+\ea
+$$ {#eq-quadratic-form-sum-proof}
+
+:::
