@@ -9,7 +9,8 @@ Both operations act entry by entry,
 so each axiom of @def-vector-space reduces to the same rule
 for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
 applied to each entry.
-For example, axiom 7 holds because, for each entry $i$,
+For example, axiom 7 holds
+because, for each entry $i$,
 
 $$
 \ba

@@ -26,8 +26,12 @@ $$
 \ea
 $$ {#eq-not-vector-space-axiom-6}
 
-The other seven axioms hold,
-so a [vector space](#def-vector-space) needs all eight.
+The other seven axioms hold.
+Axioms 1 to 4 use ordinary vector addition.
+Axioms 5, 7 and 8 hold
+because both sides have first entry $a b x_1$, $a (x_1 + y_1)$ or $(a + b) x_1$, respectively,
+and second entry $0$.
+So a [vector space](#def-vector-space) needs all eight.
 
 <!-- no-figure: the example checks one algebraic axiom on one vector -->
 
