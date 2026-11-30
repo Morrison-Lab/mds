@@ -21,7 +21,7 @@ $$
 \ba
 \mahal_{\matr{\covmat}}(\vecf{\mean}, \vx)^2
 &= \qform{\matr{B}}{(\vecf{\mean} - \vx)}
-&& \text{(@eq-mahalanobis, squared)}
+&& \text{(@eq-mahalanobis-squared)}
 \\
 &= \tp{\paren{-(\vx - \vecf{\mean})}} \matr{B} \paren{-(\vx - \vecf{\mean})}
 && \text{(} \vecf{\mean} - \vx = -(\vx - \vecf{\mean}) \text{)}
@@ -33,7 +33,7 @@ $$
 && \text{(} (-1)^2 = 1 \text{)}
 \\
 &= \mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2.
-&& \text{(@eq-mahalanobis, squared)}
+&& \text{(@eq-mahalanobis-squared)}
 \ea
 $$ {#eq-mahalanobis-symmetric-proof}
 
