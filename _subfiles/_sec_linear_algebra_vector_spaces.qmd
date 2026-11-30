@@ -6,6 +6,10 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_exm-not-vector-space.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_exr-vector-space-matrices-practice.qmd >}}
 
 {{< slidebreak >}}

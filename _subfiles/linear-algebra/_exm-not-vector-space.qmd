@@ -1,0 +1,34 @@
+:::{#exm-not-vector-space}
+#### A scalar multiplication that breaks a vector space
+
+Take the [set $\reals^2$](linear-algebra-vectors.qmd#def-real-coordinate-space)
+with [vector addition](linear-algebra-vectors.qmd#def-vector-addition),
+but with a [scalar multiplication](#def-vector-space) that drops the second entry:
+
+$$
+a \odot \tp{(x_1, x_2)} \eqdef \tp{(a x_1, 0)}.
+$$ {#eq-not-vector-space-scalar-mult}
+
+This set with these two operations is not a [real vector space](#def-vector-space),
+because it fails axiom 6 of @def-vector-space:
+
+$$
+\ba
+1 \odot \tp{(0, 1)}
+&= \tp{(1 \cd 0, 0)}
+&& \text{(@eq-not-vector-space-scalar-mult)}
+\\
+&= \tp{(0, 0)}
+&& \text{(multiply)}
+\\
+&\neq \tp{(0, 1)}.
+&& \text{(the second entries differ)}
+\ea
+$$ {#eq-not-vector-space-axiom-6}
+
+The other seven axioms hold,
+so a [vector space](#def-vector-space) needs all eight.
+
+<!-- no-figure: the example checks one algebraic axiom on one vector -->
+
+:::

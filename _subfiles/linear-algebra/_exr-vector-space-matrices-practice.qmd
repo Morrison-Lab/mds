@@ -1,11 +1,26 @@
 :::{#exr-vector-space-matrices-practice}
 #### Testing whether matrices form a vector space
 
-Let $V$ be the set of all $2 \times 3$ matrices with real entries,
+Vectors in a [real vector space](#def-vector-space) need not be [columns of numbers](linear-algebra-vectors.qmd#def-column-vector),
+and later pages put [inner products](linear-algebra-inner-products.qmd#def-inner-product)
+and [norms](linear-algebra-inner-products.qmd#def-norm)
+on [spaces](#def-vector-space) of [matrices](linear-algebra-matrices.qmd#def-matrix).
+Let $V$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set)
+of all $2 \times 3$ matrices
+with [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) entries,
 with [matrix addition](linear-algebra-matrices.qmd#def-matrix-addition)
 and [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult).
 
-Is $V$ a [real vector space](#def-vector-space)?
-If so, what are the vectors $\vzero$ and $-\matr{A}$ of axioms 3 and 4 of @def-vector-space?
+::: {.callout-tip}
+#### Hint
+
+Compare the two operations with the operations on $\reals^p$
+in the [example showing that $\reals^p$ is a vector space](#exm-vector-space-reals),
+and find the [matrices](linear-algebra-matrices.qmd#def-matrix) that play the roles of $\vzero$ and $-\vx$
+in axioms 3 and 4 of @def-vector-space.
+
+:::
+
+Explain whether $V$ is a [real vector space](#def-vector-space).
 
 :::

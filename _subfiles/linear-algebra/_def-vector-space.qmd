@@ -1,21 +1,24 @@
 :::{#def-vector-space}
-#### Vector space (real vector space, linear space)
+#### Real vector space, vector space, linear space
 
 A **real vector space**
 [@wikipedia_vector_space]
-(also called a **vector space** over the real numbers, or a **linear space**)
+(also called a **vector space** over the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+or a **linear space**)
 is a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $V$
 of elements called vectors,
 together with two operations:
 
-* **addition**, which combines two vectors $\vx, \vy \in V$
+* addition, which combines two vectors $\vx, \vy \in V$
   into a vector $\vx + \vy \in V$;
-* **scalar multiplication**, which combines a [scalar](linear-algebra-vectors.qmd#def-scalar) $a \in \reals$
+* [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult),
+  which combines a [scalar](linear-algebra-vectors.qmd#def-scalar) $a \in \reals$
   and a vector $\vx \in V$
   into a vector $a \vx \in V$.
 
 The two operations must satisfy the following eight axioms
-for all vectors $\vx, \vy, \vz \in V$ and all scalars $a, b \in \reals$:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) vectors $\vx, \vy, \vz \in V$
+and all scalars $a, b \in \reals$:
 
 1. $\vx + \vy = \vy + \vx$;
 2. $(\vx + \vy) + \vz = \vx + (\vy + \vz)$;
