@@ -7,7 +7,8 @@ in the geometry of the [$\matr{A}$-inner product](#def-matrix-induced-inner-prod
 which is the Euclidean geometry of the whitened vectors $\matr{W}\vx$ and $\matr{W}\vy$.
 The [angle between](linear-algebra-inner-products.qmd#def-angle) $\vx$ and $\vy$ themselves need not be a right angle:
 in @exm-a-orthogonal-right-angle it is about $1.11$ [radians](algebra-trigonometry.qmd#def-radian).
-When $\matr{A}$ is the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix), the two geometries agree,
+When $\matr{A}$ is the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix),
+the two geometries agree,
 and $\matr{A}$-orthogonal means [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors). <!-- check-term-links: allow: means is a verb here, not a population mean -->
 
 <!-- no-figure: the remark compares two geometries that @exm-a-orthogonal-right-angle computes -->

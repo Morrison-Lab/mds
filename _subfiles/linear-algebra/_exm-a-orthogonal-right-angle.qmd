@@ -1,7 +1,8 @@
 :::{#exm-a-orthogonal-right-angle}
 #### A right angle after whitening, but not before
 
-Take $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\vx = (1, 0)$ and $\vy = (1, -2)$,
+Take $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$.
+Take $\vx = (1, 0)$ and $\vy = (1, -2)$,
 which are [$\matr{A}$-orthogonal](#def-a-orthogonal) by @exm-a-orthogonal.
 The matrix
 
@@ -37,8 +38,10 @@ $$
 \ea
 $$ {#eq-a-orthogonal-wx-wy}
 
-The vector $\matr{W}\vx$ lies on the first coordinate axis and $\matr{W}\vy$ on the second,
-so the [angle between](linear-algebra-inner-products.qmd#def-angle) them is $\pi/2$, as @cor-a-orthogonal-right-angle says.
+The vector $\matr{W}\vx$ lies on the first coordinate axis,
+and $\matr{W}\vy$ lies on the second,
+so the [angle between](linear-algebra-inner-products.qmd#def-angle) them is $\pi/2$,
+as @cor-a-orthogonal-right-angle says.
 The angle $\angpar$ between $\vx$ and $\vy$ themselves is not a right angle: <!-- check-term-links: allow: the angle between is linked on the line before -->
 
 
@@ -56,8 +59,9 @@ $$
 \ea
 $$ {#eq-a-orthogonal-euclidean-cos}
 
-so $\angpar = \arccos(1/\sqrt{5}) \approx 1.11$ [radians](algebra-trigonometry.qmd#def-radian),
-about $63$ degrees. <!-- check-term-links: allow: degrees of an angle, not the degree of a graph vertex -->
+so $\angpar = \arccos(1/\sqrt{5})$.
+This angle is about $1.11$ [radians](algebra-trigonometry.qmd#def-radian),
+or about $63$ degrees. <!-- check-term-links: allow: degrees of an angle, not the degree of a graph vertex -->
 
 <!-- no-figure: the example transforms two vectors and computes one angle -->
 

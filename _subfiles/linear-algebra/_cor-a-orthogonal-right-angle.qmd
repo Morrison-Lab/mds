@@ -11,7 +11,7 @@ exactly when the [angle between](linear-algebra-inner-products.qmd#def-angle) $\
 $$
 \bformf{\matr{A}}{\vx}{\vy} = 0
 \quad\Longleftrightarrow\quad
-\arccos\paren{\cossim(\matr{W}\vx, \matr{W}\vy)} = \frac{\pi}{2}.
+\arccos\paren{\cossimf{\matr{W}\vx}{\matr{W}\vy}} = \frac{\pi}{2}.
 $$ {#eq-a-orthogonal-right-angle}
 
 <!-- no-figure: the corollary is general; @exm-a-orthogonal-right-angle computes a case -->
@@ -20,7 +20,9 @@ $$ {#eq-a-orthogonal-right-angle}
 
 ::: proof
 
-Since $\vx \ne \vzero$, the transformed vector $\matr{W}\vx$ is nonzero, because
+Since $\vx \ne \vzero$,
+the transformed vector $\matr{W}\vx$ is nonzero,
+because
 
 $$
 \ba
@@ -51,7 +53,8 @@ $$
 \ea
 $$ {#eq-a-orthogonal-whitened-dot}
 
-So $\bformf{\matr{A}}{\vx}{\vy} = 0$ exactly when $(\matr{W}\vx) \cdot (\matr{W}\vy) = 0$.
+So $\bformf{\matr{A}}{\vx}{\vy} = 0$
+exactly when $(\matr{W}\vx) \cdot (\matr{W}\vy) = 0$.
 By the [corollary that a right angle means orthogonal](linear-algebra-inner-products.qmd#cor-right-angle-orthogonal),
 applied to the nonzero vectors $\matr{W}\vx$ and $\matr{W}\vy$,
 their dot product is zero exactly when their angle is $\pi/2$.

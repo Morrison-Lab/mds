@@ -1,7 +1,8 @@
 :::{#rem-zero-vector-orthogonal}
 #### The zero vector is orthogonal to every vector but has no angle
 
-Every entry of $\vzero$ is $0$, so $\vzero \cdot \vy = 0$ for every vector $\vy$ of the same length. <!-- check-term-links: allow: length here is the number of entries, not the Euclidean norm -->
+Every entry of $\vzero$ is $0$,
+so $\vzero \cdot \vy = 0$ for every vector $\vy$ of the same length. <!-- check-term-links: allow: length here is the number of entries, not the Euclidean norm -->
 So $\vzero$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to every vector, itself included.
 But @def-angle needs both vectors to be nonzero,
 so $\vzero$ has no [angle](#def-angle) with any vector,

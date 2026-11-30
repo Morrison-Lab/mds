@@ -31,11 +31,16 @@ so $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal).
 They are not [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors), since
 
 $$
-\begin{aligned}
-\vx \cdot \vy &= 1 \cd 1 + 0 \cd (-2) \\
-&= 1 \\
+\ba
+\vx \cdot \vy
+&= 1 \cd 1 + 0 \cd (-2)
+&& \text{(definition of the dot product)}
+\\
+&= 1
+&& \text{(multiply and add)}
+\\
 &\ne 0.
-\end{aligned}
+\ea
 $$ {#eq-a-orthogonal-example-dot}
 
 <!-- no-figure: the example computes one bilinear form and one dot product -->
