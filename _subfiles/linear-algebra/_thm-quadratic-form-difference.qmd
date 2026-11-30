@@ -1,5 +1,5 @@
 :::{#thm-quadratic-form-difference}
-#### A difference of quadratic forms of a symmetric matrix factors like a difference of squares
+#### A difference of symmetric quadratic forms is a bilinear form of the sum and the difference
 
 If $\matr{S}$ is a $p \times p$ [symmetric matrix](#def-symmetric-matrix)
 and $\vx, \vy \in \reals^p$,
