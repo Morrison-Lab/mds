@@ -1,5 +1,5 @@
 :::{#thm-quadratic-form-scaling}
-#### Scaling the vector scales a quadratic form by the square
+#### The quadratic form of a scaled vector is scaled by the square
 
 If $\matr{S}$ is a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix),
 $\vx \in \reals^p$ and $c$ is a number,
@@ -15,13 +15,13 @@ $$ {#eq-quadratic-form-scaling}
 
 ::: proof
 
-A number can be moved out of a matrix product:
+A number can be moved out of a [matrix product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult):
 
 $$
 \ba
 \qform{\matr{S}}{(c\,\vx)}
-&= \paren{c\,\tp{\vx}}\matr{S}\paren{c\,\vx}
-&& \text{(the transpose of } c\,\vx \text{ is } c\,\tp{\vx} \text{)}
+&= \bform{\matr{S}}{(c\,\vx)}{(c\,\vx)}
+&& \text{(@rem-quadratic-form-bilinear)}
 \\
 &= c \cd c\,\qform{\matr{S}}{\vx}
 && \text{(move both numbers out of the product)}

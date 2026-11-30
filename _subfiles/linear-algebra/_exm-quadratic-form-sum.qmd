@@ -3,7 +3,8 @@
 
 Take $\matr{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$,
 $\vx = (1, 0)$ and $\vy = (0, 1)$.
-The two quadratic forms on the right of @eq-quadratic-form-sum are the diagonal entries of $\matr{S}$:
+The two [quadratic forms](#def-quadratic-form) on the right of @eq-quadratic-form-sum
+are the [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) of $\matr{S}$:
 
 $$
 \ba
@@ -13,12 +14,13 @@ $$
 \ea
 $$ {#eq-quadratic-form-sum-example-terms}
 
-The cross term is the entry in row $1$ and column $2$ of $\matr{S} + \tp{\matr{S}}$:
+The cross term is the entry in [row](linear-algebra-matrices.qmd#def-matrix-row) $1$
+and [column](linear-algebra-matrices.qmd#def-matrix-column) $2$ of $\matr{S} + \tp{\matr{S}}$:
 
 $$
 \ba
-\tp{\vx}\paren{\matr{S} + \tp{\matr{S}}}\vy
-&= \tp{\vx}\begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix}\vy
+\bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}
+&= \bform{\begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix}}{\vx}{\vy}
 && \text{(add } \matr{S} \text{ and its transpose)}
 \\
 &= 2.
@@ -27,9 +29,9 @@ $$
 $$ {#eq-quadratic-form-sum-example-cross}
 
 So @thm-quadratic-form-sum gives $1 + 3 + 2 = 6$.
-Computing the left side directly agrees,
-since $\vx + \vy = (1, 1)$
-and the quadratic form at $(1, 1)$ is the sum of the entries of $\matr{S}$:
+Computing the left side directly agrees.
+Since $\vx + \vy = (1, 1)$,
+the quadratic form at $\vx + \vy$ is the [sum](algebra.qmd#def-summation) of the entries of $\matr{S}$:
 
 $$
 \ba

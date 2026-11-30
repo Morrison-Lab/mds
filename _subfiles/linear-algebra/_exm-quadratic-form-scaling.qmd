@@ -2,7 +2,7 @@
 #### Doubling the vector multiplies a quadratic form by four
 
 Take $\matr{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ and $\vx = (1, 1)$.
-Then $\qform{\matr{S}}{\vx} = 6$,
+Then the [quadratic form](#def-quadratic-form) $\qform{\matr{S}}{\vx}$ is $6$,
 by @eq-quadratic-form-sum-example-direct.
 Doubling the vector gives $2\,\vx = (2, 2)$,
 and each entry of $\matr{S}$ is multiplied by $2 \cd 2$:
