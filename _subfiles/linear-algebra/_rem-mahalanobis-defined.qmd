@@ -1,0 +1,15 @@
+:::{#rem-mahalanobis-defined}
+#### Why the Mahalanobis distance is defined
+
+By @lem-mahalanobis-nonneg,
+the [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form) in @eq-mahalanobis is nonnegative,
+so its [square root](algebra-basics.qmd#def-square-root) is defined.
+The [Mahalanobis distance](#def-mahalanobis) has the form of a [matrix-induced norm](#def-matrix-induced-norm),
+with $\inv{\matr{\covmat}}$ in the role of the [matrix](linear-algebra-matrices.qmd#def-matrix)
+and $\vx - \vecf{\mean}$ in the role of the vector.
+
+In statistics, $\vecf{\mean}$ is usually the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a random vector.
+$\matr{\covmat}$ is then that vector's [variance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x).
+The [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) uses the Mahalanobis distance that way.
+
+:::

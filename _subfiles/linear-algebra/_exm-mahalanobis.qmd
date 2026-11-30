@@ -1,0 +1,138 @@
+:::{#exm-mahalanobis}
+#### Two points at the same Euclidean distance and different Mahalanobis distances
+
+Take the [positive definite matrix](#def-positive-definite)
+$\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$,
+whose [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) @exm-pd-inverse computes as
+$\inv{\matr{\covmat}} = \frac{1}{3} \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$,
+and take the center $\vecf{\mean} = \vzero$.
+The [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vu = (1, 1)$ and $\vv = (1, -1)$
+are both at [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) $\sqrt{2}$ from $\vzero$.
+Their [Mahalanobis distances](#def-mahalanobis) from $\vzero$ with respect to $\matr{\covmat}$ differ:
+
+$$
+\ba
+\mahal_{\matr{\covmat}}(\vu, \vzero)^2
+&= \frac{1}{3} \begin{bmatrix} 1 & 1 \end{bmatrix}
+\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+\begin{bmatrix} 1 \\ 1 \end{bmatrix}
+&& \text{(@eq-mahalanobis, squared)}
+\\
+&= \frac{1}{3} \begin{bmatrix} 1 & 1 \end{bmatrix}
+\begin{bmatrix} 1 \\ 1 \end{bmatrix}
+&& \text{(@def-matvec-mult)}
+\\
+&= \frac{2}{3},
+&& \text{(multiply and add)}
+\\
+\mahal_{\matr{\covmat}}(\vv, \vzero)^2
+&= \frac{1}{3} \begin{bmatrix} 1 & -1 \end{bmatrix}
+\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+\begin{bmatrix} 1 \\ -1 \end{bmatrix}
+&& \text{(@eq-mahalanobis, squared)}
+\\
+&= \frac{1}{3} \begin{bmatrix} 1 & -1 \end{bmatrix}
+\begin{bmatrix} 3 \\ -3 \end{bmatrix}
+&& \text{(@def-matvec-mult)}
+\\
+&= 2.
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-mahalanobis-example}
+
+So $\mahal_{\matr{\covmat}}(\vu, \vzero) = \sqrt{2/3}$.
+Also $\mahal_{\matr{\covmat}}(\vv, \vzero) = \sqrt{2}$.
+$\vu$ is an [eigenvector](linear-algebra-decompositions.qmd#def-eigenvector) of $\matr{\covmat}$ for its larger [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue), $3$ (@exm-spectral).
+$\vu$ is closer to $\vzero$ in Mahalanobis distance than $\vv$ is.
+@fig-mahalanobis-contours draws the points at Mahalanobis distance $1$ and $\sqrt{2}$ from $\vzero$.
+It also draws the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ through both points.
+
+:::{#fig-mahalanobis-contours}
+
+```{r}
+#| label: mahalanobis-contours-plot
+#| fig-alt: >-
+#|   Two nested ovals centered at the origin, drawn on equal axes,
+#|   both tilted along the diagonal line where the two coordinates are equal.
+#|   The inner oval is the set of points at Mahalanobis distance 1 and the
+#|   outer oval the set at Mahalanobis distance square root of 2.
+#|   A dashed circle of radius square root of 2 is also centered at the origin.
+#|   The point (1, 1) lies on the circle and inside the inner oval.
+#|   The point (1, -1) lies on the circle and on the outer oval.
+#| fig-height: 4.5
+#| fig-width: 5
+covmat <- c(2, 1, 1, 2) |> matrix(nrow = 2)
+# chol() gives the upper triangular factor with covmat = t(upper) %*% upper.
+# If z runs over the unit circle, x = t(upper) %*% z runs over the points
+# whose Mahalanobis distance from 0 is 1.
+upper <- chol(covmat)
+top_left <- upper[1, 1] # nolint: base_subset_linter. upper is a matrix.
+top_right <- upper[1, 2] # nolint: base_subset_linter. upper is a matrix.
+bottom_right <- upper[2, 2] # nolint: base_subset_linter. upper is a matrix.
+angle <- seq(0, 2 * pi, length.out = 400)
+unit_contour <- tibble::tibble(angle) |>
+  dplyr::mutate(
+    unit_x1 = top_left * cos(angle),
+    unit_x2 = top_right * cos(angle) + bottom_right * sin(angle)
+  )
+inner <- unit_contour |>
+  dplyr::mutate(
+    x1 = unit_x1,
+    x2 = unit_x2,
+    curve = "Mahalanobis distance 1"
+  )
+outer <- unit_contour |>
+  dplyr::mutate(
+    x1 = sqrt(2) * unit_x1,
+    x2 = sqrt(2) * unit_x2,
+    curve = "Mahalanobis distance sqrt(2)"
+  )
+circle <- unit_contour |>
+  dplyr::mutate(
+    x1 = sqrt(2) * cos(angle),
+    x2 = sqrt(2) * sin(angle),
+    curve = "Euclidean distance sqrt(2)"
+  )
+curves <- dplyr::bind_rows(inner, outer, circle) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
+points <- tibble::tribble(
+  ~x1, ~x2, ~label,
+  1, 1, "u = (1, 1)",
+  1, -1, "v = (1, -1)"
+)
+linetypes <- c(
+  "Mahalanobis distance 1" = "solid",
+  "Mahalanobis distance sqrt(2)" = "solid",
+  "Euclidean distance sqrt(2)" = "dashed"
+)
+
+curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_path(
+    mapping = ggplot2::aes(colour = curve, linetype = curve)
+  ) +
+  ggplot2::geom_point(data = points, size = 3) +
+  ggplot2::geom_text(
+    data = points,
+    mapping = ggplot2::aes(label = label),
+    nudge_x = 0.6,
+    nudge_y = 0.15
+  ) +
+  ggplot2::scale_linetype_manual(values = linetypes) +
+  ggplot2::coord_fixed() +
+  ggplot2::labs(colour = NULL, linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
+```
+
+[Points](linear-algebra-vectors.qmd#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ and $\sqrt{2}$ from $\vzero$
+with respect to $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ (solid),
+and the [circle](linear-algebra-vectors.qmd#def-circle) of Euclidean radius $\sqrt{2}$ (dashed).
+The points $\vu$ and $\vv$ are both on the circle,
+but only $\vv$ is on the outer solid curve.
+:::
+
+:::
