@@ -31,7 +31,7 @@ G'(x) &= F'(-x) \\
 $$ {#eq-integral-even-function-antiderivative}
 
 where the last step uses @eq-even-function.
-So $G$ is also an antiderivative of $f$ on $[-a, 0]$.
+So $G$ is also an antiderivative of $f$ on $[-a, a]$.
 Applying @thm-ftc-part2 on $[-a, 0]$ once with $F$ and once with $G$ gives
 
 $$

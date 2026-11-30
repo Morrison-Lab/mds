@@ -44,6 +44,7 @@ I &= G(a) - G(-a) \\
 \ea
 $$ {#eq-integral-odd-function-negation}
 
-So $2I = 0$, and $I = 0$.
+So $2I = 0$,
+and $I = 0$.
 
 :::
