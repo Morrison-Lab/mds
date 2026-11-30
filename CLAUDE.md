@@ -78,8 +78,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
 - **A book with no DOI**: add its key to `exclude-keys` in `.github/workflows/check-bibliography-dois.yml` in the same PR as its `references.bib` entry and citations (mds#635).
   A separate exemption PR is flagged for a key no entry uses, and the entry's PR fails the check without it.
-- **Reference an id on another page with a page link**, `[text](algebra-polynomials.qmd#exm-even-function)`, not a bare `@exm-even-function`.
-  A cross-page `@id` does render ("Example 9 in Polynomials, ..."),
+- **Reference an id on another page with a page link**, `[text](page.qmd#exm-some-id)`, rather than a bare `@exm-some-id`, to avoid false unresolved-reference flags in review.
+  A cross-page `@id` is valid and does render (as "Example N in <page title>"),
   but the Claude PR reviewer does not render the site,
   so it flags one as unresolved,
   and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
