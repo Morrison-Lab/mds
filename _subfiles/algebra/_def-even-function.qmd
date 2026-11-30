@@ -1,0 +1,17 @@
+:::{#def-even-function}
+#### Even function
+
+Let $D \subseteq \reals$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$
+whenever it contains $x$.
+An **[even function](https://en.wiktionary.org/wiki/even_function)**
+[@wikipedia_even_odd_functions]
+is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \reals$
+that satisfies
+
+$$
+f(-x) = f(x)
+$$ {#eq-even-function}
+
+for every $x \in D$.
+
+:::

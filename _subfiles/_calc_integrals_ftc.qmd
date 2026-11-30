@@ -42,6 +42,22 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/integrals-ftc/_thm-integral-odd-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-integral-odd-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_thm-integral-even-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-integral-even-function.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/calculus-review/_exr-miller-int-trig-symmetry.qmd >}}
 
 {{< slidebreak >}}

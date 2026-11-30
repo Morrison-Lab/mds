@@ -143,6 +143,14 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/linear-algebra/_def-mahalanobis-squared.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-squared.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-special.qmd >}}
 
 {{< slidebreak >}}
@@ -178,6 +186,30 @@ reticulate::py_require("numpy")
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/linear-algebra/_thm-whitening-inner-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_def-a-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-a-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-not-a-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_cor-a-orthogonal-right-angle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_exm-a-orthogonal-right-angle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/linear-algebra/_rem-a-orthogonal-geometry.qmd >}}
 
 {{< slidebreak >}}
 
