@@ -78,6 +78,11 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
 - **A book with no DOI**: add its key to `exclude-keys` in `.github/workflows/check-bibliography-dois.yml` in the same PR as its `references.bib` entry and citations (mds#635).
   A separate exemption PR is flagged for a key no entry uses, and the entry's PR fails the check without it.
+- **Reference an id on another page with a page link**, `[text](algebra-polynomials.qmd#exm-even-function)`, not a bare `@exm-even-function`.
+  A cross-page `@id` does render ("Example 9 in Polynomials, ..."),
+  but the Claude PR reviewer does not render the site,
+  so it flags one as unresolved,
+  and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
 - **Previews skip the PDFs and Word files**: on a pull request, `tools/skip_pdf_in_previews.py` (a `pre-render` script) removes the `pdf` and `docx` formats
   unless the PR carries the label `preview:pdf` or `preview:docx`.
   The publish on `main` builds both.
