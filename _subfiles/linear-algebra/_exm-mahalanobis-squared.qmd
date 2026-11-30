@@ -1,0 +1,123 @@
+:::{#exm-mahalanobis-squared}
+#### The squared Mahalanobis distance is not a metric
+
+Take $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\vu = (1, 1)$ from @exm-mahalanobis,
+which found $\mahal_{\matr{\covmat}}(\vu, \vzero)^2 = 2/3$.
+The [squared Mahalanobis distance](#def-mahalanobis-squared) is zero only from a point to itself, by @lem-mahalanobis-nonneg,
+but it fails @eq-metric-triangle for the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vzero$, $\vu$ and $2 \vu = (2, 2)$:
+
+$$
+\ba
+\mahal_{\matr{\covmat}}(2 \vu, \vzero)^2
+&= \frac{1}{3} \begin{bmatrix} 2 & 2 \end{bmatrix}
+\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+\begin{bmatrix} 2 \\ 2 \end{bmatrix}
+&& \text{(@eq-mahalanobis-squared)}
+\\
+&= \frac{1}{3} \begin{bmatrix} 2 & 2 \end{bmatrix}
+\begin{bmatrix} 2 \\ 2 \end{bmatrix}
+&& \text{(@def-matvec-mult)}
+\\
+&= \frac{8}{3},
+&& \text{(multiply and add)}
+\\
+\mahal_{\matr{\covmat}}(2 \vu, \vu)^2
+&= \frac{1}{3} \begin{bmatrix} 1 & 1 \end{bmatrix}
+\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+\begin{bmatrix} 1 \\ 1 \end{bmatrix}
+&& \text{(@eq-mahalanobis-squared, } 2 \vu - \vu = \vu \text{)}
+\\
+&= \frac{2}{3}.
+&& \text{(as in @exm-mahalanobis)}
+\ea
+$$ {#eq-mahalanobis-squared-example}
+
+Going through $\vu$ gives
+$\mahal_{\matr{\covmat}}(2 \vu, \vu)^2 + \mahal_{\matr{\covmat}}(\vu, \vzero)^2 = 2/3 + 2/3 = 4/3$,
+which is less than the direct value $8/3$.
+So the squared Mahalanobis distance is not a [metric](linear-algebra-vectors.qmd#def-distance-metric).
+The [Mahalanobis distance](#def-mahalanobis) itself meets @eq-metric-triangle here with equality,
+since $\sqrt{8/3} = \sqrt{4 \cdot 2/3} = 2 \sqrt{2/3}$.
+@fig-mahalanobis-squared draws the three points and the squared distances between them.
+
+:::{#fig-mahalanobis-squared}
+
+```{r}
+#| label: mahalanobis-squared-plot
+#| fig-alt: >-
+#|   Three points on equal axes along the diagonal line where the two
+#|   coordinates are equal: the origin, u at (1, 1) and 2u at (2, 2).
+#|   Straight segments join the origin to u and u to 2u, and each is labeled
+#|   with its squared Mahalanobis distance, 0.67, for the matrix with diagonal
+#|   entries 2 and off-diagonal entries 1. A curve below the line joins the
+#|   origin to 2u and is labeled 2.67, which is more than 0.67 plus 0.67.
+#| fig-height: 4
+#| fig-width: 4
+sigma_entries <- c(2, 1, 1, 2)
+sigma <- matrix(sigma_entries, nrow = 2)
+sigma_inv <- solve(sigma)
+
+squared_points <- tibble::tribble(
+  ~x1, ~x2, ~label, ~label1, ~label2,
+  0, 0, "0 = (0, 0)", -0.2, 0.3,
+  1, 1, "u = (1, 1)", 0.55, 1.3,
+  2, 2, "2u = (2, 2)", 1.7, 2.3
+) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
+# one row per pair: 0 to u, u to 2u, and 0 to 2u
+squared_sides <- tibble::tribble(
+  ~start1, ~start2, ~end1, ~end2, ~mid1, ~mid2, ~path,
+  0, 0, 1, 1, 0.3, 0.7, "segment",
+  1, 1, 2, 2, 1.3, 1.7, "segment",
+  0, 0, 2, 2, 1.35, 0.65, "curve"
+)
+diffs <- squared_sides |>
+  dplyr::transmute(d1 = end1 - start1, d2 = end2 - start2) |>
+  as.matrix()
+quads <- rowSums((diffs %*% sigma_inv) * diffs)
+squared_sides <- squared_sides |>
+  dplyr::mutate(
+    squared = quads,
+    rounded = round(squared, 2),
+    length = format(rounded, nsmall = 2)
+  ) |>
+  labelled::set_variable_labels(
+    start1 = "first coordinate",
+    start2 = "second coordinate"
+  )
+straight <- squared_sides |> dplyr::filter(path == "segment")
+curved <- squared_sides |> dplyr::filter(path == "curve")
+
+squared_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_segment(
+    data = straight,
+    mapping = ggplot2::aes(x = start1, y = start2, xend = end1, yend = end2)
+  ) +
+  ggplot2::geom_curve(
+    data = curved,
+    mapping = ggplot2::aes(x = start1, y = start2, xend = end1, yend = end2),
+    curvature = 0.3
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_label(
+    mapping = ggplot2::aes(x = label1, y = label2, label = label)
+  ) +
+  ggplot2::geom_label(
+    data = squared_sides,
+    mapping = ggplot2::aes(x = mid1, y = mid2, label = length)
+  ) +
+  ggplot2::coord_fixed(clip = "off")
+```
+
+The [squared Mahalanobis distances](#def-mahalanobis-squared) between
+the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vzero$, $\vu$ and $2 \vu$ of @exm-mahalanobis-squared.
+The squared distance on the curved side, from $\vzero$ to $2 \vu$,
+is more than the [sum](algebra-sums.qmd#def-summation) of the squared distances on the two straight sides.
+:::
+
+:::
