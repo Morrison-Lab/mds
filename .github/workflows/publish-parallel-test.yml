@@ -1,7 +1,8 @@
 # Temporary test of gha#1420's parallel-formats on a branch, with no deploy.
 # The merged site is left as the quarto-publish-site artifact so it can be
 # compared with the live gh-pages before publish.yml turns the input on.
-# Remove this file before merging.
+# Second run: after gha#2235, which keeps the website profile in the docx
+# and revealjs renders. Remove this file before merging.
 name: Quarto Publish (parallel test)
 
 on:
