@@ -3,7 +3,8 @@
 
 Take $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\vu = (1, 1)$ from @exm-mahalanobis,
 which found $\mahal_{\matr{\covmat}}(\vu, \vzero)^2 = 2/3$.
-The [squared Mahalanobis distance](#def-mahalanobis-squared) is zero only from a [point](linear-algebra-vectors.qmd#def-real-coordinate-space) to itself, by @lem-mahalanobis-nonneg,
+The [squared Mahalanobis distance](#def-mahalanobis-squared) is zero only from a [point](linear-algebra-vectors.qmd#def-real-coordinate-space) to itself,
+by @lem-mahalanobis-nonneg,
 but it fails @eq-metric-triangle for the points $\vzero$, $\vu$ and $2 \vu = (2, 2)$:
 
 $$
