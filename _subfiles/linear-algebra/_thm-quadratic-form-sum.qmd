@@ -7,7 +7,7 @@ then the [quadratic form](#def-quadratic-form) of $\matr{S}$ at $\vx + \vy$ is
 
 $$
 \qform{\matr{S}}{(\vx + \vy)}
-= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}.
+= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}. % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
 $$ {#eq-quadratic-form-sum}
 
 <!-- no-figure: the theorem is an algebraic identity between numbers -->
@@ -29,13 +29,13 @@ $$
 && \text{(distribute on the right)}
 \\
 &= \qform{\matr{S}}{\vx} + \bform{\matr{S}}{\vx}{\vy} + \bform{\tp{\matr{S}}}{\vx}{\vy} + \qform{\matr{S}}{\vy}
-&& \text{(a } 1 \times 1 \text{ product equals its own transpose)}
+&& \text{(a } 1 \times 1 \text{ product equals its own transpose)} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
 \\
 &= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\matr{S}}{\vx}{\vy} + \bform{\tp{\matr{S}}}{\vx}{\vy}
-&& \text{(reorder the terms)}
+&& \text{(reorder the terms)} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
 \\
 &= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}.
-&& \text{(distribute in reverse)}
+&& \text{(distribute in reverse)} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
 \ea
 $$ {#eq-quadratic-form-sum-proof}
 

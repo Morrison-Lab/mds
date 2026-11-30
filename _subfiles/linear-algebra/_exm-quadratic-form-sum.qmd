@@ -15,12 +15,12 @@ $$
 $$ {#eq-quadratic-form-sum-example-terms}
 
 The cross term is the entry in [row](linear-algebra-matrices.qmd#def-matrix-row) $1$
-and [column](linear-algebra-matrices.qmd#def-matrix-column) $2$ of $\matr{S} + \tp{\matr{S}}$:
+and [column](linear-algebra-matrices.qmd#def-matrix-column) $2$ <!-- check-term-links: allow: "column 2 of" is a column index here, already linked as column --> of $\matr{S} + \tp{\matr{S}}$:
 
 $$
 \ba
-\bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}
-&= \bform{\begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix}}{\vx}{\vy}
+\bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&=\bform{\begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix}}{\vx}{\vy}
 && \text{(add } \matr{S} \text{ and its transpose)}
 \\
 &= 2.
