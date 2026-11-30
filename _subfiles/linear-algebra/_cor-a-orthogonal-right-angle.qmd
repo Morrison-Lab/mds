@@ -1,0 +1,64 @@
+:::{#cor-a-orthogonal-right-angle}
+#### $\matr{A}$-orthogonal vectors are at a right angle after whitening
+
+Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](#def-positive-definite),
+let $\matr{W}$ be a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) with $\matr{A} = \stprod{\matr{W}}$,
+and let $\vx, \vy \in \reals^p$ be nonzero.
+Then $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal)
+exactly when the [angle between](linear-algebra-inner-products.qmd#def-angle) $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle: <!-- check-term-links: allow: right angle is the value of the angle linked earlier on this line -->
+
+
+$$
+\bformf{\matr{A}}{\vx}{\vy} = 0
+\quad\Longleftrightarrow\quad
+\arccos\paren{\cossimf{\matr{W}\vx}{\matr{W}\vy}} = \frac{\pi}{2}.
+$$ {#eq-a-orthogonal-right-angle}
+
+<!-- no-figure: the corollary is general; @exm-a-orthogonal-right-angle computes a case -->
+
+:::
+
+::: proof
+
+Since $\vx \ne \vzero$,
+the transformed vector $\matr{W}\vx$ is nonzero,
+because
+
+$$
+\ba
+(\matr{W}\vx) \cdot (\matr{W}\vx)
+&= \iprod{\vx}{\vx}_{\matr{A}}
+&& \text{(@thm-whitening-inner-product)}
+\\
+&= \qform{\matr{A}}{\vx}
+&& \text{(@def-matrix-induced-inner-product)}
+\\
+&> 0.
+&& \text{(@def-positive-definite, since } \vx \ne \vzero \text{)}
+\ea
+$$ {#eq-a-orthogonal-wx-nonzero}
+
+The same steps show that $\matr{W}\vy$ is nonzero.
+The [bilinear form](linear-algebra-special-matrices.qmd#def-bilinear-form) of $\matr{A}$
+is a [dot product](linear-algebra-vectors.qmd#def-dot-product) of the transformed vectors:
+
+$$
+\ba
+\bformf{\matr{A}}{\vx}{\vy}
+&= \iprod{\vx}{\vy}_{\matr{A}}
+&& \text{(@def-matrix-induced-inner-product)}
+\\
+&= (\matr{W}\vx) \cdot (\matr{W}\vy).
+&& \text{(@thm-whitening-inner-product)}
+\ea
+$$ {#eq-a-orthogonal-whitened-dot}
+
+So $\bformf{\matr{A}}{\vx}{\vy} = 0$
+exactly when $(\matr{W}\vx) \cdot (\matr{W}\vy) = 0$.
+By the [corollary that a right angle means orthogonal](linear-algebra-inner-products.qmd#cor-right-angle-orthogonal),
+applied to the nonzero vectors $\matr{W}\vx$ and $\matr{W}\vy$,
+their dot product is zero exactly when their angle is $\pi/2$.
+
+<!-- no-figure: the proof is general; @exm-a-orthogonal-right-angle computes a case -->
+
+:::
