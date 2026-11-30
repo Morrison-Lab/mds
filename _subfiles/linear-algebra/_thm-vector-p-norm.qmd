@@ -1,5 +1,5 @@
 :::{#thm-vector-p-norm}
-#### The $\ell_1$, $\ell_2$ and infinity norms, and the norm properties
+#### The $\ell_1$, $\ell_2$ and infinity norms, and the norm axioms
 
 Let $\vx = (x_1, \ldots, x_p) \in \reals^p$.
 
