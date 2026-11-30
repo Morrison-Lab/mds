@@ -6,6 +6,6 @@ is a normed vector space:
 
 - [Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness) hold by part 1 of @thm-norm-properties.
 - [Absolute homogeneity](#def-norm-absolute-homogeneity) holds by part 2 of @thm-norm-properties.
-- [Subadditivity](#def-norm-subadditivity), the [triangle inequality](#def-norm-subadditivity), holds by @thm-triangle-inequality.
+- [Subadditivity (the triangle inequality)](#def-norm-subadditivity) holds by @thm-triangle-inequality.
 
 :::

@@ -15,7 +15,7 @@ is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $V$.
 ::: proof
 
 Let $\vx$, $\vy$ and $\vz$ be vectors in $V$.
-Each axiom of a [norm](#def-norm) gives one condition of a [metric](linear-algebra-vectors.qmd#def-distance-metric).
+The four properties of a [norm](#def-norm) give the three conditions of a [metric](linear-algebra-vectors.qmd#def-distance-metric).
 
 [Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness) give @eq-metric-zero:
 $\norm{\vx - \vy} = 0$ exactly when $\vx - \vy = \vzero$,
