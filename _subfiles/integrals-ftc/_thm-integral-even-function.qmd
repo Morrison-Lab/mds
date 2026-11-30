@@ -1,0 +1,58 @@
+:::{#thm-integral-even-function}
+#### The integral of an even function over a symmetric interval is twice its integral over the right half
+
+Let $a$ be a positive number,
+and let $f$ be an [even function](algebra-polynomials.qmd#def-even-function)
+that is [continuous on](#def-continuous-on-interval) $[-a, a]$.
+Then the [integral](#def-riemann-integral) of $f$ over $[-a, a]$ is twice its integral over $[0, a]$:
+
+$$
+\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
+$$ {#eq-integral-even-function}
+
+[@wikipedia_even_odd_functions]
+
+:::
+
+::: proof
+By @thm-ftc-part1,
+$f$ has an [antiderivative](#def-antiderivative) $F$ on $[-a, a]$:
+its [accumulation function](#def-accumulation-function) from $-a$.
+Let $G(x) = -F(-x)$ for $x \in [-a, a]$.
+By the [chain rule](calculus-derivatives.qmd#thm-chain-rule),
+with [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) $x \mapsto -x$,
+
+$$
+\ba
+G'(x) &= F'(-x) \\
+&= f(-x) \\
+&= f(x),
+\ea
+$$ {#eq-integral-even-function-antiderivative}
+
+where the last step uses @eq-even-function.
+So $G$ is also an antiderivative of $f$ on $[-a, 0]$.
+Applying @thm-ftc-part2 on $[-a, 0]$ once with $F$ and once with $G$ gives
+
+$$
+\ba
+F(0) - F(-a) &= G(0) - G(-a) \\
+&= -F(0) + F(a) \\
+&= F(a) - F(0).
+\ea
+$$ {#eq-integral-even-function-halves}
+
+Then, by @thm-ftc-part2 on $[-a, a]$ and on $[0, a]$,
+
+$$
+\ba
+\int_{-a}^{a} f(x)\,dx &= F(a) - F(-a) \\
+&= \paren{F(a) - F(0)} + \paren{F(0) - F(-a)} \\
+&= 2 \paren{F(a) - F(0)} \\
+&= 2 \int_{0}^{a} f(x)\,dx,
+\ea
+$$ {#eq-integral-even-function-proof}
+
+where the third line uses @eq-integral-even-function-halves.
+
+:::

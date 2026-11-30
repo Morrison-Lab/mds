@@ -1,0 +1,55 @@
+:::{#exm-even-function}
+#### The square function is even
+
+Let $f(x) = x^2$ for every $x \in \reals$.
+For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+
+$$
+\ba
+f(-x) &= (-x)^2 \\
+&= x^2 \\
+&= f(x),
+\ea
+$$ {#eq-exm-even-function-square}
+
+so $f$ is an [even function](#def-even-function).
+@fig-even-function-square shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$,
+a [parabola](#def-parabola).
+Each [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height,
+so reflecting the graph across the vertical axis leaves it unchanged.
+
+:::{#fig-even-function-square}
+
+```{r}
+#| label: even-function-square-plot
+#| fig-alt: >-
+#|   The parabola y equals x squared for x from -2 to 2. Two filled dots mark
+#|   the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal
+#|   segment that the vertical axis cuts in half. A dotted vertical line
+#|   marks the vertical axis, the mirror line of the graph.
+#| fig-height: 3.5
+#| fig-width: 4.5
+x_values <- seq(-2, 2, length.out = 401)
+square_values <- x_values^2
+curve <- tibble::tibble(x = x_values, y = square_values)
+mirror_points <- tibble::tribble(
+  ~x, ~y,
+  -1.5, 2.25,
+  1.5, 2.25
+)
+
+curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dotted") +
+  ggplot2::geom_line() +
+  ggplot2::geom_line(data = mirror_points, linetype = "dashed") +
+  ggplot2::geom_point(data = mirror_points, size = 2.5)
+```
+
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$.
+The [points](linear-algebra-vectors.qmd#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$,
+so the vertical axis (dotted) is a mirror line of the graph.
+:::
+
+:::

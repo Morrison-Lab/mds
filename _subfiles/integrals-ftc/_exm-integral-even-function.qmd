@@ -1,0 +1,23 @@
+:::{#exm-integral-even-function}
+#### The integral of $x^2$ over $[-1, 1]$
+
+The [square](algebra-basics.qmd#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.qmd#def-even-function),
+as @exm-even-function shows,
+and is [continuous on](#def-continuous-on-interval) $[-1, 1]$,
+so @thm-integral-even-function gives
+
+$$
+\ba
+\int_{-1}^{1} x^2\,dx &= 2 \int_{0}^{1} x^2\,dx \\
+&= 2 \sb{\frac{x^3}{3}}_{0}^{1} \\
+&= 2 \cd \frac{1}{3} \\
+&= \frac{2}{3}.
+\ea
+$$ {#eq-exm-integral-even-function}
+
+@thm-ftc-part2 on the whole [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) gives the same value:
+$\sb{x^3 / 3}_{-1}^{1} = 1/3 - (-1/3) = 2/3$.
+
+<!-- no-figure: the even and odd examples on the polynomials page draw the symmetry -->
+
+:::
