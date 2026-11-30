@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 04:17:04 (PST)
+Last modified: 2026-11-29 16:28:25 (PST)
 
 The linear algebra notes are split across these pages:
 

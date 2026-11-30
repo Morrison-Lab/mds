@@ -3060,6 +3060,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-mahalanobis",
+   "kind": "def",
+   "title": "Mahalanobis distance",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-definite-matrices#def-matrix-condition-number",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -3123,6 +3132,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "lem-mahalanobis-nonneg",
+   "kind": "lem",
+   "title": "The quadratic form of the inverse of a positive definite matrix is nonnegative",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-definite-matrices#thm-condition-number-gram",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -3147,6 +3165,24 @@
    "div": "thm-gram-properties",
    "kind": "thm",
    "title": "Entries and symmetry of a Gram matrix",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-mahalanobis-eigen",
+   "kind": "thm",
+   "title": "The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-mahalanobis-symmetric",
+   "kind": "thm",
+   "title": "The Mahalanobis distance is symmetric",
    "external": false
   },
   {
@@ -8505,6 +8541,26 @@
    "mds/linear-algebra-matrix-multiplication#def-linear-system"
   ],
   [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
    "mds/linear-algebra-definite-matrices#def-matrix-condition-number",
    "mds/algebra-sums#def-ratio"
   ],
@@ -8581,6 +8637,22 @@
    "mds/linear-algebra-matrices#def-matrix"
   ],
   [
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
    "mds/linear-algebra-definite-matrices#thm-condition-number-gram",
    "mds/linear-algebra-decompositions#def-eigenvalue"
   ],
@@ -8607,6 +8679,50 @@
   [
    "mds/linear-algebra-definite-matrices#thm-gram-properties",
    "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/linear-algebra-decompositions#def-eigendecomposition"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
+   "mds/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/linear-algebra-definite-matrices#thm-pd-inverse",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 04:17:04 (PST)
+Last modified: 2026-11-29 16:28:25 (PST)
 
 # 1 Definite Matrices
 
@@ -796,6 +796,411 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
+> **Lemma 1 (The quadratic form of the inverse of a positive definite matrix is nonnegative)** Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](#def-positive-definite), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ be vectors in $\mathbb{R}^p$. The [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) of the [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is nonnegative, and it is zero exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$:
+>
+> $${(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) \ge 0,
+> \quad \text{with equality} \iff \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}.
+> \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. The [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ exists and is [positive definite](#def-positive-definite), by [Theorem 4](#thm-pd-inverse). If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so the [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) is positive, by the definition of a [positive definite matrix](#def-positive-definite). If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, and the quadratic form is $0$.
+
+> **NOTE:**
+>
+> **Example 16 (The quadratic form for a 2 by 2 matrix is a sum of squares)** Take $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, whose [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) [Example 10](#exm-pd-inverse) computes as ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} = \frac{1}{3} \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$. Write $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = (a, b)$. The [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) is
+>
+> $$\begin{aligned}
+> {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
+> &= \frac{1}{3} \begin{bmatrix} a & b \end{bmatrix}
+> \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+> \begin{bmatrix} a \\ b \end{bmatrix}
+> && \text{(}\href{linear-algebra-special-matrices.qmd#def-quadratic-form}{\text{Definition~13 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> \\
+> &= \frac{1}{3} \begin{bmatrix} a & b \end{bmatrix}
+> \begin{bmatrix} 2a - b \\ -a + 2b \end{bmatrix}
+> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> \\
+> &= \frac{1}{3} \mathopen{}\left(2a^2 - 2ab + 2b^2\right)\mathclose{}
+> && \text{(multiply and add)}
+> \\
+> &= \frac{1}{3} \mathopen{}\left(a^2 + b^2 + (a - b)^2\right)\mathclose{}.
+> && \text{(} 2a^2 - 2ab + 2b^2 = a^2 + b^2 + (a^2 - 2ab + b^2) \text{)}
+> \end{aligned}
+> \tag{2}$$
+>
+> Each of the three [squares](algebra-basics.llms.md#def-square) is at least $0$, so the quadratic form is at least $0$, as [Lemma 1](#lem-mahalanobis-nonneg) says. It is $0$ only when $a = 0$ and $b = 0$, that is, when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$.
+
+> **NOTE:**
+>
+> **Definition 11 (Mahalanobis distance)** Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](#def-positive-definite). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ be vectors in [real coordinate space](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^p$. The **Mahalanobis distance** $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ with respect to $\mathbf{\Sigma}$ [\[5\]](#ref-wikipedia_mahalanobis_distance) is the [square root](algebra-basics.llms.md#def-square-root) of the [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) of the [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ at the difference $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$:
+>
+> $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) \stackrel{\text{def}}{=}\sqrt{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> *Remark 4* (Why the Mahalanobis distance is defined). By [Lemma 1](#lem-mahalanobis-nonneg), the [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) in [Equation 3](#eq-mahalanobis) is nonnegative, so its [square root](algebra-basics.llms.md#def-square-root) is defined. The [Mahalanobis distance](#def-mahalanobis) has the form of a [matrix-induced norm](#def-matrix-induced-norm), with ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ in the role of the [matrix](linear-algebra-matrices.llms.md#def-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ in the role of the vector.
+>
+> In statistics, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is usually the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a random vector. $\mathbf{\Sigma}$ is then that vector’s [variance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x). The [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) uses the Mahalanobis distance that way.
+
+> **NOTE:**
+>
+> **Example 17 (Two points at the same Euclidean distance and different Mahalanobis distances)** Take the [positive definite matrix](#def-positive-definite) $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, whose [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) [Example 10](#exm-pd-inverse) computes as ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} = \frac{1}{3} \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$, and take the center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (1, 1)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (1, -1)$ are both at [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) $\sqrt{2}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Their [Mahalanobis distances](#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ with respect to $\mathbf{\Sigma}$ differ:
+>
+> $$\begin{aligned}
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2
+> &= \frac{1}{3} \begin{bmatrix} 1 & 1 \end{bmatrix}
+> \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+> \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \\
+> &= \frac{1}{3} \begin{bmatrix} 1 & 1 \end{bmatrix}
+> \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> \\
+> &= \frac{2}{3},
+> && \text{(multiply and add)}
+> \\
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2
+> &= \frac{1}{3} \begin{bmatrix} 1 & -1 \end{bmatrix}
+> \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+> \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \\
+> &= \frac{1}{3} \begin{bmatrix} 1 & -1 \end{bmatrix}
+> \begin{bmatrix} 3 \\ -3 \end{bmatrix}
+> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> \\
+> &= 2.
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{4}$$
+>
+> So $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \sqrt{2/3}$. Also $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \sqrt{2}$. $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is an [eigenvector](linear-algebra-decompositions.llms.md#def-eigenvector) of $\mathbf{\Sigma}$ for its larger [eigenvalue](linear-algebra-decompositions.llms.md#def-eigenvalue), $3$ ([Example 4 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#exm-spectral)). $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is closer to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ in Mahalanobis distance than $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is. [Figure 2](#fig-mahalanobis-contours) draws the points at Mahalanobis distance $1$ and $\sqrt{2}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. It also draws the [circle](linear-algebra-vectors.llms.md#def-circle) of Euclidean radius $\sqrt{2}$ through both points.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > covmat <- c(2, 1, 1, 2) |> matrix(nrow = 2)
+> > # chol() gives the upper triangular factor with covmat = t(upper) %*% upper.
+> > # If z runs over the unit circle, x = t(upper) %*% z runs over the points
+> > # whose Mahalanobis distance from 0 is 1.
+> > upper <- chol(covmat)
+> > top_left <- upper[1, 1] # nolint: base_subset_linter. upper is a matrix.
+> > top_right <- upper[1, 2] # nolint: base_subset_linter. upper is a matrix.
+> > bottom_right <- upper[2, 2] # nolint: base_subset_linter. upper is a matrix.
+> > angle <- seq(0, 2 * pi, length.out = 400)
+> > unit_contour <- tibble::tibble(angle) |>
+> >   dplyr::mutate(
+> >     unit_x1 = top_left * cos(angle),
+> >     unit_x2 = top_right * cos(angle) + bottom_right * sin(angle)
+> >   )
+> > inner <- unit_contour |>
+> >   dplyr::mutate(
+> >     x1 = unit_x1,
+> >     x2 = unit_x2,
+> >     curve = "Mahalanobis distance 1"
+> >   )
+> > outer <- unit_contour |>
+> >   dplyr::mutate(
+> >     x1 = sqrt(2) * unit_x1,
+> >     x2 = sqrt(2) * unit_x2,
+> >     curve = "Mahalanobis distance sqrt(2)"
+> >   )
+> > circle <- unit_contour |>
+> >   dplyr::mutate(
+> >     x1 = sqrt(2) * cos(angle),
+> >     x2 = sqrt(2) * sin(angle),
+> >     curve = "Euclidean distance sqrt(2)"
+> >   )
+> > curves <- dplyr::bind_rows(inner, outer, circle) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "first coordinate",
+> >     x2 = "second coordinate"
+> >   )
+> > points <- tibble::tribble(
+> >   ~x1, ~x2, ~label,
+> >   1, 1, "u = (1, 1)",
+> >   1, -1, "v = (1, -1)"
+> > )
+> > linetypes <- c(
+> >   "Mahalanobis distance 1" = "solid",
+> >   "Mahalanobis distance sqrt(2)" = "solid",
+> >   "Euclidean distance sqrt(2)" = "dashed"
+> > )
+> >
+> > curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2) +
+> >   ggplot2::geom_path(
+> >     mapping = ggplot2::aes(colour = curve, linetype = curve)
+> >   ) +
+> >   ggplot2::geom_point(data = points, size = 3) +
+> >   ggplot2::geom_text(
+> >     data = points,
+> >     mapping = ggplot2::aes(label = label),
+> >     nudge_x = 0.6,
+> >     nudge_y = 0.15
+> >   ) +
+> >   ggplot2::scale_linetype_manual(values = linetypes) +
+> >   ggplot2::coord_fixed() +
+> >   ggplot2::labs(colour = NULL, linetype = NULL) +
+> >   ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
+> > ```
+> >
+> > [![Two nested ovals centered at the origin, drawn on equal axes, both tilted along the diagonal line where the two coordinates are equal. The inner oval is the set of points at Mahalanobis distance 1 and the outer oval the set at Mahalanobis distance square root of 2. A dashed circle of radius square root of 2 is also centered at the origin. The point (1, 1) lies on the circle and inside the inner oval. The point (1, -1) lies on the circle and on the outer oval.](linear-algebra-definite-matrices_files/figure-html/mahalanobis-contours-plot-1.png)](linear-algebra-definite-matrices_files/figure-html/mahalanobis-contours-plot-1.png "Figure 2: Points at Mahalanobis distance 1 and \sqrt{2} from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} with respect to \mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} (solid), and the circle of Euclidean radius \sqrt{2} (dashed). The points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} are both on the circle, but only \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} is on the outer solid curve.")
+> >
+> > Figure 2: [Points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ and $\sqrt{2}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ with respect to $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ (solid), and the [circle](linear-algebra-vectors.llms.md#def-circle) of Euclidean radius $\sqrt{2}$ (dashed). The points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ are both on the circle, but only $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is on the outer solid curve.
+
+> **NOTE:**
+>
+> **Example 18 (Mahalanobis distance for diagonal matrices)** Let $\mathbf{\Sigma}$ be a [diagonal matrix](linear-algebra-special-matrices.llms.md#def-diagonal-matrix) with positive [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) $\sigma^2_1, \ldots, \sigma^2_p$. Its [inverse](linear-algebra-special-matrices.llms.md#def-matrix-inverse) ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ is diagonal with diagonal entries $1/\sigma^2_1, \ldots, 1/\sigma^2_p$, because the [product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) of the two diagonal matrices is $\mathbf{I}_p$. The [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) in [Equation 3](#eq-mahalanobis) then has no cross terms:
+>
+> $$\begin{aligned}
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2
+> &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \\
+> &= \sum_{i=1}^p\frac{1}{\sigma^2_i} (x_i - \mu_i)^2
+> && \text{(} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} \text{ is diagonal)}
+> \\
+> &= \sum_{i=1}^p\frac{(x_i - \mu_i)^2}{\sigma^2_i}.
+> && \text{(write each term as one fraction)}
+> \end{aligned}
+> \tag{5}$$
+>
+> Two special cases follow.
+>
+> - If $\mathbf{\Sigma} = \mathbf{I}_p$, every $\sigma^2_i = 1$, so $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2 = \sum_{i=1}^p(x_i - \mu_i)^2$. The [Mahalanobis distance](#def-mahalanobis) is then the [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$.
+> - If $\mathbf{\Sigma} = \sigma^2\mathbf{I}_p$ with $\sigma> 0$, every $\sigma^2_i = \sigma^2$, so $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$ is the Euclidean distance divided by $\sigma$.
+>
+> In general, [Equation 5](#eq-mahalanobis-diagonal) measures the difference in coordinate $i$ in units of $\sigma_i = \sqrt{\sigma^2_i}$. In statistics, $\sigma^2_i$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of coordinate $i$, so each difference is measured in standard deviations. [Figure 3](#fig-mahalanobis-diagonal) draws the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at Mahalanobis distance $1$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ for $\mathbf{\Sigma} = \mathbf{I}_2$ and for a diagonal $\mathbf{\Sigma}$ with $\sigma^2_1 = 4$ and $\sigma^2_2 = 1$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > angle <- seq(0, 2 * pi, length.out = 400)
+> > cos_angle <- cos(angle)
+> > sin_angle <- sin(angle)
+> > wide_cos <- 2 * cos_angle
+> > identity_curve <- tibble::tibble(
+> >   x1 = cos_angle,
+> >   x2 = sin_angle,
+> >   curve = "identity matrix"
+> > )
+> > diagonal_curve <- tibble::tibble(
+> >   x1 = wide_cos,
+> >   x2 = sin_angle,
+> >   curve = "diagonal entries 4 and 1"
+> > )
+> > curves <- dplyr::bind_rows(identity_curve, diagonal_curve) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "first coordinate",
+> >     x2 = "second coordinate"
+> >   )
+> >
+> > curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2, colour = curve, linetype = curve) +
+> >   ggplot2::geom_path() +
+> >   ggplot2::coord_fixed() +
+> >   ggplot2::labs(colour = NULL, linetype = NULL) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two closed curves centered at the origin, drawn on equal axes. A circle of radius 1 is the set of points at Mahalanobis distance 1 for the identity matrix. An ellipse with semi-axes 2 along the first coordinate and 1 along the second is the set of points at Mahalanobis distance 1 for the diagonal matrix with diagonal entries 4 and 1. The ellipse's axes lie along the coordinate axes.](linear-algebra-definite-matrices_files/figure-html/mahalanobis-diagonal-plot-1.png)](linear-algebra-definite-matrices_files/figure-html/mahalanobis-diagonal-plot-1.png "Figure 3: Points at Mahalanobis distance 1 from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} for \mathbf{\Sigma} = \mathbf{I}_2 (a circle) and for the diagonal \mathbf{\Sigma} with diagonal entries 4 and 1 (an ellipse with its axes along the coordinate axes).")
+> >
+> > Figure 3: [Points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $1$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ for $\mathbf{\Sigma} = \mathbf{I}_2$ (a [circle](linear-algebra-vectors.llms.md#def-circle)) and for the diagonal $\mathbf{\Sigma}$ with [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) $4$ and $1$ (an [ellipse](linear-algebra-vectors.llms.md#def-ellipse) with its axes along the coordinate axes).
+
+> **NOTE:**
+>
+> **Theorem 6 (The Mahalanobis distance is symmetric)** Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](#def-positive-definite), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ be vectors in $\mathbb{R}^p$. The [Mahalanobis distance](#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ equals the Mahalanobis distance from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) = \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. Write $\mathbf{B} = {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$. Then:
+>
+> $$\begin{aligned}
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^2
+> &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{B} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \\
+> &= {\mathopen{}\left(-(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}}^{\top} \mathbf{B} \mathopen{}\left(-(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= -(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) \text{)}
+> \\
+> &= (-1)^2 \, {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{B} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
+> && \text{(move each scalar } -1 \text{ out of the product)}
+> \\
+> &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{B} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
+> && \text{(} (-1)^2 = 1 \text{)}
+> \\
+> &= \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2.
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Both [Mahalanobis distances](#def-mahalanobis) are nonnegative [square roots](algebra-basics.llms.md#def-square-root). Two nonnegative numbers are the same number when their [squares](algebra-basics.llms.md#def-square) agree. So the two Mahalanobis distances agree.
+
+> **NOTE:**
+>
+> **Example 19 (Swapping the two points of a Mahalanobis distance)** Take $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (1, 1)$ from [Example 17](#exm-mahalanobis). The [Mahalanobis distance](#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ uses the difference $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-1, -1)$:
+>
+> $$\begin{aligned}
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})^2
+> &= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
+> \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+> \begin{bmatrix} -1 \\ -1 \end{bmatrix}
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \\
+> &= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
+> \begin{bmatrix} -1 \\ -1 \end{bmatrix}
+> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> \\
+> &= \frac{2}{3}.
+> && \text{(multiply and add)}
+> \end{aligned}
+> \tag{8}$$
+>
+> That value equals $\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2$ from [Example 17](#exm-mahalanobis). [Theorem 6](#thm-mahalanobis-symmetric) says the two values agree.
+
+> **NOTE:**
+>
+> **Theorem 7 (The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates)** Let $\mathbf{\Sigma}$ be a $p \times p$ [positive definite matrix](#def-positive-definite) with [eigendecomposition](linear-algebra-decompositions.llms.md#def-eigendecomposition) $\mathbf{\Sigma} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}$, where $\mathbf{Q}$ has [columns](linear-algebra-matrices.llms.md#def-matrix-column) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_p$ and $\mathbf{\Lambda}$ has [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) $\lambda_1, \ldots, \lambda_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ be vectors in $\mathbb{R}^p$. The squared [Mahalanobis distance](#def-mahalanobis) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is the [sum](algebra-sums.llms.md#def-summation) over $i$ of the squared coordinate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$, divided by $\lambda_i$:
+>
+> $$\Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2
+> = \sum_{i=1}^p\frac{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}^2}{\lambda_i}.
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = {\mathbf{Q}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$, whose $i$th entry is $y_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$. By [Theorem 4](#thm-pd-inverse), ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} = \mathbf{Q}{\mathopen{}\left(\mathbf{\Lambda}\right)\mathclose{}}^{-1}{\mathbf{Q}}^{\top}$, with every $\lambda_i > 0$. So:
+>
+> $$\begin{aligned}
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})^2
+> &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} {\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
+> && \text{(}\href{#eq-mahalanobis}{\text{Equation~3}}\text{, squared)}
+> \\
+> &= {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top} \mathbf{Q}{\mathopen{}\left(\mathbf{\Lambda}\right)\mathclose{}}^{-1}{\mathbf{Q}}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})
+> && \text{(}\href{#thm-pd-inverse}{\text{Theorem~4}}\text{)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} {\mathopen{}\left(\mathbf{\Lambda}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})}^{\top}\mathbf{Q} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \text{)}
+> \\
+> &= \sum_{i=1}^p\frac{y_i^2}{\lambda_i}.
+> && \text{(} {\mathopen{}\left(\mathbf{\Lambda}\right)\mathclose{}}^{-1} \text{ is diagonal)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Remark 5* (The contours of the Mahalanobis distance are ellipses). In [Equation 9](#eq-mahalanobis-eigen), ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})$ is the coordinate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ along the [eigenvector](linear-algebra-decompositions.llms.md#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$. So the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at [Mahalanobis distance](#def-mahalanobis) $\delta$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is an [ellipse](linear-algebra-vectors.llms.md#def-ellipse) ($p = 2$) or an ellipsoid ($p > 2$) centered at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$, with its axes along the eigenvectors of $\mathbf{\Sigma}$ and half-length $\delta\sqrt{\lambda_i}$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i$. [Figure 2](#fig-mahalanobis-contours) draws these ellipses for one $\mathbf{\Sigma}$. For a [diagonal](linear-algebra-special-matrices.llms.md#def-diagonal-matrix) $\mathbf{\Sigma}$, the eigenvectors can be taken along the coordinate axes, and [Equation 9](#eq-mahalanobis-eigen) reduces to [Equation 5](#eq-mahalanobis-diagonal).
+
+> **NOTE:**
+>
+> **Example 20 (Elliptical contours of the Mahalanobis distance)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathbf{\Sigma} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ from [Example 17](#exm-mahalanobis). [Example 4 in Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md#exm-spectral) gives its [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $3$ and $1$, with [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \frac{1}{\sqrt{2}}(1, 1)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2 = \frac{1}{\sqrt{2}}(1, -1)$. Then ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1 + x_2)/\sqrt{2}$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1 - x_2)/\sqrt{2}$, so [Theorem 7](#thm-mahalanobis-eigen) gives
+>
+> $$\begin{aligned}
+> \Delta_{\mathbf{\Sigma}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})^2
+> &= \frac{\mathopen{}\left((x_1 + x_2)/\sqrt{2}\right)\mathclose{}^2}{3} + \frac{\mathopen{}\left((x_1 - x_2)/\sqrt{2}\right)\mathclose{}^2}{1}
+> && \text{(}\href{#eq-mahalanobis-eigen}{\text{Equation~9}}\text{)}
+> \\
+> &= \frac{(x_1 + x_2)^2}{6} + \frac{(x_1 - x_2)^2}{2}.
+> && \text{(square each numerator)}
+> \end{aligned}
+> \tag{11}$$
+>
+> The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\sqrt{3}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \sqrt{3/2}\,(1, 1)$ has $x_1 + x_2 = \sqrt{6}$ and $x_1 - x_2 = 0$, so its squared distance is $6/6 = 1$. The point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$ has $x_1 + x_2 = 0$ and $x_1 - x_2 = \sqrt{2}$, so its squared distance is $2/2 = 1$. Both points are on the inner curve of [Figure 2](#fig-mahalanobis-contours), an [ellipse](linear-algebra-vectors.llms.md#def-ellipse) with half-length $\sqrt{3}$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1$ and half-length $1$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$, as [Remark 5](#rem-mahalanobis-eigen-notes) says. [Figure 4](#fig-mahalanobis-eigen-3d) draws the distance as a surface over the plane.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mh3_entries <- c(2, 1, 1, 2)
+> > mh3_covmat <- matrix(mh3_entries, nrow = 2)
+> > mh3_inverse <- solve(mh3_covmat)
+> > mh3_x1 <- seq(-3.5, 3.5, length.out = 101)
+> > mh3_x2 <- seq(-3.5, 3.5, length.out = 101)
+> > mh3_grid <- tidyr::expand_grid(x1 = mh3_x1, x2 = mh3_x2)
+> > mh3_points <- as.matrix(mh3_grid)
+> > mh3_quad <- (mh3_points %*% mh3_inverse) * mh3_points
+> > mh3_sums <- rowSums(mh3_quad)
+> > mh3_dist <- sqrt(mh3_sums)
+> > mh3_n_x2 <- length(mh3_x2)
+> > mh3_z <- matrix(mh3_dist, nrow = mh3_n_x2)
+> >
+> > # The points of the example: sqrt(3) q1 and q2, each at distance 1.
+> > mh3_long <- sqrt(3 / 2)
+> > mh3_short <- 1 / sqrt(2)
+> > mh3_marks_x1 <- c(mh3_long, mh3_short)
+> > mh3_marks_x2 <- c(mh3_long, -mh3_short)
+> > mh3_marks_z <- c(1, 1)
+> > mh3_marks <- tibble::tibble(
+> >   x1 = mh3_marks_x1,
+> >   x2 = mh3_marks_x2,
+> >   z = mh3_marks_z
+> > )
+> > mh3_marker <- list(color = "black", size = 5)
+> > mh3_contours_z <- list(
+> >   show = TRUE,
+> >   start = 1,
+> >   end = 2,
+> >   size = 1,
+> >   color = "red"
+> > )
+> > mh3_contours <- list(z = mh3_contours_z)
+> > mh3_stops <- c(0, 1)
+> > mh3_cols <- c("#CCE0F0", "#0072B2")
+> > mh3_scale <- list(mh3_stops, mh3_cols)
+> > mh3_eye <- list(x = 1.6, y = -1.6, z = 0.9)
+> > mh3_camera <- list(eye = mh3_eye)
+> > mh3_xaxis <- list(title = "x1")
+> > mh3_yaxis <- list(title = "x2")
+> > mh3_zaxis <- list(title = "Mahalanobis distance")
+> > mh3_scene <- list(
+> >   xaxis = mh3_xaxis,
+> >   yaxis = mh3_yaxis,
+> >   zaxis = mh3_zaxis,
+> >   camera = mh3_camera
+> > )
+> > mh3_widget <- plotly::plot_ly() |>
+> >   plotly::add_surface(
+> >     x = mh3_x1,
+> >     y = mh3_x2,
+> >     z = mh3_z,
+> >     contours = mh3_contours,
+> >     colorscale = mh3_scale,
+> >     showscale = FALSE,
+> >     opacity = 0.8
+> >   ) |>
+> >   plotly::add_markers(
+> >     data = mh3_marks,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~z,
+> >     showlegend = FALSE,
+> >     marker = mh3_marker
+> >   ) |>
+> >   plotly::layout(scene = mh3_scene)
+> > htmltools::div(
+> >   role = "img",
+> >   `aria-label` = fig_alt_mahal_surf,
+> >   mh3_widget
+> > )
+> > ```
+> >
+> > Figure 4: The [Mahalanobis distance](#def-mahalanobis) is a surface over the plane, a cone whose horizontal slices are the [ellipses](linear-algebra-vectors.llms.md#def-ellipse) of [Figure 2](#fig-mahalanobis-contours). The red lines are the contours at $1$ and $2$, and the dots are the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\sqrt{3}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_2$ of [Example 20](#exm-mahalanobis-eigen) on the inner one.
+
+> **NOTE:**
+>
 > **Corollary 2 (A positive definite matrix is a transpose product)** Let $\mathbf{A}$ be a $p \times p$ symmetric positive definite matrix ([Definition 2](#def-positive-definite)). Then $\mathbf{A} = {\mathbf{W}}^{\top}\mathbf{W}$ for some invertible $p \times p$ matrix $\mathbf{W}$.
 
 > **NOTE:**
@@ -812,7 +1217,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> **Theorem 6 (A matrix-induced inner product is a dot product of transformed vectors)** Let $\mathbf{A}$ be a $p \times p$ symmetric positive definite matrix, and let $\mathbf{W}$ be any $p \times p$ matrix with $\mathbf{A} = {\mathbf{W}}^{\top}\mathbf{W}$. Then for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$, the $\mathbf{A}$-inner product ([Definition 9](#def-matrix-induced-inner-product)) satisfies
+> **Theorem 8 (A matrix-induced inner product is a dot product of transformed vectors)** Let $\mathbf{A}$ be a $p \times p$ symmetric positive definite matrix, and let $\mathbf{W}$ be any $p \times p$ matrix with $\mathbf{A} = {\mathbf{W}}^{\top}\mathbf{W}$. Then for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$, the $\mathbf{A}$-inner product ([Definition 9](#def-matrix-induced-inner-product)) satisfies
 >
 > $${\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathbf{A}} = (\mathbf{W}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot (\mathbf{W}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).$$
 
@@ -826,9 +1231,9 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> *Remark 4* (Inner product spaces in machine learning). In machine learning and statistics, choosing or learning an inner product space tailors geometric notions of distance, angle, and projection to the structure of the data:
+> *Remark 6* (Inner product spaces in machine learning). In machine learning and statistics, choosing or learning an inner product space tailors geometric notions of distance, angle, and projection to the structure of the data:
 >
-> 1.  **Mahalanobis metric and whitening**: Standard Euclidean distance treats all coordinate axes identically, ignoring feature correlations and variance differences. If data features have a symmetric positive definite covariance matrix $\mathbf{\Sigma}$ ([Definition 2](#def-positive-definite)), the precision matrix $\mathbf{A} = \mathbf{\Sigma}^{-1}$ ([Theorem 4](#thm-pd-inverse)) defines the Mahalanobis inner product ${\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathbf{\Sigma}^{-1}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{\Sigma}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. The induced distance $d_{\mathbf{\Sigma}^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \sqrt{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top}\mathbf{\Sigma}^{-1}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}$ measures statistical distance normalized by variance along each principal direction. Factoring $\mathbf{\Sigma}^{-1} = {\mathbf{W}}^{\top}\mathbf{W}$ (via Cholesky or spectral decomposition, [Corollary 2](#cor-pd-transpose-product)), this inner product is the Euclidean dot product of the whitened vectors $\mathbf{W}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathbf{W}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ ([Theorem 6](#thm-whitening-inner-product)).
+> 1.  **Mahalanobis metric and whitening**: Standard Euclidean distance treats all coordinate axes identically, ignoring feature correlations and variance differences. If data features have a symmetric positive definite covariance matrix $\mathbf{\Sigma}$ ([Definition 2](#def-positive-definite)), the precision matrix $\mathbf{A} = \mathbf{\Sigma}^{-1}$ ([Theorem 4](#thm-pd-inverse)) defines the Mahalanobis inner product ${\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}_{\mathbf{\Sigma}^{-1}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{\Sigma}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. The induced distance $d_{\mathbf{\Sigma}^{-1}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \sqrt{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top}\mathbf{\Sigma}^{-1}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}$ measures statistical distance normalized by variance along each principal direction. Factoring $\mathbf{\Sigma}^{-1} = {\mathbf{W}}^{\top}\mathbf{W}$ (via Cholesky or spectral decomposition, [Corollary 2](#cor-pd-transpose-product)), this inner product is the Euclidean dot product of the whitened vectors $\mathbf{W}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathbf{W}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ ([Theorem 8](#thm-whitening-inner-product)).
 >
 > 2.  **The kernel trick and reproducing kernel Hilbert spaces (RKHS)**: Algorithms such as support vector machines (SVMs), kernel ridge regression, and Gaussian processes depend on training vectors solely through pairwise inner products ${\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right\rangle\mathclose{}}$. By mapping data into a higher- or infinite-dimensional inner product space via a feature map $D: \mathbb{R}^p \to \mathcal{H}$, the kernel trick replaces the computation of $D(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$ with an evaluation of a positive definite kernel function: $$k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j) \stackrel{\text{def}}{=}{\mathopen{}\left\langle D(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i), D(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)\right\rangle\mathclose{}}_{\mathcal{H}}.$$ Mercer’s theorem guarantees that every symmetric positive definite kernel function implicitly defines a valid inner product space $\mathcal{H}$ (a reproducing kernel Hilbert space) without requiring explicit coordinate representations.
 >
@@ -848,6 +1253,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 - [Definition 8 (Elliptic paraboloid)](#def-elliptic-paraboloid)
 - [Definition 9 (Matrix-induced inner product (](#def-matrix-induced-inner-product)$\mathbf{A}$-inner product))
 - [Definition 10 (Matrix-induced norm,](#def-matrix-induced-norm) $\mathbf{A}$-norm)
+- [Definition 11 (Mahalanobis distance)](#def-mahalanobis)
 
 Back to top
 
@@ -868,3 +1274,7 @@ L. N. Trefethen and D. Bau III, *Numerical linear algebra*. SIAM, 1997. doi: [10
 \[4\]
 
 Wikipedia contributors, “Paraboloid — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Paraboloid>
+
+\[5\]
+
+Wikipedia contributors, “Mahalanobis distance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mahalanobis_distance>
