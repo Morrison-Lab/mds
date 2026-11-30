@@ -1,5 +1,5 @@
 :::{#rem-mahalanobis-defined}
-#### Why the Mahalanobis distance is defined
+#### The Mahalanobis distance is defined for every pair of vectors
 
 By @lem-mahalanobis-nonneg,
 the [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form) in @eq-mahalanobis is nonnegative,
