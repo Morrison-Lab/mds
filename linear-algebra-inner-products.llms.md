@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 21:24:29 (PST)
+Last modified: 2026-11-30 10:23:41 (PST)
 
 # 1 Inner products
 
@@ -1052,6 +1052,10 @@ Last modified: 2026-11-29 21:24:29 (PST)
 
 > **NOTE:**
 >
+> *Remark 5* (The zero vector is orthogonal to every vector but has no angle). Every entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is $0$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0$ for every vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of the same length. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every vector, itself included. But [Definition 13](#def-angle) needs both vectors to be nonzero, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ has no [angle](#def-angle) with any vector, as the last case of [Example 17](#exm-angle) shows. So [Corollary 2](#cor-right-angle-orthogonal) needs its hypothesis that the vectors are nonzero: orthogonality alone does not give a right angle.
+
+> **NOTE:**
+>
 > **Theorem 7 (The sign of the inner product)** For nonzero $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ with [angle](#def-angle) $\theta\in [0, \pi]$ between them,
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_2 \cos\theta,$$
@@ -1078,7 +1082,7 @@ Last modified: 2026-11-29 21:24:29 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (How the two angles relate). For nonzero vectors in the plane, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, the [angle between the vectors](#def-angle) is the [angle on the unit circle](algebra-trigonometry.llms.md#def-angle-unit-circle) between the points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}$. The [cosine similarity](#def-cosine-similarity) of the vectors is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of these points. Rotating the plane puts the first point at $(1, 0)$, with no change to the distance between the points along the circle or to their dot product. For the angle on the unit circle, $\theta$, the second point is then $(\cos\theta, \pm\sin\theta)$, so the dot product of the points is $\cos\theta$. Applying $\arccos$ to it returns $\theta$, which lies in $[0, \pi]$.
+> *Remark 6* (How the two angles relate). For nonzero vectors in the plane, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, the [angle between the vectors](#def-angle) is the [angle on the unit circle](algebra-trigonometry.llms.md#def-angle-unit-circle) between the points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}$. The [cosine similarity](#def-cosine-similarity) of the vectors is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of these points. Rotating the plane puts the first point at $(1, 0)$, with no change to the distance between the points along the circle or to their dot product. For the angle on the unit circle, $\theta$, the second point is then $(\cos\theta, \pm\sin\theta)$, so the dot product of the points is $\cos\theta$. Applying $\arccos$ to it returns $\theta$, which lies in $[0, \pi]$.
 
 > **NOTE:**
 >
