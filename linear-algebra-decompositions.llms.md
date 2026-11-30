@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 16:28:25 (PST)
+Last modified: 2026-11-29 17:34:12 (PST)
 
 # 1 Matrix Decompositions
 
@@ -283,7 +283,7 @@ Last modified: 2026-11-29 16:28:25 (PST)
 > && \text{(add)}
 > \end{aligned}$$
 >
-> Each has norm $\sqrt{1^2 + 1^2} = \sqrt{2}$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)), so dividing each by $\sqrt{2}$ gives two orthonormal eigenvectors ([Definition 28 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)). Put them in the columns of $\mathbf{Q}$, and the matching eigenvalues on the diagonal of $\mathbf{\Lambda}$:
+> Each has norm $\sqrt{1^2 + 1^2} = \sqrt{2}$ ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)), so dividing each by $\sqrt{2}$ gives two orthonormal eigenvectors ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)). Put them in the columns of $\mathbf{Q}$, and the matching eigenvalues on the diagonal of $\mathbf{\Lambda}$:
 >
 > $$\mathbf{Q} = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}
 > \qquad

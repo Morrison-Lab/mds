@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 16:28:25 (PST)
+Last modified: 2026-11-29 17:34:12 (PST)
 
 > **NOTE:**
 >
@@ -998,9 +998,111 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 25 (Euclidean distance)** The **Euclidean distance** [\[12\]](#ref-wikipedia_euclidean_distance) between two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$ is the [Euclidean norm](#def-euclidean-norm) of their difference:
+> **Definition 25 (Metric (distance function))**  
 >
-> $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{6}$$
+> Let $S$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set). A **metric** (or **distance function**) on $S$ [\[12\]](#ref-wikipedia_metric_space) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $d : S \times S \to \mathbb{R}$ from the [Cartesian product](https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product) of $S$ with itself to the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) that meets three conditions [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x$, $y$ and $z$ in $S$. The distance from a point to a different point is never zero, and the distance from a point to itself is zero:
+>
+> $$d(x, y) = 0 \iff x = y.
+> \tag{6}$$
+>
+> The distance from $x$ to $y$ is the distance from $y$ to $x$:
+>
+> $$d(x, y) = d(y, x).
+> \tag{7}$$
+>
+> The distance from $x$ to $z$ is at most the distance from $x$ to $y$ plus the distance from $y$ to $z$:
+>
+> $$d(x, z) \le d(x, y) + d(y, z).
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 21 (Absolute difference is a metric, and squared difference is not)** The [absolute value](algebra-basics.llms.md#def-absolute-value) of a difference, $d(x, y) = \mathopen{}\left|x - y\right|\mathclose{}$, is a [metric](#def-distance-metric) on $\mathbb{R}$:
+>
+> - $\mathopen{}\left|x - y\right|\mathclose{} = 0$ exactly when $x - y = 0$, that is, when $x = y$;
+> - $\mathopen{}\left|x - y\right|\mathclose{} = \mathopen{}\left|y - x\right|\mathclose{}$, since $y - x = -(x - y)$;
+> - $\mathopen{}\left|x - z\right|\mathclose{} = \mathopen{}\left|(x - y) + (y - z)\right|\mathclose{} \le \mathopen{}\left|x - y\right|\mathclose{} + \mathopen{}\left|y - z\right|\mathclose{}$, by the triangle inequality for numbers [\[13\]](#ref-wikipedia_triangle_inequality).
+>
+> The squared difference, $e(x, y) = (x - y)^2$, meets the first two conditions but not the third. Take the [points](#def-real-coordinate-space) $0$, $1$ and $2$ of $\mathbb{R}$:
+>
+> $$\begin{aligned}
+> e(0, 2) &= (0 - 2)^2
+> && \text{(definition of } e \text{)}
+> \\
+> &= 4,
+> && \text{(square } -2 \text{)}
+> \\
+> e(0, 1) + e(1, 2) &= (0 - 1)^2 + (1 - 2)^2
+> && \text{(definition of } e \text{)}
+> \\
+> &= 2.
+> && \text{(square and add)}
+> \end{aligned}
+> \tag{9}$$
+>
+> Since $4 > 2$, [Equation 8](#eq-metric-triangle) fails for $e$, so $e$ is not a metric. [Figure 2](#fig-squared-difference-not-metric) draws the three points with both [functions’](https://morrison-lab.github.io/mcs/functions.html#def-function) values.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > points <- tibble::tibble(x = 0:2, y = 0) |>
+> >   labelled::set_variable_labels(x = "point on the real line")
+> > pairs <- tibble::tribble(
+> >   ~from, ~to, ~side,
+> >   0, 1, "above",
+> >   1, 2, "above",
+> >   0, 2, "below"
+> > ) |>
+> >   dplyr::mutate(
+> >     absolute = abs(to - from),
+> >     squared = (to - from)^2,
+> >     label = paste0("|x - y| = ", absolute, ", (x - y)^2 = ", squared),
+> >     label_x = (from + to) / 2,
+> >     label_y = dplyr::if_else(side == "above", 0.75, -1.12)
+> >   ) |>
+> >   labelled::set_variable_labels(from = "point on the real line")
+> > above <- pairs |> dplyr::filter(side == "above")
+> > below <- pairs |> dplyr::filter(side == "below")
+> > vertical_room <- c(-1.2, 0.85)
+> >
+> > points |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = y) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+> >   ggplot2::geom_curve(
+> >     data = above,
+> >     mapping = ggplot2::aes(x = from, xend = to, y = 0, yend = 0),
+> >     curvature = -0.5
+> >   ) +
+> >   ggplot2::geom_curve(
+> >     data = below,
+> >     mapping = ggplot2::aes(x = from, xend = to, y = 0, yend = 0),
+> >     curvature = 0.4
+> >   ) +
+> >   ggplot2::geom_label(
+> >     data = pairs,
+> >     mapping = ggplot2::aes(x = label_x, y = label_y, label = label),
+> >     size = 3.2
+> >   ) +
+> >   # Ticks only at the three points; the vertical position carries no value.
+> >   ggplot2::scale_x_continuous(breaks = 0:2) + # check-unexplained-choices: allow
+> >   ggplot2::scale_y_continuous(NULL, NULL) +
+> >   ggplot2::coord_cartesian(ylim = vertical_room, clip = "off") +
+> >   ggplot2::labs(y = NULL)
+> > ```
+> >
+> > [![Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above.](linear-algebra-vectors_files/figure-html/squared-difference-not-metric-plot-1.png)](linear-algebra-vectors_files/figure-html/squared-difference-not-metric-plot-1.png "Figure 2: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric.")
+> >
+> > Figure 2: The absolute difference and the squared difference between each pair of the [points](#def-real-coordinate-space) $0$, $1$ and $2$. The squared difference from $0$ to $2$ is more than the [sum](algebra-sums.llms.md#def-summation) of the squared differences from $0$ to $1$ and from $1$ to $2$, so the squared difference is not a [metric](#def-distance-metric).
+
+> **NOTE:**
+>
+> **Definition 26 (Euclidean distance)** The **Euclidean distance** [\[14\]](#ref-wikipedia_euclidean_distance) between two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$ is the [Euclidean norm](#def-euclidean-norm) of their difference:
+>
+> $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} = \sqrt{\sum_{i=1}^p(x_i - y_i)^2} \tag{10}$$
 
 > **NOTE:**
 >
@@ -1011,7 +1113,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
 > \end{aligned}$$
 >
-> [\[13, p. 39\]](#ref-goodfellow2016deep).
+> [\[15, p. 39\]](#ref-goodfellow2016deep).
 >
 > For example, the distance from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ to $(3, 4)$ is $\mathopen{}\left\lVert(3, 4)\right\rVert\mathclose{} = 5$, as in [Example 18](#exm-euclidean-norm).
 
@@ -1027,16 +1129,16 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 >
 > > **TIP:**
 > >
-> > Use [Definition 25](#def-euclidean-distance) with $p = 3$.
+> > Use [Definition 26](#def-euclidean-distance) with $p = 3$.
 
 > **NOTE:**
 >
-> *Solution 20*. By [Definition 25](#def-euclidean-distance),
+> *Solution 20*. By [Definition 26](#def-euclidean-distance),
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 > &= \sqrt{(1 - 3)^2 + (0 - 1)^2 + (3 - 1)^2}
-> && \text{(}\href{#def-euclidean-distance}{\text{Definition~25}}\text{)}
+> && \text{(}\href{#def-euclidean-distance}{\text{Definition~26}}\text{)}
 > \\
 > &= \sqrt{4 + 1 + 4}
 > && \text{(subtract and square)}
@@ -1047,18 +1149,18 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Definition 26 (Circle)** For a [point](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ in the [real plane](#def-real-coordinate-space) $\mathbb{R}^2$ and a number $r > 0$, the **circle** [\[14\]](#ref-wikipedia_circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ and radius $r$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ at [Euclidean distance](#def-euclidean-distance) $r$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$:
+> **Definition 27 (Circle)** For a [point](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ in the [real plane](#def-real-coordinate-space) $\mathbb{R}^2$ and a number $r > 0$, the **circle** [\[16\]](#ref-wikipedia_circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ and radius $r$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ at [Euclidean distance](#def-euclidean-distance) $r$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$:
 >
 > $$\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{} = r\right\}\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 21 (Points on a circle)** Take the [circle](#def-circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)$ and radius $r = 5$. The [point](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)$ is on it:
+> **Example 22 (Points on a circle)** Take the [circle](#def-circle) with center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= (1, 2)$ and radius $r = 5$. The [point](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (4, 6)$ is on it:
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}
 > &= \sqrt{(4 - 1)^2 + (6 - 2)^2}
-> && \text{(}\href{#def-euclidean-distance}{\text{Definition~25}}\text{)}
+> && \text{(}\href{#def-euclidean-distance}{\text{Definition~26}}\text{)}
 > \\
 > &= \sqrt{9 + 16}
 > && \text{(subtract and square)}
@@ -1112,24 +1214,24 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them.](linear-algebra-vectors_files/figure-html/circle-example-plot-1.png)](linear-algebra-vectors_files/figure-html/circle-example-plot-1.png "Figure 2: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long.")
+> > [![A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them.](linear-algebra-vectors_files/figure-html/circle-example-plot-1.png)](linear-algebra-vectors_files/figure-html/circle-example-plot-1.png "Figure 3: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long.")
 > >
-> > Figure 2: The [circle](#def-circle) with center $(1, 2)$ and radius $5$. The dashed segment from the center to $(4, 6)$ is $5$ units long.
+> > Figure 3: The [circle](#def-circle) with center $(1, 2)$ and radius $5$. The dashed segment from the center to $(4, 6)$ is $5$ units long.
 
 > **NOTE:**
 >
-> **Definition 27 (Ellipse)** For two [points](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ in the [real plane](#def-real-coordinate-space) $\mathbb{R}^2$ and a number $s > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}$, the **ellipse** [\[15\]](#ref-wikipedia_ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ whose [Euclidean distances](#def-euclidean-distance) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ add up to $s$:
+> **Definition 28 (Ellipse)** For two [points](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ in the [real plane](#def-real-coordinate-space) $\mathbb{R}^2$ and a number $s > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}$, the **ellipse** [\[17\]](#ref-wikipedia_ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points in $\mathbb{R}^2$ whose [Euclidean distances](#def-euclidean-distance) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ and to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ add up to $s$:
 >
 > $$\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = s\right\}\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 22 (Points on an ellipse)** Take the [ellipse](#def-ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)$ and $s = 10$, which is larger than $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8$. The [point](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)$ is on it:
+> **Example 23 (Points on an ellipse)** Take the [ellipse](#def-ellipse) with foci $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= (-4, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= (4, 0)$ and $s = 10$, which is larger than $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} = 8$. The [point](#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 3)$ is on it:
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 > &= \sqrt{(0 + 4)^2 + 3^2} + \sqrt{(0 - 4)^2 + 3^2}
-> && \text{(}\href{#def-euclidean-distance}{\text{Definition~25}}\text{)}
+> && \text{(}\href{#def-euclidean-distance}{\text{Definition~26}}\text{)}
 > \\
 > &= \sqrt{25} + \sqrt{25}
 > && \text{(square and add)}
@@ -1189,13 +1291,13 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci.](linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png)](linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png "Figure 3: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long.")
+> > [![An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci.](linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png)](linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png "Figure 4: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long.")
 > >
-> > Figure 3: The [ellipse](#def-ellipse) with foci $(-4, 0)$ and $(4, 0)$ and $s = 10$. The two dashed segments from $(0, 3)$ to the foci are each $5$ units long.
+> > Figure 4: The [ellipse](#def-ellipse) with foci $(-4, 0)$ and $(4, 0)$ and $s = 10$. The two dashed segments from $(0, 3)$ to the foci are each $5$ units long.
 
 > **NOTE:**
 >
-> **Definition 28 (Orthonormal vectors)** A set of vectors $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}$ is **orthonormal** if the vectors are mutually orthogonal ([Definition 22](#def-orthogonal-vectors)) and each has norm $1$ ([Definition 23](#def-euclidean-norm)), that is, [unit length](#def-unit-vector):
+> **Definition 29 (Orthonormal vectors)** A set of vectors $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\}$ is **orthonormal** if the vectors are mutually orthogonal ([Definition 22](#def-orthogonal-vectors)) and each has norm $1$ ([Definition 23](#def-euclidean-norm)), that is, [unit length](#def-unit-vector):
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j =
 > \begin{cases}
@@ -1205,7 +1307,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 23 (Indicator vectors are orthonormal)** The indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 21](#def-indicator-vector)) form an orthonormal set. By [Theorem 3](#thm-indicator-selection), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ is entry $i$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$, which is $1$ if $i = j$ and $0$ if $i \neq j$. For $p = 2$:
+> **Example 24 (Indicator vectors are orthonormal)** The indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 21](#def-indicator-vector)) form an orthonormal set. By [Theorem 3](#thm-indicator-selection), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$ is entry $i$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j$, which is $1$ if $i = j$ and $0$ if $i \neq j$. For $p = 2$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 &= 1 \cdot 1 + 0 \cdot 0 \\
@@ -1226,7 +1328,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Example 24 (Two ways to fail to be orthonormal)**  
+> **Example 25 (Two ways to fail to be orthonormal)**  
 >
 > - $(1, 1)$ and $(1, -1)$ are orthogonal, since $1 \cdot 1 + 1 \cdot(-1) = 0$, but not orthonormal: $(1, 1) \cdot (1, 1) = 2 \ne 1$.
 >
@@ -1302,7 +1404,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **TIP:**
 >
-> Hutchinson’s [Linear Function Basics](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#linear_function_basics) (24 min) covers dot products and the Euclidean norm, and goes on to hyperplanes ([Definition 10 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)) and [level sets](vector-calculus-gradients.llms.md#def-level-set) [\[16\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Linear Function Basics](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#linear_function_basics) (24 min) covers dot products and the Euclidean norm, and goes on to hyperplanes ([Definition 10 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)) and [level sets](vector-calculus-gradients.llms.md#def-level-set) [\[18\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 # Definitions on this page
 
@@ -1330,10 +1432,11 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 - [Definition 22 (Orthogonal vectors)](#def-orthogonal-vectors)
 - [Definition 23 (Euclidean norm (length,](#def-euclidean-norm) $L_2$ norm))
 - [Definition 24 (Unit vector)](#def-unit-vector)
-- [Definition 25 (Euclidean distance)](#def-euclidean-distance)
-- [Definition 26 (Circle)](#def-circle)
-- [Definition 27 (Ellipse)](#def-ellipse)
-- [Definition 28 (Orthonormal vectors)](#def-orthonormal-vectors)
+- [Definition 25 (Metric (distance function))](#def-distance-metric)
+- [Definition 26 (Euclidean distance)](#def-euclidean-distance)
+- [Definition 27 (Circle)](#def-circle)
+- [Definition 28 (Ellipse)](#def-ellipse)
+- [Definition 29 (Orthonormal vectors)](#def-orthonormal-vectors)
 
 Back to top
 
@@ -1385,20 +1488,28 @@ Wikipedia contributors, “Unit vector — Wikipedia, the free encyclopedia.” 
 
 \[12\]
 
-Wikipedia contributors, “Euclidean distance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclidean_distance>
+Wikipedia contributors, “Metric space — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Metric_space>
 
 \[13\]
 
-I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+Wikipedia contributors, “Triangle inequality — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Triangle_inequality>
 
 \[14\]
 
-Wikipedia contributors, “Circle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Circle>
+Wikipedia contributors, “Euclidean distance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Euclidean_distance>
 
 \[15\]
 
-Wikipedia contributors, “Ellipse — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Ellipse>
+I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
 
 \[16\]
+
+Wikipedia contributors, “Circle — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Circle>
+
+\[17\]
+
+Wikipedia contributors, “Ellipse — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Ellipse>
+
+\[18\]
 
 B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>

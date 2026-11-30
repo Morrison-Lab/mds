@@ -3015,6 +3015,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "cor-mahalanobis-metric",
+   "kind": "cor",
+   "title": "The Mahalanobis distance is a metric",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-definite-matrices#cor-pd-transpose-product",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -3636,6 +3645,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "site": "mds",
+   "page": "linear-algebra-inner-products",
+   "div": "cor-euclidean-distance-metric",
+   "kind": "cor",
+   "title": "Euclidean distance is a metric",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-inner-products#cor-pearson-angle",
    "site": "mds",
    "page": "linear-algebra-inner-products",
@@ -3795,6 +3813,15 @@
    "div": "thm-inner-product-sign",
    "kind": "thm",
    "title": "The sign of the inner product",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-inner-products#thm-norm-metric",
+   "site": "mds",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-norm-metric",
+   "kind": "thm",
+   "title": "The distance induced by a norm is a metric",
    "external": false
   },
   {
@@ -5262,6 +5289,15 @@
    "div": "def-column-vector",
    "kind": "def",
    "title": "Column vector",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-vectors#def-distance-metric",
+   "site": "mds",
+   "page": "linear-algebra-vectors",
+   "div": "def-distance-metric",
+   "kind": "def",
+   "title": "Metric (distance function)",
    "external": false
   },
   {
@@ -8505,6 +8541,46 @@
    "mds/linear-algebra-decompositions#def-eigenvector"
   ],
   [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-definite-matrices#def-matrix-induced-norm"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-inner-products#def-induced-norm"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
+   "mds/linear-algebra-vectors#def-distance-metric"
+  ],
+  [
    "mds/linear-algebra-definite-matrices#cor-pd-transpose-product",
    "mds/linear-algebra-definite-matrices#def-positive-definite"
   ],
@@ -9077,6 +9153,30 @@
    "mds/linear-algebra-inner-products#def-inner-product-space"
   ],
   [
+   "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "mds/linear-algebra-inner-products#thm-norm-metric"
+  ],
+  [
+   "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "mds/linear-algebra-vectors#def-distance-metric"
+  ],
+  [
+   "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "mds/linear-algebra-vectors#def-euclidean-distance"
+  ],
+  [
+   "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
+   "mds/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
    "mds/linear-algebra-inner-products#cor-pearson-angle",
    "mds/linear-algebra-inner-products#def-angle"
   ],
@@ -9223,6 +9323,14 @@
   [
    "mds/linear-algebra-inner-products#thm-inner-product-sign",
    "mds/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-vectors#def-distance-metric"
   ],
   [
    "mds/linear-algebra-inner-products#thm-pearson-cosine-centered",
@@ -10103,6 +10211,26 @@
   [
    "mds/linear-algebra-vectors#def-column-vector",
    "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-distance-metric",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-distance-metric",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-distance-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-distance-metric",
+   "mcs/sets#def-cartesian-product"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-distance-metric",
+   "mcs/sets#def-set"
   ],
   [
    "mds/linear-algebra-vectors#def-ellipse",

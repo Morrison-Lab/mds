@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 16:28:25 (PST)
+Last modified: 2026-11-29 17:34:12 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -103,7 +103,7 @@ Last modified: 2026-11-29 16:28:25 (PST)
 >
 > $$\underbrace{\mathbf{A}}_{m \times n} = \underbrace{\mathbf{Q}}_{m \times n}\,\underbrace{\mathbf{R}}_{n \times n},$$
 >
-> where the columns of $\mathbf{Q}$ are orthonormal ([Definition 28 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)) and $\mathbf{R}$ is upper triangular ([Definition 1](#def-triangular-matrix)) with positive diagonal entries.
+> where the columns of $\mathbf{Q}$ are orthonormal ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)) and $\mathbf{R}$ is upper triangular ([Definition 1](#def-triangular-matrix)) with positive diagonal entries.
 
 > **NOTE:**
 >
