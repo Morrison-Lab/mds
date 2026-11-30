@@ -1,5 +1,5 @@
 :::{#exm-integral-odd-function}
-#### The integral of $x^3$ over $[-2, 2]$
+#### The integral of $x^3$ over ${\sb{-2, 2}}$
 
 The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.qmd#def-odd-function),
 as [the example on the polynomials page](algebra-polynomials.qmd#exm-odd-function) shows,
