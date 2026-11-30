@@ -1,8 +1,8 @@
 :::{#exm-integral-odd-function}
 #### The integral of $x^3$ over $[-2, 2]$
 
-The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.qmd#def-odd-function)
-as @exm-odd-function shows,
+The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.qmd#def-odd-function),
+as [the example on the polynomials page](algebra-polynomials.qmd#exm-odd-function) shows,
 and is [continuous on](#def-continuous-on-interval) $[-2, 2]$,
 so @thm-integral-odd-function gives $\int_{-2}^{2} x^3\,dx = 0$ without computing an [antiderivative](#def-antiderivative).
 @thm-ftc-part2 confirms the value,

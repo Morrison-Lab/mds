@@ -2,7 +2,7 @@
 #### The integral of $x^2$ over $[-1, 1]$
 
 The [square](algebra-basics.qmd#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.qmd#def-even-function),
-as @exm-even-function shows,
+as [the example on the polynomials page](algebra-polynomials.qmd#exm-even-function) shows,
 and is [continuous on](#def-continuous-on-interval) $[-1, 1]$,
 so @thm-integral-even-function gives
 
