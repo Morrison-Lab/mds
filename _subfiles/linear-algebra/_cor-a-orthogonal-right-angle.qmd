@@ -1,11 +1,12 @@
 :::{#cor-a-orthogonal-right-angle}
 #### $\matr{A}$-orthogonal vectors are at a right angle after whitening
 
-Let $\matr{A}$ be a $p \times p$ symmetric [positive definite matrix](#def-positive-definite),
+Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](#def-positive-definite),
 let $\matr{W}$ be a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) with $\matr{A} = \stprod{\matr{W}}$,
 and let $\vx, \vy \in \reals^p$ be nonzero.
 Then $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal)
-exactly when the [angle between](linear-algebra-inner-products.qmd#def-angle) $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle:
+exactly when the [angle between](linear-algebra-inner-products.qmd#def-angle) $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle: <!-- check-term-links: allow: right angle is the value of the angle linked earlier on this line -->
+
 
 $$
 \bformf{\matr{A}}{\vx}{\vy} = 0

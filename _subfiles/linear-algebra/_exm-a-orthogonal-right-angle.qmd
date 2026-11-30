@@ -39,7 +39,8 @@ $$ {#eq-a-orthogonal-wx-wy}
 
 The vector $\matr{W}\vx$ lies on the first coordinate axis and $\matr{W}\vy$ on the second,
 so the [angle between](linear-algebra-inner-products.qmd#def-angle) them is $\pi/2$, as @cor-a-orthogonal-right-angle says.
-The angle $\angpar$ between $\vx$ and $\vy$ themselves is not a right angle:
+The angle $\angpar$ between $\vx$ and $\vy$ themselves is not a right angle: <!-- check-term-links: allow: the angle between is linked on the line before -->
+
 
 $$
 \ba
