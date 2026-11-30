@@ -4,7 +4,10 @@
 The Euclidean space $\reals^p$ equipped with the Euclidean norm (@def-euclidean-norm)
 is a normed vector space:
 
-- Positivity and absolute homogeneity hold by @thm-norm-properties.
-- The triangle inequality holds by @thm-triangle-inequality.
+- [Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness) hold by part 1 of @thm-norm-properties.
+- [Absolute homogeneity](#def-norm-absolute-homogeneity) holds by part 2 of @thm-norm-properties.
+- [Subadditivity (the triangle inequality)](#def-norm-subadditivity) holds by @thm-triangle-inequality.
+
+<!-- no-figure: the example cites a result for each property and computes nothing to plot -->
 
 :::
