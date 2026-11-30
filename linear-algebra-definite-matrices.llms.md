@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 18:52:36 (PST)
+Last modified: 2026-11-29 21:24:29 (PST)
 
 # 1 Definite Matrices
 
@@ -840,7 +840,7 @@ See also [\[1\]](#ref-wikipedia_definite_matrix).
 
 > **NOTE:**
 >
-> *Remark 4* (Why the Mahalanobis distance is defined). By [Lemma 1](#lem-mahalanobis-nonneg), the [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) in [Equation 3](#eq-mahalanobis) is nonnegative, so its [square root](algebra-basics.llms.md#def-square-root) is defined. The [Mahalanobis distance](#def-mahalanobis) has the form of a [matrix-induced norm](#def-matrix-induced-norm), with ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ in the role of the [matrix](linear-algebra-matrices.llms.md#def-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ in the role of the vector.
+> *Remark 4* (The Mahalanobis distance is defined for every pair of vectors). By [Lemma 1](#lem-mahalanobis-nonneg), the [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) in [Equation 3](#eq-mahalanobis) is nonnegative, so its [square root](algebra-basics.llms.md#def-square-root) is defined. The [Mahalanobis distance](#def-mahalanobis) has the form of a [matrix-induced norm](#def-matrix-induced-norm), with ${\mathopen{}\left(\mathbf{\Sigma}\right)\mathclose{}}^{-1}$ in the role of the [matrix](linear-algebra-matrices.llms.md#def-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ in the role of the vector.
 >
 > In statistics, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ is usually the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a random vector. $\mathbf{\Sigma}$ is then that vector’s [variance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x). The [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) uses the Mahalanobis distance that way.
 
