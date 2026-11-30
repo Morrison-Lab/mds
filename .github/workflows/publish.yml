@@ -42,9 +42,14 @@ jobs:
       # and the build job took 114 minutes on 2026-11-02 (run 41549778937).
       # The next publish hit the 120-minute cap with 14 of 48 PDFs still to go
       # (run 41562044472: html 32, revealjs 30, docx 24 minutes, then PDFs at
-      # about 55 seconds a page), so the cap is 180 minutes. Splitting the
-      # formats into parallel jobs would cut the wall time instead
-      # (https://github.com/Morrison-Lab/gha/issues/1420).
+      # about 55 seconds a page), so the cap is 180 minutes.
+      # Render each format in its own job, and the PDFs in four shards,
+      # in parallel (https://github.com/Morrison-Lab/gha/issues/1420).
+      # A serial publish took 80 minutes on 2026-11-29 (run 46359357468);
+      # the parallel test took 33 (run 46367872673), with html the
+      # longest job at 32 minutes.
+      parallel-formats: true
+      per-file-shards: 4
       timeout-minutes: 180
       freeze-cache: true
       checkout-submodules: true
