@@ -1,0 +1,82 @@
+:::{#exm-euclidean-distance-metric}
+#### Checking the metric conditions at three points
+
+Take $\vx = (0, 0)$, $\vy = (1, 0)$ and $\vz = (1, 1)$ in $\reals^2$.
+The [Euclidean distances](linear-algebra-vectors.qmd#def-euclidean-distance) between them are
+
+$$
+\ba
+d(\vx, \vy) &= \norm{(-1, 0)} = 1,
+&& \text{(@eq-euclidean-distance)}
+\\
+d(\vy, \vz) &= \norm{(0, -1)} = 1,
+&& \text{(@eq-euclidean-distance)}
+\\
+d(\vx, \vz) &= \norm{(-1, -1)} = \sqrt{2}.
+&& \text{(@eq-euclidean-distance)}
+\ea
+$$ {#eq-euclidean-distance-metric-example}
+
+Swapping the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) changes the sign of each difference and not its [norm](linear-algebra-vectors.qmd#def-euclidean-norm),
+so $d(\vy, \vx) = 1$,
+as @cor-euclidean-distance-metric says.
+The [triangle inequality](#thm-triangle-inequality) holds strictly:
+$d(\vx, \vz) = \sqrt{2} \approx 1.41$,
+which is less than $d(\vx, \vy) + d(\vy, \vz) = 2$.
+Going from $\vx$ to $\vz$ through $\vy$ is longer than going straight.
+@fig-euclidean-distance-metric draws the three points and the [lengths](linear-algebra-vectors.qmd#def-euclidean-norm) of the three sides between them.
+
+:::{#fig-euclidean-distance-metric}
+
+```{r}
+#| label: euclidean-distance-metric-plot
+#| fig-alt: >-
+#|   A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and
+#|   z at (1, 1). The side from x to y and the side from y to z are labeled 1.
+#|   The diagonal side from x to z is labeled square root of 2, about 1.41,
+#|   which is shorter than the two other sides together.
+#| fig-height: 4
+#| fig-width: 4
+corners <- tibble::tribble(
+  ~x1, ~x2, ~label,
+  0, 0, "x = (0, 0)",
+  1, 0, "y = (1, 0)",
+  1, 1, "z = (1, 1)"
+) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
+sides <- tibble::tribble(
+  ~start1, ~start2, ~end1, ~end2, ~mid1, ~mid2, ~length,
+  0, 0, 1, 0, 0.5, -0.08, "1",
+  1, 0, 1, 1, 1.1, 0.5, "1",
+  0, 0, 1, 1, 0.4, 0.55, "sqrt(2) = 1.41"
+)
+
+corners |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_segment(
+    data = sides,
+    mapping = ggplot2::aes(x = start1, y = start2, xend = end1, yend = end2)
+  ) +
+  ggplot2::geom_label(
+    mapping = ggplot2::aes(label = label),
+    nudge_y = 0.14
+  ) +
+  ggplot2::geom_label(
+    data = sides,
+    mapping = ggplot2::aes(x = mid1, y = mid2, label = length)
+  ) +
+  ggplot2::coord_fixed(clip = "off")
+```
+
+The [Euclidean distances](linear-algebra-vectors.qmd#def-euclidean-distance)
+between the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$, $\vy$ and $\vz$ of @exm-euclidean-distance-metric.
+The straight side from $\vx$ to $\vz$ is shorter
+than the side from $\vx$ to $\vy$ and the side from $\vy$ to $\vz$ together.
+:::
+
+:::

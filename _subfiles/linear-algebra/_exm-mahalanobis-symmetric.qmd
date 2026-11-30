@@ -23,6 +23,8 @@ $$ {#eq-mahalanobis-symmetric-example}
 
 That value equals $\mahal_{\matr{\covmat}}(\vu, \vzero)^2$ from @exm-mahalanobis. <!-- check-term-links: allow: equality of two real numbers, not the matrix or complex-number equality the checker links -->
 @thm-mahalanobis-symmetric says the two values agree.
+So the Mahalanobis distance meets @eq-metric-symmetric,
+the symmetry condition in the definition of a [metric](linear-algebra-vectors.qmd#def-distance-metric). <!-- check-term-links: allow: the metric's own symmetry condition, linked through "metric", not inner-product symmetry -->
 
 <!-- no-figure: the example repeats one distance of @fig-mahalanobis-contours with the two points swapped -->
 

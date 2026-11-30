@@ -1,0 +1,47 @@
+:::{#cor-mahalanobis-metric}
+#### The Mahalanobis distance is a metric
+
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite).
+The [Mahalanobis distance](#def-mahalanobis) $\mahal_{\matr{\covmat}}$
+is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $\reals^p$.
+That is, [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) vectors $\vx$, $\vy$ and $\vz$ in $\reals^p$:
+
+$$
+\begin{gathered}
+\mahal_{\matr{\covmat}}(\vx, \vy) = 0 \iff \vx = \vy,
+\\
+\mahal_{\matr{\covmat}}(\vx, \vy) = \mahal_{\matr{\covmat}}(\vy, \vx),
+\\
+\mahal_{\matr{\covmat}}(\vx, \vz) \le \mahal_{\matr{\covmat}}(\vx, \vy) + \mahal_{\matr{\covmat}}(\vy, \vz).
+\end{gathered}
+$$ {#eq-mahalanobis-metric}
+
+:::
+
+::: proof
+
+By @thm-pd-inverse, $\inv{\matr{\covmat}}$ is [positive definite](#def-positive-definite),
+so it has a [matrix-induced norm](#def-matrix-induced-norm) $\norm{\cdot}_{\inv{\matr{\covmat}}}$,
+which is a [norm](linear-algebra-inner-products.qmd#def-norm)
+because it is [induced](linear-algebra-inner-products.qmd#def-induced-norm) by an [inner product](linear-algebra-inner-products.qmd#def-inner-product).
+For $\vx$ and $\vecf{\mean}$ in $\reals^p$:
+
+$$
+\ba
+\norm{\vx - \vecf{\mean}}_{\inv{\matr{\covmat}}}
+&= \sqrt{\iprod{\vx - \vecf{\mean}}{\vx - \vecf{\mean}}_{\inv{\matr{\covmat}}}}
+&& \text{(definition of the matrix-induced norm)}
+\\
+&= \sqrt{\qform{\inv{\matr{\covmat}}}{(\vx - \vecf{\mean})}}
+&& \text{(definition of the matrix-induced inner product)}
+\\
+&= \mahal_{\matr{\covmat}}(\vx, \vecf{\mean}).
+&& \text{(@eq-mahalanobis)}
+\ea
+$$ {#eq-mahalanobis-norm}
+
+So the [Mahalanobis distance](#def-mahalanobis) is the distance induced by the norm $\norm{\cdot}_{\inv{\matr{\covmat}}}$,
+and @thm-norm-metric applies.
+Its second condition, @eq-metric-symmetric, gives @thm-mahalanobis-symmetric again.
+
+:::

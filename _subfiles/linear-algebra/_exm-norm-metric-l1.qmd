@@ -1,0 +1,95 @@
+:::{#exm-norm-metric-l1}
+#### The distance induced by the $\lpnorm{1}$ norm
+
+The [$\lpnorm{1}$ norm](#def-vector-p-norm) $\norm{\vx}_1 = \sumip \abs{x_i}$ is a [norm](#def-norm) on $\reals^p$,
+by part 3 of @thm-vector-p-norm.
+So by @thm-norm-metric, $d_1(\vx, \vy) \eqdef \norm{\vx - \vy}_1$ is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $\reals^p$.
+It adds the [absolute differences](algebra.qmd#def-absolute-value) of the [coordinates](linear-algebra-bases.qmd#def-coordinates),
+as a taxi does
+when it can drive only along a street grid.
+
+Take $\vx = (0, 0)$, $\vy = (1, 0)$ and $\vz = (1, 1)$ in $\reals^2$.
+Then
+
+$$
+\ba
+d_1(\vx, \vy) &= \abs{0 - 1} + \abs{0 - 0} = 1,
+&& \text{(@eq-norm-metric)}
+\\
+d_1(\vy, \vz) &= \abs{1 - 1} + \abs{0 - 1} = 1,
+&& \text{(@eq-norm-metric)}
+\\
+d_1(\vx, \vz) &= \abs{0 - 1} + \abs{0 - 1} = 2.
+&& \text{(@eq-norm-metric)}
+\ea
+$$ {#eq-norm-metric-l1-example}
+
+Here $d_1(\vx, \vz) = d_1(\vx, \vy) + d_1(\vy, \vz)$,
+so @eq-metric-triangle holds with equality:
+going from $\vx$ to $\vz$ through $\vy$ is no longer than going straight.
+The [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) from $\vx$ to $\vz$ is $\sqrt{2}$ instead.
+@fig-norm-metric-l1 draws the three [points](linear-algebra-vectors.qmd#def-real-coordinate-space)
+and the two distances from $\vx$ to $\vz$.
+
+:::{#fig-norm-metric-l1}
+
+```{r}
+#| label: norm-metric-l1-plot
+#| fig-alt: >-
+#|   Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1).
+#|   A dashed path runs from x right to y and then up to z, each leg labeled 1;
+#|   its total length 2 is the l1 distance from x to z.
+#|   A solid diagonal from x straight to z is labeled square root of 2,
+#|   about 1.41, the Euclidean distance.
+#| fig-height: 4
+#| fig-width: 4
+l1_points <- tibble::tribble(
+  ~x1, ~x2, ~label,
+  0, 0, "x = (0, 0)",
+  1, 0, "y = (1, 0)",
+  1, 1, "z = (1, 1)"
+) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
+l1_legs <- tibble::tribble(
+  ~start1, ~start2, ~end1, ~end2, ~mid1, ~mid2, ~length, ~distance,
+  0, 0, 1, 0, 0.5, -0.1, "1", "l1",
+  1, 0, 1, 1, 1.12, 0.5, "1", "l1",
+  0, 0, 1, 1, 0.38, 0.58, "sqrt(2) = 1.41", "Euclidean"
+)
+
+l1_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_segment(
+    data = l1_legs,
+    mapping = ggplot2::aes(
+      x = start1,
+      y = start2,
+      xend = end1,
+      yend = end2,
+      linetype = distance
+    )
+  ) +
+  ggplot2::geom_label(
+    mapping = ggplot2::aes(label = label),
+    nudge_y = 0.14
+  ) +
+  ggplot2::geom_label(
+    data = l1_legs,
+    mapping = ggplot2::aes(x = mid1, y = mid2, label = length)
+  ) +
+  ggplot2::coord_fixed(clip = "off") +
+  ggplot2::labs(linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The $\lpnorm{1}$ distance from $\vx$ to $\vz$ (dashed path, total [length](linear-algebra-vectors.qmd#def-euclidean-norm) $2$)
+and the [Euclidean distance](linear-algebra-vectors.qmd#def-euclidean-distance) (solid diagonal, length $\sqrt{2}$),
+for the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx$, $\vy$ and $\vz$ of @exm-norm-metric-l1.
+:::
+
+:::

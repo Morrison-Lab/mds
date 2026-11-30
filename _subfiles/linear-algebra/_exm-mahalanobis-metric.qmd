@@ -1,0 +1,101 @@
+:::{#exm-mahalanobis-metric}
+#### The triangle inequality for a Mahalanobis distance
+
+Take $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\vu = (1, 1)$ and $\vv = (1, -1)$ from @exm-mahalanobis,
+which found $\mahal_{\matr{\covmat}}(\vu, \vzero) = \sqrt{2/3}$ and $\mahal_{\matr{\covmat}}(\vzero, \vv) = \sqrt{2}$.
+The [Mahalanobis distance](#def-mahalanobis) from $\vu$ to $\vv$ uses the difference $\vu - \vv = (0, 2)$:
+
+$$
+\ba
+\mahal_{\matr{\covmat}}(\vu, \vv)^2
+&= \frac{1}{3} \begin{bmatrix} 0 & 2 \end{bmatrix}
+\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
+\begin{bmatrix} 0 \\ 2 \end{bmatrix}
+&& \text{(@eq-mahalanobis, squared)}
+\\
+&= \frac{1}{3} \begin{bmatrix} 0 & 2 \end{bmatrix}
+\begin{bmatrix} -2 \\ 4 \end{bmatrix}
+&& \text{(@def-matvec-mult)}
+\\
+&= \frac{8}{3}.
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-mahalanobis-metric-example}
+
+So $\mahal_{\matr{\covmat}}(\vu, \vv) = \sqrt{8/3} \approx 1.63$.
+Going through $\vzero$ is longer:
+$\mahal_{\matr{\covmat}}(\vu, \vzero) + \mahal_{\matr{\covmat}}(\vzero, \vv) = \sqrt{2/3} + \sqrt{2} \approx 0.82 + 1.41 = 2.23$.
+So @eq-metric-triangle holds for these three [points](linear-algebra-vectors.qmd#def-real-coordinate-space),
+as @cor-mahalanobis-metric says.
+@fig-mahalanobis-metric draws the three points and the Mahalanobis distances between them.
+
+:::{#fig-mahalanobis-metric}
+
+```{r}
+#| label: mahalanobis-metric-plot
+#| fig-alt: >-
+#|   Three points on equal axes: the origin, u at (1, 1) and v at (1, -1),
+#|   joined by a triangle. Each side is labeled with its Mahalanobis distance
+#|   for the matrix with diagonal entries 2 and off-diagonal entries 1:
+#|   0.82 from the origin to u, 1.41 from the origin to v,
+#|   and 1.63 from u to v, which is less than 0.82 plus 1.41.
+#| fig-height: 4
+#| fig-width: 4
+sigma_entries <- c(2, 1, 1, 2)
+sigma <- matrix(sigma_entries, nrow = 2)
+sigma_inv <- solve(sigma)
+origin <- c(0, 0)
+u <- c(1, 1)
+v <- c(1, -1)
+# one row per side: 0 to u, 0 to v, u to v
+# rbind builds a numeric matrix here, not a data frame
+diffs <- rbind(origin - u, origin - v, u - v) # nolint: undesirable_function.
+quads <- rowSums((diffs %*% sigma_inv) * diffs)
+dists <- sqrt(quads)
+
+metric_points <- tibble::tribble(
+  ~x1, ~x2, ~label, ~label1, ~label2,
+  0, 0, "0 = (0, 0)", -0.1, 0.2,
+  1, 1, "u = (1, 1)", 1, 1.2,
+  1, -1, "v = (1, -1)", 1, -1.2
+) |>
+  labelled::set_variable_labels(
+    x1 = "first coordinate",
+    x2 = "second coordinate"
+  )
+metric_sides <- tibble::tribble(
+  ~start1, ~start2, ~end1, ~end2, ~mid1, ~mid2,
+  0, 0, 1, 1, 0.35, 0.6,
+  0, 0, 1, -1, 0.35, -0.6,
+  1, 1, 1, -1, 1.2, 0
+) |>
+  dplyr::mutate(
+    distance = dists,
+    rounded = round(distance, 2),
+    length = format(rounded, nsmall = 2)
+  )
+
+metric_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_segment(
+    data = metric_sides,
+    mapping = ggplot2::aes(x = start1, y = start2, xend = end1, yend = end2)
+  ) +
+  ggplot2::geom_label(
+    mapping = ggplot2::aes(x = label1, y = label2, label = label)
+  ) +
+  ggplot2::geom_label(
+    data = metric_sides,
+    mapping = ggplot2::aes(x = mid1, y = mid2, label = length)
+  ) +
+  ggplot2::coord_fixed(clip = "off")
+```
+
+The [Mahalanobis distances](#def-mahalanobis) between
+the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vzero$, $\vu$ and $\vv$ of @exm-mahalanobis-metric.
+The side from $\vu$ to $\vv$ is shorter than the two other sides together.
+:::
+
+:::

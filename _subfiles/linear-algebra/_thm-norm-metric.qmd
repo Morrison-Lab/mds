@@ -1,0 +1,62 @@
+:::{#thm-norm-metric}
+#### The distance induced by a norm is a metric
+
+Let $\norm{\cdot}$ be a [norm](#def-norm) on a real vector space $V$. <!-- check-term-links: allow: "real vector space" as in the norm definition, and mds has no definition of a vector space to link -->
+The function $d : V \times V \to \reals$ given by
+
+$$
+d(\vx, \vy) \eqdef \norm{\vx - \vy}
+$$ {#eq-norm-metric}
+
+is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $V$.
+
+:::
+
+::: proof
+
+Let $\vx$, $\vy$ and $\vz$ be vectors in $V$.
+Each axiom of a [norm](#def-norm) gives one condition of a [metric](linear-algebra-vectors.qmd#def-distance-metric).
+
+[Positivity and definiteness](#def-norm) give @eq-metric-zero:
+$\norm{\vx - \vy} = 0$ exactly when $\vx - \vy = \vzero$,
+that is, when $\vx = \vy$.
+
+[Absolute homogeneity](#def-norm), with $c = -1$, gives @eq-metric-symmetric:
+
+$$
+\ba
+d(\vy, \vx)
+&= \norm{\vy - \vx}
+&& \text{(@eq-norm-metric)}
+\\
+&= \norm{(-1)(\vx - \vy)}
+&& \text{(} \vy - \vx = (-1)(\vx - \vy) \text{)}
+\\
+&= \abs{-1}\,\norm{\vx - \vy}
+&& \text{(absolute homogeneity)}
+\\
+&= d(\vx, \vy).
+&& \text{(} \abs{-1} = 1 \text{, and @eq-norm-metric)}
+\ea
+$$ {#eq-norm-metric-symmetric}
+
+[Subadditivity](#def-norm) gives @eq-metric-triangle:
+
+$$
+\ba
+d(\vx, \vz)
+&= \norm{\vx - \vz}
+&& \text{(@eq-norm-metric)}
+\\
+&= \norm{(\vx - \vy) + (\vy - \vz)}
+&& \text{(add and subtract } \vy \text{)}
+\\
+&\le \norm{\vx - \vy} + \norm{\vy - \vz}
+&& \text{(subadditivity)}
+\\
+&= d(\vx, \vy) + d(\vy, \vz).
+&& \text{(@eq-norm-metric)}
+\ea
+$$ {#eq-norm-metric-triangle}
+
+:::

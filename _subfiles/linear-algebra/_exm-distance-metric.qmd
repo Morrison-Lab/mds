@@ -1,0 +1,105 @@
+:::{#exm-distance-metric}
+#### Absolute difference is a metric, and squared difference is not
+
+The [absolute value](algebra.qmd#def-absolute-value) of a difference,
+$d(x, y) = \abs{x - y}$,
+is a [metric](#def-distance-metric) on $\reals$:
+
+- $\abs{x - y} = 0$ exactly when $x - y = 0$, that is, when $x = y$;
+- $\abs{x - y} = \abs{y - x}$, since $y - x = -(x - y)$;
+- $\abs{x - z} = \abs{(x - y) + (y - z)} \le \abs{x - y} + \abs{y - z}$,
+  by the triangle inequality for numbers [@wikipedia_triangle_inequality]. <!-- check-term-links: allow: the inequality for real numbers, cited, while the vector theorem mds links comes on a later page -->
+
+The squared difference, $e(x, y) = (x - y)^2$, meets the first two conditions
+but not the third.
+Take the [points](#def-real-coordinate-space) $0$, $1$ and $2$ of $\reals$:
+
+$$
+\ba
+e(0, 2) &= (0 - 2)^2
+&& \text{(definition of } e \text{)}
+\\
+&= 4,
+&& \text{(square } -2 \text{)}
+\\
+e(0, 1) + e(1, 2) &= (0 - 1)^2 + (1 - 2)^2
+&& \text{(definition of } e \text{)}
+\\
+&= 2.
+&& \text{(square and add)}
+\ea
+$$ {#eq-squared-difference-not-metric}
+
+Since $4 > 2$,
+@eq-metric-triangle fails for $e$,
+so $e$ is not a metric.
+@fig-squared-difference-not-metric draws the three points with both [functions'](https://morrison-lab.github.io/mcs/functions.html#def-function) values.
+
+:::{#fig-squared-difference-not-metric}
+
+```{r}
+#| label: squared-difference-not-metric-plot
+#| fig-alt: >-
+#|   Three points at 0, 1 and 2 on a horizontal number line.
+#|   Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line
+#|   joins 0 to 2. Each arc is labeled with the absolute difference and the
+#|   squared difference of its two ends. The arcs above carry 1 and 1 for both
+#|   functions. The arc below carries 2 for the absolute difference and 4 for
+#|   the squared difference, which is more than the sum 1 + 1 of the arcs above.
+#| fig-height: 2.5
+#| fig-width: 6
+points <- tibble::tibble(x = 0:2, y = 0) |>
+  labelled::set_variable_labels(x = "point on the real line")
+pairs <- tibble::tribble(
+  ~from, ~to, ~side,
+  0, 1, "above",
+  1, 2, "above",
+  0, 2, "below"
+) |>
+  dplyr::mutate(
+    absolute = abs(to - from),
+    squared = (to - from)^2,
+    label = paste0("|x - y| = ", absolute, ", (x - y)^2 = ", squared),
+    label_x = (from + to) / 2,
+    label_y = dplyr::if_else(side == "above", 0.75, -1.12)
+  ) |>
+  labelled::set_variable_labels(from = "point on the real line")
+above <- pairs |> dplyr::filter(side == "above")
+below <- pairs |> dplyr::filter(side == "below")
+vertical_room <- c(-1.2, 0.85)
+
+points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_curve(
+    data = above,
+    mapping = ggplot2::aes(x = from, xend = to, y = 0, yend = 0),
+    curvature = -0.5
+  ) +
+  ggplot2::geom_curve(
+    data = below,
+    mapping = ggplot2::aes(x = from, xend = to, y = 0, yend = 0),
+    curvature = 0.4
+  ) +
+  ggplot2::geom_label(
+    data = pairs,
+    mapping = ggplot2::aes(x = label_x, y = label_y, label = label),
+    size = 3.2
+  ) +
+  # Ticks only at the three points; the vertical position carries no value.
+  ggplot2::scale_x_continuous(breaks = 0:2) + # check-unexplained-choices: allow
+  ggplot2::scale_y_continuous(NULL, NULL) +
+  ggplot2::coord_cartesian(ylim = vertical_room, clip = "off") +
+  ggplot2::labs(y = NULL)
+```
+
+The absolute difference and the squared difference
+between each pair of the [points](#def-real-coordinate-space) $0$, $1$ and $2$.
+The squared difference from $0$ to $2$ is more than the [sum](algebra.qmd#def-summation)
+of the squared differences from $0$ to $1$ and from $1$ to $2$,
+so the squared difference is not a [metric](#def-distance-metric).
+:::
+
+:::
