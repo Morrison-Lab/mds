@@ -88,6 +88,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   but the Claude PR reviewer does not render the site,
   so it flags one as unresolved,
   and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
+- **A bare `[text](#id)` link resolves only on its own page**, because mds has no cross-page link resolver (no `filters/site-xrefs.lua`, unlike lds; checked 2026-11-29, mds#913, mds#915).
+  A link to an id on another page names the page, as in `[Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm)`.
+  To find that page, follow which top-level `.qmd` includes the `_sec_*.qmd` file that includes the subfile holding the id.
 - **Previews skip the PDFs and Word files**: on a pull request, `tools/skip_pdf_in_previews.py` (a `pre-render` script) removes the `pdf` and `docx` formats
   unless the PR carries the label `preview:pdf` or `preview:docx`.
   The publish on `main` builds both.
@@ -102,6 +105,14 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   If the key names no commit, or the commit cannot be fetched, it deletes the whole freeze.
   Before relying on it for a new include style (a `{{< include >}}` with a shortcode or variable in the path), check that `INCLUDE_RE` in that script matches it.
   The `clear freezer` label discards the cache; a subfile edit no longer needs it.
+- **Rendering in a cloud session needs R packages rebuilt** (checked 2026-11-29, mds#913, mds#915).
+  The container's system packages in `/usr/lib/R/site-library` were compiled for an older R.
+  Under R 4.6 every compiled package fails to load with `undefined symbol: SETLENGTH` (or `SET_GROWABLE_BIT`), and `knitr` and `rmarkdown` are missing.
+  What worked: reinstall every package that has a `libs/` directory into `/usr/local/lib/R/site-library` from `https://cloud.r-project.org`.
+  List them with `ls -d /usr/lib/R/site-library/*/libs | awk -F/ '{print $6}'`, then call `install.packages(pk, lib = "/usr/local/lib/R/site-library", Ncpus = 16)`.
+  That is about 300 packages and takes roughly 25 minutes.
+  Afterward `quarto render linear-algebra-inner-products.qmd --to html` exits 0.
+  Run `git submodule update --init` first, so that `latex-macros/` exists.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`); don't bump those by hand unless a PR needs it.
 
 ## Pull request expectations
