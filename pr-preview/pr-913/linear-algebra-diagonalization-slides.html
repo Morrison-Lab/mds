@@ -304,7 +304,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 23:13:13 (PST)</p>
+  <p class="date">Last modified: 2026-11-30 10:52:33 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -347,19 +347,19 @@
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 &amp;= \mathbf{I}_n \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= (\mathbf{A}^{-1} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{A}^{-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A}^{-1}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n
 &amp;&amp; \text{(} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n \text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n,
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>so <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, the nullity is <span class="math inline">\(0\)</span>, and <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>).</p>
@@ -368,19 +368,19 @@
 \begin{aligned}
 \mathbf{A}\,(\mathbf{B} \mathbf{A} - \mathbf{I}_n)
 &amp;= \mathbf{A} \mathbf{B} \mathbf{A} - \mathbf{A} \mathbf{I}_n
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, }\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{I}_n \mathbf{A} - \mathbf{A} \mathbf{I}_n
 &amp;&amp; \text{(} \mathbf{A} \mathbf{B} = \mathbf{I}_n \text{)}
 \\
 &amp;= \mathbf{A} - \mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{0}_{n \times n},
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
 \]</span></p>
-<p>so every column of <span class="math inline">\(\mathbf{B} \mathbf{A} - \mathbf{I}_n\)</span> is in <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span> (1), and <span class="math inline">\(\mathbf{B} \mathbf{A} = \mathbf{I}_n\)</span>. So <span class="math inline">\(\mathbf{B}\)</span> satisfies <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>. The two conditions in the statement are equivalent by <a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>: the nullity is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, because a subspace of dimension <span class="math inline">\(0\)</span> has the empty list as a basis, whose span is <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>, <a href="./linear-algebra-subspaces.html#def-span">Definition&nbsp;5 in Subspaces and Rank</a>), and <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> has dimension <span class="math inline">\(0\)</span> (<a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>).</p>
+<p>so every column of <span class="math inline">\(\mathbf{B} \mathbf{A} - \mathbf{I}_n\)</span> is in <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span> (1), and <span class="math inline">\(\mathbf{B} \mathbf{A} = \mathbf{I}_n\)</span>. So <span class="math inline">\(\mathbf{B}\)</span> satisfies <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>. The two conditions in the statement are equivalent by <a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>: the nullity is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, because a subspace of dimension <span class="math inline">\(0\)</span> has the empty list as a basis, whose span is <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>, <a href="./linear-algebra-subspaces.html#def-span">Definition&nbsp;6 in Subspaces and Rank</a>), and <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> has dimension <span class="math inline">\(0\)</span> (<a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>).</p>
 </div>
 </section>
 <section class="slide level2">
@@ -446,13 +446,13 @@
 \begin{aligned}
 (\mathbf{A} - \lambda\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - (\lambda\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, the difference law)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, the difference law)}
 \\
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \lambda\,(\mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, the scalar factor)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, the scalar factor)}
 \\
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>so <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)\)</span>; the nonzero such <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> are the eigenvectors for <span class="math inline">\(\lambda\)</span>. So <span class="math inline">\(\lambda\)</span> is an eigenvalue exactly when that null space contains a nonzero vector, which by <a href="#/thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a> is exactly when <span class="math inline">\(\mathbf{A} - \lambda\,\mathbf{I}_p\)</span> is singular. With <span class="math inline">\(\lambda= 0\)</span>, <span class="math inline">\(\mathbf{A} - 0\,\mathbf{I}_p = \mathbf{A}\)</span>. An eigenspace is a null space, so it is a subspace (<a href="./linear-algebra-column-null-space.html#thm-null-space-subspace">Theorem&nbsp;2 in Column Space and Null Space</a>).</p>
@@ -486,16 +486,16 @@ c_1 &amp;= c_2 \\
 \begin{aligned}
 (\mathbf{A} + s\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + (s\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + s\,(\mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
 \\
 &amp;= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + s\,(\mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
 &amp;&amp; \text{(eigenvector)}
 \\
 &amp;= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= (\lambda+ s)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}.
 &amp;&amp; \text{(add entrywise)}
@@ -506,13 +506,13 @@ c_1 &amp;= c_2 \\
 \begin{aligned}
 \mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
 &amp;= \mathbf{A}\,(\mathbf{A}^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A}\,(\lambda^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
 &amp;&amp; \text{(induction hypothesis)}
 \\
 &amp;= \lambda^{k-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
 \\
 &amp;= \lambda^{k-1}\,(\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
 &amp;&amp; \text{(eigenvector)}
@@ -621,13 +621,13 @@ c_1 &amp;= c_2 \\
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 &amp;= \mathopen{}\left\lVert\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#thm-orthogonal-norm}{\text{Theorem~7 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#thm-orthogonal-norm}{\text{Theorem~7 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathopen{}\left\lVert\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
 &amp;&amp; \text{(eigenvector)}
 \\
 &amp;= \mathopen{}\left|\lambda\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{},
-&amp;&amp; \text{(}\href{linear-algebra-inner-products.qmd#thm-norm-properties}{\text{Theorem~1 in Inner Products and the Cauchy-Schwarz Inequality}}\text{, part 2)}
+&amp;&amp; \text{(}\href{linear-algebra-inner-products.html#thm-norm-properties}{\text{Theorem~1 in Inner Products and the Cauchy-Schwarz Inequality}}\text{, part 2)}
 \end{aligned}
 \]</span></p>
 <p>and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} &gt; 0\)</span> (<a href="./linear-algebra-inner-products.html#thm-norm-properties">Theorem&nbsp;1 in Inner Products and the Cauchy-Schwarz Inequality</a>, part 1), so dividing by <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\)</span> gives <span class="math inline">\(\mathopen{}\left|\lambda\right|\mathclose{} = 1\)</span>; since <span class="math inline">\(\lambda\)</span> is real (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>), <span class="math inline">\(\lambda= 1\)</span> or <span class="math inline">\(\lambda= -1\)</span>.</p>
@@ -679,13 +679,13 @@ v_2 &amp;= 2 v_1 \\
 &amp;&amp; \text{(substitute } \mathbf{B} \text{)}
 \\
 &amp;= (\mathbf{P} \mathbf{P}^{-1})\,\mathbf{A}\,(\mathbf{P} \mathbf{P}^{-1})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{I}_p\,\mathbf{A}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{A},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>and the same steps with <span class="math inline">\(\mathbf{P}\)</span> and <span class="math inline">\(\mathbf{P}^{-1}\)</span> exchanged turn <span class="math inline">\(\mathbf{A} = \mathbf{P} \mathbf{B} \mathbf{P}^{-1}\)</span> back into <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span>. So <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> exactly when <span class="math inline">\(\mathbf{A} = \mathbf{P} \mathbf{B} \mathbf{P}^{-1}\)</span>, and similarity goes both ways: <span class="math inline">\(\mathbf{A}\)</span> is similar to <span class="math inline">\(\mathbf{B}\)</span> through <span class="math inline">\(\mathbf{P}^{-1}\)</span>, whose inverse is <span class="math inline">\(\mathbf{P}\)</span>.</p>
@@ -699,13 +699,13 @@ v_2 &amp;= 2 v_1 \\
 \begin{aligned}
 \mathbf{P}^2
 &amp;= \begin{bmatrix} 1 \cdot 1 + 1 \cdot 1 &amp; 1 \cdot 1 + 1 \cdot(-1) \\ 1 \cdot 1 + (-1) \cdot 1 &amp; 1 \cdot 1 + (-1)(-1) \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}
 &amp;&amp; \text{(arithmetic)}
 \\
 &amp;= 2\,\mathbf{I}_2,
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.qmd#def-identity-matrix}{\text{Definition~7 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.html#def-identity-matrix}{\text{Definition~7 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>so</p>
@@ -723,19 +723,19 @@ v_2 &amp;= 2 v_1 \\
 &amp;&amp; \text{(substitute } \mathbf{P}^{-1} \text{)}
 \\
 &amp;= \tfrac{1}{2}\,(\mathbf{P} \mathbf{A} \mathbf{P})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
 \\
 &amp;= \tfrac{1}{2}\,\mathbf{P}\,(\mathbf{A} \mathbf{P})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \tfrac{1}{2} \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} \begin{bmatrix} 3 &amp; 1 \\ 3 &amp; -1 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{A} \mathbf{P} \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{A} \mathbf{P} \text{)}
 \\
 &amp;= \tfrac{1}{2} \begin{bmatrix} 6 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 1 \end{bmatrix},
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>so <span class="math inline">\(\mathbf{A}\)</span> is similar to <span class="math inline">\(\operatorname{diag}(3, 1)\)</span>. At the other extreme, the identity matrix is similar only to itself:</p>
@@ -762,22 +762,22 @@ v_2 &amp;= 2 v_1 \\
 &amp;&amp; \text{(substitute } \mathbf{B} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
 \\
 &amp;= \mathbf{P}^{-1} \mathbf{A}\,(\mathbf{P} \mathbf{P}^{-1})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{P}^{-1} \mathbf{A}\,\mathbf{I}_p\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{P}^{-1} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{P}^{-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{P}^{-1}\,(\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
 &amp;&amp; \text{(eigenvector)}
 \\
 &amp;= \lambda\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}.
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>And <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>: if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, then</p>
@@ -827,7 +827,7 @@ v_2 &amp;= 2 v_1 \\
 &amp;&amp; \text{(multiply the supposed equation by } \mathbf{A} - \lambda_k \mathbf{I}_p \text{)}
 \\
 &amp;= \sum_{i=1}^{k} c_i\,(\mathbf{A} - \lambda_k \mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i
-&amp;&amp; \text{(}\href{linear-algebra-subspaces.qmd#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
 \\
 &amp;= \sum_{i=1}^{k} c_i\,(\lambda_i - \lambda_k)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i
 &amp;&amp; \text{(}\href{#thm-eigen-shift-power}{\text{Theorem~3}}\text{, part 1, with } s = -\lambda_k \text{)}
@@ -901,13 +901,13 @@ c_1 &amp;= c_2 \\
 \begin{aligned}
 \mathbf{A}
 &amp;= \mathbf{A}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A}\,(\mathbf{X} \mathbf{X}^{-1})
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= (\mathbf{A} \mathbf{X})\,\mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}.
 &amp;&amp; \text{(} \mathbf{A} \mathbf{X} = \mathbf{X} \mathbf{\Lambda} \text{)}
@@ -921,13 +921,13 @@ c_1 &amp;= c_2 \\
 &amp;&amp; \text{(substitute } \mathbf{A} \text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}\,(\mathbf{X}^{-1} \mathbf{X})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>so each column satisfies <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j = \lambda_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span> (<a href="#/eq-ax-xlambda" class="quarto-xref">Equation&nbsp;1</a>). <span class="math inline">\(\mathbf{X}\)</span> is invertible, so its columns are linearly independent, and in particular nonzero; they are <span class="math inline">\(p\)</span> linearly independent eigenvectors.</p>
@@ -966,7 +966,7 @@ c_1 &amp;= c_2 \\
 \begin{aligned}
 \mathbf{A}^k
 &amp;= \mathbf{A}^{k-1} \mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{X}^{-1}\,\mathbf{A}
 &amp;&amp; \text{(induction hypothesis)}
@@ -975,16 +975,16 @@ c_1 &amp;= c_2 \\
 &amp;&amp; \text{(the assumption)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}^{k-1}\,(\mathbf{X}^{-1} \mathbf{X})\,\mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}^{k-1}\,\mathbf{I}_p\,\mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{X} \mathbf{\Lambda}^{k} \mathbf{X}^{-1}.
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \end{aligned}
 \]</span></p>
 </div>
@@ -1003,13 +1003,13 @@ c_1 &amp;= c_2 \\
 &amp;&amp; \text{(substitute } \mathbf{X}^{-1} \text{)}
 \\
 &amp;= \tfrac{1}{2}\,\mathbf{X}\,\operatorname{diag}(3^k, 1)\,\mathbf{X}
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.qmd#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
 \\
 &amp;= \tfrac{1}{2} \begin{bmatrix} 3^k &amp; 1 \\ 3^k &amp; -1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{X}\,\operatorname{diag}(3^k, 1) \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{X}\,\operatorname{diag}(3^k, 1) \text{)}
 \\
 &amp;= \tfrac{1}{2} \begin{bmatrix} 3^k + 1 &amp; 3^k - 1 \\ 3^k - 1 &amp; 3^k + 1 \end{bmatrix}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>For <span class="math inline">\(k = 2\)</span> this gives <span class="math inline">\(\tfrac{1}{2} \begin{bmatrix} 10 &amp; 8 \\ 8 &amp; 10 \end{bmatrix} = \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}\)</span>, which matches <span class="math inline">\(\mathbf{A}^2\)</span> in <a href="#/exm-eigen-shift-power" class="quarto-xref">Example&nbsp;5</a>.</p>

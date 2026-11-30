@@ -362,7 +362,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 23:13:13 (PST)</p>
+  <p class="date">Last modified: 2026-11-30 10:52:33 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-generalized-inverse" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Generalized inverses and linear systems</h2>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
@@ -408,10 +408,10 @@
 \begin{aligned}
 \mathopen{}\left(\mathbf{A}\,(c\,\mathbf{B})\right)\mathclose{}_{ij}
 &amp;= \sum_{l=1}^{k} a_{il}\,(c\,\mathbf{B})_{lj}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \sum_{l=1}^{k} a_{il}\,(c\,b_{lj})
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \\
 &amp;= \sum_{l=1}^{k} c\,(a_{il}\,b_{lj})
 &amp;&amp; \text{(reorder the product of numbers)}
@@ -420,10 +420,10 @@
 &amp;&amp; \text{(factor } c \text{ out of the sum)}
 \\
 &amp;= c\,(\mathbf{A} \mathbf{B})_{ij}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathopen{}\left(c\,(\mathbf{A} \mathbf{B})\right)\mathclose{}_{ij}.
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
 \]</span></p>
 <p><strong><span class="math inline">\((c\,\mathbf{A})\,\mathbf{B} = c\,(\mathbf{A} \mathbf{B})\)</span>.</strong> For each entry <span class="math inline">\((i, j)\)</span>,</p>
@@ -431,13 +431,13 @@
 \begin{aligned}
 \mathopen{}\left((c\,\mathbf{A})\,\mathbf{B}\right)\mathclose{}_{ij}
 &amp;= \sum_{l=1}^{k} (c\,a_{il})\,b_{lj}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, }\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \\
 &amp;= c \sum_{l=1}^{k} a_{il}\,b_{lj}
 &amp;&amp; \text{(factor } c \text{ out of the sum)}
 \\
 &amp;= \mathopen{}\left(c\,(\mathbf{A} \mathbf{B})\right)\mathclose{}_{ij}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, }\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
 \]</span></p>
 <p><strong>Differences.</strong></p>
@@ -448,7 +448,7 @@
 &amp;&amp; \text{(the difference as a sum)}
 \\
 &amp;= \mathbf{A} \mathbf{B} + \mathbf{A}\,((-1)\,\mathbf{C})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} \mathbf{B} + (-1)\,(\mathbf{A} \mathbf{C})
 &amp;&amp; \text{(first part)}
@@ -490,10 +490,10 @@
 \begin{aligned}
 \mathbf{A} \mathbf{G} \mathbf{A}
 &amp;= \begin{bmatrix} g_{11} &amp; g_{12} \\ 0 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{A} \mathbf{G} \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{A} \mathbf{G} \text{)}
 \\
 &amp;= \begin{bmatrix} g_{11} &amp; 0 \\ 0 &amp; 0 \end{bmatrix},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>which equals <span class="math inline">\(\mathbf{A}\)</span> exactly when <span class="math inline">\(g_{11} = 1\)</span>. So every matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; g_{12} \\ g_{21} &amp; g_{22} \end{bmatrix}\)</span> is a generalized inverse of <span class="math inline">\(\mathbf{A}\)</span>: a generalized inverse need not be unique. The zero matrix is not one, since its <span class="math inline">\((1, 1)\)</span> entry is <span class="math inline">\(0\)</span>.</p>
@@ -513,22 +513,22 @@
 \begin{aligned}
 \mathbf{G}
 &amp;= \mathbf{I}_p\,\mathbf{G}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= (\mathbf{A}^{-1} \mathbf{A})\,\mathbf{G}\,(\mathbf{A} \mathbf{A}^{-1})
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{A}^{-1}\,(\mathbf{A} \mathbf{G} \mathbf{A})\,\mathbf{A}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A}^{-1} \mathbf{A} \mathbf{A}^{-1}
 &amp;&amp; \text{(}\href{#def-generalized-inverse}{\text{Definition~1}}\text{)}
 \\
 &amp;= \mathbf{I}_p\,\mathbf{A}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{A}^{-1}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 </div>
@@ -547,7 +547,7 @@
 &amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \text{)}
 \\
 &amp;= (\mathbf{A} \mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0
 &amp;&amp; \text{(}\href{#def-generalized-inverse}{\text{Definition~1}}\text{)}
@@ -623,25 +623,25 @@
 &amp;&amp; \text{(condition 3 for } \mathbf{G}_1 \text{)}
 \\
 &amp;= {\mathbf{G}_1}^{\top}\,{\mathbf{A}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{G}_1}^{\top}\,{(\mathbf{A} \mathbf{G}_2 \mathbf{A})}^{\top}
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_2 \text{)}
 \\
 &amp;= {\mathbf{G}_1}^{\top}\,{\mathbf{A}}^{\top}\,{\mathbf{G}_2}^{\top}\,{\mathbf{A}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
 \\
 &amp;= ({\mathbf{G}_1}^{\top}\,{\mathbf{A}}^{\top})\,({\mathbf{G}_2}^{\top}\,{\mathbf{A}}^{\top})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{A} \mathbf{G}_1)}^{\top}\,{(\mathbf{A} \mathbf{G}_2)}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
 \\
 &amp;= (\mathbf{A} \mathbf{G}_1)(\mathbf{A} \mathbf{G}_2)
 &amp;&amp; \text{(condition 3 for } \mathbf{G}_1 \text{ and } \mathbf{G}_2 \text{)}
 \\
 &amp;= (\mathbf{A} \mathbf{G}_1 \mathbf{A})\,\mathbf{G}_2
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} \mathbf{G}_2.
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_1 \text{)}
@@ -655,25 +655,25 @@
 &amp;&amp; \text{(condition 4 for } \mathbf{G}_1 \text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\,{\mathbf{G}_1}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{A} \mathbf{G}_2 \mathbf{A})}^{\top}\,{\mathbf{G}_1}^{\top}
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_2 \text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\,{\mathbf{G}_2}^{\top}\,{\mathbf{A}}^{\top}\,{\mathbf{G}_1}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
 \\
 &amp;= ({\mathbf{A}}^{\top}\,{\mathbf{G}_2}^{\top})\,({\mathbf{A}}^{\top}\,{\mathbf{G}_1}^{\top})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{G}_2 \mathbf{A})}^{\top}\,{(\mathbf{G}_1 \mathbf{A})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{, twice)}
 \\
 &amp;= (\mathbf{G}_2 \mathbf{A})(\mathbf{G}_1 \mathbf{A})
 &amp;&amp; \text{(condition 4 for } \mathbf{G}_2 \text{ and } \mathbf{G}_1 \text{)}
 \\
 &amp;= \mathbf{G}_2\,(\mathbf{A} \mathbf{G}_1 \mathbf{A})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{G}_2 \mathbf{A}.
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_1 \text{)}
@@ -687,19 +687,19 @@
 &amp;&amp; \text{(condition 2 for } \mathbf{G}_1 \text{)}
 \\
 &amp;= \mathbf{G}_1\,(\mathbf{A} \mathbf{G}_1)
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{G}_1\,(\mathbf{A} \mathbf{G}_2)
 &amp;&amp; \text{(the first step)}
 \\
 &amp;= (\mathbf{G}_1 \mathbf{A})\,\mathbf{G}_2
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= (\mathbf{G}_2 \mathbf{A})\,\mathbf{G}_2
 &amp;&amp; \text{(the second step)}
 \\
 &amp;= \mathbf{G}_2 \mathbf{A} \mathbf{G}_2
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{G}_2.
 &amp;&amp; \text{(condition 2 for } \mathbf{G}_2 \text{)}
@@ -734,10 +734,10 @@ r
 &amp;&amp; \text{(} \mathbf{A} = \mathbf{C} \mathbf{R} \text{)}
 \\
 &amp;\le \operatorname{rank}(\mathbf{C})
-&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-product}{\text{Theorem~3 in Rank-Nullity and Rank Factorization}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-product}{\text{Theorem~3 in Rank-Nullity and Rank Factorization}}\text{)}
 \\
 &amp;\le r,
-&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.qmd#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } \mathbf{C} \text{ has } r \text{ columns)}
+&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } \mathbf{C} \text{ has } r \text{ columns)}
 \end{aligned}
 \]</span></p>
 <p>and, using <span class="math inline">\({(\mathbf{C} \mathbf{R})}^{\top} = {\mathbf{R}}^{\top} {\mathbf{C}}^{\top}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>),</p>
@@ -745,13 +745,13 @@ r
 \begin{aligned}
 r
 &amp;= \operatorname{rank}\mathopen{}\left({\mathbf{R}}^{\top} {\mathbf{C}}^{\top}\right)\mathclose{}
-&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-transpose}{\text{Theorem~4 in Rank-Nullity and Rank Factorization}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-transpose}{\text{Theorem~4 in Rank-Nullity and Rank Factorization}}\text{)}
 \\
 &amp;\le \operatorname{rank}({\mathbf{R}}^{\top})
-&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-product}{\text{Theorem~3 in Rank-Nullity and Rank Factorization}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-product}{\text{Theorem~3 in Rank-Nullity and Rank Factorization}}\text{)}
 \\
 &amp;\le r.
-&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.qmd#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } {\mathbf{R}}^{\top} \text{ has } r \text{ columns)}
+&amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } {\mathbf{R}}^{\top} \text{ has } r \text{ columns)}
 \end{aligned}
 \]</span></p>
 <p>So <span class="math inline">\(\mathbf{C}\)</span> and <span class="math inline">\({\mathbf{R}}^{\top}\)</span> have full column rank <span class="math inline">\(r\)</span>, and <span class="math inline">\({\mathbf{C}}^{\top} \mathbf{C}\)</span> and <span class="math inline">\(\mathbf{R} {\mathbf{R}}^{\top} = {({\mathbf{R}}^{\top})}^{\top}\,{\mathbf{R}}^{\top}\)</span> are invertible (<a href="./linear-algebra-projections.html#thm-gram-invertible">Theorem&nbsp;1 in Design Matrices and Projections</a>). They are symmetric:</p>
@@ -770,13 +770,13 @@ r
 &amp;&amp; \text{(substitute } \mathbf{A} \text{ and } \mathbf{G} \text{)}
 \\
 &amp;= \mathbf{C}\,(\mathbf{R} {\mathbf{R}}^{\top})\,\mathbf{S}\,\mathbf{T} {\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{C}\,\mathbf{I}_r\,\mathbf{T} {\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{C} \mathbf{T} {\mathbf{C}}^{\top},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p><span class="math display">\[
@@ -786,13 +786,13 @@ r
 &amp;&amp; \text{(substitute } \mathbf{G} \text{ and } \mathbf{A} \text{)}
 \\
 &amp;= {\mathbf{R}}^{\top} \mathbf{S}\,\mathbf{T}\,({\mathbf{C}}^{\top} \mathbf{C})\,\mathbf{R}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top} \mathbf{S}\,\mathbf{I}_r\,\mathbf{R}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top} \mathbf{S} \mathbf{R}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p><strong>Conditions 3 and 4.</strong></p>
@@ -803,16 +803,16 @@ r
 &amp;&amp; \text{(first product)}
 \\
 &amp;= {\mathopen{}\left(\mathbf{C}\,(\mathbf{T} {\mathbf{C}}^{\top})\right)\mathclose{}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{T} {\mathbf{C}}^{\top})}^{\top}\,{\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {({\mathbf{C}}^{\top})}^{\top}\,{\mathbf{T}}^{\top}\,{\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{C}\,{\mathbf{T}}^{\top}\,{\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 \\
 &amp;= \mathbf{C} \mathbf{T} {\mathbf{C}}^{\top},
 &amp;&amp; \text{(} \mathbf{T} \text{ is symmetric)}
@@ -825,16 +825,16 @@ r
 &amp;&amp; \text{(second product)}
 \\
 &amp;= {\mathopen{}\left({\mathbf{R}}^{\top}\,(\mathbf{S} \mathbf{R})\right)\mathclose{}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {(\mathbf{S} \mathbf{R})}^{\top}\,{({\mathbf{R}}^{\top})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,{\mathbf{S}}^{\top}\,{({\mathbf{R}}^{\top})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,{\mathbf{S}}^{\top}\,\mathbf{R}
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top} \mathbf{S} \mathbf{R}.
 &amp;&amp; \text{(} \mathbf{S} \text{ is symmetric)}
@@ -848,13 +848,13 @@ r
 &amp;&amp; \text{(first product)}
 \\
 &amp;= \mathbf{C}\,\mathbf{T}\,({\mathbf{C}}^{\top} \mathbf{C})\,\mathbf{R}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{C}\,\mathbf{I}_r\,\mathbf{R}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{A}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p><strong>Condition 2.</strong></p>
@@ -865,13 +865,13 @@ r
 &amp;&amp; \text{(second product)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,\mathbf{S}\,(\mathbf{R} {\mathbf{R}}^{\top})\,\mathbf{S}\,\mathbf{T} {\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{R}}^{\top}\,\mathbf{I}_r\,\mathbf{S}\,\mathbf{T} {\mathbf{C}}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \\
 &amp;= \mathbf{G}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 </div>
@@ -924,7 +924,7 @@ r
 &amp;&amp; \text{(definition of } \mathbf{G} \text{)}
 \\
 &amp;= \mathbf{I}_n.
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.qmd#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \end{aligned}
 \]</span></p>
 <ul>
@@ -1060,7 +1060,7 @@ r
 &amp;&amp; \text{(condition 3 for } \mathbf{A}^+ \text{)}
 \\
 &amp;= {(\mathbf{A}\mathbf{A}^+\mathbf{A})}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}.
 &amp;&amp; \text{(condition 1 for } \mathbf{A}^+ \text{)}
@@ -1077,7 +1077,7 @@ r
 &amp;&amp; ({\mathbf{A}}^{\top}\,\mathbf{A}\mathbf{A}^+ = {\mathbf{A}}^{\top})
 \\
 &amp;= {(\mathbf{A}^+\mathbf{A})}^{\top},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>which is <span class="math inline">\(\mathbf{A}^+\mathbf{A}\)</span> by condition 4 for <span class="math inline">\(\mathbf{A}^+\)</span>. Hence <span class="math inline">\(\mathbf{M}\mathbf{G} = \mathbf{A}^+\mathbf{A}\)</span>, and it is symmetric, which is condition 3 for <span class="math inline">\(\mathbf{G}\)</span>.</p>
@@ -1089,7 +1089,7 @@ r
 &amp;&amp; \text{(definitions of } \mathbf{G} \text{ and } \mathbf{M} \text{)}
 \\
 &amp;= \mathbf{A}^+\,{(\mathbf{A}\mathbf{A}^+)}^{\top}\,\mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A}^+\mathbf{A}\mathbf{A}^+\mathbf{A}
 &amp;&amp; \text{(condition 3 for } \mathbf{A}^+ \text{)}
@@ -1110,7 +1110,7 @@ r
 &amp;&amp; \text{(condition 4 for } \mathbf{A}^+ \text{)}
 \\
 &amp;= {(\mathbf{A}\mathbf{A}^+\mathbf{A})}^{\top}\,\mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{A}}^{\top}\mathbf{A}
 &amp;&amp; \text{(condition 1 for } \mathbf{A}^+ \text{)}
@@ -1158,7 +1158,7 @@ r
 &amp;&amp; \text{(}\href{#thm-moore-penrose-gram}{\text{Theorem~9}}\text{)}
 \\
 &amp;= \mathbf{A}^+\,{(\mathbf{A}\mathbf{A}^+)}^{\top}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A}^+\mathbf{A}\mathbf{A}^+
 &amp;&amp; \text{(condition 3 of }\href{#def-moore-penrose}{\text{Definition~2}}\text{)}
@@ -1252,10 +1252,10 @@ r
 &amp;&amp; \text{(}\href{#thm-scalar-matmul}{\text{Theorem~1}}\text{)}
 \\
 &amp;= \mathbf{A} \mathbf{I}_n - \mathbf{A} \mathbf{G} \mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} - \mathbf{A} \mathbf{G} \mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} - \mathbf{A}
 &amp;&amp; \text{(}\href{#def-generalized-inverse}{\text{Definition~1}}\text{)}
@@ -1272,10 +1272,10 @@ r
 &amp;&amp; \text{(}\href{#thm-scalar-matmul}{\text{Theorem~1}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \text{ as the last factor)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - (\mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{G}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{G}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m
 &amp;&amp; \text{(} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m \text{)}
@@ -1290,10 +1290,10 @@ r
 \begin{aligned}
 \mathbf{A}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{A}\,(\mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})
-&amp;&amp; \text{(}\href{linear-algebra-subspaces.qmd#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{, with coefficients } 1 \text{ and } -1 \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{, with coefficients } 1 \text{ and } -1 \text{)}
 \\
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{A} \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}},
 &amp;&amp; \text{(}\href{#thm-consistency}{\text{Theorem~10}}\text{, statement 3)}
@@ -1325,7 +1325,7 @@ r
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Part 1.</strong> By <a href="#/thm-consistency" class="quarto-xref">Theorem&nbsp;10</a>, the system is consistent for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> exactly when <span class="math inline">\(\mathcal{C}(\mathbf{A}) = \mathbb{R}^m\)</span>. <span class="math inline">\(\mathcal{C}(\mathbf{A})\)</span> is a subspace of <span class="math inline">\(\mathbb{R}^m\)</span> (<a href="./linear-algebra-column-null-space.html#thm-column-space-span">Theorem&nbsp;1 in Column Space and Null Space</a>) with dimension <span class="math inline">\(\operatorname{rank}(\mathbf{A})\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-dim">Theorem&nbsp;1 in Rank-Nullity and Rank Factorization</a>), and <span class="math inline">\(\dim(\mathbb{R}^m) = m\)</span> (<a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>). If the dimension is <span class="math inline">\(m\)</span>, then <span class="math inline">\(\mathcal{C}(\mathbf{A}) = \mathbb{R}^m\)</span> (<a href="./linear-algebra-bases.html#thm-subspace-equal-dim">Theorem&nbsp;6 in Bases and Dimension</a>); if <span class="math inline">\(\mathcal{C}(\mathbf{A}) = \mathbb{R}^m\)</span>, the dimension is <span class="math inline">\(m\)</span>.</p>
-<p><strong>Part 2.</strong> By <a href="#/thm-solution-set" class="quarto-xref">Theorem&nbsp;11</a>, the solutions are a particular solution plus the vectors of <span class="math inline">\(\mathcal{N}(\mathbf{A})\)</span>, so there is exactly one solution exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, that is, when <span class="math inline">\(\operatorname{nullity}(\mathbf{A}) = 0\)</span> (a subspace of dimension <span class="math inline">\(0\)</span> has the empty list as a basis, whose span is <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span>, by <a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a> and <a href="./linear-algebra-subspaces.html#def-span">Definition&nbsp;5 in Subspaces and Rank</a>; and <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> has dimension <span class="math inline">\(0\)</span>, by <a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>). By <a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>, that is when <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span>.</p>
+<p><strong>Part 2.</strong> By <a href="#/thm-solution-set" class="quarto-xref">Theorem&nbsp;11</a>, the solutions are a particular solution plus the vectors of <span class="math inline">\(\mathcal{N}(\mathbf{A})\)</span>, so there is exactly one solution exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, that is, when <span class="math inline">\(\operatorname{nullity}(\mathbf{A}) = 0\)</span> (a subspace of dimension <span class="math inline">\(0\)</span> has the empty list as a basis, whose span is <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span>, by <a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a> and <a href="./linear-algebra-subspaces.html#def-span">Definition&nbsp;6 in Subspaces and Rank</a>; and <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> has dimension <span class="math inline">\(0\)</span>, by <a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>). By <a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>, that is when <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-solution-unique" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Three systems)</strong></span> &nbsp;</p>
@@ -1361,19 +1361,19 @@ r
 \begin{aligned}
 {\mathbf{X}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
-&amp;&amp; \text{(}\href{linear-algebra-subspaces.qmd#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{, with coefficients } 1 \text{ and } -1 \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{, with coefficients } 1 \text{ and } -1 \text{)}
 \\
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\,(\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 &amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \text{)}
 \\
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- ({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}\,({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- ({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}\,({\mathbf{X}}^{\top} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
 &amp;&amp; \text{(first step)}
 \\
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathopen{}\left(({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}\,({\mathbf{X}}^{\top} \mathbf{X})\right)\mathclose{}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- ({\mathbf{X}}^{\top} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
 &amp;&amp; \text{(}\href{#def-generalized-inverse}{\text{Definition~1}}\text{)}
@@ -1394,10 +1394,10 @@ r
 \begin{aligned}
 ({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}\,({\mathbf{X}}^{\top} \mathbf{X})
 &amp;= \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for the first product)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for the first product)}
 \\
 &amp;= \begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>Then</p>
@@ -1405,10 +1405,10 @@ r
 \begin{aligned}
 \mathbf{X}\mathbf{G} {\mathbf{X}}^{\top}
 &amp;= \begin{bmatrix} \frac{1}{2} &amp; 0 \\ \frac{1}{2} &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{X}\mathbf{G} \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{X}\mathbf{G} \text{)}
 \\
 &amp;= \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
 \]</span></p>
 <p>the hat matrix of the intercept-only model (<a href="./linear-algebra-projections.html#exm-hat-matrix">Example&nbsp;2 in Design Matrices and Projections</a>). Another generalized inverse, <span class="math inline">\(\mathbf{G}' = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span>, which is one because <span class="math inline">\(({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}' = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span> and that times <span class="math inline">\({\mathbf{X}}^{\top} \mathbf{X}\)</span> is again <span class="math inline">\(\begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}\)</span>, gives <span class="math inline">\(\mathbf{X}\mathbf{G}' = \begin{bmatrix} 0 &amp; \frac{1}{2} \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span> and the same <span class="math inline">\(\mathbf{X}\mathbf{G}' {\mathbf{X}}^{\top} = \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix}\)</span>, as <a href="#/thm-projector-generalized-inverse" class="quarto-xref">Theorem&nbsp;12</a> says it must. Both project onto <span class="math inline">\(\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, the column space of the intercept-only design.</p>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:13:13 (PST)
+Last modified: 2026-11-30 10:52:33 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -101,7 +101,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 >   && \text{(}{\operatorname{log}\mathopen{}\left\{e\right\}\mathclose{}} = 1 \text{, by }\href{#exm-natural-log}{\text{Example~3}}\text{)}
 >   \\
 >   &= {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}
->   && \text{(}\href{algebra-sums.qmd#thm-mult-one}{\text{Theorem~4 in Sums, Products and Quotients}}\text{)}
+>   && \text{(}\href{algebra-sums.html#thm-mult-one}{\text{Theorem~4 in Sums, Products and Quotients}}\text{)}
 >   \end{aligned}$$
 >
 >   So $e^x$ and ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ are two names for the same number.

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:13:13 (PST)
+Last modified: 2026-11-30 10:52:33 (PST)
 
 # 1 Integration
 
@@ -853,7 +853,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Example 22 (The integral of** $x^3$ over $[-2, 2]$) The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.llms.md#def-odd-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-odd-function) shows, and is [continuous on](#def-continuous-on-interval) $[-2, 2]$, so [Theorem 7](#thm-integral-odd-function) gives $\int_{-2}^{2} x^3\,dx = 0$ without computing an [antiderivative](#def-antiderivative). [Theorem 6](#thm-ftc-part2) confirms the value, with the antiderivative $x^4 / 4$:
+> **Example 22 (The integral of** $x^3$ over ${\mathopen{}\left[-2, 2\right]\mathclose{}}$) The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.llms.md#def-odd-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-odd-function) shows, and is [continuous on](#def-continuous-on-interval) $[-2, 2]$, so [Theorem 7](#thm-integral-odd-function) gives $\int_{-2}^{2} x^3\,dx = 0$ without computing an [antiderivative](#def-antiderivative). [Theorem 6](#thm-ftc-part2) confirms the value, with the antiderivative $x^4 / 4$:
 >
 > $$\begin{aligned}
 > \int_{-2}^{2} x^3\,dx &= \mathopen{}\left[\frac{x^4}{4}\right]\mathclose{}_{-2}^{2} \\
@@ -905,7 +905,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Example 23 (The integral of** $x^2$ over $[-1, 1]$) The [square](algebra-basics.llms.md#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.llms.md#def-even-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-even-function) shows, and is [continuous on](#def-continuous-on-interval) $[-1, 1]$, so [Theorem 8](#thm-integral-even-function) gives
+> **Example 23 (The integral of** $x^2$ over ${\mathopen{}\left[-1, 1\right]\mathclose{}}$) The [square](algebra-basics.llms.md#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.llms.md#def-even-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-even-function) shows, and is [continuous on](#def-continuous-on-interval) $[-1, 1]$, so [Theorem 8](#thm-integral-even-function) gives
 >
 > $$\begin{aligned}
 > \int_{-1}^{1} x^2\,dx &= 2 \int_{0}^{1} x^2\,dx \\

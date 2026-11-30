@@ -304,7 +304,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 23:13:13 (PST)</p>
+  <p class="date">Last modified: 2026-11-30 10:52:33 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -466,8 +466,105 @@ c_1 + 4 c_2 = 0.
 <p>Subtracting the first equation from the second gives <span class="math inline">\(2 c_2 = 0\)</span>, so <span class="math inline">\(c_2 = 0\)</span>, and then <span class="math inline">\(c_1 = 0\)</span>. So the two <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{X}\)</span></a> are <a href="#/def-linearly-independent">linearly independent</a>, the <a href="#/def-rank">rank</a> of <span class="math inline">\(\mathbf{X}\)</span> is <span class="math inline">\(2\)</span>, and <span class="math inline">\(\mathbf{X}\)</span> has <a href="#/def-full-column-rank">full column rank</a>.</p>
 </div>
 </section>
-<section id="sec-subspaces" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Subspaces</h2>
+<section id="sec-vector-spaces" class="slide level2" data-number="2">
+<h2><span class="header-section-number">2</span> Vector spaces</h2>
+</section>
+<section class="slide level2 scrollable">
+
+<div id="def-vector-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Real vector space, vector space, linear space)</strong></span> A <strong>real vector space</strong> <span class="citation" data-cites="wikipedia_vector_space"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> (also called a <strong>vector space</strong> over the <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>, or a <strong>linear space</strong>) is a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> <span class="math inline">\(V\)</span> of elements called vectors, together with two operations:</p>
+<ul>
+<li>addition, which combines two vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V\)</span> into a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V\)</span>;</li>
+<li><a href="./linear-algebra-matrices.html#def-scalar-mult">scalar multiplication</a>, which combines a <a href="./linear-algebra-vectors.html#def-scalar">scalar</a> <span class="math inline">\(a \in \mathbb{R}\)</span> and a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span> into a vector <span class="math inline">\(a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span>.</li>
+</ul>
+<p>The two operations must satisfy the following eight axioms <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in V\)</span> and all scalars <span class="math inline">\(a, b \in \mathbb{R}\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>;</li>
+<li><span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\)</span>;</li>
+<li>there is a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in V\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span>;</li>
+<li>for each <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span> there is a vector <span class="math inline">\(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>;</li>
+<li><span class="math inline">\(a (b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (a b) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>;</li>
+<li><span class="math inline">\(1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>;</li>
+<li><span class="math inline">\(a (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span>;</li>
+<li><span class="math inline">\((a + b) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</li>
+</ol>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exm-vector-space-reals" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (<span class="math inline">\(\mathbb{R}^p\)</span> is a vector space)</strong></span> The <a href="./linear-algebra-vectors.html#def-real-coordinate-space">set <span class="math inline">\(\mathbb{R}^p\)</span></a>, with <a href="./linear-algebra-vectors.html#def-vector-addition">vector addition</a> and <a href="./linear-algebra-matrices.html#def-scalar-mult">scalar multiplication</a>, is a <a href="#/def-vector-space">real vector space</a>. Both operations act entry by entry, so each axiom of <a href="#/def-vector-space" class="quarto-xref">Definition&nbsp;4</a> reduces to the same rule for <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>, applied to each entry. For example, axiom 7 holds because, for each entry <span class="math inline">\(i\)</span>,</p>
+<p><span id="eq-vector-space-reals-axiom-7"><span class="math display">\[
+\begin{aligned}
+(a (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}))_i
+&amp;= a (x_i + y_i)
+&amp;&amp; \text{(scalar multiplication, then vector addition)}
+\\
+&amp;= (a x_i) + (a y_i)
+&amp;&amp; \text{(distributive law for real numbers)}
+\\
+&amp;= ((a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}))_i.
+&amp;&amp; \text{(vector addition, then scalar multiplication)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of axiom 3 is the <a href="./linear-algebra-vectors.html#def-zero-vector">zero vector</a> of <a href="./linear-algebra-vectors.html#def-column-vector">length</a> <span class="math inline">\(p\)</span>, and the vector <span class="math inline">\(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of axiom 4 is <span class="math inline">\((-1) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
+<!-- no-figure: the example checks algebraic axioms entry by entry -->
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exm-not-vector-space" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (A scalar multiplication that breaks a vector space)</strong></span> Take the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">set <span class="math inline">\(\mathbb{R}^2\)</span></a> with <a href="./linear-algebra-vectors.html#def-vector-addition">vector addition</a>, but with a <a href="#/def-vector-space">scalar multiplication</a> that drops the second entry:</p>
+<p><span id="eq-not-vector-space-scalar-mult"><span class="math display">\[
+a \odot {(x_1, x_2)}^{\top} \stackrel{\text{def}}{=}{(a x_1, 0)}^{\top}.
+\tag{2}\]</span></span></p>
+<p>This set with these two operations is not a <a href="#/def-vector-space">real vector space</a>, because it fails axiom 6 of <a href="#/def-vector-space" class="quarto-xref">Definition&nbsp;4</a>:</p>
+<p><span id="eq-not-vector-space-axiom-6"><span class="math display">\[
+\begin{aligned}
+1 \odot {(0, 1)}^{\top}
+&amp;= {(1 \cdot 0, 0)}^{\top}
+&amp;&amp; \text{(}\href{#eq-not-vector-space-scalar-mult}{\text{Equation~2}}\text{)}
+\\
+&amp;= {(0, 0)}^{\top}
+&amp;&amp; \text{(multiply)}
+\\
+&amp;\neq {(0, 1)}^{\top}.
+&amp;&amp; \text{(the second entries differ)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>The other seven axioms hold. Axioms 1 to 4 use ordinary vector addition. Axioms 5, 7 and 8 hold because both sides have first entry <span class="math inline">\(a b x_1\)</span>, <span class="math inline">\(a (x_1 + y_1)\)</span> or <span class="math inline">\((a + b) x_1\)</span>, respectively, and second entry <span class="math inline">\(0\)</span>. So a <a href="#/def-vector-space">vector space</a> needs all eight.</p>
+<!-- no-figure: the example checks one algebraic axiom on one vector -->
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exr-vector-space-matrices-practice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Testing whether matrices form a vector space)</strong></span> Vectors in a <a href="#/def-vector-space">real vector space</a> need not be <a href="./linear-algebra-vectors.html#def-column-vector">columns of numbers</a>, and later pages put <a href="./linear-algebra-inner-products.html#def-inner-product">inner products</a> and <a href="./linear-algebra-inner-products.html#def-norm">norms</a> on <a href="#/def-vector-space">spaces</a> of <a href="./linear-algebra-matrices.html#def-matrix">matrices</a>. Let <span class="math inline">\(V\)</span> be the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all <span class="math inline">\(2 \times 3\)</span> matrices with <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> entries, with <a href="./linear-algebra-matrices.html#def-matrix-addition">matrix addition</a> and <a href="./linear-algebra-matrices.html#def-scalar-mult">scalar multiplication</a>.</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>Compare the two operations with the operations on <span class="math inline">\(\mathbb{R}^p\)</span> in the <a href="#/exm-vector-space-reals">example showing that <span class="math inline">\(\mathbb{R}^p\)</span> is a vector space</a>, and find the <a href="./linear-algebra-matrices.html#def-matrix">matrices</a> that play the roles of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in axioms 3 and 4 of <a href="#/def-vector-space" class="quarto-xref">Definition&nbsp;4</a>.</p>
+</div>
+</div>
+</div>
+<p>Explain whether <span class="math inline">\(V\)</span> is a <a href="#/def-vector-space">real vector space</a>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="sol-vector-space-matrices-practice" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>Yes: the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> <span class="math inline">\(V\)</span> of <span class="math inline">\(2 \times 3\)</span> <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <a href="./linear-algebra-matrices.html#def-matrix">matrices</a> is a <a href="#/def-vector-space">real vector space</a>. The <a href="./linear-algebra-matrices.html#def-matrix-addition">sum</a> of two <span class="math inline">\(2 \times 3\)</span> matrices, and a <a href="./linear-algebra-matrices.html#def-scalar-mult">scalar multiple</a> of one, are again <span class="math inline">\(2 \times 3\)</span> matrices, so both operations stay inside <span class="math inline">\(V\)</span>. Both operations act entry by entry, as the operations on <span class="math inline">\(\mathbb{R}^p\)</span> do in <a href="#/exm-vector-space-reals" class="quarto-xref">Example&nbsp;3</a>, so each of the eight axioms of <a href="#/def-vector-space" class="quarto-xref">Definition&nbsp;4</a> reduces to the same rule for <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>, applied to each of the six entries.</p>
+<p>The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of axiom 3 is the <span class="math inline">\(2 \times 3\)</span> <a href="./linear-algebra-matrices.html#def-zero-matrix">zero matrix</a>, and the vector <span class="math inline">\(-\mathbf{A}\)</span> of axiom 4 is <span class="math inline">\((-1) \mathbf{A}\)</span>, the matrix whose entries are the negatives of the entries of <span class="math inline">\(\mathbf{A}\)</span>. So a vector in a <a href="#/def-vector-space">vector space</a> need not be a <a href="./linear-algebra-vectors.html#def-column-vector">column vector</a>: here each vector is a matrix.</p>
+</div>
+</section>
+<section id="sec-subspaces" class="slide level2" data-number="3">
+<h2><span class="header-section-number">3</span> Subspaces</h2>
 </section>
 <section class="slide level2">
 
@@ -480,7 +577,7 @@ c_1 + 4 c_2 = 0.
 <p><strong>Source and license</strong></p>
 </div>
 <div class="callout-content">
-<p>This section is adapted from <span class="citation" data-cites="zhou2024vecsp">Zhou <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, used under the MIT License. The license text is:</p>
+<p>This section is adapted from <span class="citation" data-cites="zhou2024vecsp">Zhou <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, used under the MIT License. The license text is:</p>
 <blockquote>
 <p>Copyright (c) 2024 ucla-biostat-216</p>
 <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
@@ -494,7 +591,7 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2 scrollable">
 
 <div id="def-subspace" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Subspace, linear subspace)</strong></span> A set <span class="math inline">\(\mathcal{S}\)</span> of vectors in <span class="math inline">\(\mathbb{R}^p\)</span> is a <strong>subspace</strong> <span class="citation" data-cites="wikipedia_linear_subspace"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> of <span class="math inline">\(\mathbb{R}^p\)</span> if it is not empty and it is closed under vector addition and scalar multiplication:</p>
+<p><span class="theorem-title"><strong>Definition 5 (Subspace, linear subspace)</strong></span> A set <span class="math inline">\(\mathcal{S}\)</span> of vectors in <span class="math inline">\(\mathbb{R}^p\)</span> is a <strong>subspace</strong> <span class="citation" data-cites="wikipedia_linear_subspace"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> of <span class="math inline">\(\mathbb{R}^p\)</span> if it is not empty and it is closed under vector addition and scalar multiplication:</p>
 <ol type="1">
 <li>if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}\)</span>, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}\)</span>;</li>
 <li>if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>, then <span class="math inline">\(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span>.</li>
@@ -505,7 +602,7 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="exm-subspace" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A line through the origin is a subspace)</strong></span> Let <span class="math inline">\(\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}\)</span>, the line in <span class="math inline">\(\mathbb{R}^2\)</span> through <span class="math inline">\((0, 0)\)</span> and <span class="math inline">\((1, 2)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (A line through the origin is a subspace)</strong></span> Let <span class="math inline">\(\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}\)</span>, the line in <span class="math inline">\(\mathbb{R}^2\)</span> through <span class="math inline">\((0, 0)\)</span> and <span class="math inline">\((1, 2)\)</span>.</p>
 <ul>
 <li><strong>Addition:</strong> <span class="math inline">\(a\,(1, 2) + b\,(1, 2) = (a + b)\,(1, 2)\)</span>, which is in <span class="math inline">\(\mathcal{S}\)</span>.</li>
 <li><strong>Scalar multiplication:</strong> <span class="math inline">\(c\,\mathopen{}\left(a\,(1, 2)\right)\mathclose{} = (ca)\,(1, 2)\)</span>, which is in <span class="math inline">\(\mathcal{S}\)</span>.</li>
@@ -516,13 +613,13 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="exm-not-subspace" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (A line that misses the origin is not a subspace)</strong></span> Let <span class="math inline">\(\mathcal{T} = \mathopen{}\left\{(x, 1) : x \in \mathbb{R}\right\}\mathclose{}\)</span>, the horizontal line in <span class="math inline">\(\mathbb{R}^2\)</span> at height <span class="math inline">\(1\)</span>. The vectors <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((2, 1)\)</span> are in <span class="math inline">\(\mathcal{T}\)</span>, but their sum <span class="math inline">\((2, 2)\)</span> is not, because its second entry is <span class="math inline">\(2\)</span>, not <span class="math inline">\(1\)</span>. So <span class="math inline">\(\mathcal{T}\)</span> is not closed under addition, and it is not a subspace.</p>
+<p><span class="theorem-title"><strong>Example 6 (A line that misses the origin is not a subspace)</strong></span> Let <span class="math inline">\(\mathcal{T} = \mathopen{}\left\{(x, 1) : x \in \mathbb{R}\right\}\mathclose{}\)</span>, the horizontal line in <span class="math inline">\(\mathbb{R}^2\)</span> at height <span class="math inline">\(1\)</span>. The vectors <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((2, 1)\)</span> are in <span class="math inline">\(\mathcal{T}\)</span>, but their sum <span class="math inline">\((2, 2)\)</span> is not, because its second entry is <span class="math inline">\(2\)</span>, not <span class="math inline">\(1\)</span>. So <span class="math inline">\(\mathcal{T}\)</span> is not closed under addition, and it is not a subspace.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exr-subspace-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Testing whether vectors with a nonnegative second entry are a subspace)</strong></span> A constraint such as “this entry is at least <span class="math inline">\(0\)</span>” cuts out a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of vectors, and it is worth knowing whether that set is a <a href="#/def-subspace">subspace</a>. Let</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Testing whether vectors with a nonnegative second entry are a subspace)</strong></span> A constraint such as “this entry is at least <span class="math inline">\(0\)</span>” cuts out a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of vectors, and it is worth knowing whether that set is a <a href="#/def-subspace">subspace</a>. Let</p>
 <p><span class="math display">\[
 \mathcal{H} = \mathopen{}\left\{(x, y) \in \mathbb{R}^2 : y \ge 0\right\}\mathclose{},
 \]</span></p>
@@ -537,7 +634,7 @@ c_1 + 4 c_2 = 0.
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>Check condition 2 of <a href="#/def-subspace" class="quarto-xref">Definition&nbsp;4</a> with <span class="math inline">\(c = -1\)</span>.</p>
+<p>Check condition 2 of <a href="#/def-subspace" class="quarto-xref">Definition&nbsp;5</a> with <span class="math inline">\(c = -1\)</span>.</p>
 </div>
 </div>
 </div>
@@ -546,13 +643,13 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="sol-subspace-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>No. The vector <span class="math inline">\({(0, 1)}^{\top}\)</span> is in <span class="math inline">\(\mathcal{H}\)</span>, but <span class="math inline">\((-1) \cdot{(0, 1)}^{\top} = {(0, -1)}^{\top}\)</span> is not, because its second entry is negative. So <span class="math inline">\(\mathcal{H}\)</span> fails condition 2 of <a href="#/def-subspace" class="quarto-xref">Definition&nbsp;4</a>, and it is not a <a href="#/def-subspace">subspace</a>. <span class="math inline">\(\mathcal{H}\)</span> does satisfy condition 1, which shows that one condition alone is not enough.</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>No. The vector <span class="math inline">\({(0, 1)}^{\top}\)</span> is in <span class="math inline">\(\mathcal{H}\)</span>, but <span class="math inline">\((-1) \cdot{(0, 1)}^{\top} = {(0, -1)}^{\top}\)</span> is not, because its second entry is negative. So <span class="math inline">\(\mathcal{H}\)</span> fails condition 2 of <a href="#/def-subspace" class="quarto-xref">Definition&nbsp;5</a>, and it is not a <a href="#/def-subspace">subspace</a>. <span class="math inline">\(\mathcal{H}\)</span> does satisfy condition 1, which shows that one condition alone is not enough.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-subspace-zero" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Every subspace contains the zero vector)</strong></span> If <span class="math inline">\(\mathcal{S}\)</span> is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="#/def-subspace" class="quarto-xref">Definition&nbsp;4</a>), then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 1 (Every subspace contains the zero vector)</strong></span> If <span class="math inline">\(\mathcal{S}\)</span> is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="#/def-subspace" class="quarto-xref">Definition&nbsp;5</a>), then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>A subspace is not empty, so it contains some vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>. Closure under scalar multiplication with <span class="math inline">\(c = 0\)</span> puts <span class="math inline">\(0 \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> in <span class="math inline">\(\mathcal{S}\)</span>, and <span class="math inline">\(0 \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
@@ -561,14 +658,14 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="exm-subspace-zero" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Using the zero vector to rule out a subspace)</strong></span> The plane <span class="math inline">\(\mathopen{}\left\{(x, y, z) : x + y + z = 1\right\}\mathclose{}\)</span> in <span class="math inline">\(\mathbb{R}^3\)</span> does not contain <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= (0, 0, 0)\)</span>, because <span class="math inline">\(0 + 0 + 0 = 0 \neq 1\)</span>. So, by <a href="#/thm-subspace-zero" class="quarto-xref">Theorem&nbsp;1</a>, it is not a subspace. The line <span class="math inline">\(\mathcal{T}\)</span> in <a href="#/exm-not-subspace" class="quarto-xref">Example&nbsp;4</a> fails the same test: <span class="math inline">\((0, 0)\)</span> is not in <span class="math inline">\(\mathcal{T}\)</span>, because its second entry is not <span class="math inline">\(1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Using the zero vector to rule out a subspace)</strong></span> The plane <span class="math inline">\(\mathopen{}\left\{(x, y, z) : x + y + z = 1\right\}\mathclose{}\)</span> in <span class="math inline">\(\mathbb{R}^3\)</span> does not contain <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= (0, 0, 0)\)</span>, because <span class="math inline">\(0 + 0 + 0 = 0 \neq 1\)</span>. So, by <a href="#/thm-subspace-zero" class="quarto-xref">Theorem&nbsp;1</a>, it is not a subspace. The line <span class="math inline">\(\mathcal{T}\)</span> in <a href="#/exm-not-subspace" class="quarto-xref">Example&nbsp;6</a> fails the same test: <span class="math inline">\((0, 0)\)</span> is not in <span class="math inline">\(\mathcal{T}\)</span>, because its second entry is not <span class="math inline">\(1\)</span>.</p>
 <p>Containing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is necessary but not sufficient. The union of the two coordinate axes in <span class="math inline">\(\mathbb{R}^2\)</span>, <span class="math inline">\(\mathopen{}\left\{(x, 0) : x \in \mathbb{R}\right\}\mathclose{} \cup \mathopen{}\left\{(0, y) : y \in \mathbb{R}\right\}\mathclose{}\)</span>, contains <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, but <span class="math inline">\((1, 0) + (0, 1) = (1, 1)\)</span> lies on neither axis, so the union is not closed under addition and is not a subspace.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exr-subspace-zero-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Testing whether <span class="math inline">\(p_1 + p_2 = 1\)</span> defines a subspace)</strong></span> A coin toss can land heads or tails, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(p_1\)</span> and <span class="math inline">\(p_2\)</span> of those two results satisfy <span class="math inline">\(p_1 + p_2 = 1\)</span>. That condition defines the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a></p>
+<p><span class="theorem-title"><strong>Exercise 6 (Testing whether <span class="math inline">\(p_1 + p_2 = 1\)</span> defines a subspace)</strong></span> A coin toss can land heads or tails, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(p_1\)</span> and <span class="math inline">\(p_2\)</span> of those two results satisfy <span class="math inline">\(p_1 + p_2 = 1\)</span>. That condition defines the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a></p>
 <p><span class="math display">\[
 \mathcal{P} = \mathopen{}\left\{(p_1, p_2) \in \mathbb{R}^2 : p_1 + p_2 = 1\right\}\mathclose{}.
 \]</span></p>
@@ -591,13 +688,13 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="sol-subspace-zero-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>No. The <a href="./linear-algebra-vectors.html#def-zero-vector">zero vector</a> <span class="math inline">\({(0, 0)}^{\top}\)</span> is not in <span class="math inline">\(\mathcal{P}\)</span>, because <span class="math inline">\(0 + 0 = 0 \neq 1\)</span>. By <a href="#/thm-subspace-zero" class="quarto-xref">Theorem&nbsp;1</a>, every <a href="#/def-subspace">subspace</a> contains <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(\mathcal{P}\)</span> is not a subspace.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>No. The <a href="./linear-algebra-vectors.html#def-zero-vector">zero vector</a> <span class="math inline">\({(0, 0)}^{\top}\)</span> is not in <span class="math inline">\(\mathcal{P}\)</span>, because <span class="math inline">\(0 + 0 = 0 \neq 1\)</span>. By <a href="#/thm-subspace-zero" class="quarto-xref">Theorem&nbsp;1</a>, every <a href="#/def-subspace">subspace</a> contains <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(\mathcal{P}\)</span> is not a subspace.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-span" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Span)</strong></span> The <strong>span</strong> <span class="citation" data-cites="wikipedia_linear_span"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> of vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span> is the set of all their linear combinations:</p>
+<p><span class="theorem-title"><strong>Definition 6 (Span)</strong></span> The <strong>span</strong> <span class="citation" data-cites="wikipedia_linear_span"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> of vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span> is the set of all their linear combinations:</p>
 <p><span class="math display">\[
 \operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}
 \stackrel{\text{def}}{=}
@@ -610,7 +707,7 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="exm-span" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Two spans in <span class="math inline">\(\mathbb{R}^3\)</span>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (Two spans in <span class="math inline">\(\mathbb{R}^3\)</span>)</strong></span> &nbsp;</p>
 <ul>
 <li><span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 0, 0), (0, 1, 0)\right\}\mathclose{}\)</span> is the set of vectors <span class="math inline">\((c_1, c_2, 0)\)</span>, the plane <span class="math inline">\(z = 0\)</span> in <span class="math inline">\(\mathbb{R}^3\)</span>.</li>
 <li><span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 2, 3), (2, 4, 6)\right\}\mathclose{}\)</span> is only the line <span class="math inline">\(\mathopen{}\left\{c\,(1, 2, 3) : c \in \mathbb{R}\right\}\mathclose{}\)</span>, because <span class="math inline">\((2, 4, 6) = 2\,(1, 2, 3)\)</span>, so <span class="math inline">\(c_1 (1, 2, 3) + c_2 (2, 4, 6) = (c_1 + 2 c_2)\,(1, 2, 3)\)</span>. Adding a vector to a list does not always enlarge its span.</li>
@@ -620,7 +717,7 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="exr-span-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Testing whether a vector lies in the span of two others)</strong></span> Whether a target can be written as a <a href="./linear-algebra-vectors.html#def-linear-combination">linear combination</a> of a few given vectors is a question about a <a href="#/def-span">span</a>. Let</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Testing whether a vector lies in the span of two others)</strong></span> Whether a target can be written as a <a href="./linear-algebra-vectors.html#def-linear-combination">linear combination</a> of a few given vectors is a question about a <a href="#/def-span">span</a>. Let</p>
 <p><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = \begin{bmatrix}1 \\ 1 \\ 0\end{bmatrix},
 \qquad
@@ -647,13 +744,13 @@ c_1 + 4 c_2 = 0.
 <section class="slide level2">
 
 <div id="sol-span-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Yes. Entry by entry, <span class="math inline">\(c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + c_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {(c_1,\ c_1 + c_2,\ c_2)}^{\top}\)</span>. Matching <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span>, the first entry gives <span class="math inline">\(c_1 = 3\)</span> and the third gives <span class="math inline">\(c_2 = 2\)</span>. Then the second entry is <span class="math inline">\(3 + 2 = 5\)</span>, which matches too, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = 3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span> is in the <a href="#/def-span">span</a>.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>Yes. Entry by entry, <span class="math inline">\(c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + c_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {(c_1,\ c_1 + c_2,\ c_2)}^{\top}\)</span>. Matching <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span>, the first entry gives <span class="math inline">\(c_1 = 3\)</span> and the third gives <span class="math inline">\(c_2 = 2\)</span>. Then the second entry is <span class="math inline">\(3 + 2 = 5\)</span>, which matches too, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = 3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span> is in the <a href="#/def-span">span</a>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="thm-span-subspace" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (A span is a subspace)</strong></span> For any vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span>, <span class="math inline">\(\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}\)</span> (<a href="#/def-span" class="quarto-xref">Definition&nbsp;5</a>) is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="#/def-subspace" class="quarto-xref">Definition&nbsp;4</a>).</p>
+<p><span class="theorem-title"><strong>Theorem 2 (A span is a subspace)</strong></span> For any vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span>, <span class="math inline">\(\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}\)</span> (<a href="#/def-span" class="quarto-xref">Definition&nbsp;6</a>) is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="#/def-subspace" class="quarto-xref">Definition&nbsp;5</a>).</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The span is not empty: it contains <span class="math inline">\(0 \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + \cdots + 0 \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
@@ -687,13 +784,13 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="exm-span-subspace" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The line in <a href="#/exm-subspace" class="quarto-xref">Example&nbsp;3</a> is a span)</strong></span> The line <span class="math inline">\(\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}\)</span> in <a href="#/exm-subspace" class="quarto-xref">Example&nbsp;3</a> is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 2)\right\}\mathclose{}\)</span>, so <a href="#/thm-span-subspace" class="quarto-xref">Theorem&nbsp;2</a> gives a second <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof">proof</a> that it is a <a href="#/def-subspace">subspace</a>. Likewise, the plane <span class="math inline">\(z = 0\)</span> in <a href="#/exm-span" class="quarto-xref">Example&nbsp;6</a> is a subspace of <span class="math inline">\(\mathbb{R}^3\)</span>, because it is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 0, 0), (0, 1, 0)\right\}\mathclose{}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 9 (The line in <a href="#/exm-subspace" class="quarto-xref">Example&nbsp;5</a> is a span)</strong></span> The line <span class="math inline">\(\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}\)</span> in <a href="#/exm-subspace" class="quarto-xref">Example&nbsp;5</a> is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 2)\right\}\mathclose{}\)</span>, so <a href="#/thm-span-subspace" class="quarto-xref">Theorem&nbsp;2</a> gives a second <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof">proof</a> that it is a <a href="#/def-subspace">subspace</a>. Likewise, the plane <span class="math inline">\(z = 0\)</span> in <a href="#/exm-span" class="quarto-xref">Example&nbsp;8</a> is a subspace of <span class="math inline">\(\mathbb{R}^3\)</span>, because it is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 0, 0), (0, 1, 0)\right\}\mathclose{}\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exr-span-subspace-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Recognizing a set of vectors as a span)</strong></span> Describing a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> by free parameters often shows that it is a <a href="#/def-span">span</a>. Let</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Recognizing a set of vectors as a span)</strong></span> Describing a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> by free parameters often shows that it is a <a href="#/def-span">span</a>. Let</p>
 <p><span class="math display">\[
 \mathcal{S} = \mathopen{}\left\{(a + b,\ a - b,\ 2a) : a, b \in \mathbb{R}\right\}\mathclose{}.
 \]</span></p>
@@ -716,7 +813,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="sol-span-subspace-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Yes. For every <span class="math inline">\(a, b \in \mathbb{R}\)</span>,</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>Yes. For every <span class="math inline">\(a, b \in \mathbb{R}\)</span>,</p>
 <p><span class="math display">\[
 \begin{bmatrix}a + b \\ a - b \\ 2a\end{bmatrix} = a \begin{bmatrix}1 \\ 1 \\ 2\end{bmatrix} + b \begin{bmatrix}1 \\ -1 \\ 0\end{bmatrix},
 \]</span></p>
@@ -737,7 +834,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 \begin{aligned}
 (\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i
 &amp;= a_{i1} x_1 + \cdots + a_{in} x_n
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 \\
 &amp;= x_1 a_{i1} + \cdots + x_n a_{in}
 &amp;&amp; \text{(multiplication of numbers is commutative)}
@@ -751,7 +848,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="exm-matvec-columns" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A product as a combination of columns)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 10 (A product as a combination of columns)</strong></span> <span class="math display">\[
 \begin{aligned}
 \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}
 \begin{bmatrix} 1 \\ -1 \end{bmatrix}
@@ -769,7 +866,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="exr-matvec-columns-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Computing a matrix-vector product as a combination of columns)</strong></span> A linear model’s predictions for every observation at once are a <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">matrix-vector product</a> <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, and <a href="#/thm-matvec-columns" class="quarto-xref">Theorem&nbsp;3</a> writes it as a combination of the <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{A}\)</span></a>. Let</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Computing a matrix-vector product as a combination of columns)</strong></span> A linear model’s predictions for every observation at once are a <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">matrix-vector product</a> <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, and <a href="#/thm-matvec-columns" class="quarto-xref">Theorem&nbsp;3</a> writes it as a combination of the <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{A}\)</span></a>. Let</p>
 <p><span class="math display">\[
 \mathbf{A} = \begin{bmatrix}2 &amp; 1 \\ 0 &amp; 3 \\ 1 &amp; -1\end{bmatrix},
 \qquad
@@ -794,7 +891,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="sol-matvec-columns-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>By <a href="#/thm-matvec-columns" class="quarto-xref">Theorem&nbsp;3</a>,</p>
+<p><span class="proof-title"><em>Solution 9</em>. </span>By <a href="#/thm-matvec-columns" class="quarto-xref">Theorem&nbsp;3</a>,</p>
 <p><span class="math display">\[
 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 = 3 \begin{bmatrix}2 \\ 0 \\ 1\end{bmatrix} + 2 \begin{bmatrix}1 \\ 3 \\ -1\end{bmatrix}
@@ -819,12 +916,12 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="exm-matvec-linear" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Applying a matrix to a combination)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (0, 1)\)</span>. Then <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 3)\)</span> and <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, 4)\)</span>, and for the combination <span class="math inline">\(2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, -1)\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 11 (Applying a matrix to a combination)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (0, 1)\)</span>. Then <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 3)\)</span> and <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, 4)\)</span>, and for the combination <span class="math inline">\(2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, -1)\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(2, -1)
 &amp;= (1 \cdot 2 + 2 \cdot(-1),\; 3 \cdot 2 + 4 \cdot(-1))
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 \\
 &amp;= (0, 2)
 &amp;&amp; \text{(arithmetic)}
@@ -839,7 +936,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="exr-matvec-linear-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Applying a matrix to a combination without knowing the matrix)</strong></span> <a href="#/thm-matvec-linear" class="quarto-xref">Theorem&nbsp;4</a> lets a <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">matrix-vector product</a> of a combination be found from the matrix-vector product of each part, even when the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> itself is not known. Suppose that a matrix <span class="math inline">\(\mathbf{A}\)</span> satisfies</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Applying a matrix to a combination without knowing the matrix)</strong></span> <a href="#/thm-matvec-linear" class="quarto-xref">Theorem&nbsp;4</a> lets a <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">matrix-vector product</a> of a combination be found from the matrix-vector product of each part, even when the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> itself is not known. Suppose that a matrix <span class="math inline">\(\mathbf{A}\)</span> satisfies</p>
 <p><span class="math display">\[
 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = \begin{bmatrix}1 \\ 2\end{bmatrix},
 \qquad
@@ -864,7 +961,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="sol-matvec-linear-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>By <a href="#/thm-matvec-linear" class="quarto-xref">Theorem&nbsp;4</a>,</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>By <a href="#/thm-matvec-linear" class="quarto-xref">Theorem&nbsp;4</a>,</p>
 <p><span class="math display">\[
 \mathbf{A}\,(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2)
 = 3 \begin{bmatrix}1 \\ 2\end{bmatrix} + 2 \begin{bmatrix}0 \\ -1\end{bmatrix}
@@ -911,13 +1008,13 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2">
 
 <div id="exm-many-vectors-dependent" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Three vectors in <span class="math inline">\(\mathbb{R}^2\)</span>)</strong></span> <a href="#/thm-many-vectors-dependent" class="quarto-xref">Theorem&nbsp;5</a> says the three vectors <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 1)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span> are linearly dependent, and indeed <span class="math inline">\(1 \cdot(1, 0) + 1 \cdot(0, 1) - 1 \cdot(1, 1) = (0, 0)\)</span>. The theorem says nothing about <span class="math inline">\(k \le p\)</span> vectors: <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span> are linearly independent, while <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, 4)\)</span> are not (<a href="#/exm-linearly-independent" class="quarto-xref">Example&nbsp;1</a>).</p>
+<p><span class="theorem-title"><strong>Example 12 (Three vectors in <span class="math inline">\(\mathbb{R}^2\)</span>)</strong></span> <a href="#/thm-many-vectors-dependent" class="quarto-xref">Theorem&nbsp;5</a> says the three vectors <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 1)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span> are linearly dependent, and indeed <span class="math inline">\(1 \cdot(1, 0) + 1 \cdot(0, 1) - 1 \cdot(1, 1) = (0, 0)\)</span>. The theorem says nothing about <span class="math inline">\(k \le p\)</span> vectors: <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span> are linearly independent, while <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, 4)\)</span> are not (<a href="#/exm-linearly-independent" class="quarto-xref">Example&nbsp;1</a>).</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exr-many-vectors-dependent-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Testing four vectors in <span class="math inline">\(\mathbb{R}^3\)</span> for linear independence)</strong></span> A table of data with more features than observations has more <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> than each column has entries, and <a href="#/thm-many-vectors-dependent" class="quarto-xref">Theorem&nbsp;5</a> settles such cases without any arithmetic. Let</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Testing four vectors in <span class="math inline">\(\mathbb{R}^3\)</span> for linear independence)</strong></span> A table of data with more features than observations has more <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> than each column has entries, and <a href="#/thm-many-vectors-dependent" class="quarto-xref">Theorem&nbsp;5</a> settles such cases without any arithmetic. Let</p>
 <p><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = \begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix},
 \quad
@@ -946,7 +1043,7 @@ c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <section class="slide level2 smaller scrollable" id="references">
 
 <div id="sol-many-vectors-dependent-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>No. There are <span class="math inline">\(k = 4\)</span> vectors in <span class="math inline">\(\mathbb{R}^3\)</span>, and <span class="math inline">\(4 &gt; 3\)</span>, so by <a href="#/thm-many-vectors-dependent" class="quarto-xref">Theorem&nbsp;5</a> they are <a href="#/def-linearly-independent">linearly dependent</a>.</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>No. There are <span class="math inline">\(k = 4\)</span> vectors in <span class="math inline">\(\mathbb{R}^3\)</span>, and <span class="math inline">\(4 &gt; 3\)</span>, so by <a href="#/thm-many-vectors-dependent" class="quarto-xref">Theorem&nbsp;5</a> they are <a href="#/def-linearly-independent">linearly dependent</a>.</p>
 </div>
 
 
@@ -1147,14 +1244,17 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
 <div id="ref-wikipedia_rank_linear_algebra" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Rank (linear algebra) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Rank_(linear_algebra)">https://en.wikipedia.org/wiki/Rank_(linear_algebra)</a></div>
 </div>
+<div id="ref-wikipedia_vector_space" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Vector space — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Vector_space">https://en.wikipedia.org/wiki/Vector_space</a></div>
+</div>
 <div id="ref-zhou2024vecsp" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Zhou, <span>“Vector space.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/04-vecsp/04-vecsp.html">https://ucla-biostat-216.github.io/2024fall/slides/04-vecsp/04-vecsp.html</a></div>
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">H. Zhou, <span>“Vector space.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/04-vecsp/04-vecsp.html">https://ucla-biostat-216.github.io/2024fall/slides/04-vecsp/04-vecsp.html</a></div>
 </div>
 <div id="ref-wikipedia_linear_subspace" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Linear subspace — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_subspace">https://en.wikipedia.org/wiki/Linear_subspace</a></div>
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Linear subspace — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_subspace">https://en.wikipedia.org/wiki/Linear_subspace</a></div>
 </div>
 <div id="ref-wikipedia_linear_span" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Linear span — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_span">https://en.wikipedia.org/wiki/Linear_span</a></div>
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Linear span — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_span">https://en.wikipedia.org/wiki/Linear_span</a></div>
 </div>
 </div>
 </section>

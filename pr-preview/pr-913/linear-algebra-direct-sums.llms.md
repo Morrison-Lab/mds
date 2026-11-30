@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:13:13 (PST)
+Last modified: 2026-11-30 10:52:33 (PST)
 
 # 1 Sums and direct sums
 
@@ -14,7 +14,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Sum of subspaces)** The **sum** of two subspaces $\mathcal{S}_1$ and $\mathcal{S}_2$ of $\mathbb{R}^p$ ([Definition 4 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)) is the set of all sums of a vector from $\mathcal{S}_1$ and a vector from $\mathcal{S}_2$:
+> **Definition 1 (Sum of subspaces)** The **sum** of two subspaces $\mathcal{S}_1$ and $\mathcal{S}_2$ of $\mathbb{R}^p$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)) is the set of all sums of a vector from $\mathcal{S}_1$ and a vector from $\mathcal{S}_2$:
 >
 > $$\mathcal{S}_1 + \mathcal{S}_2
 > \stackrel{\text{def}}{=}
@@ -44,7 +44,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Sums and intersections of subspaces are subspaces)** If $\mathcal{S}_1$ and $\mathcal{S}_2$ are subspaces of $\mathbb{R}^p$ ([Definition 4 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)), then $\mathcal{S}_1 + \mathcal{S}_2$ ([Definition 1](#def-subspace-sum)) and $\mathcal{S}_1 \cap \mathcal{S}_2$ are subspaces of $\mathbb{R}^p$.
+> **Theorem 1 (Sums and intersections of subspaces are subspaces)** If $\mathcal{S}_1$ and $\mathcal{S}_2$ are subspaces of $\mathbb{R}^p$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)), then $\mathcal{S}_1 + \mathcal{S}_2$ ([Definition 1](#def-subspace-sum)) and $\mathcal{S}_1 \cap \mathcal{S}_2$ are subspaces of $\mathbb{R}^p$.
 
 > **NOTE:**
 >
@@ -167,7 +167,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 2](#thm-dim-sum), the two sides differ by $\dim(\mathcal{S}_1 \cap \mathcal{S}_2) \ge 0$. That dimension is $0$ exactly when a basis of the intersection is the empty list, that is, when the intersection is the span of the empty list, $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span), [Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)).
+> *Proof*. By [Theorem 2](#thm-dim-sum), the two sides differ by $\dim(\mathcal{S}_1 \cap \mathcal{S}_2) \ge 0$. That dimension is $0$ exactly when a basis of the intersection is the empty list, that is, when the intersection is the span of the empty list, $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span), [Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)).
 
 > **NOTE:**
 >
@@ -248,16 +248,16 @@ Last modified: 2026-11-29 23:13:13 (PST)
 > $$\begin{aligned}
 > \operatorname{rank}(\mathbf{A} + \mathbf{B})
 > &= \dim\mathopen{}\left(\mathcal{C}(\mathbf{A} + \mathbf{B})\right)\mathclose{}
-> && \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-dim}{\text{Theorem~1 in Rank-Nullity and Rank Factorization}}\text{)}
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-dim}{\text{Theorem~1 in Rank-Nullity and Rank Factorization}}\text{)}
 > \\
 > &\le \dim\mathopen{}\left(\mathcal{C}(\mathbf{A}) + \mathcal{C}(\mathbf{B})\right)\mathclose{}
-> && \text{(the containment, and part 2 of }\href{linear-algebra-bases.qmd#thm-dim-bound}{\text{Theorem~5 in Bases and Dimension}}\text{)}
+> && \text{(the containment, and part 2 of }\href{linear-algebra-bases.html#thm-dim-bound}{\text{Theorem~5 in Bases and Dimension}}\text{)}
 > \\
 > &\le \dim\mathopen{}\left(\mathcal{C}(\mathbf{A})\right)\mathclose{} + \dim\mathopen{}\left(\mathcal{C}(\mathbf{B})\right)\mathclose{}
 > && \text{(}\href{#cor-dim-subadditive}{\text{Corollary~1}}\text{)}
 > \\
 > &= \operatorname{rank}(\mathbf{A}) + \operatorname{rank}(\mathbf{B}).
-> && \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-dim}{\text{Theorem~1 in Rank-Nullity and Rank Factorization}}\text{)}
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-dim}{\text{Theorem~1 in Rank-Nullity and Rank Factorization}}\text{)}
 > \end{aligned}$$
 
 > **NOTE:**

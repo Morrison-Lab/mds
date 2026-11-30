@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:13:13 (PST)
+Last modified: 2026-11-30 10:52:33 (PST)
 
 # 1 Polynomials
 
@@ -304,9 +304,9 @@ Last modified: 2026-11-29 23:13:13 (PST)
 > \\&= 0 + b
 > && \text{(any number times } 0 \text{ is } 0 \text{)}
 > \\&= b + 0
-> && \text{(}\href{algebra-sums.qmd#thm-sum-symmetric}{\text{Theorem~2 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-sum-symmetric}{\text{Theorem~2 in Sums, Products and Quotients}}\text{)}
 > \\&= b
-> && \text{(}\href{algebra-sums.qmd#thm-add-ident}{\text{Theorem~1 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-add-ident}{\text{Theorem~1 in Sums, Products and Quotients}}\text{)}
 > \end{aligned}$$
 >
 > **Part 2.** First the numerator:
@@ -318,17 +318,17 @@ Last modified: 2026-11-29 23:13:13 (PST)
 > \\&= m x_2 + b - m x_1 - b
 > && \text{(subtracting a sum subtracts each term)}
 > \\&= m x_2 - m x_1 + b - b
-> && \text{(}\href{algebra-sums.qmd#thm-sum-symmetric}{\text{Theorem~2 in Sums, Products and Quotients}}\text{, swapping } b \text{ and } {-m x_1} \text{)}
+> && \text{(}\href{algebra-sums.html#thm-sum-symmetric}{\text{Theorem~2 in Sums, Products and Quotients}}\text{, swapping } b \text{ and } {-m x_1} \text{)}
 > \\&= (m x_2 - m x_1) + (b - b)
-> && \text{(}\href{algebra-sums.qmd#thm-sum-assoc}{\text{Theorem~3 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-sum-assoc}{\text{Theorem~3 in Sums, Products and Quotients}}\text{)}
 > \\&= (m x_2 - m x_1) + 0
 > && (b - b = 0)
 > \\&= m x_2 - m x_1
-> && \text{(}\href{algebra-sums.qmd#thm-add-ident}{\text{Theorem~1 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-add-ident}{\text{Theorem~1 in Sums, Products and Quotients}}\text{)}
 > \\&= m x_2 + m (-x_1)
-> && (-(m x_1) = m (-x_1) \text{, by }\href{algebra-basics.qmd#thm-negative-one}{\text{Theorem~8 in Equalities, Inequalities and Minimizers}}\text{ and }\href{algebra-sums.qmd#thm-prod-assoc}{\text{Theorem~6 in Sums, Products and Quotients}}\text{)}
+> && (-(m x_1) = m (-x_1) \text{, by }\href{algebra-basics.html#thm-negative-one}{\text{Theorem~8 in Equalities, Inequalities and Minimizers}}\text{ and }\href{algebra-sums.html#thm-prod-assoc}{\text{Theorem~6 in Sums, Products and Quotients}}\text{)}
 > \\&= m (x_2 + (-x_1))
-> && \text{(}\href{algebra-sums.qmd#thm-mult-distr}{\text{Theorem~8 in Sums, Products and Quotients}}\text{, read right to left)}
+> && \text{(}\href{algebra-sums.html#thm-mult-distr}{\text{Theorem~8 in Sums, Products and Quotients}}\text{, read right to left)}
 > \\&= m (x_2 - x_1)
 > && \text{(adding a negative is subtracting)}
 > \end{aligned}$$
@@ -340,15 +340,15 @@ Last modified: 2026-11-29 23:13:13 (PST)
 > &= \frac{m d}{d}
 > && \text{(the numerator above)}
 > \\&= (m d) \cdot\frac{1}{d}
-> && \text{(}\href{algebra-sums.qmd#thm-prod-div}{\text{Theorem~7 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-prod-div}{\text{Theorem~7 in Sums, Products and Quotients}}\text{)}
 > \\&= m \cdot\mathopen{}\left(d \cdot\frac{1}{d}\right)\mathclose{}
-> && \text{(}\href{algebra-sums.qmd#thm-prod-assoc}{\text{Theorem~6 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-prod-assoc}{\text{Theorem~6 in Sums, Products and Quotients}}\text{)}
 > \\&= m \cdot\frac{d}{d}
-> && \text{(}\href{algebra-sums.qmd#thm-prod-div}{\text{Theorem~7 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-prod-div}{\text{Theorem~7 in Sums, Products and Quotients}}\text{)}
 > \\&= m \cdot 1
 > && \text{(a nonzero number divided by itself is } 1 \text{)}
 > \\&= m
-> && \text{(}\href{algebra-sums.qmd#thm-mult-one}{\text{Theorem~4 in Sums, Products and Quotients}}\text{)}
+> && \text{(}\href{algebra-sums.html#thm-mult-one}{\text{Theorem~4 in Sums, Products and Quotients}}\text{)}
 > \end{aligned}$$
 >
 > **Part 3.** Part 1, applied to each formula, gives

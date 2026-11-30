@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:13:13 (PST)
+Last modified: 2026-11-30 10:52:33 (PST)
 
 # 1 Rank
 
@@ -113,11 +113,90 @@ Last modified: 2026-11-29 23:13:13 (PST)
 >
 > Subtracting the first equation from the second gives $2 c_2 = 0$, so $c_2 = 0$, and then $c_1 = 0$. So the two [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{X}$ are [linearly independent](#def-linearly-independent), the [rank](#def-rank) of $\mathbf{X}$ is $2$, and $\mathbf{X}$ has [full column rank](#def-full-column-rank).
 
-# 2 Subspaces
+# 2 Vector spaces
 
 > **NOTE:**
 >
-> This section is adapted from Zhou [\[3\]](#ref-zhou2024vecsp), used under the MIT License. The license text is:
+> **Definition 4 (Real vector space, vector space, linear space)** A **real vector space** [\[3\]](#ref-wikipedia_vector_space) (also called a **vector space** over the [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), or a **linear space**) is a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $V$ of elements called vectors, together with two operations:
+>
+> - addition, which combines two vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V$ into a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V$;
+> - [scalar multiplication](linear-algebra-matrices.llms.md#def-scalar-mult), which combines a [scalar](linear-algebra-vectors.llms.md#def-scalar) $a \in \mathbb{R}$ and a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ into a vector $a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$.
+>
+> The two operations must satisfy the following eight axioms [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\in V$ and all scalars $a, b \in \mathbb{R}$:
+>
+> 1.  $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$;
+> 2.  $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$;
+> 3.  there is a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in V$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$;
+> 4.  for each $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ there is a vector $-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$;
+> 5.  $a (b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (a b) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$;
+> 6.  $1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$;
+> 7.  $a (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$;
+> 8.  $(a + b) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (b \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+
+> **NOTE:**
+>
+> **Example 3 (**$\mathbb{R}^p$ is a vector space) The [set](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^p$, with [vector addition](linear-algebra-vectors.llms.md#def-vector-addition) and [scalar multiplication](linear-algebra-matrices.llms.md#def-scalar-mult), is a [real vector space](#def-vector-space). Both operations act entry by entry, so each axiom of [Definition 4](#def-vector-space) reduces to the same rule for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), applied to each entry. For example, axiom 7 holds because, for each entry $i$,
+>
+> $$\begin{aligned}
+> (a (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}))_i
+> &= a (x_i + y_i)
+> && \text{(scalar multiplication, then vector addition)}
+> \\
+> &= (a x_i) + (a y_i)
+> && \text{(distributive law for real numbers)}
+> \\
+> &= ((a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (a \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}))_i.
+> && \text{(vector addition, then scalar multiplication)}
+> \end{aligned}
+> \tag{1}$$
+>
+> The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of axiom 3 is the [zero vector](linear-algebra-vectors.llms.md#def-zero-vector) of [length](linear-algebra-vectors.llms.md#def-column-vector) $p$, and the vector $-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of axiom 4 is $(-1) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+
+> **NOTE:**
+>
+> **Example 4 (A scalar multiplication that breaks a vector space)** Take the [set](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathbb{R}^2$ with [vector addition](linear-algebra-vectors.llms.md#def-vector-addition), but with a [scalar multiplication](#def-vector-space) that drops the second entry:
+>
+> $$a \odot {(x_1, x_2)}^{\top} \stackrel{\text{def}}{=}{(a x_1, 0)}^{\top}.
+> \tag{2}$$
+>
+> This set with these two operations is not a [real vector space](#def-vector-space), because it fails axiom 6 of [Definition 4](#def-vector-space):
+>
+> $$\begin{aligned}
+> 1 \odot {(0, 1)}^{\top}
+> &= {(1 \cdot 0, 0)}^{\top}
+> && \text{(}\href{#eq-not-vector-space-scalar-mult}{\text{Equation~2}}\text{)}
+> \\
+> &= {(0, 0)}^{\top}
+> && \text{(multiply)}
+> \\
+> &\neq {(0, 1)}^{\top}.
+> && \text{(the second entries differ)}
+> \end{aligned}
+> \tag{3}$$
+>
+> The other seven axioms hold. Axioms 1 to 4 use ordinary vector addition. Axioms 5, 7 and 8 hold because both sides have first entry $a b x_1$, $a (x_1 + y_1)$ or $(a + b) x_1$, respectively, and second entry $0$. So a [vector space](#def-vector-space) needs all eight.
+
+> **NOTE:**
+>
+> **Exercise 4 (Testing whether matrices form a vector space)** Vectors in a [real vector space](#def-vector-space) need not be [columns of numbers](linear-algebra-vectors.llms.md#def-column-vector), and later pages put [inner products](linear-algebra-inner-products.llms.md#def-inner-product) and [norms](linear-algebra-inner-products.llms.md#def-norm) on [spaces](#def-vector-space) of [matrices](linear-algebra-matrices.llms.md#def-matrix). Let $V$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all $2 \times 3$ matrices with [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) entries, with [matrix addition](linear-algebra-matrices.llms.md#def-matrix-addition) and [scalar multiplication](linear-algebra-matrices.llms.md#def-scalar-mult).
+>
+> > **TIP:**
+> >
+> > Compare the two operations with the operations on $\mathbb{R}^p$ in the [example showing that](#exm-vector-space-reals) $\mathbb{R}^p$ is a vector space, and find the [matrices](linear-algebra-matrices.llms.md#def-matrix) that play the roles of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in axioms 3 and 4 of [Definition 4](#def-vector-space).
+>
+> Explain whether $V$ is a [real vector space](#def-vector-space).
+
+> **NOTE:**
+>
+> *Solution 4*. Yes: the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $V$ of $2 \times 3$ [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) [matrices](linear-algebra-matrices.llms.md#def-matrix) is a [real vector space](#def-vector-space). The [sum](linear-algebra-matrices.llms.md#def-matrix-addition) of two $2 \times 3$ matrices, and a [scalar multiple](linear-algebra-matrices.llms.md#def-scalar-mult) of one, are again $2 \times 3$ matrices, so both operations stay inside $V$. Both operations act entry by entry, as the operations on $\mathbb{R}^p$ do in [Example 3](#exm-vector-space-reals), so each of the eight axioms of [Definition 4](#def-vector-space) reduces to the same rule for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers), applied to each of the six entries.
+>
+> The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of axiom 3 is the $2 \times 3$ [zero matrix](linear-algebra-matrices.llms.md#def-zero-matrix), and the vector $-\mathbf{A}$ of axiom 4 is $(-1) \mathbf{A}$, the matrix whose entries are the negatives of the entries of $\mathbf{A}$. So a vector in a [vector space](#def-vector-space) need not be a [column vector](linear-algebra-vectors.llms.md#def-column-vector): here each vector is a matrix.
+
+# 3 Subspaces
+
+> **NOTE:**
+>
+> This section is adapted from Zhou [\[4\]](#ref-zhou2024vecsp), used under the MIT License. The license text is:
 >
 > > Copyright (c) 2024 ucla-biostat-216
 > >
@@ -129,7 +208,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Subspace, linear subspace)** A set $\mathcal{S}$ of vectors in $\mathbb{R}^p$ is a **subspace** [\[4\]](#ref-wikipedia_linear_subspace) of $\mathbb{R}^p$ if it is not empty and it is closed under vector addition and scalar multiplication:
+> **Definition 5 (Subspace, linear subspace)** A set $\mathcal{S}$ of vectors in $\mathbb{R}^p$ is a **subspace** [\[5\]](#ref-wikipedia_linear_subspace) of $\mathbb{R}^p$ if it is not empty and it is closed under vector addition and scalar multiplication:
 >
 > 1.  if $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}$, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}$;
 > 2.  if $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}$ and $c \in \mathbb{R}$, then $c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}$.
@@ -138,7 +217,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (A line through the origin is a subspace)** Let $\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}$, the line in $\mathbb{R}^2$ through $(0, 0)$ and $(1, 2)$.
+> **Example 5 (A line through the origin is a subspace)** Let $\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}$, the line in $\mathbb{R}^2$ through $(0, 0)$ and $(1, 2)$.
 >
 > - **Addition:** $a\,(1, 2) + b\,(1, 2) = (a + b)\,(1, 2)$, which is in $\mathcal{S}$.
 > - **Scalar multiplication:** $c\,\mathopen{}\left(a\,(1, 2)\right)\mathclose{} = (ca)\,(1, 2)$, which is in $\mathcal{S}$.
@@ -147,11 +226,11 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (A line that misses the origin is not a subspace)** Let $\mathcal{T} = \mathopen{}\left\{(x, 1) : x \in \mathbb{R}\right\}\mathclose{}$, the horizontal line in $\mathbb{R}^2$ at height $1$. The vectors $(0, 1)$ and $(2, 1)$ are in $\mathcal{T}$, but their sum $(2, 2)$ is not, because its second entry is $2$, not $1$. So $\mathcal{T}$ is not closed under addition, and it is not a subspace.
+> **Example 6 (A line that misses the origin is not a subspace)** Let $\mathcal{T} = \mathopen{}\left\{(x, 1) : x \in \mathbb{R}\right\}\mathclose{}$, the horizontal line in $\mathbb{R}^2$ at height $1$. The vectors $(0, 1)$ and $(2, 1)$ are in $\mathcal{T}$, but their sum $(2, 2)$ is not, because its second entry is $2$, not $1$. So $\mathcal{T}$ is not closed under addition, and it is not a subspace.
 
 > **NOTE:**
 >
-> **Exercise 4 (Testing whether vectors with a nonnegative second entry are a subspace)** A constraint such as “this entry is at least $0$” cuts out a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of vectors, and it is worth knowing whether that set is a [subspace](#def-subspace). Let
+> **Exercise 5 (Testing whether vectors with a nonnegative second entry are a subspace)** A constraint such as “this entry is at least $0$” cuts out a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of vectors, and it is worth knowing whether that set is a [subspace](#def-subspace). Let
 >
 > $$\mathcal{H} = \mathopen{}\left\{(x, y) \in \mathbb{R}^2 : y \ge 0\right\}\mathclose{},$$
 >
@@ -161,15 +240,15 @@ Last modified: 2026-11-29 23:13:13 (PST)
 >
 > > **TIP:**
 > >
-> > Check condition 2 of [Definition 4](#def-subspace) with $c = -1$.
+> > Check condition 2 of [Definition 5](#def-subspace) with $c = -1$.
 
 > **NOTE:**
 >
-> *Solution 4*. No. The vector ${(0, 1)}^{\top}$ is in $\mathcal{H}$, but $(-1) \cdot{(0, 1)}^{\top} = {(0, -1)}^{\top}$ is not, because its second entry is negative. So $\mathcal{H}$ fails condition 2 of [Definition 4](#def-subspace), and it is not a [subspace](#def-subspace). $\mathcal{H}$ does satisfy condition 1, which shows that one condition alone is not enough.
+> *Solution 5*. No. The vector ${(0, 1)}^{\top}$ is in $\mathcal{H}$, but $(-1) \cdot{(0, 1)}^{\top} = {(0, -1)}^{\top}$ is not, because its second entry is negative. So $\mathcal{H}$ fails condition 2 of [Definition 5](#def-subspace), and it is not a [subspace](#def-subspace). $\mathcal{H}$ does satisfy condition 1, which shows that one condition alone is not enough.
 
 > **NOTE:**
 >
-> **Theorem 1 (Every subspace contains the zero vector)** If $\mathcal{S}$ is a subspace of $\mathbb{R}^p$ ([Definition 4](#def-subspace)), then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}$.
+> **Theorem 1 (Every subspace contains the zero vector)** If $\mathcal{S}$ is a subspace of $\mathbb{R}^p$ ([Definition 5](#def-subspace)), then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}$.
 
 > **NOTE:**
 >
@@ -177,13 +256,13 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Using the zero vector to rule out a subspace)** The plane $\mathopen{}\left\{(x, y, z) : x + y + z = 1\right\}\mathclose{}$ in $\mathbb{R}^3$ does not contain $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= (0, 0, 0)$, because $0 + 0 + 0 = 0 \neq 1$. So, by [Theorem 1](#thm-subspace-zero), it is not a subspace. The line $\mathcal{T}$ in [Example 4](#exm-not-subspace) fails the same test: $(0, 0)$ is not in $\mathcal{T}$, because its second entry is not $1$.
+> **Example 7 (Using the zero vector to rule out a subspace)** The plane $\mathopen{}\left\{(x, y, z) : x + y + z = 1\right\}\mathclose{}$ in $\mathbb{R}^3$ does not contain $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= (0, 0, 0)$, because $0 + 0 + 0 = 0 \neq 1$. So, by [Theorem 1](#thm-subspace-zero), it is not a subspace. The line $\mathcal{T}$ in [Example 6](#exm-not-subspace) fails the same test: $(0, 0)$ is not in $\mathcal{T}$, because its second entry is not $1$.
 >
 > Containing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is necessary but not sufficient. The union of the two coordinate axes in $\mathbb{R}^2$, $\mathopen{}\left\{(x, 0) : x \in \mathbb{R}\right\}\mathclose{} \cup \mathopen{}\left\{(0, y) : y \in \mathbb{R}\right\}\mathclose{}$, contains $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, but $(1, 0) + (0, 1) = (1, 1)$ lies on neither axis, so the union is not closed under addition and is not a subspace.
 
 > **NOTE:**
 >
-> **Exercise 5 (Testing whether** $p_1 + p_2 = 1$ defines a subspace) A coin toss can land heads or tails, and the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_1$ and $p_2$ of those two results satisfy $p_1 + p_2 = 1$. That condition defines the [set](https://morrison-lab.github.io/mcs/sets.html#def-set)
+> **Exercise 6 (Testing whether** $p_1 + p_2 = 1$ defines a subspace) A coin toss can land heads or tails, and the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_1$ and $p_2$ of those two results satisfy $p_1 + p_2 = 1$. That condition defines the [set](https://morrison-lab.github.io/mcs/sets.html#def-set)
 >
 > $$\mathcal{P} = \mathopen{}\left\{(p_1, p_2) \in \mathbb{R}^2 : p_1 + p_2 = 1\right\}\mathclose{}.$$
 >
@@ -195,11 +274,11 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. No. The [zero vector](linear-algebra-vectors.llms.md#def-zero-vector) ${(0, 0)}^{\top}$ is not in $\mathcal{P}$, because $0 + 0 = 0 \neq 1$. By [Theorem 1](#thm-subspace-zero), every [subspace](#def-subspace) contains $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so $\mathcal{P}$ is not a subspace.
+> *Solution 6*. No. The [zero vector](linear-algebra-vectors.llms.md#def-zero-vector) ${(0, 0)}^{\top}$ is not in $\mathcal{P}$, because $0 + 0 = 0 \neq 1$. By [Theorem 1](#thm-subspace-zero), every [subspace](#def-subspace) contains $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so $\mathcal{P}$ is not a subspace.
 
 > **NOTE:**
 >
-> **Definition 5 (Span)** The **span** [\[5\]](#ref-wikipedia_linear_span) of vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p$ is the set of all their linear combinations:
+> **Definition 6 (Span)** The **span** [\[6\]](#ref-wikipedia_linear_span) of vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p$ is the set of all their linear combinations:
 >
 > $$\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}
 > \stackrel{\text{def}}{=}
@@ -211,14 +290,14 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Two spans in** $\mathbb{R}^3$)  
+> **Example 8 (Two spans in** $\mathbb{R}^3$)  
 >
 > - $\operatorname{span}\mathopen{}\left\{(1, 0, 0), (0, 1, 0)\right\}\mathclose{}$ is the set of vectors $(c_1, c_2, 0)$, the plane $z = 0$ in $\mathbb{R}^3$.
 > - $\operatorname{span}\mathopen{}\left\{(1, 2, 3), (2, 4, 6)\right\}\mathclose{}$ is only the line $\mathopen{}\left\{c\,(1, 2, 3) : c \in \mathbb{R}\right\}\mathclose{}$, because $(2, 4, 6) = 2\,(1, 2, 3)$, so $c_1 (1, 2, 3) + c_2 (2, 4, 6) = (c_1 + 2 c_2)\,(1, 2, 3)$. Adding a vector to a list does not always enlarge its span.
 
 > **NOTE:**
 >
-> **Exercise 6 (Testing whether a vector lies in the span of two others)** Whether a target can be written as a [linear combination](linear-algebra-vectors.llms.md#def-linear-combination) of a few given vectors is a question about a [span](#def-span). Let
+> **Exercise 7 (Testing whether a vector lies in the span of two others)** Whether a target can be written as a [linear combination](linear-algebra-vectors.llms.md#def-linear-combination) of a few given vectors is a question about a [span](#def-span). Let
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = \begin{bmatrix}1 \\ 1 \\ 0\end{bmatrix},
 > \qquad
@@ -234,11 +313,11 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. Yes. Entry by entry, $c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + c_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {(c_1,\ c_1 + c_2,\ c_2)}^{\top}$. Matching $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$, the first entry gives $c_1 = 3$ and the third gives $c_2 = 2$. Then the second entry is $3 + 2 = 5$, which matches too, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = 3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$ is in the [span](#def-span).
+> *Solution 7*. Yes. Entry by entry, $c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + c_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {(c_1,\ c_1 + c_2,\ c_2)}^{\top}$. Matching $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$, the first entry gives $c_1 = 3$ and the third gives $c_2 = 2$. Then the second entry is $3 + 2 = 5$, which matches too, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = 3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$ is in the [span](#def-span).
 
 > **NOTE:**
 >
-> **Theorem 2 (A span is a subspace)** For any vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p$, $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}$ ([Definition 5](#def-span)) is a subspace of $\mathbb{R}^p$ ([Definition 4](#def-subspace)).
+> **Theorem 2 (A span is a subspace)** For any vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p$, $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}$ ([Definition 6](#def-span)) is a subspace of $\mathbb{R}^p$ ([Definition 5](#def-subspace)).
 
 > **NOTE:**
 >
@@ -273,11 +352,11 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The line in [Example 3](#exm-subspace) is a span)** The line $\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}$ in [Example 3](#exm-subspace) is $\operatorname{span}\mathopen{}\left\{(1, 2)\right\}\mathclose{}$, so [Theorem 2](#thm-span-subspace) gives a second [proof](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof) that it is a [subspace](#def-subspace). Likewise, the plane $z = 0$ in [Example 6](#exm-span) is a subspace of $\mathbb{R}^3$, because it is $\operatorname{span}\mathopen{}\left\{(1, 0, 0), (0, 1, 0)\right\}\mathclose{}$.
+> **Example 9 (The line in [Example 5](#exm-subspace) is a span)** The line $\mathcal{S} = \mathopen{}\left\{c\,(1, 2) : c \in \mathbb{R}\right\}\mathclose{}$ in [Example 5](#exm-subspace) is $\operatorname{span}\mathopen{}\left\{(1, 2)\right\}\mathclose{}$, so [Theorem 2](#thm-span-subspace) gives a second [proof](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof) that it is a [subspace](#def-subspace). Likewise, the plane $z = 0$ in [Example 8](#exm-span) is a subspace of $\mathbb{R}^3$, because it is $\operatorname{span}\mathopen{}\left\{(1, 0, 0), (0, 1, 0)\right\}\mathclose{}$.
 
 > **NOTE:**
 >
-> **Exercise 7 (Recognizing a set of vectors as a span)** Describing a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) by free parameters often shows that it is a [span](#def-span). Let
+> **Exercise 8 (Recognizing a set of vectors as a span)** Describing a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) by free parameters often shows that it is a [span](#def-span). Let
 >
 > $$\mathcal{S} = \mathopen{}\left\{(a + b,\ a - b,\ 2a) : a, b \in \mathbb{R}\right\}\mathclose{}.$$
 >
@@ -289,7 +368,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*. Yes. For every $a, b \in \mathbb{R}$,
+> *Solution 8*. Yes. For every $a, b \in \mathbb{R}$,
 >
 > $$\begin{bmatrix}a + b \\ a - b \\ 2a\end{bmatrix} = a \begin{bmatrix}1 \\ 1 \\ 2\end{bmatrix} + b \begin{bmatrix}1 \\ -1 \\ 0\end{bmatrix},$$
 >
@@ -308,7 +387,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 > $$\begin{aligned}
 > (\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i
 > &= a_{i1} x_1 + \cdots + a_{in} x_n
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 > \\
 > &= x_1 a_{i1} + \cdots + x_n a_{in}
 > && \text{(multiplication of numbers is commutative)}
@@ -319,7 +398,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (A product as a combination of columns)** $$\begin{aligned}
+> **Example 10 (A product as a combination of columns)** $$\begin{aligned}
 > \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
 > \begin{bmatrix} 1 \\ -1 \end{bmatrix}
 > &= 1 \cdot\begin{bmatrix} 1 \\ 3 \end{bmatrix}
@@ -334,7 +413,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Exercise 8 (Computing a matrix-vector product as a combination of columns)** A linear model’s predictions for every observation at once are a [matrix-vector product](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and [Theorem 3](#thm-matvec-columns) writes it as a combination of the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$. Let
+> **Exercise 9 (Computing a matrix-vector product as a combination of columns)** A linear model’s predictions for every observation at once are a [matrix-vector product](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and [Theorem 3](#thm-matvec-columns) writes it as a combination of the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$. Let
 >
 > $$\mathbf{A} = \begin{bmatrix}2 & 1 \\ 0 & 3 \\ 1 & -1\end{bmatrix},
 > \qquad
@@ -348,7 +427,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 8*. By [Theorem 3](#thm-matvec-columns),
+> *Solution 9*. By [Theorem 3](#thm-matvec-columns),
 >
 > $$\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > = 3 \begin{bmatrix}2 \\ 0 \\ 1\end{bmatrix} + 2 \begin{bmatrix}1 \\ 3 \\ -1\end{bmatrix}
@@ -368,12 +447,12 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Applying a matrix to a combination)** Let $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (0, 1)$. Then $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 3)$ and $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, 4)$, and for the combination $2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, -1)$:
+> **Example 11 (Applying a matrix to a combination)** Let $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (0, 1)$. Then $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = (1, 3)$ and $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, 4)$, and for the combination $2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2 = (2, -1)$:
 >
 > $$\begin{aligned}
 > \mathbf{A}\,(2, -1)
 > &= (1 \cdot 2 + 2 \cdot(-1),\; 3 \cdot 2 + 4 \cdot(-1))
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 > \\
 > &= (0, 2)
 > && \text{(arithmetic)}
@@ -386,7 +465,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Exercise 9 (Applying a matrix to a combination without knowing the matrix)** [Theorem 4](#thm-matvec-linear) lets a [matrix-vector product](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) of a combination be found from the matrix-vector product of each part, even when the [matrix](linear-algebra-matrices.llms.md#def-matrix) itself is not known. Suppose that a matrix $\mathbf{A}$ satisfies
+> **Exercise 10 (Applying a matrix to a combination without knowing the matrix)** [Theorem 4](#thm-matvec-linear) lets a [matrix-vector product](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) of a combination be found from the matrix-vector product of each part, even when the [matrix](linear-algebra-matrices.llms.md#def-matrix) itself is not known. Suppose that a matrix $\mathbf{A}$ satisfies
 >
 > $$\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 = \begin{bmatrix}1 \\ 2\end{bmatrix},
 > \qquad
@@ -400,7 +479,7 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 9*. By [Theorem 4](#thm-matvec-linear),
+> *Solution 10*. By [Theorem 4](#thm-matvec-linear),
 >
 > $$\mathbf{A}\,(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_1 + 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_2)
 > = 3 \begin{bmatrix}1 \\ 2\end{bmatrix} + 2 \begin{bmatrix}0 \\ -1\end{bmatrix}
@@ -447,11 +526,11 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Three vectors in** $\mathbb{R}^2$) [Theorem 5](#thm-many-vectors-dependent) says the three vectors $(1, 0)$, $(0, 1)$ and $(1, 1)$ in $\mathbb{R}^2$ are linearly dependent, and indeed $1 \cdot(1, 0) + 1 \cdot(0, 1) - 1 \cdot(1, 1) = (0, 0)$. The theorem says nothing about $k \le p$ vectors: $(1, 0)$ and $(0, 1)$ are linearly independent, while $(1, 2)$ and $(2, 4)$ are not ([Example 1](#exm-linearly-independent)).
+> **Example 12 (Three vectors in** $\mathbb{R}^2$) [Theorem 5](#thm-many-vectors-dependent) says the three vectors $(1, 0)$, $(0, 1)$ and $(1, 1)$ in $\mathbb{R}^2$ are linearly dependent, and indeed $1 \cdot(1, 0) + 1 \cdot(0, 1) - 1 \cdot(1, 1) = (0, 0)$. The theorem says nothing about $k \le p$ vectors: $(1, 0)$ and $(0, 1)$ are linearly independent, while $(1, 2)$ and $(2, 4)$ are not ([Example 1](#exm-linearly-independent)).
 
 > **NOTE:**
 >
-> **Exercise 10 (Testing four vectors in** $\mathbb{R}^3$ for linear independence) A table of data with more features than observations has more [columns](linear-algebra-matrices.llms.md#def-matrix-column) than each column has entries, and [Theorem 5](#thm-many-vectors-dependent) settles such cases without any arithmetic. Let
+> **Exercise 11 (Testing four vectors in** $\mathbb{R}^3$ for linear independence) A table of data with more features than observations has more [columns](linear-algebra-matrices.llms.md#def-matrix-column) than each column has entries, and [Theorem 5](#thm-many-vectors-dependent) settles such cases without any arithmetic. Let
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = \begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix},
 > \quad
@@ -469,15 +548,16 @@ Last modified: 2026-11-29 23:13:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 10*. No. There are $k = 4$ vectors in $\mathbb{R}^3$, and $4 > 3$, so by [Theorem 5](#thm-many-vectors-dependent) they are [linearly dependent](#def-linearly-independent).
+> *Solution 11*. No. There are $k = 4$ vectors in $\mathbb{R}^3$, and $4 > 3$, so by [Theorem 5](#thm-many-vectors-dependent) they are [linearly dependent](#def-linearly-independent).
 
 # Definitions on this page
 
 - [Definition 1 (Linearly independent vectors)](#def-linearly-independent)
 - [Definition 2 (Rank)](#def-rank)
 - [Definition 3 (Full column rank)](#def-full-column-rank)
-- [Definition 4 (Subspace, linear subspace)](#def-subspace)
-- [Definition 5 (Span)](#def-span)
+- [Definition 4 (Real vector space, vector space, linear space)](#def-vector-space)
+- [Definition 5 (Subspace, linear subspace)](#def-subspace)
+- [Definition 6 (Span)](#def-span)
 
 Back to top
 
@@ -493,12 +573,16 @@ Wikipedia contributors, “Rank (linear algebra) — Wikipedia, the free encyclo
 
 \[3\]
 
-H. Zhou, “Vector space.” Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. \[Online\]. Available: <https://ucla-biostat-216.github.io/2024fall/slides/04-vecsp/04-vecsp.html>
+Wikipedia contributors, “Vector space — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Vector_space>
 
 \[4\]
 
-Wikipedia contributors, “Linear subspace — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_subspace>
+H. Zhou, “Vector space.” Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. \[Online\]. Available: <https://ucla-biostat-216.github.io/2024fall/slides/04-vecsp/04-vecsp.html>
 
 \[5\]
+
+Wikipedia contributors, “Linear subspace — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_subspace>
+
+\[6\]
 
 Wikipedia contributors, “Linear span — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_span>
