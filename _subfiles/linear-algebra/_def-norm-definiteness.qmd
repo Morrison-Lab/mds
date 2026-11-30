@@ -3,7 +3,7 @@
 
 **Definiteness** (the **point-separating property**)
 of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \reals$
-on a real vector space $V$ <!-- check-term-links: allow: "real vector space" as in the norm definition, and mds has no definition of a vector space to link -->
+on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
 is the property that $f$ assigns $0$ to the [zero vector](linear-algebra-vectors.qmd#def-zero-vector) and to no other vector:
 [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\vx \in V$,
 

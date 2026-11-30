@@ -10,7 +10,7 @@ $$
 &= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
 \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}
 \begin{bmatrix} -1 \\ -1 \end{bmatrix}
-&& \text{(@eq-mahalanobis, squared)}
+&& \text{(@eq-mahalanobis-squared)}
 \\
 &= \frac{1}{3} \begin{bmatrix} -1 & -1 \end{bmatrix}
 \begin{bmatrix} -1 \\ -1 \end{bmatrix}

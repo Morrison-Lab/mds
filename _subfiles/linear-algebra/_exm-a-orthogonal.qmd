@@ -1,0 +1,48 @@
+:::{#exm-a-orthogonal}
+#### $\matr{A}$-orthogonal vectors that are not orthogonal
+
+Take the [positive definite matrix](#def-positive-definite)
+$\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$
+of @exm-matrix-induced-inner-product,
+and the vectors $\vx = (1, 0)$ and $\vy = (1, -2)$.
+Then
+
+$$
+\ba
+\bformf{\matr{A}}{\vx}{\vy}
+&= \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} \begin{bmatrix} 1 \\ -2 \end{bmatrix}
+&& \text{(substitute the vectors and the matrix)}
+\\
+&= \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 2 \cd 1 + 1 \cd (-2) \\ 1 \cd 1 + 2 \cd (-2) \end{bmatrix}
+&& \text{(@def-matvec-mult)}
+\\
+&= \begin{bmatrix} 1 & 0 \end{bmatrix} \begin{bmatrix} 0 \\ -3 \end{bmatrix}
+&& \text{(multiply and add)}
+\\
+&= 1 \cd 0 + 0 \cd (-3)
+&& \text{(@def-matvec-mult)}
+\\
+&= 0,
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-a-orthogonal-example}
+
+so $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal).
+They are not [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors), since
+
+$$
+\ba
+\vx \cdot \vy
+&= 1 \cd 1 + 0 \cd (-2)
+&& \text{(definition of the dot product)}
+\\
+&= 1
+&& \text{(multiply and add)}
+\\
+&\ne 0.
+\ea
+$$ {#eq-a-orthogonal-example-dot}
+
+<!-- no-figure: the example computes one bilinear form and one dot product -->
+
+:::

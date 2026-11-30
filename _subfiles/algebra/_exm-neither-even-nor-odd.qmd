@@ -1,0 +1,22 @@
+:::{#exm-neither-even-nor-odd}
+#### A function that is neither even nor odd
+
+Let $f(x) = x^2 + x$ for every $x \in \reals$.
+At $x = 1$,
+
+$$
+\ba
+f(-1) &= (-1)^2 + (-1) \\
+&= 0,
+\ea
+$$ {#eq-exm-neither-even-nor-odd-minus}
+
+while $f(1) = 2$ and $-f(1) = -2$.
+So $f(-1)$ equals neither $f(1)$ nor $-f(1)$, <!-- check-term-links: allow: equality of numbers, not the matrix-equality term -->
+and $f$ is neither an [even function](#def-even-function) nor an [odd function](#def-odd-function).
+One value of $x$ where the condition fails is enough,
+because each definition asks for its equation at every $x$ in the [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain).
+
+<!-- no-figure: the example checks one pair of values; the even and odd examples before it draw the two symmetries -->
+
+:::

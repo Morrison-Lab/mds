@@ -3,7 +3,8 @@
 
 A **norm**
 [@wikipedia_norm_mathematics]
-on a real vector space $V$ is a function $\norm{\cdot} : V \to \reals$ <!-- check-term-links: allow: mds has no definition of a vector space to link -->
+on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
+is a function $\norm{\cdot} : V \to \reals$
 that has the following four properties:
 
 - [positivity](#def-norm-positivity);
