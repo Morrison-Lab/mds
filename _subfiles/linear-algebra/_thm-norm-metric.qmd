@@ -1,7 +1,7 @@
 :::{#thm-norm-metric}
 #### The distance induced by a norm is a metric
 
-Let $\norm{\cdot}$ be a [norm](#def-norm) on a real vector space $V$. <!-- check-term-links: allow: "real vector space" as in the norm definition, and mds has no definition of a vector space to link -->
+Let $\norm{\cdot}$ be a [norm](#def-norm) on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$.
 The function $d : V \times V \to \reals$ given by
 
 $$

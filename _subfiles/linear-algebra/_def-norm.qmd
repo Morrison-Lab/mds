@@ -3,7 +3,8 @@
 
 A **norm**
 [@wikipedia_norm_mathematics]
-on a real vector space $V$ is a function $\norm{\cdot} : V \to [0, \infty)$
+on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
+is a function $\norm{\cdot} : V \to [0, \infty)$
 that assigns to each vector $\vx \in V$ a nonnegative real number $\norm{\vx}$,
 and satisfies the following three axioms for all $\vx, \vy \in V$ and all scalars $c \in \reals$:
 

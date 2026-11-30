@@ -1,0 +1,29 @@
+:::{#def-vector-space}
+#### Vector space (real vector space, linear space)
+
+A **real vector space**
+[@wikipedia_vector_space]
+(also called a **vector space** over the real numbers, or a **linear space**)
+is a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $V$
+of elements called vectors,
+together with two operations:
+
+* **addition**, which combines two vectors $\vx, \vy \in V$
+  into a vector $\vx + \vy \in V$;
+* **scalar multiplication**, which combines a [scalar](linear-algebra-vectors.qmd#def-scalar) $a \in \reals$
+  and a vector $\vx \in V$
+  into a vector $a \vx \in V$.
+
+The two operations must satisfy the following eight axioms
+for all vectors $\vx, \vy, \vz \in V$ and all scalars $a, b \in \reals$:
+
+1. $\vx + \vy = \vy + \vx$;
+2. $(\vx + \vy) + \vz = \vx + (\vy + \vz)$;
+3. there is a vector $\vzero \in V$ with $\vx + \vzero = \vx$ for every $\vx \in V$;
+4. for each $\vx \in V$ there is a vector $-\vx \in V$ with $\vx + (-\vx) = \vzero$;
+5. $a (b \vx) = (a b) \vx$;
+6. $1 \vx = \vx$;
+7. $a (\vx + \vy) = (a \vx) + (a \vy)$;
+8. $(a + b) \vx = (a \vx) + (b \vx)$.
+
+:::

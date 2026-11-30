@@ -1,0 +1,11 @@
+:::{#exr-vector-space-matrices-practice}
+#### Testing whether matrices form a vector space
+
+Let $V$ be the set of all $2 \times 3$ matrices with real entries,
+with [matrix addition](linear-algebra-matrices.qmd#def-matrix-addition)
+and [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult).
+
+Is $V$ a [real vector space](#def-vector-space)?
+If so, what are the vectors $\vzero$ and $-\matr{A}$ of axioms 3 and 4 of @def-vector-space?
+
+:::
