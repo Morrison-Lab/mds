@@ -77,6 +77,16 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 
 - **Don't edit generated files**: `README.md` is built from `README.Rmd`; `_site/` and `_freeze/` are build outputs.
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
+- **Render packages in a cloud session**: a fresh container has no knitr.
+  Install knitr, rmarkdown and the `Imports` and `Suggests` of `DESCRIPTION` (such as plotly and haven) from the binary mirror `https://packagemanager.posit.co/cran/__linux__/noble/latest` before rendering a page with R chunks (2026-11-29, mds#911).
+- **Running the gha checks locally**: mds has no local runner script.
+  For each caller in `.github/workflows/` of a `Morrison-Lab/gha` `check-*` workflow, run that check's Python script from a gha clone,
+  with the environment variables its `action.yml` maps from its inputs (the defaults, then the caller's `with:`) and `base-ref` set to `origin/main`.
+  Stage new files first, because the diff-scoped checks skip untracked files.
+  check-links needs lychee, so leave it to CI.
+  `check-term-links` treats a callout, such as a Hint, as its own div, so link a term again inside it.
+  The cloud proxy blocks en.wiktionary.org, so a cloud session cannot confirm the Wiktionary link that psw asks for on a defined term.
+  Say so in the PR.
 - **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`). Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
