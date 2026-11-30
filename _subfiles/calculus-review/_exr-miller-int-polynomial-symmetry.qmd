@@ -9,11 +9,13 @@ $$\int_{-4}^4 (x^3 + 6x^2 - 2x - 3)\,dx$$
 :::
 
 ::: {#sol-miller-int-polynomial-symmetry}
-Split the integrand into its odd part $x^3 - 2x$ and its even part $6x^2 - 3$:
+Split the [integrand](calculus-integration.qmd#def-integrand) into its odd part $x^3 - 2x$, an [odd function](algebra-polynomials.qmd#def-odd-function),
+and its even part $6x^2 - 3$, an [even function](algebra-polynomials.qmd#def-even-function).
+[The odd part integrates to zero](#thm-integral-odd-function):
 
 $$\int_{-4}^4 (x^3 - 2x)\,dx = 0$$
 
-The even part doubles over the half-interval $[0, 4]$:
+[The integral of the even part is twice its integral over the half-interval $[0, 4]$](#thm-integral-even-function):
 
 $$
 \begin{aligned}
