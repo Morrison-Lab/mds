@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:18:53 (PST)
+Last modified: 2026-11-30 10:52:42 (PST)
 
 # 1 Special Matrices
 
@@ -303,25 +303,25 @@ Some special matrices appeared earlier:
 > *Proof*. $$\begin{aligned}
 > \mathbf{B}
 > &= \mathbf{I}_p\,\mathbf{B}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 > \\
 > &= (\mathbf{A}^{-1}\mathbf{A})\,\mathbf{B}
 > && \text{(}\href{#def-matrix-inverse}{\text{Definition~5}}\text{)}
 > \\
 > &= \mathbf{A}^{-1}(\mathbf{A}\mathbf{B})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{A}^{-1}(\mathbf{A}\mathbf{C})
 > && \text{(} \mathbf{A}\mathbf{B} = \mathbf{A}\mathbf{C} \text{)}
 > \\
 > &= (\mathbf{A}^{-1}\mathbf{A})\,\mathbf{C}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{I}_p\,\mathbf{C}
 > && \text{(}\href{#def-matrix-inverse}{\text{Definition~5}}\text{)}
 > \\
 > &= \mathbf{C}.
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 > \end{aligned}$$
 >
 > $\square$
@@ -1364,7 +1364,7 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 > && \text{(swap the order of two finite sums)}
 > \\
 > &= \sum_{j=1}^p\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j\right\rVert\mathclose{}^2
-> && \text{(}\href{linear-algebra-vectors.qmd#def-euclidean-norm}{\text{Definition~23 in Vectors}}\text{, applied to each column)}
+> && \text{(}\href{linear-algebra-vectors.html#def-euclidean-norm}{\text{Definition~23 in Vectors}}\text{, applied to each column)}
 > \end{aligned}$$
 
 > **NOTE:**

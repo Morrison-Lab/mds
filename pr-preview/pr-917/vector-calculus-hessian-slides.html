@@ -362,7 +362,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-29 23:18:53 (PST)</p>
+  <p class="date">Last modified: 2026-11-30 10:52:42 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-second-derivatives" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Second partial derivatives and the Hessian</h2>
 </section><section class="slide level2"><div id="def-ball" class="theorem definition">
@@ -504,7 +504,7 @@
 &amp;&amp; \text{(}\href{#eq-hessian}{\text{Equation~2}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{ the gradient)}
 \\
 &amp;= \frac{\partial}{\partial x_i} y_j
-&amp;&amp; \text{(}\href{vector-calculus-derivative-rules.qmd#def-vector-valued-derivative}{\text{Definition~2 in Jacobians and Derivative Rules}}\text{)}
+&amp;&amp; \text{(}\href{vector-calculus-derivative-rules.html#def-vector-valued-derivative}{\text{Definition~2 in Jacobians and Derivative Rules}}\text{)}
 \\
 &amp;= \frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}.
 &amp;&amp; \text{(} y_j = \frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
@@ -754,7 +754,7 @@ f(h, 0) &amp;= \frac{h \cdot 0}{h^2 + 0} \\
 \begin{aligned}
 \frac{\partial}{\partial x_1} f(0, x_2)
 &amp;= \lim_{h \to 0} \frac{f(h, x_2) - f(0, x_2)}{h}
-&amp;&amp; \text{(definition of the partial derivative, }\href{vector-calculus-gradients.qmd#def-partial-derivative}{\text{Definition~1 in Partial Derivatives and Gradients}}\text{)}
+&amp;&amp; \text{(definition of the partial derivative, }\href{vector-calculus-gradients.html#def-partial-derivative}{\text{Definition~1 in Partial Derivatives and Gradients}}\text{)}
 \\
 &amp;= \lim_{h \to 0} \frac{x_2 (h^2 - x_2^2)}{h^2 + x_2^2}
 &amp;&amp; \text{(} f(0, x_2) = 0 \text{; cancel } h \text{)}
@@ -797,13 +797,13 @@ f(h, 0) &amp;= \frac{h \cdot 0}{h^2 + 0} \\
 &amp;&amp; \text{(}\href{#def-hessian}{\text{Definition~6}}\text{)}
 \\
 &amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {\mathopen{}\left(2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}
-&amp;&amp; \text{(}\href{vector-calculus-derivative-rules.qmd#cor-quadratic-form-symmetric}{\text{Corollary~2 in Jacobians and Derivative Rules}}\text{)}
+&amp;&amp; \text{(}\href{vector-calculus-derivative-rules.html#cor-quadratic-form-symmetric}{\text{Corollary~2 in Jacobians and Derivative Rules}}\text{)}
 \\
 &amp;= \mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\,{(2 \mathbf{S})}^{\top}
-&amp;&amp; \text{(}\href{vector-calculus-derivative-rules.qmd#thm-deriv-matrix-vector}{\text{Theorem~5 in Jacobians and Derivative Rules}}\text{, with } \mathbf{A} = 2 \mathbf{S} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{; } \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {(2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} = \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} (2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{, }\href{vector-calculus-derivative-rules.qmd#def-vector-valued-derivative}{\text{Definition~2 in Jacobians and Derivative Rules}}\text{)}
+&amp;&amp; \text{(}\href{vector-calculus-derivative-rules.html#thm-deriv-matrix-vector}{\text{Theorem~5 in Jacobians and Derivative Rules}}\text{, with } \mathbf{A} = 2 \mathbf{S} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{; } \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {(2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} = \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} (2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{, }\href{vector-calculus-derivative-rules.html#def-vector-valued-derivative}{\text{Definition~2 in Jacobians and Derivative Rules}}\text{)}
 \\
 &amp;= \mathbf{I}_p\,{(2 \mathbf{S})}^{\top}
-&amp;&amp; \text{(} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathbf{I}_p \text{, }\href{vector-calculus-derivative-rules.qmd#rem-deriv-matrix-vector-special-case}{\text{Remark~4 in Jacobians and Derivative Rules}}\text{)}
+&amp;&amp; \text{(} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathbf{I}_p \text{, }\href{vector-calculus-derivative-rules.html#rem-deriv-matrix-vector-special-case}{\text{Remark~4 in Jacobians and Derivative Rules}}\text{)}
 \\
 &amp;= 2 \mathbf{S}.
 &amp;&amp; \text{(} \mathbf{S} \text{ is symmetric)}

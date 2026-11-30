@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 23:18:53 (PST)
+Last modified: 2026-11-30 10:52:42 (PST)
 
 # 1 Integration
 
@@ -821,6 +821,104 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
+> **Theorem 7 (The integral of an odd function over a symmetric interval is zero)** Let $a$ be a positive number, and let $f$ be an [odd function](algebra-polynomials.llms.md#def-odd-function) that is [continuous on](#def-continuous-on-interval) $[-a, a]$. Then the [integral](#def-riemann-integral) of $f$ over $[-a, a]$ is zero:
+>
+> $$\int_{-a}^{a} f(x)\,dx = 0.
+> \tag{4}$$
+>
+> [\[12\]](#ref-wikipedia_even_odd_functions)
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem 5](#thm-ftc-part1), $f$ has an [antiderivative](#def-antiderivative) $F$ on $[-a, a]$: its [accumulation function](#def-accumulation-function) from $-a$. Let $G(x) = F(-x)$ for $x \in [-a, a]$. By the [chain rule](calculus-derivatives.llms.md#thm-chain-rule), with [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) $x \mapsto -x$,
+>
+> $$\begin{aligned}
+> G'(x) &= -F'(-x) \\
+> &= -f(-x) \\
+> &= f(x),
+> \end{aligned}
+> \tag{5}$$
+>
+> where the last step uses [Equation 4 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](#def-riemann-integral) in [Equation 4](#eq-integral-odd-function). Applying [Theorem 6](#thm-ftc-part2) once with $F$ and once with $G$ gives
+>
+> $$\begin{aligned}
+> I &= G(a) - G(-a) \\
+> &= F(-a) - F(a) \\
+> &= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
+> &= -I.
+> \end{aligned}
+> \tag{6}$$
+>
+> So $2I = 0$, and $I = 0$.
+
+> **NOTE:**
+>
+> **Example 22 (The integral of** $x^3$ over ${\mathopen{}\left[-2, 2\right]\mathclose{}}$) The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.llms.md#def-odd-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-odd-function) shows, and is [continuous on](#def-continuous-on-interval) $[-2, 2]$, so [Theorem 7](#thm-integral-odd-function) gives $\int_{-2}^{2} x^3\,dx = 0$ without computing an [antiderivative](#def-antiderivative). [Theorem 6](#thm-ftc-part2) confirms the value, with the antiderivative $x^4 / 4$:
+>
+> $$\begin{aligned}
+> \int_{-2}^{2} x^3\,dx &= \mathopen{}\left[\frac{x^4}{4}\right]\mathclose{}_{-2}^{2} \\
+> &= \frac{16}{4} - \frac{16}{4} \\
+> &= 0.
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Theorem 8 (The integral of an even function over a symmetric interval is twice its integral over the right half)** Let $a$ be a positive number, and let $f$ be an [even function](algebra-polynomials.llms.md#def-even-function) that is [continuous on](#def-continuous-on-interval) $[-a, a]$. Then the [integral](#def-riemann-integral) of $f$ over $[-a, a]$ is twice its integral over $[0, a]$:
+>
+> $$\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
+> \tag{8}$$
+>
+> [\[12\]](#ref-wikipedia_even_odd_functions)
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem 5](#thm-ftc-part1), $f$ has an [antiderivative](#def-antiderivative) $F$ on $[-a, a]$: its [accumulation function](#def-accumulation-function) from $-a$. Let $G(x) = -F(-x)$ for $x \in [-a, a]$. By the [chain rule](calculus-derivatives.llms.md#thm-chain-rule), with [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) $x \mapsto -x$,
+>
+> $$\begin{aligned}
+> G'(x) &= F'(-x) \\
+> &= f(-x) \\
+> &= f(x),
+> \end{aligned}
+> \tag{9}$$
+>
+> where the last step uses [Equation 2 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 6](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
+>
+> $$\begin{aligned}
+> F(0) - F(-a) &= G(0) - G(-a) \\
+> &= -F(0) + F(a) \\
+> &= F(a) - F(0).
+> \end{aligned}
+> \tag{10}$$
+>
+> Then, by [Theorem 6](#thm-ftc-part2) on $[-a, a]$ and on $[0, a]$,
+>
+> $$\begin{aligned}
+> \int_{-a}^{a} f(x)\,dx &= F(a) - F(-a) \\
+> &= \mathopen{}\left(F(a) - F(0)\right)\mathclose{} + \mathopen{}\left(F(0) - F(-a)\right)\mathclose{} \\
+> &= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
+> &= 2 \int_{0}^{a} f(x)\,dx,
+> \end{aligned}
+> \tag{11}$$
+>
+> where the third line uses [Equation 10](#eq-integral-even-function-halves).
+
+> **NOTE:**
+>
+> **Example 23 (The integral of** $x^2$ over ${\mathopen{}\left[-1, 1\right]\mathclose{}}$) The [square](algebra-basics.llms.md#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.llms.md#def-even-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-even-function) shows, and is [continuous on](#def-continuous-on-interval) $[-1, 1]$, so [Theorem 8](#thm-integral-even-function) gives
+>
+> $$\begin{aligned}
+> \int_{-1}^{1} x^2\,dx &= 2 \int_{0}^{1} x^2\,dx \\
+> &= 2 \mathopen{}\left[\frac{x^3}{3}\right]\mathclose{}_{0}^{1} \\
+> &= 2 \cdot\frac{1}{3} \\
+> &= \frac{2}{3}.
+> \end{aligned}
+> \tag{12}$$
+>
+> [Theorem 6](#thm-ftc-part2) on the whole [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) gives the same value: $\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3$.
+
+> **NOTE:**
+>
 > **Exercise 4 (Integral of odd trigonometric functions)** Adapted from Miller [\[11\]](#ref-problifesavercalc), Question 1.1.34.
 >
 > Evaluate the integral:
@@ -833,7 +931,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 >
 > $$\sin^3(-x)\cos(-x) + \sin(-x)\cos(-x) = -\sin^3 x \cos x - \sin x \cos x$$
 >
-> The integrand is an odd function. The integral of any continuous odd function over a symmetric interval $[-a, a]$ is zero:
+> The [integrand](calculus-integration.llms.md#def-integrand) is an [odd function](algebra-polynomials.llms.md#def-odd-function). It is [continuous](calculus-integration.llms.md#def-continuous), so [its integral over the symmetric interval](#thm-integral-odd-function) $[-\pi/2, \pi/2]$ is zero:
 >
 > $$\int_{-\pi/2}^{\pi/2} (\sin^3 x \cos x + \sin x \cos x)\,dx = 0$$
 >
@@ -856,11 +954,11 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> *Solution 5*. Split the integrand into its odd part $x^3 - 2x$ and its even part $6x^2 - 3$:
+> *Solution 5*. Split the [integrand](calculus-integration.llms.md#def-integrand) into its odd part $x^3 - 2x$, an [odd function](algebra-polynomials.llms.md#def-odd-function), and its even part $6x^2 - 3$, an [even function](algebra-polynomials.llms.md#def-even-function). [The odd part integrates to zero](#thm-integral-odd-function):
 >
 > $$\int_{-4}^4 (x^3 - 2x)\,dx = 0$$
 >
-> The even part doubles over the half-interval $[0, 4]$:
+> [The integral of the even part is twice its integral over the half-interval](#thm-integral-even-function) $[0, 4]$:
 >
 > $$\begin{aligned}
 > \int_{-4}^4 (6x^2 - 3)\,dx
@@ -1016,7 +1114,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Example 22 (FTC Part 1 visualized: accumulation function for** $f(t) = 2t$) Take $f(t) = 2t$ on $[0, 2]$. The accumulation function from $0$ is
+> **Example 24 (FTC Part 1 visualized: accumulation function for** $f(t) = 2t$) Take $f(t) = 2t$ on $[0, 2]$. The accumulation function from $0$ is
 >
 > $$\begin{aligned}
 > F(x) \;
@@ -1110,9 +1208,9 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Example 23 (CDF and PDF of the exponential distribution)** In what follows, $f$ denotes the PDF and $F$ the CDF — the same letters as the antiderivative pair in [Definition 1](#def-antiderivative), because the FTC will show $F$ is exactly an antiderivative of $f$.
+> **Example 25 (CDF and PDF of the exponential distribution)** In what follows, $f$ denotes the PDF and $F$ the CDF — the same letters as the antiderivative pair in [Definition 1](#def-antiderivative), because the FTC will show $F$ is exactly an antiderivative of $f$.
 >
-> Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[12, Sec. II\]](#ref-kleinbaum2012survival), p. 295, “Survival and Hazard Functions for Selected Distributions”:
+> Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[13, Sec. II\]](#ref-kleinbaum2012survival), p. 295, “Survival and Hazard Functions for Selected Distributions”:
 >
 > $$f(t) = {\lambda}\text{e}^{-{\lambda}t}, \quad t \ge 0$$
 >
@@ -1313,7 +1411,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Theorem 7 (Convolution of two uniform densities)** Let $f(x) = \mathbb{1}_{[0, 1]}(x)$ be the indicator of the unit interval. Then for every $x \in \mathbb{R}$,
+> **Theorem 9 (Convolution of two uniform densities)** Let $f(x) = \mathbb{1}_{[0, 1]}(x)$ be the indicator of the unit interval. Then for every $x \in \mathbb{R}$,
 >
 > $$(f * f)(x) = \int_{-\infty}^\infty f(t)f(x - t)\,dt
 > = \begin{cases}
@@ -1345,7 +1443,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 >
 > **Definition 18 (Gamma function)** The **gamma function** $\Gamma$ is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined for each $s > 0$ by:
 >
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{4}$$
+> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{13}$$
 >
 > > **NOTE:**
 > >
@@ -1369,12 +1467,12 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Example 24 (The gamma function at 1)** At $s = 1$, the [gamma function](#def-gamma-function) is $1$:
+> **Example 26 (The gamma function at 1)** At $s = 1$, the [gamma function](#def-gamma-function) is $1$:
 >
 > $$\begin{aligned}
 > \Gamma(1)
 > &= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-> && (\text{}\href{#eq-gamma-function}{\text{Equation~4}}\text{ at } s = 1) \\
+> && (\text{}\href{#eq-gamma-function}{\text{Equation~13}}\text{ at } s = 1) \\
 > &= \int_0^\infty u^{0} \text{e}^{-u} \, du
 > && (1 - 1 = 0) \\
 > &= \int_0^\infty \text{e}^{-u} \, du
@@ -1390,7 +1488,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > &= 1
 > && (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
 > \end{aligned}
-> \tag{5}$$
+> \tag{14}$$
 >
 > [Figure 8](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
 
@@ -1464,5 +1562,9 @@ A. D. Banner, *The calculus lifesaver : All the tools you need to excel at calcu
 S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
 
 \[12\]
+
+Wikipedia contributors, “Even and odd functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Even_and_odd_functions>
+
+\[13\]
 
 D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. doi: [10.1007/978-1-4419-6646-9](https://doi.org/10.1007/978-1-4419-6646-9).

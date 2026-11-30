@@ -1125,6 +1125,15 @@
    "external": false
   },
   {
+   "id": "mds/algebra-polynomials#def-even-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-even-function",
+   "kind": "def",
+   "title": "Even function",
+   "external": false
+  },
+  {
    "id": "mds/algebra-polynomials#def-infinite-sum",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -1185,6 +1194,15 @@
    "div": "def-non-decreasing",
    "kind": "def",
    "title": "Non-decreasing sequence",
+   "external": false
+  },
+  {
+   "id": "mds/algebra-polynomials#def-odd-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-odd-function",
+   "kind": "def",
+   "title": "Odd function",
    "external": false
   },
   {
@@ -2304,6 +2322,24 @@
    "external": false
   },
   {
+   "id": "mds/calculus-integration#thm-integral-even-function",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "thm-integral-even-function",
+   "kind": "thm",
+   "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-integration#thm-integral-odd-function",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "thm-integral-odd-function",
+   "kind": "thm",
+   "title": "The integral of an odd function over a symmetric interval is zero",
+   "external": false
+  },
+  {
    "id": "mds/calculus-integration#thm-integral-rules",
    "site": "mds",
    "page": "calculus-integration",
@@ -3015,6 +3051,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "cor-a-orthogonal-right-angle",
+   "kind": "cor",
+   "title": "$\\matr{A}$-orthogonal vectors are at a right angle after whitening",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -3039,6 +3084,15 @@
    "div": "cor-self-outer-product-psd",
    "kind": "cor",
    "title": "A self outer product is positive semidefinite",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-definite-matrices#def-a-orthogonal",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-a-orthogonal",
+   "kind": "def",
+   "title": "$\\matr{A}$-orthogonal vectors",
    "external": false
   },
   {
@@ -3075,6 +3129,15 @@
    "div": "def-mahalanobis",
    "kind": "def",
    "title": "Mahalanobis distance",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "site": "mds",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-mahalanobis-squared",
+   "kind": "def",
+   "title": "Squared Mahalanobis distance",
    "external": false
   },
   {
@@ -5262,6 +5325,15 @@
    "div": "def-subspace",
    "kind": "def",
    "title": "Subspace, linear subspace",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-subspaces#def-vector-space",
+   "site": "mds",
+   "page": "linear-algebra-subspaces",
+   "div": "def-vector-space",
+   "kind": "def",
+   "title": "Real vector space, vector space, linear space",
    "external": false
   },
   {
@@ -7553,6 +7625,14 @@
    "mcs/number-systems#def-real-numbers"
   ],
   [
+   "mds/algebra-polynomials#def-even-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/algebra-polynomials#def-even-function",
+   "mcs/sets#def-set"
+  ],
+  [
    "mds/algebra-polynomials#def-infinite-sum",
    "mds/algebra-polynomials#def-partial-sum"
   ],
@@ -7631,6 +7711,14 @@
   [
    "mds/algebra-polynomials#def-non-decreasing",
    "mcs/sets#def-extended-nonneg-reals"
+  ],
+  [
+   "mds/algebra-polynomials#def-odd-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/algebra-polynomials#def-odd-function",
+   "mcs/sets#def-set"
   ],
   [
    "mds/algebra-polynomials#def-parabola",
@@ -8213,6 +8301,78 @@
    "mds/calculus-integration#thm-ftc-part1"
   ],
   [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/algebra-polynomials#def-even-function"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-integration#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-integration#def-antiderivative"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-integration#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-even-function",
+   "mds/calculus-integration#thm-ftc-part2"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/algebra-polynomials#def-odd-function"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-integration#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-integration#def-antiderivative"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-integration#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-integration#thm-integral-odd-function",
+   "mds/calculus-integration#thm-ftc-part2"
+  ],
+  [
    "mds/calculus-integration#thm-integral-rules",
    "mds/calculus-integration#def-antiderivative"
   ],
@@ -8577,6 +8737,46 @@
    "mds/linear-algebra-decompositions#def-eigenvector"
   ],
   [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-definite-matrices#def-a-orthogonal"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-definite-matrices#thm-whitening-inner-product"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-inner-products#cor-right-angle-orthogonal"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-inner-products#def-angle"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-special-matrices#def-bilinear-form"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-vectors#def-dot-product"
+  ],
+  [
    "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
    "mcs/proof-writing#def-universal-quantifier"
   ],
@@ -8633,6 +8833,22 @@
    "mds/linear-algebra-definite-matrices#thm-gram-properties"
   ],
   [
+   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
+   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
+   "mds/linear-algebra-inner-products#def-orthogonal-inner-product"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
    "mds/linear-algebra-definite-matrices#def-elliptic-paraboloid",
    "mds/linear-algebra-definite-matrices#def-paraboloid"
   ],
@@ -8671,6 +8887,34 @@
   [
    "mds/linear-algebra-definite-matrices#def-mahalanobis",
    "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "mds/linear-algebra-definite-matrices#def-matrix-condition-number",
@@ -8802,7 +9046,7 @@
   ],
   [
    "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
+   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared"
   ],
   [
    "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
@@ -9341,6 +9585,10 @@
    "mds/linear-algebra-inner-products#def-norm-subadditivity"
   ],
   [
+   "mds/linear-algebra-inner-products#def-norm",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
    "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
    "mcs/functions#def-function"
   ],
@@ -9358,6 +9606,10 @@
   ],
   [
    "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
    "mds/linear-algebra-vectors#def-scalar"
   ],
   [
@@ -9367,6 +9619,10 @@
   [
    "mds/linear-algebra-inner-products#def-norm-definiteness",
    "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-definiteness",
+   "mds/linear-algebra-subspaces#def-vector-space"
   ],
   [
    "mds/linear-algebra-inner-products#def-norm-definiteness",
@@ -9381,12 +9637,20 @@
    "mcs/proof-writing#def-universal-quantifier"
   ],
   [
+   "mds/linear-algebra-inner-products#def-norm-positivity",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
    "mds/linear-algebra-inner-products#def-norm-subadditivity",
    "mcs/functions#def-function"
   ],
   [
    "mds/linear-algebra-inner-products#def-norm-subadditivity",
    "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-subadditivity",
+   "mds/linear-algebra-subspaces#def-vector-space"
   ],
   [
    "mds/linear-algebra-inner-products#def-norm-subadditivity",
@@ -9447,6 +9711,10 @@
   [
    "mds/linear-algebra-inner-products#thm-norm-metric",
    "mds/linear-algebra-inner-products#def-norm-subadditivity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-subspaces#def-vector-space"
   ],
   [
    "mds/linear-algebra-inner-products#thm-norm-metric",
@@ -10291,6 +10559,26 @@
   [
    "mds/linear-algebra-subspaces#def-span",
    "mds/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mds/linear-algebra-vectors#def-scalar"
   ],
   [
    "mds/linear-algebra-subspaces#thm-many-vectors-dependent",
