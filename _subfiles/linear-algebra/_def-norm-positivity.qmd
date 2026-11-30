@@ -1,0 +1,14 @@
+:::{#def-norm-positivity}
+#### Positivity, nonnegativity
+
+**Positivity** (**nonnegativity**)
+of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \reals$
+on a real vector space $V$ <!-- check-term-links: allow: "real vector space" as in the norm definition, and mds has no definition of a vector space to link -->
+is the property that $f$ assigns a nonnegative number to every vector:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\vx \in V$,
+
+$$
+f(\vx) \ge 0
+$$ {#eq-norm-positivity}
+
+:::
