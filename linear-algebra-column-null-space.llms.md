@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 10:23:41 (PST)
+Last modified: 2026-11-30 12:30:45 (PST)
 
 # 1 Column space and null space
 
@@ -47,7 +47,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-matvec-columns), $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1 + \cdots + x_n \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_n$, and as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ranges over $\mathbb{R}^n$, the coefficients $x_1, \ldots, x_n$ range over all lists of $n$ numbers. So the set of all $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([Definition 1](#def-column-space)) is the set of all linear combinations of the columns, which is their span ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)). A span is a subspace ([Theorem 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-span-subspace)). Applying the same argument to ${\mathbf{A}}^{\top}$, whose columns are the rows of $\mathbf{A}$, shows the row space is a subspace of $\mathbb{R}^n$.
+> *Proof*. By [Theorem 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-matvec-columns), $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1 + \cdots + x_n \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_n$, and as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ranges over $\mathbb{R}^n$, the coefficients $x_1, \ldots, x_n$ range over all lists of $n$ numbers. So the set of all $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([Definition 1](#def-column-space)) is the set of all linear combinations of the columns, which is their span ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)). A span is a subspace ([Theorem 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-span-subspace)). Applying the same argument to ${\mathbf{A}}^{\top}$, whose columns are the rows of $\mathbf{A}$, shows the row space is a subspace of $\mathbb{R}^n$.
 
 > **NOTE:**
 >
@@ -199,7 +199,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (A null space is a subspace)** For any $m \times n$ matrix $\mathbf{A}$, $\mathcal{N}(\mathbf{A})$ ([Definition 3](#def-null-space)) is a subspace of $\mathbb{R}^n$ ([Definition 4 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)).
+> **Theorem 2 (A null space is a subspace)** For any $m \times n$ matrix $\mathbf{A}$, $\mathcal{N}(\mathbf{A})$ ([Definition 3](#def-null-space)) is a subspace of $\mathbb{R}^n$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)).
 
 > **NOTE:**
 >
@@ -208,7 +208,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathbf{A}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
 > &= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{ are in the null space)}
@@ -222,13 +222,13 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathopen{}\left(\mathbf{A}\,(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right)\mathclose{}_i
 > &= a_{i1} (c u_1) + \cdots + a_{in} (c u_n)
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 > \\
 > &= c\,(a_{i1} u_1 + \cdots + a_{in} u_n)
 > && \text{(factor } c \text{ out of each term)}
 > \\
 > &= c\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})_i
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 > \\
 > &= c \cdot 0
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \text{ is in the null space)}
@@ -328,13 +328,13 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \text{ in the first factor)}
 > \\
 > &= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,{({\mathbf{A}}^{\top})}^{\top}\right)\mathclose{}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathbf{A}\right)\mathclose{}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > && \text{(transposing twice returns the original matrix)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m
 > && \text{(substitute } \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m \text{)}
@@ -449,13 +449,13 @@ For two column vectors it is the $1 \times 1$ matrix holding their [dot product]
 > {\mathbf{A}}^{\top} \mathbf{A}
 > &= \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}
 > \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 1 \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrices.qmd#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 > \\
 > &= \begin{bmatrix}
 > 1 \cdot 1 + 1 \cdot 1 + 0 \cdot 0 & 1 \cdot 0 + 1 \cdot 1 + 0 \cdot 1 \\
 > 0 \cdot 1 + 1 \cdot 1 + 1 \cdot 0 & 0 \cdot 0 + 1 \cdot 1 + 1 \cdot 1
 > \end{bmatrix}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}.
 > && \text{(multiply and add)}
@@ -511,13 +511,13 @@ For two column vectors it is the $1 \times 1$ matrix holding their [dot product]
 > $$\begin{aligned}
 > \mathopen{}\left({\mathbf{A}}^{\top} \mathbf{B}\right)\mathclose{}_{jk}
 > &= \sum_{i=1}^{m} \mathopen{}\left(\mathbf{A}\right)\mathclose{}_{ij} \mathopen{}\left(\mathbf{B}\right)\mathclose{}_{ik}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sum_{i=1}^{m} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_i\right)\mathclose{}_j \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i\right)\mathclose{}_k
 > && \text{(entries of the rows)}
 > \\
 > &= \sum_{i=1}^{m} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_i\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i}^{\top}\right)\mathclose{}_{jk}
-> && \text{(}\href{linear-algebra-orthonormal-bases.qmd#def-outer-product}{\text{Definition~3 in Orthonormal Bases, Outer Products and Hilbert Spaces}}\text{)}
+> && \text{(}\href{linear-algebra-orthonormal-bases.html#def-outer-product}{\text{Definition~3 in Orthonormal Bases, Outer Products and Hilbert Spaces}}\text{)}
 > \\
 > &= \mathopen{}\left(\sum_{i=1}^{m} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_i\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i}^{\top}\right)\mathclose{}_{jk}.
 > && \text{(entries of a sum)}
@@ -537,7 +537,7 @@ For two column vectors it is the $1 \times 1$ matrix holding their [dot product]
 > &= \begin{bmatrix}1 & 0 \\ 0 & 0\end{bmatrix}
 > + \begin{bmatrix}1 & 1 \\ 1 & 1\end{bmatrix}
 > + \begin{bmatrix}0 & 0 \\ 0 & 1\end{bmatrix}
-> && \text{(}\href{linear-algebra-orthonormal-bases.qmd#def-outer-product}{\text{Definition~3 in Orthonormal Bases, Outer Products and Hilbert Spaces}}\text{)}
+> && \text{(}\href{linear-algebra-orthonormal-bases.html#def-outer-product}{\text{Definition~3 in Orthonormal Bases, Outer Products and Hilbert Spaces}}\text{)}
 > \\
 > &= \begin{bmatrix}2 & 1 \\ 1 & 2\end{bmatrix}.
 > && \text{(add)}
@@ -612,16 +612,16 @@ For two column vectors it is the $1 \times 1$ matrix holding their [dot product]
 > && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n = {\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \text{)}
 > \\
 > &= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathbf{A}}^{\top}\right)\mathclose{}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= {(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 > \\
 > &= (\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot (\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#exm-dot-product-matmul}{\text{Example~3 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#exm-dot-product-matmul}{\text{Example~3 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2.
-> && \text{(square both sides of }\href{linear-algebra-vectors.qmd#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
+> && \text{(square both sides of }\href{linear-algebra-vectors.html#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
 > \end{aligned}$$
 >
 > A vector whose Euclidean norm is $0$ has every entry $0$, so $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m$.

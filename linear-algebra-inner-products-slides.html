@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-11-30 10:23:41 (PST)</p>
+  <p class="date">Last modified: 2026-11-30 12:30:48 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-inner-products" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Inner products</h2>
 </section><section class="slide level2"><div id="def-inner-product-positivity" class="theorem definition">
@@ -469,7 +469,7 @@ x_1 &amp;= x_2 \\
 &amp;&amp; \text{(definition of } {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}} \text{)}
 \\
 &amp;= \sum_{i=1}^pc_i\,(a x_i + b y_i)\,z_i
-&amp;&amp; \text{(}\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.qmd#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
 \\
 &amp;= \sum_{i=1}^p\mathopen{}\left(a\,c_i x_i z_i + b\,c_i y_i z_i\right)\mathclose{}
 &amp;&amp; \text{(distribute, and commute the factors in each product)}
@@ -639,7 +639,7 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 \begin{aligned}
 \mathopen{}\left\lVert c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
 &amp;= \sqrt{\sum_{i=1}^p(c\,x_i)^2}
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#eq-l2-norm}{\text{Equation~4 in Vectors}}\text{, and }\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#eq-l2-norm}{\text{Equation~4 in Vectors}}\text{, and }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \\
 &amp;= \sqrt{\sum_{i=1}^pc^2 x_i^2}
 &amp;&amp; \text{(} (c\,x_i)^2 = c^2 x_i^2 \text{)}
@@ -651,7 +651,7 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 &amp;&amp; \text{(the square root of a product of nonnegative numbers)}
 \\
 &amp;= \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}.
-&amp;&amp; \text{(} \sqrt{c^2} = \mathopen{}\left|c\right|\mathclose{} \text{, and }\href{linear-algebra-vectors.qmd#eq-l2-norm}{\text{Equation~4 in Vectors}}\text{)}
+&amp;&amp; \text{(} \sqrt{c^2} = \mathopen{}\left|c\right|\mathclose{} \text{, and }\href{linear-algebra-vectors.html#eq-l2-norm}{\text{Equation~4 in Vectors}}\text{)}
 \end{aligned}
 \]</span></p>
 </div>
@@ -685,22 +685,22 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-&amp;&amp; \text{(square both sides of }\href{linear-algebra-vectors.qmd#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
+&amp;&amp; \text{(square both sides of }\href{linear-algebra-vectors.html#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
-&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.qmd#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, first slot, } a \text{ and } b \text{ both equal to } 1 \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.html#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, first slot, } a \text{ and } b \text{ both equal to } 1 \text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.qmd#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, second slot, } a \text{ and } b \text{ both equal to } 1 \text{, twice)}
+&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.html#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, second slot, } a \text{ and } b \text{ both equal to } 1 \text{, twice)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#thm-lincom-symmetric}{\text{Theorem~1 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#thm-lincom-symmetric}{\text{Theorem~1 in Vectors}}\text{)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + 2\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 &amp;&amp; \text{(combine like terms)}
 \\
 &amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 + 2\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2.
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{, squared)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{, squared)}
 \end{aligned}
 \]</span></p>
 <p>If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \perp \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = 0\)</span>, and the middle term drops out.</p>
@@ -761,7 +761,7 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 &amp;&amp; \text{(}\href{#thm-norm-sum-square}{\text{Theorem~2}}\text{)}
 \\
 &amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 + 2\,(-t)\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathopen{}\left\lVert(-t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
-&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.qmd#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, special case } b = 0 \text{)}
+&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.html#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, special case } b = 0 \text{)}
 \\
 &amp;= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}^2 + 2\,(-t)\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + \mathopen{}\left(\mathopen{}\left|-t\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}\right)\mathclose{}^2
 &amp;&amp; \text{(}\href{#thm-norm-properties}{\text{Theorem~1}}\text{, part 2)}
@@ -820,13 +820,13 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 &amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = s\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{)}
 \\
 &amp;= \mathopen{}\left|s\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right|\mathclose{}
-&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.qmd#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, special case } b = 0 \text{, first slot)}
+&amp;&amp; \text{(}\href{linear-algebra-orthogonal-complements.html#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, special case } b = 0 \text{, first slot)}
 \\
 &amp;= \mathopen{}\left|s\right|\mathclose{}\,\mathopen{}\left|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right|\mathclose{}
 &amp;&amp; \text{(} \mathopen{}\left|ab\right|\mathclose{} = \mathopen{}\left|a\right|\mathclose{}\,\mathopen{}\left|b\right|\mathclose{} \text{)}
 \\
 &amp;= \mathopen{}\left|s\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2
-&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2 \ge 0 \text{, }\href{linear-algebra-vectors.qmd#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
+&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}^2 \ge 0 \text{, }\href{linear-algebra-vectors.html#eq-norm-dot-product}{\text{Equation~5 in Vectors}}\text{)}
 \\
 &amp;= \mathopen{}\left(\mathopen{}\left|s\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}\right)\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}
 &amp;&amp; \text{(regroup)}
@@ -938,7 +938,7 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 </ul>
 </div>
 </section><section class="slide level2 scrollable"><div id="def-norm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Norm (normed vector space, normed space))</strong></span> A <strong>norm</strong> <span class="citation" data-cites="wikipedia_norm_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> on a real vector space <span class="math inline">\(V\)</span> is a function <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{} : V \to [0, \infty)\)</span> that assigns to each vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span> a nonnegative real number <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\)</span>, and satisfies the following three axioms for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V\)</span> and all scalars <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 8 (Norm (normed vector space, normed space))</strong></span> A <strong>norm</strong> <span class="citation" data-cites="wikipedia_norm_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> on a <a href="./linear-algebra-subspaces.html#def-vector-space">real vector space</a> <span class="math inline">\(V\)</span> is a function <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{} : V \to [0, \infty)\)</span> that assigns to each vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V\)</span> a nonnegative real number <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\)</span>, and satisfies the following three axioms for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V\)</span> and all scalars <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
 <ol type="1">
 <li>
 <strong>Positivity and definiteness</strong>: <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \ge 0\)</span>, and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = 0\)</span> if and only if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>;</li>
@@ -966,7 +966,7 @@ a\,h(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 \begin{aligned}
 \sqrt{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
 &amp;= \sqrt{3 \cdot 3 + 4 \cdot 4}
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#eq-inner-product}{\text{Equation~1 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#eq-inner-product}{\text{Equation~1 in Vectors}}\text{)}
 \\
 &amp;= \sqrt{25}
 &amp;&amp; \text{(multiply and add)}
@@ -1142,7 +1142,7 @@ M \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scrip
 <p>By part 1 of <a href="#/thm-vector-p-norm" class="quarto-xref">Theorem&nbsp;5</a>, the <span class="math inline">\(\ell_1\)</span> norm 7 equals <span class="math inline">\(\mathopen{}\left|3\right|\mathclose{} + \mathopen{}\left|-4\right|\mathclose{} = 7\)</span>, and the <span class="math inline">\(\ell_2\)</span> norm 5 equals <span class="math inline">\(\sqrt{3^2 + (-4)^2} = 5\)</span>. By part 2, the norms approach the maximum norm 4: at <span class="math inline">\(k = 64\)</span> the <span class="math inline">\(\ell_k\)</span> norm is within 0.00000000063 of it. By part 3, the triangle inequality holds at all 8 of the 8 values of <span class="math inline">\(k\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-norm-metric" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The distance induced by a norm is a metric)</strong></span> Let <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}\)</span> be a <a href="#/def-norm">norm</a> on a real vector space <span class="math inline">\(V\)</span>. <!-- check-term-links: allow: "real vector space" as in the norm definition, and mds has no definition of a vector space to link --> The function <span class="math inline">\(d : V \times V \to \mathbb{R}\)</span> given by</p>
+<p><span class="theorem-title"><strong>Theorem 6 (The distance induced by a norm is a metric)</strong></span> Let <span class="math inline">\(\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}\)</span> be a <a href="#/def-norm">norm</a> on a <a href="./linear-algebra-subspaces.html#def-vector-space">real vector space</a> <span class="math inline">\(V\)</span>. The function <span class="math inline">\(d : V \times V \to \mathbb{R}\)</span> given by</p>
 <p><span id="eq-norm-metric"><span class="math display">\[
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}
 \tag{3}\]</span></span></p>
@@ -1251,7 +1251,7 @@ Figure&nbsp;1: The <span class="math inline">\(\ell_{1}\)</span> distance from <
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;14."><img data-src="linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png" alt="Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance." width="384"></a></p>
+<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/norm-metric-l1-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;14."><img data-src="linear-algebra-inner-products_files/figure-revealjs/norm-metric-l1-plot-1.png" alt="Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance." width="384"></a></p>
 </figure>
 </div>
 </div>
@@ -1280,13 +1280,13 @@ d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <p><span id="eq-euclidean-distance-metric-example"><span class="math display">\[
 \begin{aligned}
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &amp;= \mathopen{}\left\lVert(-1, 0)\right\rVert\mathclose{} = 1,
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
 \\
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &amp;= \mathopen{}\left\lVert(0, -1)\right\rVert\mathclose{} = 1,
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
 \\
 d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &amp;= \mathopen{}\left\lVert(-1, -1)\right\rVert\mathclose{} = \sqrt{2}.
-&amp;&amp; \text{(}\href{linear-algebra-vectors.qmd#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
+&amp;&amp; \text{(}\href{linear-algebra-vectors.html#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
 \end{aligned}
 \tag{8}\]</span></span></p>
 <p>Swapping the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> changes the sign of each difference and not its <a href="./linear-algebra-vectors.html#def-euclidean-norm">norm</a>, so <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1\)</span>, as <a href="#/cor-euclidean-distance-metric" class="quarto-xref">Corollary&nbsp;1</a> says. The <a href="#/thm-triangle-inequality">triangle inequality</a> holds strictly: <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \sqrt{2} \approx 1.41\)</span>, which is less than <span class="math inline">\(d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = 2\)</span>. Going from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is longer than going straight. <a href="#/fig-euclidean-distance-metric" class="quarto-xref">Figure&nbsp;2</a> draws the three points and the <a href="./linear-algebra-vectors.html#def-euclidean-norm">lengths</a> of the three sides between them.</p>
@@ -1331,7 +1331,7 @@ Figure&nbsp;2: The <a href="./linear-algebra-vectors.html#def-euclidean-distance
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;15. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together."><img data-src="linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png" alt="A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together." width="384"></a></p>
+<figure><p><a href="linear-algebra-inner-products_files/figure-revealjs/euclidean-distance-metric-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example&nbsp;15. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together."><img data-src="linear-algebra-inner-products_files/figure-revealjs/euclidean-distance-metric-plot-1.png" alt="A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together." width="384"></a></p>
 </figure>
 </div>
 </div>
@@ -2015,6 +2015,41 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

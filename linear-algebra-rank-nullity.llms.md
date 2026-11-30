@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 10:23:41 (PST)
+Last modified: 2026-11-30 12:30:45 (PST)
 
 # 1 Rank-nullity and rank factorization
 
@@ -100,7 +100,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \text{)}
 > \\
 > &= \sum_{j=1}^{\nu} a_j\,\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j + \sum_{i=1}^{n-\nu} b_i\,\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i
-> && \text{(}\href{linear-algebra-subspaces.qmd#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
+> && \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
 > \\
 > &= \sum_{j=1}^{\nu} a_j\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m + \sum_{i=1}^{n-\nu} b_i\,\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i
 > && \text{(each } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \in \mathcal{N}(\mathbf{A}) \text{)}
@@ -162,7 +162,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > (\mathbf{A} \mathbf{B})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= \mathbf{A}\,(\mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \end{aligned}$$
 >
 > is $\mathbf{A}$ times the vector $\mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^n$, so it is in $\mathcal{C}(\mathbf{A})$.
@@ -175,7 +175,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#thm-rank-dim}{\text{Theorem~1}}\text{)}
 > \\
 > &\le \dim\mathopen{}\left(\mathcal{C}(\mathbf{A})\right)\mathclose{}
-> && \text{(}\href{linear-algebra-bases.qmd#thm-dim-bound}{\text{Theorem~5 in Bases and Dimension}}\text{, part 2)}
+> && \text{(}\href{linear-algebra-bases.html#thm-dim-bound}{\text{Theorem~5 in Bases and Dimension}}\text{, part 2)}
 > \\
 > &= \operatorname{rank}(\mathbf{A}).
 > && \text{(}\href{#thm-rank-dim}{\text{Theorem~1}}\text{)}
@@ -336,7 +336,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#thm-rank-transpose}{\text{Theorem~4}}\text{)}
 > \\
 > &= \operatorname{rank}({\mathbf{B}}^{\top}\,{\mathbf{A}}^{\top})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 > \\
 > &\le \operatorname{rank}({\mathbf{B}}^{\top})
 > && \text{(}\href{#thm-rank-product}{\text{Theorem~3}}\text{, with } {\mathbf{B}}^{\top} \text{ on the left)}
@@ -389,7 +389,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathbf{A} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m
 > &\iff \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n
-> && \text{(}\href{linear-algebra-column-null-space.qmd#thm-independent-null-space}{\text{Theorem~3 in Column Space and Null Space}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \text{)}
+> && \text{(}\href{linear-algebra-column-null-space.html#thm-independent-null-space}{\text{Theorem~3 in Column Space and Null Space}}\text{, with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \text{)}
 > \end{aligned}$$
 >
 > so $\mathcal{N}(\mathbf{A} \mathbf{B}) = \mathcal{N}(\mathbf{B})$ ([Definition 3 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#def-null-space)), and the two matrices have the same nullity ([Definition 1](#def-nullity)). Both have $k$ columns, so by [Theorem 2](#thm-rank-nullity) they have the same [rank](linear-algebra-subspaces.llms.md#def-rank).
@@ -434,7 +434,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top}\mathbf{X}_c
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top}\mathbf{X}- \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}\right)\mathclose{}{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}^{\top}
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sum_{i=1}^n {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} - n\,{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}^{\top}
 > && \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = n \text{)}
@@ -561,7 +561,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathbf{C} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_j
 > &= r_{1j} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1 + \cdots + r_{rj} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_r
-> && \text{(}\href{linear-algebra-subspaces.qmd#thm-matvec-columns}{\text{Theorem~3 in Subspaces and Rank}}\text{)}
+> && \text{(}\href{linear-algebra-subspaces.html#thm-matvec-columns}{\text{Theorem~3 in Subspaces and Rank}}\text{)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j,
 > && \text{(choice of the } r_{ij} \text{)}

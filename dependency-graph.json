@@ -5220,6 +5220,24 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-quadratic-form-scaling",
+   "kind": "thm",
+   "title": "The quadratic form of a scaled vector is scaled by the square",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-sum",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-quadratic-form-sum",
+   "kind": "thm",
+   "title": "The quadratic form of a sum of vectors has a cross term",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
    "site": "mds",
    "page": "linear-algebra-special-matrices",
@@ -5289,6 +5307,15 @@
    "div": "def-subspace",
    "kind": "def",
    "title": "Subspace, linear subspace",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-subspaces#def-vector-space",
+   "site": "mds",
+   "page": "linear-algebra-subspaces",
+   "div": "def-vector-space",
+   "kind": "def",
+   "title": "Real vector space, vector space, linear space",
    "external": false
   },
   {
@@ -9524,6 +9551,10 @@
    "mcs/proof-writing#def-universal-quantifier"
   ],
   [
+   "mds/linear-algebra-inner-products#def-norm",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
    "mds/linear-algebra-inner-products#def-orthogonal-inner-product",
    "mds/linear-algebra-inner-products#def-inner-product-space"
   ],
@@ -9562,6 +9593,10 @@
   [
    "mds/linear-algebra-inner-products#thm-norm-metric",
    "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-subspaces#def-vector-space"
   ],
   [
    "mds/linear-algebra-inner-products#thm-norm-metric",
@@ -10376,6 +10411,30 @@
    "mds/linear-algebra-special-matrices#def-projection-matrix"
   ],
   [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
+   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-sum",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-sum",
+   "mds/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-sum",
+   "mds/linear-algebra-matrix-multiplication#thm-scalar-transpose"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-sum",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
    "mds/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
    "mds/linear-algebra-special-matrices#def-symmetric-part"
   ],
@@ -10406,6 +10465,26 @@
   [
    "mds/linear-algebra-subspaces#def-span",
    "mds/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-subspaces#def-vector-space",
+   "mds/linear-algebra-vectors#def-scalar"
   ],
   [
    "mds/linear-algebra-subspaces#thm-many-vectors-dependent",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 10:23:41 (PST)
+Last modified: 2026-11-30 12:30:45 (PST)
 
 # 1 Orthonormal bases and Gram-Schmidt
 
@@ -26,7 +26,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathopen{}\left(\sum_{j=1}^{k} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
 > &= \sum_{i=1}^px_i \sum_{j=1}^{k} c_j u_{ji}
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{, }\href{linear-algebra-vectors.qmd#def-linear-combination}{\text{Definition~11 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{, }\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~11 in Vectors}}\text{)}
 > \\
 > &= \sum_{i=1}^p\sum_{j=1}^{k} x_i c_j u_{ji}
 > && \text{(distribute each } x_i \text{ over the inner sum)}
@@ -41,7 +41,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(factor } c_j \text{ out of the inner sum)}
 > \\
 > &= \sum_{j=1}^{k} c_j\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j).
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \end{aligned}$$
 
 > **NOTE:**
@@ -123,7 +123,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > **Example 4 (Bases that are not orthonormal, and orthonormal lists that are not bases)**  
 >
 > - $(1, 0), (1, 1)$ is a basis of $\mathbb{R}^2$ ([Example 1 in Bases and Dimension](linear-algebra-bases.llms.md#exm-basis)). It is not an orthonormal basis, since $(1, 0) \cdot (1, 1) = 1$.
-> - $(1, 0, 0), (0, 1, 0)$ is orthonormal but not a basis of $\mathbb{R}^3$: its span is the plane $z = 0$ ([Example 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span)), which does not contain $(0, 0, 1)$.
+> - $(1, 0, 0), (0, 1, 0)$ is orthonormal but not a basis of $\mathbb{R}^3$: its span is the plane $z = 0$ ([Example 8 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span)), which does not contain $(0, 0, 1)$.
 
 > **NOTE:**
 >
@@ -144,7 +144,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#thm-dot-linear-sum}{\text{Theorem~1}}\text{)}
 > \\
 > &= c_i,
-> && \text{(}\href{linear-algebra-vectors.qmd#def-orthonormal-vectors}{\text{Definition~29 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-orthonormal-vectors}{\text{Definition~29 in Vectors}}\text{)}
 > \end{aligned}$$
 >
 > so each coefficient $c_i$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
@@ -264,7 +264,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. **Parts 1 and 2, by [induction](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction) on** $i$. Before step $1$, the list of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}$’s is empty, which is orthonormal, and both spans are $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)). Suppose part 1 holds after step $i - 1$, and write
+> *Proof*. **Parts 1 and 2, by [induction](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction) on** $i$. Before step $1$, the list of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}$’s is empty, which is orthonormal, and both spans are $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)). Suppose part 1 holds after step $i - 1$, and write
 >
 > $$\begin{aligned}
 > \mathcal{S}_{i-1} &= \operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_{i-1}\right\}\mathclose{} \\
@@ -287,7 +287,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(} 1\,z = z \text{, and pull the minus signs out of the sum)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_l \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_l \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_i
-> && \text{(only the } j = l \text{ term survives, }\href{linear-algebra-vectors.qmd#def-orthonormal-vectors}{\text{Definition~29 in Vectors}}\text{)}
+> && \text{(only the } j = l \text{ term survives, }\href{linear-algebra-vectors.html#def-orthonormal-vectors}{\text{Definition~29 in Vectors}}\text{)}
 > \\
 > &= 0.
 > && \text{(arithmetic)}
@@ -300,7 +300,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_l \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i
 > &= \frac{1}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_i\right\rVert\mathclose{}}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_l \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_i)
-> && \text{(}\href{linear-algebra-orthogonal-complements.qmd#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, special case } b = 0 \text{)}
+> && \text{(}\href{linear-algebra-orthogonal-complements.html#thm-dot-linear}{\text{Theorem~1 in Orthogonal Complements and the Fundamental Theorem}}\text{, special case } b = 0 \text{)}
 > \\
 > &= 0,
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}'_i \text{ is orthogonal to } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_l \text{)}

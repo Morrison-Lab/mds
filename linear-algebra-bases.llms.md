@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-11-30 10:23:41 (PST)
+Last modified: 2026-11-30 12:30:45 (PST)
 
 # 1 Bases and dimension
 
 > **NOTE:**
 >
-> **Definition 1 (Basis)** A **basis** [\[1\]](#ref-wikipedia_basis_linear_algebra) of a subspace $\mathcal{S}$ ([Definition 4 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)) is a list of vectors that are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)) and span $\mathcal{S}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)).
+> **Definition 1 (Basis)** A **basis** [\[1\]](#ref-wikipedia_basis_linear_algebra) of a subspace $\mathcal{S}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)) is a list of vectors that are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)) and span $\mathcal{S}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)).
 
 > **NOTE:**
 >
@@ -54,7 +54,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. At least one such list exists, because the basis spans $\mathcal{S}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)).
+> *Proof*. At least one such list exists, because the basis spans $\mathcal{S}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)).
 >
 > Suppose two lists both work:
 >
@@ -127,7 +127,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > 3\,(1, 0) + 1\,(1, 1)
 > &= (3 + 1,\; 0 + 1)
-> && \text{(}\href{linear-algebra-vectors.qmd#def-linear-combination}{\text{Definition~11 in Vectors}}\text{, entry by entry)}
+> && \text{(}\href{linear-algebra-vectors.html#def-linear-combination}{\text{Definition~11 in Vectors}}\text{, entry by entry)}
 > \\
 > &= (4, 1).
 > && \text{(add)}
@@ -175,7 +175,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 >
 > *Proof*. Let $\mathbf{A}$ be the $p \times k$ matrix with columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_k$, and $\mathbf{B}$ the $p \times l$ matrix with columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}_l$.
 >
-> **Write** $\mathbf{A}$ in terms of $\mathbf{B}$. Each $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j$ is in $\mathcal{S}$, and the $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$’s span $\mathcal{S}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j = \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ for some $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j \in \mathbb{R}^l$ ([Definition 8 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult)). Let $\mathbf{C}$ be the $l \times k$ matrix with columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_k$. Then $\underbrace{\mathbf{A}}_{p \times k}
+> **Write** $\mathbf{A}$ in terms of $\mathbf{B}$. Each $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j$ is in $\mathcal{S}$, and the $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$’s span $\mathcal{S}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j = \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ for some $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j \in \mathbb{R}^l$ ([Definition 8 in Matrix Multiplication](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult)). Let $\mathbf{C}$ be the $l \times k$ matrix with columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_k$. Then $\underbrace{\mathbf{A}}_{p \times k}
 > = \underbrace{\mathbf{B}}_{p \times l}\,\underbrace{\mathbf{C}}_{l \times k}$, because column $j$ of $\mathbf{B} \mathbf{C}$ is $\mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$.
 >
 > **The columns of** $\mathbf{C}$ are linearly independent. Suppose $\mathbf{C} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ for some $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathbb{R}^k$. Then
@@ -186,7 +186,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(substitute } \mathbf{A} = \mathbf{B} \mathbf{C} \text{)}
 > \\
 > &= \mathbf{B}\,(\mathbf{C} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 > \\
 > &= \mathbf{B}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > && \text{(substitute } \mathbf{C} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
@@ -213,8 +213,8 @@ Last modified: 2026-11-30 10:23:41 (PST)
 >
 > - $\dim(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}) = 0$, by the convention in [Definition 4](#def-dimension).
 > - $\dim(\mathbb{R}^2) = 2$, by [Example 1](#exm-basis). More generally, $\dim(\mathbb{R}^p) = p$: the indicator vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$ ([Definition 21 in Vectors](linear-algebra-vectors.llms.md#def-indicator-vector)) are linearly independent, since $c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + \cdots + c_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p = (c_1, \ldots, c_p)$, which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_p$ only if every $c_i = 0$; and they span $\mathbb{R}^p$, since any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = x_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + \cdots + x_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_p$.
-> - The line in [Example 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-subspace) has dimension $1$: the single vector $(1, 2)$ is linearly independent and spans the line.
-> - The plane $z = 0$ in [Example 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span) has dimension $2$, with basis $(1, 0, 0), (0, 1, 0)$.
+> - The line in [Example 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-subspace) has dimension $1$: the single vector $(1, 2)$ is linearly independent and spans the line.
+> - The plane $z = 0$ in [Example 8 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span) has dimension $2$, with basis $(1, 0, 0), (0, 1, 0)$.
 
 > **NOTE:**
 >
@@ -248,7 +248,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Adding a vector outside the span keeps a list independent)** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k$ are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ is not in $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)), then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ are linearly independent.
+> **Theorem 3 (Adding a vector outside the span keeps a list independent)** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k$ are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ is not in $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\right\}\mathclose{}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)), then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ are linearly independent.
 
 > **NOTE:**
 >
@@ -274,7 +274,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Adding** $(0, 0, 1)$ to two independent vectors in $\mathbb{R}^3$) The vectors $(1, 0, 0)$ and $(0, 1, 0)$ are linearly independent, and their span is the plane $z = 0$ ([Example 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span)). The vector $(0, 0, 1)$ has third entry $1$, so it is not in that plane, and by [Theorem 3](#thm-add-outside-span) the three vectors $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$ are linearly independent. Adding $(1, 1, 0)$ instead would not work: $(1, 1, 0)$ is in the span, and $(1, 0, 0) + (0, 1, 0) - (1, 1, 0) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> **Example 7 (Adding** $(0, 0, 1)$ to two independent vectors in $\mathbb{R}^3$) The vectors $(1, 0, 0)$ and $(0, 1, 0)$ are linearly independent, and their span is the plane $z = 0$ ([Example 8 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-span)). The vector $(0, 0, 1)$ has third entry $1$, so it is not in that plane, and by [Theorem 3](#thm-add-outside-span) the three vectors $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$ are linearly independent. Adding $(1, 1, 0)$ instead would not work: $(1, 1, 0)$ is in the span, and $(1, 0, 0) + (0, 1, 0) - (1, 1, 0) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >
@@ -298,7 +298,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (An independent list extends to a basis)** If $\mathcal{S}$ is a subspace of $\mathbb{R}^p$ ([Definition 4 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathcal{S}$ are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)), then adding vectors of $\mathcal{S}$ to the list gives a basis of $\mathcal{S}$ ([Definition 1](#def-basis)). Starting from the empty list shows that every subspace has a basis.
+> **Theorem 4 (An independent list extends to a basis)** If $\mathcal{S}$ is a subspace of $\mathbb{R}^p$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathcal{S}$ are linearly independent ([Definition 1 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-linearly-independent)), then adding vectors of $\mathcal{S}$ to the list gives a basis of $\mathcal{S}$ ([Definition 1](#def-basis)). Starting from the empty list shows that every subspace has a basis.
 
 > **NOTE:**
 >
@@ -306,7 +306,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 >
 > Every list produced is a linearly independent list of vectors in $\mathbb{R}^p$, so it has at most $p$ vectors ([Theorem 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#thm-many-vectors-dependent)). Each step adds one vector, so the process stops after at most $p - k$ steps, and when it stops the list is a basis of $\mathcal{S}$.
 >
-> For the empty list, which is linearly independent and spans $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ by the conventions in [Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span), the first step asks whether $\mathcal{S} = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$: if so, the empty list is already a basis; if not, the process adds vectors as described.
+> For the empty list, which is linearly independent and spans $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ by the conventions in [Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span), the first step asks whether $\mathcal{S} = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$: if so, the empty list is already a basis; if not, the process adds vectors as described.
 
 > **NOTE:**
 >
@@ -400,7 +400,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $d = \dim(\mathcal{S})$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_d$ be a basis of $\mathcal{T}$ ([Theorem 4](#thm-extend-basis)); it has $d$ vectors because $\dim(\mathcal{T}) = d$. (When $d = 0$ it is the empty list, whose span is $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ by the convention in [Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span), and the argument is unchanged.) Suppose some $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \in \mathcal{S}$ is not in $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_d\right\}\mathclose{} = \mathcal{T}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_d, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$ are linearly independent ([Theorem 3](#thm-add-outside-span)), and they are $d + 1$ vectors of $\mathcal{S}$, which contradicts part 1 of [Theorem 5](#thm-dim-bound). So every vector of $\mathcal{S}$ is in $\mathcal{T}$, that is, $\mathcal{S} \subseteq \mathcal{T}$. Together with $\mathcal{T} \subseteq \mathcal{S}$, this inclusion gives $\mathcal{T} = \mathcal{S}$.
+> *Proof*. Let $d = \dim(\mathcal{S})$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_d$ be a basis of $\mathcal{T}$ ([Theorem 4](#thm-extend-basis)); it has $d$ vectors because $\dim(\mathcal{T}) = d$. (When $d = 0$ it is the empty list, whose span is $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ by the convention in [Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span), and the argument is unchanged.) Suppose some $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \in \mathcal{S}$ is not in $\operatorname{span}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_d\right\}\mathclose{} = \mathcal{T}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_d, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$ are linearly independent ([Theorem 3](#thm-add-outside-span)), and they are $d + 1$ vectors of $\mathcal{S}$, which contradicts part 1 of [Theorem 5](#thm-dim-bound). So every vector of $\mathcal{S}$ is in $\mathcal{T}$, that is, $\mathcal{S} \subseteq \mathcal{T}$. Together with $\mathcal{T} \subseteq \mathcal{S}$, this inclusion gives $\mathcal{T} = \mathcal{S}$.
 
 > **NOTE:**
 >

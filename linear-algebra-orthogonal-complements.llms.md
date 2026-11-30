@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 10:23:41 (PST)
+Last modified: 2026-11-30 12:30:45 (PST)
 
 # 1 Orthogonal complements
 
@@ -27,10 +27,10 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (a\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
 > &= \sum_{i=1}^px_i\,(a\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})_i
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \\
 > &= \sum_{i=1}^px_i\,(a u_i + b w_i)
-> && \text{(}\href{linear-algebra-matrices.qmd#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.qmd#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
 > \\
 > &= \sum_{i=1}^p\mathopen{}\left(x_i a u_i + x_i b w_i\right)\mathclose{}
 > && \text{(distribute each } x_i \text{)}
@@ -45,7 +45,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(factor } a \text{ and } b \text{ out of the sums)}
 > \\
 > &= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}).
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \end{aligned}$$
 >
 > **First slot.**
@@ -53,13 +53,13 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > (a\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot (a\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + b\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
-> && \text{(}\href{linear-algebra-vectors.qmd#thm-lincom-symmetric}{\text{Theorem~1 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#thm-lincom-symmetric}{\text{Theorem~1 in Vectors}}\text{)}
 > \\
 > &= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})
 > && \text{(second slot)}
 > \\
 > &= a\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + b\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
-> && \text{(}\href{linear-algebra-vectors.qmd#thm-lincom-symmetric}{\text{Theorem~1 in Vectors}}\text{, twice)}
+> && \text{(}\href{linear-algebra-vectors.html#thm-lincom-symmetric}{\text{Theorem~1 in Vectors}}\text{, twice)}
 > \end{aligned}$$
 >
 > Two special cases are used often. With
@@ -177,7 +177,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (An orthogonal complement is a subspace)** For any set $\mathcal{X}$ of vectors in $\mathbb{R}^p$, $\mathcal{X}^\perp$ ([Definition 1](#def-orthogonal-complement)) is a subspace of $\mathbb{R}^p$ ([Definition 4 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)).
+> **Theorem 2 (An orthogonal complement is a subspace)** For any set $\mathcal{X}$ of vectors in $\mathbb{R}^p$, $\mathcal{X}^\perp$ ([Definition 1](#def-orthogonal-complement)) is a subspace of $\mathbb{R}^p$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-subspace)).
 
 > **NOTE:**
 >
@@ -270,13 +270,13 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > ({\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_j
 > &= \sum_{i=1}^{m} ({\mathbf{A}}^{\top})_{ji}\, x_i
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sum_{i=1}^{m} a_{ij}\, x_i
-> && \text{(}\href{linear-algebra-matrices.qmd#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-matrix-transpose}{\text{Definition~6 in Matrices}}\text{)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \end{aligned}$$
 >
 > So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \in \mathcal{N}({\mathbf{A}}^{\top})$ ([Definition 3 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#def-null-space)) exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 0$ for every column $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j$.
@@ -288,10 +288,10 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= \sum_{i=1}^{m} (\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})_i\, x_i
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \\
 > &= \sum_{i=1}^{m} \mathopen{}\left(\sum_{j=1}^na_{ij} z_j\right)\mathclose{}\, x_i
-> && \text{(}\href{linear-algebra-matrix-multiplication.qmd#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
+> && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 > \\
 > &= \sum_{i=1}^{m} \sum_{j=1}^na_{ij}\, z_j\, x_i
 > && \text{(distribute each } x_i \text{ over the inner sum)}
@@ -303,7 +303,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(commute, then factor } z_j \text{ out of the inner sum)}
 > \\
 > &= \sum_{j=1}^nz_j\, (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \\
 > &= \sum_{j=1}^nz_j \cdot 0
 > && \text{(each } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 0 \text{)}
@@ -324,7 +324,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#thm-dot-linear}{\text{Theorem~1}}\text{, special case } b = 0 \text{, first slot)}
 > \\
 > &= c\,(-3 + 3)
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \\
 > &= 0.
 > && \text{(arithmetic)}
@@ -377,7 +377,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 >
 > which forces every $x_i = 0$.
 >
-> **Part 2.** Let $d = \dim(\mathcal{S})$. If $d = 0$, then $\mathcal{S}$ has a basis ([Theorem 4 in Bases and Dimension](linear-algebra-bases.llms.md#thm-extend-basis)) with $0$ vectors ([Definition 4 in Bases and Dimension](linear-algebra-bases.llms.md#def-dimension)), the empty list, whose span is $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)); so $\mathcal{S} = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$, $\mathcal{S}^\perp = \mathbb{R}^p$ (every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ satisfies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = 0$), and $0 + p = p$ ([Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)). If $d \ge 1$, choose a basis $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_d$ of $\mathcal{S}$ ([Theorem 4 in Bases and Dimension](linear-algebra-bases.llms.md#thm-extend-basis)), and let $\mathbf{A}$ be the $p \times d$ matrix with these columns. The basis spans $\mathcal{S}$, so $\mathcal{S} = \mathcal{C}(\mathbf{A})$ ([Theorem 1 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-column-space-span)), and $\mathcal{S}^\perp = \mathcal{N}({\mathbf{A}}^{\top})$ ([Theorem 3](#thm-complement-null-space)). ${\mathbf{A}}^{\top}$ is $d \times p$, so
+> **Part 2.** Let $d = \dim(\mathcal{S})$. If $d = 0$, then $\mathcal{S}$ has a basis ([Theorem 4 in Bases and Dimension](linear-algebra-bases.llms.md#thm-extend-basis)) with $0$ vectors ([Definition 4 in Bases and Dimension](linear-algebra-bases.llms.md#def-dimension)), the empty list, whose span is $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$ ([Definition 6 in Subspaces and Rank](linear-algebra-subspaces.llms.md#def-span)); so $\mathcal{S} = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}$, $\mathcal{S}^\perp = \mathbb{R}^p$ (every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ satisfies $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = 0$), and $0 + p = p$ ([Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)). If $d \ge 1$, choose a basis $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_d$ of $\mathcal{S}$ ([Theorem 4 in Bases and Dimension](linear-algebra-bases.llms.md#thm-extend-basis)), and let $\mathbf{A}$ be the $p \times d$ matrix with these columns. The basis spans $\mathcal{S}$, so $\mathcal{S} = \mathcal{C}(\mathbf{A})$ ([Theorem 1 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#thm-column-space-span)), and $\mathcal{S}^\perp = \mathcal{N}({\mathbf{A}}^{\top})$ ([Theorem 3](#thm-complement-null-space)). ${\mathbf{A}}^{\top}$ is $d \times p$, so
 >
 > $$\begin{aligned}
 > \dim(\mathcal{S}^\perp)
@@ -385,16 +385,16 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#thm-complement-null-space}{\text{Theorem~3}}\text{)}
 > \\
 > &= \operatorname{nullity}({\mathbf{A}}^{\top})
-> && \text{(}\href{linear-algebra-rank-nullity.qmd#def-nullity}{\text{Definition~1 in Rank-Nullity and Rank Factorization}}\text{)}
+> && \text{(}\href{linear-algebra-rank-nullity.html#def-nullity}{\text{Definition~1 in Rank-Nullity and Rank Factorization}}\text{)}
 > \\
 > &= p - \operatorname{rank}({\mathbf{A}}^{\top})
-> && \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-nullity}{\text{Theorem~2 in Rank-Nullity and Rank Factorization}}\text{, for the } p \text{ columns of } {\mathbf{A}}^{\top} \text{)}
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-nullity}{\text{Theorem~2 in Rank-Nullity and Rank Factorization}}\text{, for the } p \text{ columns of } {\mathbf{A}}^{\top} \text{)}
 > \\
 > &= p - \operatorname{rank}(\mathbf{A})
-> && \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-transpose}{\text{Theorem~4 in Rank-Nullity and Rank Factorization}}\text{)}
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-transpose}{\text{Theorem~4 in Rank-Nullity and Rank Factorization}}\text{)}
 > \\
 > &= p - \dim\mathopen{}\left(\mathcal{C}(\mathbf{A})\right)\mathclose{}
-> && \text{(}\href{linear-algebra-rank-nullity.qmd#thm-rank-dim}{\text{Theorem~1 in Rank-Nullity and Rank Factorization}}\text{)}
+> && \text{(}\href{linear-algebra-rank-nullity.html#thm-rank-dim}{\text{Theorem~1 in Rank-Nullity and Rank Factorization}}\text{)}
 > \\
 > &= p - d.
 > && \text{(} \mathcal{C}(\mathbf{A}) = \mathcal{S} \text{)}
@@ -405,19 +405,19 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > $$\begin{aligned}
 > \dim(\mathcal{S} + \mathcal{S}^\perp)
 > &= \dim(\mathcal{S}) + \dim(\mathcal{S}^\perp) - \dim(\mathcal{S} \cap \mathcal{S}^\perp)
-> && \text{(}\href{linear-algebra-direct-sums.qmd#thm-dim-sum}{\text{Theorem~2 in Sums and Direct Sums}}\text{)}
+> && \text{(}\href{linear-algebra-direct-sums.html#thm-dim-sum}{\text{Theorem~2 in Sums and Direct Sums}}\text{)}
 > \\
 > &= p - \dim(\mathcal{S} \cap \mathcal{S}^\perp)
 > && \text{(part 2)}
 > \\
 > &= p - 0
-> && \text{(part 1, and } \dim(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}) = 0 \text{ by }\href{linear-algebra-bases.qmd#exm-dimension}{\text{Example~6 in Bases and Dimension}}\text{)}
+> && \text{(part 1, and } \dim(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}) = 0 \text{ by }\href{linear-algebra-bases.html#exm-dimension}{\text{Example~6 in Bases and Dimension}}\text{)}
 > \\
 > &= p.
 > && \text{(arithmetic)}
 > \end{aligned}$$
 >
-> Since $\mathcal{S} + \mathcal{S}^\perp \subseteq \mathbb{R}^p$, $\mathbb{R}^p$ is a subspace ([Example 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-subspace)) and $\dim(\mathbb{R}^p) = p$ ([Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)), [Theorem 6 in Bases and Dimension](linear-algebra-bases.llms.md#thm-subspace-equal-dim) gives $\mathcal{S} + \mathcal{S}^\perp = \mathbb{R}^p$. Together with part 1, $\mathbb{R}^p = \mathcal{S} \oplus \mathcal{S}^\perp$. The uniqueness of the split then follows from [Theorem 4 in Sums and Direct Sums](linear-algebra-direct-sums.llms.md#thm-direct-sum-equiv) (statement 1 implies statement 3).
+> Since $\mathcal{S} + \mathcal{S}^\perp \subseteq \mathbb{R}^p$, $\mathbb{R}^p$ is a subspace ([Example 5 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-subspace)) and $\dim(\mathbb{R}^p) = p$ ([Example 6 in Bases and Dimension](linear-algebra-bases.llms.md#exm-dimension)), [Theorem 6 in Bases and Dimension](linear-algebra-bases.llms.md#thm-subspace-equal-dim) gives $\mathcal{S} + \mathcal{S}^\perp = \mathbb{R}^p$. Together with part 1, $\mathbb{R}^p = \mathcal{S} \oplus \mathcal{S}^\perp$. The uniqueness of the split then follows from [Theorem 4 in Sums and Direct Sums](linear-algebra-direct-sums.llms.md#thm-direct-sum-equiv) (statement 1 implies statement 3).
 
 > **NOTE:**
 >
@@ -616,7 +616,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#thm-dot-linear}{\text{Theorem~1}}\text{)}
 > \\
 > &= 1 \cdot 1 + (-t) \cdot 9
-> && \text{(}\href{linear-algebra-vectors.qmd#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
+> && \text{(}\href{linear-algebra-vectors.html#def-dot-product}{\text{Definition~10 in Vectors}}\text{)}
 > \\
 > &= 1 - 9t,
 > && \text{(arithmetic)}

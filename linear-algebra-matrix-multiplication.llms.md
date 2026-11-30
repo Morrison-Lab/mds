@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 10:23:41 (PST)
+Last modified: 2026-11-30 12:30:45 (PST)
 
 # 1 Matrix multiplication
 
@@ -206,7 +206,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#def-matrix-mult}{\text{Definition~1}}\text{)}
 > \\
 > &= \sum_{s=1}^{k} a_{is} (b_{sj} + c_{sj})
-> && \text{(}\href{linear-algebra-matrices.qmd#def-matrix-addition}{\text{Definition~8 in Matrices}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-matrix-addition}{\text{Definition~8 in Matrices}}\text{)}
 > \\
 > &= \sum_{s=1}^{k} \mathopen{}\left(a_{is} b_{sj} + a_{is} c_{sj}\right)\mathclose{}
 > && \text{(multiplication of numbers distributes over addition)}
@@ -218,7 +218,7 @@ Last modified: 2026-11-30 10:23:41 (PST)
 > && \text{(}\href{#def-matrix-mult}{\text{Definition~1}}\text{)}
 > \\
 > &= (\mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C})_{ij}.
-> && \text{(}\href{linear-algebra-matrices.qmd#def-matrix-addition}{\text{Definition~8 in Matrices}}\text{)}
+> && \text{(}\href{linear-algebra-matrices.html#def-matrix-addition}{\text{Definition~8 in Matrices}}\text{)}
 > \end{aligned}$$
 >
 > The third step uses that multiplication of numbers [distributes over](algebra-sums.llms.md#def-distributes-over) addition, and the fourth uses [the rule for a sum of sums](algebra-sums.llms.md#thm-sum-of-sums). So $\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$.
