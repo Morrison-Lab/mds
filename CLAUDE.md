@@ -20,7 +20,12 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   (there is no `chapters/` directory)
 - `_subfiles/` --- the units the pages include: some in topic folders (`_subfiles/linear-algebra/`, `_subfiles/measures/`, ...), the rest still at the top of `_subfiles/`
 - `_*.qmd` at the top level (`_algebra.qmd`, `_measures.qmd`, ...) --- section bodies that a page includes
-- `mds` --- a symlink to `.`; the pages write their includes through it (`{{< include mds/_subfiles/... >}}`)
+- `mds` --- a symlink to `.`; the pages write their includes through it (`{{< include mds/_subfiles/... >}}`).
+  `quarto inspect` resolves a nested include from the including file's folder, so on every page with nested includes it logs
+  `ERROR: NotFound ... readfile '.../mds/_subfiles/mds/_subfiles/...'`.
+  `quarto render` resolves it from the top-level page and succeeds, and the publish workflow falls back past the failed inspect
+  ([Morrison-Lab/gha#1214](https://github.com/Morrison-Lab/gha/issues/1214)),
+  so that line is noise: before fixing it, check whether the run actually failed (2026-11-29, run 46329079569 was still rendering)
 - `references.qmd` --- standalone reference page; excluded from the default website
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build
