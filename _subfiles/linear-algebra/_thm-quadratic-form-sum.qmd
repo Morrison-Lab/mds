@@ -28,14 +28,14 @@ $$
 &= \qform{\matr{S}}{\vx} + \bform{\matr{S}}{\vx}{\vy} + \bform{\matr{S}}{\vy}{\vx} + \qform{\matr{S}}{\vy}
 && \text{(distribute on the right)}
 \\
-&= \qform{\matr{S}}{\vx} + \bform{\matr{S}}{\vx}{\vy} + \bform{\tp{\matr{S}}}{\vx}{\vy} + \qform{\matr{S}}{\vy}
-&& \text{(a } 1 \times 1 \text{ product equals its own transpose)} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&= \qform{\matr{S}}{\vx} + \bform{\matr{S}}{\vx}{\vy} + \bform{\tp{\matr{S}}}{\vx}{\vy} + \qform{\matr{S}}{\vy} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&& \text{(a } 1 \times 1 \text{ product equals its own transpose)}
 \\
-&= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\matr{S}}{\vx}{\vy} + \bform{\tp{\matr{S}}}{\vx}{\vy}
-&& \text{(reorder the terms)} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\matr{S}}{\vx}{\vy} + \bform{\tp{\matr{S}}}{\vx}{\vy} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&& \text{(reorder the terms)}
 \\
-&= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}.
-&& \text{(distribute in reverse)} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&= \qform{\matr{S}}{\vx} + \qform{\matr{S}}{\vy} + \bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy}. % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&& \text{(distribute in reverse)}
 \ea
 $$ {#eq-quadratic-form-sum-proof}
 
