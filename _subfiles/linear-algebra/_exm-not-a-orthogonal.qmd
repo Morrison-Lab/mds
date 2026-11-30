@@ -2,10 +2,10 @@
 #### Orthogonal vectors that are not $\matr{A}$-orthogonal
 
 Take $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ of @exm-a-orthogonal,
-and the standard basis vectors $\vx = (1, 0)$ and $\vy = (0, 1)$.
+and the [standard basis vectors](linear-algebra-vectors.qmd#def-indicator-vector) $\vx = (1, 0)$ and $\vy = (0, 1)$.
 They are [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors),
 because $\vx \cdot \vy = 1 \cd 0 + 0 \cd 1 = 0$.
-They are not $\matr{A}$-orthogonal (@def-a-orthogonal), since
+They are not [$\matr{A}$-orthogonal](#def-a-orthogonal), since
 
 $$
 \ba
@@ -21,9 +21,10 @@ $$
 \\
 &\ne 0.
 \ea
-$$
+$$ {#eq-not-a-orthogonal}
 
-The off-diagonal entry $A_{12} = 1$ couples the two coordinate directions,
+The [off-diagonal entry](linear-algebra-matrix-multiplication.qmd#def-off-diagonal-entry) $A_{12} = 1$
+couples the two coordinate [directions](vector-calculus-gradients.qmd#def-direction),
 so the coordinate axes are not $\matr{A}$-orthogonal.
 
 <!-- no-figure: the example computes one bilinear form -->

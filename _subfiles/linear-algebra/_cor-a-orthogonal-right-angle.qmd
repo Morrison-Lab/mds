@@ -1,27 +1,25 @@
 :::{#cor-a-orthogonal-right-angle}
-#### $\matr{A}$-orthogonal vectors meet at a right angle after whitening
+#### $\matr{A}$-orthogonal vectors are at a right angle after whitening
 
-Let $\matr{A}$ be a $p \times p$ symmetric positive definite matrix,
-let $\matr{W}$ be a $p \times p$ matrix with $\matr{A} = \tp{\matr{W}}\matr{W}$,
+Let $\matr{A}$ be a $p \times p$ symmetric [positive definite matrix](#def-positive-definite),
+let $\matr{W}$ be a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) with $\matr{A} = \stprod{\matr{W}}$,
 and let $\vx, \vy \in \reals^p$ be nonzero.
-Then $\vx$ and $\vy$ are $\matr{A}$-orthogonal (@def-a-orthogonal)
-exactly when the [angle](linear-algebra-inner-products.qmd#def-angle) between $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle:
+Then $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal)
+exactly when the [angle between](linear-algebra-inner-products.qmd#def-angle) $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle:
 
 $$
 \bformf{\matr{A}}{\vx}{\vy} = 0
 \quad\Longleftrightarrow\quad
 \arccos\paren{\cossim(\matr{W}\vx, \matr{W}\vy)} = \frac{\pi}{2}.
-$$
+$$ {#eq-a-orthogonal-right-angle}
 
-So $\matr{A}$-orthogonal vectors meet at a right angle in the geometry of the $\matr{A}$-inner product,
-which is the Euclidean geometry of the transformed vectors $\matr{W}\vx$ and $\matr{W}\vy$.
-The angle between $\vx$ and $\vy$ themselves need not be a right angle (@exm-a-orthogonal-right-angle).
+<!-- no-figure: the corollary is general; @exm-a-orthogonal-right-angle computes a case -->
 
 :::
 
 ::: proof
 
-The vector $\matr{W}\vx$ is nonzero, because
+Since $\vx \ne \vzero$, the transformed vector $\matr{W}\vx$ is nonzero, because
 
 $$
 \ba
@@ -35,10 +33,11 @@ $$
 &> 0.
 && \text{(@def-positive-definite, since } \vx \ne \vzero \text{)}
 \ea
-$$
+$$ {#eq-a-orthogonal-wx-nonzero}
 
-The same argument shows that $\matr{W}\vy$ is nonzero.
-The bilinear form is a dot product of the transformed vectors:
+The same steps show that $\matr{W}\vy$ is nonzero.
+The [bilinear form](linear-algebra-special-matrices.qmd#def-bilinear-form) of $\matr{A}$
+is a [dot product](linear-algebra-vectors.qmd#def-dot-product) of the transformed vectors:
 
 $$
 \ba
@@ -49,7 +48,7 @@ $$
 &= (\matr{W}\vx) \cdot (\matr{W}\vy).
 && \text{(@thm-whitening-inner-product)}
 \ea
-$$
+$$ {#eq-a-orthogonal-whitened-dot}
 
 So $\bformf{\matr{A}}{\vx}{\vy} = 0$ exactly when $(\matr{W}\vx) \cdot (\matr{W}\vy) = 0$.
 By the [corollary that a right angle means orthogonal](linear-algebra-inner-products.qmd#cor-right-angle-orthogonal),

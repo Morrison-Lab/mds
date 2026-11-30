@@ -2,18 +2,18 @@
 #### A right angle after whitening, but not before
 
 Take $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\vx = (1, 0)$ and $\vy = (1, -2)$,
-which are $\matr{A}$-orthogonal by @exm-a-orthogonal.
+which are [$\matr{A}$-orthogonal](#def-a-orthogonal) by @exm-a-orthogonal.
 The matrix
 
 $$
 \matr{W} = \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}
-$$
+$$ {#eq-a-orthogonal-w}
 
-satisfies $\tp{\matr{W}}\matr{W} = \matr{A}$:
+satisfies $\stprod{\matr{W}} = \matr{A}$:
 
 $$
 \ba
-\tp{\matr{W}}\matr{W}
+\stprod{\matr{W}}
 &= \begin{bmatrix} \sqrt{2} & 0 \\ 1/\sqrt{2} & \sqrt{3/2} \end{bmatrix} \begin{bmatrix} \sqrt{2} & 1/\sqrt{2} \\ 0 & \sqrt{3/2} \end{bmatrix}
 && \text{(transpose } \matr{W} \text{)}
 \\
@@ -23,7 +23,7 @@ $$
 &= \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}.
 && \text{(add)}
 \ea
-$$
+$$ {#eq-a-orthogonal-wtw}
 
 The transformed vectors are
 
@@ -35,17 +35,17 @@ $$
 \\
 &= (0, -\sqrt{6}).
 \ea
-$$
+$$ {#eq-a-orthogonal-wx-wy}
 
 The vector $\matr{W}\vx$ lies on the first coordinate axis and $\matr{W}\vy$ on the second,
-so the angle between them is $\pi/2$, as @cor-a-orthogonal-right-angle says.
+so the [angle between](linear-algebra-inner-products.qmd#def-angle) them is $\pi/2$, as @cor-a-orthogonal-right-angle says.
 The angle $\angpar$ between $\vx$ and $\vy$ themselves is not a right angle:
 
 $$
 \ba
 \cos\angpar
 &= \frac{\vx \cdot \vy}{\norm{\vx}\,\norm{\vy}}
-&& \text{([cosine similarity](linear-algebra-inner-products.qmd#def-cosine-similarity))}
+&& \text{(cosine similarity)}
 \\
 &= \frac{1}{1 \cd \sqrt{5}}
 && \text{(@exm-a-orthogonal, and } \norm{\vy} = \sqrt{1 + 4} \text{)}
@@ -53,9 +53,10 @@ $$
 &= \frac{1}{\sqrt{5}},
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-a-orthogonal-euclidean-cos}
 
-so $\angpar = \arccos(1/\sqrt{5}) \approx 1.11$ radians, about $63$ degrees.
+so $\angpar = \arccos(1/\sqrt{5}) \approx 1.11$ [radians](algebra-trigonometry.qmd#def-radian),
+about $63$ degrees. <!-- check-term-links: allow: degrees of an angle, not the degree of a graph vertex -->
 
 <!-- no-figure: the example transforms two vectors and computes one angle -->
 

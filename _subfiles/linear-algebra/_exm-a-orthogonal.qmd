@@ -25,9 +25,9 @@ $$
 &= 0,
 && \text{(multiply and add)}
 \ea
-$$
+$$ {#eq-a-orthogonal-example}
 
-so $\vx$ and $\vy$ are $\matr{A}$-orthogonal (@def-a-orthogonal).
+so $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal).
 They are not [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors), since
 
 $$
@@ -36,7 +36,7 @@ $$
 &= 1 \\
 &\ne 0.
 \end{aligned}
-$$
+$$ {#eq-a-orthogonal-example-dot}
 
 <!-- no-figure: the example computes one bilinear form and one dot product -->
 
