@@ -1,0 +1,25 @@
+:::{#sol-vector-space-matrices-practice}
+
+Yes: the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $V$
+of $2 \times 3$ [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers)
+[matrices](linear-algebra-matrices.qmd#def-matrix)
+is a [real vector space](#def-vector-space).
+The [sum](linear-algebra-matrices.qmd#def-matrix-addition)
+of two $2 \times 3$ matrices,
+and a [scalar multiple](linear-algebra-matrices.qmd#def-scalar-mult) of one,
+are again $2 \times 3$ matrices,
+so both operations stay inside $V$.
+Both operations act entry by entry,
+as the operations on $\reals^p$ do in @exm-vector-space-reals,
+so each of the eight axioms of @def-vector-space reduces to the same rule
+for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+applied to each of the six entries.
+
+The vector $\vzero$ of axiom 3 is the $2 \times 3$ [zero matrix](linear-algebra-matrices.qmd#def-zero-matrix),
+and the vector $-\matr{A}$ of axiom 4 is $(-1) \matr{A}$,
+the matrix whose entries are the negatives of the entries of $\matr{A}$.
+So a vector in a [vector space](#def-vector-space)
+need not be a [column vector](linear-algebra-vectors.qmd#def-column-vector):
+here each vector is a matrix.
+
+:::

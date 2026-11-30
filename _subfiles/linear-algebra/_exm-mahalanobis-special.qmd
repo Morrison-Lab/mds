@@ -14,7 +14,7 @@ $$
 \ba
 \mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2
 &= \qform{\inv{\matr{\covmat}}}{(\vx - \vecf{\mean})}
-&& \text{(@eq-mahalanobis, squared)}
+&& \text{(@eq-mahalanobis-squared)}
 \\
 &= \sumip \frac{1}{\varpar_i} (x_i - \mean_i)^2
 && \text{(} \inv{\matr{\covmat}} \text{ is diagonal)}

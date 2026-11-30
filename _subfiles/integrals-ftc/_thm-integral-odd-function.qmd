@@ -1,0 +1,50 @@
+:::{#thm-integral-odd-function}
+#### The integral of an odd function over a symmetric interval is zero
+
+Let $a$ be a positive number,
+and let $f$ be an [odd function](algebra-polynomials.qmd#def-odd-function)
+that is [continuous on](#def-continuous-on-interval) $[-a, a]$.
+Then the [integral](#def-riemann-integral) of $f$ over $[-a, a]$ is zero:
+
+$$
+\int_{-a}^{a} f(x)\,dx = 0.
+$$ {#eq-integral-odd-function}
+
+[@wikipedia_even_odd_functions]
+
+:::
+
+::: proof
+By @thm-ftc-part1,
+$f$ has an [antiderivative](#def-antiderivative) $F$ on $[-a, a]$:
+its [accumulation function](#def-accumulation-function) from $-a$.
+Let $G(x) = F(-x)$ for $x \in [-a, a]$.
+By the [chain rule](calculus-derivatives.qmd#thm-chain-rule),
+with [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) $x \mapsto -x$,
+
+$$
+\ba
+G'(x) &= -F'(-x) \\
+&= -f(-x) \\
+&= f(x),
+\ea
+$$ {#eq-integral-odd-function-antiderivative}
+
+where the last step uses @eq-odd-function.
+So $G$ is also an antiderivative of $f$ on $[-a, a]$.
+Let $I$ denote the [integral](#def-riemann-integral) in @eq-integral-odd-function.
+Applying @thm-ftc-part2 once with $F$ and once with $G$ gives
+
+$$
+\ba
+I &= G(a) - G(-a) \\
+&= F(-a) - F(a) \\
+&= -\paren{F(a) - F(-a)} \\
+&= -I.
+\ea
+$$ {#eq-integral-odd-function-negation}
+
+So $2I = 0$,
+and $I = 0$.
+
+:::

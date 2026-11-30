@@ -77,12 +77,31 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 
 - **Don't edit generated files**: `README.md` is built from `README.Rmd`; `_site/` and `_freeze/` are build outputs.
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
+- **Render packages in a cloud session**: a fresh container has no knitr.
+  Install knitr, rmarkdown and the `Imports` and `Suggests` of `DESCRIPTION` (such as plotly and haven) from the binary mirror `https://packagemanager.posit.co/cran/__linux__/noble/latest` before rendering a page with R chunks (2026-11-29, mds#911).
+- **Running the gha checks locally**: mds has no local runner script.
+  For each caller in `.github/workflows/` of a `Morrison-Lab/gha` `check-*` workflow, run that check's Python script from a gha clone,
+  with the environment variables its `action.yml` maps from its inputs (the defaults, then the caller's `with:`) and `base-ref` set to `origin/main`.
+  Stage new files first, because the diff-scoped checks skip untracked files.
+  check-links needs lychee, so leave it to CI.
+  `check-term-links` treats a callout, such as a Hint, as its own div, so link a term again inside it.
+  The cloud proxy blocks en.wiktionary.org, so a cloud session cannot confirm the Wiktionary link that psw asks for on a defined term.
+  Say so in the PR.
 - **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`). Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
 - **A book with no DOI**: add its key to `exclude-keys` in `.github/workflows/check-bibliography-dois.yml` in the same PR as its `references.bib` entry and citations (mds#635).
   A separate exemption PR is flagged for a key no entry uses, and the entry's PR fails the check without it.
+- **Reference an id on another page with a page link**, `[text](page.qmd#exm-some-id)`, rather than a bare `@exm-some-id`, to avoid false unresolved-reference flags in review.
+  A cross-page `@id` is valid and does render (as "Example N in <page title>"),
+  but the Claude PR reviewer does not render the site,
+  so it flags one as unresolved,
+  and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
+- **A bare `[text](#id)` link resolves only on its own page**, because mds has no cross-page link resolver.
+  Unlike lds, mds has no `filters/site-xrefs.lua` (checked 2026-11-29, mds#913).
+  A link to an id on another page names the page, as in `[Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm)`.
+  To find that page, follow which top-level `.qmd` includes the `_sec_*.qmd` file that includes the subfile holding the id.
 - **Previews skip the PDFs and Word files**: on a pull request, `tools/skip_pdf_in_previews.py` (a `pre-render` script) removes the `pdf` and `docx` formats
   unless the PR carries the label `preview:pdf` or `preview:docx`.
   The publish on `main` builds both.
@@ -97,6 +116,14 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   If the key names no commit, or the commit cannot be fetched, it deletes the whole freeze.
   Before relying on it for a new include style (a `{{< include >}}` with a shortcode or variable in the path), check that `INCLUDE_RE` in that script matches it.
   The `clear freezer` label discards the cache; a subfile edit no longer needs it.
+- **Rendering in a cloud session needs R packages rebuilt** (checked 2026-11-29, mds#913, mds#915).
+  The container's system packages in `/usr/lib/R/site-library` were compiled for an older R.
+  Under R 4.6 every compiled package fails to load with `undefined symbol: SETLENGTH` (or `SET_GROWABLE_BIT`), and `knitr` and `rmarkdown` are missing.
+  What worked: reinstall every package that has a `libs/` directory into `/usr/local/lib/R/site-library` from `https://cloud.r-project.org`.
+  List them with `ls -d /usr/lib/R/site-library/*/libs | awk -F/ '{print $6}'`, then call `install.packages(pk, lib = "/usr/local/lib/R/site-library", Ncpus = 16)`.
+  That is about 300 packages and takes roughly 25 minutes.
+  Afterward `quarto render linear-algebra-inner-products.qmd --to html` exits 0.
+  Run `git submodule update --init` first, so that `latex-macros/` exists.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`); don't bump those by hand unless a PR needs it.
 
 ## Pull request expectations

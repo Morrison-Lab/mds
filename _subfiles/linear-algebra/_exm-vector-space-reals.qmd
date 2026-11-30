@@ -1,0 +1,35 @@
+:::{#exm-vector-space-reals}
+#### $\reals^p$ is a vector space
+
+The [set $\reals^p$](linear-algebra-vectors.qmd#def-real-coordinate-space),
+with [vector addition](linear-algebra-vectors.qmd#def-vector-addition)
+and [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult),
+is a [real vector space](#def-vector-space).
+Both operations act entry by entry,
+so each axiom of @def-vector-space reduces to the same rule
+for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers),
+applied to each entry.
+For example, axiom 7 holds
+because, for each entry $i$,
+
+$$
+\ba
+(a (\vx + \vy))_i
+&= a (x_i + y_i)
+&& \text{(scalar multiplication, then vector addition)}
+\\
+&= (a x_i) + (a y_i)
+&& \text{(distributive law for real numbers)}
+\\
+&= ((a \vx) + (a \vy))_i.
+&& \text{(vector addition, then scalar multiplication)}
+\ea
+$$ {#eq-vector-space-reals-axiom-7}
+
+The vector $\vzero$ of axiom 3 is the [zero vector](linear-algebra-vectors.qmd#def-zero-vector)
+of [length](linear-algebra-vectors.qmd#def-column-vector) $p$,
+and the vector $-\vx$ of axiom 4 is $(-1) \vx$.
+
+<!-- no-figure: the example checks algebraic axioms entry by entry -->
+
+:::

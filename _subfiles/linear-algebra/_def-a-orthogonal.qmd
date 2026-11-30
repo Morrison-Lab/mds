@@ -1,0 +1,13 @@
+:::{#def-a-orthogonal}
+#### $\matr{A}$-orthogonal vectors
+
+Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](#def-positive-definite).
+Two vectors $\vx, \vy \in \reals^p$ are **$\matr{A}$-orthogonal**
+if they are [orthogonal with respect to](linear-algebra-inner-products.qmd#def-orthogonal-inner-product)
+the [$\matr{A}$-inner product](#def-matrix-induced-inner-product):
+
+$$
+\bformf{\matr{A}}{\vx}{\vy} = 0.
+$$ {#eq-def-a-orthogonal}
+
+:::

@@ -59,6 +59,12 @@ local function rewrite(tex)
         local shown = "\\text{" .. far.label .. "}"
         if html or is_latex then
           local url = is_latex and far.url:gsub("#", "\\#") or far.url
+          if html then
+            -- page-xrefs.lua gives a page as "x.qmd#id" because Quarto rewrites
+            -- the target of a Link to the .html output. A \href inside math is
+            -- not a Link, so it keeps ".qmd" and 404s on the site: rewrite it here.
+            url = url:gsub("%.qmd#", ".html#")
+          end
           shown = "\\href{" .. url .. "}{" .. shown .. "}"
         end
         if text_depths[depth] then
