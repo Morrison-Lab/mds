@@ -35,13 +35,18 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
 - `page-navigation.html` --- HTML include (`format.html.include-after-body`) that adds floating previous/next arrows in the page margins and highlights the navbar link for the current page; vendored from `Morrison-Lab/lbt` via [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt). The previous/next order comes from `website.sidebar` in `_quarto-website.yml`, so add each new page to both the navbar and the sidebar, in the same position.
-- `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (saved under `mln-theme`, shared with the slides and the other sites on this origin)
+- `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (saved under `lds-theme`, read from the older `mln-theme` key when a browser has only that one, and shared with the slides and the other sites on this origin)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `anchor-landing.html`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml`; do not edit them here.
   `anchor-landing.html` keeps the reader's place while equations load, and sends a link to an id that moved to another page on to that page,
   using `_site/anchor-index.json`, which the `anchor-index.py` `post-render` step writes.
   So moving a definition to another page no longer breaks the links that course sites hold to it, though an id that leaves the site still does
 - `math-xrefs.lua` --- resolves `@id` cross-references written inside math (for example a `\text{(@thm-spectral)}` derivation annotation), which Quarto leaves as literal text; it numbers theorem-type divs and labelled equations the way Quarto does and writes the label ("Theorem 59"), linked in HTML
+- `page-xrefs.lua` --- joins the pages of a chapter split across several pages, listed under `page-xrefs:` in `_quarto.yml` (an `index:` page and its `pages:`).
+  On every page it turns an `@id` reference, or a `[text](#id)` link, whose target is on one of the listed pages into a link to that page ("Theorem 12 in Subspaces and Rank").
+  On each `index:` page it adds a script that sends an old link, `index.html#id`, on to the page that now holds `#id`.
+  That script, like `anchor-landing.html`, is JavaScript, so it does not reach a link checker, a search index, or a reader without JavaScript.
+  When you split a page or move content off it, list the old page as an `index:` group with the new pages (mds#873 did this for `linear-algebra-definite-matrices.qmd`).
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
 - `.github/workflows/` --- CI workflow definitions
 - `.github/scripts/` --- helper scripts used by workflows
@@ -98,10 +103,14 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   but the Claude PR reviewer does not render the site,
   so it flags one as unresolved,
   and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
-- **A bare `[text](#id)` link resolves only on its own page**, because mds has no cross-page link resolver.
-  Unlike lds, mds has no `filters/site-xrefs.lua` (checked 2026-11-29, mds#913).
+- **A bare `[text](#id)` link resolves only on its own page, or on one of the split pages listed under `page-xrefs:`** (see `page-xrefs.lua` above).
+  Unlike lds, mds has no site-wide resolver like lds's `filters/site-xrefs.lua` (checked 2026-11-29, mds#913).
   A link to an id on another page names the page, as in `[Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm)`.
   To find that page, follow which top-level `.qmd` includes the `_sec_*.qmd` file that includes the subfile holding the id.
+- **Every warning annotation fails the `annotation-gate` check** (`.github/workflows/annotation-gate.yml`, which gates every workflow run on a commit).
+  A disposition comment on the PR does not clear it.
+  Fix what the warning points at, or use the flagged check's own exemption comment.
+  The workflow's `allow-patterns` is for tracked exceptions only.
 - **Previews skip the PDFs and Word files**: on a pull request, `tools/skip_pdf_in_previews.py` (a `pre-render` script) removes the `pdf` and `docx` formats
   unless the PR carries the label `preview:pdf` or `preview:docx`.
   The publish on `main` builds both.
