@@ -1,0 +1,12 @@
+Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) operation of differentiation:
+it recovers a function from its [derivative](calculus-derivatives.qmd#def-derivative)
+and accumulates quantities such as areas, totals, and [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+We begin with [antiderivatives](calculus-integration.qmd#def-antiderivative),
+then state basic integration rules.
+The [Fundamental Theorem of Calculus](calculus-ftc.qmd#thm-ftc),
+with an example from probability,
+builds on these antiderivatives.
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/videos/_note-video-intro-integration.qmd >}}

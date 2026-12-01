@@ -1,5 +1,5 @@
 ---
-title: "Integrals and the Fundamental Theorem of Calculus"
+title: "Antiderivatives and Integrability"
 format:
   html: default
   revealjs:
@@ -12,4 +12,14 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-{{< include mds/_subfiles/_sec_calculus_integration.qmd >}}
+# Integration {#sec-integration}
+
+{{< include mds/_subfiles/calculus/_sec_calculus_integrals_intro.qmd >}}
+
+# Antiderivatives {#sec-antiderivatives}
+
+{{< include mds/_subfiles/_calc_antiderivatives.qmd >}}
+
+# Regularity conditions {#sec-integral-regularity}
+
+{{< include mds/_subfiles/_calc_integrals_regularity.qmd >}}
