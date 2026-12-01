@@ -14,10 +14,10 @@ The calculus notes are split across these pages:
 - [Taylor Series](calculus-taylor-series.qmd):
   Taylor and [Maclaurin polynomials](calculus-taylor-series.qmd#def-maclaurin-polynomial),
   and [Taylor series](calculus-taylor-series.qmd#def-taylor-series).
-- [Antiderivatives and Integrability](calculus-integration.qmd):
+- The [Antiderivatives and Integrability](calculus-integration.qmd) page:
   antiderivatives and regularity conditions.
-- [The Fundamental Theorem of Calculus](calculus-ftc.qmd):
-  the Fundamental Theorem of Calculus and the gamma function.
+- The [Fundamental Theorem of Calculus](calculus-ftc.qmd) page:
+  [the theorem itself](calculus-ftc.qmd#thm-ftc) and the [gamma function](calculus-ftc.qmd#def-gamma-function).
 - [Double Integrals and Fubini's Theorem](calculus-double-integrals.qmd):
   double integrals over rectangles and non-rectangular regions,
   and Fubini's and Tonelli's theorems.
