@@ -87,6 +87,7 @@ website:
           - calculus-derivatives.qmd
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
+          - calculus-ftc.qmd
           - calculus-double-integrals.qmd
       - text: "Linear Algebra"
         menu:
@@ -184,6 +185,7 @@ website:
           - calculus-derivatives.qmd
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
+          - calculus-ftc.qmd
           - calculus-double-integrals.qmd
       - section: "Linear Algebra"
         href: linear-algebra.qmd

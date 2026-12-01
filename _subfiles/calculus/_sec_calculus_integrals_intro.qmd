@@ -1,0 +1,20 @@
+Integration is the inverse operation of differentiation: it recovers a
+function from its derivative and accumulates quantities such as areas,
+totals, and probabilities. We begin with antiderivatives, then state
+basic integration rules.
+The Fundamental Theorem of Calculus and a worked example from probability
+come after these.
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/videos/_note-video-intro-integration.qmd >}}
+
+{{< slidebreak >}}
+
+## Antiderivatives
+
+{{< include mds/_subfiles/_calc_antiderivatives.qmd >}}
+
+## Regularity Conditions
+
+{{< include mds/_subfiles/_calc_integrals_regularity.qmd >}}

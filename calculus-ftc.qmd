@@ -1,0 +1,21 @@
+---
+title: "The Fundamental Theorem of Calculus"
+format:
+  html: default
+  revealjs:
+    output-file: calculus-ftc-slides.html
+  pdf:
+    output-file: calculus-ftc-handout.pdf
+  docx:
+    output-file: calculus-ftc.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# The Fundamental Theorem of Calculus {#sec-ftc}
+
+{{< include mds/_subfiles/_calc_integrals_ftc.qmd >}}
+
+# The gamma function {#sec-gamma-function}
+
+{{< include mds/_subfiles/calculus/_sec_calculus_gamma.qmd >}}

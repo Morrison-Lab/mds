@@ -54,6 +54,7 @@ page-xrefs:
       - calculus-derivatives.qmd
       - calculus-taylor-series.qmd
       - calculus-integration.qmd
+      - calculus-ftc.qmd
       - calculus-double-integrals.qmd
   - index: linear-algebra.qmd
     pages:
@@ -101,6 +102,12 @@ page-xrefs:
     pages:
       - optimization-critical-points.qmd
       - optimization-optimality.qmd
+  # The Fundamental Theorem of Calculus and the gamma function moved off
+  # calculus-integration.qmd (mds#156), so links to it from before that
+  # move (index#id) go on to the page now holding #id.
+  - index: calculus-integration.qmd
+    pages:
+      - calculus-ftc.qmd
   # optimization.qmd was split into the pages below.
   - index: optimization.qmd
     pages:
