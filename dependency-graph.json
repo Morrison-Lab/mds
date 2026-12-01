@@ -9716,6 +9716,22 @@
   ],
   [
    "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-inner-products#def-norm-definiteness"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-inner-products#def-norm-positivity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
+   "mds/linear-algebra-inner-products#def-norm-subadditivity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#thm-norm-metric",
    "mds/linear-algebra-subspaces#def-vector-space"
   ],
   [
