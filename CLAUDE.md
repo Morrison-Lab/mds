@@ -103,7 +103,7 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   but the Claude PR reviewer does not render the site,
   so it flags one as unresolved,
   and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
-- **A bare `[text](#id)` link resolves only on its own page, or on one of the split pages listed under `page-xrefs:`** (see `page-xrefs.lua` above).
+- **A bare `[text](#id)` link resolves only on its own page, or on one of the split pages listed under `page-xrefs:`** (see the `page-xrefs.lua` entry under "Repository layout").
   Unlike lds, mds has no site-wide resolver like lds's `filters/site-xrefs.lua` (checked 2026-11-29, mds#913).
   A link to an id on another page names the page, as in `[Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm)`.
   To find that page, follow which top-level `.qmd` includes the `_sec_*.qmd` file that includes the subfile holding the id.
