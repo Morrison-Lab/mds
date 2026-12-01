@@ -342,6 +342,8 @@ format:
       - page-navigation.html
       - anchor-landing.html
       - table-roles.html
+      # Vector-notation menu (tilde, bold, arrow, harpoon) beside the theme menu.
+      - notation-picker.html
       - text: '<script src="dependency-graph.js" defer></script>'
     css: styles.css
     toc: true
