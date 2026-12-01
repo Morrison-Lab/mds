@@ -9,12 +9,12 @@ In probability, statistics, and machine learning, $L^p$ spaces structure the geo
    $$
    \norm{X}_p = \paren{\E{\abs{X}^p}}^{1/p}.
    $$
-   By [Jensen's inequality](algebra.qmd#thm-jensen), if $1 \le p \le q \le \infty$,
+   By [Jensen's inequality](algebra-convexity.qmd#thm-jensen), if $1 \le p \le q \le \infty$,
    then $\norm{X}_p \le \norm{X}_q$, so $L^q(P) \subseteq L^p(P)$.
    For instance, every random variable with finite variance ($X \in L^2$) has finite expectation ($X \in L^1$).
 
 2. **The unique Hilbert space $L^2$ and conditional expectation**:
-   Among all $L^p$ spaces, only $L^2(\measure)$ is an [inner product space](linear-algebra.qmd#def-inner-product-space),
+   Among all $L^p$ spaces, only $L^2(\measure)$ is an [inner product space](linear-algebra-inner-products.qmd#def-inner-product-space),
    equipped with the inner product $\iprod{f}{g} \eqdef \int_S f g \, d\measure$
    (all other $L^p$ spaces fail the parallelogram law).
    The completeness of $L^2$ makes it a Hilbert space.

@@ -6,7 +6,7 @@ $\matr{B} = \sbmat{1 \\ 2 \\ 3}$
 be the matrices of @exm-cross-product-matrix.
 The rows of $\matr{A}$ are $\vecf{r}_1 = (1, 0)$, $\vecf{r}_2 = (1, 1)$, $\vecf{r}_3 = (0, 1)$.
 Taking $\matr{B} = \matr{A}$ in @thm-cross-product-sum-outer,
-the [Gram matrix](#def-gram-matrix) is the [sum](algebra.qmd#def-summation) of the [outer products](linear-algebra-inner-products.qmd#def-outer-product) of the rows with themselves:
+the [Gram matrix](#def-gram-matrix) is the [sum](algebra-sums.qmd#def-summation) of the [outer products](linear-algebra-orthonormal-bases.qmd#def-outer-product) of the [rows](linear-algebra-matrices.qmd#def-matrix-row) with themselves:
 
 $$
 \ba

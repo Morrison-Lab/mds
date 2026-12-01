@@ -3,9 +3,9 @@
 
 For a vector $\vecf{u}$ with $m$ entries
 and a vector $\vecf{v}$ with $n$ entries,
-the [transpose](linear-algebra.qmd#def-matrix-transpose)
+the [transpose](linear-algebra-matrices.qmd#def-matrix-transpose)
 of the [outer product](#def-outer-product) $\oprod{\vecf{u}}{\vecf{v}}$
-[equals](linear-algebra.qmd#def-matrix-equality) the outer product $\oprod{\vecf{v}}{\vecf{u}}$:
+[equals](linear-algebra-matrices.qmd#def-matrix-equality) the outer product $\oprod{\vecf{v}}{\vecf{u}}$:
 
 $$
 \underbrace{\tp{\paren{\oprod{\vecf{u}}{\vecf{v}}}}}_{n \times m}

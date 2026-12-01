@@ -1,7 +1,7 @@
 :::{#exm-continuous-on-sqrt}
 #### Continuity on $\lbrack 0, 1\rbrack$ uses one-sided limits at the endpoints
 
-Let $f(x) = \sqrt{x}$, the [square root](algebra.qmd#def-square-root), defined for $x \ge 0$.
+Let $f(x) = \sqrt{x}$, the [square root](algebra-basics.qmd#def-square-root), defined for $x \ge 0$.
 Because $f$ is undefined for $x < 0$,
 only the right-hand limit of $f$ at $0$ makes sense,
 and @def-continuous-on-interval asks only for that [one-sided limit](calculus-derivatives.qmd#def-one-sided-limit) at the endpoint $0$.
@@ -53,7 +53,7 @@ curve |>
   ggplot2::geom_point(data = endpoints, size = 2.5)
 ```
 
-The [square root](algebra.qmd#def-square-root) $f(x) = \sqrt{x}$ on $[0, 1]$.
+The [square root](algebra-basics.qmd#def-square-root) $f(x) = \sqrt{x}$ on $[0, 1]$.
 The curve meets both filled [endpoints](https://morrison-lab.github.io/mcs/sets.html#def-interval), $(0, 0)$ and $(1, 1)$, without a jump.
 :::
 

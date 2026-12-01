@@ -3,7 +3,7 @@
 
 The **self outer product** of a vector $\vx$ with $n$ entries
 is the [outer product](#def-outer-product) of $\vx$ with itself,
-the $n \times n$ [matrix](linear-algebra.qmd#def-matrix)
+the $n \times n$ [matrix](linear-algebra-matrices.qmd#def-matrix)
 
 $$
 \soprod{\vx} \eqdef \oprod{\vx}{\vx}

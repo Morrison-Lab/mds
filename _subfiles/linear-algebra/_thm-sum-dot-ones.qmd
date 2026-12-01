@@ -3,7 +3,7 @@
 
 For every $\vx \in \reals^p$,
 the [sum of the elements](#def-sum-of-elements) of $\vx$
-is the [dot product](linear-algebra.qmd#def-dot-product)
+is the [dot product](linear-algebra-vectors.qmd#def-dot-product)
 of the [ones vector](#def-ones-vector) with $\vx$:
 
 $$

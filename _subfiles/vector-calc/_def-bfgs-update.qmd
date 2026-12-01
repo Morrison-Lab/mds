@@ -1,7 +1,7 @@
 :::{#def-bfgs-update}
 #### BFGS update (Broyden-Fletcher-Goldfarb-Shanno)
 
-Let $\matr{H}$, an approximation of the [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) Hessian, be a $p \times p$ [positive definite matrix](linear-algebra.qmd#def-positive-definite),
+Let $\matr{H}$, an approximation of the [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) [Hessian](vector-calculus-hessian.qmd#def-hessian), be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite),
 and let $\vecf{s}, \vy \in \reals^p$ satisfy $\dprod{\vy}{\vecf{s}} > 0$.
 With $\rho \eqdef 1 / \dprod{\vy}{\vecf{s}}$,
 the **BFGS update**
@@ -38,7 +38,7 @@ drop(H1 %*% y)
 Here $\dprod{\vy}{\vecf{s}} = `{r} sum(y * s)` > 0$, so $\rho = `{r} rho`$.
 The updated [matrix](linear-algebra-matrices.qmd#def-matrix) satisfies $\matr{H}^+ \vy = (`{r} round(H1 %*% y, 6)[1]`, `{r} round(H1 %*% y, 6)[2]`)$,
 which is $\vecf{s} = (`{r} round(s, 6)[1]`, `{r} round(s, 6)[2]`)$,
-and its smallest [eigenvalue](linear-algebra.qmd#def-eigenvalue) is `{r} min(eigen(H1)$values)`, so $\matr{H}^+$ is [positive definite](linear-algebra.qmd#def-positive-definite).
+and its smallest [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue) is `{r} min(eigen(H1)$values)`, so $\matr{H}^+$ is [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite).
 
 :::
 
@@ -47,7 +47,7 @@ and its smallest [eigenvalue](linear-algebra.qmd#def-eigenvalue) is `{r} min(eig
 :::{#rem-bfgs-curvature}
 #### The curvature condition $\dprod{\vy}{\vecf{s}} > 0$
 
-If the [strict inequality](algebra.qmd#def-strict-inequality) of @thm-convex-first-order holds for distinct points,
+If the [strict inequality](algebra-basics.qmd#def-strict-inequality) of @thm-convex-first-order holds for distinct [points](linear-algebra-vectors.qmd#def-real-coordinate-space),
 then $\dprod{\vy}{\vecf{s}} > 0$ for $\vecf{s} = \vx^+ - \vx \ne \vzero$ and $\vy = \deriv{\vx} f(\vx^+) - \deriv{\vx} f(\vx)$.
 Add the versions at $(\vx^+, \vx)$ and at $(\vx, \vx^+)$:
 

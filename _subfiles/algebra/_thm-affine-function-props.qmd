@@ -123,7 +123,7 @@ because its graph is a straight line.
 This site calls that an affine function
 and keeps "linear" for the case $b = 0$,
 because that is the sense used in linear algebra,
-where a [linear map](linear-algebra.qmd#def-linear-map) must send $0$ to $0$
-([theorem](linear-algebra.qmd#thm-linear-map-zero)).
+where a [linear map](linear-algebra-linear-maps.qmd#def-linear-map) must send $0$ to $0$
+([theorem](linear-algebra-linear-maps.qmd#thm-linear-map-zero)).
 
 :::

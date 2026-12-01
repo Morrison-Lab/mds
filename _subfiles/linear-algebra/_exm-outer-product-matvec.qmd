@@ -4,7 +4,7 @@
 Take $\vecf{u} = (1, 2, 3)$ and $\vecf{v} = (4, 5)$
 from [the example of an outer product](#exm-outer-product),
 and $\vecf{w} = (1, -1)$.
-[Multiplying](linear-algebra.qmd#def-matvec-mult) the [outer product](#def-outer-product) by $\vecf{w}$ directly gives
+[Multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) the [outer product](#def-outer-product) by $\vecf{w}$ directly gives
 
 $$
 \ba
@@ -29,7 +29,7 @@ $$
 \ea
 $$
 
-The [dot product](linear-algebra.qmd#def-dot-product) of $\vecf{v}$ and $\vecf{w}$ is
+The [dot product](linear-algebra-vectors.qmd#def-dot-product) of $\vecf{v}$ and $\vecf{w}$ is
 
 $$
 \ba

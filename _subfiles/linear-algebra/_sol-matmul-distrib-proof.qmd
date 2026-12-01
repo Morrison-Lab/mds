@@ -27,7 +27,7 @@ $$
 \ea
 $$
 
-The third step uses that multiplication of numbers [distributes over](algebra.qmd#def-distributes-over) addition,
+The third step uses that multiplication of numbers [distributes over](algebra-sums.qmd#def-distributes-over) addition,
 and the fourth uses [the rule for a sum of sums](algebra-sums.qmd#thm-sum-of-sums).
 So $\matr{A}(\matr{B} + \matr{C}) = \matr{A}\matr{B} + \matr{A}\matr{C}$.
 

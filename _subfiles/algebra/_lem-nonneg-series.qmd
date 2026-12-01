@@ -6,7 +6,7 @@ with partial sums $s_n$ (@def-partial-sum),
 where $x + \infty = \infty$ for every $x$ in $[0, \infty]$.
 Then the partial sums are [non-decreasing](#def-non-decreasing),
 $s_1 \le s_2 \le \cdots$,
-so their [limit](algebra.qmd#def-sequence-limit),
+so their [limit](algebra-polynomials.qmd#def-sequence-limit),
 the infinite sum $\sumto{i}{\infty} a_i$ (@def-infinite-sum),
 always exists,
 and it is either a finite number or $\infty$.
@@ -31,8 +31,8 @@ If some partial sum $s_N$ is $\infty$,
 then $s_n = \infty$ for every $n \ge N$,
 so the limit is $\infty$.
 Otherwise, the [partial sums](#def-partial-sum) form a [non-decreasing sequence](#def-non-decreasing) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
-If that sequence is [bounded above](algebra.qmd#def-bounded-above),
-it [converges](algebra.qmd#def-convergent-sequence) to a finite number
+If that [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is [bounded above](algebra-convexity.qmd#def-bounded-above),
+it [converges](algebra-polynomials.qmd#def-convergent-sequence) to a finite number <!-- check-term-links: allow: finite here means a real number, not the finite-set sense -->
 [@wikipedia_monotone_convergence_theorem].
 If it is not bounded above,
 then for every number $M$ some $s_N$ exceeds $M$,

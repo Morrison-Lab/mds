@@ -3,8 +3,8 @@
 
 For two vectors $\vecf{u}$ and $\vecf{v}$ with the same number $n$ of entries,
 the [trace](#def-trace)
-of the [outer product](linear-algebra.qmd#def-outer-product) $\oprod{\vecf{u}}{\vecf{v}}$
-and the [dot product](linear-algebra.qmd#def-dot-product) $\tprod{\vecf{u}}{\vecf{v}}$
+of the [outer product](linear-algebra-orthonormal-bases.qmd#def-outer-product) $\oprod{\vecf{u}}{\vecf{v}}$
+and the [dot product](linear-algebra-vectors.qmd#def-dot-product) $\tprod{\vecf{u}}{\vecf{v}}$
 are the same number:
 
 $$

@@ -37,7 +37,7 @@ $$
 $$
 
 Together with absolute homogeneity $\norm{c f}_p = \abs{c}\,\norm{f}_p$ and definiteness,
-Minkowski's inequality establishes that $L^p(\measure)$ satisfies all axioms of a [normed vector space](linear-algebra.qmd#def-norm).
+Minkowski's [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) establishes that $L^p(\measure)$ satisfies all axioms of a [normed vector space](linear-algebra-inner-products.qmd#def-norm).
 
 :::
 
@@ -62,7 +62,7 @@ Minkowski's inequality establishes that $L^p(\measure)$ satisfies all axioms of 
    \end{aligned}
    $$
 
-   gives the standard vector [Cauchy-Schwarz inequality](linear-algebra.qmd#thm-cauchy-schwarz).
+   gives the standard vector [Cauchy-Schwarz inequality](linear-algebra-inner-products.qmd#thm-cauchy-schwarz).
 
 2. **Covariance bound for random variables**:
    On a probability space with measure $\P$ (@def-probability-measure),

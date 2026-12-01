@@ -3,7 +3,7 @@
 #### Derivative of natural logarithm
 
 For every $x > 0$,
-the [derivative](calculus-derivatives.qmd#def-derivative) of the [natural logarithm](algebra.qmd#def-natural-log) is:
+the [derivative](calculus-derivatives.qmd#def-derivative) of the [natural logarithm](algebra-exponentials.qmd#def-natural-log) is:
 
 $$
 \begin{aligned}

@@ -2,7 +2,7 @@
 #### Matrix addition is associative
 
 For $m \times n$ matrices $\matr{A}$, $\matr{B}$, and $\matr{C}$,
-matrix addition is [associative](algebra.qmd#def-associative):
+[matrix addition](linear-algebra-matrices.qmd#def-matrix-addition) is [associative](algebra-sums.qmd#def-associative):
 
 $$(\matr{A} + \matr{B}) + \matr{C} = \matr{A} + (\matr{B} + \matr{C})$$
 

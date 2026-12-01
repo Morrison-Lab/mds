@@ -242,7 +242,7 @@ and for every $x \in \universe$:
   \end{aligned}
   $$
 
-This [identity](algebra.qmd#def-identity) turns probabilities into expectations.
+This [identity](algebra-basics.qmd#def-identity) turns probabilities into expectations.
 It is the mathematical foundation for:
 
 - empirical proportions;

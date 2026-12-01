@@ -1,7 +1,7 @@
 :::{#exm-distance-metric}
 #### Absolute difference is a metric, and squared difference is not
 
-The [absolute value](algebra.qmd#def-absolute-value) of a difference,
+The [absolute value](algebra-basics.qmd#def-absolute-value) of a difference,
 $d(x, y) = \abs{x - y}$,
 is a [metric](#def-distance-metric) on $\reals$:
 
@@ -97,7 +97,7 @@ points |>
 
 The absolute difference and the squared difference
 between each pair of the [points](#def-real-coordinate-space) $0$, $1$ and $2$.
-The squared difference from $0$ to $2$ is more than the [sum](algebra.qmd#def-summation)
+The squared difference from $0$ to $2$ is more than the [sum](algebra-sums.qmd#def-summation)
 of the squared differences from $0$ to $1$ and from $1$ to $2$,
 so the squared difference is not a [metric](#def-distance-metric).
 :::

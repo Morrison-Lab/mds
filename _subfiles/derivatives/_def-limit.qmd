@@ -12,7 +12,7 @@ if for every $\tolout > 0$ there is a $\tolin > 0$ such that
 
 $$\abs{f(x) - L} < \tolout \quad \text{for every } x \text{ with } 0 < \abs{x - c} < \tolin.$$
 
-Here $\abs{\cdot}$ is the [absolute value](algebra.qmd#def-absolute-value).
+Here $\abs{\cdot}$ is the [absolute value](algebra-basics.qmd#def-absolute-value).
 When such a real number $L$ exists, the limit **exists**;
 otherwise, the limit does not exist.
 The value $f(c)$, if it is defined, plays no role.
