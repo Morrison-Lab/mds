@@ -118,7 +118,12 @@ local function scan(path, root, fmt)
         -- every level, even past number-depth (checked with Quarto 1.11.9).
         local level = el.level
         sections[level] = (sections[level] or 0) + 1
-        for l = level + 1, #sections do sections[l] = nil end
+        -- Clear every deeper counter. The table can have holes (a page with
+        -- no "#" leaves sections[1] nil), where #sections may be 0, so walk
+        -- its keys rather than 1..#sections.
+        for l in pairs(sections) do
+          if l > level then sections[l] = nil end
+        end
         local parts = {}
         for l = 1, level do table.insert(parts, tostring(sections[l] or 0)) end
         number = table.concat(parts, ".")
