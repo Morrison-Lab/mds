@@ -24,12 +24,14 @@ That limit exists for every real number $x$, and it is positive.
 
 x <- seq(-3, 2, length.out = 200)
 y <- exp(x)
-curve <- tibble::tibble(x = x, y = y)
+curve <- tibble::tibble(x = x, y = y) |>
+  labelled::set_variable_labels(x = "x", y = "exp(x)")
 
-exp_plot <- ggplot2::ggplot(curve, ggplot2::aes(x = x, y = y)) +
+exp_plot <- curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
-  ggplot2::geom_line() +
-  ggplot2::labs(x = "x", y = "exp(x)")
+  ggplot2::geom_line()
 
 exp_plot
 ```
