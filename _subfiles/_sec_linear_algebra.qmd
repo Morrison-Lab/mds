@@ -68,9 +68,25 @@
 
 {{< include mds/_subfiles/_sec_linear_algebra_definite_matrices.qmd >}}
 
-# Matrix-induced inner products and Mahalanobis distance {#sec-mahalanobis}
+# Matrix-induced inner products {#sec-mahalanobis}
 
 {{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis.qmd >}}
+
+# Matrix-induced norms {#sec-matrix-induced-norm}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrix_induced_norm.qmd >}}
+
+# Mahalanobis distance {#sec-mahalanobis-distance}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis_distance.qmd >}}
+
+# Eigendecomposition and whitening {#sec-mahalanobis-whitening}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis_whitening.qmd >}}
+
+# $\matr{A}$-orthogonal vectors {#sec-a-orthogonal}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_a_orthogonal.qmd >}}
 
 # Determinants {#sec-determinants}
 
