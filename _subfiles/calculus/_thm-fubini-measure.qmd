@@ -20,7 +20,7 @@ $$
 &= \int_{\samplespace_1} \paren{\int_{\samplespace_2} f(\outcome_1, \outcome_2)\,d\measure_2(\outcome_2)}\,d\measure_1(\outcome_1)\\
 &= \int_{\samplespace_2} \paren{\int_{\samplespace_1} f(\outcome_1, \outcome_2)\,d\measure_1(\outcome_1)}\,d\measure_2(\outcome_2).
 \ea
-$$
+$$ {#eq-fubini-measure}
 
 [@billingsley1995probability, Theorem 18.3; @gut2013, Theorem 9.1, p. 65;
 @fubini1907; @wp:fubini]

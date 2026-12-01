@@ -12,7 +12,7 @@ f(\vx^+) + f(\vx)
 > f(\vx) + f(\vx^+)
 + \dprod{\deriv{\vx} f(\vx)}{\vecf{s}}
 - \dprod{\deriv{\vx} f(\vx^+)}{\vecf{s}},
-$$
+$$ {#eq-bfgs-curvature-sum}
 
 so $0 > -\dprod{\vy}{\vecf{s}}$.
 For a general $f$, a [line search](#def-line-search) that enforces a curvature condition on the [step length](#def-gradient-descent)
