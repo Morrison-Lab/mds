@@ -1,9 +1,11 @@
-Integration is the inverse operation of differentiation: it recovers a
-function from its derivative and accumulates quantities such as areas,
-totals, and probabilities. We begin with antiderivatives, then state
-basic integration rules.
-The [Fundamental Theorem of Calculus](calculus-ftc.qmd#thm-ftc) and a worked example from probability
-build on these antiderivatives.
+Integration is the inverse operation of differentiation:
+it recovers a function from its derivative
+and accumulates quantities such as areas, totals, and probabilities.
+We begin with antiderivatives,
+then state basic integration rules.
+The [Fundamental Theorem of Calculus](calculus-ftc.qmd#thm-ftc),
+with an example from probability,
+builds on these antiderivatives.
 
 {{< slidebreak >}}
 
