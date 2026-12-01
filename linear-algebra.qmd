@@ -39,8 +39,10 @@ The linear algebra notes are split across these pages:
 - The [Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.qmd) page:
   inner products, the Cauchy-Schwarz inequality,
   the [triangle inequality](linear-algebra-inner-products.qmd#thm-triangle-inequality),
-  the [norm](linear-algebra-inner-products.qmd#def-norm) of a vector,
-  and the [angle between two vectors](linear-algebra-inner-products.qmd#def-angle).
+  and the [norm](linear-algebra-inner-products.qmd#def-norm) of a vector.
+- The [Angles and Cosine Similarity](linear-algebra-angles.qmd) page:
+  the [angle between two vectors](linear-algebra-angles.qmd#def-angle),
+  cosine similarity, and Pearson correlation as the cosine similarity of centered vectors.
 - The [Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.qmd) page:
   orthonormal bases, Gram-Schmidt, outer products,
   the [Kronecker product](linear-algebra-orthonormal-bases.qmd#def-kronecker-product), and Hilbert spaces.
@@ -54,8 +56,11 @@ The linear algebra notes are split across these pages:
   and its value for [diagonal matrices](linear-algebra-special-matrices.qmd#def-diagonal-matrix), matrix products, and in terms of eigenvalues.
 - The [Definite Matrices](linear-algebra-definite-matrices.qmd) page:
   [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite) and semidefinite matrices,
-  [condition numbers](linear-algebra-definite-matrices.qmd#def-condition-number),
-  and [matrix-induced inner products](linear-algebra-definite-matrices.qmd#def-matrix-induced-inner-product).
+  and [condition numbers](linear-algebra-definite-matrices.qmd#def-condition-number).
+- The [Matrix-Induced Inner Products and Mahalanobis Distance](linear-algebra-mahalanobis.qmd) page:
+  [matrix-induced inner products](linear-algebra-mahalanobis.qmd#def-matrix-induced-inner-product),
+  the [Mahalanobis distance](linear-algebra-mahalanobis.qmd#def-mahalanobis),
+  and [$\matr{A}$-orthogonal vectors](linear-algebra-mahalanobis.qmd#def-a-orthogonal).
 - The [Design Matrices and Projections](linear-algebra-projections.qmd) page:
   design matrices, the [hat matrix](linear-algebra-projections.qmd#def-hat-matrix) and [orthogonal projection](linear-algebra-projections.qmd#def-orthogonal-projection).
 - The [Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.qmd) page:

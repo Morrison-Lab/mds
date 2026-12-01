@@ -87,6 +87,7 @@ website:
           - calculus-derivatives.qmd
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
+          - calculus-ftc.qmd
           - calculus-double-integrals.qmd
       - text: "Linear Algebra"
         menu:
@@ -104,11 +105,13 @@ website:
           - linear-algebra-direct-sums.qmd
           - linear-algebra-orthogonal-complements.qmd
           - linear-algebra-inner-products.qmd
+          - linear-algebra-angles.qmd
           - linear-algebra-orthonormal-bases.qmd
           - linear-algebra-special-matrices.qmd
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd
+          - linear-algebra-mahalanobis.qmd
           - linear-algebra-projections.qmd
           - linear-algebra-generalized-inverses.qmd
           - linear-algebra-least-squares.qmd
@@ -184,6 +187,7 @@ website:
           - calculus-derivatives.qmd
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
+          - calculus-ftc.qmd
           - calculus-double-integrals.qmd
       - section: "Linear Algebra"
         href: linear-algebra.qmd
@@ -200,11 +204,13 @@ website:
           - linear-algebra-direct-sums.qmd
           - linear-algebra-orthogonal-complements.qmd
           - linear-algebra-inner-products.qmd
+          - linear-algebra-angles.qmd
           - linear-algebra-orthonormal-bases.qmd
           - linear-algebra-special-matrices.qmd
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd
+          - linear-algebra-mahalanobis.qmd
           - linear-algebra-projections.qmd
           - linear-algebra-generalized-inverses.qmd
           - linear-algebra-least-squares.qmd

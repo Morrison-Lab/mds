@@ -1,7 +1,7 @@
 :::{#def-mahalanobis-squared}
 #### Squared Mahalanobis distance
 
-Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite),
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite),
 and let $\vx$ and $\vecf{\mean}$ be vectors in $\reals^p$.
 The **squared Mahalanobis distance** $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})^2$
 from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$

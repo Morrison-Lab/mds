@@ -54,6 +54,7 @@ page-xrefs:
       - calculus-derivatives.qmd
       - calculus-taylor-series.qmd
       - calculus-integration.qmd
+      - calculus-ftc.qmd
       - calculus-double-integrals.qmd
   - index: linear-algebra.qmd
     pages:
@@ -69,11 +70,13 @@ page-xrefs:
       - linear-algebra-direct-sums.qmd
       - linear-algebra-orthogonal-complements.qmd
       - linear-algebra-inner-products.qmd
+      - linear-algebra-angles.qmd
       - linear-algebra-orthonormal-bases.qmd
       - linear-algebra-special-matrices.qmd
       - linear-algebra-decompositions.qmd
       - linear-algebra-determinants.qmd
       - linear-algebra-definite-matrices.qmd
+      - linear-algebra-mahalanobis.qmd
       - linear-algebra-projections.qmd
       - linear-algebra-generalized-inverses.qmd
       - linear-algebra-least-squares.qmd
@@ -101,6 +104,12 @@ page-xrefs:
     pages:
       - optimization-critical-points.qmd
       - optimization-optimality.qmd
+  # The Fundamental Theorem of Calculus and the gamma function moved off
+  # calculus-integration.qmd (mds#156), so links to it from before that
+  # move (index#id) go on to the page now holding #id.
+  - index: calculus-integration.qmd
+    pages:
+      - calculus-ftc.qmd
   # optimization.qmd was split into the pages below.
   - index: optimization.qmd
     pages:
@@ -146,6 +155,7 @@ page-xrefs:
   # it from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-inner-products.qmd
     pages:
+      - linear-algebra-angles.qmd
       - linear-algebra-orthonormal-bases.qmd
   # linear-algebra-projections.qmd was split (mds#156), so links to it
   # from before that split (index#id) go on to the page now holding #id.
@@ -160,11 +170,14 @@ page-xrefs:
       - linear-algebra-decompositions.qmd
       - linear-algebra-determinants.qmd
       - linear-algebra-definite-matrices.qmd
-  # Determinants moved off linear-algebra-definite-matrices.qmd, so links
-  # to it from before that move (index#id) go on to the page now holding #id.
+      - linear-algebra-mahalanobis.qmd
+  # Determinants, and later matrix-induced inner products (mds#156), moved
+  # off linear-algebra-definite-matrices.qmd, so links to it from before
+  # those moves (index#id) go on to the page now holding #id.
   - index: linear-algebra-definite-matrices.qmd
     pages:
       - linear-algebra-determinants.qmd
+      - linear-algebra-mahalanobis.qmd
   # linear-algebra-rank-nullity.qmd was split (mds#156), so links to it
   # from before that split (index#id) go on to the page now holding #id.
   - index: linear-algebra-rank-nullity.qmd

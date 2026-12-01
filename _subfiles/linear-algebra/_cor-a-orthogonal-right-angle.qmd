@@ -1,11 +1,11 @@
 :::{#cor-a-orthogonal-right-angle}
 #### $\matr{A}$-orthogonal vectors are at a right angle after whitening
 
-Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](#def-positive-definite),
+Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite),
 let $\matr{W}$ be a $p \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) with $\matr{A} = \stprod{\matr{W}}$,
 and let $\vx, \vy \in \reals^p$ be nonzero.
 Then $\vx$ and $\vy$ are [$\matr{A}$-orthogonal](#def-a-orthogonal)
-exactly when the [angle between](linear-algebra-inner-products.qmd#def-angle) $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle: <!-- check-term-links: allow: right angle is the value of the angle linked earlier on this line -->
+exactly when the [angle between](linear-algebra-angles.qmd#def-angle) $\matr{W}\vx$ and $\matr{W}\vy$ is a right angle: <!-- check-term-links: allow: right angle is the value of the angle linked earlier on this line -->
 
 
 $$
@@ -55,7 +55,7 @@ $$ {#eq-a-orthogonal-whitened-dot}
 
 So $\bformf{\matr{A}}{\vx}{\vy} = 0$
 exactly when $(\matr{W}\vx) \cdot (\matr{W}\vy) = 0$.
-By the [corollary that a right angle means orthogonal](linear-algebra-inner-products.qmd#cor-right-angle-orthogonal),
+By the [corollary that a right angle means orthogonal](linear-algebra-angles.qmd#cor-right-angle-orthogonal),
 applied to the nonzero vectors $\matr{W}\vx$ and $\matr{W}\vy$,
 their dot product is zero exactly when their angle is $\pi/2$.
 

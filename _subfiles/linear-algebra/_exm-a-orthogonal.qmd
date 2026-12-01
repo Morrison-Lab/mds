@@ -1,7 +1,7 @@
 :::{#exm-a-orthogonal}
 #### $\matr{A}$-orthogonal vectors that are not orthogonal
 
-Take the [positive definite matrix](#def-positive-definite)
+Take the [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite)
 $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$
 of @exm-matrix-induced-inner-product,
 and the vectors $\vx = (1, 0)$ and $\vy = (1, -2)$.

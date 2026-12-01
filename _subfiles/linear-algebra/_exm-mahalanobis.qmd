@@ -1,7 +1,7 @@
 :::{#exm-mahalanobis}
 #### Two points at the same Euclidean distance and different Mahalanobis distances
 
-Take the [positive definite matrix](#def-positive-definite)
+Take the [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite)
 $\matr{\covmat} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$,
 whose [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) @exm-pd-inverse computes as
 $\inv{\matr{\covmat}} = \frac{1}{3} \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix}$,

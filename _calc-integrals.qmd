@@ -1,12 +1,4 @@
-Integration is the inverse operation of differentiation: it recovers a
-function from its derivative and accumulates quantities such as areas,
-totals, and probabilities. We begin with antiderivatives, then state
-basic integration rules, and conclude with the Fundamental Theorem of
-Calculus and a worked example from probability.
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/videos/_note-video-intro-integration.qmd >}}
+{{< include mds/_subfiles/calculus/_sec_calculus_integrals_intro.qmd >}}
 
 {{< slidebreak >}}
 
@@ -24,8 +16,4 @@ Calculus and a worked example from probability.
 
 ## Gamma function
 
-{{< include mds/_subfiles/calculus/_def-gamma-function.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/calculus/_exm-gamma-function-one.qmd >}}
+{{< include mds/_subfiles/calculus/_sec_calculus_gamma.qmd >}}

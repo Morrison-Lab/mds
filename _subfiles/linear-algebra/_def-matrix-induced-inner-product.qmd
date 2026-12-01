@@ -1,7 +1,7 @@
 :::{#def-matrix-induced-inner-product}
 #### Matrix-induced inner product ($\matr{A}$-inner product)
 
-Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](#def-positive-definite).
+Let $\matr{A}$ be a $p \times p$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite).
 The **matrix-induced inner product** (or **$\matr{A}$-inner product**)
 on $\reals^p$
 is the [symmetric bilinear form](linear-algebra-special-matrices.qmd#def-symmetric-bilinear-form) of $\matr{A}$,

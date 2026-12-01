@@ -2,10 +2,10 @@
 #### $\matr{A}$-orthogonal means a right angle in the $\matr{A}$-inner product, not in the Euclidean one
 
 By @cor-a-orthogonal-right-angle,
-nonzero [$\matr{A}$-orthogonal vectors](#def-a-orthogonal) are at a right [angle](linear-algebra-inner-products.qmd#def-angle)
+nonzero [$\matr{A}$-orthogonal vectors](#def-a-orthogonal) are at a right [angle](linear-algebra-angles.qmd#def-angle)
 in the geometry of the [$\matr{A}$-inner product](#def-matrix-induced-inner-product),
 which is the Euclidean geometry of the whitened vectors $\matr{W}\vx$ and $\matr{W}\vy$.
-The [angle between](linear-algebra-inner-products.qmd#def-angle) $\vx$ and $\vy$ themselves need not be a right angle:
+The [angle between](linear-algebra-angles.qmd#def-angle) $\vx$ and $\vy$ themselves need not be a right angle:
 in @exm-a-orthogonal-right-angle it is about $1.11$ [radians](algebra-trigonometry.qmd#def-radian).
 When $\matr{A}$ is the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix),
 the two geometries agree,
