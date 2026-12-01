@@ -1,0 +1,15 @@
+:::{#def-norm-absolute-homogeneity}
+#### Absolute homogeneity
+
+**Absolute homogeneity**
+of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \reals$
+on a [real vector space](linear-algebra-subspaces.qmd#def-vector-space) $V$
+is the property that [multiplying a vector by a scalar](linear-algebra-matrices.qmd#def-scalar-mult) $c$
+multiplies the value of $f$ at that vector by the [absolute value](algebra-basics.qmd#def-absolute-value) of $c$:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\vx \in V$ and all [scalars](linear-algebra-vectors.qmd#def-scalar) $c \in \reals$,
+
+$$
+f(c\,\vx) = \abs{c}\, f(\vx)
+$$ {#eq-norm-absolute-homogeneity}
+
+:::
