@@ -15,3 +15,11 @@ format:
 # Integration {#sec-integration}
 
 {{< include mds/_subfiles/calculus/_sec_calculus_integrals_intro.qmd >}}
+
+# Antiderivatives {#sec-antiderivatives}
+
+{{< include mds/_subfiles/_calc_antiderivatives.qmd >}}
+
+# Regularity conditions {#sec-integral-regularity}
+
+{{< include mds/_subfiles/_calc_integrals_regularity.qmd >}}

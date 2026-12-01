@@ -1,5 +1,15 @@
 {{< include mds/_subfiles/calculus/_sec_calculus_integrals_intro.qmd >}}
 
+{{< slidebreak >}}
+
+## Antiderivatives
+
+{{< include mds/_subfiles/_calc_antiderivatives.qmd >}}
+
+## Regularity Conditions
+
+{{< include mds/_subfiles/_calc_integrals_regularity.qmd >}}
+
 ## Fundamental Theorem of Calculus
 
 {{< include mds/_subfiles/_calc_integrals_ftc.qmd >}}
