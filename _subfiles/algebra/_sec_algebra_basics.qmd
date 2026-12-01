@@ -1,116 +1,116 @@
 # Equalities
 
-{{< include mds/_subfiles/algebra/_note-elementary-algebra-prereq.qmd >}}
+{{< include /mds/_subfiles/algebra/_note-elementary-algebra-prereq.qmd >}}
 
-{{< include mds/_subfiles/algebra/_exm-transitive.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/algebra/_thm-equal-trans.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-transitive.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-substitution.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-equal-trans.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-identity.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-substitution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-identity.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-identity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-identity.qmd >}}
 
 # Inequalities
 
-{{< include mds/_subfiles/algebra/_def-strict-inequality.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-strict-inequality.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-non-strict-inequality.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-non-strict-inequality.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-strict-inequality.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-strict-inequality.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-trans-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-trans-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-trans-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-trans-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-trans-non-strict-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-trans-non-strict-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-trans-non-strict-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-trans-non-strict-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-add-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-add-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-neg-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-neg-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-mult-ineq.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-mult-ineq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-negative-one.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-negative-one.qmd >}}
 
 # Powers, square roots, and absolute values {#sec-powers-roots-abs}
 
-{{< include mds/_subfiles/algebra/_def-power.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-power.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-power-base.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-power-base.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-power-exponent.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-power-exponent.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-square.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-square.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-power.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-power.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-power-integer.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-power-integer.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-power-real-exponents.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-power-real-exponents.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-square-root.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-square-root.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-square-root.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-square-root.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-absolute-value.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-absolute-value.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-absolute-value.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-absolute-value.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-absolute-value-distance.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-absolute-value-distance.qmd >}}
 
 # Percent {#sec-percent}
 
@@ -121,119 +121,119 @@ so "percent" means "per hundred"
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-percent.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-percent.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-percent.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-percent.qmd >}}
 
 You are welcome to switch between decimal and percent notation freely;
 just make sure you execute it correctly.
 
 # Minimum, maximum, argmin and argmax {#sec-min-max}
 
-{{< include mds/_subfiles/algebra/_exr-min-and-argmin.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-min-and-argmin.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-min-and-argmin.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-min-and-argmin.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-minimum.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-minimum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-minimum-may-not-exist.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-minimum-may-not-exist.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-maximum.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-maximum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-argmin.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-argmin.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-argmin-vs-minimum.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-argmin-vs-minimum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-argmax.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-argmax.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-argmax.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-argmax.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-argmax-quadratic.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-argmax-quadratic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-argmax-quadratic.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-argmax-quadratic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-argmax-scaled-quadratic.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-argmax-scaled-quadratic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-argmax-scaled-quadratic.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-argmax-scaled-quadratic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-argmax-positive-multiple.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-argmax-positive-multiple.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_proof-thm-argmax-positive-multiple.qmd >}}
+{{< include /mds/_subfiles/algebra/_proof-thm-argmax-positive-multiple.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-argmax-positive-multiple.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-argmax-positive-multiple.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-positive-negative-parts.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-positive-negative-parts.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-positive-negative-parts.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-positive-negative-parts.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-negative-part.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-negative-part.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-negative-part.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-negative-part.qmd >}}
 
 # Global and local minimizers {#sec-minimizers}
 
-{{< include mds/_subfiles/algebra/_exr-local-vs-global-min.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-local-vs-global-min.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-local-vs-global-min.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-local-vs-global-min.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-global-minimizer.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-global-minimizer.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-global-minimizer-argmin.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-global-minimizer-argmin.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-local-minimizer.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-local-minimizer.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-local-minimizer.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-local-minimizer.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-not-local-minimizer.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-not-local-minimizer.qmd >}}

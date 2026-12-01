@@ -9,8 +9,8 @@ the mesh is the largest of these widths, $\norm{\mathcal{P}} = 0.5$.
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-regularity/_def-riemann-sum.qmd >}}
+{{< include /mds/_subfiles/integrals-regularity/_def-riemann-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-regularity/_exm-riemann-sum.qmd >}}
+{{< include /mds/_subfiles/integrals-regularity/_exm-riemann-sum.qmd >}}

@@ -1,105 +1,105 @@
-{{< include mds/_subfiles/integrals-ftc/_def-accumulation-function.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_def-accumulation-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_exm-accumulation-function.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_exm-accumulation-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_rem-accumulation-function-dummy-variable.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_rem-accumulation-function-dummy-variable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_thm-ftc.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_thm-ftc.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_prose-ftc-parts-connection.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_prose-ftc-parts-connection.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_def-evaluation-bracket.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_def-evaluation-bracket.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_exm-evaluation-bracket.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_exm-evaluation-bracket.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_rem-evaluation-bracket-ftc.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_rem-evaluation-bracket-ftc.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-polynomial.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-polynomial.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-quadratic-complete.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-quadratic-complete.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-composite-power.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-composite-power.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_thm-integral-odd-function.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_thm-integral-odd-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_exm-integral-odd-function.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_exm-integral-odd-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_thm-integral-even-function.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_thm-integral-even-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_exm-integral-even-function.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_exm-integral-even-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-trig-symmetry.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-trig-symmetry.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-polynomial-symmetry.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-polynomial-symmetry.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-log-substitution.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-log-substitution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-power-substitution.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-power-substitution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-trig-substitution.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-trig-substitution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-ftc/_exm-ftc-cdf-pdf.qmd >}}
+{{< include /mds/_subfiles/integrals-ftc/_exm-ftc-cdf-pdf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_exr-miller-int-uniform-convolution.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-uniform-convolution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus-review/_thm-int-uniform-convolution.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_thm-int-uniform-convolution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/videos/_note-video-definite-integrals.qmd >}}
+{{< include /mds/_subfiles/videos/_note-video-definite-integrals.qmd >}}

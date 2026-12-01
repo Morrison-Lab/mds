@@ -1,127 +1,127 @@
 # Exponentials and Logarithms
 
-{{< include mds/_subfiles/algebra/_def-exponential-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-exponential-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-exponential-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-exponential-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-euler-number.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-euler-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-euler-number.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-euler-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-natural-log.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-natural-log.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-log-notation.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-log-notation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-natural-log.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-natural-log.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-real-power.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-real-power.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-real-power.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-real-power.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-logarithm.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-logarithm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-logarithm.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-logarithm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-power-nonpositive-base.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-power-nonpositive-base.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-power-nonpositive-base.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-power-nonpositive-base.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-exp-log-inverse.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-exp-log-inverse.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-logarithm-formula.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-logarithm-formula.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-log-prod.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-log-prod.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_cor-log-quot.qmd >}}
+{{< include /mds/_subfiles/algebra/_cor-log-quot.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_cor-log-recip.qmd >}}
+{{< include /mds/_subfiles/algebra/_cor-log-recip.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-log-recip.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-log-recip.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-log-exp.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-log-exp.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-exp-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-exp-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_cor-exp-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_cor-exp-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-power-one.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-power-one.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-power-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-power-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-power-product.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-power-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-double-exp.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-double-exp.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_cor-exp-ab.qmd >}}
+{{< include /mds/_subfiles/algebra/_cor-exp-ab.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-tarski-identities.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-tarski-identities.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-contour-line.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-contour-line.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_fig-contour-line-3d.qmd >}}
+{{< include /mds/_subfiles/algebra/_fig-contour-line-3d.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-contour-line-surface.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-contour-line-surface.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-double-exponentials.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-double-exponentials.qmd >}}

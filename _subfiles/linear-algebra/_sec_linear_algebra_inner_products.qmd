@@ -1,155 +1,155 @@
 # Inner products {#sec-inner-products}
 
-{{< include mds/_subfiles/linear-algebra/_def-inner-product-positivity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-inner-product-positivity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-inner-product-definiteness.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-inner-product-definiteness.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-inner-product-linearity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-inner-product-linearity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-inner-product-symmetry.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-inner-product-symmetry.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-inner-product.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-inner-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-inner-product-other-sources.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-inner-product-other-sources.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-dot-product-inner-product.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-dot-product-inner-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-inner-product-space.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-inner-product-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-weighted-inner-product.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-weighted-inner-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-inner-product.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-inner-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-orthogonal-inner-product.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-orthogonal-inner-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-orthogonal-inner-product-dot-product.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-orthogonal-inner-product-dot-product.qmd >}}
 
 # Cauchy-Schwarz and the triangle inequality {#sec-cauchy-schwarz}
 
-{{< include mds/_subfiles/linear-algebra/_prose-cauchy-schwarz-attribution.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_prose-cauchy-schwarz-attribution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-norm-properties.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-norm-properties.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-norm-sum-square.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-norm-sum-square.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-norm-sum-square.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-norm-sum-square.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-cauchy-schwarz.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-cauchy-schwarz.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-cauchy-schwarz.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-cauchy-schwarz.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-triangle-inequality.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-triangle-inequality.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-norm-positivity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-norm-positivity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-norm-positivity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-norm-positivity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-norm-definiteness.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-norm-definiteness.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-norm-definiteness.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-norm-definiteness.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-norm-absolute-homogeneity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-norm-absolute-homogeneity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-norm-absolute-homogeneity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-norm-absolute-homogeneity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-norm-subadditivity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-norm-subadditivity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-norm-subadditivity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-norm-subadditivity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-norm.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-norm-euclidean.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-norm-euclidean.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-induced-norm.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-induced-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-induced-norm.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-induced-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-vector-p-norm.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-vector-p-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-infinity-norm.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-infinity-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-vector-p-norm.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-vector-p-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-vector-p-norm-limit.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-vector-p-norm-limit.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-norm-metric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-norm-metric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-norm-metric-l1.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-norm-metric-l1.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_cor-euclidean-distance-metric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_cor-euclidean-distance-metric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-euclidean-distance-metric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-euclidean-distance-metric.qmd >}}

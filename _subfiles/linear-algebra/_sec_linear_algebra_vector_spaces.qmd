@@ -1,17 +1,17 @@
-{{< include mds/_subfiles/linear-algebra/_def-vector-space.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-vector-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-vector-space-reals.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-vector-space-reals.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-vector-space.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-vector-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-vector-space-matrices-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-vector-space-matrices-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-vector-space-matrices-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-vector-space-matrices-practice.qmd >}}
