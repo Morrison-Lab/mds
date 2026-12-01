@@ -40,7 +40,7 @@ $$ {#eq-a-orthogonal-wx-wy}
 
 The vector $\matr{W}\vx$ lies on the first coordinate axis,
 and $\matr{W}\vy$ lies on the second,
-so the [angle between](linear-algebra-inner-products.qmd#def-angle) them is $\pi/2$,
+so the [angle between](linear-algebra-angles.qmd#def-angle) them is $\pi/2$,
 as @cor-a-orthogonal-right-angle says.
 The angle $\angpar$ between $\vx$ and $\vy$ themselves is not a right angle: <!-- check-term-links: allow: the angle between is linked on the line before -->
 
@@ -60,7 +60,7 @@ $$
 $$ {#eq-a-orthogonal-euclidean-cos}
 
 so $\angpar = \arccos(1/\sqrt{5})$.
-This [angle](linear-algebra-inner-products.qmd#def-angle) is about $1.11$ [radians](algebra-trigonometry.qmd#def-radian),
+This [angle](linear-algebra-angles.qmd#def-angle) is about $1.11$ [radians](algebra-trigonometry.qmd#def-radian),
 or about $63$ degrees. <!-- check-term-links: allow: degrees of an angle, not the degree of a graph vertex -->
 
 <!-- no-figure: the example transforms two vectors and computes one angle -->
