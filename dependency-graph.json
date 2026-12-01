@@ -2565,6 +2565,78 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-angles#cor-cosine-similarity-unit-vectors",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "cor-cosine-similarity-unit-vectors",
+   "kind": "cor",
+   "title": "Cosine similarity of unit vectors is their inner product",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#cor-pearson-angle",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "cor-pearson-angle",
+   "kind": "cor",
+   "title": "Pearson correlation is the cosine of the angle between the centered vectors",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#cor-right-angle-orthogonal",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "cor-right-angle-orthogonal",
+   "kind": "cor",
+   "title": "A right angle means orthogonal",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#def-angle",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "def-angle",
+   "kind": "def",
+   "title": "Angle between two vectors",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#def-cosine-similarity",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "def-cosine-similarity",
+   "kind": "def",
+   "title": "Cosine similarity",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#def-cosine-similarity-inner-product-space",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "def-cosine-similarity-inner-product-space",
+   "kind": "def",
+   "title": "Cosine similarity in an inner product space",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#thm-inner-product-sign",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "thm-inner-product-sign",
+   "kind": "thm",
+   "title": "The sign of the inner product",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-angles#thm-pearson-cosine-centered",
+   "site": "mds",
+   "page": "linear-algebra-angles",
+   "div": "thm-pearson-cosine-centered",
+   "kind": "thm",
+   "title": "Pearson correlation is the cosine similarity of the centered vectors",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-bases#def-basis",
    "site": "mds",
    "page": "linear-algebra-bases",
@@ -3699,66 +3771,12 @@
    "external": false
   },
   {
-   "id": "mds/linear-algebra-inner-products#cor-cosine-similarity-unit-vectors",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "cor-cosine-similarity-unit-vectors",
-   "kind": "cor",
-   "title": "Cosine similarity of unit vectors is their inner product",
-   "external": false
-  },
-  {
    "id": "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
    "site": "mds",
    "page": "linear-algebra-inner-products",
    "div": "cor-euclidean-distance-metric",
    "kind": "cor",
    "title": "Euclidean distance is a metric",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#cor-pearson-angle",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "cor-pearson-angle",
-   "kind": "cor",
-   "title": "Pearson correlation is the cosine of the angle between the centered vectors",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#cor-right-angle-orthogonal",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "cor-right-angle-orthogonal",
-   "kind": "cor",
-   "title": "A right angle means orthogonal",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#def-angle",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "def-angle",
-   "kind": "def",
-   "title": "Angle between two vectors",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#def-cosine-similarity",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "def-cosine-similarity",
-   "kind": "def",
-   "title": "Cosine similarity",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#def-cosine-similarity-inner-product-space",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "def-cosine-similarity-inner-product-space",
-   "kind": "def",
-   "title": "Cosine similarity in an inner product space",
    "external": false
   },
   {
@@ -3906,15 +3924,6 @@
    "external": false
   },
   {
-   "id": "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "thm-inner-product-sign",
-   "kind": "thm",
-   "title": "The sign of the inner product",
-   "external": false
-  },
-  {
    "id": "mds/linear-algebra-inner-products#thm-norm-metric",
    "site": "mds",
    "page": "linear-algebra-inner-products",
@@ -3939,15 +3948,6 @@
    "div": "thm-norm-sum-square",
    "kind": "thm",
    "title": "The squared norm of a sum",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-inner-products#thm-pearson-cosine-centered",
-   "site": "mds",
-   "page": "linear-algebra-inner-products",
-   "div": "thm-pearson-cosine-centered",
-   "kind": "thm",
-   "title": "Pearson correlation is the cosine similarity of the centered vectors",
    "external": false
   },
   {
@@ -8507,6 +8507,70 @@
    "mds/linear-algebra-affine-subspaces#def-affine-subspace"
   ],
   [
+   "mds/linear-algebra-angles#cor-cosine-similarity-unit-vectors",
+   "mds/linear-algebra-angles#def-cosine-similarity-inner-product-space"
+  ],
+  [
+   "mds/linear-algebra-angles#cor-pearson-angle",
+   "mds/linear-algebra-angles#def-angle"
+  ],
+  [
+   "mds/linear-algebra-angles#cor-pearson-angle",
+   "mds/linear-algebra-angles#thm-pearson-cosine-centered"
+  ],
+  [
+   "mds/linear-algebra-angles#cor-pearson-angle",
+   "sds/exploratory-descriptive#def-pearson-r"
+  ],
+  [
+   "mds/linear-algebra-angles#cor-right-angle-orthogonal",
+   "mds/linear-algebra-angles#def-angle"
+  ],
+  [
+   "mds/linear-algebra-angles#cor-right-angle-orthogonal",
+   "mds/linear-algebra-angles#def-cosine-similarity"
+  ],
+  [
+   "mds/linear-algebra-angles#def-angle",
+   "mds/algebra-trigonometry#def-arccosine"
+  ],
+  [
+   "mds/linear-algebra-angles#def-angle",
+   "mds/linear-algebra-angles#def-cosine-similarity"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-inner-product-sign",
+   "mds/algebra-trigonometry#def-cosine-sine"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-inner-product-sign",
+   "mds/linear-algebra-angles#def-angle"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-inner-product-sign",
+   "mds/linear-algebra-angles#def-cosine-similarity"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-inner-product-sign",
+   "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-inner-product-sign",
+   "mds/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-inner-product-sign",
+   "mds/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-pearson-cosine-centered",
+   "mds/linear-algebra-angles#def-cosine-similarity"
+  ],
+  [
+   "mds/linear-algebra-angles#thm-pearson-cosine-centered",
+   "sds/exploratory-descriptive#def-pearson-r"
+  ],
+  [
    "mds/linear-algebra-bases#def-coordinate-vector",
    "mds/linear-algebra-bases#def-coordinates"
   ],
@@ -8756,6 +8820,14 @@
   ],
   [
    "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-angles#cor-right-angle-orthogonal"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-angles#def-angle"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
    "mds/linear-algebra-definite-matrices#def-a-orthogonal"
   ],
   [
@@ -8769,14 +8841,6 @@
   [
    "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
    "mds/linear-algebra-definite-matrices#thm-whitening-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-inner-products#cor-right-angle-orthogonal"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-inner-products#def-angle"
   ],
   [
    "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
@@ -9443,14 +9507,6 @@
    "mds/linear-algebra-generalized-inverses#thm-scalar-matmul"
   ],
   [
-   "mds/linear-algebra-inner-products#cor-cosine-similarity-unit-vectors",
-   "mds/linear-algebra-inner-products#def-cosine-similarity-inner-product-space"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-cosine-similarity-unit-vectors",
-   "mds/linear-algebra-inner-products#def-inner-product-space"
-  ],
-  [
    "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
    "mcs/proof-writing#def-universal-quantifier"
   ],
@@ -9473,46 +9529,6 @@
   [
    "mds/linear-algebra-inner-products#cor-euclidean-distance-metric",
    "mds/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-pearson-angle",
-   "mds/linear-algebra-inner-products#def-angle"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-pearson-angle",
-   "mds/linear-algebra-inner-products#thm-pearson-cosine-centered"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-pearson-angle",
-   "sds/exploratory-descriptive#def-pearson-r"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-right-angle-orthogonal",
-   "mds/linear-algebra-inner-products#def-angle"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-right-angle-orthogonal",
-   "mds/linear-algebra-inner-products#def-cosine-similarity"
-  ],
-  [
-   "mds/linear-algebra-inner-products#cor-right-angle-orthogonal",
-   "mds/linear-algebra-inner-products#thm-norm-properties"
-  ],
-  [
-   "mds/linear-algebra-inner-products#def-angle",
-   "mds/algebra-trigonometry#def-arccosine"
-  ],
-  [
-   "mds/linear-algebra-inner-products#def-angle",
-   "mds/linear-algebra-inner-products#def-cosine-similarity"
-  ],
-  [
-   "mds/linear-algebra-inner-products#def-cosine-similarity-inner-product-space",
-   "mds/linear-algebra-inner-products#def-induced-norm"
-  ],
-  [
-   "mds/linear-algebra-inner-products#def-cosine-similarity-inner-product-space",
-   "mds/linear-algebra-inner-products#def-inner-product-space"
   ],
   [
    "mds/linear-algebra-inner-products#def-induced-norm",
@@ -9687,30 +9703,6 @@
    "mds/linear-algebra-inner-products#thm-norm-sum-square"
   ],
   [
-   "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "mds/algebra-trigonometry#def-cosine-sine"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "mds/linear-algebra-inner-products#def-angle"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "mds/linear-algebra-inner-products#def-cosine-similarity"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "mds/linear-algebra-inner-products#def-norm"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "mds/linear-algebra-vectors#def-orthogonal-vectors"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-inner-product-sign",
-   "mds/vector-calculus-gradients#def-direction"
-  ],
-  [
    "mds/linear-algebra-inner-products#thm-norm-metric",
    "mds/linear-algebra-inner-products#def-norm"
   ],
@@ -9737,14 +9729,6 @@
   [
    "mds/linear-algebra-inner-products#thm-norm-metric",
    "mds/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-pearson-cosine-centered",
-   "mds/linear-algebra-inner-products#def-cosine-similarity"
-  ],
-  [
-   "mds/linear-algebra-inner-products#thm-pearson-cosine-centered",
-   "sds/exploratory-descriptive#def-pearson-r"
   ],
   [
    "mds/linear-algebra-inner-products#thm-triangle-inequality",

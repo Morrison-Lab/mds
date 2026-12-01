@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 20:39:51 (PST)
+Last modified: 2026-12-01 01:11:36 (PST)
 
 The linear algebra notes are split across these pages:
 
@@ -19,7 +19,8 @@ The linear algebra notes are split across these pages:
 - The [Affine Subspaces and Half-Spaces](linear-algebra-affine-subspaces.llms.md) page: affine subspaces, hyperplanes, and half-spaces.
 - The [Sums and Direct Sums](linear-algebra-direct-sums.llms.md) page: sums and direct sums of subspaces.
 - The [Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md) page: orthogonal complements and the fundamental theorem of linear algebra.
-- The [Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md) page: inner products, the Cauchy-Schwarz inequality, the [triangle inequality](linear-algebra-inner-products.llms.md#thm-triangle-inequality), the [norm](linear-algebra-inner-products.llms.md#def-norm) of a vector, and the [angle between two vectors](linear-algebra-inner-products.llms.md#def-angle).
+- The [Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md) page: inner products, the Cauchy-Schwarz inequality, the [triangle inequality](linear-algebra-inner-products.llms.md#thm-triangle-inequality), and the [norm](linear-algebra-inner-products.llms.md#def-norm) of a vector.
+- The [Angles and Cosine Similarity](linear-algebra-angles.llms.md) page: the [angle between two vectors](linear-algebra-angles.llms.md#def-angle), cosine similarity, and Pearson correlation as the cosine similarity of centered vectors.
 - The [Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md) page: orthonormal bases, Gram-Schmidt, outer products, the [Kronecker product](linear-algebra-orthonormal-bases.llms.md#def-kronecker-product), and Hilbert spaces.
 - The [Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md) page: symmetric, diagonal, inverse, projection and orthogonal matrices, quadratic forms, the trace, and the [matrix inner product](linear-algebra-special-matrices.llms.md#def-matrix-inner-product).
 - The [Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md) page: eigenvalues, the spectral theorem, [eigendecompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition) and the SVD.
