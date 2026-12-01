@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 09:35:50 (PST)
+Last modified: 2026-12-01 11:05:22 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -135,7 +135,7 @@ Last modified: 2026-12-01 09:35:50 (PST)
 > log_plot
 > ```
 >
-> [![The graph of the logarithm to base 2 for x from 0.1 to 10. The curve rises steeply near 0, crosses the horizontal axis at x = 1, and keeps rising more slowly. A dot marks the point (8, 3).](algebra-exponentials_files/figure-html/unnamed-chunk-1-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-1-1.png)
+> [![The graph of the logarithm to base 2 for x from 0.1 to 10. The curve rises steeply near 0, crosses the horizontal axis at x = 1, and keeps rising more slowly. A dot marks the point (8, 3).](algebra-exponentials_files/figure-revealjs/unnamed-chunk-1-1.png)](algebra-exponentials_files/figure-revealjs/unnamed-chunk-1-1.png)
 
 > **NOTE:**
 >
@@ -262,7 +262,7 @@ Last modified: 2026-12-01 09:35:50 (PST)
 > recip_plot
 > ```
 >
-> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)
+> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-revealjs/unnamed-chunk-2-1.png)](algebra-exponentials_files/figure-revealjs/unnamed-chunk-2-1.png)
 
 > **NOTE:**
 >

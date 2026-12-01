@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 09:35:50 (PST)
+Last modified: 2026-12-01 11:05:22 (PST)
 
 # 1 Double Integrals
 
@@ -130,7 +130,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-double-integrals_files/figure-html/unnamed-chunk-1-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Triangular integration region D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}, bounded below by y = 0, above-left by y = x, and on the right by x = 1.")
+> > [![](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-1-1.png)](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 1: Triangular integration region D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}, bounded below by y = 0, above-left by y = x, and on the right by x = 1.")
 > >
 > > Figure 1: Triangular integration region $D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}$, bounded below by $y = 0$, above-left by $y = x$, and on the right by $x = 1$.
 >
@@ -421,7 +421,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-double-integrals_files/figure-html/unnamed-chunk-6-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-6-1.png "Figure 4: Integration region R = [0, 1]^2, the unit square.")
+> > [![](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-6-1.png)](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 4: Integration region R = [0, 1]^2, the unit square.")
 > >
 > > Figure 4: Integration region $R = [0, 1]^2$, the unit square.
 >
