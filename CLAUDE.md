@@ -44,7 +44,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
 - `math-xrefs.lua` --- resolves `@id` cross-references written inside math (for example a `\text{(@thm-spectral)}` derivation annotation), which Quarto leaves as literal text; it numbers theorem-type divs and labelled equations the way Quarto does and writes the label ("Theorem 59"), linked in HTML
 - `page-xrefs.lua` --- joins the pages of a chapter split across several pages, listed under `page-xrefs:` in `_quarto.yml` (an `index:` page and its `pages:`).
   On every page it turns an `@id` reference, or a `[text](#id)` link, whose target is on one of the listed pages into a link to that page ("Theorem 12 in Subspaces and Rank").
-  On each `index:` page it adds a script that sends an old link, `index.html#id`, on to the page that now holds `#id`.
+  On each `index:` page it adds a script that sends an old link to that index page, such as `linear-algebra.html#id`, on to the page that now holds `#id`.
   That script, like `anchor-landing.html`, is JavaScript, so it does not reach a link checker, a search index, or a reader without JavaScript.
   When you split a page or move content off it, list the old page as an `index:` group with the new pages (mds#873 did this for `linear-algebra-definite-matrices.qmd`).
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
