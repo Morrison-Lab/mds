@@ -14,7 +14,7 @@ format:
 
 # The Fundamental Theorem of Calculus {#sec-ftc}
 
-{{< include mds/_subfiles/_calc_integrals_ftc.qmd >}}
+{{< include mds/_subfiles/integrals-ftc/_calc_integrals_ftc.qmd >}}
 
 # The gamma function {#sec-gamma-function}
 

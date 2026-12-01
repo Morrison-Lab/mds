@@ -68,7 +68,7 @@
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_thm-deriv-matrix-product-vector.qmd >}}
+{{< include mds/_subfiles/vector-calc/_thm-deriv-matrix-product-vector.qmd >}}
 
 {{< slidebreak >}}
 
@@ -132,7 +132,7 @@
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_thm-deriv-matrix-product-matrix.qmd >}}
+{{< include mds/_subfiles/vector-calc/_thm-deriv-matrix-product-matrix.qmd >}}
 
 {{< slidebreak >}}
 

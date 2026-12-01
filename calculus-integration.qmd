@@ -18,8 +18,8 @@ format:
 
 # Antiderivatives {#sec-antiderivatives}
 
-{{< include mds/_subfiles/_calc_antiderivatives.qmd >}}
+{{< include mds/_subfiles/antiderivatives/_calc_antiderivatives.qmd >}}
 
 # Regularity conditions {#sec-integral-regularity}
 
-{{< include mds/_subfiles/_calc_integrals_regularity.qmd >}}
+{{< include mds/_subfiles/integrals-regularity/_calc_integrals_regularity.qmd >}}

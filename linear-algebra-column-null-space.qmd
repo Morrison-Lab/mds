@@ -14,4 +14,4 @@ format:
 
 # Column space and null space {#sec-column-null-space}
 
-{{< include mds/_subfiles/_sec_linear_algebra_rank_nullity_spaces.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_rank_nullity_spaces.qmd >}}

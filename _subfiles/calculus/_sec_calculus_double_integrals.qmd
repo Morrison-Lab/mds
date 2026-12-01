@@ -1,10 +1,10 @@
 # Double Integrals {#sec-double-integrals}
 
-{{< include mds/_subfiles/_fubini_intro_thm.qmd >}}
+{{< include mds/_subfiles/calculus/_fubini_intro_thm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_exm_fubini_nonrect.qmd >}}
+{{< include mds/_subfiles/calculus/_exm_fubini_nonrect.qmd >}}
 
 {{< slidebreak >}}
 
@@ -16,15 +16,15 @@
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_exm_fubini_fail.qmd >}}
+{{< include mds/_subfiles/calculus/_exm_fubini_fail.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_cor_fubini_rect.qmd >}}
+{{< include mds/_subfiles/calculus/_cor_fubini_rect.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_exm_fubini_rect.qmd >}}
+{{< include mds/_subfiles/calculus/_exm_fubini_rect.qmd >}}
 
 {{< slidebreak >}}
 
@@ -60,8 +60,8 @@
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_thm_fubini_tonelli.qmd >}}
+{{< include mds/_subfiles/calculus/_thm_fubini_tonelli.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_exm_fubini_fail_tonelli.qmd >}}
+{{< include mds/_subfiles/calculus/_exm_fubini_fail_tonelli.qmd >}}

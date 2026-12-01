@@ -129,12 +129,12 @@ reticulate::py_require("numpy")
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/_def_lincom.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_def_lincom.qmd >}}
 
 ## Special vectors
 
-{{< include mds/_subfiles/_sec_linear_algebra_vectors_special.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors_special.qmd >}}
 
 ## Orthogonality
 
-{{< include mds/_subfiles/_sec_linear_algebra_vectors_orthogonality.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors_orthogonality.qmd >}}

@@ -14,12 +14,12 @@ format:
 
 # Rank
 
-{{< include mds/_subfiles/_sec_linear_algebra_subspaces_rank.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_subspaces_rank.qmd >}}
 
 # Vector spaces {#sec-vector-spaces}
 
-{{< include mds/_subfiles/_sec_linear_algebra_vector_spaces.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vector_spaces.qmd >}}
 
 # Subspaces {#sec-subspaces}
 
-{{< include mds/_subfiles/_sec_linear_algebra_subspaces.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_subspaces.qmd >}}

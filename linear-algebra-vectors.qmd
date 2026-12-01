@@ -16,4 +16,4 @@ filters:
 
 # Vectors
 
-{{< include mds/_subfiles/_sec_linear_algebra_vectors.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors.qmd >}}

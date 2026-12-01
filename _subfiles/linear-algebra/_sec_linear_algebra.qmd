@@ -2,49 +2,49 @@
 
 # Vectors
 
-{{< include mds/_subfiles/_sec_linear_algebra_vectors.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors.qmd >}}
 
 # Matrices
 
-{{< include mds/_subfiles/_sec_linear_algebra_matrices.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices.qmd >}}
 
 # Rank
 
-{{< include mds/_subfiles/_sec_linear_algebra_subspaces_rank.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_subspaces_rank.qmd >}}
 
 # Subspaces {#sec-subspaces}
 
-{{< include mds/_subfiles/_sec_linear_algebra_subspaces.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_subspaces.qmd >}}
 
 # Bases and dimension {#sec-bases-dimension}
 
-{{< include mds/_subfiles/_sec_linear_algebra_bases.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_bases.qmd >}}
 
 # Column space and null space {#sec-column-null-space}
 
-{{< include mds/_subfiles/_sec_linear_algebra_rank_nullity_spaces.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_rank_nullity_spaces.qmd >}}
 
 # Rank-nullity and rank factorization {#sec-rank-nullity}
 
-{{< include mds/_subfiles/_sec_linear_algebra_rank_nullity.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_rank_nullity.qmd >}}
 
 # Affine subspaces and half-spaces {#sec-affine-subspaces}
 
-{{< include mds/_subfiles/_sec_linear_algebra_affine_subspaces.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_affine_subspaces.qmd >}}
 
 # Sums and direct sums {#sec-direct-sums}
 
-{{< include mds/_subfiles/_sec_linear_algebra_direct_sums.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_direct_sums.qmd >}}
 
 # Orthogonal complements {#sec-orthogonal-complements}
 
-{{< include mds/_subfiles/_sec_linear_algebra_direct_sums_complements.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_direct_sums_complements.qmd >}}
 
 # The fundamental theorem of linear algebra {#sec-fundamental-theorem}
 
-{{< include mds/_subfiles/_sec_linear_algebra_direct_sums_fundamental.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_direct_sums_fundamental.qmd >}}
 
-{{< include mds/_subfiles/_sec_linear_algebra_inner_products.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_inner_products.qmd >}}
 
 # Angles and cosine similarity {#sec-angles}
 
@@ -62,27 +62,27 @@
 
 {{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_pearson_cosine.qmd >}}
 
-{{< include mds/_subfiles/_sec_linear_algebra_orthonormal_bases.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_orthonormal_bases.qmd >}}
 
 # Special Matrices {#sec-special-matrices}
 
-{{< include mds/_subfiles/_sec_linear_algebra_special_matrices.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_special_matrices.qmd >}}
 
 # Quadratic Forms {#sec-quadratic-forms}
 
-{{< include mds/_subfiles/_sec_linear_algebra_quadratic_forms.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_quadratic_forms.qmd >}}
 
 # Trace and Matrix Inner Product {#sec-trace}
 
-{{< include mds/_subfiles/_sec_linear_algebra_trace.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_trace.qmd >}}
 
 # Matrix Decompositions {#sec-matrix-decompositions}
 
-{{< include mds/_subfiles/_sec_linear_algebra_decompositions.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_decompositions.qmd >}}
 
 # Definite Matrices {#sec-definite-matrices}
 
-{{< include mds/_subfiles/_sec_linear_algebra_definite_matrices.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_definite_matrices.qmd >}}
 
 # Matrix-induced inner products {#sec-mahalanobis}
 
@@ -106,22 +106,22 @@
 
 # Determinants {#sec-determinants}
 
-{{< include mds/_subfiles/_sec_linear_algebra_determinants.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_determinants.qmd >}}
 
-{{< include mds/_subfiles/_sec_linear_algebra_projections.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_projections.qmd >}}
 
 ## Generalized inverses and linear systems {#sec-generalized-inverse}
 
-{{< include mds/_subfiles/_sec_linear_algebra_generalized_inverses.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_generalized_inverses.qmd >}}
 
 ## Solving linear systems and least squares {#sec-solving-linear-systems}
 
-{{< include mds/_subfiles/_sec_linear_algebra_least_squares.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_least_squares.qmd >}}
 
-{{< include mds/_subfiles/_sec_linear_algebra_diagonalization.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_diagonalization.qmd >}}
 
-{{< include mds/_subfiles/_sec_linear_algebra_cholesky.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_cholesky.qmd >}}
 
 # Complex vectors and matrices {#sec-complex-vectors-matrices}
 
-{{< include mds/_subfiles/_sec_linear_algebra_complex.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_complex.qmd >}}

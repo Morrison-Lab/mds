@@ -12,4 +12,4 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-{{< include mds/_subfiles/_sec_measures_integrals.qmd >}}
+{{< include mds/_subfiles/measures/_sec_measures_integrals.qmd >}}

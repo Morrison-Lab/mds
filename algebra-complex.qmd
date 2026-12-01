@@ -14,4 +14,4 @@ format:
 
 []{#sec-complex-numbers}
 
-{{< include mds/_subfiles/_sec_algebra_complex.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_complex.qmd >}}
