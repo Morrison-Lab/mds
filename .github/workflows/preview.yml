@@ -44,11 +44,15 @@ jobs:
       tinytex: true
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
-      # One bare `quarto render` of every format the project declares (html,
-      # revealjs, pdf, docx), so slide decks are built in every preview. Never
-      # leave this empty: empty selects a legacy branch that renders html plus
-      # only the formats requested by `preview:*` labels.
-      formats: default
+      # html and the slide decks render in every preview, and docx only with the
+      # `preview:docx` label (skip-docx). Never leave this empty: empty selects
+      # a legacy branch that renders html plus only the formats requested by
+      # `preview:*` labels.
+      formats: 'html revealjs docx'
+      # With the `preview:pdf` label, each PDF renders in its own Quarto
+      # process after the site render: one process for every PDF ran out of
+      # heap on page 57 of 69 (mds#924, gha#2241).
+      per-file-formats: pdf
       timezone: America/Los_Angeles
       # The html and slide render outlasts gha's default 45-minute cap: with only
       # the PDFs skipped, the preview of mds#443 took 89 of 90 minutes.

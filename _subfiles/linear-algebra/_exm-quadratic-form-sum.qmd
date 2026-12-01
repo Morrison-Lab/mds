@@ -1,0 +1,52 @@
+:::{#exm-quadratic-form-sum}
+#### Expanding the quadratic form of a sum of two basis vectors
+
+Take $\matr{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$,
+$\vx = (1, 0)$ and $\vy = (0, 1)$.
+The two [quadratic forms](#def-quadratic-form) on the right of @eq-quadratic-form-sum
+are the [diagonal entries](linear-algebra-matrix-multiplication.qmd#def-diagonal-entry) of $\matr{S}$:
+
+$$
+\ba
+\qform{\matr{S}}{\vx} &= 1,
+\\
+\qform{\matr{S}}{\vy} &= 3.
+\ea
+$$ {#eq-quadratic-form-sum-example-terms}
+
+The cross term is the entry in [row](linear-algebra-matrices.qmd#def-matrix-row) $1$
+and [column](linear-algebra-matrices.qmd#def-matrix-column) $2$ <!-- check-term-links: allow: "column 2 of" is a column index here, already linked as column --> of $\matr{S} + \tp{\matr{S}}$:
+
+$$
+\ba
+\bform{\paren{\matr{S} + \tp{\matr{S}}}}{\vx}{\vy} % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
+&=\bform{\begin{bmatrix} 2 & 2 \\ 2 & 6 \end{bmatrix}}{\vx}{\vy}
+&& \text{(add } \matr{S} \text{ and its transpose)}
+\\
+&= 2.
+&& \text{(row 1, column 2)}
+\ea
+$$ {#eq-quadratic-form-sum-example-cross}
+
+So @thm-quadratic-form-sum gives $1 + 3 + 2 = 6$.
+Computing the left side directly agrees.
+Since $\vx + \vy = (1, 1)$,
+the quadratic form at $\vx + \vy$ is the [sum](algebra.qmd#def-summation) of the entries of $\matr{S}$:
+
+$$
+\ba
+\qform{\matr{S}}{(\vx + \vy)}
+&= 1 + 2 + 0 + 3
+&& \text{(sum of the entries)}
+\\
+&= 6.
+&& \text{(add)}
+\ea
+$$ {#eq-quadratic-form-sum-example-direct}
+
+The cross term is not zero,
+so the quadratic form of the sum is not the sum of the quadratic forms.
+
+<!-- no-figure: the example computes three numbers -->
+
+:::

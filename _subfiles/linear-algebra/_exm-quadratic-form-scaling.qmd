@@ -1,0 +1,29 @@
+:::{#exm-quadratic-form-scaling}
+#### Doubling the vector multiplies a quadratic form by four
+
+Take $\matr{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ and $\vx = (1, 1)$.
+Then the [quadratic form](#def-quadratic-form) $\qform{\matr{S}}{\vx}$ is $6$,
+by @eq-quadratic-form-sum-example-direct.
+Doubling the vector gives $2\,\vx = (2, 2)$,
+and each entry of $\matr{S}$ is multiplied by $2 \cd 2$:
+
+$$
+\ba
+\qform{\matr{S}}{(2\,\vx)}
+&= 4 \cd 1 + 4 \cd 2 + 4 \cd 0 + 4 \cd 3
+&& \text{(each term has two entries of } 2\,\vx \text{)}
+\\
+&= 24
+&& \text{(multiply and add)}
+\\
+&= 2^2 \cd 6,
+&& \text{(factor)}
+\ea
+$$ {#eq-quadratic-form-scaling-example}
+
+as @thm-quadratic-form-scaling says.
+Doubling the vector did not double the quadratic form.
+
+<!-- no-figure: the example computes two numbers -->
+
+:::
