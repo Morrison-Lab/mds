@@ -1,0 +1,17 @@
+---
+title: "Angles and Cosine Similarity"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-angles-slides.html
+  pdf:
+    output-file: linear-algebra-angles-handout.pdf
+  docx:
+    output-file: linear-algebra-angles.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Angles and cosine similarity {#sec-angles}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_angles.qmd >}}

@@ -104,6 +104,7 @@ website:
           - linear-algebra-direct-sums.qmd
           - linear-algebra-orthogonal-complements.qmd
           - linear-algebra-inner-products.qmd
+          - linear-algebra-angles.qmd
           - linear-algebra-orthonormal-bases.qmd
           - linear-algebra-special-matrices.qmd
           - linear-algebra-decompositions.qmd
@@ -200,6 +201,7 @@ website:
           - linear-algebra-direct-sums.qmd
           - linear-algebra-orthogonal-complements.qmd
           - linear-algebra-inner-products.qmd
+          - linear-algebra-angles.qmd
           - linear-algebra-orthonormal-bases.qmd
           - linear-algebra-special-matrices.qmd
           - linear-algebra-decompositions.qmd

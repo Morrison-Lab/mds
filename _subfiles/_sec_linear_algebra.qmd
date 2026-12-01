@@ -46,6 +46,10 @@
 
 {{< include mds/_subfiles/_sec_linear_algebra_inner_products.qmd >}}
 
+# Angles and cosine similarity {#sec-angles}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_angles.qmd >}}
+
 {{< include mds/_subfiles/_sec_linear_algebra_orthonormal_bases.qmd >}}
 
 # Special Matrices {#sec-special-matrices}
