@@ -68,6 +68,10 @@
 
 {{< include mds/_subfiles/_sec_linear_algebra_definite_matrices.qmd >}}
 
+# Matrix-induced inner products and Mahalanobis distance {#sec-mahalanobis}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis.qmd >}}
+
 # Determinants {#sec-determinants}
 
 {{< include mds/_subfiles/_sec_linear_algebra_determinants.qmd >}}

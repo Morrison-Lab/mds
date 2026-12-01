@@ -1,0 +1,17 @@
+---
+title: "Matrix-Induced Inner Products and Mahalanobis Distance"
+format:
+  html: default
+  revealjs:
+    output-file: linear-algebra-mahalanobis-slides.html
+  pdf:
+    output-file: linear-algebra-mahalanobis-handout.pdf
+  docx:
+    output-file: linear-algebra-mahalanobis.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Matrix-induced inner products and Mahalanobis distance {#sec-mahalanobis}
+
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis.qmd >}}
