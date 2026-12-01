@@ -4,13 +4,14 @@ Code
 
 Published
 
-Last modified: 2026-11-30 23:28:57 (PST)
+Last modified: 2026-12-01 01:20:06 (PST)
 
 The calculus notes are split across these pages:
 
 - [Derivatives](calculus-derivatives.llms.md): [limits](calculus-derivatives.llms.md#def-limit) and [derivatives](calculus-derivatives.llms.md#def-derivative), [derivative](calculus-derivatives.llms.md#def-derivative) rules, [tangent lines](calculus-derivatives.llms.md#def-tangent-line), and [linear approximation](calculus-derivatives.llms.md#def-linear-approximation).
 - [Taylor Series](calculus-taylor-series.llms.md): Taylor and [Maclaurin polynomials](calculus-taylor-series.llms.md#def-maclaurin-polynomial), and [Taylor series](calculus-taylor-series.llms.md#def-taylor-series).
-- [Integrals and the Fundamental Theorem of Calculus](calculus-integration.llms.md): antiderivatives, regularity conditions, and the Fundamental Theorem of Calculus.
+- The [Antiderivatives and Integrability](calculus-integration.llms.md) page: antiderivatives and regularity conditions.
+- The [Fundamental Theorem of Calculus](calculus-ftc.llms.md) page: [the theorem itself](calculus-ftc.llms.md#thm-ftc) and the [gamma function](calculus-ftc.llms.md#def-gamma-function).
 - [Double Integrals and Fubini’s Theorem](calculus-double-integrals.llms.md): double integrals over rectangles and non-rectangular regions, and Fubini’s and Tonelli’s theorems.
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.

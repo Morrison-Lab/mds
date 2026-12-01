@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 23:28:57 (PST)
+Last modified: 2026-12-01 01:20:06 (PST)
 
 An **indicator function** is a mathematical function that signals whether an element belongs to a specified set, or whether a given logical condition is satisfied. In statistics and epidemiology, indicator functions are ubiquitous. They represent:
 
