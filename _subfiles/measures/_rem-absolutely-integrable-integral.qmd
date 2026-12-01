@@ -1,0 +1,11 @@
+:::{#rem-absolutely-integrable-integral}
+#### An absolutely integrable function has a finite integral
+
+If $f$ is absolutely integrable,
+then $\int_S f^{+} \, d\measure$ and $\int_S f^{-} \, d\measure$ are both finite,
+because $f^{+} \le \abs{f}$ and $f^{-} \le \abs{f}$,
+so each sum in @def-integral-nonneg for $f^{+}$ or $f^{-}$
+is at most the matching sum for $\abs{f}$.
+So $\int_S f \, d\measure$ (@def-integral) is a real number.
+
+:::

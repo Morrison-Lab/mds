@@ -1,5 +1,7 @@
 :::{#def-riemann-integral}
 #### Riemann integral (definite integral)
+<!-- check-definition-expectation: allow -->
+<!-- The sums weight values of f by subinterval lengths, not probabilities, so no expectation fits. -->
 
 Let $f$ be a [bounded](algebra-convexity.qmd#def-bounded) function on $[a, b]$.
 For each partition $\mathcal{P}$ of $[a, b]$ (@def-partition),

@@ -46,4 +46,8 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/measures/_rem-absolutely-integrable-integral.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/measures/_exm-absolutely-integrable.qmd >}}

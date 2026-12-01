@@ -1,5 +1,7 @@
 :::{#def-limit}
 #### Limit of a function at a point
+<!-- check-informal-definitions: allow -->
+<!-- The bold "exists" names when the one limit just defined is a real number, not a second term. -->
 
 Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function)
 defined at every point of an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$,
@@ -14,6 +16,7 @@ $$\abs{f(x) - L} < \tolout \quad \text{for every } x \text{ with } 0 < \abs{x - 
 
 Here $\abs{\cdot}$ is the [absolute value](algebra-basics.qmd#def-absolute-value).
 When such a real number $L$ exists, the limit **exists**;
+
 otherwise, the limit does not exist.
 The value $f(c)$, if it is defined, plays no role.
 

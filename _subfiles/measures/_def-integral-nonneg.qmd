@@ -1,5 +1,7 @@
 :::{#def-integral-nonneg}
 <!-- def-equiv-ok: the alternative notation restates the defined integral -->
+<!-- check-definition-expectation: allow -->
+<!-- The sums weight values of f by a measure, which need not be a probability, so no expectation fits. -->
 #### Integral of a non-negative function
 
 Let $(S, \salg, \measure)$ be a [measure space](#def-measure-space),

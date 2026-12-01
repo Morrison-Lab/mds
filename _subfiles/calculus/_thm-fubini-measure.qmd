@@ -1,0 +1,28 @@
+:::{#thm-fubini-measure}
+
+#### Fubini's theorem (measure-theoretic form)
+
+Let $(\samplespace_1, \mathcal F_1, \measure_1)$ and $(\samplespace_2, \mathcal F_2, \measure_2)$
+be [measure spaces](measures-measure-spaces.qmd#def-measure-space)
+with [$\sigma$-finite](measures-measure-spaces.qmd#def-sigma-finite) [measures](measures-measure-spaces.qmd#def-measure),
+and let $f : \samplespace_1 \times \samplespace_2 \to \reals$ be [measurable](measures-integrals.qmd#def-measurable-function)
+with respect to the [product $\sigma$-algebra](measures-product.qmd#def-product-sigma-algebra)
+$\mathcal F_1 \otimes \mathcal F_2$.
+If $\int_{\samplespace_1 \times \samplespace_2} \abs{f}\,d(\measure_1 \otimes \measure_2) < \infty$,
+that is, $f$ is [absolutely integrable](measures-integrals.qmd#def-absolutely-integrable),
+then both [iterated integrals](calculus-double-integrals.qmd#def-iterated-integral) exist,
+agree with the double integral,
+and equal each other:
+
+$$
+\ba
+\int_{\samplespace_1 \times \samplespace_2} f\,d(\measure_1 \otimes \measure_2)
+&= \int_{\samplespace_1} \paren{\int_{\samplespace_2} f(\outcome_1, \outcome_2)\,d\measure_2(\outcome_2)}\,d\measure_1(\outcome_1)\\
+&= \int_{\samplespace_2} \paren{\int_{\samplespace_1} f(\outcome_1, \outcome_2)\,d\measure_1(\outcome_1)}\,d\measure_2(\outcome_2).
+\ea
+$$
+
+[@billingsley1995probability, Theorem 18.3; @gut2013, Theorem 9.1, p. 65;
+@fubini1907; @wp:fubini]
+
+:::

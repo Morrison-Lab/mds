@@ -1,0 +1,71 @@
+:::{#exm-fubini-tonelli-apply}
+
+#### Positive application of @thm-tonelli-measure
+
+Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)
+[$\operatorname{Exponential}(1)$](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+[random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
+with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
+$f(x, y) = e^{-(x+y)}$ for $x, y \ge 0$.
+
+The probability $P(X \le 1,\, Y \le 1)$
+is the integral of $f$ over $[0, 1]^2$
+with respect to Lebesgue measure (ordinary length) in each coordinate.
+Lebesgue measure on $[0, \infty)$ is $\sigma$-finite,
+because $[0, \infty)$ is the union of the intervals $[0, n]$, $n \in \Nat$,
+each of finite length $n$;
+so the $\sigma$-finiteness condition of @thm-tonelli-measure holds.
+Since $f(x,y) = e^{-(x+y)} \ge 0$,
+the nonnegativity condition is also satisfied.
+
+By @thm-tonelli-measure, both iterated integrals exist and agree.
+Integrating $y$ first, then $x$:
+
+$$
+\ba
+P(X \le 1,\, Y \le 1)
+&= \int_0^1\!\int_0^1 e^{-(x+y)}\,dy\,dx
+\\&= \int_0^1\!\int_0^1 e^{-x} e^{-y}\,dy\,dx
+&& \text{(exponential of a sum)}
+\\&= \int_0^1 e^{-x}\paren{\int_0^1 e^{-y}\,dy}\,dx
+&& \text{(} e^{-x} \text{ is constant in } y \text{)}
+\\&= \int_0^1 e^{-x}\sb{-e^{-y}}_{y=0}^{y=1}\,dx
+&& \text{(antiderivative of } e^{-y} \text{)}
+\\&= \int_0^1 e^{-x}(1 - e^{-1})\,dx
+&& \text{(evaluate at the limits)}
+\\&= (1 - e^{-1})\int_0^1 e^{-x}\,dx
+&& \text{(} 1 - e^{-1} \text{ is constant in } x \text{)}
+\\&= (1 - e^{-1})\sb{-e^{-x}}_{x=0}^{x=1}
+&& \text{(antiderivative of } e^{-x} \text{)}
+\\&= (1 - e^{-1})^2
+&& \text{(evaluate at the limits)}
+\ea
+$$
+
+Integrating $x$ first, then $y$:
+
+$$
+\ba
+P(X \le 1,\, Y \le 1)
+&= \int_0^1\!\int_0^1 e^{-(x+y)}\,dx\,dy
+\\&= \int_0^1\!\int_0^1 e^{-y} e^{-x}\,dx\,dy
+&& \text{(exponential of a sum)}
+\\&= \int_0^1 e^{-y}\paren{\int_0^1 e^{-x}\,dx}\,dy
+&& \text{(} e^{-y} \text{ is constant in } x \text{)}
+\\&= \int_0^1 e^{-y}\sb{-e^{-x}}_{x=0}^{x=1}\,dy
+&& \text{(antiderivative of } e^{-x} \text{)}
+\\&= \int_0^1 e^{-y}(1 - e^{-1})\,dy
+&& \text{(evaluate at the limits)}
+\\&= (1 - e^{-1})\int_0^1 e^{-y}\,dy
+&& \text{(} 1 - e^{-1} \text{ is constant in } y \text{)}
+\\&= (1 - e^{-1})\sb{-e^{-y}}_{y=0}^{y=1}
+&& \text{(antiderivative of } e^{-y} \text{)}
+\\&= (1 - e^{-1})^2
+&& \text{(evaluate at the limits)}
+\ea
+$$
+
+Both iterated integrals equal $(1 - e^{-1})^2 \approx 0.400$,
+as @thm-tonelli-measure guarantees.
+
+:::
