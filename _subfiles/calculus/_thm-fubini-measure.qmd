@@ -8,8 +8,9 @@ with [$\sigma$-finite](measures-measure-spaces.qmd#def-sigma-finite) [measures](
 and let $f : \samplespace_1 \times \samplespace_2 \to \reals$ be [measurable](measures-integrals.qmd#def-measurable-function)
 with respect to the [product $\sigma$-algebra](measures-product.qmd#def-product-sigma-algebra)
 $\mathcal F_1 \otimes \mathcal F_2$.
-If $\int_{\samplespace_1 \times \samplespace_2} \abs{f}\,d(\measure_1 \otimes \measure_2) < \infty$,
-that is, $f$ is [absolutely integrable](measures-integrals.qmd#def-absolutely-integrable),
+If $f$ is [absolutely integrable](measures-integrals.qmd#def-absolutely-integrable),
+meaning the [integral](measures-integrals.qmd#def-integral) of $\abs{f}$ is finite <!-- check-term-links: allow: finite here means a real number, not the finite-set sense -->
+($\int_{\samplespace_1 \times \samplespace_2} \abs{f}\,d(\measure_1 \otimes \measure_2) < \infty$),
 then both [iterated integrals](calculus-double-integrals.qmd#def-iterated-integral) exist,
 agree with the double integral,
 and equal each other:
