@@ -14,7 +14,7 @@
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-<title>Math for Data Science – Integrals and the Fundamental Theorem of Calculus</title>
+<title>Math for Data Science – Antiderivatives and Integrability</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -352,15 +352,15 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center"><h1 class="title">Integrals and the Fundamental Theorem of Calculus</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Antiderivatives and Integrability</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-01 01:11:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-01 01:55:31 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-integration" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Integration</h2>
-</section><section class="slide level2"><p>Integration is the inverse operation of differentiation: it recovers a function from its derivative and accumulates quantities such as areas, totals, and probabilities. We begin with antiderivatives, then state basic integration rules, and conclude with the Fundamental Theorem of Calculus and a worked example from probability.</p>
+</section><section class="slide level2"><p>Integration is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse</a> operation of differentiation: it recovers a function from its <a href="./calculus-derivatives.html#def-derivative">derivative</a> and accumulates quantities such as areas, totals, and <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>. We begin with <a href="#/def-antiderivative">antiderivatives</a>, then state basic integration rules. The <a href="./calculus-ftc.html#thm-ftc">Fundamental Theorem of Calculus</a>, with an example from probability, builds on these antiderivatives.</p>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -378,9 +378,9 @@
 </div>
 </div>
 </div>
-</section><section class="slide level2"><h3 data-number="1.1" id="antiderivatives">
-<span class="header-section-number">1.1</span> Antiderivatives</h3>
-<div id="def-antiderivative" class="theorem definition">
+</section><section id="sec-antiderivatives" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Antiderivatives</h2>
+</section><section class="slide level2"><div id="def-antiderivative" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Antiderivative)</strong></span> A function <span class="math inline">\(F\)</span> is an <strong>antiderivative</strong> of <span class="math inline">\(f\)</span> on an interval <span class="math inline">\(I\)</span> <span class="citation" data-cites="wikipedia_antiderivative"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if:</p>
 <p><span class="math display">\[\frac{\partial}{\partial x} F(x) = f(x), \quad \forall x \in I\]</span></p>
 <p>Finding an antiderivative of <span class="math inline">\(f\)</span> is called <strong>antidifferentiation</strong>, or <strong>antidifferentiating</strong> <span class="math inline">\(f\)</span>.</p>
@@ -420,7 +420,7 @@ Figure&nbsp;1: The function <span class="math inline">\(f(x) = x^2\)</span> and 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-html/antiderivatives-f-code-1.png" class="lightbox" data-gallery="fig-antiderivatives" title="Figure&nbsp;1&nbsp;(a): The function f(x) = x^2."><img data-src="calculus-integration_files/figure-html/antiderivatives-f-code-1.png" data-ref-parent="fig-antiderivatives" width="672"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/antiderivatives-f-code-1.png" class="lightbox" data-gallery="fig-antiderivatives" title="Figure&nbsp;1&nbsp;(a): The function f(x) = x^2."><img data-src="calculus-integration_files/figure-revealjs/antiderivatives-f-code-1.png" data-ref-parent="fig-antiderivatives" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -456,7 +456,7 @@ Figure&nbsp;1: The function <span class="math inline">\(f(x) = x^2\)</span> and 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-html/antiderivatives-F-code-1.png" class="lightbox" data-gallery="fig-antiderivatives" title="Figure&nbsp;1&nbsp;(b): Family of antiderivatives F(x) = x^3/3 + C."><img data-src="calculus-integration_files/figure-html/antiderivatives-F-code-1.png" data-ref-parent="fig-antiderivatives" width="672"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/antiderivatives-F-code-1.png" class="lightbox" data-gallery="fig-antiderivatives" title="Figure&nbsp;1&nbsp;(b): Family of antiderivatives F(x) = x^3/3 + C."><img data-src="calculus-integration_files/figure-revealjs/antiderivatives-F-code-1.png" data-ref-parent="fig-antiderivatives" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -565,9 +565,9 @@ Figure&nbsp;1: The function <span class="math inline">\(f(x) = x^2\)</span> and 
 </div>
 </div>
 </div>
-<h3 data-number="1.2" id="regularity-conditions">
-<span class="header-section-number">1.2</span> Regularity Conditions</h3>
-<div id="def-differentiable-on" class="theorem definition">
+</section><section id="sec-integral-regularity" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Regularity conditions</h2>
+</section><section class="slide level2"><div id="def-differentiable-on" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Differentiable on an interval)</strong></span> A function <span class="math inline">\(f\)</span> is <strong>differentiable on</strong> an interval if it is differentiable (<a href="./calculus-derivatives.html#def-differentiable">Definition&nbsp;6 in Derivatives</a>) at every point of the interval other than its <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">endpoints</a>, and, at each endpoint that belongs to the interval, it has the one-sided derivative (<a href="./calculus-derivatives.html#def-one-sided-derivative">Definition&nbsp;12 in Derivatives</a>) from inside the interval: the right-hand derivative at the left endpoint and the left-hand derivative at the right endpoint.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 2.1]</a>, p.&nbsp;100</span></p>
 </div>
@@ -682,7 +682,7 @@ Figure&nbsp;2: The <a href="./algebra-basics.html#def-square-root">square root</
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The square root f(x) = \sqrt{x} on [0, 1]. The curve meets both filled endpoints, (0, 0) and (1, 1), without a jump."><img data-src="calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png" alt="The graph of the square root of x for x from 0 to 1: an unbroken curve rising steeply from the point (0, 0) and flattening as it reaches the point (1, 1). Both endpoints are marked with filled dots." width="432"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/continuous-on-sqrt-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The square root f(x) = \sqrt{x} on [0, 1]. The curve meets both filled endpoints, (0, 0) and (1, 1), without a jump."><img data-src="calculus-integration_files/figure-revealjs/continuous-on-sqrt-plot-1.png" alt="The graph of the square root of x for x from 0 to 1: an unbroken curve rising steeply from the point (0, 0) and flattening as it reaches the point (1, 1). Both endpoints are marked with filled dots." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -722,7 +722,7 @@ Figure&nbsp;3: The function with <span class="math inline">\(f(x) = 0\)</span> f
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-html/not-continuous-on-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The function with f(x) = 0 for 0 \le x < 1 and f(1) = 2. The open circle at (1, 0) marks the left-hand limit of f at 1,  and the filled dot at (1, 2) is f(1)."><img data-src="calculus-integration_files/figure-html/not-continuous-on-plot-1.png" alt="A horizontal segment at height 0 from x = 0 to x = 1, ending in an open circle at (1, 0), and a separate filled dot at (1, 2) above it." width="432"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/not-continuous-on-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The function with f(x) = 0 for 0 \le x < 1 and f(1) = 2. The open circle at (1, 0) marks the left-hand limit of f at 1,  and the filled dot at (1, 2) is f(1)."><img data-src="calculus-integration_files/figure-revealjs/not-continuous-on-plot-1.png" alt="A horizontal segment at height 0 from x = 0 to x = 1, ending in an open circle at (1, 0), and a separate filled dot at (1, 2) above it." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -940,7 +940,7 @@ Figure&nbsp;4: <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\math
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-html/abs-value-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps."><img data-src="calculus-integration_files/figure-html/abs-value-code-1.png" width="672"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/abs-value-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps."><img data-src="calculus-integration_files/figure-revealjs/abs-value-code-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1000,7 +1000,7 @@ Figure&nbsp;5: Step function: <span class="math inline">\(f(x) = 0\)</span> on <
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-html/step-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example&nbsp;18."><img data-src="calculus-integration_files/figure-html/step-code-1.png" width="672"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/step-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example&nbsp;18."><img data-src="calculus-integration_files/figure-revealjs/step-code-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1019,7 +1019,7 @@ Figure&nbsp;5: Step function: <span class="math inline">\(f(x) = 0\)</span> on <
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <span class="math inline">\(n\)</span> equal-width subintervals form a partition of <span class="math inline">\([a, b]\)</span> whose mesh (<a href="#/def-mesh" class="quarto-xref">Definition&nbsp;9</a>) is <span class="math inline">\((b - a)/n\)</span>, which goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(n \to \infty\)</span>. So <span class="math inline">\(S_n\)</span> is one of the sums in the limit that defines the integral (<a href="#/def-riemann-integral" class="quarto-xref">Definition&nbsp;12</a>), along a sequence of partitions whose mesh goes to <span class="math inline">\(0\)</span>, and a limit that has the same value for every choice of partitions has that value along this sequence too.</p>
 </div>
-</section><section class="slide level2"><div id="exm-riemann-equal-width" class="theorem example">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-riemann-equal-width" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Equal-width sums for <span class="math inline">\(\int_0^1 x\,dx\)</span>)</strong></span> Let <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([0, 1]\)</span>, which is continuous and so Riemann integrable (<a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a>), and take each sample point at the right end of its subinterval, <span class="math inline">\(x_i^* = i/n\)</span>. With <span class="math inline">\(\Delta x = 1/n\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -1038,855 +1038,6 @@ S_n
 \end{aligned}
 \]</span></p>
 <p>So <span class="math inline">\(S_{10} = 0.55\)</span>, <span class="math inline">\(S_{100} = 0.505\)</span>, <span class="math inline">\(S_{1000} = 0.5005\)</span>, and <span class="math inline">\(S_n \to \frac{1}{2}\)</span> as <span class="math inline">\(n \to \infty\)</span>. By <a href="#/thm-riemann-general" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(\int_0^1 x\,dx = \frac{1}{2}\)</span>.</p>
-</div>
-<h3 data-number="1.3" id="fundamental-theorem-of-calculus">
-<span class="header-section-number">1.3</span> Fundamental Theorem of Calculus</h3>
-<div id="def-accumulation-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Accumulation function)</strong></span> Let <span class="math inline">\(f\)</span> be Riemann integrable on <span class="math inline">\([a, b]\)</span> (<a href="#/def-integrable" class="quarto-xref">Definition&nbsp;13</a>). The <strong>accumulation function</strong> of <span class="math inline">\(f\)</span> from <span class="math inline">\(a\)</span> is the function <span class="math inline">\(F\)</span> on <span class="math inline">\([a, b]\)</span> with <span class="math inline">\(F(a) \stackrel{\text{def}}{=}0\)</span> and</p>
-<p><span class="math display">\[F(x) \stackrel{\text{def}}{=}\int_a^x f(t)\,dt \quad \text{for } a &lt; x \le b.\]</span></p>
-<p>So <span class="math inline">\(F(x)\)</span> is the integral of <span class="math inline">\(f\)</span> accumulated from <span class="math inline">\(a\)</span> up to <span class="math inline">\(x\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-accumulation-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (The accumulation function of a constant)</strong></span> Let <span class="math inline">\(f(t) = 2\)</span> on <span class="math inline">\([0, 3]\)</span>, which is Riemann integrable (<a href="#/exm-integrable-constant" class="quarto-xref">Example&nbsp;12</a>). For <span class="math inline">\(0 &lt; x \le 3\)</span>, the computation of <a href="#/exm-integrable-constant" class="quarto-xref">Example&nbsp;12</a>, with the interval <span class="math inline">\([0, 3]\)</span> replaced by <span class="math inline">\([0, x]\)</span>, gives</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(x)
-&amp;= \int_0^x 2\,dt
-&amp;&amp; \text{(definition of the accumulation function)}
-\\
-&amp;= 2 \cdot(x - 0)
-&amp;&amp; \text{(every Riemann sum is } 2 \text{ times the total width } x - 0 \text{)}
-\\
-&amp;= 2x
-&amp;&amp; \text{(subtract)}
-\end{aligned}
-\]</span></p>
-<p>and</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(0) &amp;= 0 \\
-&amp;= 2 \cdot 0
-\end{aligned}
-\]</span></p>
-<p>too. For example,</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(1.5) &amp;= 2 \cdot 1.5 \\
-&amp;= 3,
-\end{aligned}
-\]</span></p>
-<p>the area of a rectangle of height <span class="math inline">\(2\)</span> and width <span class="math inline">\(1.5\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="rem-accumulation-function-dummy-variable" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Why the integration variable is called <span class="math inline">\(t\)</span>). </span>The letter <span class="math inline">\(t\)</span> inside the integral is a placeholder, renamed from <span class="math inline">\(x\)</span> so that <span class="math inline">\(x\)</span> can serve as the <a href="./algebra-sums.html#def-upper-limit">upper limit</a>.</p>
-</div>
-</section><section class="slide level2"><p><span id="thm-ftc"></span></p>
-<div id="thm-ftc-part1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))</strong></span> Let <span class="math inline">\(f\)</span> be a continuous function on a closed interval <span class="math inline">\([a, b]\)</span>. Let <span class="math inline">\(F(x) = \int_a^x f(t)\,dt\)</span> for <span class="math inline">\(x \in [a, b]\)</span> be the accumulation function of <span class="math inline">\(f\)</span> from <span class="math inline">\(a\)</span> (<a href="#/def-accumulation-function" class="quarto-xref">Definition&nbsp;16</a>). Then <span class="math inline">\(F\)</span> is differentiable and:</p>
-<p><span id="eq-ftc-deriv-of-integral"><span class="math display">\[\frac{\partial}{\partial x}\int_a^x f(t)\,dt = f(x) \tag{1}\]</span></span></p>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>Continuity on all of <span class="math inline">\([a, b]\)</span> is a sufficient condition. More generally, Part 1 holds at any individual point <span class="math inline">\(x\)</span> where <span class="math inline">\(f\)</span> is integrable on <span class="math inline">\([a, b]\)</span> (see <a href="#/def-integrable" class="quarto-xref">Definition&nbsp;13</a>) and continuous at <span class="math inline">\(x\)</span> (see <a href="#/def-continuous" class="quarto-xref">Definition&nbsp;4</a>), even if <span class="math inline">\(f\)</span> has jump discontinuities (<a href="#/def-jump-discontinuity" class="quarto-xref">Definition&nbsp;6</a>) elsewhere <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[8]</a>, Theorem 6.20, p.&nbsp;133</span>. This result is the first part of the fundamental theorem of calculus <span class="citation" data-cites="wikipedia_fundamental_theorem_of_calculus"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
-</div>
-</div>
-</div>
-<p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Theorem 4.11, p.&nbsp;288</span></p>
-</div>
-</section><section class="slide level2"><div id="thm-ftc-part2" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Fundamental Theorem of Calculus, Part 2 (evaluation theorem))</strong></span> Let <span class="math inline">\(f\)</span> be a continuous function on a closed interval <span class="math inline">\([a, b]\)</span>. The <span class="math inline">\(F\)</span> here may be <em>any</em> antiderivative of <span class="math inline">\(f\)</span> — not just the accumulation function from <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;5</a>. If <span class="math inline">\(F\)</span> is an antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span> (i.e., <span class="math inline">\(\frac{\partial}{\partial x} F(x) = f(x)\)</span> for all <span class="math inline">\(x \in [a, b]\)</span>), then:</p>
-<p><span id="eq-ftc-part2"><span class="math display">\[\int_a^b f(x)\,dx = F(b) - F(a) \tag{2}\]</span></span></p>
-<p>Equivalently, with <span class="math inline">\(b\)</span> replaced by a variable upper limit <span class="math inline">\(x\)</span>, integrating the derivative of <span class="math inline">\(F\)</span> recovers the net change in <span class="math inline">\(F\)</span>:</p>
-<p><span id="eq-ftc-integral-of-deriv"><span class="math display">\[\int_a^x F'(t)\,dt = F(x) - F(a) \tag{3}\]</span></span></p>
-<p>or equivalently in Leibniz notation:</p>
-<p><span class="math display">\[\int_a^x \frac{d F}{d t}\,dt = F(x) - F(a)\]</span></p>
-<p><span class="citation" data-cites="calclifesaver larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Theorem 4.9, p.&nbsp;282</span></p>
-</div>
-</section><section class="slide level2"><p>The two parts of the FTC together express that <strong>differentiation and integration are inverse operations</strong>:</p>
-<ul>
-<li>Part 1: differentiating the integral of <span class="math inline">\(f\)</span> recovers <span class="math inline">\(f\)</span> (<a href="#/eq-ftc-deriv-of-integral" class="quarto-xref">Equation&nbsp;1</a>).</li>
-<li>Part 2: the integral of <span class="math inline">\(f\)</span> over <span class="math inline">\([a, b]\)</span> equals the difference of any antiderivative’s values at the endpoints (<a href="#/eq-ftc-part2" class="quarto-xref">Equation&nbsp;2</a>), which rearranges to “integrating the derivative of <span class="math inline">\(F\)</span> recovers the net change in <span class="math inline">\(F\)</span>” (<a href="#/eq-ftc-integral-of-deriv" class="quarto-xref">Equation&nbsp;3</a>).</li>
-</ul>
-<p>The standard form of the FTC assumes <span class="math inline">\(f\)</span> is continuous on <span class="math inline">\([a, b]\)</span>; continuity is <em>sufficient</em> but not strictly necessary (see the callout note inside <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;5</a> for the more general statement). Since differentiability implies continuity (<a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a>), the FTC applies in particular whenever <span class="math inline">\(f\)</span> is differentiable — a common situation in applied statistics.</p>
-</section><section class="slide level2"><div id="def-evaluation-bracket" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Evaluation bracket)</strong></span> For a function <span class="math inline">\(F\)</span> and numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> where <span class="math inline">\(F\)</span> is defined, the <strong>evaluation bracket</strong> is the difference</p>
-<p><span class="math display">\[\mathopen{}\left[F(t)\right]\mathclose{}_{t=a}^{t=b} \stackrel{\text{def}}{=}F(b) - F(a).\]</span></p>
-<p>When the variable is clear from the context, it is written <span class="math inline">\(\mathopen{}\left[F(t)\right]\mathclose{}_a^b\)</span>. Computing <span class="math inline">\(F(b) - F(a)\)</span> from the bracket is called <strong>evaluating at the limits</strong> (the <a href="./algebra-sums.html#def-limits-of-integration">limits of integration</a> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>).</p>
-</div>
-</section><section class="slide level2"><div id="exm-evaluation-bracket" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (Evaluating <span class="math inline">\(\int_1^3 2t\,dt\)</span> with a bracket)</strong></span> <span class="math inline">\(F(t) = t^2\)</span> is an antiderivative of <span class="math inline">\(f(t) = 2t\)</span>, since <span class="math inline">\(\frac{\partial}{\partial t} t^2 = 2t\)</span>, so</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_1^3 2t\,dt
-&amp;= \mathopen{}\left[t^2\right]\mathclose{}_{t=1}^{t=3}
-&amp;&amp; \text{(FTC Part 2)}
-\\
-&amp;= 3^2 - 1^2
-&amp;&amp; \text{(definition of the evaluation bracket)}
-\\
-&amp;= 9 - 1
-&amp;&amp; \text{(square)}
-\\
-&amp;= 8
-&amp;&amp; \text{(subtract)}
-\end{aligned}
-\]</span></p>
-</div>
-</section><section class="slide level2"><div id="rem-evaluation-bracket-ftc" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (The evaluation bracket and the Fundamental Theorem of Calculus). </span>With FTC Part 2 (<a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;6</a>), <span class="math inline">\(\int_a^b f(t)\,dt = \mathopen{}\left[F(t)\right]\mathclose{}_{t=a}^{t=b}\)</span> for any antiderivative <span class="math inline">\(F\)</span> of a continuous <span class="math inline">\(f\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-polynomial" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Definite integral of a polynomial)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.31.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^1 (x^4 + x^2 + 1)\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-polynomial" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Integrate term by term using the power rule for integration:</p>
-<p><span class="math display">\[\begin{aligned}
-\int_0^1 (x^4 + x^2 + 1)\,dx &amp;= \mathopen{}\left[\frac{x^5}{5} + \frac{x^3}{3} + x\right]\mathclose{}_0^1
-\\
-&amp;= \mathopen{}\left(\frac{1}{5} + \frac{1}{3} + 1\right)\mathclose{} - 0 \\
-&amp;= \frac{3 + 5 + 15}{15} \\
-&amp;= \frac{23}{15}
-\end{aligned}\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-quadratic-complete" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Integral of a perfect square)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.32.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^1 (x^2 + 2x + 1)\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-quadratic-complete" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Notice that the integrand is a perfect square: <span class="math inline">\(x^2 + 2x + 1 = (x + 1)^2\)</span>.</p>
-<p>With substitution <span class="math inline">\(u = x + 1\)</span> (where <span class="math inline">\(du = dx\)</span>):</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^1 (x + 1)^2\,dx
-&amp;= \mathopen{}\left[\frac{(x + 1)^3}{3}\right]\mathclose{}_0^1 \\
-&amp;= \frac{2^3}{3} - \frac{1^3}{3} \\
-&amp;= \frac{8 - 1}{3} \\
-&amp;= \frac{7}{3}
-\end{aligned}
-\]</span></p>
-<p><em>Alternative (term by term):</em></p>
-<p><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left[\frac{x^3}{3} + x^2 + x\right]\mathclose{}_0^1
-&amp;= \frac{1}{3} + 1 + 1 \\
-&amp;= \frac{7}{3}
-\end{aligned}
-\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-composite-power" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Integral of a composite power)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.33.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^1 (x^2 + 2x + 1)^2\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-composite-power" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>Recognize that <span class="math inline">\(x^2 + 2x + 1 = (x + 1)^2\)</span>, so the integrand is:</p>
-<p><span class="math display">\[
-\begin{aligned}
-(x^2 + 2x + 1)^2
-&amp;= \mathopen{}\left[(x + 1)^2\right]\mathclose{}^2 \\
-&amp;= (x + 1)^4
-\end{aligned}
-\]</span></p>
-<p>Using the substitution <span class="math inline">\(u = x + 1\)</span> with <span class="math inline">\(du = dx\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^1 (x + 1)^4\,dx
-&amp;= \mathopen{}\left[\frac{(x + 1)^5}{5}\right]\mathclose{}_0^1 \\
-&amp;= \frac{2^5 - 1^5}{5} \\
-&amp;= \frac{32 - 1}{5} \\
-&amp;= \frac{31}{5}
-\end{aligned}
-\]</span></p>
-<p><em>Remark:</em> Do not mistakenly write <span class="math inline">\(\int (x^2 + 2x + 1)^2\,dx = \frac{(x^2 + 2x + 1)^3}{3}\)</span>; that formula requires the derivative of the inside function (<span class="math inline">\(2x + 2\)</span>) to be present as a factor in the integrand.</p>
-</div>
-</section><section class="slide level2"><div id="thm-integral-odd-function" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (The integral of an odd function over a symmetric interval is zero)</strong></span> Let <span class="math inline">\(a\)</span> be a positive number, and let <span class="math inline">\(f\)</span> be an <a href="./algebra-polynomials.html#def-odd-function">odd function</a> that is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\([-a, a]\)</span>. Then the <a href="#/def-riemann-integral">integral</a> of <span class="math inline">\(f\)</span> over <span class="math inline">\([-a, a]\)</span> is zero:</p>
-<p><span id="eq-integral-odd-function"><span class="math display">\[
-\int_{-a}^{a} f(x)\,dx = 0.
-\tag{4}\]</span></span></p>
-<p><span class="citation" data-cites="wikipedia_even_odd_functions"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(f\)</span> has an <a href="#/def-antiderivative">antiderivative</a> <span class="math inline">\(F\)</span> on <span class="math inline">\([-a, a]\)</span>: its <a href="#/def-accumulation-function">accumulation function</a> from <span class="math inline">\(-a\)</span>. Let <span class="math inline">\(G(x) = F(-x)\)</span> for <span class="math inline">\(x \in [-a, a]\)</span>. By the <a href="./calculus-derivatives.html#thm-chain-rule">chain rule</a>, with <a href="https://morrison-lab.github.io/mcs/functions.html#def-inner-function">inner function</a> <span class="math inline">\(x \mapsto -x\)</span>,</p>
-<p><span id="eq-integral-odd-function-antiderivative"><span class="math display">\[
-\begin{aligned}
-G'(x) &amp;= -F'(-x) \\
-&amp;= -f(-x) \\
-&amp;= f(x),
-\end{aligned}
-\tag{5}\]</span></span></p>
-<p>where the last step uses <a href="./algebra-polynomials.html#eq-odd-function">Equation&nbsp;4 in Polynomials, Affine Functions and Series</a>. So <span class="math inline">\(G\)</span> is also an antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([-a, a]\)</span>. Let <span class="math inline">\(I\)</span> denote the <a href="#/def-riemann-integral">integral</a> in <a href="#/eq-integral-odd-function" class="quarto-xref">Equation&nbsp;4</a>. Applying <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;6</a> once with <span class="math inline">\(F\)</span> and once with <span class="math inline">\(G\)</span> gives</p>
-<p><span id="eq-integral-odd-function-negation"><span class="math display">\[
-\begin{aligned}
-I &amp;= G(a) - G(-a) \\
-&amp;= F(-a) - F(a) \\
-&amp;= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
-&amp;= -I.
-\end{aligned}
-\tag{6}\]</span></span></p>
-<p>So <span class="math inline">\(2I = 0\)</span>, and <span class="math inline">\(I = 0\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-integral-odd-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (The integral of <span class="math inline">\(x^3\)</span> over <span class="math inline">\({\mathopen{}\left[-2, 2\right]\mathclose{}}\)</span>)</strong></span> The cube function <span class="math inline">\(f(x) = x^3\)</span> is an <a href="./algebra-polynomials.html#def-odd-function">odd function</a>, as <a href="./algebra-polynomials.html#exm-odd-function">the example on the polynomials page</a> shows, and is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\([-2, 2]\)</span>, so <a href="#/thm-integral-odd-function" class="quarto-xref">Theorem&nbsp;7</a> gives <span class="math inline">\(\int_{-2}^{2} x^3\,dx = 0\)</span> without computing an <a href="#/def-antiderivative">antiderivative</a>. <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;6</a> confirms the value, with the antiderivative <span class="math inline">\(x^4 / 4\)</span>:</p>
-<p><span id="eq-exm-integral-odd-function"><span class="math display">\[
-\begin{aligned}
-\int_{-2}^{2} x^3\,dx &amp;= \mathopen{}\left[\frac{x^4}{4}\right]\mathclose{}_{-2}^{2} \\
-&amp;= \frac{16}{4} - \frac{16}{4} \\
-&amp;= 0.
-\end{aligned}
-\tag{7}\]</span></span></p>
-<!-- no-figure: the even and odd examples on the polynomials page draw the symmetry -->
-</div>
-</section><section class="slide level2"><div id="thm-integral-even-function" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (The integral of an even function over a symmetric interval is twice its integral over the right half)</strong></span> Let <span class="math inline">\(a\)</span> be a positive number, and let <span class="math inline">\(f\)</span> be an <a href="./algebra-polynomials.html#def-even-function">even function</a> that is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\([-a, a]\)</span>. Then the <a href="#/def-riemann-integral">integral</a> of <span class="math inline">\(f\)</span> over <span class="math inline">\([-a, a]\)</span> is twice its integral over <span class="math inline">\([0, a]\)</span>:</p>
-<p><span id="eq-integral-even-function"><span class="math display">\[
-\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
-\tag{8}\]</span></span></p>
-<p><span class="citation" data-cites="wikipedia_even_odd_functions"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(f\)</span> has an <a href="#/def-antiderivative">antiderivative</a> <span class="math inline">\(F\)</span> on <span class="math inline">\([-a, a]\)</span>: its <a href="#/def-accumulation-function">accumulation function</a> from <span class="math inline">\(-a\)</span>. Let <span class="math inline">\(G(x) = -F(-x)\)</span> for <span class="math inline">\(x \in [-a, a]\)</span>. By the <a href="./calculus-derivatives.html#thm-chain-rule">chain rule</a>, with <a href="https://morrison-lab.github.io/mcs/functions.html#def-inner-function">inner function</a> <span class="math inline">\(x \mapsto -x\)</span>,</p>
-<p><span id="eq-integral-even-function-antiderivative"><span class="math display">\[
-\begin{aligned}
-G'(x) &amp;= F'(-x) \\
-&amp;= f(-x) \\
-&amp;= f(x),
-\end{aligned}
-\tag{9}\]</span></span></p>
-<p>where the last step uses <a href="./algebra-polynomials.html#eq-even-function">Equation&nbsp;2 in Polynomials, Affine Functions and Series</a>. So <span class="math inline">\(G\)</span> is also an antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([-a, a]\)</span>. Applying <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;6</a> on <span class="math inline">\([-a, 0]\)</span> once with <span class="math inline">\(F\)</span> and once with <span class="math inline">\(G\)</span> gives</p>
-<p><span id="eq-integral-even-function-halves"><span class="math display">\[
-\begin{aligned}
-F(0) - F(-a) &amp;= G(0) - G(-a) \\
-&amp;= -F(0) + F(a) \\
-&amp;= F(a) - F(0).
-\end{aligned}
-\tag{10}\]</span></span></p>
-<p>Then, by <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;6</a> on <span class="math inline">\([-a, a]\)</span> and on <span class="math inline">\([0, a]\)</span>,</p>
-<p><span id="eq-integral-even-function-proof"><span class="math display">\[
-\begin{aligned}
-\int_{-a}^{a} f(x)\,dx &amp;= F(a) - F(-a) \\
-&amp;= \mathopen{}\left(F(a) - F(0)\right)\mathclose{} + \mathopen{}\left(F(0) - F(-a)\right)\mathclose{} \\
-&amp;= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
-&amp;= 2 \int_{0}^{a} f(x)\,dx,
-\end{aligned}
-\tag{11}\]</span></span></p>
-<p>where the third line uses <a href="#/eq-integral-even-function-halves" class="quarto-xref">Equation&nbsp;10</a>.</p>
-</div>
-</section><section class="slide level2"><div id="exm-integral-even-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (The integral of <span class="math inline">\(x^2\)</span> over <span class="math inline">\({\mathopen{}\left[-1, 1\right]\mathclose{}}\)</span>)</strong></span> The <a href="./algebra-basics.html#def-square">square</a> function <span class="math inline">\(f(x) = x^2\)</span> is an <a href="./algebra-polynomials.html#def-even-function">even function</a>, as <a href="./algebra-polynomials.html#exm-even-function">the example on the polynomials page</a> shows, and is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\([-1, 1]\)</span>, so <a href="#/thm-integral-even-function" class="quarto-xref">Theorem&nbsp;8</a> gives</p>
-<p><span id="eq-exm-integral-even-function"><span class="math display">\[
-\begin{aligned}
-\int_{-1}^{1} x^2\,dx &amp;= 2 \int_{0}^{1} x^2\,dx \\
-&amp;= 2 \mathopen{}\left[\frac{x^3}{3}\right]\mathclose{}_{0}^{1} \\
-&amp;= 2 \cdot\frac{1}{3} \\
-&amp;= \frac{2}{3}.
-\end{aligned}
-\tag{12}\]</span></span></p>
-<p><a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;6</a> on the whole <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> gives the same value: <span class="math inline">\(\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3\)</span>.</p>
-<!-- no-figure: the even and odd examples on the polynomials page draw the symmetry -->
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-trig-symmetry" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Integral of odd trigonometric functions)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.34.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_{-\pi/2}^{\pi/2} (\sin^3 x \cos x + \sin x \cos x)\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-trig-symmetry" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Because <span class="math inline">\(\sin(-x) = -\sin x\)</span> and <span class="math inline">\(\cos(-x) = \cos x\)</span>:</p>
-<p><span class="math display">\[\sin^3(-x)\cos(-x) + \sin(-x)\cos(-x) = -\sin^3 x \cos x - \sin x \cos x\]</span></p>
-<p>The <a href="./calculus-integration.html#def-integrand">integrand</a> is an <a href="./algebra-polynomials.html#def-odd-function">odd function</a>. It is <a href="./calculus-integration.html#def-continuous">continuous</a>, so <a href="#/thm-integral-odd-function">its integral over the symmetric interval <span class="math inline">\([-\pi/2, \pi/2]\)</span> is zero</a>:</p>
-<p><span class="math display">\[\int_{-\pi/2}^{\pi/2} (\sin^3 x \cos x + \sin x \cos x)\,dx = 0\]</span></p>
-<p><em>Alternative (by substitution):</em> Set <span class="math inline">\(u = \sin x\)</span>, so <span class="math inline">\(du = \cos x\,dx\)</span>. As <span class="math inline">\(x\)</span> ranges from <span class="math inline">\(-\pi/2\)</span> to <span class="math inline">\(\pi/2\)</span>, <span class="math inline">\(u\)</span> ranges from <span class="math inline">\(-1\)</span> to <span class="math inline">\(1\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_{-1}^1 (u^3 + u)\,du
-&amp;= \mathopen{}\left[\frac{u^4}{4} + \frac{u^2}{2}\right]\mathclose{}_{-1}^1 \\
-&amp;= \mathopen{}\left(\frac{1}{4} + \frac{1}{2}\right)\mathclose{} - \mathopen{}\left(\frac{1}{4} + \frac{1}{2}\right)\mathclose{} \\
-&amp;= 0
-\end{aligned}
-\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-polynomial-symmetry" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Separating even and odd parts of a polynomial)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.35.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_{-4}^4 (x^3 + 6x^2 - 2x - 3)\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-polynomial-symmetry" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Split the <a href="./calculus-integration.html#def-integrand">integrand</a> into its odd part <span class="math inline">\(x^3 - 2x\)</span>, an <a href="./algebra-polynomials.html#def-odd-function">odd function</a>, and its even part <span class="math inline">\(6x^2 - 3\)</span>, an <a href="./algebra-polynomials.html#def-even-function">even function</a>. <a href="#/thm-integral-odd-function">The odd part integrates to zero</a>:</p>
-<p><span class="math display">\[\int_{-4}^4 (x^3 - 2x)\,dx = 0\]</span></p>
-<p><a href="#/thm-integral-even-function">The integral of the even part is twice its integral over the half-interval <span class="math inline">\([0, 4]\)</span></a>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_{-4}^4 (6x^2 - 3)\,dx
-&amp;= 2\int_0^4 (6x^2 - 3)\,dx \\
-&amp;= 2\mathopen{}\left[2x^3 - 3x\right]\mathclose{}_0^4 \\
-&amp;= 2\mathopen{}\left[2(64) - 3(4)\right]\mathclose{} \\
-&amp;= 2(128 - 12) \\
-&amp;= 232
-\end{aligned}
-\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-log-substitution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Substitution leading to a natural logarithm)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.36.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^1 \frac{x}{1 + x^2}\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-log-substitution" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Let <span class="math inline">\(u = 1 + x^2\)</span>. Then <span class="math inline">\(du = 2x\,dx\)</span>, so <span class="math inline">\(x\,dx = \frac{1}{2}du\)</span>.</p>
-<p>Transform the limits of integration:</p>
-<ul>
-<li>
-<p>When <span class="math inline">\(x = 0\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-u &amp;= 1 + 0^2 \\
-&amp;= 1.
-\end{aligned}
-\]</span></p>
-</li>
-<li>
-<p>When <span class="math inline">\(x = 1\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-u &amp;= 1 + 1^2 \\
-&amp;= 2.
-\end{aligned}
-\]</span></p>
-</li>
-</ul>
-<p>Applying the substitution:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^1 \frac{x}{1 + x^2}\,dx
-&amp;= \frac{1}{2}\int_1^2 \frac{du}{u} \\
-&amp;= \frac{1}{2}\mathopen{}\left[\log u\right]\mathclose{}_1^2 \\
-&amp;= \frac{1}{2}(\log 2 - \log 1) \\
-&amp;= \frac{\log 2}{2}
-\end{aligned}
-\]</span></p>
-<p><em>Remark:</em> When using <span class="math inline">\(u\)</span>-substitution with definite integrals, the transformation <span class="math inline">\(x \mapsto u(x)\)</span> must be one-to-one on the domain of integration.</p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-power-substitution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Substitution with a polynomial power)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.37.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^3 (x^3 + 3x)^8 (x^2 + 1)\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-power-substitution" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Let <span class="math inline">\(u = x^3 + 3x\)</span>. Then:</p>
-<p><span class="math display">\[
-\begin{aligned}
-du
-&amp;= (3x^2 + 3)\,dx \\
-&amp;= 3(x^2 + 1)\,dx \\
-\implies (x^2 + 1)\,dx
-&amp;= \frac{du}{3}
-\end{aligned}
-\]</span></p>
-<p>Limits:</p>
-<ul>
-<li><p>When <span class="math inline">\(x = 0\)</span>: <span class="math inline">\(u = 0\)</span>.</p></li>
-<li>
-<p>When <span class="math inline">\(x = 3\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-u &amp;= 3^3 + 3(3) \\
-&amp;= 27 + 9 \\
-&amp;= 36.
-\end{aligned}
-\]</span></p>
-</li>
-</ul>
-<p>Substitute:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^3 (x^3 + 3x)^8 (x^2 + 1)\,dx
-&amp;= \frac{1}{3}\int_0^{36} u^8\,du \\
-&amp;= \frac{1}{3}\mathopen{}\left[\frac{u^9}{9}\right]\mathclose{}_0^{36} \\
-&amp;= \frac{36^9}{27}
-\end{aligned}
-\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-trig-substitution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Substitution with a trigonometric integrand)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.38.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^2 x\cos(3x^2)\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-trig-substitution" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(u = 3x^2\)</span>. Then <span class="math inline">\(du = 6x\,dx\)</span>, meaning <span class="math inline">\(x\,dx = \frac{du}{6}\)</span>.</p>
-<p>Limits:</p>
-<ul>
-<li><p>When <span class="math inline">\(x = 0\)</span>: <span class="math inline">\(u = 0\)</span>.</p></li>
-<li>
-<p>When <span class="math inline">\(x = 2\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-u &amp;= 3(2^2) \\
-&amp;= 12.
-\end{aligned}
-\]</span></p>
-</li>
-</ul>
-<p>Substitute:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^2 x\cos(3x^2)\,dx
-&amp;= \frac{1}{6}\int_0^{12} \cos u\,du \\
-&amp;= \frac{1}{6}\mathopen{}\left[\sin u\right]\mathclose{}_0^{12} \\
-&amp;= \frac{\sin 12}{6}
-\end{aligned}
-\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-by-parts-gaussian" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Integration by parts with an exponential factor)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.40.</p>
-<p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-by-parts-gaussian" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>Factor the integrand as <span class="math inline">\(x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}\)</span>. Set:</p>
-<p><span class="math display">\[u = x^2, \qquad dv = x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx\]</span></p>
-<p>Then <span class="math inline">\(du = 2x\,dx\)</span> and <span class="math inline">\(v = -{\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\)</span>.</p>
-<p>Using integration by parts (<span class="math inline">\(\int u\,dv = uv - \int v\,du\)</span>):</p>
-<p><span class="math display">\[\begin{aligned}
-\int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx &amp;= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b - \int_a^b \mathopen{}\left[-{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}(2x\,dx)
-\\
-&amp;= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b + 2\int_a^b x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx
-\\
-&amp;= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b + 2\mathopen{}\left[-{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b
-\\
-&amp;= \mathopen{}\left[-(x^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b
-\\
-&amp;= (a^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{a^2}{2}\right\}\mathclose{}} - (b^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{b^2}{2}\right\}\mathclose{}}
-\end{aligned}\]</span></p>
-</div>
-</section><section class="slide level2"><div id="exm-ftc-part1-accumulation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (FTC Part 1 visualized: accumulation function for <span class="math inline">\(f(t) = 2t\)</span>)</strong></span> Take <span class="math inline">\(f(t) = 2t\)</span> on <span class="math inline">\([0, 2]\)</span>. The accumulation function from <span class="math inline">\(0\)</span> is</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(x) \;
-&amp;\stackrel{\text{def}}{=}\; \int_0^x 2t\,dt \; \\
-&amp;=\; \mathopen{}\left[t^2\right]\mathclose{}_{t=0}^{t=x} \; \\
-&amp;=\; x^2 - 0^2 \; \\
-&amp;=\; x^2,
-\end{aligned}
-\]</span></p>
-<p>so <span class="math inline">\(F(x) = x^2\)</span>, and indeed</p>
-<p><span class="math display">\[
-\begin{aligned}
-F'(x) &amp;= 2x \\
-&amp;= f(x),
-\end{aligned}
-\]</span></p>
-<p>as <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;5</a> predicts. <a href="#/fig-ftc-part1" class="quarto-xref">Figure&nbsp;6</a> shows the integrand on the left (shaded area equals <span class="math inline">\(F(x)\)</span> at each <span class="math inline">\(x\)</span>) and the accumulation function <span class="math inline">\(F(x) = x^2\)</span> on the right (its slope at <span class="math inline">\(x\)</span> equals <span class="math inline">\(f(x) = 2x\)</span>).</p>
-<hr>
-<div id="fig-ftc-part1" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ftc-part1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: vertical lines mark <span class="math inline">\(x \in \{1, 1.5, 2\}\)</span>. Right: <span class="math inline">\(F(x) = x^2\)</span>; for each marked <span class="math inline">\(x\)</span>, the tangent slope equals <span class="math inline">\(f(x) = 2x\)</span>.
-</figcaption><div aria-describedby="fig-ftc-part1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-ftc-part1" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_area</span>(</span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="at">data =</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> <span class="fu">seq</span>(<span class="dv">0</span>, x_focus, <span class="at">length.out =</span> <span class="dv">200</span>)),</span>
-<span id="cb7-4"><a aria-label="4"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> <span class="dv">2</span> <span class="sc">*</span> t),</span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span></span>
-<span id="cb7-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">2.2</span>), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb7-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
-<span id="cb7-9"><a aria-label="9"></a>    <span class="at">data =</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_marks),</span>
-<span id="cb7-10"><a aria-label="10"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xintercept =</span> x, <span class="at">color =</span> <span class="fu">factor</span>(x)),</span>
-<span id="cb7-11"><a aria-label="11"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Input, t"</span>, <span class="at">y =</span> <span class="st">"Output, f(t) = 2t"</span>, <span class="at">color =</span> <span class="st">"x"</span>) <span class="sc">+</span></span>
-<span id="cb7-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb7-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-ftc-part1-left" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-ftc-part1-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) <span class="math inline">\(f(t) = 2t\)</span>; shaded area equals <span class="math inline">\(F(1.5) = 2.25\)</span>; vertical lines mark <span class="math inline">\(x \in \{1, 1.5, 2\}\)</span>.
-</figcaption><div aria-describedby="fig-ftc-part1-left-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="calculus-integration_files/figure-html/ftc-part1-left-code-1.png" class="lightbox" data-gallery="fig-ftc-part1" title="Figure&nbsp;6&nbsp;(a): f(t) = 2t; shaded area equals F(1.5) = 2.25; vertical lines mark x \in \{1, 1.5, 2\}."><img data-src="calculus-integration_files/figure-html/ftc-part1-left-code-1.png" data-ref-parent="fig-ftc-part1" width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-ftc-part1" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>slope_df <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="at">x =</span> x_marks,</span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="at">Fx =</span> x_marks<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="at">slope =</span> <span class="dv">2</span> <span class="sc">*</span> x_marks</span>
-<span id="cb8-5"><a aria-label="5"></a>)</span>
-<span id="cb8-6"><a aria-label="6"></a></span>
-<span id="cb8-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb8-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> \(x) x<span class="sc">^</span><span class="dv">2</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">2.2</span>), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb8-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb8-10"><a aria-label="10"></a>    <span class="at">data =</span> slope_df,</span>
-<span id="cb8-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> Fx, <span class="at">color =</span> <span class="fu">factor</span>(x)),</span>
-<span id="cb8-12"><a aria-label="12"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb8-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb8-15"><a aria-label="15"></a>    <span class="at">data =</span> slope_df,</span>
-<span id="cb8-16"><a aria-label="16"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb8-17"><a aria-label="17"></a>      <span class="at">x =</span> x <span class="sc">-</span> <span class="fl">0.3</span>, <span class="at">xend =</span> x <span class="sc">+</span> <span class="fl">0.3</span>,</span>
-<span id="cb8-18"><a aria-label="18"></a>      <span class="at">y =</span> Fx <span class="sc">-</span> <span class="fl">0.3</span> <span class="sc">*</span> slope, <span class="at">yend =</span> Fx <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> slope,</span>
-<span id="cb8-19"><a aria-label="19"></a>      <span class="at">color =</span> <span class="fu">factor</span>(x)</span>
-<span id="cb8-20"><a aria-label="20"></a>    ),</span>
-<span id="cb8-21"><a aria-label="21"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
-<span id="cb8-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb8-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Upper limit, x"</span>,</span>
-<span id="cb8-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Accumulated area, "</span> <span class="sc">*</span> <span class="fu">F</span>(x) <span class="sc">==</span> x<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb8-26"><a aria-label="26"></a>    <span class="at">color =</span> <span class="st">"x"</span></span>
-<span id="cb8-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb8-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-ftc-part1-right" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-ftc-part1-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) <span class="math inline">\(F(x) = x^2\)</span>; tangent slope at each marked <span class="math inline">\(x\)</span> equals <span class="math inline">\(f(x) = 2x\)</span>.
-</figcaption><div aria-describedby="fig-ftc-part1-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="calculus-integration_files/figure-html/ftc-part1-right-code-1.png" class="lightbox" data-gallery="fig-ftc-part1" title="Figure&nbsp;6&nbsp;(b): F(x) = x^2; tangent slope at each marked x equals f(x) = 2x."><img data-src="calculus-integration_files/figure-html/ftc-part1-right-code-1.png" data-ref-parent="fig-ftc-part1" width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<p>Left: <span class="math inline">\(f(t) = 2t\)</span>; the shaded area</p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^{1.5} 2t\,dt &amp;= F(1.5) \\
-&amp;= 2.25;
-\end{aligned}
-\]</span></p>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section><section class="slide level2"><div id="exm-ftc-cdf-pdf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (CDF and PDF of the exponential distribution)</strong></span> In what follows, <span class="math inline">\(f\)</span> denotes the PDF and <span class="math inline">\(F\)</span> the CDF — the same letters as the antiderivative pair in <a href="#/def-antiderivative" class="quarto-xref">Definition&nbsp;1</a>, because the FTC will show <span class="math inline">\(F\)</span> is exactly an antiderivative of <span class="math inline">\(f\)</span>.</p>
-<p>Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\({\lambda}&gt; 0\)</span>. Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">probability density function (PDF)</a> is <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[13, Sec. II]</a>, p.&nbsp;295, “Survival and Hazard Functions for Selected Distributions”</span>:</p>
-<p><span class="math display">\[f(t) = {\lambda}\text{e}^{-{\lambda}t}, \quad t \ge 0\]</span></p>
-<p><strong>FTC Part 2</strong> gives the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">cumulative distribution function (CDF)</a>, <span class="math inline">\(F(t) = P(T \le t)\)</span>, from the PDF. Apply the <span class="math inline">\(\text{e}^{cx}\)</span> rule from <a href="#/thm-integral-rules" class="quarto-xref">Theorem&nbsp;1</a> with <span class="math inline">\(c = -{\lambda}\)</span> to antidifferentiate the integrand:</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(t)
-&amp;= \int_0^t {\lambda}\text{e}^{-{\lambda}u}\,du
-&amp;&amp; \text{(the CDF integrates the PDF)}
-\\
-&amp;= \mathopen{}\left[{\lambda}\cdot\frac{1}{-{\lambda}}\text{e}^{-{\lambda}u}\right]\mathclose{}_{u=0}^{u=t}
-&amp;&amp; \text{(FTC Part 2, with the } \text{e}^{cx} \text{ rule)}
-\\
-&amp;= \mathopen{}\left[(-1)\text{e}^{-{\lambda}u}\right]\mathclose{}_{u=0}^{u=t}
-&amp;&amp; \text{(} {\lambda}/ (-{\lambda}) = -1 \text{)}
-\\
-&amp;= \mathopen{}\left[-\text{e}^{-{\lambda}u}\right]\mathclose{}_{u=0}^{u=t}
-&amp;&amp; \text{(multiply by } -1 \text{)}
-\\
-&amp;= -\text{e}^{-{\lambda}t} - \mathopen{}\left(-\text{e}^{0}\right)\mathclose{}
-&amp;&amp; \text{(evaluate at the limits)}
-\\
-&amp;= -\text{e}^{-{\lambda}t} - (-1)
-&amp;&amp; \text{(} \text{e}^{0} = 1 \text{)}
-\\
-&amp;= 1 - \text{e}^{-{\lambda}t}
-&amp;&amp; \text{(rearrange)}
-\end{aligned}
-\]</span></p>
-<p><strong>FTC Part 1</strong> recovers the PDF from the CDF:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\frac{\partial}{\partial t} F(t)
-&amp;= \frac{\partial}{\partial t}\mathopen{}\left(1 - \text{e}^{-{\lambda}t}\right)\mathclose{}
-&amp;&amp; \text{(substitute } F \text{)}
-\\
-&amp;= \frac{\partial}{\partial t} 1 - \frac{\partial}{\partial t} \text{e}^{-{\lambda}t}
-&amp;&amp; \text{(derivative of a difference)}
-\\
-&amp;= 0 - \frac{\partial}{\partial t} \text{e}^{-{\lambda}t}
-&amp;&amp; \text{(constant rule)}
-\\
-&amp;= 0 - \text{e}^{-{\lambda}t} \cdot\frac{\partial}{\partial t}(-{\lambda}t)
-&amp;&amp; \text{(chain rule, with inner function } -{\lambda}t \text{)}
-\\
-&amp;= 0 - \text{e}^{-{\lambda}t} \cdot(-{\lambda})
-&amp;&amp; \text{(constant multiple rule)}
-\\
-&amp;= {\lambda}\text{e}^{-{\lambda}t}
-&amp;&amp; \text{(simplify)}
-\\
-&amp;= f(t)
-&amp;&amp; \text{(definition of } f \text{)}
-\end{aligned}
-\]</span></p>
-<p>For a concrete instance: with <span class="math inline">\({\lambda}= 1\)</span>, the probability that <span class="math inline">\(T \le 2\)</span> is:</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(2)
-&amp;= 1 - \text{e}^{-1 \cdot 2} \\
-&amp;= 1 - \text{e}^{-2} \\
-&amp;\approx 1 - 0.135 \\
-&amp;= 0.865
-\end{aligned}
-\]</span></p>
-<p>See <a href="#/fig-exp-pdf-cdf" class="quarto-xref">Figure&nbsp;7</a>.</p>
-<hr>
-<div id="fig-exp-pdf-cdf" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-pdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Exponential distribution with <span class="math inline">\({\lambda}= 1\)</span>. Left: the PDF <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span>; the shaded area under the curve from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> equals <span class="math inline">\(F(2) \approx 0.865\)</span>. Right: the CDF <span class="math inline">\(F(t) = 1 - \text{e}^{-{\lambda}t}\)</span>; the dashed lines mark the value <span class="math inline">\(F(2)\)</span> computed via FTC Part 2.
-</figcaption><div aria-describedby="fig-exp-pdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-exp-pdf-cdf" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb9-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_area</span>(</span>
-<span id="cb9-3"><a aria-label="3"></a>    <span class="at">data =</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> <span class="fu">seq</span>(<span class="dv">0</span>, t_focus, <span class="at">length.out =</span> <span class="dv">300</span>)),</span>
-<span id="cb9-4"><a aria-label="4"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> lambda <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t)),</span>
-<span id="cb9-5"><a aria-label="5"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span></span>
-<span id="cb9-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
-<span id="cb9-8"><a aria-label="8"></a>    <span class="at">fun =</span> \(t) lambda <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t),</span>
-<span id="cb9-9"><a aria-label="9"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, t_max), <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb9-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Density, f(t)"</span>) <span class="sc">+</span></span>
-<span id="cb9-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-exp-pdf-cdf-pdf" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-exp-pdf-cdf-pdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) PDF with <span class="math inline">\({\lambda}= 1\)</span>; shaded area equals <span class="math inline">\(F(2) \approx 0.865\)</span>.
-</figcaption><div aria-describedby="fig-exp-pdf-cdf-pdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="calculus-integration_files/figure-html/exp-pdf-cdf-pdf-code-1.png" class="lightbox" data-gallery="fig-exp-pdf-cdf" title="Figure&nbsp;7&nbsp;(a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865."><img data-src="calculus-integration_files/figure-html/exp-pdf-cdf-pdf-code-1.png" data-ref-parent="fig-exp-pdf-cdf" width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-exp-pdf-cdf" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
-<span id="cb10-3"><a aria-label="3"></a>    <span class="at">fun =</span> \(t) <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t),</span>
-<span id="cb10-4"><a aria-label="4"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, t_max), <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb10-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb10-7"><a aria-label="7"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t_focus, <span class="at">y =</span> F_at_focus),</span>
-<span id="cb10-8"><a aria-label="8"></a>    <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
-<span id="cb10-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb10-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t_focus, <span class="at">xend =</span> t_focus, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> F_at_focus),</span>
-<span id="cb10-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
-<span id="cb10-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb10-15"><a aria-label="15"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> t_focus, <span class="at">y =</span> F_at_focus, <span class="at">yend =</span> F_at_focus),</span>
-<span id="cb10-16"><a aria-label="16"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
-<span id="cb10-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Cumulative probability, F(t)"</span>) <span class="sc">+</span></span>
-<span id="cb10-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-exp-pdf-cdf-cdf" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-exp-pdf-cdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) CDF with <span class="math inline">\({\lambda}= 1\)</span>; point marks <span class="math inline">\(F(2) \approx 0.865\)</span>.
-</figcaption><div aria-describedby="fig-exp-pdf-cdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="calculus-integration_files/figure-html/exp-pdf-cdf-cdf-code-1.png" class="lightbox" data-gallery="fig-exp-pdf-cdf" title="Figure&nbsp;7&nbsp;(b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865."><img data-src="calculus-integration_files/figure-html/exp-pdf-cdf-cdf-code-1.png" data-ref-parent="fig-exp-pdf-cdf" width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-rayleigh-normal-kernel" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Improper Gaussian-kernel integral)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.39.</p>
-<p>Evaluate the improper integral:</p>
-<p><span class="math display">\[\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx\]</span></p>
-</div>
-<div id="sol-miller-int-rayleigh-normal-kernel" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>Let <span class="math inline">\(u = x^2/4\)</span>. Then <span class="math inline">\(du = \frac{x}{2}\,dx\)</span>, so <span class="math inline">\(x\,dx = 2\,du\)</span>.</p>
-<p>Limits:</p>
-<ul>
-<li>As <span class="math inline">\(x \to 0\)</span>: <span class="math inline">\(u \to 0\)</span>.</li>
-<li>As <span class="math inline">\(x \to \infty\)</span>: <span class="math inline">\(u \to \infty\)</span>.</li>
-</ul>
-<p>Substitute:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx
-&amp;= 2\int_0^\infty e^{-u}\,du \\
-&amp;= 2\mathopen{}\left[-e^{-u}\right]\mathclose{}_0^\infty \\
-&amp;= 2\mathopen{}\left(0 - (-1)\right)\mathclose{} \\
-&amp;= 2
-\end{aligned}
-\]</span></p>
-<p><em>Remark:</em> Integrals of this structure arise directly in calculating moments and normalization constants for Gaussian and Rayleigh probability distributions.</p>
-</div>
-</section><section class="slide level2"><div id="exr-miller-int-uniform-convolution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Convolution of two uniform densities)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.41.</p>
-<p>Let <span class="math inline">\(f(x) = \mathbb{1}_{[0, 1]}(x)\)</span> be the indicator of the unit interval:</p>
-<p><span class="math display">\[f(x) = \begin{cases} 1 &amp; \text{if } x \in [0, 1] \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
-<p>Evaluate the convolution:</p>
-<p><span class="math display">\[(f * f)(x) = \int_{-\infty}^\infty f(t)f(x - t)\,dt\]</span></p>
-<p>for all <span class="math inline">\(x \in \mathbb{R}\)</span>.</p>
-</div>
-<div id="sol-miller-int-uniform-convolution" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>The integrand <span class="math inline">\(f(t)f(x - t)\)</span> equals <span class="math inline">\(1\)</span> when both <span class="math inline">\(t \in [0, 1]\)</span> and <span class="math inline">\(x - t \in [0, 1]\)</span>, and equals <span class="math inline">\(0\)</span> otherwise.</p>
-<p>The condition <span class="math inline">\(0 \le x - t \le 1\)</span> rearranges to:</p>
-<p><span class="math display">\[x - 1 \le t \le x\]</span></p>
-<p>For this interval to overlap with <span class="math inline">\(t \in [0, 1]\)</span>, we must have <span class="math inline">\(x \ge 0\)</span> and <span class="math inline">\(x - 1 \le 1\)</span>, meaning <span class="math inline">\(0 \le x \le 2\)</span>. Outside <span class="math inline">\([0, 2]\)</span>, <span class="math inline">\((f * f)(x) = 0\)</span>.</p>
-<p>For <span class="math inline">\(x \in [0, 2]\)</span>, we distinguish two cases:</p>
-<ul>
-<li>
-<p><strong>Case 1: <span class="math inline">\(0 \le x \le 1\)</span>.</strong> The overlapping bounds for <span class="math inline">\(t\)</span> are <span class="math inline">\([0, x]\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-(f * f)(x)
-&amp;= \int_0^x 1\,dt \\
-&amp;= x
-\end{aligned}
-\]</span></p>
-</li>
-<li>
-<p><strong>Case 2: <span class="math inline">\(1 \le x \le 2\)</span>.</strong> The overlapping bounds for <span class="math inline">\(t\)</span> are <span class="math inline">\([x - 1, 1]\)</span>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-(f * f)(x)
-&amp;= \int_{x-1}^1 1\,dt \\
-&amp;= 1 - (x - 1) \\
-&amp;= 2 - x
-\end{aligned}
-\]</span></p>
-</li>
-</ul>
-<p>Combining the cases:</p>
-<p><span class="math display">\[(f * f)(x) = \begin{cases} x &amp; \text{if } 0 \le x \le 1 \\ 2 - x &amp; \text{if } 1 &lt; x \le 2 \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
-<p><em>Remark:</em> In probability theory, if <span class="math inline">\(X_1, X_2 \sim \text{Uniform}(0, 1)\)</span> independently, the probability density function of their sum <span class="math inline">\(S = X_1 + X_2\)</span> is the convolution of their individual densities, producing this symmetric triangular distribution on <span class="math inline">\([0, 2]\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="thm-int-uniform-convolution" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 9 (Convolution of two uniform densities)</strong></span> Let <span class="math inline">\(f(x) = \mathbb{1}_{[0, 1]}(x)\)</span> be the indicator of the unit interval. Then for every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[
-(f * f)(x) = \int_{-\infty}^\infty f(t)f(x - t)\,dt
-= \begin{cases}
-x &amp; \text{if } 0 \le x \le 1 \\
-2 - x &amp; \text{if } 1 &lt; x \le 2 \\
-0 &amp; \text{otherwise.}
-\end{cases}
-\]</span></p>
-</div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-int-uniform-convolution" class="quarto-xref">Exercise&nbsp;11</a>, worked in <a href="#/sol-miller-int-uniform-convolution" class="quarto-xref">Solution&nbsp;11</a>.</p>
-<p>The integrand <span class="math inline">\(f(t)f(x - t)\)</span> equals <span class="math inline">\(1\)</span> when both <span class="math inline">\(t \in [0, 1]\)</span> and <span class="math inline">\(x - t \in [0, 1]\)</span>, and <span class="math inline">\(0\)</span> otherwise. The second condition is <span class="math inline">\(x - 1 \le t \le x\)</span>, so the integrand is <span class="math inline">\(1\)</span> exactly on the overlap <span class="math inline">\([\max(0, x - 1), \min(1, x)]\)</span>, and the integral is the length of that overlap.</p>
-<ul>
-<li>If <span class="math inline">\(x &lt; 0\)</span> or <span class="math inline">\(x &gt; 2\)</span>, the overlap is empty, so <span class="math inline">\((f * f)(x) = 0\)</span>.</li>
-<li>If <span class="math inline">\(0 \le x \le 1\)</span>, the overlap is <span class="math inline">\([0, x]\)</span>, so <span class="math inline">\((f * f)(x) = \int_0^x 1\,dt = x\)</span>.</li>
-<li>If <span class="math inline">\(1 &lt; x \le 2\)</span>, the overlap is <span class="math inline">\([x - 1, 1]\)</span>, so <span class="math inline">\((f * f)(x) = \int_{x-1}^1 1\,dt = 2 - x\)</span>.</li>
-</ul>
-</div>
-</section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Videos</strong></p>
-</div>
-<div class="callout-content">
-<p>Jon Krohn’s “Calculus for Machine Learning” YouTube playlist has videos on evaluating definite integrals:</p>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=lhtoBu51N7k&amp;list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx">Definite Integrals</a></li>
-<li><a href="https://www.youtube.com/watch?v=kSZWX3j2u2U&amp;list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx">Definite Integral Exercise</a></li>
-</ul>
-</div>
-</div>
-</div>
-<h3 data-number="1.4" id="gamma-function">
-<span class="header-section-number">1.4</span> Gamma function</h3>
-<div id="def-gamma-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (Gamma function)</strong></span> The <strong>gamma function</strong> <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined for each <span class="math inline">\(s &gt; 0\)</span> by:</p>
-<p><span id="eq-gamma-function"><span class="math display">\[\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{13}\]</span></span></p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>s_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.2</span>, <span class="fl">4.5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a>gamma_values <span class="ot">&lt;-</span> <span class="fu">gamma</span>(s_values)</span>
-<span id="cb11-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> s_values, <span class="at">gamma =</span> gamma_values)</span>
-<span id="cb11-4"><a aria-label="4"></a></span>
-<span id="cb11-5"><a aria-label="5"></a>curve <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> s, <span class="at">y =</span> gamma) <span class="sc">+</span></span>
-<span id="cb11-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb11-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-gamma-function" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-gamma-function">gamma function</a> <span class="math inline">\(\Gamma\)</span> on <span class="math inline">\([0.2, 4.5]\)</span>.
-</figcaption><div aria-describedby="fig-gamma-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="calculus-integration_files/figure-html/gamma-function-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;8: The graph of the gamma function \Gamma on [0.2, 4.5]."><img data-src="calculus-integration_files/figure-html/gamma-function-plot-1.png" alt="The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4." width="432"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-gamma-function-one" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (The gamma function at 1)</strong></span> At <span class="math inline">\(s = 1\)</span>, the <a href="#/def-gamma-function">gamma function</a> is <span class="math inline">\(1\)</span>:</p>
-<p><span id="eq-gamma-function-one"><span class="math display">\[
-\begin{aligned}
-\Gamma(1)
-&amp;= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-&amp;&amp; (\text{}\href{#eq-gamma-function}{\text{Equation~13}}\text{ at } s = 1) \\
-&amp;= \int_0^\infty u^{0} \text{e}^{-u} \, du
-&amp;&amp; (1 - 1 = 0) \\
-&amp;= \int_0^\infty \text{e}^{-u} \, du
-&amp;&amp; (u^{0} = 1) \\
-&amp;= \lim_{b \to \infty} \int_0^b \text{e}^{-u} \, du
-&amp;&amp; (\text{definition of an improper integral}) \\
-&amp;= \lim_{b \to \infty} \mathopen{}\left[-\text{e}^{-u}\right]\mathclose{}_0^b
-&amp;&amp; (\text{an antiderivative of } \text{e}^{-u} \text{ is } -\text{e}^{-u}) \\
-&amp;= \lim_{b \to \infty} \mathopen{}\left(-\text{e}^{-b} + \text{e}^{0}\right)\mathclose{}
-&amp;&amp; (\text{evaluating at the limits}) \\
-&amp;= \lim_{b \to \infty} \mathopen{}\left(1 - \text{e}^{-b}\right)\mathclose{}
-&amp;&amp; (\text{e}^{0} = 1) \\
-&amp;= 1
-&amp;&amp; (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
-\end{aligned}
-\tag{14}\]</span></span></p>
-<p><a href="#/fig-gamma-function" class="quarto-xref">Figure&nbsp;8</a> shows this value: the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(\Gamma\)</span> passes through <span class="math inline">\((1, 1)\)</span>.</p>
-<!-- no-figure: the definition's figure, @fig-gamma-function, graphs the gamma function through this point -->
 </div>
 
 
@@ -2111,34 +1262,6 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
 <div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Riemann integral — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Riemann_integral">https://en.wikipedia.org/wiki/Riemann_integral</a>
 </div>
-</div>
-<div id="ref-rudin1976principles" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
-<div class="csl-right-inline">W. Rudin, <em>Principles of mathematical analysis</em>, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.</div>
-</div>
-<div id="ref-wikipedia_fundamental_theorem_of_calculus" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Fundamental theorem of calculus — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus">https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus</a>
-</div>
-</div>
-<div id="ref-calclifesaver" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
-<div class="csl-right-inline">A. D. Banner, <em>The calculus lifesaver : All the tools you need to excel at calculus</em>. in A princeton lifesaver study guide. Princeton, New Jersey: Princeton University Press, 2007. Available: <a href="https://press.princeton.edu/books/paperback/9780691130880/the-calculus-lifesaver">https://press.princeton.edu/books/paperback/9780691130880/the-calculus-lifesaver</a>
-</div>
-</div>
-<div id="ref-problifesavercalc" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
-<div class="csl-right-inline">S. J. Miller, <em>The probability lifesaver: Calculus review problems</em>. 2016. Available: <a href="https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf">https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf</a>
-</div>
-</div>
-<div id="ref-wikipedia_even_odd_functions" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Even and odd functions — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Even_and_odd_functions">https://en.wikipedia.org/wiki/Even_and_odd_functions</a>
-</div>
-</div>
-<div id="ref-kleinbaum2012survival" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
-<div class="csl-right-inline">D. G. Kleinbaum and M. Klein, <em>Survival analysis: A self-learning text</em>, 3rd ed. Springer, 2012. doi: <a href="https://doi.org/10.1007/978-1-4419-6646-9">10.1007/978-1-4419-6646-9</a>.</div>
 </div>
 </div>
 </section>
@@ -2384,6 +1507,41 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

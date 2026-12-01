@@ -2115,12 +2115,75 @@
    "external": false
   },
   {
-   "id": "mds/calculus-integration#def-accumulation-function",
+   "id": "mds/calculus-ftc#def-accumulation-function",
    "site": "mds",
-   "page": "calculus-integration",
+   "page": "calculus-ftc",
    "div": "def-accumulation-function",
    "kind": "def",
    "title": "Accumulation function",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#def-evaluation-bracket",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "def-evaluation-bracket",
+   "kind": "def",
+   "title": "Evaluation bracket",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "Gamma function",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#thm-ftc-part1",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-part1",
+   "kind": "thm",
+   "title": "Fundamental Theorem of Calculus, Part 1 (derivative of an integral)",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#thm-ftc-part2",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-part2",
+   "kind": "thm",
+   "title": "Fundamental Theorem of Calculus, Part 2 (evaluation theorem)",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#thm-int-uniform-convolution",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-int-uniform-convolution",
+   "kind": "thm",
+   "title": "Convolution of two uniform densities",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#thm-integral-even-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-integral-even-function",
+   "kind": "thm",
+   "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
+   "external": false
+  },
+  {
+   "id": "mds/calculus-ftc#thm-integral-odd-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-integral-odd-function",
+   "kind": "thm",
+   "title": "The integral of an odd function over a symmetric interval is zero",
    "external": false
   },
   {
@@ -2166,24 +2229,6 @@
    "div": "def-discontinuous",
    "kind": "def",
    "title": "Discontinuous function",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#def-evaluation-bracket",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "def-evaluation-bracket",
-   "kind": "def",
-   "title": "Evaluation bracket",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#def-gamma-function",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "def-gamma-function",
-   "kind": "def",
-   "title": "Gamma function",
    "external": false
   },
   {
@@ -2292,51 +2337,6 @@
    "div": "thm-diff-implies-cont",
    "kind": "thm",
    "title": "Differentiability implies continuity",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#thm-ftc-part1",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "thm-ftc-part1",
-   "kind": "thm",
-   "title": "Fundamental Theorem of Calculus, Part 1 (derivative of an integral)",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#thm-ftc-part2",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "thm-ftc-part2",
-   "kind": "thm",
-   "title": "Fundamental Theorem of Calculus, Part 2 (evaluation theorem)",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#thm-int-uniform-convolution",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "thm-int-uniform-convolution",
-   "kind": "thm",
-   "title": "Convolution of two uniform densities",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#thm-integral-even-function",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "thm-integral-even-function",
-   "kind": "thm",
-   "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
-   "external": false
-  },
-  {
-   "id": "mds/calculus-integration#thm-integral-odd-function",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "thm-integral-odd-function",
-   "kind": "thm",
-   "title": "The integral of an odd function over a symmetric interval is zero",
    "external": false
   },
   {
@@ -3123,48 +3123,12 @@
    "external": false
   },
   {
-   "id": "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "cor-a-orthogonal-right-angle",
-   "kind": "cor",
-   "title": "$\\matr{A}$-orthogonal vectors are at a right angle after whitening",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "cor-mahalanobis-metric",
-   "kind": "cor",
-   "title": "The Mahalanobis distance is a metric",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#cor-pd-transpose-product",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "cor-pd-transpose-product",
-   "kind": "cor",
-   "title": "A positive definite matrix is a transpose product",
-   "external": false
-  },
-  {
    "id": "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
    "div": "cor-self-outer-product-psd",
    "kind": "cor",
    "title": "A self outer product is positive semidefinite",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-a-orthogonal",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-a-orthogonal",
-   "kind": "def",
-   "title": "$\\matr{A}$-orthogonal vectors",
    "external": false
   },
   {
@@ -3195,48 +3159,12 @@
    "external": false
   },
   {
-   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-mahalanobis",
-   "kind": "def",
-   "title": "Mahalanobis distance",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-mahalanobis-squared",
-   "kind": "def",
-   "title": "Squared Mahalanobis distance",
-   "external": false
-  },
-  {
    "id": "mds/linear-algebra-definite-matrices#def-matrix-condition-number",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
    "div": "def-matrix-condition-number",
    "kind": "def",
    "title": "Condition number of a matrix",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-matrix-induced-inner-product",
-   "kind": "def",
-   "title": "Matrix-induced inner product ($\\matr{A}$-inner product)",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#def-matrix-induced-norm",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "def-matrix-induced-norm",
-   "kind": "def",
-   "title": "Matrix-induced norm, $\\matr{A}$-norm",
    "external": false
   },
   {
@@ -3276,15 +3204,6 @@
    "external": false
   },
   {
-   "id": "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "lem-mahalanobis-nonneg",
-   "kind": "lem",
-   "title": "The quadratic form of the inverse of a positive definite matrix is nonnegative",
-   "external": false
-  },
-  {
    "id": "mds/linear-algebra-definite-matrices#thm-condition-number-gram",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
@@ -3312,48 +3231,12 @@
    "external": false
   },
   {
-   "id": "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "thm-mahalanobis-eigen",
-   "kind": "thm",
-   "title": "The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "thm-mahalanobis-symmetric",
-   "kind": "thm",
-   "title": "The Mahalanobis distance is symmetric",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#thm-matrix-induced-inner-product",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "thm-matrix-induced-inner-product",
-   "kind": "thm",
-   "title": "Properties of the matrix-induced inner product",
-   "external": false
-  },
-  {
    "id": "mds/linear-algebra-definite-matrices#thm-pd-inverse",
    "site": "mds",
    "page": "linear-algebra-definite-matrices",
    "div": "thm-pd-inverse",
    "kind": "thm",
    "title": "A positive definite matrix has a positive definite inverse",
-   "external": false
-  },
-  {
-   "id": "mds/linear-algebra-definite-matrices#thm-whitening-inner-product",
-   "site": "mds",
-   "page": "linear-algebra-definite-matrices",
-   "div": "thm-whitening-inner-product",
-   "kind": "thm",
-   "title": "A matrix-induced inner product is a dot product of transformed vectors",
    "external": false
   },
   {
@@ -4263,6 +4146,123 @@
    "div": "thm-matrix-map-linear",
    "kind": "thm",
    "title": "Multiplying by a matrix is a linear map",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "cor-a-orthogonal-right-angle",
+   "kind": "cor",
+   "title": "$\\matr{A}$-orthogonal vectors are at a right angle after whitening",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "cor-mahalanobis-metric",
+   "kind": "cor",
+   "title": "The Mahalanobis distance is a metric",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#cor-pd-transpose-product",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "cor-pd-transpose-product",
+   "kind": "cor",
+   "title": "A positive definite matrix is a transpose product",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#def-a-orthogonal",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-a-orthogonal",
+   "kind": "def",
+   "title": "$\\matr{A}$-orthogonal vectors",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#def-mahalanobis",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-mahalanobis",
+   "kind": "def",
+   "title": "Mahalanobis distance",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-mahalanobis-squared",
+   "kind": "def",
+   "title": "Squared Mahalanobis distance",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-matrix-induced-inner-product",
+   "kind": "def",
+   "title": "Matrix-induced inner product ($\\matr{A}$-inner product)",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#def-matrix-induced-norm",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "def-matrix-induced-norm",
+   "kind": "def",
+   "title": "Matrix-induced norm, $\\matr{A}$-norm",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "lem-mahalanobis-nonneg",
+   "kind": "lem",
+   "title": "The quadratic form of the inverse of a positive definite matrix is nonnegative",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "thm-mahalanobis-eigen",
+   "kind": "thm",
+   "title": "The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#thm-mahalanobis-symmetric",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "thm-mahalanobis-symmetric",
+   "kind": "thm",
+   "title": "The Mahalanobis distance is symmetric",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#thm-matrix-induced-inner-product",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "thm-matrix-induced-inner-product",
+   "kind": "thm",
+   "title": "Properties of the matrix-induced inner product",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-mahalanobis#thm-whitening-inner-product",
+   "site": "mds",
+   "page": "linear-algebra-mahalanobis",
+   "div": "thm-whitening-inner-product",
+   "kind": "thm",
+   "title": "A matrix-induced inner product is a dot product of transformed vectors",
    "external": false
   },
   {
@@ -8215,8 +8215,68 @@
    "mds/calculus-double-integrals#thm-fubini"
   ],
   [
-   "mds/calculus-integration#def-accumulation-function",
-   "mds/calculus-integration#def-integrable"
+   "mds/calculus-ftc#def-gamma-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-ftc#def-gamma-function",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-ftc#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-even-function",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-even-function",
+   "mds/algebra-polynomials#def-even-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-even-function",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-even-function",
+   "mds/calculus-ftc#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-even-function",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-even-function",
+   "mds/calculus-ftc#thm-ftc-part2"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-odd-function",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-odd-function",
+   "mds/algebra-polynomials#def-odd-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-odd-function",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-odd-function",
+   "mds/calculus-ftc#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-odd-function",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-ftc#thm-integral-odd-function",
+   "mds/calculus-ftc#thm-ftc-part2"
   ],
   [
    "mds/calculus-integration#def-continuous-on-interval",
@@ -8229,14 +8289,6 @@
   [
    "mds/calculus-integration#def-discontinuous",
    "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "mds/calculus-integration#def-gamma-function",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mds/calculus-integration#def-gamma-function",
-   "mcs/functions#def-graph"
   ],
   [
    "mds/calculus-integration#def-indefinite-integral",
@@ -8297,98 +8349,6 @@
   [
    "mds/calculus-integration#thm-diff-implies-cont",
    "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "mds/calculus-integration#thm-ftc-part1",
-   "mds/calculus-integration#def-accumulation-function"
-  ],
-  [
-   "mds/calculus-integration#thm-ftc-part1",
-   "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "mds/calculus-integration#thm-ftc-part1",
-   "mds/calculus-integration#def-integrable"
-  ],
-  [
-   "mds/calculus-integration#thm-ftc-part1",
-   "mds/calculus-integration#def-jump-discontinuity"
-  ],
-  [
-   "mds/calculus-integration#thm-ftc-part2",
-   "mds/calculus-integration#thm-ftc-part1"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mcs/functions#def-inner-function"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/algebra-polynomials#def-even-function"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-derivatives#thm-chain-rule"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-integration#def-accumulation-function"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-integration#def-antiderivative"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-integration#def-continuous-on-interval"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-integration#thm-ftc-part1"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-even-function",
-   "mds/calculus-integration#thm-ftc-part2"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mcs/functions#def-inner-function"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/algebra-polynomials#def-odd-function"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-derivatives#thm-chain-rule"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-integration#def-accumulation-function"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-integration#def-antiderivative"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-integration#def-continuous-on-interval"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-integration#thm-ftc-part1"
-  ],
-  [
-   "mds/calculus-integration#thm-integral-odd-function",
-   "mds/calculus-integration#thm-ftc-part2"
   ],
   [
    "mds/calculus-integration#thm-integral-rules",
@@ -8819,116 +8779,12 @@
    "mds/linear-algebra-decompositions#def-eigenvector"
   ],
   [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-angles#cor-right-angle-orthogonal"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-angles#def-angle"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-definite-matrices#def-a-orthogonal"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-definite-matrices#thm-whitening-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-special-matrices#def-bilinear-form"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-a-orthogonal-right-angle",
-   "mds/linear-algebra-vectors#def-dot-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-norm"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-inner-products#def-induced-norm"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-inner-products#def-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-inner-products#def-norm"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-mahalanobis-metric",
-   "mds/linear-algebra-vectors#def-distance-metric"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-pd-transpose-product",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#cor-pd-transpose-product",
-   "mds/linear-algebra-definite-matrices#thm-definite-eigenvalues"
-  ],
-  [
    "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "mds/linear-algebra-definite-matrices#thm-gram-properties"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
-   "mds/linear-algebra-inner-products#def-orthogonal-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-a-orthogonal",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/linear-algebra-definite-matrices#def-elliptic-paraboloid",
@@ -8949,54 +8805,6 @@
   [
    "mds/linear-algebra-definite-matrices#def-ill-conditioned",
    "mds/linear-algebra-matrix-multiplication#def-linear-system"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "mds/linear-algebra-definite-matrices#def-matrix-condition-number",
@@ -9023,38 +8831,6 @@
    "mds/linear-algebra-subspaces#def-linearly-independent"
   ],
   [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product",
-   "mds/linear-algebra-inner-products#def-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product",
-   "mds/linear-algebra-special-matrices#def-symmetric-bilinear-form"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-norm",
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-norm",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-norm",
-   "mds/linear-algebra-inner-products#def-induced-norm"
-  ],
-  [
    "mds/linear-algebra-definite-matrices#def-positive-definite",
    "mds/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
@@ -9073,22 +8849,6 @@
   [
    "mds/linear-algebra-definite-matrices#def-well-conditioned",
    "mds/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#lem-mahalanobis-nonneg",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "mds/linear-algebra-definite-matrices#thm-condition-number-gram",
@@ -9119,60 +8879,12 @@
    "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-decompositions#def-eigendecomposition"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis-squared"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-eigen",
-   "mds/linear-algebra-matrix-multiplication#def-diagonal-entry"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
-   "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
-   "mds/linear-algebra-definite-matrices#def-mahalanobis"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-mahalanobis-symmetric",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
    "mds/linear-algebra-definite-matrices#thm-pd-inverse",
    "mds/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/linear-algebra-definite-matrices#thm-pd-inverse",
    "mds/linear-algebra-definite-matrices#thm-definite-eigenvalues"
-  ],
-  [
-   "mds/linear-algebra-definite-matrices#thm-whitening-inner-product",
-   "mds/linear-algebra-definite-matrices#def-matrix-induced-inner-product"
   ],
   [
    "mds/linear-algebra-determinants#cor-det-pd",
@@ -10029,6 +9741,234 @@
   [
    "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
    "mds/linear-algebra-linear-maps#def-linear-map"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-angles#cor-right-angle-orthogonal"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-angles#def-angle"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-mahalanobis#def-a-orthogonal"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-mahalanobis#thm-whitening-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-special-matrices#def-bilinear-form"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
+   "mds/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-inner-products#def-induced-norm"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-mahalanobis#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-norm"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-symmetric"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#cor-mahalanobis-metric",
+   "mds/linear-algebra-vectors#def-distance-metric"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-a-orthogonal",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-a-orthogonal",
+   "mds/linear-algebra-inner-products#def-orthogonal-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-a-orthogonal",
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-a-orthogonal",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/linear-algebra-mahalanobis#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/linear-algebra-mahalanobis#lem-mahalanobis-nonneg"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
+   "mds/linear-algebra-inner-products#def-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
+   "mds/linear-algebra-special-matrices#def-symmetric-bilinear-form"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-norm",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-norm",
+   "mds/linear-algebra-inner-products#def-induced-norm"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-norm",
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#lem-mahalanobis-nonneg",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "mds/linear-algebra-decompositions#def-eigendecomposition"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "mds/linear-algebra-mahalanobis#def-mahalanobis-squared"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-eigen",
+   "mds/linear-algebra-matrix-multiplication#def-diagonal-entry"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-symmetric",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-symmetric",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-symmetric",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-mahalanobis-symmetric",
+   "mds/linear-algebra-mahalanobis#def-mahalanobis"
+  ],
+  [
+   "mds/linear-algebra-mahalanobis#thm-whitening-inner-product",
+   "mds/linear-algebra-mahalanobis#def-matrix-induced-inner-product"
   ],
   [
    "mds/linear-algebra-matrices#def-matrix-column",
