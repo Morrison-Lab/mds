@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 01:55:29 (PST)
+Last modified: 2026-12-01 09:35:50 (PST)
 
 # Welcome
 
@@ -63,12 +63,12 @@ Each page’s content is in one or more fragments, which a host page can include
 | [Indicator Functions](indicator-functions.llms.md) | `mds/_indicator-functions.qmd` |
 | [Algebra](algebra.llms.md) | `mds/_algebra.qmd` |
 | [Measures](measures.llms.md) | `mds/_measures.qmd` |
-| [Calculus](calculus.llms.md) | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/_*fubini*.qmd` |
-| [Linear Algebra](linear-algebra.llms.md) | `mds/_subfiles/_sec_linear_algebra.qmd` |
-| [Vector Calculus](vector-calculus.llms.md) | `mds/_subfiles/_sec_vector_calc.qmd` |
-| [Optimization](optimization.llms.md) | `mds/_subfiles/_sec_optimization.qmd` |
+| [Calculus](calculus.llms.md) | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` |
+| [Linear Algebra](linear-algebra.llms.md) | `mds/_subfiles/linear-algebra/_sec_linear_algebra.qmd` |
+| [Vector Calculus](vector-calculus.llms.md) | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd` |
+| [Optimization](optimization.llms.md) | `mds/_subfiles/optimization/_sec_optimization.qmd` |
 
-`_notation.qmd`, `_indicator-functions.qmd`, `_algebra.qmd`, `_measures.qmd`, and `_subfiles/_sec_linear_algebra.qmd` include `latex-macros/macros.qmd` themselves; a host page that includes any of the other fragments must include `latex-macros/macros.qmd` first, as the pages of this site do.
+`_notation.qmd`, `_indicator-functions.qmd`, `_algebra.qmd`, `_measures.qmd`, and `_subfiles/linear-algebra/_sec_linear_algebra.qmd` include `latex-macros/macros.qmd` themselves; a host page that includes any of the other fragments must include `latex-macros/macros.qmd` first, as the pages of this site do.
 
 Quarto resolves `@id` cross-references only within one rendered page, so a host site that links to a result here uses an explicit link, `[text](notation.qmd#id)`.
 
