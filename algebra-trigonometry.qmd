@@ -14,7 +14,7 @@ format:
 
 []{#sec-cosine-sine}
 
-{{< include mds/_subfiles/_sec_algebra_trigonometry.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_trigonometry.qmd >}}
 
 # Further reading {.unnumbered}
 

@@ -14,4 +14,4 @@ format:
 
 # Solving linear systems and least squares {#sec-solving-linear-systems}
 
-{{< include mds/_subfiles/_sec_linear_algebra_least_squares.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_least_squares.qmd >}}

@@ -18,7 +18,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
 
 - `index.qmd`, the other top-level `*.qmd` files, and `appendix-*.qmd` --- Quarto source pages
   (there is no `chapters/` directory)
-- `_subfiles/` --- the units the pages include: some in topic folders (`_subfiles/linear-algebra/`, `_subfiles/measures/`, ...), the rest still at the top of `_subfiles/`
+- `_subfiles/` --- the units the pages include: each in a topic folder (`_subfiles/linear-algebra/`, `_subfiles/measures/`, `_subfiles/optimization/`, ...); none sits at the top of `_subfiles/` (mds#733)
 - `_*.qmd` at the top level (`_algebra.qmd`, `_measures.qmd`, ...) --- section bodies that a page includes
 - `mds` --- a symlink to `.`; the pages write their includes through it (`{{< include mds/_subfiles/... >}}`).
   `quarto inspect` resolves a nested include from the including file's folder, so on every page with nested includes it logs

@@ -14,4 +14,4 @@ format:
 
 # Generalized inverses and linear systems {#sec-generalized-inverse}
 
-{{< include mds/_subfiles/_sec_linear_algebra_generalized_inverses.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_generalized_inverses.qmd >}}

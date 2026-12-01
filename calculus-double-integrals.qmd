@@ -12,7 +12,7 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-{{< include mds/_subfiles/_sec_calculus_double_integrals.qmd >}}
+{{< include mds/_subfiles/calculus/_sec_calculus_double_integrals.qmd >}}
 
 # Further reading {.unnumbered}
 

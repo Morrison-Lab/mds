@@ -1,19 +1,19 @@
 {{< include latex-macros/macros.qmd >}}
 
-{{< include mds/_subfiles/_sec_algebra_basics.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_basics.qmd >}}
 
-{{< include mds/_subfiles/_sec_algebra_convexity.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_convexity.qmd >}}
 
-{{< include mds/_subfiles/_sec_algebra_sums.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_sums.qmd >}}
 
-{{< include mds/_subfiles/_sec_algebra_polynomials.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_polynomials.qmd >}}
 
-{{< include mds/_subfiles/_sec_algebra_exponentials.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_exponentials.qmd >}}
 
 # Cosine and sine {#sec-cosine-sine}
 
-{{< include mds/_subfiles/_sec_algebra_trigonometry.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_trigonometry.qmd >}}
 
 # Complex numbers {#sec-complex-numbers}
 
-{{< include mds/_subfiles/_sec_algebra_complex.qmd >}}
+{{< include mds/_subfiles/algebra/_sec_algebra_complex.qmd >}}

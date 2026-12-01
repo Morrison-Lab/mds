@@ -14,4 +14,4 @@ format:
 
 # Bases and dimension {#sec-bases-dimension}
 
-{{< include mds/_subfiles/_sec_linear_algebra_bases.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_bases.qmd >}}

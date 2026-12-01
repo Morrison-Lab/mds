@@ -14,4 +14,4 @@ format:
 
 # Rank-nullity and rank factorization {#sec-rank-nullity}
 
-{{< include mds/_subfiles/_sec_linear_algebra_rank_nullity.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_rank_nullity.qmd >}}

@@ -12,15 +12,15 @@ Calculus and a worked example from probability.
 
 ## Antiderivatives
 
-{{< include mds/_subfiles/_calc_antiderivatives.qmd >}}
+{{< include mds/_subfiles/antiderivatives/_calc_antiderivatives.qmd >}}
 
 ## Regularity Conditions
 
-{{< include mds/_subfiles/_calc_integrals_regularity.qmd >}}
+{{< include mds/_subfiles/integrals-regularity/_calc_integrals_regularity.qmd >}}
 
 ## Fundamental Theorem of Calculus
 
-{{< include mds/_subfiles/_calc_integrals_ftc.qmd >}}
+{{< include mds/_subfiles/integrals-ftc/_calc_integrals_ftc.qmd >}}
 
 ## Gamma function
 

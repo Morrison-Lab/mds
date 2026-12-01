@@ -14,4 +14,4 @@ format:
 
 # Sums and direct sums {#sec-direct-sums}
 
-{{< include mds/_subfiles/_sec_linear_algebra_direct_sums.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_direct_sums.qmd >}}

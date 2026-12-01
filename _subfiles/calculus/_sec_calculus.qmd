@@ -32,6 +32,6 @@
 
 {{< include mds/_subfiles/derivatives/_sec-taylor-compound.qmd >}}
 
-{{< include mds/_subfiles/_sec_calculus_integration.qmd >}}
+{{< include mds/_subfiles/calculus/_sec_calculus_integration.qmd >}}
 
-{{< include mds/_subfiles/_sec_calculus_double_integrals.qmd >}}
+{{< include mds/_subfiles/calculus/_sec_calculus_double_integrals.qmd >}}

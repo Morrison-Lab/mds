@@ -14,12 +14,12 @@ format:
 
 # Special Matrices {#sec-special-matrices}
 
-{{< include mds/_subfiles/_sec_linear_algebra_special_matrices.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_special_matrices.qmd >}}
 
 # Quadratic Forms {#sec-quadratic-forms}
 
-{{< include mds/_subfiles/_sec_linear_algebra_quadratic_forms.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_quadratic_forms.qmd >}}
 
 # Trace and Matrix Inner Product {#sec-trace}
 
-{{< include mds/_subfiles/_sec_linear_algebra_trace.qmd >}}
+{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_trace.qmd >}}
