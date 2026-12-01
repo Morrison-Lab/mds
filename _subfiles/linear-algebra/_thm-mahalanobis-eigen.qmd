@@ -1,7 +1,7 @@
 :::{#thm-mahalanobis-eigen}
 #### The squared Mahalanobis distance is a weighted sum of squared eigenvector coordinates
 
-Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite)
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite)
 with [eigendecomposition](linear-algebra-decompositions.qmd#def-eigendecomposition)
 $\matr{\covmat} = \matr{Q}\matr{\Eigvals}\tp{\matr{Q}}$,
 where $\matr{Q}$ has [columns](linear-algebra-matrices.qmd#def-matrix-column) $\vecf{q}_1, \ldots, \vecf{q}_p$

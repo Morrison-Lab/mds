@@ -1,7 +1,7 @@
 :::{#cor-mahalanobis-metric}
 #### The Mahalanobis distance is a metric
 
-Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite).
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite).
 The [Mahalanobis distance](#def-mahalanobis) $\mahal_{\matr{\covmat}}$
 is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $\reals^p$.
 That is, [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) vectors $\vx$, $\vy$ and $\vz$ in $\reals^p$:
@@ -20,7 +20,7 @@ $$ {#eq-mahalanobis-metric}
 
 ::: proof
 
-By @thm-pd-inverse, $\inv{\matr{\covmat}}$ is [positive definite](#def-positive-definite),
+By @thm-pd-inverse, $\inv{\matr{\covmat}}$ is [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite),
 so it has a [matrix-induced norm](#def-matrix-induced-norm) $\norm{\cdot}_{\inv{\matr{\covmat}}}$,
 which is a [norm](linear-algebra-inner-products.qmd#def-norm)
 because it is [induced](linear-algebra-inner-products.qmd#def-induced-norm) by an [inner product](linear-algebra-inner-products.qmd#def-inner-product).

@@ -110,6 +110,7 @@ website:
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd
+          - linear-algebra-mahalanobis.qmd
           - linear-algebra-projections.qmd
           - linear-algebra-generalized-inverses.qmd
           - linear-algebra-least-squares.qmd
@@ -207,6 +208,7 @@ website:
           - linear-algebra-decompositions.qmd
           - linear-algebra-determinants.qmd
           - linear-algebra-definite-matrices.qmd
+          - linear-algebra-mahalanobis.qmd
           - linear-algebra-projections.qmd
           - linear-algebra-generalized-inverses.qmd
           - linear-algebra-least-squares.qmd

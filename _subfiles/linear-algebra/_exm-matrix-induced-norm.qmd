@@ -1,7 +1,7 @@
 :::{#exm-matrix-induced-norm}
 #### A matrix-induced norm calculation
 
-Take the [positive definite matrix](#def-positive-definite)
+Take the [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite)
 $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$
 of @exm-matrix-induced-inner-product
 and the vector $\vx = (1, 2)$.

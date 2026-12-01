@@ -2,7 +2,7 @@
 #### A symmetric bilinear form needs a positive definite matrix to be an inner product
 
 @def-matrix-induced-inner-product uses the [symmetric bilinear form](linear-algebra-special-matrices.qmd#def-symmetric-bilinear-form) of $\matr{A}$ as an [inner product](linear-algebra-inner-products.qmd#def-inner-product)
-only when $\matr{A}$ is also [positive definite](#def-positive-definite).
+only when $\matr{A}$ is also [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite).
 A [symmetric matrix](linear-algebra-special-matrices.qmd#def-symmetric-matrix) $\matr{A}$ that is not positive definite
 has a nonzero vector $\vx$ with $\bformf{\matr{A}}{\vx}{\vx} \le 0$.
 If $\bformf{\matr{A}}{\vx}{\vx} < 0$, the form breaks [positivity](linear-algebra-inner-products.qmd#def-inner-product-positivity);

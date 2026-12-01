@@ -1,7 +1,7 @@
 :::{#def-mahalanobis}
 #### Mahalanobis distance
 
-Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](#def-positive-definite).
+Let $\matr{\covmat}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite).
 Let $\vx$ and $\vecf{\mean}$ be vectors in [real coordinate space](linear-algebra-vectors.qmd#def-real-coordinate-space) $\reals^p$.
 The **Mahalanobis distance** $\mahal_{\matr{\covmat}}(\vx, \vecf{\mean})$
 from $\vx$ to $\vecf{\mean}$ with respect to $\matr{\covmat}$
