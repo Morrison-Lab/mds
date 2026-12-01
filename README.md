@@ -23,10 +23,10 @@ or more fragments, which are what a host site includes:
 | [Indicator Functions](indicator-functions.qmd)           | `mds/_indicator-functions.qmd`                                                                                         |
 | [Algebra](algebra.qmd)                                   | `mds/_algebra.qmd`                                                                                                     |
 | [Measures](measures.qmd)                                 | `mds/_measures.qmd`                                                                                                    |
-| [Calculus](calculus.qmd)                                 | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` |
-| [Linear Algebra](linear-algebra.qmd)                     | `mds/_subfiles/linear-algebra/_sec_linear_algebra.qmd`                                                                                |
-| [Vector Calculus](vector-calculus.qmd)                   | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd`                                                                                   |
-| [Optimization](optimization.qmd)                         | `mds/_subfiles/optimization/_sec_optimization.qmd`                                                                                  |
+| [Calculus](calculus.qmd)                                 | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` | <!-- check-title-references: allow: the Page column header names the content type -->
+| [Linear Algebra](linear-algebra.qmd)                     | `mds/_subfiles/linear-algebra/_sec_linear_algebra.qmd`                                                                                | <!-- check-title-references: allow: the Page column header names the content type -->
+| [Vector Calculus](vector-calculus.qmd)                   | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd`                                                                                   | <!-- check-title-references: allow: the Page column header names the content type -->
+| [Optimization](optimization.qmd)                         | `mds/_subfiles/optimization/_sec_optimization.qmd`                                                                                  | <!-- check-title-references: allow: the Page column header names the content type -->
 
 The sets, functions, and expressions and algorithms fragments of the old
 Sets and Functions page moved to the
