@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-30 12:30:45 (PST)
+Last modified: 2026-11-30 16:50:58 (PST)
 
 # 1 Inner products
 
@@ -567,30 +567,85 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Norm (normed vector space, normed space))** A **norm** [\[7\]](#ref-wikipedia_norm_mathematics) on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$ is a function $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{} : V \to [0, \infty)$ that assigns to each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ a nonnegative real number $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$, and satisfies the following three axioms for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V$ and all scalars $c \in \mathbb{R}$:
+> **Definition 8 (Positivity, nonnegativity)** **Positivity** (**nonnegativity**) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \mathbb{R}$ on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$ is the property that $f$ assigns a nonnegative number to every vector: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$,
 >
-> 1.  **Positivity and definiteness**: $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \ge 0$, and $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = 0$ if and only if $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$;
-> 2.  **Absolute homogeneity**: $\mathopen{}\left\lVert c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}$;
-> 3.  **Subadditivity (triangle inequality)**: $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} + \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}$ [\[8\]](#ref-wikipedia_triangle_inequality).
+> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \ge 0
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 10 (A function without positivity)**  
+>
+> The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \mathbb{R}^2 \to \mathbb{R}$ defined by $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}x_1$, which returns the first entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, does not have [positivity](#def-norm-positivity): at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-1, 0)$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -1 < 0$.
+
+> **NOTE:**
+>
+> **Definition 9 (Definiteness, point-separating property)** **Definiteness** (the **point-separating property**) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \mathbb{R}$ on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$ is the property that $f$ assigns $0$ to the [zero vector](linear-algebra-vectors.llms.md#def-zero-vector) and to no other vector: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$,
+>
+> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0
+> \quad\text{if and only if}\quad
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 11 (A function with positivity but not definiteness)**  
+>
+> The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \mathbb{R}^2 \to \mathbb{R}$ defined by $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathopen{}\left|x_1\right|\mathclose{}$, the [absolute value](algebra-basics.llms.md#def-absolute-value) of the first entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, has [positivity](#def-norm-positivity) but not [definiteness](#def-norm-definiteness): the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 1)$ is not the [zero vector](linear-algebra-vectors.llms.md#def-zero-vector), but $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left|0\right|\mathclose{} = 0$.
+
+> **NOTE:**
+>
+> **Definition 10 (Absolute homogeneity)** **Absolute homogeneity** of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \mathbb{R}$ on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$ is the property that [multiplying a vector by a scalar](linear-algebra-matrices.llms.md#def-scalar-mult) $c$ multiplies the value of $f$ at that vector by the [absolute value](algebra-basics.llms.md#def-absolute-value) of $c$: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ and all [scalars](linear-algebra-vectors.llms.md#def-scalar) $c \in \mathbb{R}$,
+>
+> $$f(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left|c\right|\mathclose{}\, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Example 12 (A function without absolute homogeneity)**  
+>
+> The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \mathbb{R}^2 \to \mathbb{R}$ defined by $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}}^2$, the [square](algebra-basics.llms.md#def-square) of the [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm), does not have [absolute homogeneity](#def-norm-absolute-homogeneity): at $c = 2$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$, $f(2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left\lVert(2, 0)\right\rVert\mathclose{}}^2 = 4$, but $\mathopen{}\left|2\right|\mathclose{}\, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \cdot 1 = 2$.
+
+> **NOTE:**
+>
+> **Definition 11 (Subadditivity, triangle inequality)** **Subadditivity** (the **triangle inequality**) [\[7\]](#ref-wikipedia_triangle_inequality) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : V \to \mathbb{R}$ on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$ is the property that the value of $f$ at the [sum](linear-algebra-vectors.llms.md#def-vector-addition) of two vectors is at most the sum of the values of $f$ at each vector: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in V$,
+>
+> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
+> \tag{5}$$
+
+> **NOTE:**
+>
+> **Example 13 (A function without subadditivity)**  
+>
+> The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : \mathbb{R}^2 \to \mathbb{R}$ defined by $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}}^2$, the [square](algebra-basics.llms.md#def-square) of the [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm), does not have [subadditivity](#def-norm-subadditivity): at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$, $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = {\mathopen{}\left\lVert(2, 0)\right\rVert\mathclose{}}^2 = 4$, but $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 1 + 1 = 2$.
+
+> **NOTE:**
+>
+> **Definition 12 (Norm (normed vector space, normed space))** A **norm** [\[8\]](#ref-wikipedia_norm_mathematics) on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$ is a function $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{} : V \to \mathbb{R}$ that has the following four properties:
+>
+> - [positivity](#def-norm-positivity);
+> - [definiteness](#def-norm-definiteness);
+> - [absolute homogeneity](#def-norm-absolute-homogeneity);
+> - [subadditivity](#def-norm-subadditivity).
 >
 > A vector space equipped with a norm is called a **normed vector space** (or **normed space**).
 
 > **NOTE:**
 >
-> **Example 10 (Euclidean space as a normed vector space)** The Euclidean space $\mathbb{R}^p$ equipped with the Euclidean norm ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)) is a normed vector space:
+> **Example 14 (Euclidean space as a normed vector space)** The Euclidean space $\mathbb{R}^p$ equipped with the Euclidean norm ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)) is a normed vector space:
 >
 > - Positivity and absolute homogeneity hold by [Theorem 1](#thm-norm-properties).
 > - The triangle inequality holds by [Theorem 4](#thm-triangle-inequality).
 
 > **NOTE:**
 >
-> **Definition 9 (Induced norm (norm induced by an inner product))** In an [inner product space](#def-inner-product-space) $(V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})$, the **induced norm** (or **norm induced by** ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$) is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that assigns to each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ the [square root](algebra-basics.llms.md#def-square-root) of the [inner product](#def-inner-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with itself:
+> **Definition 13 (Induced norm (norm induced by an inner product))** In an [inner product space](#def-inner-product-space) $(V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})$, the **induced norm** (or **norm induced by** ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$) is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that assigns to each vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in V$ the [square root](algebra-basics.llms.md#def-square-root) of the [inner product](#def-inner-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with itself:
 >
-> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \stackrel{\text{def}}{=}\sqrt{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}} \tag{2}$$
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \stackrel{\text{def}}{=}\sqrt{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rangle\mathclose{}}} \tag{6}$$
 
 > **NOTE:**
 >
-> **Example 11 (The norm induced by the dot product)** In $\mathbb{R}^p$ [equipped with](#def-inner-product-space) the [dot product](linear-algebra-vectors.llms.md#def-dot-product) ([Example 2](#exm-inner-product-space)), [Equation 2](#eq-induced-norm) gives $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \sqrt{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$. By [Theorem 5 in Vectors](linear-algebra-vectors.llms.md#thm-norm-dot-product), this [induced norm](#def-induced-norm) is the same as the [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm). For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)$:
+> **Example 15 (The norm induced by the dot product)** In $\mathbb{R}^p$ [equipped with](#def-inner-product-space) the [dot product](linear-algebra-vectors.llms.md#def-dot-product) ([Example 2](#exm-inner-product-space)), [Equation 6](#eq-induced-norm) gives $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = \sqrt{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$. By [Theorem 5 in Vectors](linear-algebra-vectors.llms.md#thm-norm-dot-product), this [induced norm](#def-induced-norm) is the same as the [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm). For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)$:
 >
 > $$\begin{aligned}
 > \sqrt{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
@@ -605,11 +660,11 @@ Last modified: 2026-11-30 12:30:45 (PST)
 >
 > which is the [length](linear-algebra-vectors.llms.md#def-euclidean-norm) that [Example 18 in Vectors](linear-algebra-vectors.llms.md#exm-euclidean-norm) found.
 >
-> Every [inner product space](#def-inner-product-space) $(V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})$ has an induced norm, which satisfies all three axioms of a [norm](#def-norm).
+> Every [inner product space](#def-inner-product-space) $(V, {\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}})$ has an induced norm, which has all four properties of a [norm](#def-norm).
 
 > **NOTE:**
 >
-> **Definition 10 (Vector** $p$-norm ($\ell_p$ norm, $\ell_1$ norm, taxicab norm, Manhattan norm, $\ell_2$ norm, infinity norm)) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$ and any real number $k \ge 1$, the **vector** $p$-norm [\[9\]](#ref-wikipedia_lp_space) (or $\ell_p$ norm, traditionally named with parameter $p$ but denoted here with exponent $k$ to avoid clashing with the ambient vector dimension $p$) is:
+> **Definition 14 (Vector** $p$-norm ($\ell_p$ norm, $\ell_1$ norm, taxicab norm, Manhattan norm, $\ell_2$ norm, infinity norm)) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$ and any real number $k \ge 1$, the **vector** $p$-norm [\[9\]](#ref-wikipedia_lp_space) (or $\ell_p$ norm, traditionally named with parameter $p$ but denoted here with exponent $k$ to avoid clashing with the ambient vector dimension $p$) is:
 >
 > $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k \stackrel{\text{def}}{=}\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k\right)\mathclose{}^{1/k}.$$
 >
@@ -617,7 +672,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Calculating** $\ell_1$, $\ell_2$, and $\ell_\infty$ norms) For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4) \in \mathbb{R}^2$:
+> **Example 16 (Calculating** $\ell_1$, $\ell_2$, and $\ell_\infty$ norms) For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4) \in \mathbb{R}^2$:
 >
 > - $\ell_1$ norm:
 >
@@ -659,7 +714,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Infinity norm (**$\ell_\infty$ norm, maximum norm, Chebyshev norm)) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$, the **infinity norm** [\[10\]](#ref-wikipedia_uniform_norm) (also the $\ell_\infty$ norm, **maximum norm**, or **Chebyshev norm**) is defined separately from the $p$-norms ([Definition 10](#def-vector-p-norm)) by
+> **Definition 15 (Infinity norm (**$\ell_\infty$ norm, maximum norm, Chebyshev norm)) For a vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_p) \in \mathbb{R}^p$, the **infinity norm** [\[10\]](#ref-wikipedia_uniform_norm) (also the $\ell_\infty$ norm, **maximum norm**, or **Chebyshev norm**) is defined separately from the $p$-norms ([Definition 14](#def-vector-p-norm)) by
 >
 > $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty \stackrel{\text{def}}{=}\max_{1 \le i \le p} \mathopen{}\left|x_i\right|\mathclose{}.$$
 
@@ -669,11 +724,11 @@ Last modified: 2026-11-30 12:30:45 (PST)
 >
 > 1.  $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$, and $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_2 = \sqrt{\sum_{i=1}^px_i^2}$, which is the Euclidean norm ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)).
 > 2.  $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty = \lim_{k \to \infty} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$.
-> 3.  For every real number $k \ge 1$, and for $k = \infty$, $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_k$ is a norm on $\mathbb{R}^p$ ([Definition 8](#def-norm)).
+> 3.  For every real number $k \ge 1$, and for $k = \infty$, $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_k$ is a norm on $\mathbb{R}^p$ ([Definition 12](#def-norm)).
 
 > **NOTE:**
 >
-> *Proof*. **Part 1.** Setting $k = 1$ in [Definition 10](#def-vector-p-norm) gives $\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}\right)\mathclose{}^{1/1} = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$. Setting $k = 2$ gives $\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^2\right)\mathclose{}^{1/2}$, and $\mathopen{}\left|x_i\right|\mathclose{}^2 = x_i^2$ for every real number $x_i$.
+> *Proof*. **Part 1.** Setting $k = 1$ in [Definition 14](#def-vector-p-norm) gives $\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}\right)\mathclose{}^{1/1} = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$. Setting $k = 2$ gives $\mathopen{}\left(\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^2\right)\mathclose{}^{1/2}$, and $\mathopen{}\left|x_i\right|\mathclose{}^2 = x_i^2$ for every real number $x_i$.
 >
 > **Part 2.** If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, every $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ is $0$, and so is $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_\infty$. Otherwise, let $M \stackrel{\text{def}}{=}\max_i \mathopen{}\left|x_i\right|\mathclose{} > 0$, and pick $j$ with $\mathopen{}\left|x_j\right|\mathclose{} = M$. Every term of $\sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}^k$ is at most $M^k$, and the $j$th term equals $M^k$, so
 >
@@ -739,7 +794,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The** $\ell_k$ norm approaches the maximum norm as $k$ grows) Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)$ in $\mathbb{R}^2$. The code computes $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ for several values of $k$, including $k = \infty$ as the maximum, and checks the triangle inequality for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ at each of them.
+> **Example 17 (The** $\ell_k$ norm approaches the maximum norm as $k$ grows) Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, -4)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (-1, 5)$ in $\mathbb{R}^2$. The code computes $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_k$ for several values of $k$, including $k = \infty$ as the maximum, and checks the triangle inequality for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ at each of them.
 >
 > ``` downlit
 > lk_norm <- function(x, k) {
@@ -764,7 +819,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > **Theorem 6 (The distance induced by a norm is a metric)** Let $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}$ be a [norm](#def-norm) on a [real vector space](linear-algebra-subspaces.llms.md#def-vector-space) $V$. The function $d : V \times V \to \mathbb{R}$ given by
 >
 > $$d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}
-> \tag{3}$$
+> \tag{7}$$
 >
 > is a [metric](linear-algebra-vectors.llms.md#def-distance-metric) on $V$.
 
@@ -779,7 +834,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert(-1)(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right\rVert\mathclose{}
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (-1)(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \text{)}
@@ -788,16 +843,16 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > && \text{(absolute homogeneity)}
 > \\
 > &= d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-> && \text{(} \mathopen{}\left|-1\right|\mathclose{} = 1 \text{, and }\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(} \mathopen{}\left|-1\right|\mathclose{} = 1 \text{, and }\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{8}$$
 >
 > [Subadditivity](#def-norm) gives [Equation 8 in Vectors](linear-algebra-vectors.llms.md#eq-metric-triangle):
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
 > &= \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \\
 > &= \mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\right\rVert\mathclose{}
 > && \text{(add and subtract } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
@@ -806,27 +861,27 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > && \text{(subadditivity)}
 > \\
 > &= d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}).
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
-> **Example 14 (The distance induced by the** $\ell_{1}$ norm) The $\ell_{1}$ norm $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$ is a [norm](#def-norm) on $\mathbb{R}^p$, by part 3 of [Theorem 5](#thm-vector-p-norm). So by [Theorem 6](#thm-norm-metric), $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_1$ is a [metric](linear-algebra-vectors.llms.md#def-distance-metric) on $\mathbb{R}^p$. It adds the [absolute differences](algebra-basics.llms.md#def-absolute-value) of the [coordinates](linear-algebra-bases.llms.md#def-coordinates), as a taxi does when it can drive only along a street grid.
+> **Example 18 (The distance induced by the** $\ell_{1}$ norm) The $\ell_{1}$ norm $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1 = \sum_{i=1}^p\mathopen{}\left|x_i\right|\mathclose{}$ is a [norm](#def-norm) on $\mathbb{R}^p$, by part 3 of [Theorem 5](#thm-vector-p-norm). So by [Theorem 6](#thm-norm-metric), $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_1$ is a [metric](linear-algebra-vectors.llms.md#def-distance-metric) on $\mathbb{R}^p$. It adds the [absolute differences](algebra-basics.llms.md#def-absolute-value) of the [coordinates](linear-algebra-bases.llms.md#def-coordinates), as a taxi does when it can drive only along a street grid.
 >
 > Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)$ in $\mathbb{R}^2$. Then
 >
 > $$\begin{aligned}
 > d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &= \mathopen{}\left|0 - 1\right|\mathclose{} + \mathopen{}\left|0 - 0\right|\mathclose{} = 1,
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \\
 > d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left|1 - 1\right|\mathclose{} + \mathopen{}\left|0 - 1\right|\mathclose{} = 1,
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \\
 > d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left|0 - 1\right|\mathclose{} + \mathopen{}\left|0 - 1\right|\mathclose{} = 2.
-> && \text{(}\href{#eq-norm-metric}{\text{Equation~3}}\text{)}
+> && \text{(}\href{#eq-norm-metric}{\text{Equation~7}}\text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{10}$$
 >
 > Here $d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$, so [Equation 8 in Vectors](linear-algebra-vectors.llms.md#eq-metric-triangle) holds with equality: going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is no longer than going straight. The [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is $\sqrt{2}$ instead. [Figure 1](#fig-norm-metric-l1) draws the three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) and the two distances from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
 >
@@ -879,9 +934,9 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance.](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png)](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png "Figure 1: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 14.")
+> > [![Three points on equal axes: x at (0, 0), y at (1, 0) and z at (1, 1). A dashed path runs from x right to y and then up to z, each leg labeled 1; its total length 2 is the l1 distance from x to z. A solid diagonal from x straight to z is labeled square root of 2, about 1.41, the Euclidean distance.](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png)](linear-algebra-inner-products_files/figure-html/norm-metric-l1-plot-1.png "Figure 1: The \ell_{1} distance from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} (dashed path, total length 2) and the Euclidean distance (solid diagonal, length \sqrt{2}), for the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 18.")
 > >
-> > Figure 1: The $\ell_{1}$ distance from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ (dashed path, total [length](linear-algebra-vectors.llms.md#def-euclidean-norm) $2$) and the [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) (solid diagonal, length $\sqrt{2}$), for the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 14](#exm-norm-metric-l1).
+> > Figure 1: The $\ell_{1}$ distance from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ (dashed path, total [length](linear-algebra-vectors.llms.md#def-euclidean-norm) $2$) and the [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) (solid diagonal, length $\sqrt{2}$), for the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 18](#exm-norm-metric-l1).
 
 > **NOTE:**
 >
@@ -894,15 +949,15 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > \\
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) \le d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}).
 > \end{gathered}
-> \tag{7}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
-> *Proof*. The [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm) is a [norm](#def-norm) on $\mathbb{R}^p$, by [Example 10](#exm-norm-euclidean). The [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) is the distance that this norm induces, by [Equation 10 in Vectors](linear-algebra-vectors.llms.md#eq-euclidean-distance). So [Theorem 6](#thm-norm-metric) applies.
+> *Proof*. The [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm) is a [norm](#def-norm) on $\mathbb{R}^p$, by [Example 14](#exm-norm-euclidean). The [Euclidean distance](linear-algebra-vectors.llms.md#def-euclidean-distance) is the distance that this norm induces, by [Equation 10 in Vectors](linear-algebra-vectors.llms.md#eq-euclidean-distance). So [Theorem 6](#thm-norm-metric) applies.
 
 > **NOTE:**
 >
-> **Example 15 (Checking the metric conditions at three points)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)$ in $\mathbb{R}^2$. The [Euclidean distances](linear-algebra-vectors.llms.md#def-euclidean-distance) between them are
+> **Example 19 (Checking the metric conditions at three points)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= (1, 1)$ in $\mathbb{R}^2$. The [Euclidean distances](linear-algebra-vectors.llms.md#def-euclidean-distance) between them are
 >
 > $$\begin{aligned}
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &= \mathopen{}\left\lVert(-1, 0)\right\rVert\mathclose{} = 1,
@@ -914,7 +969,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) &= \mathopen{}\left\lVert(-1, -1)\right\rVert\mathclose{} = \sqrt{2}.
 > && \text{(}\href{linear-algebra-vectors.html#eq-euclidean-distance}{\text{Equation~10 in Vectors}}\text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{12}$$
 >
 > Swapping the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) changes the sign of each difference and not its [norm](linear-algebra-vectors.llms.md#def-euclidean-norm), so $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1$, as [Corollary 1](#cor-euclidean-distance-metric) says. The [triangle inequality](#thm-triangle-inequality) holds strictly: $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \sqrt{2} \approx 1.41$, which is less than $d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) + d(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = 2$. Going from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is longer than going straight. [Figure 2](#fig-euclidean-distance-metric) draws the three points and the [lengths](linear-algebra-vectors.llms.md#def-euclidean-norm) of the three sides between them.
 >
@@ -959,19 +1014,19 @@ Last modified: 2026-11-30 12:30:45 (PST)
 > >   ggplot2::coord_fixed(clip = "off")
 > > ```
 > >
-> > [![A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together.](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png)](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png "Figure 2: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 15. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together.")
+> > [![A right triangle on equal axes with corners x at (0, 0), y at (1, 0) and z at (1, 1). The side from x to y and the side from y to z are labeled 1. The diagonal side from x to z is labeled square root of 2, about 1.41, which is shorter than the two other sides together.](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png)](linear-algebra-inner-products_files/figure-html/euclidean-distance-metric-plot-1.png "Figure 2: The Euclidean distances between the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} of Example 19. The straight side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} is shorter than the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} and the side from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} together.")
 > >
-> > Figure 2: The [Euclidean distances](linear-algebra-vectors.llms.md#def-euclidean-distance) between the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 15](#exm-euclidean-distance-metric). The straight side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is shorter than the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ together.
+> > Figure 2: The [Euclidean distances](linear-algebra-vectors.llms.md#def-euclidean-distance) between the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of [Example 19](#exm-euclidean-distance-metric). The straight side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is shorter than the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and the side from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ together.
 
 > **NOTE:**
 >
-> **Definition 12 (Cosine similarity)** The **cosine similarity** [\[11\]](#ref-wikipedia_cosine_similarity) between two nonzero vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ is their dot product divided by the product of their lengths:
+> **Definition 16 (Cosine similarity)** The **cosine similarity** [\[11\]](#ref-wikipedia_cosine_similarity) between two nonzero vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ is their dot product divided by the product of their lengths:
 >
 > $$\operatorname{cossim}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}}.$$
 
 > **NOTE:**
 >
-> **Example 16 (Cosine similarity of parallel, orthogonal, and arbitrary vectors)** For vectors in $\mathbb{R}^2$:
+> **Example 20 (Cosine similarity of parallel, orthogonal, and arbitrary vectors)** For vectors in $\mathbb{R}^2$:
 >
 > - Parallel vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (2, 4)$:
 >
@@ -1000,7 +1055,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Angle between two vectors)** The **angle** between two nonzero vectors, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$, is
+> **Definition 17 (Angle between two vectors)** The **angle** between two nonzero vectors, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$, is
 >
 > $$\theta\stackrel{\text{def}}{=}\arccos\mathopen{}\left(\operatorname{cossim}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right)\mathclose{}.$$
 >
@@ -1012,7 +1067,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Corollary 2 (A right angle means orthogonal)** For nonzero vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$ with angle $\theta$ ([Definition 13](#def-angle)),
+> **Corollary 2 (A right angle means orthogonal)** For nonzero vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p$ with angle $\theta$ ([Definition 17](#def-angle)),
 >
 > $$\theta= \frac{\pi}{2}
 > \quad\Longleftrightarrow\quad
@@ -1022,11 +1077,11 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Since $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} > 0$ ([Theorem 1](#thm-norm-properties)), $\operatorname{cossim}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = 0$ ([Definition 12](#def-cosine-similarity)), so $\cos\theta= 0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = 0$ ([Remark 4](#rem-angle-well-defined)). On $[0, \pi]$, $\cos$ vanishes only at $\pi/2$.
+> *Proof*. Since $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{} > 0$ ([Theorem 1](#thm-norm-properties)), $\operatorname{cossim}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = 0$ ([Definition 16](#def-cosine-similarity)), so $\cos\theta= 0$ exactly when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = 0$ ([Remark 4](#rem-angle-well-defined)). On $[0, \pi]$, $\cos$ vanishes only at $\pi/2$.
 
 > **NOTE:**
 >
-> **Example 17 (Some angles in the plane)**  
+> **Example 21 (Some angles in the plane)**  
 >
 > - $(1, 0)$ and $(1, 1)$: $\cos\theta= \frac{1}{1 \cdot\sqrt{2}}$, so $\theta= \pi/4$.
 >
@@ -1052,7 +1107,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (The zero vector is orthogonal to every vector but has no angle). Every entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is $0$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0$ for every vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of the same length. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every vector, itself included. But [Definition 13](#def-angle) needs both vectors to be nonzero, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ has no [angle](#def-angle) with any vector, as the last case of [Example 17](#exm-angle) shows. So [Corollary 2](#cor-right-angle-orthogonal) needs its hypothesis that the vectors are nonzero: orthogonality alone does not give a right angle.
+> *Remark 5* (The zero vector is orthogonal to every vector but has no angle). Every entry of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is $0$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= 0$ for every vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of the same length. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every vector, itself included. But [Definition 17](#def-angle) needs both vectors to be nonzero, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ has no [angle](#def-angle) with any vector, as the last case of [Example 21](#exm-angle) shows. So [Corollary 2](#cor-right-angle-orthogonal) needs its hypothesis that the vectors are nonzero: orthogonality alone does not give a right angle.
 
 > **NOTE:**
 >
@@ -1072,13 +1127,13 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (The sign of the inner product in the plane)**  
+> **Example 22 (The sign of the inner product in the plane)**  
 >
 > - $(1, 0)$ and $(1, 1)$ have [inner product](#def-inner-product) $1 > 0$ and [angle](#def-angle) $\pi/4 < \pi/2$.
 > - $(1, 2)$ and $(-2, 1)$ have inner product $-2 + 2 = 0$ and angle $\pi/2$.
 > - $(1, 0)$ and $(-3, 0)$ have inner product $-3 < 0$ and angle $\pi > \pi/2$.
 >
-> These are the pairs of [Example 17](#exm-angle).
+> These are the pairs of [Example 21](#exm-angle).
 
 > **NOTE:**
 >
@@ -1086,7 +1141,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Cosine similarity in an inner product space)** In a general real inner product space ([Definition 6](#def-inner-product-space)) with inner product ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ and [induced norm](#def-induced-norm) $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}$, the **cosine similarity** is
+> **Definition 18 (Cosine similarity in an inner product space)** In a general real inner product space ([Definition 6](#def-inner-product-space)) with inner product ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ and [induced norm](#def-induced-norm) $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}$, the **cosine similarity** is
 >
 > $$\operatorname{cossim}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\frac{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}}.$$
 
@@ -1098,13 +1153,13 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Both norms in the denominator of [Definition 14](#def-cosine-similarity-inner-product-space) equal $1$, so
+> *Proof*. Both norms in the denominator of [Definition 18](#def-cosine-similarity-inner-product-space) equal $1$, so
 >
 > $$\operatorname{cossim}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \frac{{\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}}{1 \cdot 1} = {\mathopen{}\left\langle \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rangle\mathclose{}}.$$
 
 > **NOTE:**
 >
-> **Theorem 8 (Pearson correlation is the cosine similarity of the centered vectors)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$ be two vectors that are not constant, with means $\bar{x} = \frac{1}{n}\sum_{i=1}^nx_i$ and $\bar{y} = \frac{1}{n}\sum_{i=1}^ny_i$. Write ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \bar{x}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \bar{y}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ for the **centered** vectors, whose means are zero. Then the [Pearson correlation coefficient](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r$ of the $n$ pairs $(x_i, y_i)$ is the cosine similarity ([Definition 12](#def-cosine-similarity)) of the centered vectors:
+> **Theorem 8 (Pearson correlation is the cosine similarity of the centered vectors)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$ be two vectors that are not constant, with means $\bar{x} = \frac{1}{n}\sum_{i=1}^nx_i$ and $\bar{y} = \frac{1}{n}\sum_{i=1}^ny_i$. Write ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \bar{x}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \bar{y}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$ for the **centered** vectors, whose means are zero. Then the [Pearson correlation coefficient](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r$ of the $n$ pairs $(x_i, y_i)$ is the cosine similarity ([Definition 16](#def-cosine-similarity)) of the centered vectors:
 >
 > $$r = \operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}}).$$
 
@@ -1122,7 +1177,7 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (Centering changes the cosine similarity)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 3, 2)$. Their means are $\bar{x} = \bar{y} = 2$, so ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} = (-1, 0, 1)$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} = (-1, 1, 0)$. Then
+> **Example 23 (Centering changes the cosine similarity)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 3, 2)$. Their means are $\bar{x} = \bar{y} = 2$, so ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} = (-1, 0, 1)$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} = (-1, 1, 0)$. Then
 >
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} &= 1 + 0 + 0 = 1, \\
@@ -1141,11 +1196,11 @@ Last modified: 2026-11-30 12:30:45 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 8](#thm-pearson-cosine-centered), $r = \operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}})$. By [Definition 13](#def-angle), $\theta= \arccos\mathopen{}\left(\operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}})\right)\mathclose{}$, so $\cos\theta= \operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}})$ ([Remark 4](#rem-angle-well-defined)).
+> *Proof*. By [Theorem 8](#thm-pearson-cosine-centered), $r = \operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}})$. By [Definition 17](#def-angle), $\theta= \arccos\mathopen{}\left(\operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}})\right)\mathclose{}$, so $\cos\theta= \operatorname{cossim}({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}})$ ([Remark 4](#rem-angle-well-defined)).
 
 > **NOTE:**
 >
-> **Example 20 (A correlation of one half is an angle of sixty degrees)** In [Example 19](#exm-pearson-cosine-centered), the correlation is $r = 1/2$, for the data vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2, 3)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 3, 2)$. By [Corollary 4](#cor-pearson-angle), the [angle](#def-angle) $\theta$ between the centered vectors ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} = (-1, 0, 1)$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} = (-1, 1, 0)$ satisfies
+> **Example 24 (A correlation of one half is an angle of sixty degrees)** In [Example 23](#exm-pearson-cosine-centered), the correlation is $r = 1/2$, for the data vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2, 3)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 3, 2)$. By [Corollary 4](#cor-pearson-angle), the [angle](#def-angle) $\theta$ between the centered vectors ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{c}} = (-1, 0, 1)$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\mathrm{c}} = (-1, 1, 0)$ satisfies
 >
 > $$\cos\theta= \frac{1}{2},$$
 >
@@ -1160,13 +1215,17 @@ Last modified: 2026-11-30 12:30:45 (PST)
 - [Definition 5 (Inner product)](#def-inner-product)
 - [Definition 6 (Inner product space)](#def-inner-product-space)
 - [Definition 7 (Orthogonality in an inner product space)](#def-orthogonal-inner-product)
-- [Definition 8 (Norm (normed vector space, normed space))](#def-norm)
-- [Definition 9 (Induced norm (norm induced by an inner product))](#def-induced-norm)
-- [Definition 10 (Vector](#def-vector-p-norm) $p$-norm ($\ell_p$ norm, $\ell_1$ norm, taxicab norm, Manhattan norm, $\ell_2$ norm, infinity norm))
-- [Definition 11 (Infinity norm (](#def-infinity-norm)$\ell_\infty$ norm, maximum norm, Chebyshev norm))
-- [Definition 12 (Cosine similarity)](#def-cosine-similarity)
-- [Definition 13 (Angle between two vectors)](#def-angle)
-- [Definition 14 (Cosine similarity in an inner product space)](#def-cosine-similarity-inner-product-space)
+- [Definition 8 (Positivity, nonnegativity)](#def-norm-positivity)
+- [Definition 9 (Definiteness, point-separating property)](#def-norm-definiteness)
+- [Definition 10 (Absolute homogeneity)](#def-norm-absolute-homogeneity)
+- [Definition 11 (Subadditivity, triangle inequality)](#def-norm-subadditivity)
+- [Definition 12 (Norm (normed vector space, normed space))](#def-norm)
+- [Definition 13 (Induced norm (norm induced by an inner product))](#def-induced-norm)
+- [Definition 14 (Vector](#def-vector-p-norm) $p$-norm ($\ell_p$ norm, $\ell_1$ norm, taxicab norm, Manhattan norm, $\ell_2$ norm, infinity norm))
+- [Definition 15 (Infinity norm (](#def-infinity-norm)$\ell_\infty$ norm, maximum norm, Chebyshev norm))
+- [Definition 16 (Cosine similarity)](#def-cosine-similarity)
+- [Definition 17 (Angle between two vectors)](#def-angle)
+- [Definition 18 (Cosine similarity in an inner product space)](#def-cosine-similarity-inner-product-space)
 
 Back to top
 
@@ -1198,11 +1257,11 @@ Wikipedia contributors, “Cauchy–schwarz inequality — Wikipedia, the free e
 
 \[7\]
 
-Wikipedia contributors, “Norm (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Norm_(mathematics)>
+Wikipedia contributors, “Triangle inequality — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Triangle_inequality>
 
 \[8\]
 
-Wikipedia contributors, “Triangle inequality — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Triangle_inequality>
+Wikipedia contributors, “Norm (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Norm_(mathematics)>
 
 \[9\]
 

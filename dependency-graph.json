@@ -3843,6 +3843,42 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "site": "mds",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm-absolute-homogeneity",
+   "kind": "def",
+   "title": "Absolute homogeneity",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-inner-products#def-norm-definiteness",
+   "site": "mds",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm-definiteness",
+   "kind": "def",
+   "title": "Definiteness, point-separating property",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-inner-products#def-norm-positivity",
+   "site": "mds",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm-positivity",
+   "kind": "def",
+   "title": "Positivity, nonnegativity",
+   "external": false
+  },
+  {
+   "id": "mds/linear-algebra-inner-products#def-norm-subadditivity",
+   "site": "mds",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm-subadditivity",
+   "kind": "def",
+   "title": "Subadditivity, triangle inequality",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-inner-products#def-orthogonal-inner-product",
    "site": "mds",
    "page": "linear-algebra-inner-products",
@@ -9552,7 +9588,91 @@
   ],
   [
    "mds/linear-algebra-inner-products#def-norm",
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm",
+   "mds/linear-algebra-inner-products#def-norm-definiteness"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm",
+   "mds/linear-algebra-inner-products#def-norm-positivity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm",
+   "mds/linear-algebra-inner-products#def-norm-subadditivity"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm",
    "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-absolute-homogeneity",
+   "mds/linear-algebra-vectors#def-scalar"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-definiteness",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-definiteness",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-definiteness",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-definiteness",
+   "mds/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-positivity",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-positivity",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-positivity",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-subadditivity",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-subadditivity",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-subadditivity",
+   "mds/linear-algebra-subspaces#def-vector-space"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-norm-subadditivity",
+   "mds/linear-algebra-vectors#def-vector-addition"
   ],
   [
    "mds/linear-algebra-inner-products#def-orthogonal-inner-product",
