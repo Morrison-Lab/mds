@@ -13,7 +13,7 @@ f(w) &= (w - 1) + \abs{w - 2} + (4 - w) \\
 $$ {#eq-sum-abs-near-2}
 
 The term $\abs{w - 2}$ has a corner at $2$ with [slope](algebra-polynomials.qmd#def-slope) $1$ to the right and $-1$ to the left,
-as $\abs{w}$ has at $0$ (@exm-one-sided-derivative),
+[as $\abs{w}$ has at $0$](calculus-derivatives.qmd#exm-one-sided-derivative),
 so the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of $f$ at $2$ are
 
 $$

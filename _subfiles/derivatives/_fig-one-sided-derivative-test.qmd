@@ -32,7 +32,10 @@ osd_n <- length(osd_w)
 osd_fn <- rep(osd_labels, each = osd_n)
 osd_fn <- factor(osd_fn, levels = osd_labels)
 osd_w_rep <- rep(osd_w, 3)
-osd_curves <- tibble::tibble(w = osd_w_rep, value = osd_values, fn = osd_fn)
+osd_curves <- tibble::tibble(
+  w = osd_w_rep, value = osd_values, fn = osd_fn
+) |>
+  labelled::set_variable_labels(value = "function value")
 # one-sided slopes at 0: left-hand derivative, then right-hand derivative
 osd_slope_left <- c(-3, -3 / 2, 0)
 osd_slope_right <- c(-1, 1 / 2, 1)
@@ -52,16 +55,16 @@ osd_half_lines <- dplyr::bind_rows(
   osd_end_left, osd_corner_left, osd_corner_right, osd_end_right
 )
 osd_half_lines$fn <- factor(osd_half_lines$fn, levels = osd_labels)
-osd_aes <- ggplot2::aes(w, value)
 osd_half_aes <- ggplot2::aes(group = side)
-ggplot2::ggplot(osd_curves, osd_aes) +
+osd_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = w, y = value) +
   ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
   ggplot2::geom_line(
     data = osd_half_lines, mapping = osd_half_aes,
     colour = "#D55E00", linetype = "dashed"
   ) +
-  ggplot2::facet_wrap(ggplot2::vars(fn)) +
-  ggplot2::labs(x = "w", y = "function value")
+  ggplot2::facet_wrap(ggplot2::vars(fn))
 ```
 
 ### Python
@@ -111,8 +114,13 @@ The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) 
 each with a corner at $0$.
 The dashed half-lines leave the corner with the [slopes](algebra-polynomials.qmd#def-slope) of the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative).
 
-- **Left panel:** the right half-line falls, so $0$ is not the lowest [point](linear-algebra-vectors.qmd#def-real-coordinate-space) near the corner.
-- **Middle panel:** the left half-line rises to the left and the right half-line rises to the right, so $0$ is the lowest point near the corner.
-- **Right panel:** the left half-line is flat, so the strict test does not decide, and convexity shows that $0$ is the lowest point.
+- **Left panel:** the right half-line falls,
+  so $0$ is not the lowest [point](linear-algebra-vectors.qmd#def-real-coordinate-space) near the corner.
+- **Middle panel:** the left half-line rises to the left,
+  and the right half-line rises to the right,
+  so $0$ is the lowest point near the corner.
+- **Right panel:** the left half-line is flat,
+  so the strict test does not decide,
+  and convexity shows that $0$ is the lowest point.
 
 :::

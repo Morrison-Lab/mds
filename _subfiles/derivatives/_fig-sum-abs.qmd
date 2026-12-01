@@ -16,13 +16,14 @@
 # total absolute error of the constant prediction w for the outcomes 1, 2, 4
 sa_w <- seq(0, 5, length.out = 501)
 sa_value <- abs(sa_w - 1) + abs(sa_w - 2) + abs(sa_w - 4)
-sa_curve <- tibble::tibble(w = sa_w, value = sa_value)
+sa_curve <- tibble::tibble(w = sa_w, value = sa_value) |>
+  labelled::set_variable_labels(value = "total absolute error f(w)")
 sa_min <- tibble::tibble(w = 2, value = 3)
-sa_aes <- ggplot2::aes(w, value)
-ggplot2::ggplot(sa_curve, sa_aes) +
+sa_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = w, y = value) +
   ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
-  ggplot2::geom_point(data = sa_min, colour = "#D55E00", size = 3) +
-  ggplot2::labs(x = "w", y = "total absolute error f(w)")
+  ggplot2::geom_point(data = sa_min, colour = "#D55E00", size = 3)
 ```
 
 ### Python

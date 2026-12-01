@@ -13,7 +13,7 @@ so the [second derivative test](#thm-second-derivative-test) cannot say which pr
 
 ::: {.callout-tip title="Hint"}
 Near $2$, two of the three terms have no corner.
-Find the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of the third term from @exm-one-sided-derivative,
+Find the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of the third term from the [one-sided derivatives of the absolute value](calculus-derivatives.qmd#exm-one-sided-derivative),
 and compare them with @thm-one-sided-derivative-strict.
 :::
 
