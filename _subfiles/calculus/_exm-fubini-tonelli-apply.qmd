@@ -2,6 +2,8 @@
 
 #### Positive application of @thm-tonelli-measure
 
+<!-- no-figure: the example computes one probability two ways, and the region is the unit square, so a figure would add nothing the two derivations do not show -->
+
 Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)
 [$\operatorname{Exponential}(1)$](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
 [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
