@@ -15,13 +15,13 @@ is a [metric](linear-algebra-vectors.qmd#def-distance-metric) on $V$.
 ::: proof
 
 Let $\vx$, $\vy$ and $\vz$ be vectors in $V$.
-Each axiom of a [norm](#def-norm) gives one condition of a [metric](linear-algebra-vectors.qmd#def-distance-metric).
+The four properties of a [norm](#def-norm) give the three conditions of a [metric](linear-algebra-vectors.qmd#def-distance-metric).
 
-[Positivity and definiteness](#def-norm) give @eq-metric-zero:
+[Positivity](#def-norm-positivity) and [definiteness](#def-norm-definiteness) give @eq-metric-zero:
 $\norm{\vx - \vy} = 0$ exactly when $\vx - \vy = \vzero$,
 that is, when $\vx = \vy$.
 
-[Absolute homogeneity](#def-norm), with $c = -1$, gives @eq-metric-symmetric:
+[Absolute homogeneity](#def-norm-absolute-homogeneity), with $c = -1$, gives @eq-metric-symmetric:
 
 $$
 \ba
@@ -40,7 +40,7 @@ d(\vy, \vx)
 \ea
 $$ {#eq-norm-metric-symmetric}
 
-[Subadditivity](#def-norm) gives @eq-metric-triangle:
+[Subadditivity](#def-norm-subadditivity) gives @eq-metric-triangle:
 
 $$
 \ba
