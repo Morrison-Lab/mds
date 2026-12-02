@@ -13,4 +13,34 @@ For $x = 1$, the terms $\paren{1 + \frac{1}{n}}^n$ are:
 They approach $\expf{1} = 2.71828\ldots$.
 For $x = 0$, every term is $\paren{1 + 0}^n = 1$, so $\expf{0} = 1$.
 
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [exponential function](#def-exponential-function) shows $\expf{0} = 1$ and $\expf{1} = 2.71828\ldots$ on one curve.
+
+```{r}
+#| label: fig-exponential-function
+#| fig-cap: >-
+#|   The exponential function for x from -3 to 2.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   The graph of the exponential function for x from -3 to 2. The curve
+#|   stays above the horizontal axis, approaching it on the left, crosses
+#|   the vertical axis at height 1, and rises ever more steeply to about
+#|   7.4 at x = 2.
+
+x <- seq(-3, 2, length.out = 200)
+y <- exp(x)
+curve <- tibble::tibble(x = x, y = y) |>
+  labelled::set_variable_labels(x = "x", y = "exp(x)")
+
+exp_plot <- curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_line()
+
+exp_plot
+```
+
 :::

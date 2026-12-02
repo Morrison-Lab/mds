@@ -16,6 +16,4 @@ P_n(x)
 \end{aligned}
 $$ {#eq-taylor-poly-def}
 
-<!-- no-graph: P_n depends on f, so the graph is in the exponential example that follows this definition -->
-
 :::
