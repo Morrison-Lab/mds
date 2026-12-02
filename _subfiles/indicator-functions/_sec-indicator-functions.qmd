@@ -161,7 +161,7 @@ in statistics and epidemiology,
 square brackets are already heavily overloaded:
 they denote [closed intervals](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $[a, b]$,
 [conditional expectations](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation)
-$\condE{Y}{X}$ (defined in the probability notes),
+$\condE{Y}{X}$ (defined in the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) notes),
 and matrix delimiters.
 To prevent visual confusion with expectation brackets or intervals,
 statistical literature predominantly uses $\mathbb{1}$ or $I$
