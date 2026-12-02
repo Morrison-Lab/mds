@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 17:34:59 (PST)
+Last modified: 2026-12-01 19:36:33 (PST)
 
 # 1 Gram matrices, Schur complements and Cholesky
 
