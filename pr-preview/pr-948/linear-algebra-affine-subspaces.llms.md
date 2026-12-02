@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 13:26:29 (PST)
+Last modified: 2026-12-01 15:41:04 (PST)
 
 # 1 Affine subspaces and half-spaces
 
