@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 23:29:37 (PST)
+Last modified: 2026-12-02 05:58:38 (PST)
 
 # 1 Limits and derivatives
 
@@ -297,11 +297,11 @@ Last modified: 2026-12-01 23:29:37 (PST)
 > >
 > > ## R
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-r-1.png)](calculus-derivatives_files/figure-html/smooth-function-r-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-revealjs/smooth-function-r-1.png)](calculus-derivatives_files/figure-revealjs/smooth-function-r-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
 > > ## Python
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-python-1.png)](calculus-derivatives_files/figure-html/smooth-function-python-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-revealjs/smooth-function-python-1.png)](calculus-derivatives_files/figure-revealjs/smooth-function-python-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
 > > Figure 1: The function $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ of [Example 8](#exm-smooth-function) looks smooth, but its [derivative](#def-derivative) $2 \mathopen{}\left|x\right|\mathclose{}$ has a corner at $0$, where it has no derivative.
 
@@ -952,7 +952,7 @@ Last modified: 2026-12-01 23:29:37 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png "Figure 2: The logistic function, its derivative and its logarithm")
+> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-revealjs/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-revealjs/fig-function-profile-logistic-1.png "Figure 2: The logistic function, its derivative and its logarithm")
 > >
 > > Figure 2: The logistic function, its derivative and its logarithm
 
