@@ -5256,6 +5256,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-quadratic-form-difference",
+   "kind": "thm",
+   "title": "A difference of symmetric quadratic forms is a bilinear form of the sum and the difference",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
    "site": "mds",
    "page": "linear-algebra-special-matrices",
@@ -6342,6 +6351,15 @@
    "div": "thm-concave-hessian",
    "kind": "thm",
    "title": "Second-derivative test for concavity",
+   "external": false
+  },
+  {
+   "id": "mds/optimization-convexity#thm-convex-at-hessian",
+   "site": "mds",
+   "page": "optimization-convexity",
+   "div": "thm-convex-at-hessian",
+   "kind": "thm",
+   "title": "A function convex at a point has a positive semidefinite Hessian there",
    "external": false
   },
   {
@@ -8373,10 +8391,6 @@
   [
    "mds/calculus-taylor-series#def-maclaurin-polynomial",
    "mds/calculus-taylor-series#def-taylor-polynomial"
-  ],
-  [
-   "mds/calculus-taylor-series#def-taylor-polynomial",
-   "mcs/functions#def-graph"
   ],
   [
    "mds/calculus-taylor-series#def-taylor-polynomial",
@@ -10475,6 +10489,22 @@
    "mds/linear-algebra-special-matrices#def-projection-matrix"
   ],
   [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap"
+  ],
+  [
    "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
    "mds/linear-algebra-matrices#def-matrix"
   ],
@@ -11348,6 +11378,50 @@
   ],
   [
    "mds/optimization-convexity#thm-concave-hessian",
+   "mds/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/optimization-convexity#def-convex-at"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/optimization-convexity#def-convex-on"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/optimization-convexity#thm-convex-hessian-converse"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
    "mds/vector-calculus-hessian#def-second-partial-derivative"
   ],
   [

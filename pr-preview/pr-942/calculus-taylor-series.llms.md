@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 14:45:21 (PST)
+Last modified: 2026-12-01 16:59:57 (PST)
 
 # 1 Taylor polynomials and series
 
@@ -30,8 +30,29 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > &= f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2!}(x - x_0)^2 + \dots + \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n
 > \end{aligned}
 > \tag{1}$$
+
+> **NOTE:**
 >
-> The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) shows $f(x) = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ with its Taylor polynomials $P_1$, $P_2$ and $P_3$ centered at $x_0 = 0$.
+> **Example 1 (Taylor series of the exponential function)** For $f(x) = e^x$ centered at $x_0 = 0$, every derivative is
+>
+> $$\begin{aligned}
+> f^{(k)}(0) &= e^0 \\
+> &= 1.
+> \end{aligned}$$
+>
+> The degree-$n$ Maclaurin polynomial is:
+>
+> $$\begin{aligned}
+> P_n(x)
+> &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} \\
+> &= \sum_{k=0}^n \frac{x^k}{k!}
+> \end{aligned}$$
+>
+> Because the remainder $R_n(x) \to 0$ as $n \to \infty$ for all $x \in \mathbb{R}$, the Taylor series converges everywhere to $e^x$:
+>
+> $$e^x = \sum_{k=0}^\infty \frac{x^k}{k!}$$
+>
+> The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) shows $f(x) = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ with its [Taylor polynomials](#def-taylor-polynomial) $P_1$, $P_2$ and $P_3$ centered at $x_0 = 0$.
 >
 > Show code
 >
@@ -65,28 +86,11 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > taylor_plot
 > ```
 >
-> [![The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it.](calculus-taylor-series_files/figure-html/unnamed-chunk-1-1.png)](calculus-taylor-series_files/figure-html/unnamed-chunk-1-1.png)
-
-> **NOTE:**
->
-> **Example 1 (Taylor series of the exponential function)** For $f(x) = e^x$ centered at $x_0 = 0$, every derivative is
->
-> $$\begin{aligned}
-> f^{(k)}(0) &= e^0 \\
-> &= 1.
-> \end{aligned}$$
->
-> The degree-$n$ Maclaurin polynomial is:
->
-> $$\begin{aligned}
-> P_n(x)
-> &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} \\
-> &= \sum_{k=0}^n \frac{x^k}{k!}
-> \end{aligned}$$
->
-> Because the remainder $R_n(x) \to 0$ as $n \to \infty$ for all $x \in \mathbb{R}$, the Taylor series converges everywhere to $e^x$:
->
-> $$e^x = \sum_{k=0}^\infty \frac{x^k}{k!}$$
+> > **NOTE:**
+> >
+> > [![The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it.](calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png)](calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png "Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.")
+> >
+> > Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.
 
 > **NOTE:**
 >

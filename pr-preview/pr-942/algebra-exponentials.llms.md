@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 14:45:21 (PST)
+Last modified: 2026-12-01 16:59:57 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -25,6 +25,21 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > $${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \stackrel{\text{def}}{=}\lim_{n \to \infty} \mathopen{}\left(1 + \frac{x}{n}\right)\mathclose{}^n,$$
 >
 > the [limit](algebra-polynomials.llms.md#def-sequence-limit), as $n \to \infty$, of the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $\mathopen{}\left(1 + \frac{x}{1}\right)\mathclose{}^1, \mathopen{}\left(1 + \frac{x}{2}\right)\mathclose{}^2, \mathopen{}\left(1 + \frac{x}{3}\right)\mathclose{}^3, \ldots$. That limit exists for every real number $x$, and it is positive.
+
+> **NOTE:**
+>
+> **Example 1 (Approximating** ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}}$) For $x = 1$, the terms $\mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}^n$ are:
+>
+> |    $n$ | $\mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}^n$ |
+> |-------:|:--------------------------------------------------------|
+> |    $1$ | $2$                                                     |
+> |   $10$ | $2.59374\ldots$                                         |
+> |  $100$ | $2.70481\ldots$                                         |
+> | $1000$ | $2.71692\ldots$                                         |
+>
+> They approach ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = 2.71828\ldots$. For $x = 0$, every term is $\mathopen{}\left(1 + 0\right)\mathclose{}^n = 1$, so ${\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 1$.
+>
+> The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [exponential function](#def-exponential-function) shows ${\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 1$ and ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = 2.71828\ldots$ on one curve.
 >
 > Show code
 >
@@ -43,20 +58,11 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > exp_plot
 > ```
 >
-> [![The graph of the exponential function for x from -3 to 2. The curve stays above the horizontal axis, approaching it on the left, crosses the vertical axis at height 1, and rises ever more steeply to about 7.4 at x = 2.](algebra-exponentials_files/figure-html/unnamed-chunk-1-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-1-1.png)
-
-> **NOTE:**
->
-> **Example 1 (Approximating** ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}}$) For $x = 1$, the terms $\mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}^n$ are:
->
-> |    $n$ | $\mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}^n$ |
-> |-------:|:--------------------------------------------------------|
-> |    $1$ | $2$                                                     |
-> |   $10$ | $2.59374\ldots$                                         |
-> |  $100$ | $2.70481\ldots$                                         |
-> | $1000$ | $2.71692\ldots$                                         |
->
-> They approach ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = 2.71828\ldots$. For $x = 0$, every term is $\mathopen{}\left(1 + 0\right)\mathclose{}^n = 1$, so ${\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 1$.
+> > **NOTE:**
+> >
+> > [![The graph of the exponential function for x from -3 to 2. The curve stays above the horizontal axis, approaching it on the left, crosses the vertical axis at height 1, and rises ever more steeply to about 7.4 at x = 2.](algebra-exponentials_files/figure-html/fig-exponential-function-1.png)](algebra-exponentials_files/figure-html/fig-exponential-function-1.png "Figure 1: The exponential function for x from -3 to 2.")
+> >
+> > Figure 1: The exponential function for x from -3 to 2.
 
 > **NOTE:**
 >
@@ -152,7 +158,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > log_plot
 > ```
 >
-> [![The graph of the logarithm to base 2 for x from 0.1 to 10. The curve rises steeply near 0, crosses the horizontal axis at x = 1, and keeps rising more slowly. A dot marks the point (8, 3).](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)
+> [![The graph of the logarithm to base 2 for x from 0.1 to 10. The curve rises steeply near 0, crosses the horizontal axis at x = 1, and keeps rising more slowly. A dot marks the point (8, 3).](algebra-exponentials_files/figure-html/unnamed-chunk-1-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-1-1.png)
 
 > **NOTE:**
 >
@@ -279,7 +285,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > recip_plot
 > ```
 >
-> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-3-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-3-1.png)
+> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)
 
 > **NOTE:**
 >
@@ -485,7 +491,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 > > }
 > > ```
 > >
-> > Figure 1: The contour lines of $g(b, c) = b^2 + c^2$ at heights $1$, $4$ and $9$. The dots mark the points $(2, 0)$ and $(0, -2)$ of the example on the circle at height $4$.
+> > Figure 2: The contour lines of $g(b, c) = b^2 + c^2$ at heights $1$, $4$ and $9$. The dots mark the points $(2, 0)$ and $(0, -2)$ of the example on the circle at height $4$.
 
 > **NOTE:**
 >
@@ -619,7 +625,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 >
 > ## Python
 >
-> Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 1](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 13](#exm-contour-line) on the one at height $4$.
+> Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 2](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 13](#exm-contour-line) on the one at height $4$.
 
 > **NOTE:**
 >
@@ -667,7 +673,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 >
 > For $b < 0$, cases 4 and 5 come from $b^{c-1} = c$ as well: when $c - 1$ is even, $b^{c-1} > 0$, so $c$ must be positive; when $c - 1$ is odd, $b^{c-1} < 0$, so $c$ must be negative.
 >
-> See the red contours in [Figure 4](#fig-double-exponential2) for a visualization of the $b \ge 0$ cases.
+> See the red contours in [Figure 5](#fig-double-exponential2) for a visualization of the $b \ge 0$ cases.
 
 > **NOTE:**
 >
@@ -741,7 +747,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 >   )
 > ```
 >
-> Figure 3: Graph of $b*c$ and $b^c$
+> Figure 4: Graph of $b*c$ and $b^c$
 
 > **NOTE:**
 >
@@ -792,7 +798,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 >   )
 > ```
 >
-> Figure 4: **Graph of** $b^c - b*c$. The red [contour lines](#def-contour-line) are at heights $0$ and $1$; the ones at height $0$ show where $b^c = b*c$.
+> Figure 5: **Graph of** $b^c - b*c$. The red [contour lines](#def-contour-line) are at heights $0$ and $1$; the ones at height $0$ show where $b^c = b*c$.
 
 > **NOTE:**
 >

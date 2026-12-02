@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 14:45:21 (PST)
+Last modified: 2026-12-01 16:59:57 (PST)
 
 The linear algebra notes are split across these pages:
 
@@ -26,7 +26,7 @@ The linear algebra notes are split across these pages:
 - The [Eigenvalues and Matrix Decompositions](linear-algebra-decompositions.llms.md) page: eigenvalues, the spectral theorem, [eigendecompositions](linear-algebra-decompositions.llms.md#def-eigendecomposition) and the SVD.
 - The [Determinants](linear-algebra-determinants.llms.md) page: the [determinant](linear-algebra-determinants.llms.md#def-determinant) and its value for [diagonal matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix), matrix products, and in terms of eigenvalues.
 - The [Definite Matrices](linear-algebra-definite-matrices.llms.md) page: [positive definite](linear-algebra-definite-matrices.llms.md#def-positive-definite) and semidefinite matrices, and [condition numbers](linear-algebra-definite-matrices.llms.md#def-condition-number).
-- The [Matrix-Induced Inner Products and Mahalanobis Distance](linear-algebra-mahalanobis.llms.md) page: [matrix-induced inner products](linear-algebra-mahalanobis.llms.md#def-matrix-induced-inner-product), the [Mahalanobis distance](linear-algebra-mahalanobis.llms.md#def-mahalanobis), and $\matr{A}$-orthogonal vectors.
+- The [Matrix-Induced Inner Products and Mahalanobis Distance](linear-algebra-mahalanobis.llms.md) page: [matrix-induced inner products](linear-algebra-mahalanobis.llms.md#def-matrix-induced-inner-product), the [Mahalanobis distance](linear-algebra-mahalanobis.llms.md#def-mahalanobis), and $\mathbf{A}$-orthogonal vectors.
 - The [Design Matrices and Projections](linear-algebra-projections.llms.md) page: design matrices, the [hat matrix](linear-algebra-projections.llms.md#def-hat-matrix) and [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection).
 - The [Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.llms.md) page: generalized inverses, the [Moore-Penrose inverse](linear-algebra-generalized-inverses.llms.md#def-moore-penrose), and when a linear system has a solution.
 - The [Solving Linear Systems and Least Squares](linear-algebra-least-squares.llms.md) page: back substitution, the QR factorization, the [LU factorization](linear-algebra-least-squares.llms.md#def-lu), least squares and the [normal equations](linear-algebra-least-squares.llms.md#def-normal-equations).
@@ -42,7 +42,7 @@ A link to a section, theorem or definition on this page from before the split go
 
 > **NOTE:**
 >
-> **Example 1 (Eigenvalues of a small matrix)** The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\matr{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $3$ and $1$. Finding these eigenvalues is a question about $\matr{A}$ alone, so it is a topic of [matrix analysis](#def-matrix-analysis).
+> **Example 1 (Eigenvalues of a small matrix)** The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ has the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) $3$ and $1$. Finding these eigenvalues is a question about $\mathbf{A}$ alone, so it is a topic of [matrix analysis](#def-matrix-analysis).
 
 > **NOTE:**
 >

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 14:45:21 (PST)
+Last modified: 2026-12-01 16:59:57 (PST)
 
 # 1 Matrix multiplication
 
@@ -373,7 +373,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*. Write $e_{ij}$ for the entry of $\mathbf{E}$ in [row](linear-algebra-matrices.llms.md#def-matrix-row) $i$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$. $\mathbf{E}$ is $4 \times 2$, so $m = 4$, $n = 2$ and $k = 2$. The [main diagonal](#def-main-diagonal) of $\mathbf{E}$ is therefore the list $e_{11}, e_{22}$, that is, $7, 3$. The list stops at $e_{22}$ because $\mathbf{E}$ has no third [column](linear-algebra-matrices.llms.md#def-matrix-column). It therefore has no entry $e_{33}$.
+> *Solution 7*. Let $e_{ij}$ denote the entry of $\mathbf{E}$ in [row](linear-algebra-matrices.llms.md#def-matrix-row) $i$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$. $\mathbf{E}$ is $4 \times 2$, so $m = 4$, $n = 2$ and $k = 2$. The [main diagonal](#def-main-diagonal) of $\mathbf{E}$ is therefore the list $e_{11}, e_{22}$, that is, $7, 3$. The list stops at $e_{22}$ because $\mathbf{E}$ has no third [column](linear-algebra-matrices.llms.md#def-matrix-column). It therefore has no entry $e_{33}$.
 
 > **NOTE:**
 >
@@ -389,7 +389,7 @@ Last modified: 2026-12-01 14:45:21 (PST)
 
 > **NOTE:**
 >
-> *Solution 8*. Write $f_{ij}$ for the entry of $\mathbf{F}$ in [row](linear-algebra-matrices.llms.md#def-matrix-row) $i$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$. $\mathbf{F}$ is $3 \times 3$, so its [diagonal entries](#def-diagonal-entry) are $f_{11} = 2$, $f_{22} = -3$ and $f_{33} = 6$, and adding them gives
+> *Solution 8*. Let $f_{ij}$ denote the entry of $\mathbf{F}$ in [row](linear-algebra-matrices.llms.md#def-matrix-row) $i$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$. $\mathbf{F}$ is $3 \times 3$, so its [diagonal entries](#def-diagonal-entry) are $f_{11} = 2$, $f_{22} = -3$ and $f_{33} = 6$, and adding them gives
 >
 > $$f_{11} + f_{22} + f_{33} = 2 + (-3) + 6 = 5.$$
 
