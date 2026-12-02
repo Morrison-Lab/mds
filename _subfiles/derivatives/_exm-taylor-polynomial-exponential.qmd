@@ -28,7 +28,9 @@ The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) shows $
 
 ```{r}
 #| label: fig-taylor-polynomial-exponential
-#| fig-cap: "The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0."
+#| fig-cap: >-
+#|   The exponential function and its Taylor polynomials of degree 1, 2
+#|   and 3 centered at 0.
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
