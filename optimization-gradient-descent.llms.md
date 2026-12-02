@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 19:36:33 (PST)
+Last modified: 2026-12-01 23:29:37 (PST)
 
 # 1 Defining gradient descent
 
@@ -173,11 +173,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >
 > > ## R
 > >
-> > [![Plot of the ratio (1 - 2 s) squared against the step length s from 0 to 1.6, a blue parabola that falls from 1 at s equal to 0 to 0 at s equal to 0.5 and rises back to 1 at s equal to 1. A dashed grey horizontal line marks the ratio 1. A vermilion circle at s equal to 1.5, where the ratio is 4, lies above the line.](optimization-gradient-descent_files/figure-revealjs/descent-direction-r-1.png)](optimization-gradient-descent_files/figure-revealjs/descent-direction-r-1.png "Figure 1: The ratio f(x - 2 s x) / f(x) = (1 - 2s)^2 of Example 5 (blue) is below 1, so the step decreases f, exactly when 0 < s < 1. The step s = 1.5 (vermilion) is too long, since its ratio is 4.")
+> > [![Plot of the ratio (1 - 2 s) squared against the step length s from 0 to 1.6, a blue parabola that falls from 1 at s equal to 0 to 0 at s equal to 0.5 and rises back to 1 at s equal to 1. A dashed grey horizontal line marks the ratio 1. A vermilion circle at s equal to 1.5, where the ratio is 4, lies above the line.](optimization-gradient-descent_files/figure-html/descent-direction-r-1.png)](optimization-gradient-descent_files/figure-html/descent-direction-r-1.png "Figure 1: The ratio f(x - 2 s x) / f(x) = (1 - 2s)^2 of Example 5 (blue) is below 1, so the step decreases f, exactly when 0 < s < 1. The step s = 1.5 (vermilion) is too long, since its ratio is 4.")
 > >
 > > ## Python
 > >
-> > [![Plot of the ratio (1 - 2 s) squared against the step length s from 0 to 1.6, a blue parabola that falls from 1 at s equal to 0 to 0 at s equal to 0.5 and rises back to 1 at s equal to 1. A dashed grey horizontal line marks the ratio 1. A vermilion circle at s equal to 1.5, where the ratio is 4, lies above the line.](optimization-gradient-descent_files/figure-revealjs/descent-direction-python-1.png)](optimization-gradient-descent_files/figure-revealjs/descent-direction-python-1.png "Figure 1: The ratio f(x - 2 s x) / f(x) = (1 - 2s)^2 of Example 5 (blue) is below 1, so the step decreases f, exactly when 0 < s < 1. The step s = 1.5 (vermilion) is too long, since its ratio is 4.")
+> > [![Plot of the ratio (1 - 2 s) squared against the step length s from 0 to 1.6, a blue parabola that falls from 1 at s equal to 0 to 0 at s equal to 0.5 and rises back to 1 at s equal to 1. A dashed grey horizontal line marks the ratio 1. A vermilion circle at s equal to 1.5, where the ratio is 4, lies above the line.](optimization-gradient-descent_files/figure-html/descent-direction-python-1.png)](optimization-gradient-descent_files/figure-html/descent-direction-python-1.png "Figure 1: The ratio f(x - 2 s x) / f(x) = (1 - 2s)^2 of Example 5 (blue) is below 1, so the step decreases f, exactly when 0 < s < 1. The step s = 1.5 (vermilion) is too long, since its ratio is 4.")
 > >
 > > Figure 1: The [ratio](algebra-sums.llms.md#def-ratio) $f(x - 2 s x) / f(x) = (1 - 2s)^2$ of [Example 5](#exm-descent-direction) (blue) is below 1, so the step decreases $f$, exactly when $0 < s < 1$. The step $s = 1.5$ (vermilion) is too long, since its ratio is 4.
 
@@ -299,11 +299,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 >
 > ## R
 >
-> [![Plot over the plane of nested elliptical level curves of f of x equal to one half of x1 squared plus 3 x2 squared, in grey, elongated along the x1 axis. A blue path of line segments with circles starts at the point (3, 1), then goes to (1.5, -0.5), (0.75, 0.25), and (0.375, -0.125), crossing the x1 axis at every step and closing in on the origin, which is marked by a vermilion triangle.](optimization-gradient-descent_files/figure-revealjs/gd-zigzag-r-3.png)](optimization-gradient-descent_files/figure-revealjs/gd-zigzag-r-3.png "Figure 2: The first four iterates of gradient descent with exact line search on f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2) from {(3, 1)}^{\top} (Example 6 with b = 3), drawn over the level curves of f. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the minimizer \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} (triangle).")
+> [![Plot over the plane of nested elliptical level curves of f of x equal to one half of x1 squared plus 3 x2 squared, in grey, elongated along the x1 axis. A blue path of line segments with circles starts at the point (3, 1), then goes to (1.5, -0.5), (0.75, 0.25), and (0.375, -0.125), crossing the x1 axis at every step and closing in on the origin, which is marked by a vermilion triangle.](optimization-gradient-descent_files/figure-html/gd-zigzag-r-3.png)](optimization-gradient-descent_files/figure-html/gd-zigzag-r-3.png "Figure 2: The first four iterates of gradient descent with exact line search on f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2) from {(3, 1)}^{\top} (Example 6 with b = 3), drawn over the level curves of f. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the minimizer \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} (triangle).")
 >
 > ## Python
 >
-> [![Plot over the plane of nested elliptical level curves of f of x equal to one half of x1 squared plus 3 x2 squared, in grey, elongated along the x1 axis. A blue path of line segments with circles starts at the point (3, 1), then goes to (1.5, -0.5), (0.75, 0.25), and (0.375, -0.125), crossing the x1 axis at every step and closing in on the origin, which is marked by a vermilion triangle.](optimization-gradient-descent_files/figure-revealjs/gd-zigzag-python-1.png)](optimization-gradient-descent_files/figure-revealjs/gd-zigzag-python-1.png "Figure 2: The first four iterates of gradient descent with exact line search on f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2) from {(3, 1)}^{\top} (Example 6 with b = 3), drawn over the level curves of f. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the minimizer \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} (triangle).")
+> [![Plot over the plane of nested elliptical level curves of f of x equal to one half of x1 squared plus 3 x2 squared, in grey, elongated along the x1 axis. A blue path of line segments with circles starts at the point (3, 1), then goes to (1.5, -0.5), (0.75, 0.25), and (0.375, -0.125), crossing the x1 axis at every step and closing in on the origin, which is marked by a vermilion triangle.](optimization-gradient-descent_files/figure-html/gd-zigzag-python-1.png)](optimization-gradient-descent_files/figure-html/gd-zigzag-python-1.png "Figure 2: The first four iterates of gradient descent with exact line search on f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2) from {(3, 1)}^{\top} (Example 6 with b = 3), drawn over the level curves of f. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the minimizer \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} (triangle).")
 >
 > Figure 2: The first four [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) with [exact line search](#def-exact-line-search) on $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2)$ from ${(3, 1)}^{\top}$ ([Example 6](#exm-gd-zigzag) with $b = 3$), drawn over the [level curves](vector-calculus-gradients.llms.md#def-level-curve) of $f$. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the [minimizer](algebra-basics.llms.md#def-global-minimizer) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ (triangle).
 
@@ -666,11 +666,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 >
 > ## R
 >
-> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-revealjs/rosenbrock-contours-r-1.png)](optimization-gradient-descent_files/figure-revealjs/rosenbrock-contours-r-1.png "Figure 4: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
+> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-html/rosenbrock-contours-r-1.png)](optimization-gradient-descent_files/figure-html/rosenbrock-contours-r-1.png "Figure 4: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
 >
 > ## Python
 >
-> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-revealjs/rosenbrock-contours-python-1.png)](optimization-gradient-descent_files/figure-revealjs/rosenbrock-contours-python-1.png "Figure 4: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
+> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-html/rosenbrock-contours-python-1.png)](optimization-gradient-descent_files/figure-html/rosenbrock-contours-python-1.png "Figure 4: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
 >
 > Figure 4: [Level curves](vector-calculus-gradients.llms.md#def-level-curve) of the [Rosenbrock function](#def-rosenbrock-function), with the curve $x_2 = x_1^2$ (dashed) along the floor of the valley. The [minimizer](algebra-basics.llms.md#def-global-minimizer), the origin and the starting point are marked.
 
@@ -953,7 +953,7 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > grid_bf = np.linspace(-1.6, 1.6, 321)
 > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c025d0>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4a5d0>]
 > for start in sorted(basin_starts_bs[:6], reverse=True):
 >     x = [start]
 >     for _ in range(30):
@@ -965,28 +965,28 @@ Last modified: 2026-12-01 19:36:33 (PST)
 >             marker="o" if above else "^",
 >             label=("start above 0" if above else "start below 0")
 >             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c02710>]
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c02850>]
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c02990>]
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c02ad0>]
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c02c10>]
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c02d50>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4a710>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4a850>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4a990>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4aad0>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4ac10>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be4ad50>]
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
 > ax.set_ylabel("f(x)")
 > #> Text(0, 0.5, 'f(x)')
 > fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7f7d29c02e90>
+> #> <matplotlib.legend.Legend object at 0x7b077be4ae90>
 > plt.show()
 > ```
 >
 > ## R
 >
-> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-revealjs/basin-iterates-r-1.png)](optimization-gradient-descent_files/figure-revealjs/basin-iterates-r-1.png "Figure 6: Gradient descent with step length 0.05 on the double-well function of Example 10, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
+> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-html/basin-iterates-r-1.png)](optimization-gradient-descent_files/figure-html/basin-iterates-r-1.png "Figure 6: Gradient descent with step length 0.05 on the double-well function of Example 10, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
 >
 > ## Python
 >
-> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-revealjs/basin-iterates-python-1.png)](optimization-gradient-descent_files/figure-revealjs/basin-iterates-python-1.png "Figure 6: Gradient descent with step length 0.05 on the double-well function of Example 10, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
+> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-html/basin-iterates-python-1.png)](optimization-gradient-descent_files/figure-html/basin-iterates-python-1.png "Figure 6: Gradient descent with step length 0.05 on the double-well function of Example 10, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
 >
 > Figure 6: [Gradient descent](#def-gradient-descent) with [step length](#def-gradient-descent) $0.05$ on the double-well [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 10](#exm-basin-of-attraction), from six starting points between $-1.5$ and $1.5$. Each run settles at the [local minimizer](algebra-basics.llms.md#def-local-minimizer) on its own side of the [local maximizer](optimization-optimality.llms.md#def-local-maximizer) at $0$.
 
@@ -1066,19 +1066,19 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c92ad0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c92c10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c92d50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c92e90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c92fd0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c93110>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c93250>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c93390>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f7d29c934d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed6ad0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed6c10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed6d50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed6e90>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed6fd0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed7110>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed7250>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed7390>]
+> > #> [<matplotlib.lines.Line2D object at 0x7b077bed74d0>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7f7d29c93610>
+> > #> <matplotlib.lines.Line2D object at 0x7b077bed7610>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7f7d29c90f50>, <matplotlib.axis.YTick object at 0x7f7d29c93890>, <matplotlib.axis.YTick object at 0x7f7d29cc0050>]
+> > #> [<matplotlib.axis.YTick object at 0x7b077bed4f50>, <matplotlib.axis.YTick object at 0x7b077bed7890>, <matplotlib.axis.YTick object at 0x7b077bd08050>]
 > > ax.set_xlabel("starting point")
 > > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
@@ -1088,11 +1088,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >
 > > ## R
 > >
-> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-revealjs/double-well-divergence-fig-r-1.png)](optimization-gradient-descent_files/figure-revealjs/double-well-divergence-fig-r-1.png "Figure 7: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
+> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-r-1.png)](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-r-1.png "Figure 7: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
 > >
 > > ## Python
 > >
-> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-revealjs/double-well-divergence-fig-python-1.png)](optimization-gradient-descent_files/figure-revealjs/double-well-divergence-fig-python-1.png "Figure 7: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
+> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-python-1.png)](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-python-1.png "Figure 7: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
 > >
 > > Figure 7: For each [step length](#def-gradient-descent), the vermilion parts mark the starting points $x$ with $\mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}$, from which [Proposition 1](#prp-double-well-divergence) guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start $4$ of the earlier [basin example](#exm-basin-of-attraction).
 
@@ -1147,10 +1147,10 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c4f250>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be93250>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29c4f110>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077be93110>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
@@ -1161,11 +1161,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 >
 > ## R
 >
-> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-revealjs/plateau-size-r-1.png)](optimization-gradient-descent_files/figure-revealjs/plateau-size-r-1.png "Figure 8: The size of the gradient of the function in Example 12, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
+> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-html/plateau-size-r-1.png)](optimization-gradient-descent_files/figure-html/plateau-size-r-1.png "Figure 8: The size of the gradient of the function in Example 12, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
 >
 > ## Python
 >
-> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-revealjs/plateau-size-python-1.png)](optimization-gradient-descent_files/figure-revealjs/plateau-size-python-1.png "Figure 8: The size of the gradient of the function in Example 12, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
+> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-html/plateau-size-python-1.png)](optimization-gradient-descent_files/figure-html/plateau-size-python-1.png "Figure 8: The size of the gradient of the function in Example 12, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
 >
 > Figure 8: The size of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 12](#exm-plateau), with $x = 0$ and $x = 10$ marked. The size shrinks toward $0$ as $x$ grows but is never $0$, which is why descent slows down on a [plateau](#def-plateau) without stopping at a [stationary point](optimization-optimality.llms.md#def-stationary-point).
 
@@ -1337,11 +1337,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > bcs_rho_pf = np.maximum(np.abs(1 - 3 * bcs_grid_pf), np.abs(1 - bcs_grid_pf))
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(bcs_grid_pf, bcs_rho_pf, color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7f7d29a57110>]
+> #> [<matplotlib.lines.Line2D object at 0x7b077bcaf110>]
 > ax.axhline(1, color="black", linestyle=":")
-> #> <matplotlib.lines.Line2D object at 0x7f7d29a57250>
+> #> <matplotlib.lines.Line2D object at 0x7b077bcaf250>
 > ax.axvline(0.5, color="#D55E00", linestyle="--")
-> #> <matplotlib.lines.Line2D object at 0x7f7d29a57390>
+> #> <matplotlib.lines.Line2D object at 0x7b077bcaf390>
 > ax.set_xlabel("Step length")
 > #> Text(0.5, 0, 'Step length')
 > ax.set_ylabel("Error factor")
@@ -1351,11 +1351,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 >
 > ## R
 >
-> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-gradient-descent_files/figure-revealjs/best-constant-step-plot-r-1.png)](optimization-gradient-descent_files/figure-revealjs/best-constant-step-plot-r-1.png "Figure 9: The factor \rho(s) of Example 16 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
+> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-gradient-descent_files/figure-html/best-constant-step-plot-r-1.png)](optimization-gradient-descent_files/figure-html/best-constant-step-plot-r-1.png "Figure 9: The factor \rho(s) of Example 16 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
 >
 > ## Python
 >
-> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-gradient-descent_files/figure-revealjs/best-constant-step-plot-python-1.png)](optimization-gradient-descent_files/figure-revealjs/best-constant-step-plot-python-1.png "Figure 9: The factor \rho(s) of Example 16 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
+> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-gradient-descent_files/figure-html/best-constant-step-plot-python-1.png)](optimization-gradient-descent_files/figure-html/best-constant-step-plot-python-1.png "Figure 9: The factor \rho(s) of Example 16 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
 >
 > Figure 9: The factor $\rho(s)$ of [Example 16](#exm-best-constant-step) against the [step length](#def-gradient-descent) $s$ (solid). The best step length (dashed) is where the curve is lowest, and the [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) on the [error](optimization-newton.llms.md#def-iterate-error) shrinks only where the curve is below $1$ (dotted).
 

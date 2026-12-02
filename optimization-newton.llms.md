@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 19:36:33 (PST)
+Last modified: 2026-12-01 23:29:37 (PST)
 
 > **NOTE:**
 >
@@ -244,11 +244,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 >
 > ## R
 >
-> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-revealjs/newton-model-r-1.png)](optimization-newton_files/figure-revealjs/newton-model-r-1.png "Figure 1: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
+> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-html/newton-model-r-1.png)](optimization-newton_files/figure-html/newton-model-r-1.png "Figure 1: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
 >
 > ## Python
 >
-> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-revealjs/newton-model-python-1.png)](optimization-newton_files/figure-revealjs/newton-model-python-1.png "Figure 1: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
+> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-html/newton-model-python-1.png)](optimization-newton_files/figure-html/newton-model-python-1.png "Figure 1: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
 >
 > Figure 1: The [cubic](algebra-polynomials.llms.md#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and its [quadratic approximation](#def-quadratic-model) at $x = 2.5$ (dashed). The approximation touches $f$ at $2.5$ (circle), and its [minimizer](algebra-basics.llms.md#def-global-minimizer) $2.05$ (triangle) is the [iterate](#def-iterate) after one [Newton step](#def-newton-step) from $2.5$ ([Example 4](#exm-newton-model)). It lies close to the minimizer $2$ of $f$ (blue marker).
 
@@ -335,11 +335,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >
 > > ## R
 > >
-> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-revealjs/gradient-linear-approximation-r-3.png)](optimization-newton_files/figure-revealjs/gradient-linear-approximation-r-3.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 2). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
+> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png)](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 2). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
 > >
 > > ## Python
 > >
-> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-revealjs/gradient-linear-approximation-python-1.png)](optimization-newton_files/figure-revealjs/gradient-linear-approximation-python-1.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 2). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
+> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png)](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 2). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
 > >
 > > Figure 2: The [derivative](calculus-derivatives.llms.md#def-derivative) $f'(x) = x^2 - 4$ of the [cubic](algebra-polynomials.llms.md#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and [its linear approximation](#def-gradient-linear-approximation) at $x = -2.5$ (dashed, [Equation 2](#eq-gradient-linear-approximation-cubic)). The [tangent line](calculus-derivatives.llms.md#def-tangent-line) crosses $0$ at $-2.05$ (triangle marker), the next Newton [iterate](#def-iterate), near the root $-2$ of $f'$ (square marker).
 
@@ -523,23 +523,23 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > nc_err_ax = [x - 2 for x in nc_x_ax]
 > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > ax.semilogy(range(4), nc_err_ax, "o-", color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7e94a8e19e50>]
+> #> [<matplotlib.lines.Line2D object at 0x74a28ceede50>]
 > ax.set_xlabel("iteration t")
 > #> Text(0.5, 0, 'iteration t')
 > ax.set_ylabel("error of the iterate")
 > #> Text(0, 0.5, 'error of the iterate')
 > ax.set_xticks(range(4))
-> #> [<matplotlib.axis.XTick object at 0x7e94a8e5b890>, <matplotlib.axis.XTick object at 0x7e94a8e19f90>, <matplotlib.axis.XTick object at 0x7e94a8e1a710>, <matplotlib.axis.XTick object at 0x7e94a8e1ae90>]
+> #> [<matplotlib.axis.XTick object at 0x74a28cec3890>, <matplotlib.axis.XTick object at 0x74a28ceedf90>, <matplotlib.axis.XTick object at 0x74a28ceee710>, <matplotlib.axis.XTick object at 0x74a28ceeee90>]
 > plt.show();
 > ```
 >
 > ## R
 >
-> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-revealjs/newton-convergence-fig-r-3.png)](optimization-newton_files/figure-revealjs/newton-convergence-fig-r-3.png "Figure 3: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
+> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-html/newton-convergence-fig-r-3.png)](optimization-newton_files/figure-html/newton-convergence-fig-r-3.png "Figure 3: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
 >
 > ## Python
 >
-> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-revealjs/newton-convergence-fig-python-1.png)](optimization-newton_files/figure-revealjs/newton-convergence-fig-python-1.png "Figure 3: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
+> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-html/newton-convergence-fig-python-1.png)](optimization-newton_files/figure-html/newton-convergence-fig-python-1.png "Figure 3: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
 >
 > Figure 3: The [error](#def-iterate-error) $x^{(t)} - 2$ of [Example 10](#exm-newton-convergence) on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is [quadratic convergence](#def-quadratic-convergence).
 
@@ -601,15 +601,15 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > > nx_f_max_py = (-2)**3 / 3 - 4 * (-2)
 > > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 > > ax.plot(nx_x_py, nx_f_py, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7e94a8da7b10>]
+> > #> [<matplotlib.lines.Line2D object at 0x74a28cea3b10>]
 > > ax.plot(nx_x_py, nx_q_py, "--", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7e94a8da6fd0>]
+> > #> [<matplotlib.lines.Line2D object at 0x74a28cea2fd0>]
 > > ax.plot([-2.5], [nx_f0_py], "o", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7e94a8da6ad0>]
+> > #> [<matplotlib.lines.Line2D object at 0x74a28cea2ad0>]
 > > ax.plot([-2.05], [nx_q_step_py], "^", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7e94a8da6990>]
+> > #> [<matplotlib.lines.Line2D object at 0x74a28cea2990>]
 > > ax.plot([-2], [nx_f_max_py], "s", color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7e94a8da7390>]
+> > #> [<matplotlib.lines.Line2D object at 0x74a28cea3390>]
 > > ax.set_ylim(-2, 6.5)
 > > #> (-2.0, 6.5)
 > > ax.set_xlabel("x")
@@ -621,11 +621,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >
 > > ## R
 > >
-> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-revealjs/newton-maximum-r-3.png)](optimization-newton_files/figure-revealjs/newton-maximum-r-3.png "Figure 4: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
+> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-html/newton-maximum-r-3.png)](optimization-newton_files/figure-html/newton-maximum-r-3.png "Figure 4: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
 > >
 > > ## Python
 > >
-> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-revealjs/newton-maximum-python-1.png)](optimization-newton_files/figure-revealjs/newton-maximum-python-1.png "Figure 4: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
+> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-html/newton-maximum-python-1.png)](optimization-newton_files/figure-html/newton-maximum-python-1.png "Figure 4: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
 > >
 > > Figure 4: The [cubic](algebra-polynomials.llms.md#def-cubic-polynomial) $f(x) = x^3 / 3 - 4x$ of [Example 11](#exm-newton-maximum) is blue, and its [quadratic approximation](#def-quadratic-model) at the start $-2.5$ is dashed vermilion. The approximation opens downward, so its [stationary point](optimization-optimality.llms.md#def-stationary-point) $-2.05$ (triangle) is the point where the approximation is largest, and the [Newton step](#def-newton-step) moves uphill. The [iterates](#def-iterate) approach the [local maximum](optimization-optimality.llms.md#def-local-maximizer) at $-2$ (blue marker).
 
@@ -723,7 +723,7 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > > nq_z_py = (nq_xx_py**2 + 3 * nq_yy_py**2) / 2
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > > ax.contour(nq_xx_py, nq_yy_py, nq_z_py, levels=10, colors="#0072B2")
-> > #> <matplotlib.contour.QuadContourSet object at 0x7e94a8d5d940>
+> > #> <matplotlib.contour.QuadContourSet object at 0x74a28cfb9940>
 > > ax.annotate("", xy=(0.764, -1.236), xytext=(3, 1),
 > >             arrowprops={"arrowstyle": "->", "color": "grey"})
 > > #> Text(3, 1, '')
@@ -731,7 +731,7 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >             arrowprops={"arrowstyle": "->", "color": "#D55E00"})
 > > #> Text(3, 1, '')
 > > ax.plot([3], [1], "ko")
-> > #> [<matplotlib.lines.Line2D object at 0x7e94a699a710>]
+> > #> [<matplotlib.lines.Line2D object at 0x74a28aab6710>]
 > > ax.set_aspect("equal")
 > > ax.set_xlabel("x1")
 > > #> Text(0.5, 0, 'x1')
@@ -742,11 +742,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >
 > > ## R
 > >
-> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-revealjs/newton-quadratic-fig-r-3.png)](optimization-newton_files/figure-revealjs/newton-quadratic-fig-r-3.png "Figure 5: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
+> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-html/newton-quadratic-fig-r-3.png)](optimization-newton_files/figure-html/newton-quadratic-fig-r-3.png "Figure 5: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
 > >
 > > ## Python
 > >
-> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-revealjs/newton-quadratic-fig-python-1.png)](optimization-newton_files/figure-revealjs/newton-quadratic-fig-python-1.png "Figure 5: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
+> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-html/newton-quadratic-fig-python-1.png)](optimization-newton_files/figure-html/newton-quadratic-fig-python-1.png "Figure 5: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
 > >
 > > Figure 5: The [level curves](vector-calculus-gradients.llms.md#def-level-set) of $f$ in [Example 12](#exm-newton-quadratic) are [ellipses](linear-algebra-vectors.llms.md#def-ellipse). From the start ${(3, 1)}^{\top}$, the [Newton step](#def-newton-step) (vermilion arrow) goes straight to the [minimizer](algebra-basics.llms.md#def-global-minimizer) at the origin. The negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $-{(3, 3)}^{\top}$ (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.
 >
@@ -826,11 +826,11 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > > fig = plt.figure(figsize=(6, 4.5))
 > > ax = fig.add_subplot(projection="3d")
 > > ax.plot_surface(nq_x1_3d, nq_x2_3d, nq_z_3d, color="#0072B2", alpha=0.6)
-> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x7e94a8d5f4d0>
+> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x74a28cfbb4d0>
 > > ax.scatter([3], [1], [6], color="#D55E00", label="start")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7e94a8d5f620>
+> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x74a28cfbb620>
 > > ax.scatter([0], [0], [0], color="black", label="minimizer")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7e94a6792c10>
+> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x74a28a8aec10>
 > > ax.set_xlabel("x1")
 > > #> Text(0.5, 0, 'x1')
 > > ax.set_ylabel("x2")
@@ -838,13 +838,13 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > > ax.set_zlabel("f(x)")
 > > #> Text(0.5, 0, 'f(x)')
 > > ax.legend(loc="upper right")
-> > #> <matplotlib.legend.Legend object at 0x7e94a8d5f770>
+> > #> <matplotlib.legend.Legend object at 0x74a28cfbb770>
 > > plt.show();
 > > ```
 > >
 > > ## R
 > >
-> > [![Surface plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The surface is a bowl with its lowest point at the origin, rising more steeply along x2 than along x1. A vermilion point marks the start (3, 1) on the bowl's side and a black point marks the minimizer at the origin.](optimization-newton_files/figure-revealjs/newton-quadratic-3d-python-1.png)](optimization-newton_files/figure-revealjs/newton-quadratic-3d-python-1.png "Figure 6: The graph of f in Example 12 is a bowl whose lowest point is the origin.")
+> > [![Surface plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The surface is a bowl with its lowest point at the origin, rising more steeply along x2 than along x1. A vermilion point marks the start (3, 1) on the bowl's side and a black point marks the minimizer at the origin.](optimization-newton_files/figure-html/newton-quadratic-3d-python-1.png)](optimization-newton_files/figure-html/newton-quadratic-3d-python-1.png "Figure 6: The graph of f in Example 12 is a bowl whose lowest point is the origin.")
 > >
 > > ## Python
 > >

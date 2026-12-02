@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 19:36:33 (PST)
+Last modified: 2026-12-01 23:29:37 (PST)
 
 # 1 Polynomials
 
@@ -181,7 +181,7 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >   ggplot2::geom_point(data = mirror_points, size = 2.5)
 > > ```
 > >
-> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png)](algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png "Figure 1: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
+> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 1: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
 > >
 > > Figure 1: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
 
@@ -231,7 +231,7 @@ Last modified: 2026-12-01 19:36:33 (PST)
 > >   ggplot2::geom_point(data = origin, size = 2.5, shape = 1)
 > > ```
 > >
-> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png "Figure 2: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
+> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 2: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
 > >
 > > Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
 

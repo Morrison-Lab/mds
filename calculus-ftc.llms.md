@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 19:36:33 (PST)
+Last modified: 2026-12-01 23:29:37 (PST)
 
 # 1 The Fundamental Theorem of Calculus
 
@@ -534,7 +534,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-revealjs/ftc-part1-left-code-1.png)](calculus-ftc_files/figure-revealjs/ftc-part1-left-code-1.png "Figure 1 (a): f(t) = 2t; shaded area equals F(1.5) = 2.25; vertical lines mark x \in \{1, 1.5, 2\}.")
+> > [![](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png "Figure 1 (a): f(t) = 2t; shaded area equals F(1.5) = 2.25; vertical lines mark x \in \{1, 1.5, 2\}.")
 > >
 > > \(a\) $f(t) = 2t$; shaded area equals $F(1.5) = 2.25$; vertical lines mark $x \in \{1, 1.5, 2\}$.
 > >
@@ -572,7 +572,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-revealjs/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-revealjs/ftc-part1-right-code-1.png "Figure 1 (b): F(x) = x^2; tangent slope at each marked x equals f(x) = 2x.")
+> > [![](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png "Figure 1 (b): F(x) = x^2; tangent slope at each marked x equals f(x) = 2x.")
 > >
 > > \(b\) $F(x) = x^2$; tangent slope at each marked $x$ equals $f(x) = 2x$.
 > >
@@ -676,7 +676,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-revealjs/exp-pdf-cdf-pdf-code-1.png)](calculus-ftc_files/figure-revealjs/exp-pdf-cdf-pdf-code-1.png "Figure 2 (a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865.")
+> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png "Figure 2 (a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865.")
 > >
 > > \(a\) PDF with ${\lambda}= 1$; shaded area equals $F(2) \approx 0.865$.
 > >
@@ -704,7 +704,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-revealjs/exp-pdf-cdf-cdf-code-1.png)](calculus-ftc_files/figure-revealjs/exp-pdf-cdf-cdf-code-1.png "Figure 2 (b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865.")
+> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png "Figure 2 (b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865.")
 > >
 > > \(b\) CDF with ${\lambda}= 1$; point marks $F(2) \approx 0.865$.
 > >
@@ -840,7 +840,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png)](calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png "Figure 3: The graph of the gamma function \Gamma on [0.2, 4.5].")
+> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-html/gamma-function-plot-1.png)](calculus-ftc_files/figure-html/gamma-function-plot-1.png "Figure 3: The graph of the gamma function \Gamma on [0.2, 4.5].")
 > >
 > > Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [gamma function](#def-gamma-function) $\Gamma$ on $[0.2, 4.5]$.
 
