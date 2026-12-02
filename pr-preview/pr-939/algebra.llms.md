@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 12:03:28 (PST)
+Last modified: 2026-12-01 15:41:08 (PST)
 
 The algebra notes are split across these pages:
 
