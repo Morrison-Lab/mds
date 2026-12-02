@@ -11,7 +11,7 @@ and the alternatives you may encounter in other sources.
 | $\exists$   | [there exists](https://morrison-lab.github.io/mcs/proof-writing.html#def-existential-quantifier)                  | `\exists`
 | $\cup$      | union, "or"                                      | `\cup`
 | $\cap$      | intersection, "and"                              | `\cap`
-| $\mid$      | given, [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | `\mid`, `|`
+| $\given$      | given, [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | `\given`, `|`
 | $\sum$      | [sum](algebra.qmd#sec-summation)                 | `\sum`
 | $\prod$     | product                                          | `\prod`
 | $\mu$       | population mean, $\Expp[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu`

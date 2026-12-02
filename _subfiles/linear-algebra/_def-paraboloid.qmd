@@ -4,7 +4,7 @@
 A **paraboloid**
 [@wikipedia_paraboloid]
 in $\reals^{p+1}$ is the graph
-$\set{(\vx, f(\vx)) \mid \vx \in \reals^p}$
+$\setbuild{(\vx, f(\vx))}{\vx \in \reals^p}$
 of a function
 
 $$
