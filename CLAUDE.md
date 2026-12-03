@@ -40,7 +40,6 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
 - `notation-picker.html` --- the website's vector-notation dropdown (tilde, bold, arrow or harpoon, mds#50), saved under `mds-vector-notation`.
   Pandoc expands the `latex-macros` macros before MathJax runs, so it rewrites the written-out `\vecf` tilde form in each expression's TeX and typesets the page again.
   If `\vecf`'s definition in `latex-macros/macros.qmd` changes, update `HEAD` and `MID` in this file to match, or the menu stops changing anything.
-  `.gitignore` ignores `*.html`, so stage a new HTML include with `git add -f`.
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `anchor-landing.html`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml`; do not edit them here.
   `anchor-landing.html` keeps the reader's place while equations load, and sends a link to an id that moved to another page on to that page,

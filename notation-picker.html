@@ -106,7 +106,10 @@
       if (tex !== item.math) { item.math = tex; changed = true; }
     });
     if (!changed) {
-      if (tpl) console.warn("notation-picker: no written-out \\vecf found on this page; if the page has vectors, HEAD and MID no longer match latex-macros");
+      // Warn only when the page seems to hold a vector (the tilde glyph that
+      // \vecf draws), so a page with no vectors stays quiet.
+      var hasTilde = originals.some(function (t) { return t.indexOf("\\scriptstyle\\sim") >= 0; });
+      if (tpl && hasTilde) console.warn("notation-picker: no written-out \\vecf found on this page; if the page has vectors, HEAD and MID no longer match latex-macros");
       return Promise.resolve();
     }
     // Put every expression back into the page as its (new) TeX source,
