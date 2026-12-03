@@ -1,5 +1,5 @@
-{{< include mds/_subfiles/calculus/_def-gamma-function.qmd >}}
+{{< include /mds/_subfiles/calculus/_def-gamma-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/calculus/_exm-gamma-function-one.qmd >}}
+{{< include /mds/_subfiles/calculus/_exm-gamma-function-one.qmd >}}

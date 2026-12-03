@@ -1,175 +1,175 @@
 # Polynomials {#sec-polynomials}
 
-{{< include mds/_subfiles/algebra/_exr-polynomial-degree.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-polynomial-degree.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-polynomial-degree.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-polynomial-degree.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-constant-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-constant-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-constant-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-constant-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-polynomial.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-polynomial.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-polynomial-nonzero.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-polynomial-nonzero.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-polynomial-coefficient.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-polynomial-coefficient.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-polynomial-degree.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-polynomial-degree.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-polynomial-leading-coefficient.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-polynomial-leading-coefficient.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-quadratic-cubic.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-quadratic-cubic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-quadratic-cubic.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-quadratic-cubic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-parabola.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-parabola.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-parabola.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-parabola.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-monomial.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-monomial.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-monomial.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-monomial.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-monomial-degree.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-monomial-degree.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-monomial-degree.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-monomial-degree.qmd >}}
 
 # Even and odd functions {#sec-even-odd-functions}
 
-{{< include mds/_subfiles/algebra/_def-even-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-even-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-even-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-even-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-odd-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-odd-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-odd-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-odd-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-neither-even-nor-odd.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-neither-even-nor-odd.qmd >}}
 
 # Affine and linear functions of one variable {#sec-affine-linear-functions}
 
-{{< include mds/_subfiles/algebra/_def-affine-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-affine-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-slope.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-slope.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-intercept.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-intercept.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-intercept-term.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-intercept-term.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-x-intercept.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-x-intercept.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-intercepts-affine.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-intercepts-affine.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-linear-function.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-linear-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-affine-function-props.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-affine-function-props.qmd >}}
 
 # Limits of sequences {#sec-sequence-limits}
 
-{{< include mds/_subfiles/algebra/_def-sequence-limit.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-sequence-limit.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-sequence-limit.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-sequence-limit.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-convergent-sequence.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-convergent-sequence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-convergent-sequence.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-convergent-sequence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-divergent-sequence.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-divergent-sequence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-divergent-sequence.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-divergent-sequence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-diverges-to-infinity.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-diverges-to-infinity.qmd >}}
 
 # Series {#sec-series}
 
-{{< include mds/_subfiles/algebra/_def-non-decreasing.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-non-decreasing.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-non-decreasing.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-non-decreasing.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-partial-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-partial-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-partial-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-partial-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-infinite-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-infinite-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-infinite-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-infinite-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_lem-nonneg-series.qmd >}}
+{{< include /mds/_subfiles/algebra/_lem-nonneg-series.qmd >}}

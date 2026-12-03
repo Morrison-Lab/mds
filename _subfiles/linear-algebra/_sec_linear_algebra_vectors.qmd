@@ -3,138 +3,138 @@
 reticulate::py_require("numpy")
 ```
 
-{{< include mds/_subfiles/linear-algebra/_exr-list-as-vector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-list-as-vector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-list-as-vector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-list-as-vector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-column-vector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-column-vector.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_note-def-column-vector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_note-def-column-vector.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-vector-mark-placement.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exr-column-vector-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-vector-mark-placement.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-column-vector-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-column-vector-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-real-coordinate-space.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-column-vector-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-real-coordinate-space-notation.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-real-coordinate-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-real-coordinate-space-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-real-coordinate-space-notation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-real-coordinate-space-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-real-coordinate-space-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-sparse-vector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-real-coordinate-space-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-sparse-vector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-sparse-vector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-sparsity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-sparse-vector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-sparsity.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-sparsity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-scalar.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-sparsity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-scalar.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-scalar.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-scalar-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-scalar.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-scalar-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-scalar-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-real-vector-valued.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-scalar-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-vector-valued.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-real-vector-valued.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-real-vector-valued.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-vector-valued.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-real-valued-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-real-vector-valued.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-real-valued-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-real-valued-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-vector-valued-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-real-valued-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-vector-valued-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-vector-valued-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-transpose.qmd >}}
-
-{{< include mds/_subfiles/linear-algebra/_note-def-transpose.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-vector-valued-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-transpose-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-transpose.qmd >}}
+
+{{< include /mds/_subfiles/linear-algebra/_note-def-transpose.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-transpose-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-transpose-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-vector-addition.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-transpose-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-vector-addition-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-vector-addition.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-vector-addition-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-vector-addition-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def_lincom.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-vector-addition-practice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_def_lincom.qmd >}}
 
 ## Special vectors
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors_special.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors_special.qmd >}}
 
 ## Orthogonality
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors_orthogonality.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sec_linear_algebra_vectors_orthogonality.qmd >}}

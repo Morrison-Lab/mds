@@ -29,8 +29,8 @@ and $\int_0^3 2\,dx = 6$ (@def-riemann-integral).
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-regularity/_def-integrand.qmd >}}
+{{< include /mds/_subfiles/integrals-regularity/_def-integrand.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-regularity/_exm-integrand.qmd >}}
+{{< include /mds/_subfiles/integrals-regularity/_exm-integrand.qmd >}}

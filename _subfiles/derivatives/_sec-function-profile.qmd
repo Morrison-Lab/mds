@@ -1,9 +1,9 @@
-{{< include mds/_subfiles/derivatives/_def-logarithmic-derivative.qmd >}}
+{{< include /mds/_subfiles/derivatives/_def-logarithmic-derivative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/derivatives/_def-function-profile.qmd >}}
+{{< include /mds/_subfiles/derivatives/_def-function-profile.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/derivatives/_exm-function-profile-logistic.qmd >}}
+{{< include /mds/_subfiles/derivatives/_exm-function-profile-logistic.qmd >}}

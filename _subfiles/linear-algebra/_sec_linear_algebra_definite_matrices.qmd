@@ -3,90 +3,90 @@
 reticulate::py_require("numpy")
 ```
 
-{{< include mds/_subfiles/linear-algebra/_def-positive-semidefinite.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-positive-semidefinite.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-positive-semidefinite.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-positive-semidefinite.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-gram-properties.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-gram-properties.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-gram-properties.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-gram-properties.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_cor-self-outer-product-psd.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_cor-self-outer-product-psd.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-self-outer-product-psd.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-self-outer-product-psd.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-positive-definite.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-positive-definite.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-positive-definite.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-positive-definite.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-positive-definite-symmetry.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-positive-definite-symmetry.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_notes-positive-definite.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_thm-definite-eigenvalues.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_notes-positive-definite.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-condition-number.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-definite-eigenvalues.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-condition-number.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-condition-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-matrix-condition-number.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-condition-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-matrix-condition-number.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-matrix-condition-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-matrix-condition-number.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-matrix-condition-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-condition-number-gram.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-matrix-condition-number.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-condition-number-gram.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-condition-number-gram.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-ill-conditioned.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-condition-number-gram.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-well-conditioned.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-ill-conditioned.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-ill-conditioned.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-well-conditioned.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-pd-inverse.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-ill-conditioned.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-paraboloid.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-pd-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_def-paraboloid.qmd >}}

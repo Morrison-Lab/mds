@@ -36,8 +36,8 @@
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-regularity/_def-jump-discontinuity.qmd >}}
+{{< include /mds/_subfiles/integrals-regularity/_def-jump-discontinuity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/integrals-regularity/_exm-jump-discontinuity.qmd >}}
+{{< include /mds/_subfiles/integrals-regularity/_exm-jump-discontinuity.qmd >}}

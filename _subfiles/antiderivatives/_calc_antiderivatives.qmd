@@ -1,21 +1,21 @@
-{{< include mds/_subfiles/antiderivatives/_def-antiderivative.qmd >}}
+{{< include /mds/_subfiles/antiderivatives/_def-antiderivative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/antiderivatives/_def-indefinite-integral.qmd >}}
+{{< include /mds/_subfiles/antiderivatives/_def-indefinite-integral.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/antiderivatives/_exm-antiderivative-power.qmd >}}
+{{< include /mds/_subfiles/antiderivatives/_exm-antiderivative-power.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/antiderivatives/_thm-integral-rules.qmd >}}
+{{< include /mds/_subfiles/antiderivatives/_thm-integral-rules.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/antiderivatives/_exm-integral-rules-quadratic.qmd >}}
+{{< include /mds/_subfiles/antiderivatives/_exm-integral-rules-quadratic.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/videos/_note-video-integral-rules.qmd >}}
+{{< include /mds/_subfiles/videos/_note-video-integral-rules.qmd >}}
