@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 15:41:11 (PST)
+Last modified: 2026-12-02 17:01:31 (PST)
 
 # 1 Limits and derivatives
 
@@ -197,6 +197,10 @@ Last modified: 2026-12-01 15:41:11 (PST)
 
 > **NOTE:**
 >
+> *Remark 2* (Notation for one-sided derivatives). These notes let $f'_+(c)$ denote the [right-hand derivative](#def-right-hand-derivative) of $f$ at $c$ and $f'_-(c)$ denote the [left-hand derivative](#def-left-hand-derivative).
+
+> **NOTE:**
+>
 > **Example 6 (One-sided derivatives of** $\mathopen{}\left|x\right|\mathclose{}$ at $0$) Let $f(x) = \mathopen{}\left|x\right|\mathclose{}$, the [absolute value](algebra-basics.llms.md#def-absolute-value), and $c = 0$.
 >
 > - For $h > 0$, $\mathopen{}\left|h\right|\mathclose{} = h$, so
@@ -303,7 +307,7 @@ Last modified: 2026-12-01 15:41:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (“Smooth” in statistics and machine learning). Statistics and machine learning texts often use “smooth” loosely, for a function with as many [derivatives](#def-derivative) as the reasoning at hand needs, usually two. For example, a [cubic](algebra-polynomials.llms.md#def-cubic-polynomial) spline, a curve made of [polynomial](algebra-polynomials.llms.md#def-polynomial) pieces of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $3$ that meet at knots with matching first and [second derivatives](#def-second-derivative), is called smooth, although its third derivative jumps at each knot, so it is not smooth in the sense of [Definition 14](#def-smooth-function). When a claim depends on the number of derivatives, name that number (“twice-differentiable”) rather than saying “smooth”.
+> *Remark 3* (“Smooth” in statistics and machine learning). Statistics and machine learning texts often use “smooth” loosely, for a function with as many [derivatives](#def-derivative) as the reasoning at hand needs, usually two. For example, a [cubic](algebra-polynomials.llms.md#def-cubic-polynomial) spline, a curve made of [polynomial](algebra-polynomials.llms.md#def-polynomial) pieces of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $3$ that meet at knots with matching first and [second derivatives](#def-second-derivative), is called smooth, although its third derivative jumps at each knot, so it is not smooth in the sense of [Definition 14](#def-smooth-function). When a claim depends on the number of derivatives, name that number (“twice-differentiable”) rather than saying “smooth”.
 
 # 2 Derivative rules
 
@@ -993,7 +997,7 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{1}$$
 
 > **NOTE:**
 >
-> *Remark 3* (The “linear” approximation is affine). The linear approximation $\hat{f}_w$ ([Definition 18](#def-linear-approximation)) is an [affine function](algebra-polynomials.llms.md#def-affine-function) of the step $\varepsilon$: its [slope](algebra-polynomials.llms.md#def-slope) is $\frac{d }{d w}f(w)$ and its [intercept](algebra-polynomials.llms.md#def-intercept) is $f(w)$. It is [linear](algebra-polynomials.llms.md#def-linear-function) in $\varepsilon$ only when $f(w) = 0$. The name “linear approximation” uses “linear” in the looser sense of elementary algebra ([remark](algebra-polynomials.llms.md#rem-linear-function-terminology)). Boyd and Vandenberghe [\[16\]](#ref-boyd2018vmls), section 2.2, treats the [first-order Taylor approximation](#def-linear-approximation) as an affine function for [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of several variables as well.
+> *Remark 4* (The “linear” approximation is affine). The linear approximation $\hat{f}_w$ ([Definition 18](#def-linear-approximation)) is an [affine function](algebra-polynomials.llms.md#def-affine-function) of the step $\varepsilon$: its [slope](algebra-polynomials.llms.md#def-slope) is $\frac{d }{d w}f(w)$ and its [intercept](algebra-polynomials.llms.md#def-intercept) is $f(w)$. It is [linear](algebra-polynomials.llms.md#def-linear-function) in $\varepsilon$ only when $f(w) = 0$. The name “linear approximation” uses “linear” in the looser sense of elementary algebra ([remark](algebra-polynomials.llms.md#rem-linear-function-terminology)). Boyd and Vandenberghe [\[16\]](#ref-boyd2018vmls), section 2.2, treats the [first-order Taylor approximation](#def-linear-approximation) as an affine function for [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of several variables as well.
 
 > **NOTE:**
 >
