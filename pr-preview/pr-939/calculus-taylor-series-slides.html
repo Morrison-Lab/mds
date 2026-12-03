@@ -9,16 +9,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Math for Data Science – Taylor Series</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Math for Data Science – Taylor Series</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -57,18 +125,14 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
-  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script>
-
-  <script type="text/plain" cookie-consent="tracking">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script><script type="text/plain" cookie-consent="tracking">
 
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-VLDZY2T3JF', { 'anonymize_ip': true});
-  </script>
-  
-  <script type="text/javascript" charset="UTF-8">
+  </script><script type="text/javascript" charset="UTF-8">
   document.addEventListener('DOMContentLoaded', function () {
   cookieconsent.run({
     "notice_banner_type":"simple",
@@ -83,13 +147,11 @@
   "language":"en"
     });
   });
-  </script> 
-    
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -177,7 +239,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -189,8 +251,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -219,7 +280,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -284,33 +345,24 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Taylor Series</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Taylor Series</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-01 15:41:08 (PST)</p>
-</section>
-<section class="slide level2">
-
-
-</section>
-<section id="sec-taylor-series" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Taylor polynomials and series</h2>
-</section>
-<section class="slide level2">
-
-<div id="def-taylor-polynomial" class="theorem definition">
+  <p class="date">Last modified: 2026-12-02 17:01:30 (PST)</p>
+</section><section class="slide level2"></section><section id="sec-taylor-series" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Taylor polynomials and series</h2>
+</section><section class="slide level2"><div id="def-taylor-polynomial" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Taylor polynomial (Taylor expansion))</strong></span> &nbsp;</p>
 <!-- def-equiv-ok: the second line writes out the terms of the defining sum, not a result -->
-<!-- no-graph: the graph is tracked in mds#859 -->
 <!-- check-definition-expectation: allow -->
 <!-- The sum above weights derivatives by powers of (x - x0), not probabilities, so no expectation fits. -->
 <p>Let <span class="math inline">\(f\)</span> be a function that has at least <span class="math inline">\(n\)</span> derivatives at a point <span class="math inline">\(x_0\)</span>. The <strong>Taylor polynomial</strong> (also called the <strong>Taylor expansion</strong>) of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(n\)</span> for <span class="math inline">\(f\)</span> centered at <span class="math inline">\(x_0\)</span> is:</p>
@@ -322,10 +374,7 @@ P_n(x)
 \end{aligned}
 \tag{1}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-taylor-polynomial-exponential" class="theorem example">
+</section><section class="slide level2"><div id="exm-taylor-polynomial-exponential" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Taylor series of the exponential function)</strong></span> For <span class="math inline">\(f(x) = e^x\)</span> centered at <span class="math inline">\(x_0 = 0\)</span>, every derivative is</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -343,23 +392,54 @@ P_n(x)
 \]</span></p>
 <p>Because the remainder <span class="math inline">\(R_n(x) \to 0\)</span> as <span class="math inline">\(n \to \infty\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span>, the Taylor series converges everywhere to <span class="math inline">\(e^x\)</span>:</p>
 <p><span class="math display">\[e^x = \sum_{k=0}^\infty \frac{x^k}{k!}\]</span></p>
+<p>The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> shows <span class="math inline">\(f(x) = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}\)</span> with its <a href="#/def-taylor-polynomial">Taylor polynomials</a> <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> and <span class="math inline">\(P_3\)</span> centered at <span class="math inline">\(x_0 = 0\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>f_values <span class="ot">&lt;-</span> <span class="fu">exp</span>(x)</span>
+<span id="cb1-3"><a aria-label="3"></a>p1_values <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> x</span>
+<span id="cb1-4"><a aria-label="4"></a>p2_values <span class="ot">&lt;-</span> p1_values <span class="sc">+</span> x<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb1-5"><a aria-label="5"></a>p3_values <span class="ot">&lt;-</span> p2_values <span class="sc">+</span> x<span class="sc">^</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">6</span></span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a>exp_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x, <span class="at">y =</span> f_values, <span class="at">curve =</span> <span class="st">"exp(x)"</span>)</span>
+<span id="cb1-8"><a aria-label="8"></a>p1_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x, <span class="at">y =</span> p1_values, <span class="at">curve =</span> <span class="st">"P1(x)"</span>)</span>
+<span id="cb1-9"><a aria-label="9"></a>p2_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x, <span class="at">y =</span> p2_values, <span class="at">curve =</span> <span class="st">"P2(x)"</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a>p3_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x, <span class="at">y =</span> p3_values, <span class="at">curve =</span> <span class="st">"P3(x)"</span>)</span>
+<span id="cb1-11"><a aria-label="11"></a>curves <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(exp_curve, p1_curve, p2_curve, p3_curve) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"value"</span>)</span>
+<span id="cb1-13"><a aria-label="13"></a>line_types <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-14"><a aria-label="14"></a>  <span class="st">"exp(x)"</span> <span class="ot">=</span> <span class="st">"solid"</span>,</span>
+<span id="cb1-15"><a aria-label="15"></a>  <span class="st">"P1(x)"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
+<span id="cb1-16"><a aria-label="16"></a>  <span class="st">"P2(x)"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
+<span id="cb1-17"><a aria-label="17"></a>  <span class="st">"P3(x)"</span> <span class="ot">=</span> <span class="st">"dashed"</span></span>
+<span id="cb1-18"><a aria-label="18"></a>)</span>
+<span id="cb1-19"><a aria-label="19"></a></span>
+<span id="cb1-20"><a aria-label="20"></a>taylor_plot <span class="ot">&lt;-</span> curves <span class="sc">|&gt;</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">colour =</span> curve, <span class="at">linetype =</span> curve) <span class="sc">+</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> line_types) <span class="sc">+</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>)</span>
+<span id="cb1-26"><a aria-label="26"></a></span>
+<span id="cb1-27"><a aria-label="27"></a>taylor_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-taylor-polynomial-exponential" class="quarto-float quarto-figure quarto-figure-center" alt="The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-taylor-polynomial-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.
+</figcaption><div aria-describedby="fig-taylor-polynomial-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0."><img data-src="calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png" alt="The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it." width="672"></a>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-maclaurin-polynomial" class="theorem definition">
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-maclaurin-polynomial" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Maclaurin polynomial)</strong></span> When <span class="math inline">\(x_0 = 0\)</span>, the Taylor polynomial <span class="math inline">\(P_n(x)\)</span> (<a href="#/def-taylor-polynomial" class="quarto-xref">Definition&nbsp;1</a>) is called the <strong>Maclaurin polynomial</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-taylor-series" class="theorem definition">
+</section><section class="slide level2"><div id="def-taylor-series" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Taylor series)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\(x_0\)</span> be as in <a href="#/def-taylor-polynomial" class="quarto-xref">Definition&nbsp;1</a>. When <span class="math inline">\(f\)</span> is infinitely differentiable and the series converges to <span class="math inline">\(f(x)\)</span> on an open interval containing <span class="math inline">\(x_0\)</span>, the infinite sum <span class="math inline">\(\sum_{k=0}^\infty \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k\)</span> is the <strong>Taylor series</strong> of <span class="math inline">\(f\)</span> centered at <span class="math inline">\(x_0\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-tip callout-titled callout-style-default">
+</section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -370,18 +450,15 @@ P_n(x)
 <div class="callout-content">
 <p>Chapter 11 of the <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"><em>Essence of calculus</em></a> series by 3Blue1Brown develops the geometric and polynomial intuition behind Taylor approximations:</p>
 <ul>
-<li><a href="https://www.youtube.com/watch?v=3d6DsjIBzJ4">Taylor series</a> shows how higher-order derivatives match the curvature and rate of change of a function near a point to build polynomial approximations (<a href="#/def-taylor-polynomial" class="quarto-xref">Definition&nbsp;1</a>).</li>
+<li>
+<a href="https://www.youtube.com/watch?v=3d6DsjIBzJ4">Taylor series</a> shows how higher-order derivatives match the curvature and rate of change of a function near a point to build polynomial approximations (<a href="#/def-taylor-polynomial" class="quarto-xref">Definition&nbsp;1</a>).</li>
 </ul>
 </div>
 </div>
 </div>
-</section>
-<section id="sec-taylor-elementary" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Polynomials, exponentials and trigonometric functions</h2>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-poly-zero" class="theorem exercise">
+</section><section id="sec-taylor-elementary" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Polynomials, exponentials and trigonometric functions</h2>
+</section><section class="slide level2"><div id="exr-miller-taylor-poly-zero" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Taylor polynomial of a polynomial at the origin)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.16.</p>
 <p>Find the first five terms (up to degree 4) of the Taylor series for</p>
 <p><span class="math display">\[f(x) = x^8 + x^4 + 3\]</span></p>
@@ -410,10 +487,7 @@ P_4(x)
 \]</span></p>
 <p>Because <span class="math inline">\(f\)</span> is already a polynomial centered at <span class="math inline">\(0\)</span>, its Taylor polynomial of degree 4 simply collects its terms of degree at most 4.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-poly-nonzero" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-poly-nonzero" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Taylor expansion of a polynomial at a nonzero point)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.17.</p>
 <p>Find the first three terms (up to degree 2) of the Taylor series for</p>
 <p><span class="math display">\[f(x) = x^8 + x^4 + 3\]</span></p>
@@ -440,10 +514,7 @@ P_2(x)
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-taylor-polynomial-cosine" class="theorem example">
+</section><section class="slide level2"><div id="exm-taylor-polynomial-cosine" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Taylor series of the cosine function)</strong></span> For <span class="math inline">\(f(x) = \cos x\)</span> centered at <span class="math inline">\(x_0 = 0\)</span>, the derivatives follow a repeating cycle of length 4:</p>
 <p><span class="math display">\[\begin{aligned}
 f(0) &amp;= \cos(0) \\
@@ -464,10 +535,7 @@ f'''(0) &amp;= \sin(0) \\
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-taylor-polynomial-sine" class="theorem example">
+</section><section class="slide level2"><div id="exm-taylor-polynomial-sine" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Taylor series of the sine function)</strong></span> For <span class="math inline">\(f(x) = \sin x\)</span> centered at <span class="math inline">\(x_0 = 0\)</span>, the derivatives evaluate at <span class="math inline">\(0\)</span> to <span class="math inline">\(f^{(2k)}(0) = 0\)</span> and <span class="math inline">\(f^{(2k+1)}(0) = (-1)^k\)</span> for all <span class="math inline">\(k \ge 0\)</span>. The Taylor series converges everywhere to <span class="math inline">\(\sin x\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -477,10 +545,7 @@ f'''(0) &amp;= \sin(0) \\
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-cos-scaled" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-cos-scaled" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Taylor expansion of a scaled cosine)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.18.</p>
 <p>Find the terms up to degree 4 in the Taylor series for</p>
 <p><span class="math display">\[f(x) = \cos(5x)\]</span></p>
@@ -499,10 +564,7 @@ f'''(0) &amp;= \sin(0) \\
 \]</span></p>
 <p><em>Remark:</em> Substituting into known Taylor expansions avoids computing high-order derivatives by hand.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-cos-cubed" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-cos-cubed" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Taylor series of a power of a function)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.19.</p>
 <p>Find the terms up to degree 4 in the Taylor series for</p>
 <p><span class="math display">\[f(x) = \cos^3(5x)\]</span></p>
@@ -520,10 +582,7 @@ f'''(0) &amp;= \sin(0) \\
 &amp;= 1 - \frac{75}{2}x^2 + \frac{4375}{8}x^4 + O(x^6)
 \end{aligned}\]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-exp-base" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-exp-base" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Linear Taylor polynomial of the exponential)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.20.</p>
 <p>Find the first two terms (degree 1) of the Taylor series for</p>
 <p><span class="math display">\[f(x) = e^x\]</span></p>
@@ -559,10 +618,7 @@ e^x &amp;= \sum_{n=0}^\infty \frac{x^n}{n!} \\
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-exp-power" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-exp-power" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Taylor series of a composite exponential)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.21.</p>
 <p>Find the first six terms (up to degree 5) of the Taylor series for</p>
 <p><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\]</span></p>
@@ -580,13 +636,9 @@ P_5(x)
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section id="sec-taylor-compound" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> Roots, logarithms and compound functions</h2>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-normal-density" class="theorem exercise">
+</section><section id="sec-taylor-compound" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Roots, logarithms and compound functions</h2>
+</section><section class="slide level2"><div id="exr-miller-taylor-normal-density" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Taylor expansion of the normal density)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.22.</p>
 <p>Find the terms up to degree 3 of the Taylor series for the standard normal density</p>
 <p><span class="math display">\[\phi(x) = \frac{1}{\sqrt{2\pi}}{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></p>
@@ -600,20 +652,14 @@ P_5(x)
 <p>Up to degree 3, the odd powers vanish by symmetry, so:</p>
 <p><span class="math display">\[P_3(x) = \frac{1}{\sqrt{2\pi}} - \frac{x^2}{2\sqrt{2\pi}}\]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-taylor-normal-density" class="theorem">
+</section><section class="slide level2"><div id="thm-taylor-normal-density" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Maclaurin polynomial of the standard normal density)</strong></span> The Maclaurin polynomial (<a href="#/def-maclaurin-polynomial" class="quarto-xref">Definition&nbsp;2</a>) of degree 3 of the standard normal density <span class="math inline">\(\phi(x) = \frac{1}{\sqrt{2\pi}}{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\)</span> is</p>
 <p><span class="math display">\[P_3(x) = \frac{1}{\sqrt{2\pi}} - \frac{x^2}{2\sqrt{2\pi}}\]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-taylor-normal-density" class="quarto-xref">Exercise&nbsp;7</a>, worked in <a href="#/sol-miller-taylor-normal-density" class="quarto-xref">Solution&nbsp;7</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-sqrt" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-sqrt" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Taylor expansion of the square root)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.23.</p>
 <p>Find the first three terms (up to degree 2) of the Taylor series for</p>
 <p><span class="math display">\[f(x) = \sqrt{x}\]</span></p>
@@ -643,10 +689,7 @@ f''(x) &amp;= -\frac{1}{4}x^{-3/2}
 <p>The degree-2 Taylor polynomial is:</p>
 <p><span class="math display">\[P_2(x) = \frac{\sqrt{3}}{3} + \frac{\sqrt{3}}{2}\mathopen{}\left(x - \frac{1}{3}\right)\mathclose{} - \frac{3\sqrt{3}}{8}\mathopen{}\left(x - \frac{1}{3}\right)\mathclose{}^2\]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-cube-root" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-cube-root" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (Taylor expansion of a fractional power)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.24.</p>
 <p>Find the first three terms of the Taylor series for</p>
 <p><span class="math display">\[f(x) = (1 + x)^{1/3}\]</span></p>
@@ -672,10 +715,7 @@ f''(x) &amp;= -\frac{2}{9}(1 + x)^{-5/3}
 <p>Dividing <span class="math inline">\(f''(1/2)\)</span> by <span class="math inline">\(2!\)</span> gives <span class="math inline">\(-\frac{1}{9}\mathopen{}\left(\frac{2}{3}\right)\mathclose{}^{5/3}\)</span>. The Taylor polynomial is:</p>
 <p><span class="math display">\[P_2(x) = \mathopen{}\left(\frac{3}{2}\right)\mathclose{}^{1/3} + \frac{1}{3}\mathopen{}\left(\frac{2}{3}\right)\mathclose{}^{2/3}\mathopen{}\left(x - \frac{1}{2}\right)\mathclose{} - \frac{1}{9}\mathopen{}\left(\frac{2}{3}\right)\mathclose{}^{5/3}\mathopen{}\left(x - \frac{1}{2}\right)\mathclose{}^2\]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-x-log-x" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-x-log-x" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (Taylor expansion of <span class="math inline">\(x \log x\)</span>)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.25.</p>
 <p>Find the first three terms (up to degree 2) of the Taylor series for</p>
 <p><span class="math display">\[f(x) = x\log x\]</span></p>
@@ -705,10 +745,7 @@ P_2(x)
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-log-one-plus-x" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-log-one-plus-x" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11 (Maclaurin series of <span class="math inline">\(\log(1 + x)\)</span>)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.26.</p>
 <p>Find the first three terms of the Taylor series for</p>
 <p><span class="math display">\[f(x) = \log(1 + x)\]</span></p>
@@ -729,20 +766,14 @@ f'''(x) &amp;= 2(1 + x)^{-3} \implies f'''(0) = 2
 <p>The Taylor polynomial of degree 3 is:</p>
 <p><span class="math display">\[P_3(x) = x - \frac{x^2}{2} + \frac{x^3}{3}\]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-taylor-log-one-plus-x" class="theorem">
+</section><section class="slide level2"><div id="thm-taylor-log-one-plus-x" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Maclaurin polynomial of <span class="math inline">\(\log(1 + x)\)</span>)</strong></span> The Maclaurin polynomial (<a href="#/def-maclaurin-polynomial" class="quarto-xref">Definition&nbsp;2</a>) of degree 3 of <span class="math inline">\(f(x) = \log(1 + x)\)</span> is</p>
 <p><span class="math display">\[P_3(x) = x - \frac{x^2}{2} + \frac{x^3}{3}\]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-taylor-log-one-plus-x" class="quarto-xref">Exercise&nbsp;11</a>, worked in <a href="#/sol-miller-taylor-log-one-plus-x" class="quarto-xref">Solution&nbsp;11</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-log-one-minus-x" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-log-one-minus-x" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12 (Maclaurin series of <span class="math inline">\(\log(1 - x)\)</span>)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.27.</p>
 <p>Find the terms up to degree 3 of the Taylor series for</p>
 <p><span class="math display">\[f(x) = \log(1 - x)\]</span></p>
@@ -758,20 +789,14 @@ f'''(x) &amp;= 2(1 + x)^{-3} \implies f'''(0) = 2
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-taylor-log-one-minus-x" class="theorem">
+</section><section class="slide level2"><div id="thm-taylor-log-one-minus-x" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Maclaurin polynomial of <span class="math inline">\(\log(1 - x)\)</span>)</strong></span> The Maclaurin polynomial (<a href="#/def-maclaurin-polynomial" class="quarto-xref">Definition&nbsp;2</a>) of degree 3 of <span class="math inline">\(f(x) = \log(1 - x)\)</span> is</p>
 <p><span class="math display">\[P_3(x) = -x - \frac{x^2}{2} - \frac{x^3}{3}\]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-taylor-log-one-minus-x" class="quarto-xref">Exercise&nbsp;12</a>, worked in <a href="#/sol-miller-taylor-log-one-minus-x" class="quarto-xref">Solution&nbsp;12</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-log-product-exp" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-log-product-exp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 13 (Taylor series of <span class="math inline">\(\log((1 - x)e^x)\)</span>)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.28.</p>
 <p>Find the first two non-zero terms of the Taylor series for</p>
 <p><span class="math display">\[f(x) = \log((1 - x)e^x)\]</span></p>
@@ -797,10 +822,7 @@ f(x)
 <p>The constant and linear terms vanish (<span class="math inline">\(f(0) = 0\)</span>, <span class="math inline">\(f'(0) = 0\)</span>). The first two non-zero terms are:</p>
 <p><span class="math display">\[-\frac{x^2}{2} - \frac{x^3}{3}\]</span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-miller-taylor-product-cos-log" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-miller-taylor-product-cos-log" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 14 (Taylor series of a product of known expansions)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.29.</p>
 <p>Find the terms up to degree 2 of the Taylor series for</p>
 <p><span class="math display">\[f(x) = \cos(x)\log(1 + x)\]</span></p>
@@ -822,10 +844,7 @@ f(x)
 \end{aligned}
 \]</span></p>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="exr-miller-taylor-log-scaled" class="theorem exercise">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="exr-miller-taylor-log-scaled" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 15 (Taylor series of <span class="math inline">\(\log(1 + 2x)\)</span>)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.30.</p>
 <p>Find the first two non-zero terms of the Taylor series for</p>
 <p><span class="math display">\[f(x) = \log(1 + 2x)\]</span></p>
@@ -915,9 +934,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 window.addEventListener("load", alignEquationAnchorsWithDefault);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1031,38 +1048,22 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-problifesavercalc" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. J. Miller, <em>The probability lifesaver: Calculus review problems</em>. 2016. Available: <a href="https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf">https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">S. J. Miller, <em>The probability lifesaver: Calculus review problems</em>. 2016. Available: <a href="https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf">https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf</a>
+</div>
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1253,8 +1254,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1298,8 +1298,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1529,7 +1528,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

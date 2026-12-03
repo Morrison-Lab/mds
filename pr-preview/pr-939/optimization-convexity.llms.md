@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 15:41:08 (PST)
+Last modified: 2026-12-02 17:01:30 (PST)
 
 > **NOTE:**
 >
@@ -1330,7 +1330,115 @@ Last modified: 2026-12-01 15:41:08 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (Second-derivative test for concavity)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
+> **Theorem 8 (A function convex at a point has a positive semidefinite Hessian there)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathbb{R}^p$. If $f$ is [convex at](#def-convex-at) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, then the [Hessian](vector-calculus-hessian.llms.md#def-hessian) $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ is [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite): its [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) is nonnegative at every vector,
+>
+> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ge 0
+> \quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^p.
+> \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $r > 0$ be a radius for which $f$ is [convex on](#def-convex-on) the [open ball](vector-calculus-hessian.llms.md#def-ball) $B$ of radius $r$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, and fix $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^p$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. For $h \in \mathopen{}\left(0, r / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\right)\mathclose{}$, the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 - h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ are in $B$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is their midpoint, so convexity on $B$ gives
+>
+> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \le \tfrac{1}{2} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) + \tfrac{1}{2} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 - h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}).
+> \tag{3}$$
+>
+> The proof of [Theorem 7](#thm-convex-hessian-converse) uses convexity only through this midpoint [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), and only for $h$ near $0$. That proof, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ and $h < r / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}$, gives ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ge 0$. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the [quadratic form](linear-algebra-special-matrices.llms.md#def-quadratic-form) is $0$.
+
+> **NOTE:**
+>
+> **Example 16 (Using the Hessian condition, and where it stops)**  
+>
+> - For $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2$, the [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{diag}(2, -2)$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = {(0, 1)}^{\top}$ gives ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\, \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -2 < 0$, so $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is not [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite). By [Theorem 8](#thm-convex-at-hessian), $f$ is not [convex at](#def-convex-at) any [point](linear-algebra-vectors.llms.md#def-real-coordinate-space).
+>
+> - For $f(x) = x^3$, the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $f''(0) = 0$ is nonnegative, so the conclusion of [Theorem 8](#thm-convex-at-hessian) holds at $0$, but $f$ is not convex at $0$. Take any $r > 0$, and let $\varepsilon= \tfrac{1}{2} r$. With $x = -\varepsilon$, $y = \tfrac{1}{2} \varepsilon$ and $t = \tfrac{1}{3}$, both points are in the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $0$, and their [weighted average](linear-algebra-vectors.llms.md#def-weighted-average) is $0$:
+>
+>   $$\begin{aligned}
+>   t x + (1 - t) y
+>   &= -\tfrac{1}{3} \varepsilon+ \tfrac{2}{3} \cdot \tfrac{1}{2} \varepsilon
+>   && \text{(substitute)}
+>   \\
+>   &= 0,
+>   && \text{(} \tfrac{2}{3} \cdot \tfrac{1}{2} = \tfrac{1}{3} \text{)}
+>   \end{aligned}
+>   \tag{4}$$
+>
+>   where $f(0) = 0$. The [chord](algebra-convexity.llms.md#def-chord) is lower:
+>
+>   $$\begin{aligned}
+>   \tfrac{1}{3} f(-\varepsilon) + \tfrac{2}{3} f\mathopen{}\left(\tfrac{1}{2} \varepsilon\right)\mathclose{}
+>   &= -\tfrac{1}{3} \varepsilon^3 + \tfrac{2}{3} \cdot \tfrac{1}{8} \varepsilon^3
+>   && \text{(substitute)}
+>   \\
+>   &= -\tfrac{1}{4} \varepsilon^3
+>   && \text{(} -\tfrac{4}{12} + \tfrac{1}{12} = -\tfrac{3}{12} \text{)}
+>   \\
+>   &< 0.
+>   && \text{(} \varepsilon> 0 \text{)}
+>   \end{aligned}
+>   \tag{5}$$
+>
+>   So the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 8](#thm-convex-at-hessian) is false: a positive semidefinite Hessian at a point does not make $f$ [convex at](#def-convex-at) that point.
+>
+> [Figure 12](#fig-convex-at-hessian) draws the chord for $x^3$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > ch_x_ch <- seq(-1.2, 1.2, length.out = 241)
+> > ch_graph_ch <- tibble::tibble(x = ch_x_ch, f = ch_x_ch^3) |>
+> >   labelled::set_variable_labels(x = "x", f = "f(x)")
+> > ch_ends_ch <- c(-1, 0.5)
+> > ch_chord_ch <- tibble::tibble(x = ch_ends_ch, f = ch_ends_ch^3)
+> > ch_mid_x_ch <- c(0, 0)
+> > ch_mid_f_ch <- c(-0.25, 0)
+> > ch_mid_ch <- tibble::tibble(x = ch_mid_x_ch, f = ch_mid_f_ch)
+> > ch_mid_cols_ch <- c("#D55E00", "#0072B2")
+> > ch_graph_ch |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = f) +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::geom_line(
+> >     data = ch_chord_ch, colour = "#D55E00", linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(data = ch_chord_ch, colour = "#D55E00", size = 2) +
+> >   ggplot2::geom_point(data = ch_mid_ch, colour = ch_mid_cols_ch, size = 2) +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > ch_x_py = np.linspace(-1.2, 1.2, 241)
+> > ch_ends_py = np.array([-1, 0.5])
+> > fig, ax = plt.subplots(figsize=(6, 3.5))
+> > ax.plot(ch_x_py, ch_x_py**3, color="#0072B2")
+> > ax.plot(ch_ends_py, ch_ends_py**3, "--o", color="#D55E00", markersize=4)
+> > ax.plot([0], [-0.25], "o", color="#D55E00", markersize=4)
+> > ax.plot([0], [0], "o", color="#0072B2", markersize=4)
+> > ax.set_xlabel("x")
+> > ax.set_ylabel("f(x)")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![The graph of f(x) = x^3 for x from -1.2 to 1.2, flat at the origin. A dashed vermilion chord joins (-1, -1) and (0.5, 0.125) and passes through (0, -0.25), below the graph's value 0 at x = 0.](optimization-convexity_files/figure-html/convex-at-hessian-r-1.png)](optimization-convexity_files/figure-html/convex-at-hessian-r-1.png "Figure 12: The graph of f(x) = x^3 from Example 16, with \varepsilon= 1. Above x = 0, the dashed chord from -1 to \tfrac{1}{2} is at height -\tfrac{1}{4}, which is below f(0) = 0, although f''(0) = 0.")
+> >
+> > ## Python
+> >
+> > [![The graph of f(x) = x^3 for x from -1.2 to 1.2, flat at the origin. A dashed vermilion chord joins (-1, -1) and (0.5, 0.125) and passes through (0, -0.25), below the graph's value 0 at x = 0.](optimization-convexity_files/figure-html/convex-at-hessian-python-1.png)](optimization-convexity_files/figure-html/convex-at-hessian-python-1.png "Figure 12: The graph of f(x) = x^3 from Example 16, with \varepsilon= 1. Above x = 0, the dashed chord from -1 to \tfrac{1}{2} is at height -\tfrac{1}{4}, which is below f(0) = 0, although f''(0) = 0.")
+> >
+> > Figure 12: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = x^3$ from [Example 16](#exm-convex-at-hessian), with $\varepsilon= 1$. Above $x = 0$, the dashed [chord](algebra-convexity.llms.md#def-chord) from $-1$ to $\tfrac{1}{2}$ is at height $-\tfrac{1}{4}$, which is below $f(0) = 0$, although $f''(0) = 0$.
+
+> **NOTE:**
+>
+> **Theorem 9 (Second-derivative test for concavity)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
 >
 > 1.  $f$ is [concave](#def-concave) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$.
 > 2.  If $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](linear-algebra-definite-matrices.llms.md#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, then $f$ is [strictly concave](#def-strictly-concave).
@@ -1344,7 +1452,7 @@ Last modified: 2026-12-01 15:41:08 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (A strictly concave quadratic function)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$. Its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -2 \mathbf{I}_2$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, so $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \mathbf{I}_2$. For every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$,
+> **Example 17 (A strictly concave quadratic function)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$. Its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -2 \mathbf{I}_2$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, so $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \mathbf{I}_2$. For every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$,
 >
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathopen{}\left(2 \mathbf{I}_2\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
@@ -1358,7 +1466,7 @@ Last modified: 2026-12-01 15:41:08 (PST)
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \end{aligned}$$
 >
-> so $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](linear-algebra-definite-matrices.llms.md#def-positive-definite), and $f$ is [strictly concave](#def-strictly-concave) by part 2 of [Theorem 8](#thm-concave-hessian). [Figure 12](#fig-concave-hessian) shows the dome that its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) forms.
+> so $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](linear-algebra-definite-matrices.llms.md#def-positive-definite), and $f$ is [strictly concave](#def-strictly-concave) by part 2 of [Theorem 9](#thm-concave-hessian). [Figure 13](#fig-concave-hessian) shows the dome that its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) forms.
 >
 > > **NOTE:**
 > >
@@ -1414,11 +1522,11 @@ Last modified: 2026-12-01 15:41:08 (PST)
 > >
 > > ## R
 > >
-> > [![Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5, a dome with its highest point, height 1, at the origin, falling off equally in every direction.](optimization-convexity_files/figure-html/concave-hessian-python-1.png)](optimization-convexity_files/figure-html/concave-hessian-python-1.png "Figure 12: The graph of the strictly concave function f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2 of Example 16 is a dome with its highest point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.")
+> > [![Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5, a dome with its highest point, height 1, at the origin, falling off equally in every direction.](optimization-convexity_files/figure-html/concave-hessian-python-1.png)](optimization-convexity_files/figure-html/concave-hessian-python-1.png "Figure 13: The graph of the strictly concave function f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2 of Example 17 is a dome with its highest point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.")
 > >
 > > ## Python
 > >
-> > Figure 12: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [strictly concave function](#def-strictly-concave) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2$ of [Example 16](#exm-concave-hessian) is a dome with its highest point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> > Figure 13: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [strictly concave function](#def-strictly-concave) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2$ of [Example 17](#exm-concave-hessian) is a dome with its highest point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >
@@ -1442,7 +1550,7 @@ Last modified: 2026-12-01 15:41:08 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (A convex function, and a non-convex one)**  
+> **Example 18 (A convex function, and a non-convex one)**  
 >
 > - $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2 - 2 x_1$ is convex by [Theorem 6](#thm-convex-hessian), since its Hessian is $2 \mathbf{I}_2$ ([Example 10 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-second-order-condition)), so its stationary point ${(1, 0)}^{\top}$ ([Example 2 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-stationary-point)) is a global minimizer, as completing the square showed in [Example 3 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-first-order-condition).
 > - Without convexity, a stationary point need not be a minimizer at all: $x_1^2 - x_2^2$ has the stationary point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, which is not a minimizer ([Example 3 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-first-order-condition)).
@@ -1450,11 +1558,100 @@ Last modified: 2026-12-01 15:41:08 (PST)
 
 > **NOTE:**
 >
+> **Theorem 10 (For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum)** Let $f : \mathbb{R}\to \mathbb{R}$ be a [convex function](algebra-convexity.llms.md#def-convex-function) whose [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $c$ exist. If the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is at most $0$ and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is at least $0$, then $c$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $f$:
+>
+> $$\mathopen{}\left(f'_-(c) \le 0 \text{ and } f'_+(c) \ge 0\right)\mathclose{}
+> \implies
+> f(c) \le f(x) \text{ for every } x \in \mathbb{R}.
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. Fix $h \ne 0$ and $t$ in $(0, 1]$. Convexity at the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $c + h$ and $c$, with [weight](linear-algebra-vectors.llms.md#def-weight) $t$ on $c + h$, gives
+>
+> $$f(c + th) \le t f(c + h) + (1 - t) f(c),
+> \tag{7}$$
+>
+> and subtracting $f(c)$ from both sides gives
+>
+> $$f(c + th) - f(c) \le t \mathopen{}\left(f(c + h) - f(c)\right)\mathclose{}.
+> \tag{8}$$
+>
+> Suppose $h > 0$. Dividing [Equation 8](#eq-one-sided-derivative-convex-chord) by the positive number $th$ gives
+>
+> $$\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
+> \tag{9}$$
+>
+> As $t \to 0^+$, the left side is the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) at the step $th \to 0^+$, so its [limit](calculus-derivatives.llms.md#def-limit) is $f'_+(c)$, and
+>
+> $$f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
+> \tag{10}$$
+>
+> Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, and $h f'_+(c) \ge 0$, so $f(c + h) - f(c) \ge 0$.
+>
+> Suppose $h < 0$. Dividing [Equation 8](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+>
+> $$\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
+> \tag{11}$$
+>
+> As $t \to 0^+$, the step $th \to 0^-$, so the left side tends to $f'_-(c)$, and
+>
+> $$f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
+> \tag{12}$$
+>
+> Multiplying by $h < 0$ reverses the inequality again: $f(c + h) - f(c) \ge h f'_-(c)$, which is at least $0$, because $h < 0$ and $f'_-(c) \le 0$.
+>
+> In both cases $f(c + h) \ge f(c)$.
+
+> **NOTE:**
+>
+> **Example 19 (A convex corner with a zero one-sided derivative)** Take $f(w) = \max\mathopen{}\left\{w^2, w^2 + w\right\}\mathclose{}$, which is $w^2$ for $w \le 0$ and $w^2 + w$ for $w > 0$. $w^2$ and $w^2 + w$ each have the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $2 > 0$, so each is [convex](algebra-convexity.llms.md#def-convex-function) by [Theorem 6](#thm-convex-hessian), and $f$ is a [convex function](algebra-convexity.llms.md#def-convex-function) by [Theorem 3](#thm-convex-max). For $h > 0$ the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(h) - f(0)\right)\mathclose{} / h$ is $h + 1$, and for $h < 0$ it is $h$, so the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are
+>
+> $$\begin{aligned}
+> f'_+(0) &= 1, \\
+> f'_-(0) &= 0.
+> \end{aligned}
+> \tag{13}$$
+>
+> The [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is $0$, not negative, so the [strict one-sided derivative test](optimization-critical-points.llms.md#thm-one-sided-derivative-strict) does not apply. [Theorem 10](#thm-one-sided-derivative-convex) does: $f'_-(0) = 0 \le 0$ and $f'_+(0) = 1 \ge 0$, so $0$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $f$. The right panel of [the one-sided derivative figure](optimization-critical-points.llms.md#fig-one-sided-derivative-test) draws $f$.
+
+> **NOTE:**
+>
+> **Exercise 1 (A convex corner that faces the other way)** Let $g(w) = \max\mathopen{}\left\{w^2, w^2 - w\right\}\mathclose{}$, which is $w^2 - w$ for $w < 0$ and $w^2$ for $w \ge 0$. $g$ is the mirror image $g(w) = f(-w)$ of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ in [Example 19](#exm-one-sided-derivative-convex).
+>
+> > **TIP:**
+> >
+> > Show that $g$ is a [convex function](algebra-convexity.llms.md#def-convex-function) with [Theorem 6](#thm-convex-hessian) and [Theorem 3](#thm-convex-max), find its [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$, and compare them with [Theorem 10](#thm-one-sided-derivative-convex).
+>
+> Use the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) of $g$ at $0$ to decide whether $0$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $g$.
+
+> **NOTE:**
+>
+> *Solution 1*. Yes: $0$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $g$.
+>
+> $w^2$ and $w^2 - w$ each have the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $2 > 0$, so each is [convex](algebra-convexity.llms.md#def-convex-function) by [Theorem 6](#thm-convex-hessian), and $g$ is a [convex function](algebra-convexity.llms.md#def-convex-function) by [Theorem 3](#thm-convex-max).
+>
+> For $h > 0$ the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(g(h) - g(0)\right)\mathclose{} / h$ is $h$, and for $h < 0$ it is $h - 1$, so the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are
+>
+> $$\begin{aligned}
+> g'_+(0) &= 0, \\
+> g'_-(0) &= -1.
+> \end{aligned}
+> \tag{14}$$
+>
+> $g'_-(0) = -1 \le 0$ and $g'_+(0) = 0 \ge 0$, so [Theorem 10](#thm-one-sided-derivative-convex) says that $0$ is a global minimizer of $g$.
+
+> **NOTE:**
+>
+> *Remark 2* (Without convexity, the non-strict condition does not give a minimum). [Theorem 10](#thm-one-sided-derivative-convex) needs $f$ to be a [convex function](algebra-convexity.llms.md#def-convex-function). $h(x) = x^3$ is not [convex](algebra-convexity.llms.md#def-convex-function): at the midpoint of $-1$ and $0$, $h(-1/2) = -1/8$ lies above the [chord](algebra-convexity.llms.md#def-chord)’s height $\mathopen{}\left(h(-1) + h(0)\right)\mathclose{} / 2 = -1/2$. $h$ is [differentiable at](calculus-derivatives.llms.md#def-differentiable) $0$ with $h'(0) = 0$, so both of its [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are $0$, and $h'_-(0) \le 0$ and $h'_+(0) \ge 0$ both hold. Yet $h(x) < 0 = h(0)$ for every $x < 0$, so $0$ is not even a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $h$. The [strict one-sided derivative test](optimization-critical-points.llms.md#thm-one-sided-derivative-strict) does not apply either, because neither one-sided derivative is strictly signed.
+
+> **NOTE:**
+>
 > **Definition 11 (Convex optimization problem, convex problem)** A [minimization problem](optimization-constrained.llms.md#def-minimization-problem) whose [objective function](optimization-constrained.llms.md#def-objective-function) is [convex](algebra-convexity.llms.md#def-convex-function) and whose [feasible set](optimization-constrained.llms.md#def-feasible-set) is a [convex set](#def-convex-set) is a **convex optimization problem** (or **convex problem**) [\[6\]](#ref-wikipedia_convex_optimization).
 
 > **NOTE:**
 >
-> **Example 18 (Minimizing over a line, and over a circle)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$. Its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $2 \mathbf{I}_2$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite), so $f$ is [convex](algebra-convexity.llms.md#def-convex-function) by part 1 of [Theorem 6](#thm-convex-hessian).
+> **Example 20 (Minimizing over a line, and over a circle)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$. Its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $2 \mathbf{I}_2$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite), so $f$ is [convex](algebra-convexity.llms.md#def-convex-function) by part 1 of [Theorem 6](#thm-convex-hessian).
 >
 > - Minimizing $f$ subject to $3 x_1 + 4 x_2 = 5$, as in [the example of a minimization problem](optimization-constrained.llms.md#exm-minimization-problem), is a [convex problem](#def-convex-optimization-problem). Its [feasible set](optimization-constrained.llms.md#def-feasible-set) $L = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : 3 x_1 + 4 x_2 = 5\right\}\mathclose{}$ is a [convex set](#def-convex-set): for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in L$ and $t \in [0, 1]$,
 >
@@ -1474,7 +1671,7 @@ Last modified: 2026-12-01 15:41:08 (PST)
 >
 > - Minimizing the same $f$ subject to $x_1^2 + x_2^2 = 1$ is not a [convex problem](#def-convex-optimization-problem), because its [feasible set](optimization-constrained.llms.md#def-feasible-set), the [unit circle](algebra-trigonometry.llms.md#def-unit-circle) $C$, is not a [convex set](#def-convex-set): ${(1, 0)}^{\top}$ and ${(-1, 0)}^{\top}$ are in $C$, but with $t = \tfrac{1}{2}$ the point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is not, since $0^2 + 0^2 = 0 \ne 1$.
 >
-> [Figure 13](#fig-convex-optimization-problem) shows both feasible sets.
+> [Figure 14](#fig-convex-optimization-problem) shows both feasible sets.
 >
 > > **NOTE:**
 > >
@@ -1551,17 +1748,17 @@ Last modified: 2026-12-01 15:41:08 (PST)
 > >
 > > ## R
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png "Figure 13: The two feasible sets of Example 18. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png "Figure 14: The two feasible sets of Example 20. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
 > > ## Python
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png "Figure 13: The two feasible sets of Example 18. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png "Figure 14: The two feasible sets of Example 20. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
-> > Figure 13: The two [feasible sets](optimization-constrained.llms.md#def-feasible-set) of [Example 18](#exm-convex-optimization-problem). The segment between two points of the line stays on the line, so minimizing over the line is a [convex problem](#def-convex-optimization-problem). The segment between two points of the circle leaves it, through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so minimizing over the circle is not.
+> > Figure 14: The two [feasible sets](optimization-constrained.llms.md#def-feasible-set) of [Example 20](#exm-convex-optimization-problem). The segment between two points of the line stays on the line, so minimizing over the line is a [convex problem](#def-convex-optimization-problem). The segment between two points of the circle leaves it, through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so minimizing over the circle is not.
 
 > **NOTE:**
 >
-> **Theorem 9 (The exponential function lies above its tangent line at zero)** For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+> **Theorem 11 (The exponential function lies above its tangent line at zero)** For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
 >
 > $${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \ge 1 + x,$$
 >
@@ -1583,11 +1780,11 @@ Last modified: 2026-12-01 15:41:08 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Put $x = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, so that ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} = t$ by the [inverse relation of the logarithm and the exponential](algebra-exponentials.llms.md#thm-exp-log-inverse). By [Theorem 9](#thm-exp-above-tangent), $t = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \ge 1 + x = 1 + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, which is ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \le t - 1$. Equality holds exactly when $x = 0$, that is, when ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} = 0$, that is, when $t = 1$.
+> *Proof*. Put $x = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, so that ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} = t$ by the [inverse relation of the logarithm and the exponential](algebra-exponentials.llms.md#thm-exp-log-inverse). By [Theorem 11](#thm-exp-above-tangent), $t = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \ge 1 + x = 1 + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, which is ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \le t - 1$. Equality holds exactly when $x = 0$, that is, when ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} = 0$, that is, when $t = 1$.
 
 > **NOTE:**
 >
-> **Example 19 (Two values of the bounds)**  
+> **Example 21 (Two values of the bounds)**  
 >
 > At $x = 1$, ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = \text{e}\approx 2.718$, which is at least $1 + 1 = 2$. At $t = 2$, ${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$, which is at most $2 - 1 = 1$. Neither is an equality, because $x \ne 0$ and $t \ne 1$.
 

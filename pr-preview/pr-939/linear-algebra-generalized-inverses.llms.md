@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 15:41:08 (PST)
+Last modified: 2026-12-02 17:01:30 (PST)
 
 # 1 Generalized inverses and linear systems
 
@@ -779,7 +779,9 @@ Last modified: 2026-12-01 15:41:08 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The Moore-Penrose inverse of the Gram matrix of a column of ones)** For $\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, the [Gram matrix](linear-algebra-column-null-space.llms.md#def-gram-matrix) is ${\mathbf{A}}^{\top}\mathbf{A} = \begin{bmatrix} 2 \end{bmatrix}$, so $({\mathbf{A}}^{\top}\mathbf{A})^+ = \begin{bmatrix} 1/2 \end{bmatrix}$. By [Theorem 7](#thm-moore-penrose-full-rank), $\mathbf{A}^+ = {\mathopen{}\left(({\mathbf{A}}^{\top}\mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top} = \begin{bmatrix} 1/2 & 1/2 \end{bmatrix}$. Then
+> **Example 11 (The Moore-Penrose inverse of the Gram matrix of a column of ones)**  
+>
+> For $\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, the [Gram matrix](linear-algebra-column-null-space.llms.md#def-gram-matrix) is ${\mathbf{A}}^{\top}\mathbf{A} = \begin{bmatrix} 2 \end{bmatrix}$, so $({\mathbf{A}}^{\top}\mathbf{A})^+ = \begin{bmatrix} 1/2 \end{bmatrix}$. By [Theorem 7](#thm-moore-penrose-full-rank), $\mathbf{A}^+ = {\mathopen{}\left(({\mathbf{A}}^{\top}\mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top} = \begin{bmatrix} 1/2 & 1/2 \end{bmatrix}$. Then
 >
 > $$\begin{aligned}
 > \mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}
