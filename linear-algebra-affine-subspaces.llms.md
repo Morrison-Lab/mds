@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 05:58:38 (PST)
+Last modified: 2026-12-02 20:02:37 (PST)
 
 # 1 Affine subspaces and half-spaces
 
@@ -309,7 +309,7 @@ Last modified: 2026-12-02 05:58:38 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A straight line rising to the right through the point (0, 1). An arrow from (0, 1) points right and down, perpendicular to the line. A second point at the origin lies below the line.](linear-algebra-affine-subspaces_files/figure-revealjs/fig-hyperplane-graph-1.png)](linear-algebra-affine-subspaces_files/figure-revealjs/fig-hyperplane-graph-1.png "Figure 1: The graph of y = 2x + 1, a line in the plane, with its normal vector (2, -1) drawn from the point (0, 1) on it and the point (0, 0) off it")
+> > [![A straight line rising to the right through the point (0, 1). An arrow from (0, 1) points right and down, perpendicular to the line. A second point at the origin lies below the line.](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-1.png "Figure 1: The graph of y = 2x + 1, a line in the plane, with its normal vector (2, -1) drawn from the point (0, 1) on it and the point (0, 0) off it")
 > >
 > > Figure 1: The graph of $y = 2x + 1$, a line in the plane, with its normal vector $(2, -1)$ drawn from the point $(0, 1)$ on it and the point $(0, 0)$ off it
 
@@ -453,7 +453,7 @@ Last modified: 2026-12-02 05:58:38 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.](linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png)](linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png "Figure 2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species")
+> > [![Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png "Figure 2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species")
 > >
 > > Figure 2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
 >

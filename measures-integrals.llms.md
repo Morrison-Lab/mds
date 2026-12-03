@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 05:58:38 (PST)
+Last modified: 2026-12-02 20:02:37 (PST)
 
 > **NOTE:**
 >
@@ -165,11 +165,11 @@ Last modified: 2026-12-02 05:58:38 (PST)
 >
 > ## R
 >
-> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png)](measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png "Figure 1: Let D be the die rolls of Example 3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
+> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-r-1.png)](measures-integrals_files/figure-html/positive-negative-parts-r-1.png "Figure 1: Let D be the die rolls of Example 3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
 >
 > ## Python
 >
-> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png)](measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png "Figure 1: Let D be the die rolls of Example 3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
+> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-python-1.png)](measures-integrals_files/figure-html/positive-negative-parts-python-1.png "Figure 1: Let D be the die rolls of Example 3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
 >
 > Figure 1: Let $D$ be the die rolls of [Example 3](#exm-integral). The plot shows the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(x) = x - 3$ on $D$, its [positive part](algebra-basics.llms.md#def-positive-negative-parts), and its [negative part](algebra-basics.llms.md#def-negative-part). With the [counting measure](measures-measure-spaces.llms.md#def-counting-measure), each [integral](#def-integral) is the [sum](algebra-sums.llms.md#def-summation) of the bar heights, and $6 - 3 = 3$ is the integral of $f$.
 

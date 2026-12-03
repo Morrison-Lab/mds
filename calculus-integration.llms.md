@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 05:58:38 (PST)
+Last modified: 2026-12-02 20:02:37 (PST)
 
 # 1 Integration
 
@@ -63,7 +63,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-revealjs/antiderivatives-f-code-1.png)](calculus-integration_files/figure-revealjs/antiderivatives-f-code-1.png "Figure 1 (a): The function f(x) = x^2.")
+> > [![](calculus-integration_files/figure-html/antiderivatives-f-code-1.png)](calculus-integration_files/figure-html/antiderivatives-f-code-1.png "Figure 1 (a): The function f(x) = x^2.")
 > >
 > > \(a\) The function $f(x) = x^2$.
 > >
@@ -91,7 +91,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-revealjs/antiderivatives-F-code-1.png)](calculus-integration_files/figure-revealjs/antiderivatives-F-code-1.png "Figure 1 (b): Family of antiderivatives F(x) = x^3/3 + C.")
+> > [![](calculus-integration_files/figure-html/antiderivatives-F-code-1.png)](calculus-integration_files/figure-html/antiderivatives-F-code-1.png "Figure 1 (b): Family of antiderivatives F(x) = x^3/3 + C.")
 > >
 > > \(b\) Family of antiderivatives $F(x) = x^3/3 + C$.
 > >
@@ -256,7 +256,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > >   ggplot2::geom_point(data = endpoints, size = 2.5)
 > > ```
 > >
-> > [![The graph of the square root of x for x from 0 to 1: an unbroken curve rising steeply from the point (0, 0) and flattening as it reaches the point (1, 1). Both endpoints are marked with filled dots.](calculus-integration_files/figure-revealjs/continuous-on-sqrt-plot-1.png)](calculus-integration_files/figure-revealjs/continuous-on-sqrt-plot-1.png "Figure 2: The square root f(x) = \sqrt{x} on [0, 1]. The curve meets both filled endpoints, (0, 0) and (1, 1), without a jump.")
+> > [![The graph of the square root of x for x from 0 to 1: an unbroken curve rising steeply from the point (0, 0) and flattening as it reaches the point (1, 1). Both endpoints are marked with filled dots.](calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png)](calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png "Figure 2: The square root f(x) = \sqrt{x} on [0, 1]. The curve meets both filled endpoints, (0, 0) and (1, 1), without a jump.")
 > >
 > > Figure 2: The [square root](algebra-basics.llms.md#def-square-root) $f(x) = \sqrt{x}$ on $[0, 1]$. The curve meets both filled [endpoints](https://morrison-lab.github.io/mcs/sets.html#def-interval), $(0, 0)$ and $(1, 1)$, without a jump.
 
@@ -293,7 +293,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > >   ggplot2::geom_point(data = value_at_one, size = 2.5)
 > > ```
 > >
-> > [![A horizontal segment at height 0 from x = 0 to x = 1, ending in an open circle at (1, 0), and a separate filled dot at (1, 2) above it.](calculus-integration_files/figure-revealjs/not-continuous-on-plot-1.png)](calculus-integration_files/figure-revealjs/not-continuous-on-plot-1.png "Figure 3: The function with f(x) = 0 for 0 \le x < 1 and f(1) = 2. The open circle at (1, 0) marks the left-hand limit of f at 1,  and the filled dot at (1, 2) is f(1).")
+> > [![A horizontal segment at height 0 from x = 0 to x = 1, ending in an open circle at (1, 0), and a separate filled dot at (1, 2) above it.](calculus-integration_files/figure-html/not-continuous-on-plot-1.png)](calculus-integration_files/figure-html/not-continuous-on-plot-1.png "Figure 3: The function with f(x) = 0 for 0 \le x < 1 and f(1) = 2. The open circle at (1, 0) marks the left-hand limit of f at 1,  and the filled dot at (1, 2) is f(1).")
 > >
 > > Figure 3: The function with $f(x) = 0$ for $0 \le x < 1$ and $f(1) = 2$. The open circle at $(1, 0)$ marks the [left-hand limit](calculus-derivatives.llms.md#def-one-sided-limit) of $f$ at $1$, and the filled dot at $(1, 2)$ is $f(1)$.
 
@@ -527,7 +527,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-revealjs/abs-value-code-1.png)](calculus-integration_files/figure-revealjs/abs-value-code-1.png "Figure 4: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps.")
+> > [![](calculus-integration_files/figure-html/abs-value-code-1.png)](calculus-integration_files/figure-html/abs-value-code-1.png "Figure 4: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps.")
 > >
 > > Figure 4: $f(x) = \mathopen{}\left|x\right|\mathclose{}$ has a sharp corner at $x = 0$ (not differentiable there) but is continuous everywhere: no gaps or jumps.
 
@@ -586,7 +586,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-revealjs/step-code-1.png)](calculus-integration_files/figure-revealjs/step-code-1.png "Figure 5: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example 18.")
+> > [![](calculus-integration_files/figure-html/step-code-1.png)](calculus-integration_files/figure-html/step-code-1.png "Figure 5: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example 18.")
 > >
 > > Figure 5: Step function: $f(x) = 0$ on $[0, \tfrac{1}{2})$ (open circle at the jump) and $f(x) = 1$ on $[\tfrac{1}{2}, 1]$ (filled circle). The shaded rectangle has area $\tfrac{1}{2}$, matching the integral computed in [Example 18](#exm-int-not-cont).
 
