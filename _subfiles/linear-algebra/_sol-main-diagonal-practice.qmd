@@ -1,6 +1,6 @@
 :::{#sol-main-diagonal-practice}
 
-Write $e_{ij}$ for the entry of $\matr{E}$ in [row](linear-algebra-matrices.qmd#def-matrix-row) $i$ and [column](linear-algebra-matrices.qmd#def-matrix-column) $j$.
+Let $e_{ij}$ denote the entry of $\matr{E}$ in [row](linear-algebra-matrices.qmd#def-matrix-row) $i$ and [column](linear-algebra-matrices.qmd#def-matrix-column) $j$.
 $\matr{E}$ is $4 \times 2$,
 so $m = 4$, $n = 2$ and $k = 2$.
 The [main diagonal](#def-main-diagonal) of $\matr{E}$ is therefore the list $e_{11}, e_{22}$,
