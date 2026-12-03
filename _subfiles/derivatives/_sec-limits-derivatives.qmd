@@ -50,6 +50,10 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/derivatives/_rem-one-sided-derivative-notation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/derivatives/_exm-one-sided-derivative.qmd >}}
 
 {{< slidebreak >}}

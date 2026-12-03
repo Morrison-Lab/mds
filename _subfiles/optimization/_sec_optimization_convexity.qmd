@@ -140,6 +140,14 @@
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/vector-calc/_thm-convex-at-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_exm-convex-at-hessian.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/vector-calc/_thm-concave-hessian.qmd >}}
 
 {{< slidebreak >}}
@@ -149,6 +157,26 @@
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/vector-calc/_cor-convex-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_thm-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_exm-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_exr-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_sol-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_rem-one-sided-derivative-convex-needed.qmd >}}
 
 {{< slidebreak >}}
 
