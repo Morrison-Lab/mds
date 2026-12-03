@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-01 15:41:08 (PST)
+Last modified: 2026-12-02 17:01:43 (PST)
 
 # 1 Taylor polynomials and series
 
@@ -41,6 +51,46 @@ Last modified: 2026-12-01 15:41:08 (PST)
 > Because the remainder $R_n(x) \to 0$ as $n \to \infty$ for all $x \in \mathbb{R}$, the Taylor series converges everywhere to $e^x$:
 >
 > $$e^x = \sum_{k=0}^\infty \frac{x^k}{k!}$$
+>
+> The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) shows $f(x) = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ with its [Taylor polynomials](#def-taylor-polynomial) $P_1$, $P_2$ and $P_3$ centered at $x_0 = 0$.
+>
+> Show code
+>
+> ``` downlit
+> x <- seq(-2, 2, length.out = 200)
+> f_values <- exp(x)
+> p1_values <- 1 + x
+> p2_values <- p1_values + x^2 / 2
+> p3_values <- p2_values + x^3 / 6
+>
+> exp_curve <- tibble::tibble(x = x, y = f_values, curve = "exp(x)")
+> p1_curve <- tibble::tibble(x = x, y = p1_values, curve = "P1(x)")
+> p2_curve <- tibble::tibble(x = x, y = p2_values, curve = "P2(x)")
+> p3_curve <- tibble::tibble(x = x, y = p3_values, curve = "P3(x)")
+> curves <- dplyr::bind_rows(exp_curve, p1_curve, p2_curve, p3_curve) |>
+>   labelled::set_variable_labels(x = "x", y = "value")
+> line_types <- c(
+>   "exp(x)" = "solid",
+>   "P1(x)" = "dashed",
+>   "P2(x)" = "dashed",
+>   "P3(x)" = "dashed"
+> )
+>
+> taylor_plot <- curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = y, colour = curve, linetype = curve) +
+>   ggplot2::geom_line() +
+>   ggplot2::scale_linetype_manual(values = line_types) +
+>   ggplot2::labs(colour = NULL, linetype = NULL)
+>
+> taylor_plot
+> ```
+>
+> > **NOTE:**
+> >
+> > [![The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it.](calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png)](calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png "Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.")
+> >
+> > Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.
 
 > **NOTE:**
 >

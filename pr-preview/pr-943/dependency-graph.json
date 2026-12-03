@@ -5256,6 +5256,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-quadratic-form-difference",
+   "kind": "thm",
+   "title": "A difference of symmetric quadratic forms is a bilinear form of the sum and the difference",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
    "site": "mds",
    "page": "linear-algebra-special-matrices",
@@ -6345,6 +6354,15 @@
    "external": false
   },
   {
+   "id": "mds/optimization-convexity#thm-convex-at-hessian",
+   "site": "mds",
+   "page": "optimization-convexity",
+   "div": "thm-convex-at-hessian",
+   "kind": "thm",
+   "title": "A function convex at a point has a positive semidefinite Hessian there",
+   "external": false
+  },
+  {
    "id": "mds/optimization-convexity#thm-convex-first-order",
    "site": "mds",
    "page": "optimization-convexity",
@@ -6408,6 +6426,15 @@
    "external": false
   },
   {
+   "id": "mds/optimization-convexity#thm-one-sided-derivative-convex",
+   "site": "mds",
+   "page": "optimization-convexity",
+   "div": "thm-one-sided-derivative-convex",
+   "kind": "thm",
+   "title": "For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum",
+   "external": false
+  },
+  {
    "id": "mds/optimization-convexity#thm-open-ball-convex",
    "site": "mds",
    "page": "optimization-convexity",
@@ -6444,12 +6471,39 @@
    "external": false
   },
   {
+   "id": "mds/optimization-critical-points#thm-first-derivative-test",
+   "site": "mds",
+   "page": "optimization-critical-points",
+   "div": "thm-first-derivative-test",
+   "kind": "thm",
+   "title": "First derivative test: a function is smallest at a point where it stops falling and starts rising",
+   "external": false
+  },
+  {
    "id": "mds/optimization-critical-points#thm-flat-point-critical",
    "site": "mds",
    "page": "optimization-critical-points",
    "div": "thm-flat-point-critical",
    "kind": "thm",
    "title": "Every flat point is a critical point",
+   "external": false
+  },
+  {
+   "id": "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "site": "mds",
+   "page": "optimization-critical-points",
+   "div": "thm-one-sided-derivative-necessary",
+   "kind": "thm",
+   "title": "A local minimizer has a nonpositive left-hand derivative and a nonnegative right-hand derivative",
+   "external": false
+  },
+  {
+   "id": "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "site": "mds",
+   "page": "optimization-critical-points",
+   "div": "thm-one-sided-derivative-strict",
+   "kind": "thm",
+   "title": "A negative left-hand derivative and a positive right-hand derivative give a strict local minimum",
    "external": false
   },
   {
@@ -10831,6 +10885,22 @@
    "mds/linear-algebra-special-matrices#def-projection-matrix"
   ],
   [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-matrix-multiplication#thm-matmul-distrib"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
+   "mds/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap"
+  ],
+  [
    "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
    "mds/linear-algebra-matrices#def-matrix"
   ],
@@ -11835,6 +11905,50 @@
    "mds/vector-calculus-hessian#def-second-partial-derivative"
   ],
   [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/optimization-convexity#def-convex-at"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/optimization-convexity#def-convex-on"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/optimization-convexity#thm-convex-hessian-converse"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "mds/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
    "mds/optimization-convexity#thm-convex-first-order",
    "mcs/functions#def-inner-function"
   ],
@@ -11987,6 +12101,26 @@
    "mds/optimization-optimality#thm-fermat"
   ],
   [
+   "mds/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "mds/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "mds/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/calculus-derivatives#def-left-hand-derivative"
+  ],
+  [
+   "mds/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "mds/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/calculus-derivatives#def-right-hand-derivative"
+  ],
+  [
    "mds/optimization-convexity#thm-open-ball-convex",
    "mds/linear-algebra-inner-products#thm-norm-properties"
   ],
@@ -12031,12 +12165,96 @@
    "mds/calculus-derivatives#def-second-derivative"
   ],
   [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mcs/functions#def-finite-set"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mcs/sets#def-interval"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
    "mds/optimization-critical-points#thm-flat-point-critical",
    "mds/optimization-critical-points#def-critical-point"
   ],
   [
    "mds/optimization-critical-points#thm-flat-point-critical",
    "mds/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/calculus-derivatives#def-left-hand-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/calculus-derivatives#def-right-hand-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/calculus-derivatives#def-left-hand-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/calculus-derivatives#def-right-hand-derivative"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-critical-points#thm-second-derivative-test",
