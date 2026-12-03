@@ -1,0 +1,7 @@
+:::{#rem-one-sided-derivative-notation}
+#### Notation for one-sided derivatives
+
+These notes let $f'_+(c)$ denote the [right-hand derivative](#def-right-hand-derivative) of $f$ at $c$
+and $f'_-(c)$ denote the [left-hand derivative](#def-left-hand-derivative).
+
+:::

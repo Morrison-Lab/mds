@@ -5,6 +5,8 @@ format:
   html: default
 ---
 
+{{< include latex-macros/macros.qmd >}}
+
 The linear algebra notes are split across these pages:
 
 - The [Vectors](linear-algebra-vectors.qmd) page:
