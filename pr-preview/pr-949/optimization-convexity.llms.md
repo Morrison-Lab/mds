@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 15:41:03 (PST)
+Last modified: 2026-12-02 16:31:22 (PST)
 
 > **NOTE:**
 >
@@ -1558,11 +1558,100 @@ Last modified: 2026-12-01 15:41:03 (PST)
 
 > **NOTE:**
 >
+> **Theorem 10 (For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum)** Let $f : \mathbb{R}\to \mathbb{R}$ be a [convex function](algebra-convexity.llms.md#def-convex-function) whose [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $c$ exist. If the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is at most $0$ and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is at least $0$, then $c$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $f$:
+>
+> $$\mathopen{}\left(f'_-(c) \le 0 \text{ and } f'_+(c) \ge 0\right)\mathclose{}
+> \implies
+> f(c) \le f(x) \text{ for every } x \in \mathbb{R}.
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. Fix $h \ne 0$ and $t$ in $(0, 1]$. Convexity at the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $c + h$ and $c$, with [weight](linear-algebra-vectors.llms.md#def-weight) $t$ on $c + h$, gives
+>
+> $$f(c + th) \le t f(c + h) + (1 - t) f(c),
+> \tag{7}$$
+>
+> and subtracting $f(c)$ from both sides gives
+>
+> $$f(c + th) - f(c) \le t \mathopen{}\left(f(c + h) - f(c)\right)\mathclose{}.
+> \tag{8}$$
+>
+> Suppose $h > 0$. Dividing [Equation 8](#eq-one-sided-derivative-convex-chord) by the positive number $th$ gives
+>
+> $$\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
+> \tag{9}$$
+>
+> As $t \to 0^+$, the left side is the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) at the step $th \to 0^+$, so its [limit](calculus-derivatives.llms.md#def-limit) is $f'_+(c)$, and
+>
+> $$f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
+> \tag{10}$$
+>
+> Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, and $h f'_+(c) \ge 0$, so $f(c + h) - f(c) \ge 0$.
+>
+> Suppose $h < 0$. Dividing [Equation 8](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+>
+> $$\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
+> \tag{11}$$
+>
+> As $t \to 0^+$, the step $th \to 0^-$, so the left side tends to $f'_-(c)$, and
+>
+> $$f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
+> \tag{12}$$
+>
+> Multiplying by $h < 0$ reverses the inequality again: $f(c + h) - f(c) \ge h f'_-(c)$, which is at least $0$, because $h < 0$ and $f'_-(c) \le 0$.
+>
+> In both cases $f(c + h) \ge f(c)$.
+
+> **NOTE:**
+>
+> **Example 19 (A convex corner with a zero one-sided derivative)** Take $f(w) = \max\mathopen{}\left\{w^2, w^2 + w\right\}\mathclose{}$, which is $w^2$ for $w \le 0$ and $w^2 + w$ for $w > 0$. $w^2$ and $w^2 + w$ each have the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $2 > 0$, so each is [convex](algebra-convexity.llms.md#def-convex-function) by [Theorem 6](#thm-convex-hessian), and $f$ is a [convex function](algebra-convexity.llms.md#def-convex-function) by [Theorem 3](#thm-convex-max). For $h > 0$ the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(h) - f(0)\right)\mathclose{} / h$ is $h + 1$, and for $h < 0$ it is $h$, so the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are
+>
+> $$\begin{aligned}
+> f'_+(0) &= 1, \\
+> f'_-(0) &= 0.
+> \end{aligned}
+> \tag{13}$$
+>
+> The [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is $0$, not negative, so the [strict one-sided derivative test](optimization-critical-points.llms.md#thm-one-sided-derivative-strict) does not apply. [Theorem 10](#thm-one-sided-derivative-convex) does: $f'_-(0) = 0 \le 0$ and $f'_+(0) = 1 \ge 0$, so $0$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $f$. The right panel of [the one-sided derivative figure](optimization-critical-points.llms.md#fig-one-sided-derivative-test) draws $f$.
+
+> **NOTE:**
+>
+> **Exercise 1 (A convex corner that faces the other way)** Let $g(w) = \max\mathopen{}\left\{w^2, w^2 - w\right\}\mathclose{}$, which is $w^2 - w$ for $w < 0$ and $w^2$ for $w \ge 0$. $g$ is the mirror image $g(w) = f(-w)$ of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ in [Example 19](#exm-one-sided-derivative-convex).
+>
+> > **TIP:**
+> >
+> > Show that $g$ is a [convex function](algebra-convexity.llms.md#def-convex-function) with [Theorem 6](#thm-convex-hessian) and [Theorem 3](#thm-convex-max), find its [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$, and compare them with [Theorem 10](#thm-one-sided-derivative-convex).
+>
+> Use the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) of $g$ at $0$ to decide whether $0$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $g$.
+
+> **NOTE:**
+>
+> *Solution 1*. Yes: $0$ is a [global minimizer](algebra-basics.llms.md#def-global-minimizer) of $g$.
+>
+> $w^2$ and $w^2 - w$ each have the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $2 > 0$, so each is [convex](algebra-convexity.llms.md#def-convex-function) by [Theorem 6](#thm-convex-hessian), and $g$ is a [convex function](algebra-convexity.llms.md#def-convex-function) by [Theorem 3](#thm-convex-max).
+>
+> For $h > 0$ the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(g(h) - g(0)\right)\mathclose{} / h$ is $h$, and for $h < 0$ it is $h - 1$, so the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are
+>
+> $$\begin{aligned}
+> g'_+(0) &= 0, \\
+> g'_-(0) &= -1.
+> \end{aligned}
+> \tag{14}$$
+>
+> $g'_-(0) = -1 \le 0$ and $g'_+(0) = 0 \ge 0$, so [Theorem 10](#thm-one-sided-derivative-convex) says that $0$ is a global minimizer of $g$.
+
+> **NOTE:**
+>
+> *Remark 2* (Without convexity, the non-strict condition does not give a minimum). [Theorem 10](#thm-one-sided-derivative-convex) needs $f$ to be a [convex function](algebra-convexity.llms.md#def-convex-function). $h(x) = x^3$ is not [convex](algebra-convexity.llms.md#def-convex-function): at the midpoint of $-1$ and $0$, $h(-1/2) = -1/8$ lies above the [chord](algebra-convexity.llms.md#def-chord)’s height $\mathopen{}\left(h(-1) + h(0)\right)\mathclose{} / 2 = -1/2$. $h$ is [differentiable at](calculus-derivatives.llms.md#def-differentiable) $0$ with $h'(0) = 0$, so both of its [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are $0$, and $h'_-(0) \le 0$ and $h'_+(0) \ge 0$ both hold. Yet $h(x) < 0 = h(0)$ for every $x < 0$, so $0$ is not even a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $h$. The [strict one-sided derivative test](optimization-critical-points.llms.md#thm-one-sided-derivative-strict) does not apply either, because neither one-sided derivative is strictly signed.
+
+> **NOTE:**
+>
 > **Definition 11 (Convex optimization problem, convex problem)** A [minimization problem](optimization-constrained.llms.md#def-minimization-problem) whose [objective function](optimization-constrained.llms.md#def-objective-function) is [convex](algebra-convexity.llms.md#def-convex-function) and whose [feasible set](optimization-constrained.llms.md#def-feasible-set) is a [convex set](#def-convex-set) is a **convex optimization problem** (or **convex problem**) [\[6\]](#ref-wikipedia_convex_optimization).
 
 > **NOTE:**
 >
-> **Example 19 (Minimizing over a line, and over a circle)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$. Its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $2 \mathbf{I}_2$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite), so $f$ is [convex](algebra-convexity.llms.md#def-convex-function) by part 1 of [Theorem 6](#thm-convex-hessian).
+> **Example 20 (Minimizing over a line, and over a circle)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$. Its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $2 \mathbf{I}_2$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which is [positive semidefinite](linear-algebra-definite-matrices.llms.md#def-positive-semidefinite), so $f$ is [convex](algebra-convexity.llms.md#def-convex-function) by part 1 of [Theorem 6](#thm-convex-hessian).
 >
 > - Minimizing $f$ subject to $3 x_1 + 4 x_2 = 5$, as in [the example of a minimization problem](optimization-constrained.llms.md#exm-minimization-problem), is a [convex problem](#def-convex-optimization-problem). Its [feasible set](optimization-constrained.llms.md#def-feasible-set) $L = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : 3 x_1 + 4 x_2 = 5\right\}\mathclose{}$ is a [convex set](#def-convex-set): for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in L$ and $t \in [0, 1]$,
 >
@@ -1659,17 +1748,17 @@ Last modified: 2026-12-01 15:41:03 (PST)
 > >
 > > ## R
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png "Figure 14: The two feasible sets of Example 19. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png "Figure 14: The two feasible sets of Example 20. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
 > > ## Python
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png "Figure 14: The two feasible sets of Example 19. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png "Figure 14: The two feasible sets of Example 20. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
-> > Figure 14: The two [feasible sets](optimization-constrained.llms.md#def-feasible-set) of [Example 19](#exm-convex-optimization-problem). The segment between two points of the line stays on the line, so minimizing over the line is a [convex problem](#def-convex-optimization-problem). The segment between two points of the circle leaves it, through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so minimizing over the circle is not.
+> > Figure 14: The two [feasible sets](optimization-constrained.llms.md#def-feasible-set) of [Example 20](#exm-convex-optimization-problem). The segment between two points of the line stays on the line, so minimizing over the line is a [convex problem](#def-convex-optimization-problem). The segment between two points of the circle leaves it, through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so minimizing over the circle is not.
 
 > **NOTE:**
 >
-> **Theorem 10 (The exponential function lies above its tangent line at zero)** For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+> **Theorem 11 (The exponential function lies above its tangent line at zero)** For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
 >
 > $${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \ge 1 + x,$$
 >
@@ -1691,11 +1780,11 @@ Last modified: 2026-12-01 15:41:03 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Put $x = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, so that ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} = t$ by the [inverse relation of the logarithm and the exponential](algebra-exponentials.llms.md#thm-exp-log-inverse). By [Theorem 10](#thm-exp-above-tangent), $t = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \ge 1 + x = 1 + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, which is ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \le t - 1$. Equality holds exactly when $x = 0$, that is, when ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} = 0$, that is, when $t = 1$.
+> *Proof*. Put $x = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, so that ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} = t$ by the [inverse relation of the logarithm and the exponential](algebra-exponentials.llms.md#thm-exp-log-inverse). By [Theorem 11](#thm-exp-above-tangent), $t = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \ge 1 + x = 1 + {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$, which is ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} \le t - 1$. Equality holds exactly when $x = 0$, that is, when ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} = 0$, that is, when $t = 1$.
 
 > **NOTE:**
 >
-> **Example 20 (Two values of the bounds)**  
+> **Example 21 (Two values of the bounds)**  
 >
 > At $x = 1$, ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = \text{e}\approx 2.718$, which is at least $1 + 1 = 2$. At $t = 2$, ${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$, which is at most $2 - 1 = 1$. Neither is an equality, because $x \ne 0$ and $t \ne 1$.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 15:41:03 (PST)
+Last modified: 2026-12-02 16:31:22 (PST)
 
 # 1 Critical points and optimization
 
@@ -512,7 +512,309 @@ Last modified: 2026-12-01 15:41:03 (PST)
 
 > **NOTE:**
 >
-> **Exercise 8 (Maximizing a gamma-family kernel)** Adapted from Miller [\[2\]](#ref-problifesavercalc), Question 1.1.10.
+> **Theorem 3 (First derivative test: a function is smallest at a point where it stops falling and starts rising)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[a, b]$, let $c$ be a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$, and let $f$ be [differentiable at](calculus-derivatives.llms.md#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set). If the [derivative](calculus-derivatives.llms.md#def-derivative) $f'$ is nonpositive to the left of $c$ and nonnegative to the right of $c$, wherever $f'$ [exists](calculus-derivatives.llms.md#def-limit), then $f(c)$ is the smallest value of $f$ on $[a, b]$:
+>
+> $$\begin{aligned}
+> &\mathopen{}\left(f'(x) \le 0 \text{ for } x \in (a, c) \text{ and } f'(x) \ge 0 \text{ for } x \in (c, b)\right)\mathclose{} \\
+> &\quad \implies f(c) \le f(x) \text{ for every } x \in [a, b].
+> \end{aligned}
+> \tag{1}$$
+>
+> In particular, $c$ is a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $f$ [\[2\]](#ref-wikipedia_derivative_test).
+
+> **NOTE:**
+>
+> *Proof*. Take $x$ in $(c, b]$. List the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.llms.md#def-differentiable), and add $c$ and $x$, to get $c = t_0 < t_1 < \cdots < t_k = x$. On each piece $[t_{i - 1}, t_i]$, $f$ is [continuous](calculus-integration.llms.md#def-continuous), and [differentiable on](calculus-integration.llms.md#def-differentiable-on) $(t_{i - 1}, t_i)$, so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [\[3\]](#ref-wikipedia_mean_value_theorem) gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with
+>
+> $$f(t_i) - f(t_{i - 1}) = f'(\xi_i) \mathopen{}\left(t_i - t_{i - 1}\right)\mathclose{}.
+> \tag{2}$$
+>
+> Here $f'(\xi_i) \ge 0$ and $t_i - t_{i - 1} > 0$, so each difference $f(t_i) - f(t_{i - 1})$ is at least $0$. Adding the $k$ differences gives
+>
+> $$\begin{aligned}
+> f(x) - f(c) &= \sum_{i = 1}^{k} \mathopen{}\left(f(t_i) - f(t_{i - 1})\right)\mathclose{} \\
+> &\ge 0.
+> \end{aligned}
+> \tag{3}$$
+>
+> For $x$ in $[a, c)$, the same [argument](https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-argument) on the pieces of $[x, c]$, where $f' \le 0$, gives $f(c) - f(x) \le 0$. In both cases $f(c) \le f(x)$.
+
+> **NOTE:**
+>
+> **Example 7 (The first derivative test decides where the second derivative test cannot)**  
+>
+> - $f(x) = x^4$ has the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $0$ at its [flat point](#def-flat-point) $0$, so the [second derivative test](#thm-second-derivative-test) does not decide it ([Example 5](#exm-second-derivative-test-zero)). Its [derivative](calculus-derivatives.llms.md#def-derivative) $f'(x) = 4x^3$ is negative for $x < 0$ and positive for $x > 0$, so the [first derivative test](#thm-first-derivative-test) says that $f$ is smallest at $0$ on every [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) around $0$.
+> - $g(w) = \mathopen{}\left|w\right|\mathclose{}$ is not [differentiable at](calculus-derivatives.llms.md#def-differentiable) $0$, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) without a derivative: $g'(w) = -1$ for $w < 0$ and $g'(w) = 1$ for $w > 0$, so $g$ is smallest at $0$.
+>
+> [Figure 4](#fig-second-derivative-test-zero) draws $x^4$, and [Figure 2](#fig-critical-point) draws $\mathopen{}\left|w\right|\mathclose{}$.
+
+> **NOTE:**
+>
+> *Remark 3* (The first derivative test needs the signs on both sides). $h(x) = x^3$ has the [derivative](calculus-derivatives.llms.md#def-derivative) $h'(x) = 3x^2 \ge 0$ on both sides of $0$. For $x < 0$, $h'(x) > 0$, so $h'$ is not nonpositive to the left of $0$, and the condition of the [first derivative test](#thm-first-derivative-test) fails there. $0$ is not a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $h$, since $h(x) < 0 = h(0)$ for every $x < 0$ ([Example 5](#exm-second-derivative-test-zero)).
+
+> **NOTE:**
+>
+> **Theorem 4 (A local minimizer has a nonpositive left-hand derivative and a nonnegative right-hand derivative)** Let $c$ be a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ defined on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$, and suppose both [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) of $f$ at $c$ exist. Then the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is at most $0$, and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is at least $0$:
+>
+> $$\begin{aligned}
+> f'_-(c) &\le 0, \\
+> f'_+(c) &\ge 0.
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. $c$ is a [local minimizer](algebra-basics.llms.md#def-local-minimizer), so $f(c + h) - f(c) \ge 0$ for every $h$ close enough to $0$. For such an $h > 0$, the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(c + h) - f(c)\right)\mathclose{} / h$ is a nonnegative number over a positive one, so it is at least $0$. Its [right-hand limit](calculus-derivatives.llms.md#def-right-hand-limit) as $h \to 0^+$ is $f'_+(c)$, and a [limit](calculus-derivatives.llms.md#def-limit) of numbers that are all at least $0$ is at least $0$, so $f'_+(c) \ge 0$. For such an $h < 0$, the difference quotient is a nonnegative number over a negative one, so it is at most $0$, and its [left-hand limit](calculus-derivatives.llms.md#def-left-hand-limit) $f'_-(c)$ is at most $0$.
+
+> **NOTE:**
+>
+> **Example 8 (A corner that is not a local minimizer)** Take $f(w) = \mathopen{}\left|w\right|\mathclose{} - 2w + w^2$. For $h > 0$, $f(h) = h - 2h + h^2 = -h + h^2$, and for $h < 0$, $f(h) = -h - 2h + h^2 = -3h + h^2$. So the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(h) - f(0)\right)\mathclose{} / h$ is $-1 + h$ for $h > 0$ and $-3 + h$ for $h < 0$, and the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are
+>
+> $$\begin{aligned}
+> f'_+(0) &= -1, \\
+> f'_-(0) &= -3.
+> \end{aligned}
+> \tag{5}$$
+>
+> The [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is negative, so by [Theorem 4](#thm-one-sided-derivative-necessary), $0$ is not a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $f$. Directly: $f(h) = h \mathopen{}\left(h - 1\right)\mathclose{} < 0 = f(0)$ for every $h$ in $(0, 1)$. The left panel of [Figure 6](#fig-one-sided-derivative-test), after the next example, draws $f$.
+
+> **NOTE:**
+>
+> **Theorem 5 (A negative left-hand derivative and a positive right-hand derivative give a strict local minimum)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$, whose [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $c$ exist. If the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, then some open interval $I$ around $c$ has $f(x) > f(c)$ at every [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $x$ of $I$ other than $c$:
+>
+> $$\mathopen{}\left(f'_-(c) < 0 \text{ and } f'_+(c) > 0\right)\mathclose{}
+> \implies
+> f(x) > f(c) \text{ for every } x \in I \setminus {\mathopen{}\left\{c\right\}\mathclose{}}.
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. The [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(c + h) - f(c)\right)\mathclose{} / h$ has the positive [right-hand limit](calculus-derivatives.llms.md#def-right-hand-limit) $f'_+(c)$ as $h \to 0^+$, so it is positive for every $h > 0$ close enough to $0$. For such an $h$, the [denominator](https://morrison-lab.github.io/mcs/number-systems.html#def-denominator) $h$ is positive, so the [numerator](https://morrison-lab.github.io/mcs/number-systems.html#def-numerator) $f(c + h) - f(c)$ is positive too.
+>
+> The difference quotient has the negative [left-hand limit](calculus-derivatives.llms.md#def-left-hand-limit) $f'_-(c)$ as $h \to 0^-$, so it is negative for every $h < 0$ close enough to $0$. For such an $h$, the denominator $h$ is negative, so the numerator $f(c + h) - f(c)$ is positive. In both cases $f(c + h) > f(c)$.
+
+> **NOTE:**
+>
+> **Example 9 (A corner that is a strict local minimizer)** Take $f(w) = \mathopen{}\left|w\right|\mathclose{} - w/2 + w^2$. For $h > 0$, $f(h) = h/2 + h^2$, and for $h < 0$, $f(h) = -3h/2 + h^2$. So the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(h) - f(0)\right)\mathclose{} / h$ is $1/2 + h$ for $h > 0$ and $-3/2 + h$ for $h < 0$, and the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $0$ are
+>
+> $$\begin{aligned}
+> f'_+(0) &= 1/2, \\
+> f'_-(0) &= -3/2.
+> \end{aligned}
+> \tag{7}$$
+>
+> The [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, so by [Theorem 5](#thm-one-sided-derivative-strict), $f(w) > f(0)$ for every $w \ne 0$ near $0$. The middle panel of [Figure 6](#fig-one-sided-derivative-test) draws $f$ with a half-line of each [slope](algebra-polynomials.llms.md#def-slope) leaving the corner.
+
+> **NOTE:**
+>
+> Show code
+>
+> ``` downlit
+> osd_w <- seq(-1, 1, length.out = 201)
+> osd_labels <- c("|w| - 2w + w^2", "|w| - w/2 + w^2", "max(w^2, w^2 + w)")
+> osd_abs <- abs(osd_w)
+> osd_sq <- osd_w^2
+> osd_max <- pmax(osd_sq, osd_sq + osd_w)
+> osd_values <- c(
+>   osd_abs - 2 * osd_w + osd_sq, osd_abs - osd_w / 2 + osd_sq, osd_max
+> )
+> osd_n <- length(osd_w)
+> osd_fn <- rep(osd_labels, each = osd_n)
+> osd_fn <- factor(osd_fn, levels = osd_labels)
+> osd_w_rep <- rep(osd_w, 3)
+> osd_curves <- tibble::tibble(
+>   w = osd_w_rep, value = osd_values, fn = osd_fn
+> ) |>
+>   labelled::set_variable_labels(value = "function value")
+> # one-sided slopes at 0: left-hand derivative, then right-hand derivative
+> osd_slope_left <- c(-3, -3 / 2, 0)
+> osd_slope_right <- c(-1, 1 / 2, 1)
+> osd_end_left <- tibble::tibble(
+>   w = -1, value = -osd_slope_left, fn = osd_labels, side = "left"
+> )
+> osd_end_right <- tibble::tibble(
+>   w = 1, value = osd_slope_right, fn = osd_labels, side = "right"
+> )
+> osd_corner_left <- tibble::tibble(
+>   w = 0, value = 0, fn = osd_labels, side = "left"
+> )
+> osd_corner_right <- tibble::tibble(
+>   w = 0, value = 0, fn = osd_labels, side = "right"
+> )
+> osd_half_lines <- dplyr::bind_rows(
+>   osd_end_left, osd_corner_left, osd_corner_right, osd_end_right
+> )
+> osd_half_lines$fn <- factor(osd_half_lines$fn, levels = osd_labels)
+> osd_half_aes <- ggplot2::aes(group = side)
+> osd_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = w, y = value) +
+>   ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+>   ggplot2::geom_line(
+>     data = osd_half_lines, mapping = osd_half_aes,
+>     colour = "#D55E00", linetype = "dashed"
+>   ) +
+>   ggplot2::facet_wrap(ggplot2::vars(fn))
+> ```
+>
+> Show code
+>
+> ``` python
+> import matplotlib.pyplot as plt
+> import numpy as np
+>
+> osd_w = np.linspace(-1, 1, 201)
+> osd_curves = [np.abs(osd_w) - 2 * osd_w + osd_w**2,
+>               np.abs(osd_w) - osd_w / 2 + osd_w**2,
+>               np.maximum(osd_w**2, osd_w**2 + osd_w)]
+> osd_titles = ["$|w| - 2w + w^2$", "$|w| - w/2 + w^2$",
+>               "$\\max(w^2, w^2 + w)$"]
+> # one-sided slopes at 0: left-hand derivative, then right-hand derivative
+> osd_slopes = [(-3, -1), (-1.5, 0.5), (0, 1)]
+> fig, axes = plt.subplots(1, 3, figsize=(7, 3), layout="constrained")
+> for ax, curve, title, (left, right) in zip(axes, osd_curves, osd_titles,
+>                                            osd_slopes):
+>     ax.plot(osd_w, curve, color="#0072B2", linewidth=2)
+>     ax.plot([-1, 0], [-left, 0], "--", color="#D55E00")
+>     ax.plot([0, 1], [0, right], "--", color="#D55E00")
+>     ax.set_title(title)
+>     ax.set_xlabel("w")
+> axes[0].set_ylabel("function value")
+> plt.show()
+> ```
+>
+> ## R
+>
+> [![Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin.](optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png)](optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png "Figure 6: ")
+>
+> ## Python
+>
+> [![Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin.](optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png)](optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png "Figure 6: ")
+>
+> The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-one-sided-derivative-necessary), [Example 9](#exm-one-sided-derivative-strict) and the [convex corner example](optimization-convexity.llms.md#exm-one-sided-derivative-convex) on a later page, each with a corner at $0$. The dashed half-lines leave the corner with the [slopes](algebra-polynomials.llms.md#def-slope) of the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative).
+>
+> - **Left panel:** the right half-line falls, so $0$ is not the lowest [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) near the corner.
+> - **Middle panel:** the left half-line rises to the left, and the right half-line rises to the right, so $0$ is the lowest point near the corner.
+> - **Right panel:** the left half-line is flat, so the strict test does not decide, and convexity shows that $0$ is the lowest point.
+>
+> Figure 6
+
+> **NOTE:**
+>
+> **Exercise 8 (A corner of a sum of absolute values)** A [constant](algebra-polynomials.llms.md#def-constant-function) prediction $w$ of the three outcomes $1$, $2$ and $4$ has the total absolute error
+>
+> $$f(w) = \mathopen{}\left|w - 1\right|\mathclose{} + \mathopen{}\left|w - 2\right|\mathclose{} + \mathopen{}\left|w - 4\right|\mathclose{}.
+> \tag{8}$$
+>
+> The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ has a corner at each outcome, so the [second derivative test](#thm-second-derivative-test) cannot say which prediction makes it smallest.
+>
+> > **TIP:**
+> >
+> > Near $2$, two of the three terms have no corner. Find the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) of the third term from the [one-sided derivatives of the absolute value](calculus-derivatives.llms.md#exm-one-sided-derivative), and compare them with [Theorem 5](#thm-one-sided-derivative-strict).
+>
+> Use the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) of $f$ at $w = 2$ to decide whether $f(w) > f(2)$ for every $w \ne 2$ near $2$.
+
+> **NOTE:**
+>
+> *Solution 8*. Yes: $f(w) > f(2)$ for every $w \ne 2$ near $2$.
+>
+> For $w \in (1, 4)$, $\mathopen{}\left|w - 1\right|\mathclose{} = w - 1$ and $\mathopen{}\left|w - 4\right|\mathclose{} = 4 - w$, so near $2$,
+>
+> $$\begin{aligned}
+> f(w) &= (w - 1) + \mathopen{}\left|w - 2\right|\mathclose{} + (4 - w) \\
+> &= 3 + \mathopen{}\left|w - 2\right|\mathclose{}.
+> \end{aligned}
+> \tag{9}$$
+>
+> The term $\mathopen{}\left|w - 2\right|\mathclose{}$ has a corner at $2$ with [slope](algebra-polynomials.llms.md#def-slope) $1$ to the right and $-1$ to the left, [as](calculus-derivatives.llms.md#exm-one-sided-derivative) $\mathopen{}\left|w\right|\mathclose{}$ has at $0$, so the [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) of $f$ at $2$ are
+>
+> $$\begin{aligned}
+> f'_+(2) &= 1, \\
+> f'_-(2) &= -1.
+> \end{aligned}
+> \tag{10}$$
+>
+> The [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, so by [Theorem 5](#thm-one-sided-derivative-strict), $f(w) > f(2)$ for every $w \ne 2$ near $2$.
+
+> **NOTE:**
+>
+> **Exercise 9 (The best constant prediction under absolute error)** Take the total absolute error $f(w) = \mathopen{}\left|w - 1\right|\mathclose{} + \mathopen{}\left|w - 2\right|\mathclose{} + \mathopen{}\left|w - 4\right|\mathclose{}$ of [Exercise 8](#exr-sum-abs-one-sided). [Solution 8](#sol-sum-abs-one-sided) shows only that $2$ beats the predictions near it.
+>
+> > **TIP:**
+> >
+> > Find the [derivative](calculus-derivatives.llms.md#def-derivative) of $f$ on each [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) between the corners $1$, $2$ and $4$, and check the signs that the [first derivative test](#thm-first-derivative-test) asks for.
+>
+> Use the [first derivative test](#thm-first-derivative-test) to decide whether $f(2) \le f(w)$ for every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $w$.
+
+> **NOTE:**
+>
+> *Solution 9*. Yes: $f(2) \le f(w)$ for every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $w$, so $2$ is the best [constant](algebra-polynomials.llms.md#def-constant-function) prediction under absolute error.
+>
+> Away from $1$, $2$ and $4$, each term $\mathopen{}\left|w - k\right|\mathclose{}$ has [derivative](calculus-derivatives.llms.md#def-derivative) $-1$ for $w < k$ and $1$ for $w > k$, so the derivative of $f$ is a [sum](algebra-sums.llms.md#def-summation) of three such [slopes](algebra-polynomials.llms.md#def-slope), as in [Table 1](#tbl-sum-abs-slopes).
+>
+> > **NOTE:**
+> >
+> > | [Interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) | $f'(w)$ |
+> > |----|----|
+> > | $w < 1$ | $-3$ |
+> > | $w \in (1, 2)$ | $-1$ |
+> > | $w \in (2, 4)$ | $1$ |
+> > | $w > 4$ | $3$ |
+> >
+> > Table 1: The [derivative](calculus-derivatives.llms.md#def-derivative) of $f$ on each [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) between its corners.
+>
+> Each term $\mathopen{}\left|w - k\right|\mathclose{}$ is [continuous](calculus-integration.llms.md#def-continuous), so $f$ is continuous everywhere, and $f$ is [differentiable](calculus-derivatives.llms.md#def-differentiable) except at the three corners. Take any $a < 1$ and $b > 4$. On $(a, 2)$, $f'(w)$ is $-3$ or $-1$ wherever it [exists](calculus-derivatives.llms.md#def-limit), so it is at most $0$, and on $(2, b)$ it is $1$ or $3$, so it is at least $0$. The [first derivative test](#thm-first-derivative-test) then gives $f(2) \le f(w)$ for every $w$ in $[a, b]$. Every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $w$ lies in such an [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), so $f(2) = 3 \le f(w)$ for every real $w$.
+>
+> [Figure 7](#fig-sum-abs) draws $f$: it falls with [slope](algebra-polynomials.llms.md#def-slope) $-3$, then $-1$, rises with slope $1$, then $3$, and is lowest at $2$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # total absolute error of the constant prediction w for the outcomes 1, 2, 4
+> > sa_w <- seq(0, 5, length.out = 501)
+> > sa_value <- abs(sa_w - 1) + abs(sa_w - 2) + abs(sa_w - 4)
+> > sa_curve <- tibble::tibble(w = sa_w, value = sa_value) |>
+> >   labelled::set_variable_labels(value = "total absolute error f(w)")
+> > sa_min <- tibble::tibble(w = 2, value = 3)
+> > sa_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = w, y = value) +
+> >   ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+> >   ggplot2::geom_point(data = sa_min, colour = "#D55E00", size = 3)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # total absolute error of the constant prediction w for the outcomes 1, 2, 4
+> > sa_w = np.linspace(0, 5, 501)
+> > sa_value = np.abs(sa_w - 1) + np.abs(sa_w - 2) + np.abs(sa_w - 4)
+> > fig, ax = plt.subplots(figsize=(5, 3), layout="constrained")
+> > ax.plot(sa_w, sa_value, color="#0072B2", linewidth=2)
+> > ax.plot(2, 3, "o", color="#D55E00", markersize=8)
+> > ax.set_xlabel("w")
+> > ax.set_ylabel("total absolute error f(w)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply.](optimization-critical-points_files/figure-html/sum-abs-r-3.png)](optimization-critical-points_files/figure-html/sum-abs-r-3.png "Figure 7: The total absolute error f(w) of Exercise 8,  with its minimum f(2) = 3 marked.")
+> >
+> > ## Python
+> >
+> > [![A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply.](optimization-critical-points_files/figure-html/sum-abs-python-1.png)](optimization-critical-points_files/figure-html/sum-abs-python-1.png "Figure 7: The total absolute error f(w) of Exercise 8,  with its minimum f(2) = 3 marked.")
+> >
+> > Figure 7: The total absolute error $f(w)$ of [Exercise 8](#exr-sum-abs-one-sided), with its [minimum](algebra-basics.llms.md#def-minimum) $f(2) = 3$ marked.
+
+> **NOTE:**
+>
+> **Exercise 10 (Maximizing a gamma-family kernel)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.10.
 >
 > The [gamma density](https://en.wikipedia.org/wiki/Gamma_distribution) with shape $a > 0$ has the [kernel](https://morrison-lab.github.io/pds/random-variables.html#def-kernel) $x^{a-1} e^{-x}$ on $[0, \infty)$. [A kernel has the same mode as its density](https://morrison-lab.github.io/pds/random-variables.html#thm-kernel-same-mode), so maximizing the kernel finds the [mode](https://morrison-lab.github.io/pds/random-variables.html#def-mode) of the gamma density without computing the [normalizing constant](https://morrison-lab.github.io/pds/random-variables.html#def-normalizing-constant).
 >
@@ -524,7 +826,7 @@ Last modified: 2026-12-01 15:41:03 (PST)
 
 > **NOTE:**
 >
-> *Solution 8*. Differentiate using the product rule:
+> *Solution 10*. Differentiate using the product rule:
 >
 > $$\begin{aligned}
 > f'(x)
@@ -552,7 +854,7 @@ Last modified: 2026-12-01 15:41:03 (PST)
 
 > **NOTE:**
 >
-> **Exercise 9 (Classifying critical points with the second derivative test)** Adapted from Miller [\[2\]](#ref-problifesavercalc), Question 1.1.11.
+> **Exercise 11 (Classifying critical points with the second derivative test)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.11.
 >
 > An [optimization algorithm](optimization-constrained.llms.md#def-optimization-algorithm) such as [Newton’s method](optimization-newton.llms.md#def-newton-method) or [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) can stop at a [critical point](#def-critical-point), which may be a local [maximum](algebra-basics.llms.md#def-maximum), a local [minimum](algebra-basics.llms.md#def-minimum), or neither. The [second derivative test](#thm-second-derivative-test) tells these apart.
 >
@@ -564,7 +866,7 @@ Last modified: 2026-12-01 15:41:03 (PST)
 
 > **NOTE:**
 >
-> *Solution 9*. Compute the first derivative:
+> *Solution 11*. Compute the first derivative:
 >
 > $$\begin{aligned}
 > f'(x)
@@ -609,5 +911,13 @@ Back to top
 Wikipedia contributors, “Stationary point — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Stationary_point>
 
 \[2\]
+
+Wikipedia contributors, “Derivative test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Derivative_test>
+
+\[3\]
+
+Wikipedia contributors, “Mean value theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_value_theorem>
+
+\[4\]
 
 S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
