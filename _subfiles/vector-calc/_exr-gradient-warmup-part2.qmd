@@ -1,11 +1,10 @@
 ::: {#exr-gradient-warmup-part2}
 
-#### Two gradients by hand (part 2)
+#### A second gradient by hand
 
 (Continuation of @exr-gradient-warmup.)
 
 Let $J(z_1, z_2) = 3z_1^2 + 4z_1 z_2 + z_2^2$.
-Compute $\grad_{\vz} J$, find every [point](linear-algebra-vectors.qmd#def-real-coordinate-space) where it vanishes, and
-decide whether that point is a [minimum](algebra-basics.qmd#def-minimum).
+Compute $\grad_{\vz} J$.
 
 :::
