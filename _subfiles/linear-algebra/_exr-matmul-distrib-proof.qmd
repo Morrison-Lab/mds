@@ -2,7 +2,7 @@
 #### Proving that matrix multiplication distributes from the left
 
 @thm-matmul-distrib lets a [product](#def-matrix-mult) with a [matrix sum](linear-algebra-matrices.qmd#def-matrix-addition) be expanded term by term,
-just as multiplication of numbers [distributes over](algebra.qmd#def-distributes-over) addition.
+just as multiplication of numbers [distributes over](algebra-sums.qmd#def-distributes-over) addition.
 Let $\matr{A}$ be an $m \times k$ [matrix](linear-algebra-matrices.qmd#def-matrix),
 and let $\matr{B}$ and $\matr{C}$ be $k \times n$ matrices.
 

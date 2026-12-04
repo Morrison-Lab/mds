@@ -1,4 +1,5 @@
 :::{#sol-miller-deriv-tangent-line-approx-tangent}
+<!-- restated-ok: the tangent line to one function at one point is a computed answer, not a reusable result -->
 
 Evaluate $f$ and $f'$ at $x_0 = \pi/4$:
 

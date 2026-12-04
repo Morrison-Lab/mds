@@ -4,7 +4,7 @@
 $\lim_{x \to 2} (3x + 1) = 7$.
 Given $\tolout > 0$, take $\tolin = \tolout / 3$.
 For every $x$ with $0 < \abs{x - 2} < \tolin$,
-using the [distributive law](algebra.qmd#def-distributive) in the second line,
+using the [distributive law](algebra-sums.qmd#def-distributive) in the second line,
 
 $$
 \ba

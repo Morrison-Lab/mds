@@ -54,8 +54,8 @@ and, in the first row, $\rangef{x}$ is a finite set.
 
 | Shorthand | Full form | Part left out |
 |:----------|:----------|:--------------|
-| $\sum_{x} f(x)$ | $\sum_{x \in \rangef{x}} f(x)$ | the set the sum runs over ([sum over a finite set](algebra.qmd#def-sum-over-set)) |
-| $\sum_{i} x_i$ | $\sumin x_i$ | the lower and upper limits of the index ([summation notation](algebra.qmd#def-summation)) |
+| $\sum_{x} f(x)$ | $\sum_{x \in \rangef{x}} f(x)$ | the set the [sum](algebra-sums.qmd#def-summation) runs over ([sum over a finite set](algebra-sums.qmd#def-sum-over-set)) |
+| $\sum_{i} x_i$ | $\sumin x_i$ | the [lower](algebra-sums.qmd#def-lower-upper-limits) and [upper limits](algebra-sums.qmd#def-upper-limit) of the index ([summation notation](algebra-sums.qmd#def-summation)) |
 | $\sum x_i$ | $\sumin x_i$ | the index and its lower and upper limits |
 | $\prod_{i} x_i$ | $\prodin x_i$ | the lower and upper limits of the index |
 | $\prod x_i$ | $\prodin x_i$ | the index and its lower and upper limits |

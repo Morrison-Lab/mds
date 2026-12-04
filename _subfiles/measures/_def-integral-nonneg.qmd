@@ -1,6 +1,8 @@
 :::{#def-integral-nonneg}
-<!-- def-equiv-ok: the alternative notation restates the defined integral -->
 #### Integral of a non-negative function
+<!-- def-equiv-ok: the alternative notation restates the defined integral -->
+<!-- check-definition-expectation: allow -->
+<!-- The sums weight values of f by a measure, which need not be a probability, so no expectation fits. -->
 
 Let $(S, \salg, \measure)$ be a [measure space](#def-measure-space),
 and let $f : S \to [0, \infty)$ be [measurable](#def-measurable-function).
@@ -12,10 +14,10 @@ $$
 \sup \set{\sumin \paren{\inf_{s \in A_i} f(s)} \measure(A_i)}
 $$
 
-where the [supremum](algebra.qmd#def-supremum) is over all ways
+where the [supremum](algebra-convexity.qmd#def-supremum) is over all ways
 of writing $S$ as the union of finitely many nonempty
 [pairwise disjoint](https://morrison-lab.github.io/mcs/sets.html#def-pairwise-disjoint) [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $\dsn{A}$ in $\salg$,
-and each $\inf_{s \in A_i} f(s)$ is the [infimum](algebra.qmd#def-infimum)
+and each $\inf_{s \in A_i} f(s)$ is the [infimum](algebra-convexity.qmd#def-infimum)
 of the values of $f$ on $A_i$.
 In the sums, $0 \cdot \infty \eqdef 0$, and $x \cdot \infty \eqdef \infty$ for $x > 0$;
 the supremum is $\infty$ if some sum is $\infty$.

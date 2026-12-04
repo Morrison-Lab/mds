@@ -3,9 +3,9 @@
 
 For a vector $\vecf{u}$ with $m$ entries
 and a vector $\vecf{v}$ with $n$ entries,
-the [Kronecker product](#def-kronecker-product) of the [column vector](linear-algebra.qmd#def-column-vector) $\vecf{u}$
-with the [transpose](linear-algebra.qmd#def-matrix-transpose) $\tp{\vecf{v}}$ of $\vecf{v}$
-[equals](linear-algebra.qmd#def-matrix-equality) the [outer product](#def-outer-product) $\oprod{\vecf{u}}{\vecf{v}}$:
+the [Kronecker product](#def-kronecker-product) of the [column vector](linear-algebra-vectors.qmd#def-column-vector) $\vecf{u}$
+with the [transpose](linear-algebra-matrices.qmd#def-matrix-transpose) $\tp{\vecf{v}}$ of $\vecf{v}$
+[equals](linear-algebra-matrices.qmd#def-matrix-equality) the [outer product](#def-outer-product) $\oprod{\vecf{u}}{\vecf{v}}$:
 
 $$
 \underbrace{\vecf{u}}_{m \times 1} \otimes \underbrace{\tp{\vecf{v}}}_{1 \times n}
@@ -18,7 +18,7 @@ $$
 
 The [Kronecker product](#def-kronecker-product) $\vecf{u} \otimes \tp{\vecf{v}}$
 stacks $u_1 \tp{\vecf{v}}, \ldots, u_m \tp{\vecf{v}}$,
-so its $i$th [row](linear-algebra.qmd#def-matrix-row) is $u_i \tp{\vecf{v}}$.
+so its $i$th [row](linear-algebra-matrices.qmd#def-matrix-row) is $u_i \tp{\vecf{v}}$.
 So entry $(i, j)$ of each side, for $i$ from $1$ to $m$ and $j$ from $1$ to $n$, is
 
 $$

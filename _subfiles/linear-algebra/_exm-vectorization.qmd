@@ -2,7 +2,7 @@
 #### Vectorizing a $2 \times 2$ matrix
 
 For $\matr{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$,
-the [column](linear-algebra.qmd#def-matrix-column)s are $(1, 3)$ and $(2, 4)$,
+the [column](linear-algebra-matrices.qmd#def-matrix-column)s are $(1, 3)$ and $(2, 4)$,
 so the [vectorization](#def-vectorization) stacks them:
 
 $$

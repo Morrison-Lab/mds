@@ -2,10 +2,10 @@
 #### Condition number of a positive definite matrix
 
 Let $\matr{S}$ be a $p \times p$
-[positive definite matrix](linear-algebra.qmd#def-positive-definite)
-with [eigenvalues](linear-algebra.qmd#def-eigenvalue)
+[positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite)
+with [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue)
 $\eigval_{\min} \le \cdots \le \eigval_{\max}$,
-all positive by [definiteness and eigenvalues](linear-algebra.qmd#thm-definite-eigenvalues).
+all positive by [definiteness and eigenvalues](linear-algebra-definite-matrices.qmd#thm-definite-eigenvalues).
 The **condition number** of $\matr{S}$ is
 
 $$

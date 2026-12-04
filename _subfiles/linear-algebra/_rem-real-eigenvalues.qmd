@@ -3,7 +3,7 @@
 
 These notes take $\eigval$ and $\vecf{v}$ to be real.
 @banerjee2014linear [Chapter 11, Definition 11.1, pp. 312-313]
-also allows [complex](algebra.qmd#def-complex-number) eigenvalues and eigenvectors,
+also allows [complex](algebra-complex.qmd#def-complex-number) [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) and [eigenvectors](linear-algebra-decompositions.qmd#def-eigenvector),
 because some real matrices, such as a rotation by $90$ degrees,
 have no real eigenvalues
 [@banerjee2014linear, Chapter 11, Example 11.2, p. 312].

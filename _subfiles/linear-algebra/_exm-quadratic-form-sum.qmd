@@ -31,7 +31,7 @@ $$ {#eq-quadratic-form-sum-example-cross}
 So @thm-quadratic-form-sum gives $1 + 3 + 2 = 6$.
 Computing the left side directly agrees.
 Since $\vx + \vy = (1, 1)$,
-the quadratic form at $\vx + \vy$ is the [sum](algebra.qmd#def-summation) of the entries of $\matr{S}$:
+the quadratic form at $\vx + \vy$ is the [sum](algebra-sums.qmd#def-summation) of the entries of $\matr{S}$:
 
 $$
 \ba

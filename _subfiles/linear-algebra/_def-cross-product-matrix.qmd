@@ -13,7 +13,7 @@ whose entry $(i, j)$ is the dot product $\vecf{a}_i \cdot \vecf{b}_j$.
 This is what R's `crossprod(A, B)` computes, and `crossprod(A)` is $\tprod{\matr{A}}{\matr{A}}$.
 In NumPy it has no name of its own: write `A.T @ B`.
 
-For two column vectors it is the $1 \times 1$ matrix holding their [dot product](linear-algebra.qmd#def-dot-product).
+For two [column vectors](linear-algebra-vectors.qmd#def-column-vector) it is the $1 \times 1$ [matrix](linear-algebra-matrices.qmd#def-matrix) holding their [dot product](linear-algebra-vectors.qmd#def-dot-product).
 It is unrelated to the cross product $\vecf{u} \times \vecf{v}$ of two vectors in $\reals^3$,
 and differs from the Frobenius inner product $\operatorname{tr}\paren{\tprod{\matr{A}}{\matr{B}}}$,
 which sums the diagonal of this matrix into a single number.

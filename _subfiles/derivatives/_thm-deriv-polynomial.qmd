@@ -3,7 +3,7 @@
 
 For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $q$ and every $x > 0$
 [@wikipedia_power_rule],
-the [derivative](calculus-derivatives.qmd#def-derivative) of the [power](algebra.qmd#def-real-power) $x^q$ is:
+the [derivative](calculus-derivatives.qmd#def-derivative) of the [power](algebra-exponentials.qmd#def-real-power) $x^q$ is:
 
 $$\deriv{x}x^q = qx^{q-1}$$
 

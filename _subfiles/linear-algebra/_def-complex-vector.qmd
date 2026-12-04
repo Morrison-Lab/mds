@@ -2,7 +2,7 @@
 #### Complex vector
 
 A **complex vector** of length $p$ is a column vector
-whose entries are [complex numbers](algebra.qmd#def-complex-number);
+whose entries are [complex numbers](algebra-complex.qmd#def-complex-number);
 the set of all of them is denoted $\mathbb{C}^p$.
 
 :::

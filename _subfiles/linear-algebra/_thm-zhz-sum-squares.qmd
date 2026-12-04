@@ -12,7 +12,7 @@ and is $0$ only when $\vecf{z} = \vzero_{p \times 1}$.
 
 ::: proof
 
-The last step uses the [identity for a complex number times its conjugate](algebra.qmd#thm-conj-product).
+The last step uses the [identity for a complex number times its conjugate](algebra-complex.qmd#thm-conj-product).
 
 $$
 \ba
@@ -28,7 +28,7 @@ $$
 \ea
 $$
 
-By the definition of the [absolute value](algebra.qmd#def-complex-modulus),
+By the definition of the [absolute value](algebra-complex.qmd#def-complex-modulus),
 each $\abs{z_j}^2 = (\operatorname{Re} z_j)^2 + (\operatorname{Im} z_j)^2$ is a nonnegative real number,
 so their sum is too.
 A sum of nonnegative numbers is $0$ only when every term is $0$,

@@ -2,9 +2,9 @@
 #### Kronecker product
 
 The **Kronecker product**
-of an $m \times n$ [matrix](linear-algebra.qmd#def-matrix) $\matr{A}$
+of an $m \times n$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{A}$
 and a $p \times q$ matrix $\matr{B}$
-is the $mp \times nq$ [block matrix](linear-algebra.qmd#def-block-matrix)
+is the $mp \times nq$ [block matrix](linear-algebra-cholesky.qmd#def-block-matrix)
 whose block in row $i$ and column $j$ is $a_{ij} \matr{B}$,
 where $a_{ij}$ is the $(i, j)$ entry of $\matr{A}$:
 

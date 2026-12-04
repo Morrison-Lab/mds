@@ -5,14 +5,14 @@
 #### Tonelli's theorem (measure-theoretic form)
 
 Let $(\samplespace_1, \mathcal F_1, \measure_1)$ and $(\samplespace_2, \mathcal F_2, \measure_2)$
-be [measure spaces](measures.qmd#def-measure-space)
-with [$\sigma$-finite](measures.qmd#def-sigma-finite) measures,
-and let $f : \samplespace_1 \times \samplespace_2 \to \reals$ be [measurable](measures.qmd#def-measurable-function)
-with respect to the [product $\sigma$-algebra](measures.qmd#def-product-sigma-algebra)
+be [measure spaces](measures-measure-spaces.qmd#def-measure-space)
+with [$\sigma$-finite](measures-measure-spaces.qmd#def-sigma-finite) [measures](measures-measure-spaces.qmd#def-measure),
+and let $f : \samplespace_1 \times \samplespace_2 \to \reals$ be [measurable](measures-integrals.qmd#def-measurable-function)
+with respect to the [product $\sigma$-algebra](measures-product.qmd#def-product-sigma-algebra)
 $\mathcal F_1 \otimes \mathcal F_2$.
-If $f \ge 0$ [almost everywhere](measures.qmd#def-almost-everywhere)
-with respect to the [product measure](measures.qmd#def-product-measure) $\measure_1 \otimes \measure_2$,
-then both iterated [integrals](measures.qmd#def-integral) exist (possibly equal to $+\infty$),
+If $f$ is nonnegative ($f \ge 0$) [almost everywhere](measures-measure-spaces.qmd#def-almost-everywhere)
+with respect to the [product measure](measures-product.qmd#def-product-measure) $\measure_1 \otimes \measure_2$,
+then both [iterated integrals](calculus-double-integrals.qmd#def-iterated-integral) exist (possibly equal to $+\infty$), <!-- check-term-links: allow: equal compares a number with infinity here, not two matrices -->
 agree with the double integral,
 and equal each other:
 
@@ -26,135 +26,5 @@ $$
 
 [@billingsley1995probability, Theorem 18.3; @gut2013, Theorem 9.1, p. 65;
 @wp:fubini]
-
-:::
-
-{{< slidebreak >}}
-
-:::{#thm-fubini-measure}
-
-#### Fubini's theorem (measure-theoretic form)
-
-Let $(\samplespace_1, \mathcal F_1, \measure_1)$ and $(\samplespace_2, \mathcal F_2, \measure_2)$
-be [measure spaces](measures.qmd#def-measure-space)
-with [$\sigma$-finite](measures.qmd#def-sigma-finite) measures,
-and let $f : \samplespace_1 \times \samplespace_2 \to \reals$ be [measurable](measures.qmd#def-measurable-function)
-with respect to the [product $\sigma$-algebra](measures.qmd#def-product-sigma-algebra)
-$\mathcal F_1 \otimes \mathcal F_2$.
-If $\int_{\samplespace_1 \times \samplespace_2} \abs{f}\,d(\measure_1 \otimes \measure_2) < \infty$,
-that is, $f$ is [absolutely integrable](measures.qmd#def-absolutely-integrable),
-then both iterated [integrals](measures.qmd#def-integral) exist,
-agree with the double integral,
-and equal each other:
-
-$$
-\ba
-\int_{\samplespace_1 \times \samplespace_2} f\,d(\measure_1 \otimes \measure_2)
-&= \int_{\samplespace_1} \paren{\int_{\samplespace_2} f(\outcome_1, \outcome_2)\,d\measure_2(\outcome_2)}\,d\measure_1(\outcome_1)\\
-&= \int_{\samplespace_2} \paren{\int_{\samplespace_1} f(\outcome_1, \outcome_2)\,d\measure_1(\outcome_1)}\,d\measure_2(\outcome_2).
-\ea
-$$
-
-[@billingsley1995probability, Theorem 18.3; @gut2013, Theorem 9.1, p. 65;
-@fubini1907; @wp:fubini]
-
-:::
-
-{{< slidebreak >}}
-
-:::{#rem-fubini-tonelli-probability}
-#### Fubini--Tonelli for probability measures
-
-Applied courses rarely need the measure-theoretic generalization itself,
-but it is what justifies the
-[joint-distribution form](https://morrison-lab.github.io/pds/expectation.html#cor-fubini-joint)
-corollary in *Probability for Data Science*.
-A [probability measure](measures.qmd#def-probability-measure) $P$ on $\samplespace$ has $P(\samplespace) = 1 < \infty$,
-so it is [finite](measures.qmd#def-finite-measure), and hence $\sigma$-finite
-([finite and $\sigma$-finite measures](measures.qmd#exm-sigma-finite));
-for probability measures, the $\sigma$-finiteness condition is automatic.
-
-The integrability conditions
-(nonnegativity or [absolute integrability](measures.qmd#def-absolutely-integrable)) still need to be verified
-in each application.
-For example, [Lebesgue measure](measures.qmd#def-lebesgue-measure) (ordinary length) on $[0, 1]$ is a probability measure,
-so the $\sigma$-finiteness condition holds for both factors $[0, 1]$,
-yet the two iterated integrals in @exm-fubini-fail
-are $\pi/4$ and $-\pi/4$.
-So $\sigma$-finiteness alone does not make the iterated integrals agree.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-fubini-tonelli-apply}
-
-#### Positive application of @thm-tonelli-measure
-
-Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)
-[$\operatorname{Exponential}(1)$](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
-[random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
-with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
-$f(x, y) = e^{-(x+y)}$ for $x, y \ge 0$.
-
-The probability $P(X \le 1,\, Y \le 1)$
-is the integral of $f$ over $[0, 1]^2$
-with respect to Lebesgue measure (ordinary length) in each coordinate.
-Lebesgue measure on $[0, \infty)$ is $\sigma$-finite,
-because $[0, \infty)$ is the union of the intervals $[0, n]$, $n \in \Nat$,
-each of finite length $n$;
-so the $\sigma$-finiteness condition of @thm-tonelli-measure holds.
-Since $f(x,y) = e^{-(x+y)} \ge 0$,
-the nonnegativity condition is also satisfied.
-
-By @thm-tonelli-measure, both iterated integrals exist and agree.
-Integrating $y$ first, then $x$:
-
-$$
-\ba
-P(X \le 1,\, Y \le 1)
-&= \int_0^1\!\int_0^1 e^{-(x+y)}\,dy\,dx
-\\&= \int_0^1\!\int_0^1 e^{-x} e^{-y}\,dy\,dx
-&& \text{(exponential of a sum)}
-\\&= \int_0^1 e^{-x}\paren{\int_0^1 e^{-y}\,dy}\,dx
-&& \text{(} e^{-x} \text{ is constant in } y \text{)}
-\\&= \int_0^1 e^{-x}\sb{-e^{-y}}_{y=0}^{y=1}\,dx
-&& \text{(antiderivative of } e^{-y} \text{)}
-\\&= \int_0^1 e^{-x}(1 - e^{-1})\,dx
-&& \text{(evaluate at the limits)}
-\\&= (1 - e^{-1})\int_0^1 e^{-x}\,dx
-&& \text{(} 1 - e^{-1} \text{ is constant in } x \text{)}
-\\&= (1 - e^{-1})\sb{-e^{-x}}_{x=0}^{x=1}
-&& \text{(antiderivative of } e^{-x} \text{)}
-\\&= (1 - e^{-1})^2
-&& \text{(evaluate at the limits)}
-\ea
-$$
-
-Integrating $x$ first, then $y$:
-
-$$
-\ba
-P(X \le 1,\, Y \le 1)
-&= \int_0^1\!\int_0^1 e^{-(x+y)}\,dx\,dy
-\\&= \int_0^1\!\int_0^1 e^{-y} e^{-x}\,dx\,dy
-&& \text{(exponential of a sum)}
-\\&= \int_0^1 e^{-y}\paren{\int_0^1 e^{-x}\,dx}\,dy
-&& \text{(} e^{-y} \text{ is constant in } x \text{)}
-\\&= \int_0^1 e^{-y}\sb{-e^{-x}}_{x=0}^{x=1}\,dy
-&& \text{(antiderivative of } e^{-x} \text{)}
-\\&= \int_0^1 e^{-y}(1 - e^{-1})\,dy
-&& \text{(evaluate at the limits)}
-\\&= (1 - e^{-1})\int_0^1 e^{-y}\,dy
-&& \text{(} 1 - e^{-1} \text{ is constant in } y \text{)}
-\\&= (1 - e^{-1})\sb{-e^{-y}}_{y=0}^{y=1}
-&& \text{(antiderivative of } e^{-y} \text{)}
-\\&= (1 - e^{-1})^2
-&& \text{(evaluate at the limits)}
-\ea
-$$
-
-Both iterated integrals equal $(1 - e^{-1})^2 \approx 0.400$,
-as @thm-tonelli-measure guarantees.
 
 :::

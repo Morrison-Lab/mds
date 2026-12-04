@@ -1,7 +1,9 @@
 :::{#def-riemann-integral}
 #### Riemann integral (definite integral)
+<!-- check-definition-expectation: allow -->
+<!-- The sums weight values of f by subinterval lengths, not probabilities, so no expectation fits. -->
 
-Let $f$ be a [bounded](algebra.qmd#def-bounded) function on $[a, b]$.
+Let $f$ be a [bounded](algebra-convexity.qmd#def-bounded) function on $[a, b]$.
 For each partition $\mathcal{P}$ of $[a, b]$ (@def-partition),
 choose a sample point $x_i^*$ in each subinterval $[x_{i-1}, x_i]$.
 The **Riemann integral** of $f$ over $[a, b]$

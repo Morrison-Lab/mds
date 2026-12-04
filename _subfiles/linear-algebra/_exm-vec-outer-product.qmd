@@ -3,7 +3,7 @@
 
 For $\vecf{u} = (1, 2, 3)$ and $\vecf{v} = (4, 5)$,
 [the example of an outer product](#exm-outer-product) found the [outer product](#def-outer-product)
-$\oprod{\vecf{u}}{\vecf{v}}$, whose [column](linear-algebra.qmd#def-matrix-column)s are $(4, 8, 12)$ and $(5, 10, 15)$.
+$\oprod{\vecf{u}}{\vecf{v}}$, whose [column](linear-algebra-matrices.qmd#def-matrix-column)s are $(4, 8, 12)$ and $(5, 10, 15)$.
 Its [vectorization](#def-vectorization) and the [Kronecker product](#def-kronecker-product) $\vecf{v} \otimes \vecf{u}$ agree:
 
 $$

@@ -64,4 +64,16 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/calculus/_thm-fubini-measure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus/_rem-fubini-tonelli-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus/_exm-fubini-tonelli-apply.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus/_exm_fubini_fail_tonelli.qmd >}}

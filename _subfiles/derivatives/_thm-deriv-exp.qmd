@@ -2,7 +2,7 @@
 #### Derivative of exponential
 
 For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
-the [derivative](calculus-derivatives.qmd#def-derivative) of the [exponential function](algebra.qmd#def-exponential-function) is:
+the [derivative](calculus-derivatives.qmd#def-derivative) of the [exponential function](algebra-exponentials.qmd#def-exponential-function) is:
 
 $$\dexpf{x} = \expf{x}$$
 :::

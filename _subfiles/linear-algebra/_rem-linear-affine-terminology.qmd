@@ -4,8 +4,8 @@
 This site uses "linear" only in the sense of @def-linear-map,
 so by @thm-affine-linear-iff a function with a nonzero offset is affine but not linear.
 For functions of one variable, this is the same split as
-[affine](algebra.qmd#def-affine-function) $a x + b$
-versus [linear](algebra.qmd#def-linear-function) $a x$
+[affine](algebra-polynomials.qmd#def-affine-function) $a x + b$
+versus [linear](algebra-polynomials.qmd#def-linear-function) $a x$
 on the algebra page.
 (The algebra page writes these as $m x + b$ and $m x$;
 here $m$ already names the number of outputs.)

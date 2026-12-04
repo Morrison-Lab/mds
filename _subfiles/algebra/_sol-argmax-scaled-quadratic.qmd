@@ -1,6 +1,6 @@
 :::{#sol-argmax-scaled-quadratic}
 
-Completing the [square](algebra.qmd#def-square) gives
+Completing the [square](algebra-basics.qmd#def-square) gives
 
 $$
 \begin{aligned}

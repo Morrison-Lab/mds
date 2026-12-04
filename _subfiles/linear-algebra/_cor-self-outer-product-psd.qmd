@@ -2,14 +2,14 @@
 #### A self outer product is positive semidefinite
 
 For a vector $\vx$,
-the [self outer product](linear-algebra.qmd#def-self-outer-product) $\soprod{\vx}$
+the [self outer product](linear-algebra-orthonormal-bases.qmd#def-self-outer-product) $\soprod{\vx}$
 is [positive semidefinite](#def-positive-semidefinite).
 
 :::
 
 ::: proof
 
-Let $\matr{A} = \tp{\vx}$, the $1 \times n$ [matrix](linear-algebra.qmd#def-matrix) whose one [row](linear-algebra.qmd#def-matrix-row) is $\vx$.
+Let $\matr{A} = \tp{\vx}$, the $1 \times n$ [matrix](linear-algebra-matrices.qmd#def-matrix) whose one [row](linear-algebra-matrices.qmd#def-matrix-row) is $\vx$.
 Then
 
 $$
@@ -29,7 +29,7 @@ $$
 \ea
 $$
 
-So $\soprod{\vx}$ is the [Gram matrix](linear-algebra.qmd#def-gram-matrix) of $\matr{A}$,
+So $\soprod{\vx}$ is the [Gram matrix](linear-algebra-column-null-space.qmd#def-gram-matrix) of $\matr{A}$,
 and @thm-gram-properties says that a Gram matrix is [positive semidefinite](#def-positive-semidefinite).
 
 :::
