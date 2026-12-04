@@ -1,9 +1,10 @@
 :::{#exm-hyperplane-graph}
-#### The graph of a line is a line in the plane
+#### Graphs of affine functions of one and two inputs
 
-Take $p = 1$, $\vw = 2$, $b = 1$.
-The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $y = 2x + 1$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points $(x, y)$ in $\reals^2$ with $2x - y + 1 = 0$.
-By @thm-hyperplane-graph, this is a [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) with [normal vector](linear-algebra-linear-maps.qmd#def-normal-vector) $(2, -1)$.
+With one input,
+take $p = 1$, $\vw = 2$, $b = 1$.
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [affine function](algebra.qmd#def-affine-function) $x \mapsto 2x + 1$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points $(x, y)$ in $\reals^2$ with $2x - y + 1 = 0$.
+By @thm-hyperplane-graph, this set is a [hyperplane](linear-algebra-linear-maps.qmd#def-hyperplane) in $\reals^2$, a line, with [normal vector](linear-algebra-linear-maps.qmd#def-normal-vector) $(2, -1)$.
 The point $(0, 1)$ is on it,
 since $2 \cdot 0 - 1 + 1 = 0$.
 The point $(0, 0)$ is off it,
@@ -43,5 +44,159 @@ ggplot2::ggplot(points) +
   ggplot2::coord_fixed(xlim = x_limits, ylim = y_limits) +
   ggplot2::labs(x = "x", y = "y", colour = NULL)
 ```
+
+With two inputs,
+take $p = 2$, $\vw = (1, 1)$, $b = 1$.
+The graph of the affine function $(x_1, x_2) \mapsto x_1 + x_2 + 1$ is the set of points $(x_1, x_2, y)$ in $\reals^3$ with $x_1 + x_2 - y + 1 = 0$.
+By @thm-hyperplane-graph, this set is a hyperplane in $\reals^3$, a plane, with normal vector $(1, 1, -1)$.
+The point $(0, 0, 1)$ is on it,
+since $0 + 0 - 1 + 1 = 0$.
+The point $(0, 0, 0)$ is off it,
+since $0 + 0 - 0 + 1 = 1 \ne 0$.
+@fig-hyperplane-graph-plane shows the plane, the two points, and the normal vector drawn from $(0, 0, 1)$.
+
+::: {#fig-hyperplane-graph-plane}
+
+```{r}
+#| label: hyperplane-graph-plane-html
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Interactive 3D plot of a flat, tilted blue plane over the square
+#|   from -1.5 to 1.5 in x1 and x2, rising toward large x1 and x2.
+#|   A black segment runs from the point (0, 0, 1) on the plane
+#|   to the point (1, 1, 0), perpendicular to the plane.
+#|   A second point, at the origin, lies below the plane.
+plane_x <- seq(-1.5, 1.5, length.out = 2)
+plane_sum <- outer(plane_x, plane_x, "+")
+plane_y <- plane_sum + 1
+plane_stops <- c(0, 1)
+plane_colours <- c("#56B4E9", "#56B4E9")
+plane_scale <- list(plane_stops, plane_colours)
+on_point <- tibble::tibble(x1 = 0, x2 = 0, y = 1)
+off_point <- tibble::tibble(x1 = 0, x2 = 0, y = 0)
+plane_normal <- tibble::tribble(
+  ~x1, ~x2, ~y,
+  0, 0, 1,
+  1, 1, 0
+)
+normal_line <- list(color = "#000000", width = 6)
+on_marker <- list(size = 5, color = "#D55E00")
+off_marker <- list(size = 5, color = "#009E73")
+x1_axis <- list(title = "x<sub>1</sub>")
+x2_axis <- list(title = "x<sub>2</sub>")
+y_axis <- list(title = "y")
+plane_eye <- list(x = 2.2, y = 1.2, z = 0.6)
+plane_camera <- list(eye = plane_eye)
+plane_scene <- list(
+  xaxis = x1_axis,
+  yaxis = x2_axis,
+  zaxis = y_axis,
+  aspectmode = "data",
+  camera = plane_camera
+)
+plotly::plot_ly() |>
+  plotly::add_surface(
+    x = plane_x,
+    y = plane_x,
+    z = plane_y,
+    colorscale = plane_scale,
+    showscale = FALSE,
+    opacity = 0.7,
+    name = "graph"
+  ) |>
+  plotly::add_trace(
+    data = plane_normal,
+    x = ~x1,
+    y = ~x2,
+    z = ~y,
+    type = "scatter3d",
+    mode = "lines",
+    line = normal_line,
+    name = "normal vector"
+  ) |>
+  plotly::add_trace(
+    data = on_point,
+    x = ~x1,
+    y = ~x2,
+    z = ~y,
+    type = "scatter3d",
+    mode = "markers",
+    marker = on_marker,
+    name = "on the plane"
+  ) |>
+  plotly::add_trace(
+    data = off_point,
+    x = ~x1,
+    y = ~x2,
+    z = ~y,
+    type = "scatter3d",
+    mode = "markers",
+    marker = off_marker,
+    name = "off the plane"
+  ) |>
+  plotly::layout(scene = plane_scene)
+```
+
+```{r}
+#| label: hyperplane-graph-plane-static
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| fig-alt: >-
+#|   3D perspective plot of a flat, tilted plane over the square
+#|   from -1.5 to 1.5 in x1 and x2, rising toward large x1 and x2.
+#|   A black segment runs from the point (0, 0, 1) on the plane
+#|   to the point (1, 1, 0), perpendicular to the plane.
+#|   A second point, at the origin, lies below the plane.
+# persp() labels each axis with the name of the object passed to it
+x1 <- seq(-1.5, 1.5, length.out = 2)
+x2 <- x1
+x_sum <- outer(x1, x2, "+")
+y <- x_sum + 1
+view <- graphics::persp(
+  x = x1,
+  y = x2,
+  z = y,
+  theta = 120,
+  phi = 15,
+  col = "#56B4E9",
+  ticktype = "detailed",
+  scale = FALSE
+)
+normal_segment <- tibble::tribble(
+  ~x1, ~x2, ~y,
+  0, 0, 1,
+  1, 1, 0
+)
+marked_points <- tibble::tribble(
+  ~x1, ~x2, ~y, ~colour,
+  0, 0, 1, "#D55E00",
+  0, 0, 0, "#009E73"
+)
+normal_ends <- grDevices::trans3d(
+  x = normal_segment$x1,
+  y = normal_segment$x2,
+  z = normal_segment$y,
+  pmat = view
+)
+graphics::lines(normal_ends, lwd = 3)
+point_ends <- grDevices::trans3d(
+  x = marked_points$x1,
+  y = marked_points$x2,
+  z = marked_points$y,
+  pmat = view
+)
+graphics::points(
+  point_ends,
+  pch = 19,
+  col = marked_points$colour
+)
+```
+
+The graph of $y = x_1 + x_2 + 1$, a plane in $\reals^3$,
+with its normal vector $(1, 1, -1)$ drawn from the point $(0, 0, 1)$ on it
+and the point $(0, 0, 0)$ off it.
+
+:::
 
 :::
