@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 20:02:37 (PST)
+Last modified: 2026-12-03 17:37:48 (PST)
 
 > **NOTE:**
 >
@@ -72,11 +72,11 @@ Last modified: 2026-12-02 20:02:37 (PST)
 >
 > ## R
 >
-> [![Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third.](measures-lp-spaces_files/figure-html/lp-norm-areas-r-1.png)](measures-lp-spaces_files/figure-html/lp-norm-areas-r-1.png "Figure 1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example 1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}.")
+> [![Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third.](measures-lp-spaces_files/figure-revealjs/lp-norm-areas-r-1.png)](measures-lp-spaces_files/figure-revealjs/lp-norm-areas-r-1.png "Figure 1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example 1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}.")
 >
 > ## Python
 >
-> [![Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third.](measures-lp-spaces_files/figure-html/lp-norm-areas-python-1.png)](measures-lp-spaces_files/figure-html/lp-norm-areas-python-1.png "Figure 1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example 1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}.")
+> [![Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third.](measures-lp-spaces_files/figure-revealjs/lp-norm-areas-python-1.png)](measures-lp-spaces_files/figure-revealjs/lp-norm-areas-python-1.png "Figure 1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example 1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}.")
 >
 > Figure 1: The area under $\mathopen{}\left|f\right|\mathclose{}^p$ for $f(x) = x$ on $[0, 1]$ in [Example 1](#exm-lp-norm). The area is $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p$: $1/2$ for $p = 1$ and $1/3$ for $p = 2$, so $\mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}$.
 
@@ -156,13 +156,13 @@ Last modified: 2026-12-02 20:02:37 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7232c756da90>
-> #> [<matplotlib.lines.Line2D object at 0x7232c756dbd0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x781eeff6da90>
+> #> [<matplotlib.lines.Line2D object at 0x781eeff6dbd0>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7232c756dd10>
-> #> [<matplotlib.lines.Line2D object at 0x7232c756de50>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x781eeff6dd10>
+> #> [<matplotlib.lines.Line2D object at 0x781eeff6de50>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -172,11 +172,11 @@ Last modified: 2026-12-02 20:02:37 (PST)
 >
 > ## R
 >
-> [![Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite.](measures-lp-spaces_files/figure-html/lp-space-singularity-r-3.png)](measures-lp-spaces_files/figure-html/lp-space-singularity-r-3.png "Figure 2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example 2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10.")
+> [![Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite.](measures-lp-spaces_files/figure-revealjs/lp-space-singularity-r-3.png)](measures-lp-spaces_files/figure-revealjs/lp-space-singularity-r-3.png "Figure 2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example 2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10.")
 >
 > ## Python
 >
-> [![Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite.](measures-lp-spaces_files/figure-html/lp-space-singularity-python-1.png)](measures-lp-spaces_files/figure-html/lp-space-singularity-python-1.png "Figure 2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example 2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10.")
+> [![Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite.](measures-lp-spaces_files/figure-revealjs/lp-space-singularity-python-1.png)](measures-lp-spaces_files/figure-revealjs/lp-space-singularity-python-1.png "Figure 2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example 2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10.")
 >
 > Figure 2: The area under $\mathopen{}\left|f\right|\mathclose{}^p$ for $f(x) = x^{-1/2}$ on $(0, 1)$ in [Example 2](#exm-lp-space). The curve for $p = 1$ has area $2$, so $f \in \mathcal{L}^1$. The curve for $p = 2$ keeps climbing toward $x = 0$ and its area is $\infty$, so $f \notin \mathcal{L}^2$. The plots cut the curves off at $10$.
 
@@ -243,11 +243,11 @@ Last modified: 2026-12-02 20:02:37 (PST)
 >
 > ## R
 >
-> [![Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum.](measures-lp-spaces_files/figure-html/essential-supremum-norm-r-3.png)](measures-lp-spaces_files/figure-html/essential-supremum-norm-r-3.png "Figure 3: The function in Example 5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1.")
+> [![Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum.](measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-r-3.png)](measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-r-3.png "Figure 3: The function in Example 5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1.")
 >
 > ## Python
 >
-> [![Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum.](measures-lp-spaces_files/figure-html/essential-supremum-norm-python-1.png)](measures-lp-spaces_files/figure-html/essential-supremum-norm-python-1.png "Figure 3: The function in Example 5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1.")
+> [![Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum.](measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-python-1.png)](measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-python-1.png "Figure 3: The function in Example 5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1.")
 >
 > Figure 3: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 5](#exm-essential-supremum-norm): $f(s) = s$ except $f(0) = 5$. The [supremum](algebra-convexity.llms.md#def-supremum) is $5$, reached only at the single point $s = 0$, which has [measure zero](measures-measure-spaces.llms.md#def-measure-zero), so the [essential supremum norm](#def-essential-supremum-norm) is the dashed height $1$.
 

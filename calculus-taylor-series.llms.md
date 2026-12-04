@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 20:02:37 (PST)
+Last modified: 2026-12-03 17:37:48 (PST)
 
 # 1 Taylor polynomials and series
 
@@ -88,7 +88,7 @@ Last modified: 2026-12-02 20:02:37 (PST)
 >
 > > **NOTE:**
 > >
-> > [![The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it.](calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png)](calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png "Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.")
+> > [![The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it.](calculus-taylor-series_files/figure-revealjs/fig-taylor-polynomial-exponential-1.png)](calculus-taylor-series_files/figure-revealjs/fig-taylor-polynomial-exponential-1.png "Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.")
 > >
 > > Figure 1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.
 

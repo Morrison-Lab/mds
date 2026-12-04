@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 20:02:37 (PST)
+Last modified: 2026-12-03 17:37:48 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -630,6 +630,8 @@ Last modified: 2026-12-02 20:02:37 (PST)
 > **NOTE:**
 >
 > *Remark 5* (Contour lines on a plot of a surface). On a plot of the surface $z = g(b, c)$, the [contour line](#def-contour-line) is the curve along which the surface has height $k$.
+
+}
 
 > **NOTE:**
 >

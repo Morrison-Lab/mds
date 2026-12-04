@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-02 20:02:37 (PST)
+Last modified: 2026-12-03 17:37:48 (PST)
 
 # 1 Orthonormal bases and Gram-Schmidt
 
 > **NOTE:**
 >
-> Like [Section  in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#sec-cauchy-schwarz), this section is adapted from Zhou [\[1\]](#ref-zhou2024vector), used under the MIT License (see the license text in [Section  in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source leaves the proof that orthonormal vectors are linearly independent to class; it is written out here.
+> Like [Section 2 in Inner Products and the Cauchy-Schwarz Inequality](linear-algebra-inner-products.llms.md#sec-cauchy-schwarz), this section is adapted from Zhou [\[1\]](#ref-zhou2024vector), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source leaves the proof that orthonormal vectors are linearly independent to class; it is written out here.
 
 > **NOTE:**
 >
