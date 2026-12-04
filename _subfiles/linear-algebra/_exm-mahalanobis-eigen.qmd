@@ -33,6 +33,6 @@ and half-length $1$ along $\vecf{q}_2$,
 as @rem-mahalanobis-eigen-notes says.
 @fig-mahalanobis-eigen-3d draws the distance as a surface over the plane.
 
-{{< include mds/_subfiles/linear-algebra/_fig-mahalanobis-eigen-3d.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_fig-mahalanobis-eigen-3d.qmd >}}
 
 :::

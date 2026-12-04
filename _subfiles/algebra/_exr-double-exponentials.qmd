@@ -1,4 +1,4 @@
-{{< include latex-macros/macros.qmd >}}
+{{< include /latex-macros/macros.qmd >}}
 
 :::{#exr-exp-vs-mult}
 #### Exponentiation versus multiplication
@@ -9,11 +9,11 @@ For $b,c \in \reals$, when does $b^c = bc$?
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-exp-vs-mult.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-exp-vs-mult.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-exp-vs-mult.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-exp-vs-mult.qmd >}}
 
 {{< slidebreak >}}
 
@@ -27,8 +27,8 @@ when does $(a^b)^c = a^{(b^c)}$?
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-double-exponential.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-double-exponential.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-double-exponential.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-double-exponential.qmd >}}

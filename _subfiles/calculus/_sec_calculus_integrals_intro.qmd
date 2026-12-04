@@ -9,4 +9,4 @@ builds on these antiderivatives.
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/videos/_note-video-intro-integration.qmd >}}
+{{< include /mds/_subfiles/videos/_note-video-intro-integration.qmd >}}

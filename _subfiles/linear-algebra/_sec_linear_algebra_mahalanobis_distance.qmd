@@ -1,43 +1,43 @@
-{{< include mds/_subfiles/linear-algebra/_lem-mahalanobis-nonneg.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_lem-mahalanobis-nonneg.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-nonneg.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-mahalanobis-nonneg.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-mahalanobis.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-mahalanobis.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-mahalanobis-defined.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-mahalanobis-defined.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-mahalanobis-squared.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-mahalanobis.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-squared.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-mahalanobis-squared.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-special.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-mahalanobis-squared.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-mahalanobis-symmetric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-mahalanobis-special.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-symmetric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-mahalanobis-symmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_cor-mahalanobis-metric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-mahalanobis-symmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-mahalanobis-metric.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_cor-mahalanobis-metric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-mahalanobis-metric.qmd >}}

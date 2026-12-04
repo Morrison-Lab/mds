@@ -128,6 +128,16 @@ def main() -> int:
         (root / "chapters" / "c.qmd").rename(root / "c.qmd")
         (root / "chapters" / "_subfiles").rename(root / "_subfiles")
         root_nodes = bdg.build(root, "t", ".")[0]
+    with tempfile.TemporaryDirectory() as tmp:
+        # A nested include starting with `/` resolves against the project root.
+        proj = Path(tmp)
+        (proj / "_quarto.yml").write_text("project:\n  type: website\n")
+        (proj / "_subfiles" / "r").mkdir(parents=True)
+        (proj / "r.qmd").write_text("{{< include _subfiles/r/_sec.qmd >}}\n")
+        (proj / "_subfiles" / "r" / "_sec.qmd").write_text(
+            "{{< include /_subfiles/r/_def-rooted.qmd >}}\n")
+        (proj / "_subfiles" / "r" / "_def-rooted.qmd").write_text("::: {#def-rooted}\nRooted\n:::\n")
+        rooted_nodes = bdg.build(proj, "t", ".")[0]
     edge_set = set(edges)
 
     def check(name, ok):
@@ -157,6 +167,8 @@ def main() -> int:
     check("cycle", cycles == [["t/a#def-early", "t/a#def-late"]])
     check("pages at the root with --pages .", set(root_nodes) == set(nodes))
     check("an underscore-prefixed file is an include, not a page", not any("_include" in k or "hidden" in k for k in nodes))
+    check("a nested include starting with / resolves against the project root",
+          "t/r#def-rooted" in rooted_nodes)
     for f in failures:
         print("FAIL:", f)
     print("ok" if not failures else f"{len(failures)} failed")

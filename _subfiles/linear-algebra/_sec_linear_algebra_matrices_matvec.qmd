@@ -1,23 +1,23 @@
-{{< include mds/_subfiles/linear-algebra/_def-matvec-mult.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-matvec-mult.qmd >}}
 
-{{< include mds/_subfiles/linear-algebra/_note-def-matvec-mult.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exr-matvec-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_note-def-matvec-mult.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-matvec-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-matvec-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-linear-system.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-matvec-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-linear-system-check.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-linear-system.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-linear-system-check.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-linear-system-check.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_sol-linear-system-check.qmd >}}

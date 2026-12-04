@@ -4,70 +4,70 @@ py_packages <- c("numpy", "matplotlib")
 reticulate::py_require(py_packages)
 ```
 
-{{< include mds/_subfiles/measures/_def-lp-norm.qmd >}}
+{{< include /mds/_subfiles/measures/_def-lp-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-lp-norm.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-lp-norm.qmd >}}
 
-{{< include mds/_subfiles/measures/_fig-lp-norm-areas.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/measures/_def-lp-function-space.qmd >}}
+{{< include /mds/_subfiles/measures/_fig-lp-norm-areas.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-lp-space.qmd >}}
-
-{{< include mds/_subfiles/measures/_fig-lp-space-singularity.qmd >}}
+{{< include /mds/_subfiles/measures/_def-lp-function-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_def-equal-almost-everywhere.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-lp-space.qmd >}}
+
+{{< include /mds/_subfiles/measures/_fig-lp-space-singularity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-equal-almost-everywhere.qmd >}}
+{{< include /mds/_subfiles/measures/_def-equal-almost-everywhere.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_def-lp-space.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-equal-almost-everywhere.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-lp-space-zero.qmd >}}
+{{< include /mds/_subfiles/measures/_def-lp-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_def-essential-supremum-norm.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-lp-space-zero.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-essential-supremum-norm.qmd >}}
-
-{{< include mds/_subfiles/measures/_fig-essential-supremum-norm.qmd >}}
+{{< include /mds/_subfiles/measures/_def-essential-supremum-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_def-linf-function-space.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-essential-supremum-norm.qmd >}}
+
+{{< include /mds/_subfiles/measures/_fig-essential-supremum-norm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-linf-function-space.qmd >}}
+{{< include /mds/_subfiles/measures/_def-linf-function-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_def-linf-space.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-linf-function-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_exm-linf-space.qmd >}}
+{{< include /mds/_subfiles/measures/_def-linf-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_thm-holder-minkowski.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-linf-space.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/measures/_rem-lp-spaces-machine-learning.qmd >}}
+{{< include /mds/_subfiles/measures/_thm-holder-minkowski.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/measures/_rem-lp-spaces-machine-learning.qmd >}}

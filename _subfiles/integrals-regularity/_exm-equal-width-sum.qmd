@@ -25,4 +25,4 @@ $$
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/videos/_note-video-riemann-sums.qmd >}}
+{{< include /mds/_subfiles/videos/_note-video-riemann-sums.qmd >}}

@@ -113,10 +113,17 @@ local function scan(path, root, fmt)
     Header = function(el)
       local number
       if not el.classes:includes("unnumbered") then
-        -- Pages start at level 2: "##" is numbered 1, "###" 1.1, and so on.
-        local level = el.level - 1
+        -- Number by heading level, as Quarto does on an HTML page: "#" is 1,
+        -- "##" 1.1, and a "##" before any "#" is 0.1. A cross-reference shows
+        -- every level, even past number-depth (checked with Quarto 1.11.9).
+        local level = el.level
         sections[level] = (sections[level] or 0) + 1
-        for l = level + 1, #sections do sections[l] = nil end
+        -- Clear every deeper counter. The table can have holes (a page with
+        -- no "#" leaves sections[1] nil), where #sections may be 0, so walk
+        -- its keys rather than 1..#sections.
+        for l in pairs(sections) do
+          if l > level then sections[l] = nil end
+        end
         local parts = {}
         for l = 1, level do table.insert(parts, tostring(sections[l] or 0)) end
         number = table.concat(parts, ".")

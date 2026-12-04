@@ -1,61 +1,61 @@
-{{< include mds/_subfiles/linear-algebra/_def-eigenvalue.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-eigenvalue.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-eigenvector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-eigenvector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-eigenvalue.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-eigenvalue.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-eigenvector-multiples.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-eigenvector-multiples.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-not-eigenvector.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-not-eigenvector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-real-eigenvalues.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-real-eigenvalues.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_note-video-eigenvalues.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_note-video-eigenvalues.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-spectral.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-spectral.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-spectral-equivalent-form.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-spectral-equivalent-form.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-symmetric-eigenvectors-orthogonal.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-symmetric-eigenvectors-orthogonal.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-eigendecomposition.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-eigendecomposition.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-spectral.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-spectral.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_rem-eigendecomposition-not-unique.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_rem-eigendecomposition-not-unique.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-svd.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-svd.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-svd.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-svd.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-svd-evd.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-svd-evd.qmd >}}
