@@ -118,6 +118,13 @@ goes on to the page that now holds it.
   Its "MMSE Geometry" lecture treats the best estimate as an orthogonal [projection](linear-algebra-projections.qmd),
   and its lectures on spectral decomposition, the Karhunen-Loeve expansion and principal component analysis
   treat [diagonalization](linear-algebra-diagonalization.qmd) of a covariance matrix.
+- Peter Hammond's lecture notes for a mathematics course for economics graduate students
+  (<https://web.stanford.edu/~hammond/pjhLects.html>)
+  include four parts on matrix algebra:
+  [Part A](https://web.stanford.edu/~hammond/matrixAlgA20.pdf),
+  [Part B](https://web.stanford.edu/~hammond/matrixAlgB20.pdf),
+  [Part C](https://web.stanford.edu/~hammond/matrixAlgC20.pdf),
+  and [Part D](https://web.stanford.edu/~hammond/matrixAlgD20.pdf).
 - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
   is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
 
