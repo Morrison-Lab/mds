@@ -122,7 +122,7 @@ Where the cost falls, its [derivative][gs-mds-derivative] $\dif{c}{x}$ is negati
 where it rises, the derivative is positive;
 and at the [local minimum][gs-mds-local-min] (black point) it is zero.
 The derivative is also zero at the [local maximum][gs-mds-local-max]
-and at the lower [minimum][gs-mds-minimum] on the right,
+and at the lower [minimum][gs-mds-minimum] on the right, <!-- check-term-links: allow: everyday comparative, not a lower bound -->
 so a zero derivative does not by itself mark the smallest cost.
 
 :::

@@ -2,7 +2,7 @@
 
 $$\grad_{\vz} J
   = \begin{bmatrix} \partial J/\partial z_1 \\ \partial J/\partial z_2 \end{bmatrix}
-  = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix}$$
+  = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix}$$ {#eq-gradient-warmup-saddle-gradient}
 
 Setting both components to zero gives $6z_1 + 4z_2 = 0$ and $4z_1 + 2z_2 = 0$.
 The second gives $z_2 = -2z_1$;
@@ -13,14 +13,14 @@ $$
 6z_1 - 8z_1 &= -2z_1 \\
 &= 0,
 \end{aligned}
-$$
+$$ {#eq-gradient-warmup-saddle-solve}
 
 so $z_1 = 0$ and then $z_2 = 0$.
-The only critical point is $(0,0)$.
+The only [critical point](optimization-critical-points.qmd#def-critical-point) is $(0,0)$.
 
-**It is not a minimum.**
-A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the point is *critical*.
-The matrix of second derivatives here is
+**It is not a [minimum](algebra-basics.qmd#def-minimum).**
+A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) is *critical*.
+The [matrix of second derivatives](vector-calculus-hessian.qmd#def-hessian) here is
 
 $$
 \begin{bmatrix} 6 & 4 \\ 4 & 2 \end{bmatrix},
@@ -31,9 +31,9 @@ $$
 &= -4 \\
 &< 0
 \end{aligned}
-$$
+$$ {#eq-gradient-warmup-saddle-hessian}
 
-and a negative determinant means the surface curves up along one direction
+and a negative [determinant](linear-algebra-determinants.qmd#def-determinant) means the surface curves up along one [direction](vector-calculus-gradients.qmd#def-direction) <!-- check-term-links: allow: "means" is the verb, not a sample mean -->
 and down along another.
 So $(0,0)$ is a **[saddle point](optimization-optimality.qmd#def-saddle-point)**.
 
@@ -45,13 +45,13 @@ $$
 J(t, -2t) &= 3t^2 - 8t^2 + 4t^2 \\
 &= -t^2 < 0,
 \end{aligned}
-$$
+$$ {#eq-gradient-warmup-saddle-line}
 
 so every neighborhood of
 the origin contains points where $J$ is larger and points where it is
 smaller.
 
 So solving $\grad J = \vzero$ finds candidates rather than answers.
-For a [convex](algebra-sums.qmd#def-convex-function) function, [every stationary point is a global minimizer](optimization-convexity.qmd#cor-convex-stationary).
+For a [convex function](algebra-convexity.qmd#def-convex-function), [every stationary point is a global minimizer](optimization-convexity.qmd#cor-convex-stationary).
 
 :::
