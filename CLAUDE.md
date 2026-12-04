@@ -37,6 +37,9 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
 - `references.bib` --- BibTeX bibliography
 - `page-navigation.html` --- HTML include (`format.html.include-after-body`) that adds floating previous/next arrows in the page margins and highlights the navbar link for the current page; vendored from `Morrison-Lab/lbt` via [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt). The previous/next order comes from `website.sidebar` in `_quarto-website.yml`, so add each new page to both the navbar and the sidebar, in the same position.
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (saved under `lds-theme`, read from the older `mln-theme` key when a browser has only that one, and shared with the slides and the other sites on this origin)
+- `notation-picker.html` --- the website's vector-notation dropdown (tilde, bold, arrow or harpoon, mds#50), saved under `mds-vector-notation`.
+  Pandoc expands the `latex-macros` macros before MathJax runs, so it rewrites the written-out `\vecf` tilde form in each expression's TeX and typesets the page again.
+  If `\vecf`'s definition in `latex-macros/macros.qmd` changes, update `HEAD` and `MID` in this file to match, or the menu stops changing anything.
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `anchor-landing.html`, `anchor-index.py` --- vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml`; do not edit them here.
   `anchor-landing.html` keeps the reader's place while equations load, and sends a link to an id that moved to another page on to that page,
