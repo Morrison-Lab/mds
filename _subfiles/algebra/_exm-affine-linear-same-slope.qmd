@@ -70,6 +70,7 @@ for name, intercept in [("linear", intercept_lin), ("affine", intercept_aff)]:
 ```
 
 For the linear function $f$ the two numbers agree.
-For the affine function $g$ they differ by `r reticulate::py$gap[["affine"]]`, which is its intercept term.
+For the affine function $g$ they differ by `r reticulate::py$gap[["affine"]]`,
+which is its intercept term.
 
 :::

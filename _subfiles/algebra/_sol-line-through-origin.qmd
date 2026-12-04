@@ -1,6 +1,7 @@
 :::{#sol-line-through-origin}
 
-The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ passes through the origin exactly when $b = 0$, whatever $m$ is.
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ passes through the origin exactly when $b = 0$,
+whatever $m$ is.
 The graph holds the origin when the output at $x = 0$ is $0$,
 and the output at $x = 0$ is $f(0) = m \cd 0 + b = b$.
 So $-x$ passes through the origin, and $3 - x$ does not.
