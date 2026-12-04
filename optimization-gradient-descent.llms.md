@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Defining gradient descent
 
@@ -305,7 +305,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > [![Plot over the plane of nested elliptical level curves of f of x equal to one half of x1 squared plus 3 x2 squared, in grey, elongated along the x1 axis. A blue path of line segments with circles starts at the point (3, 1), then goes to (1.5, -0.5), (0.75, 0.25), and (0.375, -0.125), crossing the x1 axis at every step and closing in on the origin, which is marked by a vermilion triangle.](optimization-gradient-descent_files/figure-html/gd-zigzag-python-1.png)](optimization-gradient-descent_files/figure-html/gd-zigzag-python-1.png "Figure 2: The first four iterates of gradient descent with exact line search on f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2) from {(3, 1)}^{\top} (Example 6 with b = 3), drawn over the level curves of f. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the minimizer \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} (triangle).")
 >
-> Figure 2: The first four [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) with [exact line search](#def-exact-line-search) on $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2)$ from ${(3, 1)}^{\top}$ ([Example 6](#exm-gd-zigzag) with $b = 3$), drawn over the [level curves](vector-calculus-gradients.llms.md#def-level-curve) of $f$. The second entry changes sign at every step, so the path zigzags across the long axis of the ellipses toward the [minimizer](algebra-basics.llms.md#def-global-minimizer) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ (triangle).
+> Figure 2: The first four [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) with [exact line search](#def-exact-line-search) on $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2)$ from ${(3, 1)}^{\top}$ ([Example 6](#exm-gd-zigzag) with $b = 3$), drawn over the [level curves](vector-calculus-gradients.llms.md#def-level-curve) of $f$. The second entry changes sign at every step, so the path zigzags across the long axis of the [ellipses](linear-algebra-vectors.llms.md#def-ellipse) toward the [minimizer](algebra-basics.llms.md#def-global-minimizer) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ (triangle).
 
 > **NOTE:**
 >
@@ -953,7 +953,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > grid_bf = np.linspace(-1.6, 1.6, 321)
 > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f9565d0>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98fa5d0>]
 > for start in sorted(basin_starts_bs[:6], reverse=True):
 >     x = [start]
 >     for _ in range(30):
@@ -965,18 +965,18 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >             marker="o" if above else "^",
 >             label=("start above 0" if above else "start below 0")
 >             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f956710>]
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f956850>]
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f956990>]
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f956ad0>]
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f956c10>]
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f956d50>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98fa710>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98fa850>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98fa990>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98faad0>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98fac10>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc98fad50>]
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
 > ax.set_ylabel("f(x)")
 > #> Text(0, 0.5, 'f(x)')
 > fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7edf1f956e90>
+> #> <matplotlib.legend.Legend object at 0x798fc98fae90>
 > plt.show()
 > ```
 >
@@ -1066,19 +1066,19 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9dead0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9dec10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9ded50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9dee90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9defd0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9df110>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9df250>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9df390>]
-> > #> [<matplotlib.lines.Line2D object at 0x7edf1f9df4d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9786ad0>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9786c10>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9786d50>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9786e90>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9786fd0>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9787110>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9787250>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc9787390>]
+> > #> [<matplotlib.lines.Line2D object at 0x798fc97874d0>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7edf1f9df610>
+> > #> <matplotlib.lines.Line2D object at 0x798fc9787610>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7edf1f9dcf50>, <matplotlib.axis.YTick object at 0x7edf1f9df890>, <matplotlib.axis.YTick object at 0x7edf1f810050>]
+> > #> [<matplotlib.axis.YTick object at 0x798fc9784f50>, <matplotlib.axis.YTick object at 0x798fc9787890>, <matplotlib.axis.YTick object at 0x798fc97b4050>]
 > > ax.set_xlabel("starting point")
 > > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
@@ -1147,10 +1147,10 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f9a3250>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc9743250>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f9a3110>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc9743110>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
@@ -1337,11 +1337,11 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > bcs_rho_pf = np.maximum(np.abs(1 - 3 * bcs_grid_pf), np.abs(1 - bcs_grid_pf))
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(bcs_grid_pf, bcs_rho_pf, color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7edf1f7b7110>]
+> #> [<matplotlib.lines.Line2D object at 0x798fc954b110>]
 > ax.axhline(1, color="black", linestyle=":")
-> #> <matplotlib.lines.Line2D object at 0x7edf1f7b7250>
+> #> <matplotlib.lines.Line2D object at 0x798fc954b250>
 > ax.axvline(0.5, color="#D55E00", linestyle="--")
-> #> <matplotlib.lines.Line2D object at 0x7edf1f7b7390>
+> #> <matplotlib.lines.Line2D object at 0x798fc954b390>
 > ax.set_xlabel("Step length")
 > #> Text(0.5, 0, 'Step length')
 > ax.set_ylabel("Error factor")
@@ -1371,7 +1371,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (The best step length for eigenvalues 1 and 9)** In [gradient descent](#def-gradient-descent), a fixed [step length](#def-gradient-descent) that is too short [converges](algebra-polynomials.llms.md#def-convergent-sequence) slowly, and one that is too long [diverges](algebra-polynomials.llms.md#def-divergent-sequence). [Theorem 3](#thm-best-constant-step) gives the best one from the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of $\mathbf{S}$.
+> **Exercise 2 (The best step length for eigenvalues 1 and 9)** In [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that is too short [converges](algebra-polynomials.llms.md#def-convergent-sequence) slowly, and one that is too long [diverges](algebra-polynomials.llms.md#def-divergent-sequence). [Theorem 3](#thm-best-constant-step) gives the best one from the [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) of $\mathbf{S}$.
 >
 > Let $\mathbf{S} = \begin{bmatrix} 1 & 0 \\ 0 & 9 \end{bmatrix}$. Using [Theorem 3](#thm-best-constant-step), find $s^*$.
 

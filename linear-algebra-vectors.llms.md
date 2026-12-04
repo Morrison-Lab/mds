@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 > **NOTE:**
 >
@@ -124,7 +124,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >   ggplot2::labs(x = "entry position", y = "entry value")
 > > ```
 > >
-> > [![Stem plot of the five entries of the vector (0, 3, 0, 0, -1) against their positions 1 to 5. Only position 2, with a stem up to 3, and position 5, with a stem down to -1, leave the horizontal zero line; the other three entries sit on it.](linear-algebra-vectors_files/figure-revealjs/sparse-vector-plot-1.png)](linear-algebra-vectors_files/figure-revealjs/sparse-vector-plot-1.png "Figure 1: The entries of {(0, 3, 0, 0, -1)}^{\top}. Only two stems leave zero, so the vector is 2-sparse.")
+> > [![Stem plot of the five entries of the vector (0, 3, 0, 0, -1) against their positions 1 to 5. Only position 2, with a stem up to 3, and position 5, with a stem down to -1, leave the horizontal zero line; the other three entries sit on it.](linear-algebra-vectors_files/figure-html/sparse-vector-plot-1.png)](linear-algebra-vectors_files/figure-html/sparse-vector-plot-1.png "Figure 1: The entries of {(0, 3, 0, 0, -1)}^{\top}. Only two stems leave zero, so the vector is 2-sparse.")
 > >
 > > Figure 1: The entries of ${(0, 3, 0, 0, -1)}^{\top}$. Only two stems leave zero, so the vector is $2$-sparse.
 
@@ -431,7 +431,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> *Remark 5* (The zero vector is the additive identity). Adding the zero vector to a vector leaves it unchanged ([Definition 9](#def-vector-addition)): $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for any vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the same length, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is the [identity element](algebra-sums.llms.md#def-identity-element) for vector addition. For example,
+> *Remark 5* (The zero vector is the additive identity). Adding the zero vector to a vector leaves it unchanged ([Definition 9](#def-vector-addition)): $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ for any vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the same length, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is the [identity element](algebra-sums.llms.md#def-identity-element) for [vector addition](linear-algebra-vectors.llms.md#def-vector-addition). For example,
 >
 > $$\begin{aligned}
 > (2, -1) + (0, 0) &= (2 + 0, -1 + 0) \\
@@ -602,7 +602,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 
 > **NOTE:**
 >
-> **Theorem 2 (The ones vector sums the entries)** For every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, the [sum of the elements](#def-sum-of-elements) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [dot product](#def-dot-product) of the [ones vector](#def-ones-vector) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Theorem 2 (The ones vector sums the entries)** For every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, the [sum of the elements](#def-sum-of-elements) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of the [ones vector](#def-ones-vector) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $${s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.$$
 
@@ -1094,7 +1094,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > >   ggplot2::labs(y = NULL)
 > > ```
 > >
-> > [![Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above.](linear-algebra-vectors_files/figure-revealjs/squared-difference-not-metric-plot-1.png)](linear-algebra-vectors_files/figure-revealjs/squared-difference-not-metric-plot-1.png "Figure 2: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric.")
+> > [![Three points at 0, 1 and 2 on a horizontal number line. Arcs above the line join 0 to 1 and 1 to 2, and an arc below the line joins 0 to 2. Each arc is labeled with the absolute difference and the squared difference of its two ends. The arcs above carry 1 and 1 for both functions. The arc below carries 2 for the absolute difference and 4 for the squared difference, which is more than the sum 1 + 1 of the arcs above.](linear-algebra-vectors_files/figure-html/squared-difference-not-metric-plot-1.png)](linear-algebra-vectors_files/figure-html/squared-difference-not-metric-plot-1.png "Figure 2: The absolute difference and the squared difference between each pair of the points 0, 1 and 2. The squared difference from 0 to 2 is more than the sum of the squared differences from 0 to 1 and from 1 to 2, so the squared difference is not a metric.")
 > >
 > > Figure 2: The absolute difference and the squared difference between each pair of the [points](#def-real-coordinate-space) $0$, $1$ and $2$. The squared difference from $0$ to $2$ is more than the [sum](algebra-sums.llms.md#def-summation) of the squared differences from $0$ to $1$ and from $1$ to $2$, so the squared difference is not a [metric](#def-distance-metric).
 
@@ -1214,7 +1214,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them.](linear-algebra-vectors_files/figure-revealjs/circle-example-plot-1.png)](linear-algebra-vectors_files/figure-revealjs/circle-example-plot-1.png "Figure 3: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long.")
+> > [![A circle of radius 5 around the point (1, 2), drawn on equal axes. A hollow dot marks the center (1, 2), a solid dot marks the point (4, 6) on the circle, and a dashed segment of length 5 joins them.](linear-algebra-vectors_files/figure-html/circle-example-plot-1.png)](linear-algebra-vectors_files/figure-html/circle-example-plot-1.png "Figure 3: The circle with center (1, 2) and radius 5. The dashed segment from the center to (4, 6) is 5 units long.")
 > >
 > > Figure 3: The [circle](#def-circle) with center $(1, 2)$ and radius $5$. The dashed segment from the center to $(4, 6)$ is $5$ units long.
 
@@ -1291,7 +1291,7 @@ The dot product has a different generalization for two matrices; see [wikipedia]
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci.](linear-algebra-vectors_files/figure-revealjs/ellipse-example-plot-1.png)](linear-algebra-vectors_files/figure-revealjs/ellipse-example-plot-1.png "Figure 4: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long.")
+> > [![An ellipse centered at the origin, 10 units wide and 6 units tall, drawn on equal axes. Hollow dots mark the foci (-4, 0) and (4, 0) on the horizontal axis. Solid dots mark the points (0, 3) and (5, 0) on the ellipse, and two dashed segments, each of length 5, join (0, 3) to the two foci.](linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png)](linear-algebra-vectors_files/figure-html/ellipse-example-plot-1.png "Figure 4: The ellipse with foci (-4, 0) and (4, 0) and s = 10. The two dashed segments from (0, 3) to the foci are each 5 units long.")
 > >
 > > Figure 4: The [ellipse](#def-ellipse) with foci $(-4, 0)$ and $(4, 0)$ and $s = 10$. The two dashed segments from $(0, 3)$ to the foci are each $5$ units long.
 

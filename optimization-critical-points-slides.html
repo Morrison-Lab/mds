@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-03 22:58:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 14:16:55 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-critical-points" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Critical points and optimization</h2>
 </section><section class="slide level2"><div id="def-flat-point" class="theorem definition">
@@ -429,7 +429,7 @@ Figure&nbsp;1: These are the <a href="https://morrison-lab.github.io/mcs/functio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/flat-point-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: These are the functions of Example&nbsp;1.  The slope of f(w) = w^3 is 0 at w = 0, so 0 is a flat point, yet f keeps rising through it. The slope of h(w) = w^2 at w = 1 is 2, so 1 is not a flat point."><img data-src="optimization-critical-points_files/figure-html/flat-point-r-1.png" alt="Two panels. Left: the curve w cubed for w from -2 to 2, rising from -8 to 8 and flattening at the origin, where a vermilion filled circle marks the flat point. Right: the curve w squared on the same range, a parabola with its lowest point at the origin and an open vermilion circle at w of 1, where the slope is 2 and the point is not flat." width="576"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/flat-point-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: These are the functions of Example&nbsp;1.  The slope of f(w) = w^3 is 0 at w = 0, so 0 is a flat point, yet f keeps rising through it. The slope of h(w) = w^2 at w = 1 is 2, so 1 is not a flat point."><img data-src="optimization-critical-points_files/figure-revealjs/flat-point-r-1.png" alt="Two panels. Left: the curve w cubed for w from -2 to 2, rising from -8 to 8 and flattening at the origin, where a vermilion filled circle marks the flat point. Right: the curve w squared on the same range, a parabola with its lowest point at the origin and an open vermilion circle at w of 1, where the slope is 2 and the point is not flat." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -439,7 +439,7 @@ Figure&nbsp;1: These are the <a href="https://morrison-lab.github.io/mcs/functio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/flat-point-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: These are the functions of Example&nbsp;1.  The slope of f(w) = w^3 is 0 at w = 0, so 0 is a flat point, yet f keeps rising through it. The slope of h(w) = w^2 at w = 1 is 2, so 1 is not a flat point."><img data-src="optimization-critical-points_files/figure-html/flat-point-python-1.png" alt="Two panels. Left: the curve w cubed for w from -2 to 2, rising from -8 to 8 and flattening at the origin, where a vermilion filled circle marks the flat point. Right: the curve w squared on the same range, a parabola with its lowest point at the origin and an open vermilion circle at w of 1, where the slope is 2 and the point is not flat." width="576"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/flat-point-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: These are the functions of Example&nbsp;1.  The slope of f(w) = w^3 is 0 at w = 0, so 0 is a flat point, yet f keeps rising through it. The slope of h(w) = w^2 at w = 1 is 2, so 1 is not a flat point."><img data-src="optimization-critical-points_files/figure-revealjs/flat-point-python-1.png" alt="Two panels. Left: the curve w cubed for w from -2 to 2, rising from -8 to 8 and flattening at the origin, where a vermilion filled circle marks the flat point. Right: the curve w squared on the same range, a parabola with its lowest point at the origin and an open vermilion circle at w of 1, where the slope is 2 and the point is not flat." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -522,7 +522,7 @@ f(1.01)
 <p><span class="theorem-title"><strong>Exercise 7 (Check the prediction)</strong></span> Compare the prediction in <a href="#/exr-flat-point-predict" class="quarto-xref">Exercise&nbsp;5</a> with the exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> of <span class="math inline">\(f(1.01)\)</span> from <a href="#/exr-flat-point-exact" class="quarto-xref">Exercise&nbsp;6</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-flat-point-compare" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>The prediction <span class="math inline">\(3.98\)</span> (<a href="#/sol-flat-point-predict" class="quarto-xref">Solution&nbsp;5</a>) and the exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> <span class="math inline">\(3.9801\)</span> (<a href="#/sol-flat-point-exact" class="quarto-xref">Solution&nbsp;6</a>) differ by <span class="math inline">\(0.0001\)</span>, which is <span class="math inline">\(\varepsilon^2\)</span>. For this <span class="math inline">\(f\)</span>, the difference between <span class="math inline">\(f(w + \varepsilon)\)</span> and its <a href="./calculus-derivatives.html#def-linear-approximation">linear approximation</a> is, at any <span class="math inline">\(w\)</span>, exactly</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>The prediction <span class="math inline">\(3.98\)</span> (<a href="#/sol-flat-point-predict" class="quarto-xref">Solution&nbsp;5</a>) and the exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> <span class="math inline">\(3.9801\)</span> (<a href="#/sol-flat-point-exact" class="quarto-xref">Solution&nbsp;6</a>) differ by <span class="math inline">\(0.0001\)</span>, which is <span class="math inline">\(\varepsilon^2\)</span>. For this <span class="math inline">\(f\)</span>, the difference between <span class="math inline">\(f(w + \varepsilon)\)</span> and <a href="./calculus-derivatives.html#def-linear-approximation">its linear approximation</a> is, at any <span class="math inline">\(w\)</span>, exactly</p>
 <p><span class="math display">\[
 f(w + \varepsilon) - [f(w) + f'(w)\,\varepsilon] = \varepsilon^2,
 \]</span></p>
@@ -602,7 +602,7 @@ Figure&nbsp;2: These are the <a href="https://morrison-lab.github.io/mcs/functio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/critical-point-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: These are the functions of Example&nbsp;2,  with the critical point 0 marked on each. The corner of \mathopen{}\left|w\right|\mathclose{} at 0 is a critical point that is not a flat point (triangle). w^3 and w^2 are flat at 0 (circles)."><img data-src="optimization-critical-points_files/figure-html/critical-point-r-3.png" alt="Three panels over w from -2 to 2. Left: the absolute value of w, a V shape with a sharp corner at the origin marked by a vermilion triangle. Middle: w cubed, rising and flat at the origin, marked by a vermilion circle. Right: w squared, a parabola with its lowest point at the origin marked by a vermilion circle." width="672"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/critical-point-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: These are the functions of Example&nbsp;2,  with the critical point 0 marked on each. The corner of \mathopen{}\left|w\right|\mathclose{} at 0 is a critical point that is not a flat point (triangle). w^3 and w^2 are flat at 0 (circles)."><img data-src="optimization-critical-points_files/figure-revealjs/critical-point-r-3.png" alt="Three panels over w from -2 to 2. Left: the absolute value of w, a V shape with a sharp corner at the origin marked by a vermilion triangle. Middle: w cubed, rising and flat at the origin, marked by a vermilion circle. Right: w squared, a parabola with its lowest point at the origin marked by a vermilion circle." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -612,7 +612,7 @@ Figure&nbsp;2: These are the <a href="https://morrison-lab.github.io/mcs/functio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/critical-point-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: These are the functions of Example&nbsp;2,  with the critical point 0 marked on each. The corner of \mathopen{}\left|w\right|\mathclose{} at 0 is a critical point that is not a flat point (triangle). w^3 and w^2 are flat at 0 (circles)."><img data-src="optimization-critical-points_files/figure-html/critical-point-python-1.png" alt="Three panels over w from -2 to 2. Left: the absolute value of w, a V shape with a sharp corner at the origin marked by a vermilion triangle. Middle: w cubed, rising and flat at the origin, marked by a vermilion circle. Right: w squared, a parabola with its lowest point at the origin marked by a vermilion circle." width="672"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/critical-point-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: These are the functions of Example&nbsp;2,  with the critical point 0 marked on each. The corner of \mathopen{}\left|w\right|\mathclose{} at 0 is a critical point that is not a flat point (triangle). w^3 and w^2 are flat at 0 (circles)."><img data-src="optimization-critical-points_files/figure-revealjs/critical-point-python-1.png" alt="Three panels over w from -2 to 2. Left: the absolute value of w, a V shape with a sharp corner at the origin marked by a vermilion triangle. Middle: w cubed, rising and flat at the origin, marked by a vermilion circle. Right: w squared, a parabola with its lowest point at the origin marked by a vermilion circle." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -688,7 +688,7 @@ Figure&nbsp;3: The <a href="./algebra-polynomials.html#def-cubic-polynomial">cub
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/flat-point-critical-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The cubic f(w) = w^3 - 3w of Example&nbsp;3. Its flat points, where f'(w) = 3w^2 - 3 = 0, are w = -1 and w = 1 (circles): a local peak and a local trough."><img data-src="optimization-critical-points_files/figure-html/flat-point-critical-r-1.png" alt="Plot of w cubed minus 3w for w from -2.5 to 2.5. The blue curve rises to a local peak of 2 at w of -1, falls to a local trough of -2 at w of 1, then rises again. Vermilion circles mark the two flat points at w of -1 and w of 1." width="480"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/flat-point-critical-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The cubic f(w) = w^3 - 3w of Example&nbsp;3. Its flat points, where f'(w) = 3w^2 - 3 = 0, are w = -1 and w = 1 (circles): a local peak and a local trough."><img data-src="optimization-critical-points_files/figure-revealjs/flat-point-critical-r-1.png" alt="Plot of w cubed minus 3w for w from -2.5 to 2.5. The blue curve rises to a local peak of 2 at w of -1, falls to a local trough of -2 at w of 1, then rises again. Vermilion circles mark the two flat points at w of -1 and w of 1." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -698,7 +698,118 @@ Figure&nbsp;3: The <a href="./algebra-polynomials.html#def-cubic-polynomial">cub
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/flat-point-critical-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The cubic f(w) = w^3 - 3w of Example&nbsp;3. Its flat points, where f'(w) = 3w^2 - 3 = 0, are w = -1 and w = 1 (circles): a local peak and a local trough."><img data-src="optimization-critical-points_files/figure-html/flat-point-critical-python-1.png" alt="Plot of w cubed minus 3w for w from -2.5 to 2.5. The blue curve rises to a local peak of 2 at w of -1, falls to a local trough of -2 at w of 1, then rises again. Vermilion circles mark the two flat points at w of -1 and w of 1." width="480"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/flat-point-critical-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The cubic f(w) = w^3 - 3w of Example&nbsp;3. Its flat points, where f'(w) = 3w^2 - 3 = 0, are w = -1 and w = 1 (circles): a local peak and a local trough."><img data-src="optimization-critical-points_files/figure-revealjs/flat-point-critical-python-1.png" alt="Plot of w cubed minus 3w for w from -2.5 to 2.5. The blue curve rises to a local peak of 2 at w of -1, falls to a local trough of -2 at w of 1, then rises again. Vermilion circles mark the two flat points at w of -1 and w of 1." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><p><a href="#/fig-gradient-surface" class="quarto-xref">Figure&nbsp;4</a> shows what the sign of a <a href="./calculus-derivatives.html#def-derivative">derivative</a> says about a cost of one variable:</p>
+<details class="code-fold"><summary>Code: draw a cost curve and its tangent at three points</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># The cost has derivative (x - 1)(x - 2.3)(x - 4): a local minimum at 1,</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="co"># a local maximum at 2.3 and a lower minimum at 4.</span></span>
+<span id="cb9-3"><a aria-label="3"></a>cost <span class="ot">&lt;-</span> <span class="cf">function</span>(x) { <span class="co"># nolint: function_location_linter</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  x<span class="sc">^</span><span class="dv">4</span> <span class="sc">/</span> <span class="dv">4</span> <span class="sc">-</span> <span class="fl">7.3</span> <span class="sc">*</span> x<span class="sc">^</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">3</span> <span class="sc">+</span> <span class="fl">7.75</span> <span class="sc">*</span> x<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="fl">9.2</span> <span class="sc">*</span> x</span>
+<span id="cb9-5"><a aria-label="5"></a>}</span>
+<span id="cb9-6"><a aria-label="6"></a>slope <span class="ot">&lt;-</span> <span class="cf">function</span>(x) { <span class="co"># nolint: function_location_linter</span></span>
+<span id="cb9-7"><a aria-label="7"></a>  (x <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (x <span class="sc">-</span> <span class="fl">2.3</span>) <span class="sc">*</span> (x <span class="sc">-</span> <span class="dv">4</span>)</span>
+<span id="cb9-8"><a aria-label="8"></a>}</span>
+<span id="cb9-9"><a aria-label="9"></a>x_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">4.7</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb9-10"><a aria-label="10"></a>cost_grid <span class="ot">&lt;-</span> <span class="fu">cost</span>(x_grid)</span>
+<span id="cb9-11"><a aria-label="11"></a><span class="co"># Leave room below the curve for the label under the local minimum.</span></span>
+<span id="cb9-12"><a aria-label="12"></a>cost_range <span class="ot">&lt;-</span> <span class="fu">range</span>(cost_grid)</span>
+<span id="cb9-13"><a aria-label="13"></a>y_limits <span class="ot">&lt;-</span> cost_range <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.2</span>, <span class="dv">0</span>)</span>
+<span id="cb9-14"><a aria-label="14"></a><span class="co"># Tangent points: on the fall, at the local minimum, and on the rise.</span></span>
+<span id="cb9-15"><a aria-label="15"></a>tangent_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.35</span>, <span class="dv">1</span>, <span class="fl">1.6</span>)</span>
+<span id="cb9-16"><a aria-label="16"></a>tangent_y <span class="ot">&lt;-</span> <span class="fu">cost</span>(tangent_x)</span>
+<span id="cb9-17"><a aria-label="17"></a>tangent_slope <span class="ot">&lt;-</span> <span class="fu">slope</span>(tangent_x)</span>
+<span id="cb9-18"><a aria-label="18"></a>half_width <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb9-19"><a aria-label="19"></a>labels <span class="ot">&lt;-</span> <span class="fu">expression</span>(</span>
+<span id="cb9-20"><a aria-label="20"></a>  <span class="fu">frac</span>(dc, dx) <span class="sc">&lt;</span> <span class="dv">0</span>,</span>
+<span id="cb9-21"><a aria-label="21"></a>  <span class="fu">frac</span>(dc, dx) <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb9-22"><a aria-label="22"></a>  <span class="fu">frac</span>(dc, dx) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb9-23"><a aria-label="23"></a>)</span>
+<span id="cb9-24"><a aria-label="24"></a>point_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">"black"</span>, <span class="st">"red"</span>)</span>
+<span id="cb9-25"><a aria-label="25"></a>x_title <span class="ot">&lt;-</span> <span class="st">"x"</span></span>
+<span id="cb9-26"><a aria-label="26"></a>y_title <span class="ot">&lt;-</span> <span class="st">"c(x)"</span></span>
+<span id="cb9-27"><a aria-label="27"></a>label_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.45</span>, <span class="fl">0.9</span>, <span class="fl">1.3</span>)</span>
+<span id="cb9-28"><a aria-label="28"></a>label_y <span class="ot">&lt;-</span> tangent_y <span class="sc">+</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="sc">-</span><span class="fl">0.9</span>, <span class="fl">0.7</span>)</span>
+<span id="cb9-29"><a aria-label="29"></a><span class="fu">plot</span>(</span>
+<span id="cb9-30"><a aria-label="30"></a>  x_grid, cost_grid,</span>
+<span id="cb9-31"><a aria-label="31"></a>  <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">yaxt =</span> <span class="st">"n"</span>, <span class="at">ylim =</span> y_limits,</span>
+<span id="cb9-32"><a aria-label="32"></a>  <span class="at">xlab =</span> x_title, <span class="at">ylab =</span> y_title</span>
+<span id="cb9-33"><a aria-label="33"></a>)</span>
+<span id="cb9-34"><a aria-label="34"></a><span class="fu">segments</span>(</span>
+<span id="cb9-35"><a aria-label="35"></a>  tangent_x <span class="sc">-</span> half_width, tangent_y <span class="sc">-</span> half_width <span class="sc">*</span> tangent_slope,</span>
+<span id="cb9-36"><a aria-label="36"></a>  tangent_x <span class="sc">+</span> half_width, tangent_y <span class="sc">+</span> half_width <span class="sc">*</span> tangent_slope,</span>
+<span id="cb9-37"><a aria-label="37"></a>  <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span></span>
+<span id="cb9-38"><a aria-label="38"></a>)</span>
+<span id="cb9-39"><a aria-label="39"></a><span class="fu">points</span>(tangent_x, tangent_y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> point_colors)</span>
+<span id="cb9-40"><a aria-label="40"></a><span class="fu">text</span>(label_x, label_y, labels, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">pos =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>Code: draw a cost curve and its tangent at three points</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb10-3"><a aria-label="3"></a></span>
+<span id="cb10-4"><a aria-label="4"></a></span>
+<span id="cb10-5"><a aria-label="5"></a><span class="kw">def</span> cost(x):</span>
+<span id="cb10-6"><a aria-label="6"></a>    <span class="co">"""A cost whose derivative is (x - 1)(x - 2.3)(x - 4)."""</span></span>
+<span id="cb10-7"><a aria-label="7"></a>    <span class="cf">return</span> x<span class="op">**</span><span class="dv">4</span> <span class="op">/</span> <span class="dv">4</span> <span class="op">-</span> <span class="fl">7.3</span> <span class="op">*</span> x<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> <span class="dv">3</span> <span class="op">+</span> <span class="fl">7.75</span> <span class="op">*</span> x<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="fl">9.2</span> <span class="op">*</span> x</span>
+<span id="cb10-8"><a aria-label="8"></a></span>
+<span id="cb10-9"><a aria-label="9"></a></span>
+<span id="cb10-10"><a aria-label="10"></a><span class="kw">def</span> slope(x):</span>
+<span id="cb10-11"><a aria-label="11"></a>    <span class="co">"""The derivative of the cost: zero at 1, 2.3 and 4."""</span></span>
+<span id="cb10-12"><a aria-label="12"></a>    <span class="cf">return</span> (x <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (x <span class="op">-</span> <span class="fl">2.3</span>) <span class="op">*</span> (x <span class="op">-</span> <span class="dv">4</span>)</span>
+<span id="cb10-13"><a aria-label="13"></a></span>
+<span id="cb10-14"><a aria-label="14"></a></span>
+<span id="cb10-15"><a aria-label="15"></a>x_grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">4.7</span>, <span class="dv">401</span>)</span>
+<span id="cb10-16"><a aria-label="16"></a><span class="co"># Tangent points: on the fall, at the local minimum, and on the rise.</span></span>
+<span id="cb10-17"><a aria-label="17"></a>tangent_x <span class="op">=</span> np.array([<span class="fl">0.35</span>, <span class="fl">1.0</span>, <span class="fl">1.6</span>])</span>
+<span id="cb10-18"><a aria-label="18"></a>tangent_y <span class="op">=</span> cost(tangent_x)</span>
+<span id="cb10-19"><a aria-label="19"></a>half_width <span class="op">=</span> <span class="fl">0.2</span></span>
+<span id="cb10-20"><a aria-label="20"></a>labels <span class="op">=</span> [<span class="vs">r"</span><span class="dv">$</span><span class="ch">\f</span><span class="vs">rac{dc}{dx} &lt; 0</span><span class="dv">$</span><span class="vs">"</span>, <span class="vs">r"</span><span class="dv">$</span><span class="ch">\f</span><span class="vs">rac{dc}{dx} = 0</span><span class="dv">$</span><span class="vs">"</span>, <span class="vs">r"</span><span class="dv">$</span><span class="ch">\f</span><span class="vs">rac{dc}{dx} &gt; 0</span><span class="dv">$</span><span class="vs">"</span>]</span>
+<span id="cb10-21"><a aria-label="21"></a>offsets <span class="op">=</span> [<span class="fl">0.2</span>, <span class="op">-</span><span class="fl">0.9</span>, <span class="fl">0.7</span>]</span>
+<span id="cb10-22"><a aria-label="22"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))<span class="op">;</span></span>
+<span id="cb10-23"><a aria-label="23"></a>ax.plot(x_grid, cost(x_grid), color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="dv">3</span>)<span class="op">;</span></span>
+<span id="cb10-24"><a aria-label="24"></a><span class="cf">for</span> x, y, label, offset <span class="kw">in</span> <span class="bu">zip</span>(tangent_x, tangent_y, labels, offsets):</span>
+<span id="cb10-25"><a aria-label="25"></a>    ends <span class="op">=</span> np.array([x <span class="op">-</span> half_width, x <span class="op">+</span> half_width])</span>
+<span id="cb10-26"><a aria-label="26"></a>    ax.plot(ends, y <span class="op">+</span> slope(x) <span class="op">*</span> (ends <span class="op">-</span> x), color<span class="op">=</span><span class="st">"red"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb10-27"><a aria-label="27"></a>    ax.plot(x, y, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"black"</span> <span class="cf">if</span> label.endswith(<span class="st">"= 0$"</span>) <span class="cf">else</span> <span class="st">"red"</span>)<span class="op">;</span></span>
+<span id="cb10-28"><a aria-label="28"></a>    ax.text(x <span class="op">+</span> <span class="fl">0.15</span>, y <span class="op">+</span> offset, label, color<span class="op">=</span><span class="st">"red"</span>, fontsize<span class="op">=</span><span class="dv">13</span>,</span>
+<span id="cb10-29"><a aria-label="29"></a>            verticalalignment<span class="op">=</span><span class="st">"center"</span>)<span class="op">;</span></span>
+<span id="cb10-30"><a aria-label="30"></a><span class="co"># Leave room below the curve for the label under the local minimum.</span></span>
+<span id="cb10-31"><a aria-label="31"></a>ax.set_ylim(cost(x_grid).<span class="bu">min</span>() <span class="op">-</span> <span class="fl">1.2</span>, cost(x_grid).<span class="bu">max</span>() <span class="op">+</span> <span class="fl">0.3</span>)<span class="op">;</span></span>
+<span id="cb10-32"><a aria-label="32"></a>ax.set_xticks([])<span class="op">;</span></span>
+<span id="cb10-33"><a aria-label="33"></a>ax.set_yticks([])<span class="op">;</span></span>
+<span id="cb10-34"><a aria-label="34"></a>ax.set_xlabel(<span class="st">"x"</span>)<span class="op">;</span></span>
+<span id="cb10-35"><a aria-label="35"></a>ax.set_ylabel(<span class="st">"c(x)"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-gradient-surface" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gradient-surface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: A cost <span class="math inline">\(c\)</span> of one variable <span class="math inline">\(x\)</span>, with a red <a href="./calculus-derivatives.html#def-tangent-line">tangent line</a> at three <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a>. Where the cost falls, its <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(\frac{d c}{d x}\)</span> is negative; where it rises, the derivative is positive; and at the <a href="./algebra-basics.html#def-local-minimizer">local minimum</a> (black point) it is zero. The derivative is also zero at the <a href="./optimization-optimality.html#def-local-maximizer">local maximum</a> and at the lower <a href="./algebra-basics.html#def-minimum">minimum</a> on the right, <!-- check-term-links: allow: everyday comparative, not a lower bound --> so a zero derivative does not by itself mark the smallest cost.
+</figcaption><div aria-describedby="fig-gradient-surface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell figure-plate">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/unnamed-chunk-2-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: A cost c of one variable x, with a red tangent line at three points. Where the cost falls, its derivative \frac{d c}{d x} is negative; where it rises, the derivative is positive; and at the local minimum (black point) it is zero. The derivative is also zero at the local maximum and at the lower minimum on the right,  so a zero derivative does not by itself mark the smallest cost."><img data-src="optimization-critical-points_files/figure-revealjs/unnamed-chunk-2-3.png" alt="A black curve falls steeply to a black point at a shallow local minimum, rises over a small bump, and then falls to a deeper minimum on the right before rising again. Red tangent lines touch the curve at three points: on the steep fall, labeled dc/dx < 0; flat at the black point, labeled dc/dx = 0; and on the rise toward the bump, labeled dc/dx > 0." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell figure-plate">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: A cost c of one variable x, with a red tangent line at three points. Where the cost falls, its derivative \frac{d c}{d x} is negative; where it rises, the derivative is positive; and at the local minimum (black point) it is zero. The derivative is also zero at the local maximum and at the lower minimum on the right,  so a zero derivative does not by itself mark the smallest cost."><img data-src="optimization-critical-points_files/figure-revealjs/unnamed-chunk-3-1.png" alt="A black curve falls steeply to a black point at a shallow local minimum, rises over a small bump, and then falls to a deeper minimum on the right before rising again. Red tangent lines touch the curve at three points: on the steep fall, labeled dc/dx < 0; flat at the black point, labeled dc/dx = 0; and on the rise toward the bump, labeled dc/dx > 0." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -745,7 +856,7 @@ g''(x) &amp;= -12x^2, &amp; g''(0) &amp;= 0, \\
 h''(x) &amp;= 6x, &amp; h''(0) &amp;= 0.
 \end{aligned}
 \]</span></p>
-<p>Because the second derivative is <span class="math inline">\(0\)</span> in all three cases, <a href="#/thm-second-derivative-test" class="quarto-xref">Theorem&nbsp;2</a> does not decide any of them. Yet the three behave differently near <span class="math inline">\(0\)</span> (<a href="#/fig-second-derivative-test-zero" class="quarto-xref">Figure&nbsp;4</a>):</p>
+<p>Because the second derivative is <span class="math inline">\(0\)</span> in all three cases, <a href="#/thm-second-derivative-test" class="quarto-xref">Theorem&nbsp;2</a> does not decide any of them. Yet the three behave differently near <span class="math inline">\(0\)</span> (<a href="#/fig-second-derivative-test-zero" class="quarto-xref">Figure&nbsp;5</a>):</p>
 <ul>
 <li>
 <span class="math inline">\(f(x) = x^4 &gt; 0 = f(0)\)</span> for every <span class="math inline">\(x \ne 0\)</span>, so <span class="math inline">\(0\)</span> is a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a>.</li>
@@ -754,63 +865,63 @@ h''(x) &amp;= 6x, &amp; h''(0) &amp;= 0.
 <li>
 <span class="math inline">\(h(x) = x^3\)</span> is negative for <span class="math inline">\(x &lt; 0\)</span> and positive for <span class="math inline">\(x &gt; 0\)</span>, so <span class="math inline">\(h(x) &lt; h(0)\)</span> to the left of <span class="math inline">\(0\)</span> and <span class="math inline">\(h(x) &gt; h(0)\)</span> to the right of <span class="math inline">\(0\)</span>. Thus <span class="math inline">\(0\)</span> is neither a local minimizer nor a local maximizer.</li>
 </ul>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>sdz_x_fk <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>sdz_labels_fk <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x^4"</span>, <span class="st">"-x^4"</span>, <span class="st">"x^3"</span>)</span>
-<span id="cb9-3"><a aria-label="3"></a>sdz_values_fk <span class="ot">&lt;-</span> <span class="fu">c</span>(sdz_x_fk<span class="sc">^</span><span class="dv">4</span>, <span class="sc">-</span>sdz_x_fk<span class="sc">^</span><span class="dv">4</span>, sdz_x_fk<span class="sc">^</span><span class="dv">3</span>)</span>
-<span id="cb9-4"><a aria-label="4"></a>sdz_n_fk <span class="ot">&lt;-</span> <span class="fu">length</span>(sdz_x_fk)</span>
-<span id="cb9-5"><a aria-label="5"></a>sdz_fn_fk <span class="ot">&lt;-</span> <span class="fu">rep</span>(sdz_labels_fk, <span class="at">each =</span> sdz_n_fk)</span>
-<span id="cb9-6"><a aria-label="6"></a>sdz_fn_fk <span class="ot">&lt;-</span> <span class="fu">factor</span>(sdz_fn_fk, <span class="at">levels =</span> sdz_labels_fk)</span>
-<span id="cb9-7"><a aria-label="7"></a>sdz_x_rep_fk <span class="ot">&lt;-</span> <span class="fu">rep</span>(sdz_x_fk, <span class="dv">3</span>)</span>
-<span id="cb9-8"><a aria-label="8"></a>sdz_curves_fk <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb9-9"><a aria-label="9"></a>  <span class="at">x =</span> sdz_x_rep_fk, <span class="at">value =</span> sdz_values_fk, <span class="at">fn =</span> sdz_fn_fk</span>
-<span id="cb9-10"><a aria-label="10"></a>)</span>
-<span id="cb9-11"><a aria-label="11"></a>sdz_origin_fn_fk <span class="ot">&lt;-</span> <span class="fu">factor</span>(sdz_labels_fk, <span class="at">levels =</span> sdz_labels_fk)</span>
-<span id="cb9-12"><a aria-label="12"></a>sdz_origin_fk <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> sdz_origin_fn_fk)</span>
-<span id="cb9-13"><a aria-label="13"></a>sdz_aes_fk <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value)</span>
-<span id="cb9-14"><a aria-label="14"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(sdz_curves_fk, sdz_aes_fk) <span class="sc">+</span></span>
-<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> sdz_origin_fk, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(fn)) <span class="sc">+</span></span>
-<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"function value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb10-3"><a aria-label="3"></a></span>
-<span id="cb10-4"><a aria-label="4"></a>sdz_x_fk <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
-<span id="cb10-5"><a aria-label="5"></a>sdz_curves_fk <span class="op">=</span> [sdz_x_fk<span class="op">**</span><span class="dv">4</span>, <span class="op">-</span>(sdz_x_fk<span class="op">**</span><span class="dv">4</span>), sdz_x_fk<span class="op">**</span><span class="dv">3</span>]</span>
-<span id="cb10-6"><a aria-label="6"></a>sdz_titles_fk <span class="op">=</span> [<span class="st">"$x^4$"</span>, <span class="st">"$-x^4$"</span>, <span class="st">"$x^3$"</span>]</span>
-<span id="cb10-7"><a aria-label="7"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb10-8"><a aria-label="8"></a><span class="cf">for</span> ax, curve, title <span class="kw">in</span> <span class="bu">zip</span>(axes, sdz_curves_fk, sdz_titles_fk):</span>
-<span id="cb10-9"><a aria-label="9"></a>    ax.plot(sdz_x_fk, curve, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb10-10"><a aria-label="10"></a>    ax.plot(<span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb10-11"><a aria-label="11"></a>    ax.set_title(title)</span>
-<span id="cb10-12"><a aria-label="12"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb10-13"><a aria-label="13"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"function value"</span>)</span>
-<span id="cb10-14"><a aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>sdz_x_fk <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb11-2"><a aria-label="2"></a>sdz_labels_fk <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x^4"</span>, <span class="st">"-x^4"</span>, <span class="st">"x^3"</span>)</span>
+<span id="cb11-3"><a aria-label="3"></a>sdz_values_fk <span class="ot">&lt;-</span> <span class="fu">c</span>(sdz_x_fk<span class="sc">^</span><span class="dv">4</span>, <span class="sc">-</span>sdz_x_fk<span class="sc">^</span><span class="dv">4</span>, sdz_x_fk<span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb11-4"><a aria-label="4"></a>sdz_n_fk <span class="ot">&lt;-</span> <span class="fu">length</span>(sdz_x_fk)</span>
+<span id="cb11-5"><a aria-label="5"></a>sdz_fn_fk <span class="ot">&lt;-</span> <span class="fu">rep</span>(sdz_labels_fk, <span class="at">each =</span> sdz_n_fk)</span>
+<span id="cb11-6"><a aria-label="6"></a>sdz_fn_fk <span class="ot">&lt;-</span> <span class="fu">factor</span>(sdz_fn_fk, <span class="at">levels =</span> sdz_labels_fk)</span>
+<span id="cb11-7"><a aria-label="7"></a>sdz_x_rep_fk <span class="ot">&lt;-</span> <span class="fu">rep</span>(sdz_x_fk, <span class="dv">3</span>)</span>
+<span id="cb11-8"><a aria-label="8"></a>sdz_curves_fk <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb11-9"><a aria-label="9"></a>  <span class="at">x =</span> sdz_x_rep_fk, <span class="at">value =</span> sdz_values_fk, <span class="at">fn =</span> sdz_fn_fk</span>
+<span id="cb11-10"><a aria-label="10"></a>)</span>
+<span id="cb11-11"><a aria-label="11"></a>sdz_origin_fn_fk <span class="ot">&lt;-</span> <span class="fu">factor</span>(sdz_labels_fk, <span class="at">levels =</span> sdz_labels_fk)</span>
+<span id="cb11-12"><a aria-label="12"></a>sdz_origin_fk <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> sdz_origin_fn_fk)</span>
+<span id="cb11-13"><a aria-label="13"></a>sdz_aes_fk <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value)</span>
+<span id="cb11-14"><a aria-label="14"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(sdz_curves_fk, sdz_aes_fk) <span class="sc">+</span></span>
+<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb11-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> sdz_origin_fk, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(fn)) <span class="sc">+</span></span>
+<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"function value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-3"><a aria-label="3"></a></span>
+<span id="cb12-4"><a aria-label="4"></a>sdz_x_fk <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a>sdz_curves_fk <span class="op">=</span> [sdz_x_fk<span class="op">**</span><span class="dv">4</span>, <span class="op">-</span>(sdz_x_fk<span class="op">**</span><span class="dv">4</span>), sdz_x_fk<span class="op">**</span><span class="dv">3</span>]</span>
+<span id="cb12-6"><a aria-label="6"></a>sdz_titles_fk <span class="op">=</span> [<span class="st">"$x^4$"</span>, <span class="st">"$-x^4$"</span>, <span class="st">"$x^3$"</span>]</span>
+<span id="cb12-7"><a aria-label="7"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb12-8"><a aria-label="8"></a><span class="cf">for</span> ax, curve, title <span class="kw">in</span> <span class="bu">zip</span>(axes, sdz_curves_fk, sdz_titles_fk):</span>
+<span id="cb12-9"><a aria-label="9"></a>    ax.plot(sdz_x_fk, curve, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb12-10"><a aria-label="10"></a>    ax.plot(<span class="dv">0</span>, <span class="dv">0</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb12-11"><a aria-label="11"></a>    ax.set_title(title)</span>
+<span id="cb12-12"><a aria-label="12"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb12-13"><a aria-label="13"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"function value"</span>)</span>
+<span id="cb12-14"><a aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-second-derivative-test-zero" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-second-derivative-test-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: This figure shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> <span class="math inline">\(x^4\)</span>, <span class="math inline">\(-x^4\)</span> and <span class="math inline">\(x^3\)</span> of <a href="#/exm-second-derivative-test-zero" class="quarto-xref">Example&nbsp;5</a>. All three have a <a href="#/def-flat-point">flat point</a> at <span class="math inline">\(x = 0\)</span> (circles) where the <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> is <span class="math inline">\(0\)</span>: a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a>, a <a href="./optimization-optimality.html#def-local-maximizer">local maximizer</a>, and neither.
+Figure&nbsp;5: This figure shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> <span class="math inline">\(x^4\)</span>, <span class="math inline">\(-x^4\)</span> and <span class="math inline">\(x^3\)</span> of <a href="#/exm-second-derivative-test-zero" class="quarto-xref">Example&nbsp;5</a>. All three have a <a href="#/def-flat-point">flat point</a> at <span class="math inline">\(x = 0\)</span> (circles) where the <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> is <span class="math inline">\(0\)</span>: a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a>, a <a href="./optimization-optimality.html#def-local-maximizer">local maximizer</a>, and neither.
 </figcaption><div aria-describedby="fig-second-derivative-test-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-4" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
-<li><a href="#tabset-4-2">Python</a></li>
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-4-1">
+<div id="tabset-5-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/second-derivative-test-zero-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: This figure shows the functions x^4, -x^4 and x^3 of Example&nbsp;5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither."><img data-src="optimization-critical-points_files/figure-html/second-derivative-test-zero-r-3.png" alt="Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning." width="672"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/second-derivative-test-zero-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: This figure shows the functions x^4, -x^4 and x^3 of Example&nbsp;5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither."><img data-src="optimization-critical-points_files/figure-revealjs/second-derivative-test-zero-r-3.png" alt="Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-4-2">
+<div id="tabset-5-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/second-derivative-test-zero-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: This figure shows the functions x^4, -x^4 and x^3 of Example&nbsp;5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither."><img data-src="optimization-critical-points_files/figure-html/second-derivative-test-zero-python-1.png" alt="Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning." width="672"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/second-derivative-test-zero-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: This figure shows the functions x^4, -x^4 and x^3 of Example&nbsp;5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither."><img data-src="optimization-critical-points_files/figure-revealjs/second-derivative-test-zero-python-1.png" alt="Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -830,67 +941,67 @@ Figure&nbsp;4: This figure shows the <a href="https://morrison-lab.github.io/mcs
 </div>
 </section><section class="slide level2"><div id="exm-inflection-point" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (An inflection point of <span class="math inline">\(x^3\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^3\)</span>, the <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> is <span class="math inline">\(f''(x) = 6x\)</span>, which is negative for <span class="math inline">\(x &lt; 0\)</span> and positive for <span class="math inline">\(x &gt; 0\)</span>. So <span class="math inline">\(0\)</span> is an <a href="#/def-inflection-point">inflection point</a> of <span class="math inline">\(f\)</span>.</p>
-<p><a href="#/fig-inflection-point" class="quarto-xref">Figure&nbsp;5</a> shows <span class="math inline">\(f\)</span> and <span class="math inline">\(f''\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>ip_x_ip <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a>ip_labels_ip <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"f(x) = x^3"</span>, <span class="st">"f''(x) = 6x"</span>)</span>
-<span id="cb11-3"><a aria-label="3"></a>ip_values_ip <span class="ot">&lt;-</span> <span class="fu">c</span>(ip_x_ip<span class="sc">^</span><span class="dv">3</span>, <span class="dv">6</span> <span class="sc">*</span> ip_x_ip)</span>
-<span id="cb11-4"><a aria-label="4"></a>ip_n_ip <span class="ot">&lt;-</span> <span class="fu">length</span>(ip_x_ip)</span>
-<span id="cb11-5"><a aria-label="5"></a>ip_fn_ip <span class="ot">&lt;-</span> <span class="fu">rep</span>(ip_labels_ip, <span class="at">each =</span> ip_n_ip)</span>
-<span id="cb11-6"><a aria-label="6"></a>ip_fn_ip <span class="ot">&lt;-</span> <span class="fu">factor</span>(ip_fn_ip, <span class="at">levels =</span> ip_labels_ip)</span>
-<span id="cb11-7"><a aria-label="7"></a>ip_x_rep_ip <span class="ot">&lt;-</span> <span class="fu">rep</span>(ip_x_ip, <span class="dv">2</span>)</span>
-<span id="cb11-8"><a aria-label="8"></a>ip_curves_ip <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb11-9"><a aria-label="9"></a>  <span class="at">x =</span> ip_x_rep_ip, <span class="at">value =</span> ip_values_ip, <span class="at">fn =</span> ip_fn_ip</span>
-<span id="cb11-10"><a aria-label="10"></a>)</span>
-<span id="cb11-11"><a aria-label="11"></a>ip_origin_fn_ip <span class="ot">&lt;-</span> <span class="fu">factor</span>(ip_labels_ip, <span class="at">levels =</span> ip_labels_ip)</span>
-<span id="cb11-12"><a aria-label="12"></a>ip_origin_ip <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> ip_origin_fn_ip)</span>
-<span id="cb11-13"><a aria-label="13"></a>ip_aes_ip <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value)</span>
-<span id="cb11-14"><a aria-label="14"></a>ip_facet_ip <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">vars</span>(fn)</span>
-<span id="cb11-15"><a aria-label="15"></a>ip_curves_ip <span class="sc">|&gt;</span></span>
-<span id="cb11-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-17"><a aria-label="17"></a>  ip_aes_ip <span class="sc">+</span></span>
-<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb11-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ip_origin_ip, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ip_facet_ip, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb11-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"function value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb12-3"><a aria-label="3"></a></span>
-<span id="cb12-4"><a aria-label="4"></a>ip_x_py <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
-<span id="cb12-5"><a aria-label="5"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb12-6"><a aria-label="6"></a>axes[<span class="dv">0</span>].plot(ip_x_py, ip_x_py<span class="op">**</span><span class="dv">3</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb12-7"><a aria-label="7"></a>axes[<span class="dv">0</span>].plot([<span class="dv">0</span>], [<span class="dv">0</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
-<span id="cb12-8"><a aria-label="8"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"f(x) = x^3"</span>)</span>
-<span id="cb12-9"><a aria-label="9"></a>axes[<span class="dv">1</span>].plot(ip_x_py, <span class="dv">6</span> <span class="op">*</span> ip_x_py, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb12-10"><a aria-label="10"></a>axes[<span class="dv">1</span>].plot([<span class="dv">0</span>], [<span class="dv">0</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
-<span id="cb12-11"><a aria-label="11"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"f''(x) = 6x"</span>)</span>
-<span id="cb12-12"><a aria-label="12"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
-<span id="cb12-13"><a aria-label="13"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb12-14"><a aria-label="14"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-inflection-point" class="quarto-xref">Figure&nbsp;6</a> shows <span class="math inline">\(f\)</span> and <span class="math inline">\(f''\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>ip_x_ip <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a>ip_labels_ip <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"f(x) = x^3"</span>, <span class="st">"f''(x) = 6x"</span>)</span>
+<span id="cb13-3"><a aria-label="3"></a>ip_values_ip <span class="ot">&lt;-</span> <span class="fu">c</span>(ip_x_ip<span class="sc">^</span><span class="dv">3</span>, <span class="dv">6</span> <span class="sc">*</span> ip_x_ip)</span>
+<span id="cb13-4"><a aria-label="4"></a>ip_n_ip <span class="ot">&lt;-</span> <span class="fu">length</span>(ip_x_ip)</span>
+<span id="cb13-5"><a aria-label="5"></a>ip_fn_ip <span class="ot">&lt;-</span> <span class="fu">rep</span>(ip_labels_ip, <span class="at">each =</span> ip_n_ip)</span>
+<span id="cb13-6"><a aria-label="6"></a>ip_fn_ip <span class="ot">&lt;-</span> <span class="fu">factor</span>(ip_fn_ip, <span class="at">levels =</span> ip_labels_ip)</span>
+<span id="cb13-7"><a aria-label="7"></a>ip_x_rep_ip <span class="ot">&lt;-</span> <span class="fu">rep</span>(ip_x_ip, <span class="dv">2</span>)</span>
+<span id="cb13-8"><a aria-label="8"></a>ip_curves_ip <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb13-9"><a aria-label="9"></a>  <span class="at">x =</span> ip_x_rep_ip, <span class="at">value =</span> ip_values_ip, <span class="at">fn =</span> ip_fn_ip</span>
+<span id="cb13-10"><a aria-label="10"></a>)</span>
+<span id="cb13-11"><a aria-label="11"></a>ip_origin_fn_ip <span class="ot">&lt;-</span> <span class="fu">factor</span>(ip_labels_ip, <span class="at">levels =</span> ip_labels_ip)</span>
+<span id="cb13-12"><a aria-label="12"></a>ip_origin_ip <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> ip_origin_fn_ip)</span>
+<span id="cb13-13"><a aria-label="13"></a>ip_aes_ip <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value)</span>
+<span id="cb13-14"><a aria-label="14"></a>ip_facet_ip <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">vars</span>(fn)</span>
+<span id="cb13-15"><a aria-label="15"></a>ip_curves_ip <span class="sc">|&gt;</span></span>
+<span id="cb13-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-17"><a aria-label="17"></a>  ip_aes_ip <span class="sc">+</span></span>
+<span id="cb13-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb13-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ip_origin_ip, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb13-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ip_facet_ip, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb13-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"function value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb14-3"><a aria-label="3"></a></span>
+<span id="cb14-4"><a aria-label="4"></a>ip_x_py <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
+<span id="cb14-5"><a aria-label="5"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb14-6"><a aria-label="6"></a>axes[<span class="dv">0</span>].plot(ip_x_py, ip_x_py<span class="op">**</span><span class="dv">3</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb14-7"><a aria-label="7"></a>axes[<span class="dv">0</span>].plot([<span class="dv">0</span>], [<span class="dv">0</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb14-8"><a aria-label="8"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"f(x) = x^3"</span>)</span>
+<span id="cb14-9"><a aria-label="9"></a>axes[<span class="dv">1</span>].plot(ip_x_py, <span class="dv">6</span> <span class="op">*</span> ip_x_py, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb14-10"><a aria-label="10"></a>axes[<span class="dv">1</span>].plot([<span class="dv">0</span>], [<span class="dv">0</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb14-11"><a aria-label="11"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"f''(x) = 6x"</span>)</span>
+<span id="cb14-12"><a aria-label="12"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb14-13"><a aria-label="13"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb14-14"><a aria-label="14"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-inflection-point" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-inflection-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: The <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> <span class="math inline">\(6x\)</span> of <span class="math inline">\(f(x) = x^3\)</span> in <a href="#/exm-inflection-point" class="quarto-xref">Example&nbsp;6</a> changes sign at <span class="math inline">\(0\)</span>, from negative to positive. So the curve <span class="math inline">\(f\)</span> changes from bending downward to bending upward at the <a href="#/def-inflection-point">inflection point</a> <span class="math inline">\(0\)</span>.
+Figure&nbsp;6: The <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> <span class="math inline">\(6x\)</span> of <span class="math inline">\(f(x) = x^3\)</span> in <a href="#/exm-inflection-point" class="quarto-xref">Example&nbsp;6</a> changes sign at <span class="math inline">\(0\)</span>, from negative to positive. So the curve <span class="math inline">\(f\)</span> changes from bending downward to bending upward at the <a href="#/def-inflection-point">inflection point</a> <span class="math inline">\(0\)</span>.
 </figcaption><div aria-describedby="fig-inflection-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-5" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
-<li><a href="#tabset-5-2">Python</a></li>
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
+<li><a href="#tabset-6-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-5-1">
+<div id="tabset-6-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/inflection-point-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: The second derivative 6x of f(x) = x^3 in Example&nbsp;6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0."><img data-src="optimization-critical-points_files/figure-html/inflection-point-r-3.png" alt="Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right." width="576"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/inflection-point-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6: The second derivative 6x of f(x) = x^3 in Example&nbsp;6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0."><img data-src="optimization-critical-points_files/figure-revealjs/inflection-point-r-3.png" alt="Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right." width="576"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-5-2">
+<div id="tabset-6-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/inflection-point-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: The second derivative 6x of f(x) = x^3 in Example&nbsp;6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0."><img data-src="optimization-critical-points_files/figure-html/inflection-point-python-1.png" alt="Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right." width="576"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/inflection-point-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6: The second derivative 6x of f(x) = x^3 in Example&nbsp;6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0."><img data-src="optimization-critical-points_files/figure-revealjs/inflection-point-python-1.png" alt="Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -934,7 +1045,7 @@ f(x) - f(c) &amp;= \sum_{i = 1}^{k} \mathopen{}\left(f(t_i) - f(t_{i - 1})\right
 <li>
 <span class="math inline">\(g(w) = \mathopen{}\left|w\right|\mathclose{}\)</span> is not <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> <span class="math inline">\(0\)</span>, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> without a derivative: <span class="math inline">\(g'(w) = -1\)</span> for <span class="math inline">\(w &lt; 0\)</span> and <span class="math inline">\(g'(w) = 1\)</span> for <span class="math inline">\(w &gt; 0\)</span>, so <span class="math inline">\(g\)</span> is smallest at <span class="math inline">\(0\)</span>.</li>
 </ul>
-<p><a href="#/fig-second-derivative-test-zero" class="quarto-xref">Figure&nbsp;4</a> draws <span class="math inline">\(x^4\)</span>, and <a href="#/fig-critical-point" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span>. <!-- no-figure: both functions are already drawn in the two figures named above --></p>
+<p><a href="#/fig-second-derivative-test-zero" class="quarto-xref">Figure&nbsp;5</a> draws <span class="math inline">\(x^4\)</span>, and <a href="#/fig-critical-point" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span>. <!-- no-figure: both functions are already drawn in the two figures named above --></p>
 </div>
 </section><section class="slide level2"><div id="rem-first-derivative-test-counterexample" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (The first derivative test needs the signs on both sides). </span><span class="math inline">\(h(x) = x^3\)</span> has the <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(h'(x) = 3x^2 \ge 0\)</span> on both sides of <span class="math inline">\(0\)</span>. For <span class="math inline">\(x &lt; 0\)</span>, <span class="math inline">\(h'(x) &gt; 0\)</span>, so <span class="math inline">\(h'\)</span> is not nonpositive to the left of <span class="math inline">\(0\)</span>, and the condition of the <a href="#/thm-first-derivative-test">first derivative test</a> fails there. <span class="math inline">\(0\)</span> is not a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a> of <span class="math inline">\(h\)</span>, since <span class="math inline">\(h(x) &lt; 0 = h(0)\)</span> for every <span class="math inline">\(x &lt; 0\)</span> (<a href="#/exm-second-derivative-test-zero" class="quarto-xref">Example&nbsp;5</a>).</p>
@@ -959,7 +1070,7 @@ f'_+(0) &amp;= -1, \\
 f'_-(0) &amp;= -3.
 \end{aligned}
 \tag{5}\]</span></span></p>
-<p>The <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is negative, so by <a href="#/thm-one-sided-derivative-necessary" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(0\)</span> is not a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a> of <span class="math inline">\(f\)</span>. Directly: <span class="math inline">\(f(h) = h \mathopen{}\left(h - 1\right)\mathclose{} &lt; 0 = f(0)\)</span> for every <span class="math inline">\(h\)</span> in <span class="math inline">\((0, 1)\)</span>. The left panel of <a href="#/fig-one-sided-derivative-test" class="quarto-xref">Figure&nbsp;6</a>, after the next example, draws <span class="math inline">\(f\)</span>.</p>
+<p>The <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is negative, so by <a href="#/thm-one-sided-derivative-necessary" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(0\)</span> is not a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a> of <span class="math inline">\(f\)</span>. Directly: <span class="math inline">\(f(h) = h \mathopen{}\left(h - 1\right)\mathclose{} &lt; 0 = f(0)\)</span> for every <span class="math inline">\(h\)</span> in <span class="math inline">\((0, 1)\)</span>. The left panel of <a href="#/fig-one-sided-derivative-test" class="quarto-xref">Figure&nbsp;7</a>, after the next example, draws <span class="math inline">\(f\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-one-sided-derivative-strict" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (A negative left-hand derivative and a positive right-hand derivative give a strict local minimum)</strong></span> Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined on an <a href="https://morrison-lab.github.io/mcs/sets.html#def-open-interval">open interval</a> containing <span class="math inline">\(c\)</span>, whose <a href="./calculus-derivatives.html#def-one-sided-derivative">one-sided derivatives</a> at <span class="math inline">\(c\)</span> exist. If the <a href="./calculus-derivatives.html#def-left-hand-derivative">left-hand derivative</a> is negative and the <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is positive, then some open interval <span class="math inline">\(I\)</span> around <span class="math inline">\(c\)</span> has <span class="math inline">\(f(x) &gt; f(c)\)</span> at every <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(I\)</span> other than <span class="math inline">\(c\)</span>:</p>
@@ -981,99 +1092,99 @@ f'_+(0) &amp;= 1/2, \\
 f'_-(0) &amp;= -3/2.
 \end{aligned}
 \tag{7}\]</span></span></p>
-<p>The <a href="./calculus-derivatives.html#def-left-hand-derivative">left-hand derivative</a> is negative and the <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is positive, so by <a href="#/thm-one-sided-derivative-strict" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(f(w) &gt; f(0)\)</span> for every <span class="math inline">\(w \ne 0\)</span> near <span class="math inline">\(0\)</span>. The middle panel of <a href="#/fig-one-sided-derivative-test" class="quarto-xref">Figure&nbsp;6</a> draws <span class="math inline">\(f\)</span> with a half-line of each <a href="./algebra-polynomials.html#def-slope">slope</a> leaving the corner.</p>
+<p>The <a href="./calculus-derivatives.html#def-left-hand-derivative">left-hand derivative</a> is negative and the <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is positive, so by <a href="#/thm-one-sided-derivative-strict" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\(f(w) &gt; f(0)\)</span> for every <span class="math inline">\(w \ne 0\)</span> near <span class="math inline">\(0\)</span>. The middle panel of <a href="#/fig-one-sided-derivative-test" class="quarto-xref">Figure&nbsp;7</a> draws <span class="math inline">\(f\)</span> with a half-line of each <a href="./algebra-polynomials.html#def-slope">slope</a> leaving the corner.</p>
 </div>
-</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>osd_w <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
-<span id="cb13-2"><a aria-label="2"></a>osd_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"|w| - 2w + w^2"</span>, <span class="st">"|w| - w/2 + w^2"</span>, <span class="st">"max(w^2, w^2 + w)"</span>)</span>
-<span id="cb13-3"><a aria-label="3"></a>osd_abs <span class="ot">&lt;-</span> <span class="fu">abs</span>(osd_w)</span>
-<span id="cb13-4"><a aria-label="4"></a>osd_sq <span class="ot">&lt;-</span> osd_w<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb13-5"><a aria-label="5"></a>osd_max <span class="ot">&lt;-</span> <span class="fu">pmax</span>(osd_sq, osd_sq <span class="sc">+</span> osd_w)</span>
-<span id="cb13-6"><a aria-label="6"></a>osd_values <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb13-7"><a aria-label="7"></a>  osd_abs <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> osd_w <span class="sc">+</span> osd_sq, osd_abs <span class="sc">-</span> osd_w <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> osd_sq, osd_max</span>
-<span id="cb13-8"><a aria-label="8"></a>)</span>
-<span id="cb13-9"><a aria-label="9"></a>osd_n <span class="ot">&lt;-</span> <span class="fu">length</span>(osd_w)</span>
-<span id="cb13-10"><a aria-label="10"></a>osd_fn <span class="ot">&lt;-</span> <span class="fu">rep</span>(osd_labels, <span class="at">each =</span> osd_n)</span>
-<span id="cb13-11"><a aria-label="11"></a>osd_fn <span class="ot">&lt;-</span> <span class="fu">factor</span>(osd_fn, <span class="at">levels =</span> osd_labels)</span>
-<span id="cb13-12"><a aria-label="12"></a>osd_w_rep <span class="ot">&lt;-</span> <span class="fu">rep</span>(osd_w, <span class="dv">3</span>)</span>
-<span id="cb13-13"><a aria-label="13"></a>osd_curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-14"><a aria-label="14"></a>  <span class="at">w =</span> osd_w_rep, <span class="at">value =</span> osd_values, <span class="at">fn =</span> osd_fn</span>
-<span id="cb13-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb13-16"><a aria-label="16"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">value =</span> <span class="st">"function value"</span>)</span>
-<span id="cb13-17"><a aria-label="17"></a><span class="co"># one-sided slopes at 0: left-hand derivative, then right-hand derivative</span></span>
-<span id="cb13-18"><a aria-label="18"></a>osd_slope_left <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">0</span>)</span>
-<span id="cb13-19"><a aria-label="19"></a>osd_slope_right <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb13-20"><a aria-label="20"></a>osd_end_left <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-21"><a aria-label="21"></a>  <span class="at">w =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">value =</span> <span class="sc">-</span>osd_slope_left, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"left"</span></span>
-<span id="cb13-22"><a aria-label="22"></a>)</span>
-<span id="cb13-23"><a aria-label="23"></a>osd_end_right <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-24"><a aria-label="24"></a>  <span class="at">w =</span> <span class="dv">1</span>, <span class="at">value =</span> osd_slope_right, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"right"</span></span>
-<span id="cb13-25"><a aria-label="25"></a>)</span>
-<span id="cb13-26"><a aria-label="26"></a>osd_corner_left <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-27"><a aria-label="27"></a>  <span class="at">w =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"left"</span></span>
-<span id="cb13-28"><a aria-label="28"></a>)</span>
-<span id="cb13-29"><a aria-label="29"></a>osd_corner_right <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-30"><a aria-label="30"></a>  <span class="at">w =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"right"</span></span>
-<span id="cb13-31"><a aria-label="31"></a>)</span>
-<span id="cb13-32"><a aria-label="32"></a>osd_half_lines <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb13-33"><a aria-label="33"></a>  osd_end_left, osd_corner_left, osd_corner_right, osd_end_right</span>
-<span id="cb13-34"><a aria-label="34"></a>)</span>
-<span id="cb13-35"><a aria-label="35"></a>osd_half_lines<span class="sc">$</span>fn <span class="ot">&lt;-</span> <span class="fu">factor</span>(osd_half_lines<span class="sc">$</span>fn, <span class="at">levels =</span> osd_labels)</span>
-<span id="cb13-36"><a aria-label="36"></a>osd_half_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> side)</span>
-<span id="cb13-37"><a aria-label="37"></a>osd_curves <span class="sc">|&gt;</span></span>
-<span id="cb13-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb13-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> w, <span class="at">y =</span> value) <span class="sc">+</span></span>
-<span id="cb13-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb13-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb13-42"><a aria-label="42"></a>    <span class="at">data =</span> osd_half_lines, <span class="at">mapping =</span> osd_half_aes,</span>
-<span id="cb13-43"><a aria-label="43"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb13-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(fn))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb14-3"><a aria-label="3"></a></span>
-<span id="cb14-4"><a aria-label="4"></a>osd_w <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
-<span id="cb14-5"><a aria-label="5"></a>osd_curves <span class="op">=</span> [np.<span class="bu">abs</span>(osd_w) <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> osd_w <span class="op">+</span> osd_w<span class="op">**</span><span class="dv">2</span>,</span>
-<span id="cb14-6"><a aria-label="6"></a>              np.<span class="bu">abs</span>(osd_w) <span class="op">-</span> osd_w <span class="op">/</span> <span class="dv">2</span> <span class="op">+</span> osd_w<span class="op">**</span><span class="dv">2</span>,</span>
-<span id="cb14-7"><a aria-label="7"></a>              np.maximum(osd_w<span class="op">**</span><span class="dv">2</span>, osd_w<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> osd_w)]</span>
-<span id="cb14-8"><a aria-label="8"></a>osd_titles <span class="op">=</span> [<span class="st">"$|w| - 2w + w^2$"</span>, <span class="st">"$|w| - w/2 + w^2$"</span>,</span>
-<span id="cb14-9"><a aria-label="9"></a>              <span class="st">"$</span><span class="ch">\\</span><span class="st">max(w^2, w^2 + w)$"</span>]</span>
-<span id="cb14-10"><a aria-label="10"></a><span class="co"># one-sided slopes at 0: left-hand derivative, then right-hand derivative</span></span>
-<span id="cb14-11"><a aria-label="11"></a>osd_slopes <span class="op">=</span> [(<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>), (<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">0.5</span>), (<span class="dv">0</span>, <span class="dv">1</span>)]</span>
-<span id="cb14-12"><a aria-label="12"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb14-13"><a aria-label="13"></a><span class="cf">for</span> ax, curve, title, (left, right) <span class="kw">in</span> <span class="bu">zip</span>(axes, osd_curves, osd_titles,</span>
-<span id="cb14-14"><a aria-label="14"></a>                                           osd_slopes):</span>
-<span id="cb14-15"><a aria-label="15"></a>    ax.plot(osd_w, curve, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb14-16"><a aria-label="16"></a>    ax.plot([<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>], [<span class="op">-</span>left, <span class="dv">0</span>], <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
-<span id="cb14-17"><a aria-label="17"></a>    ax.plot([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, right], <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
-<span id="cb14-18"><a aria-label="18"></a>    ax.set_title(title)</span>
-<span id="cb14-19"><a aria-label="19"></a>    ax.set_xlabel(<span class="st">"w"</span>)</span>
-<span id="cb14-20"><a aria-label="20"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"function value"</span>)</span>
-<span id="cb14-21"><a aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>osd_w <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a>osd_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"|w| - 2w + w^2"</span>, <span class="st">"|w| - w/2 + w^2"</span>, <span class="st">"max(w^2, w^2 + w)"</span>)</span>
+<span id="cb15-3"><a aria-label="3"></a>osd_abs <span class="ot">&lt;-</span> <span class="fu">abs</span>(osd_w)</span>
+<span id="cb15-4"><a aria-label="4"></a>osd_sq <span class="ot">&lt;-</span> osd_w<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb15-5"><a aria-label="5"></a>osd_max <span class="ot">&lt;-</span> <span class="fu">pmax</span>(osd_sq, osd_sq <span class="sc">+</span> osd_w)</span>
+<span id="cb15-6"><a aria-label="6"></a>osd_values <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb15-7"><a aria-label="7"></a>  osd_abs <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> osd_w <span class="sc">+</span> osd_sq, osd_abs <span class="sc">-</span> osd_w <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> osd_sq, osd_max</span>
+<span id="cb15-8"><a aria-label="8"></a>)</span>
+<span id="cb15-9"><a aria-label="9"></a>osd_n <span class="ot">&lt;-</span> <span class="fu">length</span>(osd_w)</span>
+<span id="cb15-10"><a aria-label="10"></a>osd_fn <span class="ot">&lt;-</span> <span class="fu">rep</span>(osd_labels, <span class="at">each =</span> osd_n)</span>
+<span id="cb15-11"><a aria-label="11"></a>osd_fn <span class="ot">&lt;-</span> <span class="fu">factor</span>(osd_fn, <span class="at">levels =</span> osd_labels)</span>
+<span id="cb15-12"><a aria-label="12"></a>osd_w_rep <span class="ot">&lt;-</span> <span class="fu">rep</span>(osd_w, <span class="dv">3</span>)</span>
+<span id="cb15-13"><a aria-label="13"></a>osd_curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-14"><a aria-label="14"></a>  <span class="at">w =</span> osd_w_rep, <span class="at">value =</span> osd_values, <span class="at">fn =</span> osd_fn</span>
+<span id="cb15-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb15-16"><a aria-label="16"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">value =</span> <span class="st">"function value"</span>)</span>
+<span id="cb15-17"><a aria-label="17"></a><span class="co"># one-sided slopes at 0: left-hand derivative, then right-hand derivative</span></span>
+<span id="cb15-18"><a aria-label="18"></a>osd_slope_left <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">3</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">0</span>)</span>
+<span id="cb15-19"><a aria-label="19"></a>osd_slope_right <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb15-20"><a aria-label="20"></a>osd_end_left <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-21"><a aria-label="21"></a>  <span class="at">w =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">value =</span> <span class="sc">-</span>osd_slope_left, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"left"</span></span>
+<span id="cb15-22"><a aria-label="22"></a>)</span>
+<span id="cb15-23"><a aria-label="23"></a>osd_end_right <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-24"><a aria-label="24"></a>  <span class="at">w =</span> <span class="dv">1</span>, <span class="at">value =</span> osd_slope_right, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"right"</span></span>
+<span id="cb15-25"><a aria-label="25"></a>)</span>
+<span id="cb15-26"><a aria-label="26"></a>osd_corner_left <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-27"><a aria-label="27"></a>  <span class="at">w =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"left"</span></span>
+<span id="cb15-28"><a aria-label="28"></a>)</span>
+<span id="cb15-29"><a aria-label="29"></a>osd_corner_right <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-30"><a aria-label="30"></a>  <span class="at">w =</span> <span class="dv">0</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">fn =</span> osd_labels, <span class="at">side =</span> <span class="st">"right"</span></span>
+<span id="cb15-31"><a aria-label="31"></a>)</span>
+<span id="cb15-32"><a aria-label="32"></a>osd_half_lines <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb15-33"><a aria-label="33"></a>  osd_end_left, osd_corner_left, osd_corner_right, osd_end_right</span>
+<span id="cb15-34"><a aria-label="34"></a>)</span>
+<span id="cb15-35"><a aria-label="35"></a>osd_half_lines<span class="sc">$</span>fn <span class="ot">&lt;-</span> <span class="fu">factor</span>(osd_half_lines<span class="sc">$</span>fn, <span class="at">levels =</span> osd_labels)</span>
+<span id="cb15-36"><a aria-label="36"></a>osd_half_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> side)</span>
+<span id="cb15-37"><a aria-label="37"></a>osd_curves <span class="sc">|&gt;</span></span>
+<span id="cb15-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb15-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> w, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb15-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb15-42"><a aria-label="42"></a>    <span class="at">data =</span> osd_half_lines, <span class="at">mapping =</span> osd_half_aes,</span>
+<span id="cb15-43"><a aria-label="43"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb15-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(fn))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a>osd_w <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">201</span>)</span>
+<span id="cb16-5"><a aria-label="5"></a>osd_curves <span class="op">=</span> [np.<span class="bu">abs</span>(osd_w) <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> osd_w <span class="op">+</span> osd_w<span class="op">**</span><span class="dv">2</span>,</span>
+<span id="cb16-6"><a aria-label="6"></a>              np.<span class="bu">abs</span>(osd_w) <span class="op">-</span> osd_w <span class="op">/</span> <span class="dv">2</span> <span class="op">+</span> osd_w<span class="op">**</span><span class="dv">2</span>,</span>
+<span id="cb16-7"><a aria-label="7"></a>              np.maximum(osd_w<span class="op">**</span><span class="dv">2</span>, osd_w<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> osd_w)]</span>
+<span id="cb16-8"><a aria-label="8"></a>osd_titles <span class="op">=</span> [<span class="st">"$|w| - 2w + w^2$"</span>, <span class="st">"$|w| - w/2 + w^2$"</span>,</span>
+<span id="cb16-9"><a aria-label="9"></a>              <span class="st">"$</span><span class="ch">\\</span><span class="st">max(w^2, w^2 + w)$"</span>]</span>
+<span id="cb16-10"><a aria-label="10"></a><span class="co"># one-sided slopes at 0: left-hand derivative, then right-hand derivative</span></span>
+<span id="cb16-11"><a aria-label="11"></a>osd_slopes <span class="op">=</span> [(<span class="op">-</span><span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>), (<span class="op">-</span><span class="fl">1.5</span>, <span class="fl">0.5</span>), (<span class="dv">0</span>, <span class="dv">1</span>)]</span>
+<span id="cb16-12"><a aria-label="12"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb16-13"><a aria-label="13"></a><span class="cf">for</span> ax, curve, title, (left, right) <span class="kw">in</span> <span class="bu">zip</span>(axes, osd_curves, osd_titles,</span>
+<span id="cb16-14"><a aria-label="14"></a>                                           osd_slopes):</span>
+<span id="cb16-15"><a aria-label="15"></a>    ax.plot(osd_w, curve, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb16-16"><a aria-label="16"></a>    ax.plot([<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>], [<span class="op">-</span>left, <span class="dv">0</span>], <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb16-17"><a aria-label="17"></a>    ax.plot([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, right], <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb16-18"><a aria-label="18"></a>    ax.set_title(title)</span>
+<span id="cb16-19"><a aria-label="19"></a>    ax.set_xlabel(<span class="st">"w"</span>)</span>
+<span id="cb16-20"><a aria-label="20"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"function value"</span>)</span>
+<span id="cb16-21"><a aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-one-sided-derivative-test" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-one-sided-derivative-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6
+Figure&nbsp;7
 </figcaption><div aria-describedby="fig-one-sided-derivative-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-6" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
-<li><a href="#tabset-6-2">Python</a></li>
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
+<li><a href="#tabset-7-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-6-1">
+<div id="tabset-7-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6: "><img data-src="optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png" alt="Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin." width="672"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/one-sided-derivative-test-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;7: "><img data-src="optimization-critical-points_files/figure-revealjs/one-sided-derivative-test-r-3.png" alt="Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-6-2">
+<div id="tabset-7-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6: "><img data-src="optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png" alt="Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin." width="672"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/one-sided-derivative-test-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;7: "><img data-src="optimization-critical-points_files/figure-revealjs/one-sided-derivative-test-python-1.png" alt="Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1184,55 +1295,55 @@ Table&nbsp;1: The <a href="./calculus-derivatives.html#def-derivative">derivativ
 </figure>
 </div>
 <p>Each term <span class="math inline">\(\mathopen{}\left|w - k\right|\mathclose{}\)</span> is <a href="./calculus-integration.html#def-continuous">continuous</a>, so <span class="math inline">\(f\)</span> is continuous everywhere, and <span class="math inline">\(f\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable</a> except at the three corners. Take any <span class="math inline">\(a &lt; 1\)</span> and <span class="math inline">\(b &gt; 4\)</span>. On <span class="math inline">\((a, 2)\)</span>, <span class="math inline">\(f'(w)\)</span> is <span class="math inline">\(-3\)</span> or <span class="math inline">\(-1\)</span> wherever it <a href="./calculus-derivatives.html#def-limit">exists</a>, so it is at most <span class="math inline">\(0\)</span>, and on <span class="math inline">\((2, b)\)</span> it is <span class="math inline">\(1\)</span> or <span class="math inline">\(3\)</span>, so it is at least <span class="math inline">\(0\)</span>. The <a href="#/thm-first-derivative-test">first derivative test</a> then gives <span class="math inline">\(f(2) \le f(w)\)</span> for every <span class="math inline">\(w\)</span> in <span class="math inline">\([a, b]\)</span>. Every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(w\)</span> lies in such an <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a>, so <span class="math inline">\(f(2) = 3 \le f(w)\)</span> for every real <span class="math inline">\(w\)</span>.</p>
-<p><a href="#/fig-sum-abs" class="quarto-xref">Figure&nbsp;7</a> draws <span class="math inline">\(f\)</span>: it falls with <a href="./algebra-polynomials.html#def-slope">slope</a> <span class="math inline">\(-3\)</span>, then <span class="math inline">\(-1\)</span>, rises with slope <span class="math inline">\(1\)</span>, then <span class="math inline">\(3\)</span>, and is lowest at <span class="math inline">\(2\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="co"># total absolute error of the constant prediction w for the outcomes 1, 2, 4</span></span>
-<span id="cb15-2"><a aria-label="2"></a>sa_w <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span>
-<span id="cb15-3"><a aria-label="3"></a>sa_value <span class="ot">&lt;-</span> <span class="fu">abs</span>(sa_w <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">abs</span>(sa_w <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">abs</span>(sa_w <span class="sc">-</span> <span class="dv">4</span>)</span>
-<span id="cb15-4"><a aria-label="4"></a>sa_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">w =</span> sa_w, <span class="at">value =</span> sa_value) <span class="sc">|&gt;</span></span>
-<span id="cb15-5"><a aria-label="5"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">value =</span> <span class="st">"total absolute error f(w)"</span>)</span>
-<span id="cb15-6"><a aria-label="6"></a>sa_min <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">w =</span> <span class="dv">2</span>, <span class="at">value =</span> <span class="dv">3</span>)</span>
-<span id="cb15-7"><a aria-label="7"></a>sa_curve <span class="sc">|&gt;</span></span>
-<span id="cb15-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb15-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> w, <span class="at">y =</span> value) <span class="sc">+</span></span>
-<span id="cb15-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb15-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> sa_min, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb16-3"><a aria-label="3"></a></span>
-<span id="cb16-4"><a aria-label="4"></a><span class="co"># total absolute error of the constant prediction w for the outcomes 1, 2, 4</span></span>
-<span id="cb16-5"><a aria-label="5"></a>sa_w <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">501</span>)</span>
-<span id="cb16-6"><a aria-label="6"></a>sa_value <span class="op">=</span> np.<span class="bu">abs</span>(sa_w <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> np.<span class="bu">abs</span>(sa_w <span class="op">-</span> <span class="dv">2</span>) <span class="op">+</span> np.<span class="bu">abs</span>(sa_w <span class="op">-</span> <span class="dv">4</span>)</span>
-<span id="cb16-7"><a aria-label="7"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb16-8"><a aria-label="8"></a>ax.plot(sa_w, sa_value, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb16-9"><a aria-label="9"></a>ax.plot(<span class="dv">2</span>, <span class="dv">3</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb16-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"w"</span>)</span>
-<span id="cb16-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"total absolute error f(w)"</span>)</span>
-<span id="cb16-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-sum-abs" class="quarto-xref">Figure&nbsp;8</a> draws <span class="math inline">\(f\)</span>: it falls with <a href="./algebra-polynomials.html#def-slope">slope</a> <span class="math inline">\(-3\)</span>, then <span class="math inline">\(-1\)</span>, rises with slope <span class="math inline">\(1\)</span>, then <span class="math inline">\(3\)</span>, and is lowest at <span class="math inline">\(2\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># total absolute error of the constant prediction w for the outcomes 1, 2, 4</span></span>
+<span id="cb17-2"><a aria-label="2"></a>sa_w <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span>
+<span id="cb17-3"><a aria-label="3"></a>sa_value <span class="ot">&lt;-</span> <span class="fu">abs</span>(sa_w <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">abs</span>(sa_w <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">abs</span>(sa_w <span class="sc">-</span> <span class="dv">4</span>)</span>
+<span id="cb17-4"><a aria-label="4"></a>sa_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">w =</span> sa_w, <span class="at">value =</span> sa_value) <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a aria-label="5"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">value =</span> <span class="st">"total absolute error f(w)"</span>)</span>
+<span id="cb17-6"><a aria-label="6"></a>sa_min <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">w =</span> <span class="dv">2</span>, <span class="at">value =</span> <span class="dv">3</span>)</span>
+<span id="cb17-7"><a aria-label="7"></a>sa_curve <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> w, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb17-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb17-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> sa_min, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb18-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb18-3"><a aria-label="3"></a></span>
+<span id="cb18-4"><a aria-label="4"></a><span class="co"># total absolute error of the constant prediction w for the outcomes 1, 2, 4</span></span>
+<span id="cb18-5"><a aria-label="5"></a>sa_w <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">501</span>)</span>
+<span id="cb18-6"><a aria-label="6"></a>sa_value <span class="op">=</span> np.<span class="bu">abs</span>(sa_w <span class="op">-</span> <span class="dv">1</span>) <span class="op">+</span> np.<span class="bu">abs</span>(sa_w <span class="op">-</span> <span class="dv">2</span>) <span class="op">+</span> np.<span class="bu">abs</span>(sa_w <span class="op">-</span> <span class="dv">4</span>)</span>
+<span id="cb18-7"><a aria-label="7"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb18-8"><a aria-label="8"></a>ax.plot(sa_w, sa_value, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb18-9"><a aria-label="9"></a>ax.plot(<span class="dv">2</span>, <span class="dv">3</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb18-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"w"</span>)</span>
+<span id="cb18-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"total absolute error f(w)"</span>)</span>
+<span id="cb18-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-sum-abs" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sum-abs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The total absolute error <span class="math inline">\(f(w)\)</span> of <a href="#/exr-sum-abs-one-sided" class="quarto-xref">Exercise&nbsp;8</a>, <!-- check-term-links: allow: error is the everyday word for a prediction's miss, not an iterate's error --> with its <a href="./algebra-basics.html#def-minimum">minimum</a> <span class="math inline">\(f(2) = 3\)</span> marked.
+Figure&nbsp;8: The total absolute error <span class="math inline">\(f(w)\)</span> of <a href="#/exr-sum-abs-one-sided" class="quarto-xref">Exercise&nbsp;8</a>, <!-- check-term-links: allow: error is the everyday word for a prediction's miss, not an iterate's error --> with its <a href="./algebra-basics.html#def-minimum">minimum</a> <span class="math inline">\(f(2) = 3\)</span> marked.
 </figcaption><div aria-describedby="fig-sum-abs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-7" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
-<li><a href="#tabset-7-2">Python</a></li>
+<ul id="tabset-8" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
+<li><a href="#tabset-8-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-7-1">
+<div id="tabset-8-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/sum-abs-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;7: The total absolute error f(w) of Exercise&nbsp;8,  with its minimum f(2) = 3 marked."><img data-src="optimization-critical-points_files/figure-html/sum-abs-r-3.png" alt="A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply." width="480"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/sum-abs-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;8: The total absolute error f(w) of Exercise&nbsp;8,  with its minimum f(2) = 3 marked."><img data-src="optimization-critical-points_files/figure-revealjs/sum-abs-r-3.png" alt="A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply." width="480"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-7-2">
+<div id="tabset-8-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-critical-points_files/figure-html/sum-abs-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;7: The total absolute error f(w) of Exercise&nbsp;8,  with its minimum f(2) = 3 marked."><img data-src="optimization-critical-points_files/figure-html/sum-abs-python-1.png" alt="A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply." width="480"></a></p>
+<figure><p><a href="optimization-critical-points_files/figure-revealjs/sum-abs-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;8: The total absolute error f(w) of Exercise&nbsp;8,  with its minimum f(2) = 3 marked."><img data-src="optimization-critical-points_files/figure-revealjs/sum-abs-python-1.png" alt="A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1280,7 +1391,7 @@ f(4) &amp;= 4^4 e^{-4} \\
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-classify-critical-points" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11 (Classifying critical points with the second derivative test)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, Question 1.1.11.</p>
-<p>An <a href="./optimization-constrained.html#def-optimization-algorithm">optimization algorithm</a> such as <a href="./optimization-newton.html#def-newton-method">Newton’s method</a> or <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a> can stop at a <a href="#/def-critical-point">critical point</a>, which may be a local <a href="./algebra-basics.html#def-maximum">maximum</a>, a local <a href="./algebra-basics.html#def-minimum">minimum</a>, or neither. The <a href="#/thm-second-derivative-test">second derivative test</a> tells these apart.</p>
+<p>An <a href="./optimization-constrained.html#def-optimization-algorithm">optimization algorithm</a> such as <a href="./optimization-newton.html#def-newton-method">Newton’s method</a> or <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a> can stop at a <a href="#/def-critical-point">critical point</a>, which may be a <a href="./optimization-optimality.html#def-local-maximizer">local maximum</a>, a <a href="./algebra-basics.html#def-local-minimizer">local minimum</a>, or neither. The <a href="#/thm-second-derivative-test">second derivative test</a> tells these apart.</p>
 <p>Consider the <a href="./algebra-polynomials.html#def-cubic-polynomial">cubic</a></p>
 <p><span class="math display">\[f(x) = 4x^3 - 3x^2.\]</span></p>
 <p>Find its critical points, and decide whether each is a local maximum, a local minimum, or an <a href="#/def-inflection-point">inflection point</a>.</p>
@@ -1767,6 +1878,41 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

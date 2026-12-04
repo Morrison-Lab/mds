@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Column space and null space
 
@@ -393,7 +393,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 This is what R’s `crossprod(A, B)` computes, and `crossprod(A)` is ${\mathbf{A}}^{\top} \mathbf{A}$. In NumPy it has no name of its own: write `A.T @ B`.
 
-For two column vectors it is the $1 \times 1$ matrix holding their [dot product](linear-algebra-vectors.llms.md#def-dot-product). It is unrelated to the cross product $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \times \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ of two vectors in $\mathbb{R}^3$, and differs from the Frobenius inner product $\operatorname{tr}\mathopen{}\left({\mathbf{A}}^{\top} \mathbf{B}\right)\mathclose{}$, which sums the diagonal of this matrix into a single number.
+For two [column vectors](linear-algebra-vectors.llms.md#def-column-vector) it is the $1 \times 1$ [matrix](linear-algebra-matrices.llms.md#def-matrix) holding their [dot product](linear-algebra-vectors.llms.md#def-dot-product). It is unrelated to the cross product $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \times \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ of two vectors in $\mathbb{R}^3$, and differs from the Frobenius inner product $\operatorname{tr}\mathopen{}\left({\mathbf{A}}^{\top} \mathbf{B}\right)\mathclose{}$, which sums the diagonal of this matrix into a single number.
 
 > **NOTE:**
 >
@@ -435,7 +435,7 @@ For two column vectors it is the $1 \times 1$ matrix holding their [dot product]
 
 > **NOTE:**
 >
-> *Remark 1* (Column-column products). Ordinary [matrix multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) pairs a row of the left factor with a column of the right factor, which makes each entry a [row-by-column product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) [\[2, Sec. 2\]](#ref-northwestern_linalg_chap1). Each entry of a [cross-product matrix](#def-cross-product-matrix) instead pairs a column of $\mathbf{A}$ with a column of $\mathbf{B}$, so in these notes we call it a column-column [product](linear-algebra-vectors.llms.md#def-dot-product).
+> *Remark 1* (Column-column products). Ordinary [matrix multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) pairs a [row of](linear-algebra-matrices.llms.md#def-matrix-row) the left factor with a [column of](linear-algebra-matrices.llms.md#def-matrix-column) the right factor, which makes each entry a [row-by-column product](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) [\[2, Sec. 2\]](#ref-northwestern_linalg_chap1). Each entry of a [cross-product matrix](#def-cross-product-matrix) instead pairs a column of $\mathbf{A}$ with a column of $\mathbf{B}$, so in these notes we call it a column-column [product](linear-algebra-vectors.llms.md#def-dot-product).
 
 > **NOTE:**
 >
@@ -527,7 +527,7 @@ For two column vectors it is the $1 \times 1$ matrix holding their [dot product]
 
 > **NOTE:**
 >
-> **Example 9 (The Gram matrix and a cross-product as sums of outer products)** Let $\mathbf{A} = \begin{bmatrix}1 & 0 \\ 1 & 1 \\ 0 & 1\end{bmatrix}$, $\mathbf{B} = \begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}$ be the matrices of [Example 7](#exm-cross-product-matrix). The rows of $\mathbf{A}$ are $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_1 = (1, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_2 = (1, 1)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_3 = (0, 1)$. Taking $\mathbf{B} = \mathbf{A}$ in [Theorem 5](#thm-cross-product-sum-outer), the [Gram matrix](#def-gram-matrix) is the [sum](algebra-sums.llms.md#def-summation) of the [outer products](linear-algebra-orthonormal-bases.llms.md#def-outer-product) of the rows with themselves:
+> **Example 9 (The Gram matrix and a cross-product as sums of outer products)** Let $\mathbf{A} = \begin{bmatrix}1 & 0 \\ 1 & 1 \\ 0 & 1\end{bmatrix}$, $\mathbf{B} = \begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}$ be the matrices of [Example 7](#exm-cross-product-matrix). The rows of $\mathbf{A}$ are $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_1 = (1, 0)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_2 = (1, 1)$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}_3 = (0, 1)$. Taking $\mathbf{B} = \mathbf{A}$ in [Theorem 5](#thm-cross-product-sum-outer), the [Gram matrix](#def-gram-matrix) is the [sum](algebra-sums.llms.md#def-summation) of the [outer products](linear-algebra-orthonormal-bases.llms.md#def-outer-product) of the [rows](linear-algebra-matrices.llms.md#def-matrix-row) with themselves:
 >
 > $$\begin{aligned}
 > {\mathbf{A}}^{\top} \mathbf{A}

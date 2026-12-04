@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 The linear algebra notes are split across these pages:
 
@@ -59,6 +59,7 @@ A link to a section, theorem or definition on this page from before the split go
 - Searle and Khuri [\[8\]](#ref-searle2017matrix)
 - Petersen and Pedersen [\[9\]](#ref-petersen2012matrix) is a free desk reference that collects matrix identities: it lists results on determinants, inverses, decompositions, and [derivatives](calculus-derivatives.llms.md#def-derivative) of vectors and matrices, so it is a quick place to look up a formula these pages prove.
 - Stanford University [\[10\]](#ref-stanford2024ee278notes) (Stanford EE 278, taught by Tsachy Weissman) applies this page’s tools to probability and inference. Its “MMSE Geometry” lecture treats the best estimate as an orthogonal [projection](linear-algebra-projections.llms.md), and its lectures on spectral decomposition, the Karhunen-Loeve expansion and principal component analysis treat [diagonalization](linear-algebra-diagonalization.llms.md) of a covariance matrix.
+- Peter Hammond’s lecture notes for a mathematics course for economics graduate students (<https://web.stanford.edu/~hammond/pjhLects.html>) include four parts on matrix algebra: [Part A](https://web.stanford.edu/~hammond/matrixAlgA20.pdf), [Part B](https://web.stanford.edu/~hammond/matrixAlgB20.pdf), [Part C](https://web.stanford.edu/~hammond/matrixAlgC20.pdf), and [Part D](https://web.stanford.edu/~hammond/matrixAlgD20.pdf).
 - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
 
 # Definitions on this page

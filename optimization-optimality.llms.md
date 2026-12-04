@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Optimality conditions in several variables
 
@@ -20,11 +20,11 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > - Lagrange multipliers
 > - Newton’s method and gradient descent
 
-A local minimizer of a differentiable function on an open interval is a flat point ([Definition 1 in Critical Points and Optimization](optimization-critical-points.llms.md#def-flat-point)), and, at a flat point, a positive [second derivative](calculus-derivatives.llms.md#def-second-derivative) guarantees a strict local minimum. This section extends both facts to a function $f$ of a $p \times 1$ vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ takes the place of the first [derivative](calculus-derivatives.llms.md#def-derivative), and a $p \times p$ matrix of second partial derivatives takes the place of the second; both facts are proved in this section, for every $p \ge 1$. Throughout, $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$ means the gradient evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
+A local minimizer of a differentiable function on an open interval is a flat point ([Definition 1 in Critical Points and Optimization](optimization-critical-points.llms.md#def-flat-point)), and, at a flat point, a positive [second derivative](calculus-derivatives.llms.md#def-second-derivative) guarantees a [strict local minimum](optimization-optimality.llms.md#def-strict-local-minimizer). This section extends both facts to a function $f$ of a $p \times 1$ vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ takes the place of the first [derivative](calculus-derivatives.llms.md#def-derivative), and a $p \times p$ matrix of second partial derivatives takes the place of the second; both facts are proved in this section, for every $p \ge 1$. Throughout, $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})$ means the gradient evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$.
 
 > **NOTE:**
 >
-> **Theorem 1 (A minimizer has derivative zero)** Let $g$ be a [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$, and let $g$ be [differentiable](calculus-derivatives.llms.md#def-differentiable) at $c$. If $c$ is a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $g$, then $g'(c) = 0$. [\[2\]](#ref-wikipedia_fermats_theorem_stationary_points)
+> **Theorem 1 (A minimizer has derivative zero)** Let $g$ be a [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$, and let $g$ be [differentiable at](calculus-derivatives.llms.md#def-differentiable) $c$. If $c$ is a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $g$, then $g'(c) = 0$. [\[2\]](#ref-wikipedia_fermats_theorem_stationary_points)
 
 > **NOTE:**
 >
@@ -32,7 +32,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 >
 > $$\frac{g(c + h) - g(c)}{h} \ge 0,$$
 >
-> because its numerator is at least $0$ and its denominator is positive. As $h \to 0$ from the right, these quotients tend to $g'(c)$ (the two-sided limit exists, so the [one-sided limit](calculus-derivatives.llms.md#def-one-sided-limit) equals it), and a limit of numbers that are all at least $0$ is at least $0$; so $g'(c) \ge 0$. For $-\delta< h < 0$, the numerator is still at least $0$ but the denominator is negative, so the quotient is at most $0$, and in the same way, with $h \to 0$ from the left, $g'(c) \le 0$. Together, $g'(c) = 0$.
+> because its numerator is at least $0$ and its denominator is positive. As $h \to 0$ from the right, these quotients tend to $g'(c)$ (the two-sided [limit exists](calculus-derivatives.llms.md#def-limit), so the [one-sided limit](calculus-derivatives.llms.md#def-one-sided-limit) equals it), and a limit of numbers that are all at least $0$ is at least $0$; so $g'(c) \ge 0$. For $-\delta< h < 0$, the numerator is still at least $0$ but the denominator is negative, so the quotient is at most $0$, and in the same way, with $h \to 0$ from the left, $g'(c) \le 0$. Together, $g'(c) = 0$.
 
 > **NOTE:**
 >
@@ -413,7 +413,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 
 > **NOTE:**
 >
-> **Theorem 3 (Taylor’s theorem with a second-order remainder)** Let $a < b$, and let $g$ be a real-valued function on $[a, b]$ whose derivative $g'$ is [continuous](calculus-integration.llms.md#def-continuous) on $[a, b]$ and whose [second derivative](calculus-derivatives.llms.md#def-second-derivative) $g''$ exists at every point of $(a, b)$. Then there is a $\tau\in (a, b)$ with [\[3\]](#ref-wikipedia_taylors_theorem)
+> **Theorem 3 (Taylor’s theorem with a second-order remainder)** Let $a$ and $b$ be [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) with $a$ less than $b$ ($a < b$), and let $g$ be a [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) on $[a, b]$ whose [derivative](calculus-derivatives.llms.md#def-derivative) $g'$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[a, b]$ and whose [second derivative](calculus-derivatives.llms.md#def-second-derivative) $g''$ exists at every [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) of $(a, b)$. Then there is a $\tau\in (a, b)$ with [\[3\]](#ref-wikipedia_taylors_theorem)
 >
 > $$g(b) = g(a) + g'(a)\,(b - a) + \frac{1}{2}\,g''(\tau)\,(b - a)^2.$$
 
@@ -540,7 +540,7 @@ This is the case $n = 2$ of [\[4\]](#ref-rudin1976principles), Theorem 5.15, who
 >
 >   for every $x \ne 2$, so $2$ is a strict local minimizer (any $\delta> 0$ works).
 >
-> - A constant function $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ has $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, so every point is a [local minimizer](algebra-basics.llms.md#def-local-minimizer), but no point is a strict one: $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) < f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ never holds.
+> - A constant function $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ has $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, so every [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) is a [local minimizer](algebra-basics.llms.md#def-local-minimizer), but no point is a strict one: $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) < f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ never holds.
 
 > **NOTE:**
 >

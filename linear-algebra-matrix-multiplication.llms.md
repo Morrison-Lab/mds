@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Matrix multiplication
 
@@ -178,7 +178,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Matrix multiplication is distributive over addition)** Matrix multiplication [distributes](algebra-sums.llms.md#def-distributes-over) over addition from the left and from the right. For an $m \times k$ matrix $\mathbf{A}$ and $k \times n$ matrices $\mathbf{B}$ and $\mathbf{C}$:
+> **Theorem 2 (Matrix multiplication is distributive over addition)** [Matrix multiplication](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) [distributes over](algebra-sums.llms.md#def-distributes-over) addition from the left and from the right. For an $m \times k$ matrix $\mathbf{A}$ and $k \times n$ matrices $\mathbf{B}$ and $\mathbf{C}$:
 >
 > $$\mathbf{A}(\mathbf{B} + \mathbf{C}) = \mathbf{A}\mathbf{B} + \mathbf{A}\mathbf{C}$$
 >

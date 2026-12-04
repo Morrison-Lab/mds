@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Affine subspaces and half-spaces
 
@@ -278,7 +278,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The graph of a line is a line in the plane)** Take $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= 2$, $b = 1$. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $y = 2x + 1$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points $(x, y)$ in $\mathbb{R}^2$ with $2x - y + 1 = 0$. By [Theorem 3](#thm-hyperplane-graph), this is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) with [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(2, -1)$. The point $(0, 1)$ is on it, since $2 \cdot 0 - 1 + 1 = 0$. The point $(0, 0)$ is off it, since $2 \cdot 0 - 0 + 1 = 1 \ne 0$. [Figure 1](#fig-hyperplane-graph) shows the line, the two points, and the normal vector drawn from $(0, 1)$.
+> **Example 4 (Graphs of affine functions of one and two inputs)** With one input, take $p = 1$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= 2$, $b = 1$. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [affine function](algebra-polynomials.llms.md#def-affine-function) $x \mapsto 2x + 1$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, y)$ in $\mathbb{R}^2$ with $2x - y + 1 = 0$. By [Theorem 3](#thm-hyperplane-graph), this set is a [hyperplane](linear-algebra-linear-maps.llms.md#def-hyperplane) in $\mathbb{R}^2$, a line, with [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(2, -1)$. The point $(0, 1)$ is on it, since $2 \cdot 0 - 1 + 1 = 0$. The point $(0, 0)$ is off it, since $2 \cdot 0 - 0 + 1 = 1 \ne 0$. [Figure 1](#fig-hyperplane-graph) shows the line, the two points, and the normal vector drawn from $(0, 1)$.
 >
 > Show code
 >
@@ -309,9 +309,89 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A straight line rising to the right through the point (0, 1). An arrow from (0, 1) points right and down, perpendicular to the line. A second point at the origin lies below the line.](linear-algebra-affine-subspaces_files/figure-revealjs/fig-hyperplane-graph-1.png)](linear-algebra-affine-subspaces_files/figure-revealjs/fig-hyperplane-graph-1.png "Figure 1: The graph of y = 2x + 1, a line in the plane, with its normal vector (2, -1) drawn from the point (0, 1) on it and the point (0, 0) off it")
+> > [![A straight line rising to the right through the point (0, 1). An arrow from (0, 1) points right and down, perpendicular to the line. A second point at the origin lies below the line.](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-hyperplane-graph-1.png "Figure 1: The graph of y = 2x + 1, a line in the plane, with its normal vector (2, -1) drawn from the point (0, 1) on it and the point (0, 0) off it")
 > >
 > > Figure 1: The graph of $y = 2x + 1$, a line in the plane, with its normal vector $(2, -1)$ drawn from the point $(0, 1)$ on it and the point $(0, 0)$ off it
+>
+> With two inputs, take $p = 2$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= (1, 1)$, $b = 1$. The graph of the affine function $(x_1, x_2) \mapsto x_1 + x_2 + 1$ is the set of points $(x_1, x_2, y)$ in $\mathbb{R}^3$ with $x_1 + x_2 - y + 1 = 0$. By [Theorem 3](#thm-hyperplane-graph), this set is a hyperplane in $\mathbb{R}^3$, a plane, with normal vector $(1, 1, -1)$. The point $(0, 0, 1)$ is on it, since $0 + 0 - 1 + 1 = 0$. The point $(0, 0, 0)$ is off it, since $0 + 0 - 0 + 1 = 1 \ne 0$. [Figure 2](#fig-hyperplane-graph-plane) shows the plane, the two points, and the normal vector drawn from $(0, 0, 1)$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > plane_x <- seq(-1.5, 1.5, length.out = 2)
+> > plane_sum <- outer(plane_x, plane_x, "+")
+> > plane_y <- plane_sum + 1
+> > plane_stops <- c(0, 1)
+> > plane_colours <- c("#56B4E9", "#56B4E9")
+> > plane_scale <- list(plane_stops, plane_colours)
+> > on_point <- tibble::tibble(x1 = 0, x2 = 0, y = 1)
+> > off_point <- tibble::tibble(x1 = 0, x2 = 0, y = 0)
+> > plane_normal <- tibble::tribble(
+> >   ~x1, ~x2, ~y,
+> >   0, 0, 1,
+> >   1, 1, 0
+> > )
+> > normal_line <- list(color = "#000000", width = 6)
+> > on_marker <- list(size = 5, color = "#D55E00")
+> > off_marker <- list(size = 5, color = "#009E73")
+> > x1_axis <- list(title = "x<sub>1</sub>")
+> > x2_axis <- list(title = "x<sub>2</sub>")
+> > y_axis <- list(title = "y")
+> > plane_eye <- list(x = 2.2, y = 1.2, z = 0.6)
+> > plane_camera <- list(eye = plane_eye)
+> > plane_scene <- list(
+> >   xaxis = x1_axis,
+> >   yaxis = x2_axis,
+> >   zaxis = y_axis,
+> >   aspectmode = "data",
+> >   camera = plane_camera
+> > )
+> > plotly::plot_ly() |>
+> >   plotly::add_surface(
+> >     x = plane_x,
+> >     y = plane_x,
+> >     z = plane_y,
+> >     colorscale = plane_scale,
+> >     showscale = FALSE,
+> >     opacity = 0.7,
+> >     name = "graph"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = plane_normal,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~y,
+> >     type = "scatter3d",
+> >     mode = "lines",
+> >     line = normal_line,
+> >     name = "normal vector"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = on_point,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~y,
+> >     type = "scatter3d",
+> >     mode = "markers",
+> >     marker = on_marker,
+> >     name = "on the plane"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = off_point,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~y,
+> >     type = "scatter3d",
+> >     mode = "markers",
+> >     marker = off_marker,
+> >     name = "off the plane"
+> >   ) |>
+> >   plotly::layout(scene = plane_scene)
+> > ```
+> >
+> > Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $y = x_1 + x_2 + 1$, a plane in $\mathbb{R}^3$, with its [normal vector](linear-algebra-linear-maps.llms.md#def-normal-vector) $(1, 1, -1)$ drawn from the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(0, 0, 1)$ on it and the point $(0, 0, 0)$ off it.
 
 > **NOTE:**
 >
@@ -427,7 +507,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Two iris species on either side of a line)** The `iris` data set in R has the petal length and petal width, in centimeters, of 150 irises. Take the 100 flowers of the species versicolor and virginica, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)$ be the petal length and petal width of one flower. A logistic regression of the species on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ gives a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and an intercept $b$. The line $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$ is a hyperplane in $\mathbb{R}^2$ ([Definition 10 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)), and the two species mostly fall in its two open half-spaces ([Definition 2](#def-half-space)). [Figure 2](#fig-half-space-iris) shows the line and the flowers.
+> **Example 6 (Two iris species on either side of a line)** The `iris` data set in R has the petal length and petal width, in centimeters, of 150 irises. Take the 100 flowers of the species versicolor and virginica, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)$ be the petal length and petal width of one flower. A logistic regression of the species on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ gives a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ and an intercept $b$. The line $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$ is a hyperplane in $\mathbb{R}^2$ ([Definition 10 in Linear and Affine Maps](linear-algebra-linear-maps.llms.md#def-hyperplane)), and the two species mostly fall in its two open half-spaces ([Definition 2](#def-half-space)). [Figure 3](#fig-half-space-iris) shows the line and the flowers.
 >
 > Show code
 >
@@ -453,9 +533,9 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.](linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png)](linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png "Figure 2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species")
+> > [![Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png)](linear-algebra-affine-subspaces_files/figure-html/fig-half-space-iris-1.png "Figure 3: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species")
 > >
-> > Figure 2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
+> > Figure 3: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
 >
 > ``` downlit
 > table(two_species$Species, two_species$side)

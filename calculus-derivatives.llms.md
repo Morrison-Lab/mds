@@ -14,13 +14,15 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Limits and derivatives
 
 > **NOTE:**
 >
-> **Definition 1 (Limit of a function at a point)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined at every point of an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$, except possibly at $c$ itself, and let $L$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The **limit** of $f(x)$ as $x$ approaches $c$ is $L$ [\[1\]](#ref-wikipedia_limit_of_a_function), written $\lim_{x \to c} f(x) = L$, if for every $\varepsilon> 0$ there is a $\delta> 0$ such that
+> **Definition 1 (Limit of a function at a point)**  
+>
+> Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined at every point of an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$, except possibly at $c$ itself, and let $L$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The **limit** of $f(x)$ as $x$ approaches $c$ is $L$ [\[1\]](#ref-wikipedia_limit_of_a_function), written $\lim_{x \to c} f(x) = L$, if for every $\varepsilon> 0$ there is a $\delta> 0$ such that
 >
 > $$\mathopen{}\left|f(x) - L\right|\mathclose{} < \varepsilon\quad \text{for every } x \text{ with } 0 < \mathopen{}\left|x - c\right|\mathclose{} < \delta.$$
 >
@@ -97,7 +99,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > $$\frac{f(c + h) - f(c)}{h},$$
 >
-> the [slope](algebra-polynomials.llms.md#def-slope) of the line through the points $(c, f(c))$ and $(c + h, f(c + h))$.
+> the [slope](algebra-polynomials.llms.md#def-slope) of the line through the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
 
 > **NOTE:**
 >
@@ -297,11 +299,11 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >
 > > ## R
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-revealjs/smooth-function-r-1.png)](calculus-derivatives_files/figure-revealjs/smooth-function-r-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-r-1.png)](calculus-derivatives_files/figure-html/smooth-function-r-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
 > > ## Python
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-revealjs/smooth-function-python-1.png)](calculus-derivatives_files/figure-revealjs/smooth-function-python-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-python-1.png)](calculus-derivatives_files/figure-html/smooth-function-python-1.png "Figure 1: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 8 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
 > > Figure 1: The function $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ of [Example 8](#exm-smooth-function) looks smooth, but its [derivative](#def-derivative) $2 \mathopen{}\left|x\right|\mathclose{}$ has a corner at $0$, where it has no derivative.
 
@@ -952,7 +954,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-revealjs/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-revealjs/fig-function-profile-logistic-1.png "Figure 2: The logistic function, its derivative and its logarithm")
+> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png "Figure 2: The logistic function, its derivative and its logarithm")
 > >
 > > Figure 2: The logistic function, its derivative and its logarithm
 
@@ -964,7 +966,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > $$x \mapsto f(c) + f'(c)\,(x - c),$$
 >
-> the line through the point $(c, f(c))$ with [slope](algebra-polynomials.llms.md#def-slope) $f'(c)$. The slope $f'(c)$ is also called the **tangent slope** of $f$ at $c$.
+> the line through the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(c, f(c))$ with [slope](algebra-polynomials.llms.md#def-slope) $f'(c)$. The slope $f'(c)$ is also called the **tangent slope** of $f$ at $c$.
 
 > **NOTE:**
 >
@@ -1079,7 +1081,9 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{1}$$
 
 > **NOTE:**
 >
-> *Solution 14*. Evaluate $f$ and $f'$ at $x_0 = \pi/4$:
+> *Solution 14*.
+>
+> Evaluate $f$ and $f'$ at $x_0 = \pi/4$:
 >
 > $$\begin{aligned}
 > f(\pi/4) &= 4\mathopen{}\left(\frac{\pi}{4}\right)\mathclose{} + \sqrt{2}{\cos\mathopen{}\left(\frac{\pi}{4}\right)\mathclose{}} \\

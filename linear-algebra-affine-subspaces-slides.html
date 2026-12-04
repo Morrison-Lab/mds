@@ -345,7 +345,10 @@
       init();
     }
   })();
-  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+  </script><link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="site_libs/plotly-binding-4.12.1/plotly.js"></script><script src="site_libs/typedarray-0.1/typedarray.min.js"></script><script src="site_libs/jquery-3.5.1/jquery.min.js"></script><link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
@@ -357,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-03 22:58:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 14:16:55 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-affine-subspaces" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Affine subspaces and half-spaces</h2>
 </section><section class="slide level2"><div id="def-affine-subspace" class="theorem definition">
@@ -629,7 +632,7 @@ y = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphant
 <p>So the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> is the solution set of the equation of a <a href="./linear-algebra-linear-maps.html#def-hyperplane">hyperplane</a>, with <a href="./linear-algebra-linear-maps.html#def-normal-vector">normal vector</a> <span class="math inline">\(\begin{bmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\\ -1\end{bmatrix}\)</span>. That vector is nonzero, because its last entry is <span class="math inline">\(-1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hyperplane-graph" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The graph of a line is a line in the plane)</strong></span> Take <span class="math inline">\(p = 1\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= 2\)</span>, <span class="math inline">\(b = 1\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(y = 2x + 1\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of points <span class="math inline">\((x, y)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span> with <span class="math inline">\(2x - y + 1 = 0\)</span>. By <a href="#/thm-hyperplane-graph" class="quarto-xref">Theorem&nbsp;3</a>, this is a <a href="./linear-algebra-linear-maps.html#def-hyperplane">hyperplane</a> with <a href="./linear-algebra-linear-maps.html#def-normal-vector">normal vector</a> <span class="math inline">\((2, -1)\)</span>. The point <span class="math inline">\((0, 1)\)</span> is on it, since <span class="math inline">\(2 \cdot 0 - 1 + 1 = 0\)</span>. The point <span class="math inline">\((0, 0)\)</span> is off it, since <span class="math inline">\(2 \cdot 0 - 0 + 1 = 1 \ne 0\)</span>. <a href="#/fig-hyperplane-graph" class="quarto-xref">Figure&nbsp;1</a> shows the line, the two points, and the normal vector drawn from <span class="math inline">\((0, 1)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 4 (Graphs of affine functions of one and two inputs)</strong></span> With one input, take <span class="math inline">\(p = 1\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= 2\)</span>, <span class="math inline">\(b = 1\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="./algebra-polynomials.html#def-affine-function">affine function</a> <span class="math inline">\(x \mapsto 2x + 1\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\((x, y)\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span> with <span class="math inline">\(2x - y + 1 = 0\)</span>. By <a href="#/thm-hyperplane-graph" class="quarto-xref">Theorem&nbsp;3</a>, this set is a <a href="./linear-algebra-linear-maps.html#def-hyperplane">hyperplane</a> in <span class="math inline">\(\mathbb{R}^2\)</span>, a line, with <a href="./linear-algebra-linear-maps.html#def-normal-vector">normal vector</a> <span class="math inline">\((2, -1)\)</span>. The point <span class="math inline">\((0, 1)\)</span> is on it, since <span class="math inline">\(2 \cdot 0 - 1 + 1 = 0\)</span>. The point <span class="math inline">\((0, 0)\)</span> is off it, since <span class="math inline">\(2 \cdot 0 - 0 + 1 = 1 \ne 0\)</span>. <a href="#/fig-hyperplane-graph" class="quarto-xref">Figure&nbsp;1</a> shows the line, the two points, and the normal vector drawn from <span class="math inline">\((0, 1)\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>arrow_length <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.15</span>, <span class="st">"inches"</span>)</span>
 <span id="cb2-2"><a aria-label="2"></a>normal_arrow <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> arrow_length)</span>
@@ -663,6 +666,89 @@ Figure&nbsp;1: The graph of <span class="math inline">\(y = 2x + 1\)</span>, a l
 </figure>
 </div>
 </div>
+</div>
+<p>With two inputs, take <span class="math inline">\(p = 2\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= (1, 1)\)</span>, <span class="math inline">\(b = 1\)</span>. The graph of the affine function <span class="math inline">\((x_1, x_2) \mapsto x_1 + x_2 + 1\)</span> is the set of points <span class="math inline">\((x_1, x_2, y)\)</span> in <span class="math inline">\(\mathbb{R}^3\)</span> with <span class="math inline">\(x_1 + x_2 - y + 1 = 0\)</span>. By <a href="#/thm-hyperplane-graph" class="quarto-xref">Theorem&nbsp;3</a>, this set is a hyperplane in <span class="math inline">\(\mathbb{R}^3\)</span>, a plane, with normal vector <span class="math inline">\((1, 1, -1)\)</span>. The point <span class="math inline">\((0, 0, 1)\)</span> is on it, since <span class="math inline">\(0 + 0 - 1 + 1 = 0\)</span>. The point <span class="math inline">\((0, 0, 0)\)</span> is off it, since <span class="math inline">\(0 + 0 - 0 + 1 = 1 \ne 0\)</span>. <a href="#/fig-hyperplane-graph-plane" class="quarto-xref">Figure&nbsp;2</a> shows the plane, the two points, and the normal vector drawn from <span class="math inline">\((0, 0, 1)\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>plane_x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">2</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>plane_sum <span class="ot">&lt;-</span> <span class="fu">outer</span>(plane_x, plane_x, <span class="st">"+"</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>plane_y <span class="ot">&lt;-</span> plane_sum <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb3-4"><a aria-label="4"></a>plane_stops <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>plane_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#56B4E9"</span>, <span class="st">"#56B4E9"</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>plane_scale <span class="ot">&lt;-</span> <span class="fu">list</span>(plane_stops, plane_colours)</span>
+<span id="cb3-7"><a aria-label="7"></a>on_point <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="dv">0</span>, <span class="at">x2 =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">1</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>off_point <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="dv">0</span>, <span class="at">x2 =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>)</span>
+<span id="cb3-9"><a aria-label="9"></a>plane_normal <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2, <span class="sc">~</span>y,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span></span>
+<span id="cb3-13"><a aria-label="13"></a>)</span>
+<span id="cb3-14"><a aria-label="14"></a>normal_line <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"#000000"</span>, <span class="at">width =</span> <span class="dv">6</span>)</span>
+<span id="cb3-15"><a aria-label="15"></a>on_marker <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="dv">5</span>, <span class="at">color =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-16"><a aria-label="16"></a>off_marker <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="dv">5</span>, <span class="at">color =</span> <span class="st">"#009E73"</span>)</span>
+<span id="cb3-17"><a aria-label="17"></a>x1_axis <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"x&lt;sub&gt;1&lt;/sub&gt;"</span>)</span>
+<span id="cb3-18"><a aria-label="18"></a>x2_axis <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"x&lt;sub&gt;2&lt;/sub&gt;"</span>)</span>
+<span id="cb3-19"><a aria-label="19"></a>y_axis <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"y"</span>)</span>
+<span id="cb3-20"><a aria-label="20"></a>plane_eye <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="fl">2.2</span>, <span class="at">y =</span> <span class="fl">1.2</span>, <span class="at">z =</span> <span class="fl">0.6</span>)</span>
+<span id="cb3-21"><a aria-label="21"></a>plane_camera <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">eye =</span> plane_eye)</span>
+<span id="cb3-22"><a aria-label="22"></a>plane_scene <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">xaxis =</span> x1_axis,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">yaxis =</span> x2_axis,</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">zaxis =</span> y_axis,</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">aspectmode =</span> <span class="st">"data"</span>,</span>
+<span id="cb3-27"><a aria-label="27"></a>  <span class="at">camera =</span> plane_camera</span>
+<span id="cb3-28"><a aria-label="28"></a>)</span>
+<span id="cb3-29"><a aria-label="29"></a>plotly<span class="sc">::</span><span class="fu">plot_ly</span>() <span class="sc">|&gt;</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  plotly<span class="sc">::</span><span class="fu">add_surface</span>(</span>
+<span id="cb3-31"><a aria-label="31"></a>    <span class="at">x =</span> plane_x,</span>
+<span id="cb3-32"><a aria-label="32"></a>    <span class="at">y =</span> plane_x,</span>
+<span id="cb3-33"><a aria-label="33"></a>    <span class="at">z =</span> plane_y,</span>
+<span id="cb3-34"><a aria-label="34"></a>    <span class="at">colorscale =</span> plane_scale,</span>
+<span id="cb3-35"><a aria-label="35"></a>    <span class="at">showscale =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-36"><a aria-label="36"></a>    <span class="at">opacity =</span> <span class="fl">0.7</span>,</span>
+<span id="cb3-37"><a aria-label="37"></a>    <span class="at">name =</span> <span class="st">"graph"</span></span>
+<span id="cb3-38"><a aria-label="38"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-39"><a aria-label="39"></a>  plotly<span class="sc">::</span><span class="fu">add_trace</span>(</span>
+<span id="cb3-40"><a aria-label="40"></a>    <span class="at">data =</span> plane_normal,</span>
+<span id="cb3-41"><a aria-label="41"></a>    <span class="at">x =</span> <span class="sc">~</span>x1,</span>
+<span id="cb3-42"><a aria-label="42"></a>    <span class="at">y =</span> <span class="sc">~</span>x2,</span>
+<span id="cb3-43"><a aria-label="43"></a>    <span class="at">z =</span> <span class="sc">~</span>y,</span>
+<span id="cb3-44"><a aria-label="44"></a>    <span class="at">type =</span> <span class="st">"scatter3d"</span>,</span>
+<span id="cb3-45"><a aria-label="45"></a>    <span class="at">mode =</span> <span class="st">"lines"</span>,</span>
+<span id="cb3-46"><a aria-label="46"></a>    <span class="at">line =</span> normal_line,</span>
+<span id="cb3-47"><a aria-label="47"></a>    <span class="at">name =</span> <span class="st">"normal vector"</span></span>
+<span id="cb3-48"><a aria-label="48"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-49"><a aria-label="49"></a>  plotly<span class="sc">::</span><span class="fu">add_trace</span>(</span>
+<span id="cb3-50"><a aria-label="50"></a>    <span class="at">data =</span> on_point,</span>
+<span id="cb3-51"><a aria-label="51"></a>    <span class="at">x =</span> <span class="sc">~</span>x1,</span>
+<span id="cb3-52"><a aria-label="52"></a>    <span class="at">y =</span> <span class="sc">~</span>x2,</span>
+<span id="cb3-53"><a aria-label="53"></a>    <span class="at">z =</span> <span class="sc">~</span>y,</span>
+<span id="cb3-54"><a aria-label="54"></a>    <span class="at">type =</span> <span class="st">"scatter3d"</span>,</span>
+<span id="cb3-55"><a aria-label="55"></a>    <span class="at">mode =</span> <span class="st">"markers"</span>,</span>
+<span id="cb3-56"><a aria-label="56"></a>    <span class="at">marker =</span> on_marker,</span>
+<span id="cb3-57"><a aria-label="57"></a>    <span class="at">name =</span> <span class="st">"on the plane"</span></span>
+<span id="cb3-58"><a aria-label="58"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-59"><a aria-label="59"></a>  plotly<span class="sc">::</span><span class="fu">add_trace</span>(</span>
+<span id="cb3-60"><a aria-label="60"></a>    <span class="at">data =</span> off_point,</span>
+<span id="cb3-61"><a aria-label="61"></a>    <span class="at">x =</span> <span class="sc">~</span>x1,</span>
+<span id="cb3-62"><a aria-label="62"></a>    <span class="at">y =</span> <span class="sc">~</span>x2,</span>
+<span id="cb3-63"><a aria-label="63"></a>    <span class="at">z =</span> <span class="sc">~</span>y,</span>
+<span id="cb3-64"><a aria-label="64"></a>    <span class="at">type =</span> <span class="st">"scatter3d"</span>,</span>
+<span id="cb3-65"><a aria-label="65"></a>    <span class="at">mode =</span> <span class="st">"markers"</span>,</span>
+<span id="cb3-66"><a aria-label="66"></a>    <span class="at">marker =</span> off_marker,</span>
+<span id="cb3-67"><a aria-label="67"></a>    <span class="at">name =</span> <span class="st">"off the plane"</span></span>
+<span id="cb3-68"><a aria-label="68"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-69"><a aria-label="69"></a>  plotly<span class="sc">::</span><span class="fu">layout</span>(<span class="at">scene =</span> plane_scene)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-hyperplane-graph-plane" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hyperplane-graph-plane-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(y = x_1 + x_2 + 1\)</span>, a plane in <span class="math inline">\(\mathbb{R}^3\)</span>, with its <a href="./linear-algebra-linear-maps.html#def-normal-vector">normal vector</a> <span class="math inline">\((1, 1, -1)\)</span> drawn from the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((0, 0, 1)\)</span> on it and the point <span class="math inline">\((0, 0, 0)\)</span> off it.
+</figcaption><div aria-describedby="fig-hyperplane-graph-plane-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-e9399216142f718bcd42" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-e9399216142f718bcd42">{"x":{"visdat":{"2d5d7e2591b9":["function () ","plotlyVisDat"],"2d5d649cd3c7":["function () ","data"],"2d5d3c90c582":["function () ","data"],"2d5d563d8a06":["function () ","data"]},"cur_data":"2d5d563d8a06","attrs":{"2d5d7e2591b9":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"z":[[-2,1],[1,4]],"type":"surface","x":[-1.5,1.5],"y":[-1.5,1.5],"colorscale":[[0,1],["#56B4E9","#56B4E9"]],"showscale":false,"opacity":0.69999999999999996,"name":"graph","inherit":true},"2d5d649cd3c7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"lines","line":{"color":"#000000","width":6},"name":"normal vector","inherit":true},"2d5d3c90c582":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":5,"color":"#D55E00"},"name":"on the plane","inherit":true},"2d5d563d8a06":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":5,"color":"#009E73"},"name":"off the plane","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"x<sub>1<\/sub>"},"yaxis":{"title":"x<sub>2<\/sub>"},"zaxis":{"title":"y"},"aspectmode":"data","camera":{"eye":{"x":2.2000000000000002,"y":1.2,"z":0.59999999999999998}}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"colorbar":{"title":"y<br />y<br />y","ticklen":2},"colorscale":[[0,"#56B4E9"],[1,"#56B4E9"]],"showscale":false,"z":[[-2,1],[1,4]],"type":"surface","x":[-1.5,1.5],"y":[-1.5,1.5],"opacity":0.69999999999999996,"name":"graph","frame":null},{"x":[0,1],"y":[0,1],"z":[1,0],"type":"scatter3d","mode":"lines","line":{"color":"#000000","width":6},"name":"normal vector","marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"frame":null},{"x":[0],"y":[0],"z":[1],"type":"scatter3d","mode":"markers","marker":{"color":"#D55E00","size":5,"line":{"color":"rgba(44,160,44,1)"}},"name":"on the plane","error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"line":{"color":"rgba(44,160,44,1)"},"frame":null},{"x":[0],"y":[0],"z":[0],"type":"scatter3d","mode":"markers","marker":{"color":"#009E73","size":5,"line":{"color":"rgba(214,39,40,1)"}},"name":"off the plane","error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"line":{"color":"rgba(214,39,40,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-hyperplane-graph-practice" class="theorem exercise">
@@ -797,42 +883,42 @@ Figure&nbsp;1: The graph of <span class="math inline">\(y = 2x + 1\)</span>, a l
 <p>The proof for <span class="math inline">\(\mathcal{H}^-\)</span> is the same with <span class="math inline">\(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> and <span class="math inline">\(-b\)</span> in place of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> and <span class="math inline">\(b\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-half-space-iris" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Two iris species on either side of a line)</strong></span> The <code>iris</code> data set in R has the petal length and petal width, in centimeters, of 150 irises. Take the 100 flowers of the species versicolor and virginica, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)\)</span> be the petal length and petal width of one flower. A logistic regression of the species on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> gives a coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> and an intercept <span class="math inline">\(b\)</span>. The line <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0\)</span> is a hyperplane in <span class="math inline">\(\mathbb{R}^2\)</span> (<a href="./linear-algebra-linear-maps.html#def-hyperplane">Definition&nbsp;10 in Linear and Affine Maps</a>), and the two species mostly fall in its two open half-spaces (<a href="#/def-half-space" class="quarto-xref">Definition&nbsp;2</a>). <a href="#/fig-half-space-iris" class="quarto-xref">Figure&nbsp;2</a> shows the line and the flowers.</p>
+<p><span class="theorem-title"><strong>Example 6 (Two iris species on either side of a line)</strong></span> The <code>iris</code> data set in R has the petal length and petal width, in centimeters, of 150 irises. Take the 100 flowers of the species versicolor and virginica, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, x_2)\)</span> be the petal length and petal width of one flower. A logistic regression of the species on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> gives a coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> and an intercept <span class="math inline">\(b\)</span>. The line <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0\)</span> is a hyperplane in <span class="math inline">\(\mathbb{R}^2\)</span> (<a href="./linear-algebra-linear-maps.html#def-hyperplane">Definition&nbsp;10 in Linear and Affine Maps</a>), and the two species mostly fall in its two open half-spaces (<a href="#/def-half-space" class="quarto-xref">Definition&nbsp;2</a>). <a href="#/fig-half-space-iris" class="quarto-xref">Figure&nbsp;3</a> shows the line and the flowers.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>two_species <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(iris, Species <span class="sc">!=</span> <span class="st">"setosa"</span>) <span class="sc">|&gt;</span> <span class="fu">droplevels</span>()</span>
-<span id="cb3-2"><a aria-label="2"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb3-3"><a aria-label="3"></a>  Species <span class="sc">~</span> Petal.Length <span class="sc">+</span> Petal.Width,</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="at">family =</span> binomial,</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="at">data =</span> two_species</span>
-<span id="cb3-6"><a aria-label="6"></a>)</span>
-<span id="cb3-7"><a aria-label="7"></a>w <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)[<span class="fu">c</span>(<span class="st">"Petal.Length"</span>, <span class="st">"Petal.Width"</span>)]</span>
-<span id="cb3-8"><a aria-label="8"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)[[<span class="st">"(Intercept)"</span>]]</span>
-<span id="cb3-9"><a aria-label="9"></a>two_species<span class="sc">$</span>score <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="fu">as.matrix</span>(two_species[<span class="fu">c</span>(<span class="st">"Petal.Length"</span>, <span class="st">"Petal.Width"</span>)]) <span class="sc">%*%</span> w <span class="sc">+</span> b</span>
-<span id="cb3-11"><a aria-label="11"></a>)</span>
-<span id="cb3-12"><a aria-label="12"></a>two_species<span class="sc">$</span>side <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(two_species<span class="sc">$</span>score <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"positive"</span>, <span class="st">"negative"</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(two_species) <span class="sc">+</span></span>
-<span id="cb3-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Petal.Length, <span class="at">y =</span> Petal.Width, <span class="at">colour =</span> Species) <span class="sc">+</span></span>
-<span id="cb3-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb3-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="sc">-</span>b <span class="sc">/</span> w[[<span class="dv">2</span>]], <span class="at">slope =</span> <span class="sc">-</span>w[[<span class="dv">1</span>]] <span class="sc">/</span> w[[<span class="dv">2</span>]]) <span class="sc">+</span></span>
-<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Petal length (cm)"</span>, <span class="at">y =</span> <span class="st">"Petal width (cm)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>two_species <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(iris, Species <span class="sc">!=</span> <span class="st">"setosa"</span>) <span class="sc">|&gt;</span> <span class="fu">droplevels</span>()</span>
+<span id="cb4-2"><a aria-label="2"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb4-3"><a aria-label="3"></a>  Species <span class="sc">~</span> Petal.Length <span class="sc">+</span> Petal.Width,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">family =</span> binomial,</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">data =</span> two_species</span>
+<span id="cb4-6"><a aria-label="6"></a>)</span>
+<span id="cb4-7"><a aria-label="7"></a>w <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)[<span class="fu">c</span>(<span class="st">"Petal.Length"</span>, <span class="st">"Petal.Width"</span>)]</span>
+<span id="cb4-8"><a aria-label="8"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)[[<span class="st">"(Intercept)"</span>]]</span>
+<span id="cb4-9"><a aria-label="9"></a>two_species<span class="sc">$</span>score <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="fu">as.matrix</span>(two_species[<span class="fu">c</span>(<span class="st">"Petal.Length"</span>, <span class="st">"Petal.Width"</span>)]) <span class="sc">%*%</span> w <span class="sc">+</span> b</span>
+<span id="cb4-11"><a aria-label="11"></a>)</span>
+<span id="cb4-12"><a aria-label="12"></a>two_species<span class="sc">$</span>side <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(two_species<span class="sc">$</span>score <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"positive"</span>, <span class="st">"negative"</span>)</span>
+<span id="cb4-13"><a aria-label="13"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(two_species) <span class="sc">+</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Petal.Length, <span class="at">y =</span> Petal.Width, <span class="at">colour =</span> Species) <span class="sc">+</span></span>
+<span id="cb4-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="sc">-</span>b <span class="sc">/</span> w[[<span class="dv">2</span>]], <span class="at">slope =</span> <span class="sc">-</span>w[[<span class="dv">1</span>]] <span class="sc">/</span> w[[<span class="dv">2</span>]]) <span class="sc">+</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Petal length (cm)"</span>, <span class="at">y =</span> <span class="st">"Petal width (cm)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-half-space-iris" class="quarto-float quarto-figure quarto-figure-center" alt="Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-half-space-iris-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
+Figure&nbsp;3: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species
 </figcaption><div aria-describedby="fig-half-space-iris-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species"><img data-src="linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png" alt="Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them." width="672"></a>
+<a href="linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;3: Petal length and width of versicolor and virginica irises, with the line where a logistic regression is indifferent between the two species"><img data-src="linear-algebra-affine-subspaces_files/figure-revealjs/fig-half-space-iris-1.png" alt="Scatter plot of petal width against petal length for 100 irises. Versicolor points, in one color, are mostly to the lower left. Virginica points, in another color, are mostly to the upper right. A straight line runs between the two groups and separates most of them." width="672"></a>
 </div>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">table</span>(two_species<span class="sc">$</span>Species, two_species<span class="sc">$</span>side)</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="co">#&gt;             </span></span>
-<span id="cb4-3"><a aria-label="3"></a><span class="co">#&gt;              negative positive</span></span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt;   versicolor       47        3</span></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt;   virginica         3       47</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">table</span>(two_species<span class="sc">$</span>Species, two_species<span class="sc">$</span>side)</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="co">#&gt;             </span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="co">#&gt;              negative positive</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co">#&gt;   versicolor       47        3</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt;   virginica         3       47</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> points toward the virginica side, so the positive half-space <span class="math inline">\(\mathcal{H}^+\)</span> holds 50 of the 100 flowers, and 47 of them are virginica. The line is a set of dimension <span class="math inline">\(p - 1 = 1\)</span>, and each side is a region of the plane of dimension <span class="math inline">\(p = 2\)</span> (<a href="#/thm-half-space-dimension" class="quarto-xref">Theorem&nbsp;4</a>).</p>
 </div>

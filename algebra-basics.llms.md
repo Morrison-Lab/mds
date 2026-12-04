@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Equalities
 
@@ -305,7 +305,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> *Solution 2*. Completing the [square](#def-square) gives
+> *Solution 2*. Completing the [square](algebra-basics.llms.md#def-square) gives
 >
 > $$\begin{aligned}
 > g(x) &= 4x - x^2 \\
@@ -320,7 +320,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> *Solution 3*. Completing the [square](#def-square) gives
+> *Solution 3*. Completing the [square](algebra-basics.llms.md#def-square) gives
 >
 > $$\begin{aligned}
 > f(x) &= 5\,(4x - x^2) \\

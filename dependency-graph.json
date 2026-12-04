@@ -7573,6 +7573,10 @@
    "mds/algebra-convexity#def-bounded-below"
   ],
   [
+   "mds/algebra-convexity#def-bounded",
+   "mds/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
    "mds/algebra-convexity#def-bounded-above",
    "mcs/functions#def-image"
   ],
@@ -7581,12 +7585,20 @@
    "mds/algebra-convexity#def-upper-bound"
   ],
   [
+   "mds/algebra-convexity#def-bounded-above",
+   "mds/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
    "mds/algebra-convexity#def-bounded-below",
    "mcs/functions#def-image"
   ],
   [
    "mds/algebra-convexity#def-bounded-below",
    "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "mds/algebra-convexity#def-bounded-below",
+   "mds/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/algebra-convexity#def-chord",
@@ -7706,6 +7718,14 @@
   ],
   [
    "mds/algebra-polynomials#def-infinite-sum",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-polynomials#def-infinite-sum",
+   "mds/algebra-polynomials#def-diverges-to-infinity"
+  ],
+  [
+   "mds/algebra-polynomials#def-infinite-sum",
    "mds/algebra-polynomials#def-partial-sum"
   ],
   [
@@ -7813,6 +7833,10 @@
    "mcs/sets#def-extended-nonneg-reals"
   ],
   [
+   "mds/algebra-polynomials#def-partial-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
    "mds/algebra-polynomials#def-polynomial",
    "mcs/functions#def-function"
   ],
@@ -7866,7 +7890,19 @@
   ],
   [
    "mds/algebra-polynomials#lem-nonneg-series",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-polynomials#lem-nonneg-series",
    "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/algebra-polynomials#lem-nonneg-series",
+   "mds/algebra-convexity#def-bounded-above"
+  ],
+  [
+   "mds/algebra-polynomials#lem-nonneg-series",
+   "mds/algebra-polynomials#def-convergent-sequence"
   ],
   [
    "mds/algebra-polynomials#lem-nonneg-series",
@@ -7879,6 +7915,10 @@
   [
    "mds/algebra-polynomials#lem-nonneg-series",
    "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/algebra-polynomials#lem-nonneg-series",
+   "mds/algebra-polynomials#def-sequence-limit"
   ],
   [
    "mds/algebra-polynomials#thm-affine-function-props",
@@ -7933,6 +7973,18 @@
    "mds/algebra-sums#def-upper-limit"
   ],
   [
+   "mds/algebra-sums#def-limits-of-integration",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/algebra-sums#def-lower-upper-limits",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/algebra-sums#def-lower-upper-limits",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
    "mds/algebra-sums#def-notational-shorthand",
    "mcs/expressions-algorithms#def-expression"
   ],
@@ -7959,6 +8011,14 @@
   [
    "mds/algebra-sums#def-summation-index",
    "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/algebra-sums#def-upper-limit",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/algebra-sums#def-upper-limit",
+   "mds/calculus-integration#def-riemann-integral"
   ],
   [
    "mds/algebra-sums#thm-product-of-sums",
@@ -8033,6 +8093,14 @@
    "mds/calculus-derivatives#def-differentiable"
   ],
   [
+   "mds/calculus-derivatives#def-difference-quotient",
+   "mds/algebra-polynomials#def-slope"
+  ],
+  [
+   "mds/calculus-derivatives#def-difference-quotient",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
    "mds/calculus-derivatives#def-differentiable",
    "mds/calculus-derivatives#def-difference-quotient"
   ],
@@ -8075,6 +8143,10 @@
   [
    "mds/calculus-derivatives#def-limit",
    "mcs/sets#def-open-interval"
+  ],
+  [
+   "mds/calculus-derivatives#def-limit",
+   "mds/algebra-basics#def-absolute-value"
   ],
   [
    "mds/calculus-derivatives#def-linear-approximation",
@@ -8162,7 +8234,19 @@
   ],
   [
    "mds/calculus-derivatives#def-tangent-line",
+   "mds/algebra-polynomials#def-affine-function"
+  ],
+  [
+   "mds/calculus-derivatives#def-tangent-line",
+   "mds/algebra-polynomials#def-slope"
+  ],
+  [
+   "mds/calculus-derivatives#def-tangent-line",
    "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-derivatives#def-tangent-line",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/calculus-derivatives#thm-chain-rule",
@@ -8218,7 +8302,15 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-exp",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "mds/calculus-derivatives#thm-deriv-exp",
    "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-derivatives#thm-deriv-log",
+   "mds/algebra-exponentials#def-natural-log"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-log",
@@ -8235,6 +8327,10 @@
   [
    "mds/calculus-derivatives#thm-deriv-polynomial",
    "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/calculus-derivatives#thm-deriv-polynomial",
+   "mds/algebra-exponentials#def-real-power"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-polynomial",
@@ -8267,6 +8363,74 @@
   [
    "mds/calculus-double-integrals#cor-fubini-rect",
    "mds/calculus-double-integrals#thm-fubini"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/calculus-double-integrals#def-iterated-integral"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-integrals#def-absolutely-integrable"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-measure-spaces#def-measure-space"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-measure-spaces#def-sigma-finite"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-fubini-measure",
+   "mds/measures-product#def-product-sigma-algebra"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/calculus-double-integrals#def-iterated-integral"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-measure-spaces#def-almost-everywhere"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-measure-spaces#def-measure"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-measure-spaces#def-measure-space"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-measure-spaces#def-sigma-finite"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-product#def-product-measure"
+  ],
+  [
+   "mds/calculus-double-integrals#thm-tonelli-measure",
+   "mds/measures-product#def-product-sigma-algebra"
+  ],
+  [
+   "mds/calculus-ftc#def-evaluation-bracket",
+   "mds/algebra-sums#def-limits-of-integration"
   ],
   [
    "mds/calculus-ftc#def-gamma-function",
@@ -8378,6 +8542,10 @@
   ],
   [
    "mds/calculus-integration#def-riemann-integral",
+   "mds/algebra-convexity#def-bounded"
+  ],
+  [
+   "mds/calculus-integration#def-riemann-integral",
    "mds/calculus-integration#def-mesh"
   ],
   [
@@ -8475,6 +8643,10 @@
   [
    "mds/linear-algebra#def-matrix-analysis",
    "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra#def-matrix-analysis",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
    "mds/linear-algebra#def-matrix-analysis",
@@ -8749,6 +8921,14 @@
    "mds/linear-algebra-column-null-space#thm-null-space-subspace"
   ],
   [
+   "mds/linear-algebra-complex#def-complex-conjugate-matrix",
+   "mds/algebra-complex#def-complex-conjugate"
+  ],
+  [
+   "mds/linear-algebra-complex#def-complex-vector",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
    "mds/linear-algebra-complex#def-hermitian-matrix",
    "mds/linear-algebra-complex#def-complex-matrix"
   ],
@@ -8783,6 +8963,14 @@
   [
    "mds/linear-algebra-complex#thm-hermitian-skew-hermitian-decomposition",
    "mds/linear-algebra-complex#def-skew-hermitian-matrix"
+  ],
+  [
+   "mds/linear-algebra-complex#thm-zhz-sum-squares",
+   "mds/algebra-complex#def-complex-modulus"
+  ],
+  [
+   "mds/linear-algebra-complex#thm-zhz-sum-squares",
+   "mds/algebra-complex#thm-conj-product"
   ],
   [
    "mds/linear-algebra-complex#thm-zhz-sum-squares",
@@ -8834,11 +9022,39 @@
   ],
   [
    "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
+   "mds/linear-algebra-column-null-space#def-gram-matrix"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
    "mds/linear-algebra-definite-matrices#thm-gram-properties"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
+   "mds/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#cor-self-outer-product-psd",
+   "mds/linear-algebra-orthonormal-bases#def-self-outer-product"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-condition-number",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-condition-number",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/linear-algebra-definite-matrices#def-condition-number",
+   "mds/linear-algebra-definite-matrices#thm-definite-eigenvalues"
   ],
   [
    "mds/linear-algebra-definite-matrices#def-elliptic-paraboloid",
@@ -9299,6 +9515,10 @@
   [
    "mds/linear-algebra-inner-products#def-induced-norm",
    "mcs/functions#def-function"
+  ],
+  [
+   "mds/linear-algebra-inner-products#def-induced-norm",
+   "mds/algebra-basics#def-square-root"
   ],
   [
    "mds/linear-algebra-inner-products#def-induced-norm",
@@ -9794,6 +10014,22 @@
   ],
   [
    "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "mds/algebra-sums#thm-mult-distr"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "mds/algebra-sums#thm-prod-symmetric"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "mds/algebra-sums#thm-sum-constant-factor"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
+   "mds/algebra-sums#thm-sum-of-sums"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
    "mds/linear-algebra-linear-maps#def-linear-map"
   ],
   [
@@ -10037,6 +10273,22 @@
    "mds/linear-algebra-matrices#def-matrix"
   ],
   [
+   "mds/linear-algebra-matrices#thm-matadd-assoc",
+   "mds/algebra-sums#def-associative"
+  ],
+  [
+   "mds/linear-algebra-matrices#thm-matadd-assoc",
+   "mds/linear-algebra-matrices#def-matrix-addition"
+  ],
+  [
+   "mds/linear-algebra-matrices#thm-matadd-commutative",
+   "mds/algebra-sums#def-commutative"
+  ],
+  [
+   "mds/linear-algebra-matrices#thm-matadd-commutative",
+   "mds/linear-algebra-matrices#def-matrix-addition"
+  ],
+  [
    "mds/linear-algebra-matrices#thm-matrix-column-of-rows",
    "mds/linear-algebra-matrices#def-matrix"
   ],
@@ -10074,6 +10326,14 @@
   ],
   [
    "mds/linear-algebra-matrix-multiplication#thm-matmul-assoc",
+   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "mds/linear-algebra-matrix-multiplication#thm-matmul-distrib",
+   "mds/algebra-sums#def-distributes-over"
+  ],
+  [
+   "mds/linear-algebra-matrix-multiplication#thm-matmul-distrib",
    "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
@@ -10153,6 +10413,10 @@
    "mds/linear-algebra-orthonormal-bases#thm-outer-product-rank"
   ],
   [
+   "mds/linear-algebra-orthonormal-bases#cor-self-outer-product-rank",
+   "mds/linear-algebra-subspaces#def-rank"
+  ],
+  [
    "mds/linear-algebra-orthonormal-bases#def-cauchy-sequence",
    "mcs/functions#def-sequence"
   ],
@@ -10185,8 +10449,32 @@
    "mds/linear-algebra-orthonormal-bases#def-complete-inner-product-space"
   ],
   [
+   "mds/linear-algebra-orthonormal-bases#def-kronecker-product",
+   "mds/linear-algebra-cholesky#def-block-matrix"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#def-kronecker-product",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#def-self-outer-product",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
    "mds/linear-algebra-orthonormal-bases#def-self-outer-product",
    "mds/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#def-vectorization",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#def-vectorization",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#def-vectorization",
+   "mds/linear-algebra-vectors#def-column-vector"
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-gram-schmidt",
@@ -10214,11 +10502,27 @@
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
+   "mds/linear-algebra-matrices#def-matrix-equality"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
+   "mds/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
+   "mds/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
    "mds/linear-algebra-orthonormal-bases#def-kronecker-product"
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
    "mds/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-kronecker-outer-product",
+   "mds/linear-algebra-vectors#def-column-vector"
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-orthonormal-expansion",
@@ -10234,11 +10538,43 @@
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
+   "mds/linear-algebra-matrices#def-matrix-equality"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
+   "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
+   "mds/linear-algebra-matrix-multiplication#def-matvec-mult"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
    "mds/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-outer-product-matvec",
+   "mds/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-outer-product-transpose",
+   "mds/linear-algebra-matrices#def-matrix-equality"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-outer-product-transpose",
+   "mds/linear-algebra-matrices#def-matrix-transpose"
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-outer-product-transpose",
    "mds/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-vec-outer-product",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "mds/linear-algebra-orthonormal-bases#thm-vec-outer-product",
+   "mds/linear-algebra-matrices#def-matrix-equality"
   ],
   [
    "mds/linear-algebra-orthonormal-bases#thm-vec-outer-product",
@@ -10394,11 +10730,27 @@
   ],
   [
    "mds/linear-algebra-special-matrices#cor-self-outer-product-trace",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#cor-self-outer-product-trace",
+   "mds/linear-algebra-orthonormal-bases#def-self-outer-product"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#cor-self-outer-product-trace",
    "mds/linear-algebra-special-matrices#def-trace"
   ],
   [
    "mds/linear-algebra-special-matrices#cor-self-outer-product-trace",
    "mds/linear-algebra-special-matrices#thm-outer-product-trace"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#cor-self-outer-product-trace",
+   "mds/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#cor-self-outer-product-trace",
+   "mds/linear-algebra-vectors#thm-norm-dot-product"
   ],
   [
    "mds/linear-algebra-special-matrices#def-bilinear-form",
@@ -10502,7 +10854,15 @@
   ],
   [
    "mds/linear-algebra-special-matrices#thm-outer-product-trace",
+   "mds/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-outer-product-trace",
    "mds/linear-algebra-special-matrices#def-trace"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#thm-outer-product-trace",
+   "mds/linear-algebra-vectors#def-dot-product"
   ],
   [
    "mds/linear-algebra-special-matrices#thm-projection-complement",
@@ -10693,6 +11053,18 @@
    "mds/linear-algebra-vectors#def-euclidean-norm"
   ],
   [
+   "mds/linear-algebra-vectors#def-euclidean-norm",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-euclidean-norm",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-euclidean-norm",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
    "mds/linear-algebra-vectors#def-harmonic-mean",
    "mcs/number-systems#def-reciprocal"
   ],
@@ -10703,6 +11075,14 @@
   [
    "mds/linear-algebra-vectors#def-lincom-coefficient",
    "mds/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-linear-combination",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/linear-algebra-vectors#def-mean",
+   "mds/algebra-sums#def-summation"
   ],
   [
    "mds/linear-algebra-vectors#def-orthogonal-vectors",
@@ -10757,6 +11137,10 @@
    "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
+   "mds/linear-algebra-vectors#def-sum-of-elements",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
    "mds/linear-algebra-vectors#def-transpose",
    "mcs/functions#def-sequence"
   ],
@@ -10799,6 +11183,10 @@
   [
    "mds/linear-algebra-vectors#def-weighted-sum",
    "mds/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "mds/linear-algebra-vectors#thm-norm-dot-product",
+   "mds/algebra-basics#def-square-root"
   ],
   [
    "mds/linear-algebra-vectors#thm-norm-dot-product",
@@ -10870,7 +11258,23 @@
   ],
   [
    "mds/measures-integrals#def-absolutely-integrable",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/measures-integrals#def-absolutely-integrable",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "mds/measures-integrals#def-absolutely-integrable",
    "mds/measures-integrals#def-measurable-function"
+  ],
+  [
+   "mds/measures-integrals#def-integral",
+   "mds/algebra-basics#def-negative-part"
+  ],
+  [
+   "mds/measures-integrals#def-integral",
+   "mds/algebra-basics#def-positive-negative-parts"
   ],
   [
    "mds/measures-integrals#def-integral",
@@ -10887,6 +11291,14 @@
   [
    "mds/measures-integrals#def-integral-nonneg",
    "mcs/sets#def-set"
+  ],
+  [
+   "mds/measures-integrals#def-integral-nonneg",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "mds/measures-integrals#def-integral-nonneg",
+   "mds/algebra-convexity#def-supremum"
   ],
   [
    "mds/measures-integrals#def-integral-nonneg",
@@ -10915,6 +11327,10 @@
   [
    "mds/measures-lp-spaces#def-linf-space",
    "mcs/sets#def-set"
+  ],
+  [
+   "mds/measures-lp-spaces#def-linf-space",
+   "mds/linear-algebra-inner-products#def-norm"
   ],
   [
    "mds/measures-lp-spaces#def-linf-space",
@@ -10958,6 +11374,10 @@
   ],
   [
    "mds/measures-lp-spaces#def-lp-space",
+   "mds/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/measures-lp-spaces#def-lp-space",
    "mds/measures-lp-spaces#def-equal-almost-everywhere"
   ],
   [
@@ -10971,6 +11391,14 @@
   [
    "mds/measures-lp-spaces#thm-holder-inequality",
    "mds/measures-lp-spaces#def-lp-space"
+  ],
+  [
+   "mds/measures-lp-spaces#thm-minkowski-inequality",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "mds/measures-lp-spaces#thm-minkowski-inequality",
+   "mds/linear-algebra-inner-products#def-norm"
   ],
   [
    "mds/measures-lp-spaces#thm-minkowski-inequality",
@@ -11202,6 +11630,14 @@
   ],
   [
    "mds/optimization-constrained#def-minimizer-over-feasible-set",
+   "mcs/functions#def-domain"
+  ],
+  [
+   "mds/optimization-constrained#def-minimizer-over-feasible-set",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "mds/optimization-constrained#def-minimizer-over-feasible-set",
    "mds/optimization-constrained#def-objective-function"
   ],
   [
@@ -11242,6 +11678,10 @@
   ],
   [
    "mds/optimization-constrained#def-sensitivity",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/optimization-constrained#def-sensitivity",
    "mds/optimization-constrained#def-minimization-problem"
   ],
   [
@@ -11251,6 +11691,42 @@
   [
    "mds/optimization-constrained#def-sensitivity",
    "mds/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-cholesky#thm-pd-operations"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/optimization-constrained#thm-qp-equality",
+   "mds/linear-algebra-subspaces#def-linearly-independent"
   ],
   [
    "mds/optimization-convexity#cor-convex-iff-hessian",
@@ -11290,11 +11766,23 @@
   ],
   [
    "mds/optimization-convexity#cor-convex-stationary",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "mds/optimization-convexity#cor-convex-stationary",
    "mds/optimization-convexity#thm-convex-first-order"
   ],
   [
    "mds/optimization-convexity#cor-log-below-tangent",
+   "mds/algebra-exponentials#thm-exp-log-inverse"
+  ],
+  [
+   "mds/optimization-convexity#cor-log-below-tangent",
    "mds/optimization-convexity#thm-exp-above-tangent"
+  ],
+  [
+   "mds/optimization-convexity#def-concave",
+   "mds/algebra-convexity#def-convex-function"
   ],
   [
    "mds/optimization-convexity#def-convex-at",
@@ -11466,6 +11954,18 @@
   ],
   [
    "mds/optimization-convexity#thm-convex-first-order",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-first-order",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-first-order",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-first-order",
    "mds/optimization-convexity#def-strictly-convex"
   ],
   [
@@ -11483,6 +11983,18 @@
   [
    "mds/optimization-convexity#thm-convex-first-order",
    "mds/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-hessian",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-hessian",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-hessian",
+   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/optimization-convexity#thm-convex-hessian",
@@ -11525,6 +12037,14 @@
    "mds/optimization-convexity#def-convex-set"
   ],
   [
+   "mds/optimization-convexity#thm-convex-max",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "mds/optimization-convexity#thm-epigraph",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
    "mds/optimization-convexity#thm-epigraph",
    "mds/optimization-convexity#def-convex-set"
   ],
@@ -11539,6 +12059,26 @@
   [
    "mds/optimization-convexity#thm-exp-above-tangent",
    "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "mds/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "mds/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "mds/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "mds/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-polynomials#def-linear-function"
   ],
   [
    "mds/optimization-convexity#thm-exp-above-tangent",
@@ -11603,6 +12143,14 @@
   [
    "mds/optimization-critical-points#def-critical-point",
    "mcs/sets#def-open-interval"
+  ],
+  [
+   "mds/optimization-critical-points#def-critical-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/optimization-critical-points#def-flat-point",
+   "mds/calculus-derivatives#def-differentiable"
   ],
   [
    "mds/optimization-critical-points#def-inflection-point",
@@ -11726,6 +12274,10 @@
   ],
   [
    "mds/optimization-gradient-descent#cor-double-well-basin-bound",
+   "mds/algebra-polynomials#def-diverges-to-infinity"
+  ],
+  [
+   "mds/optimization-gradient-descent#cor-double-well-basin-bound",
    "mds/optimization-gradient-descent#def-basin-of-attraction"
   ],
   [
@@ -11794,6 +12346,10 @@
   ],
   [
    "mds/optimization-gradient-descent#def-gradient-flow",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/optimization-gradient-descent#def-gradient-flow",
    "mds/vector-calculus-gradients#def-partial-derivative"
   ],
   [
@@ -11858,6 +12414,18 @@
   ],
   [
    "mds/optimization-gradient-descent#thm-best-constant-step",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-best-constant-step",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-best-constant-step",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-best-constant-step",
    "mds/linear-algebra-definite-matrices#def-condition-number"
   ],
   [
@@ -11891,6 +12459,34 @@
   [
    "mds/optimization-gradient-descent#thm-gd-quadratic-error",
    "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/linear-algebra-special-matrices#def-matrix-power"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/linear-algebra-special-matrices#thm-orthogonal-norm"
   ],
   [
    "mds/optimization-gradient-descent#thm-gd-quadratic-error",
@@ -11947,6 +12543,10 @@
   [
    "mds/optimization-newton#def-vector-sequence-limit",
    "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/optimization-newton#def-vector-sequence-limit",
+   "mds/algebra-polynomials#def-convergent-sequence"
   ],
   [
    "mds/optimization-newton#lem-gradient-linear-approximation",
@@ -12010,11 +12610,35 @@
   ],
   [
    "mds/optimization-newton#thm-newton-model",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-model",
+   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-model",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-model",
    "mds/optimization-newton#def-quadratic-model"
   ],
   [
    "mds/optimization-newton#thm-newton-quadratic",
+   "mds/algebra-polynomials#def-linear-function"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-quadratic",
    "mds/algebra-sums#def-term"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-quadratic",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-quadratic",
+   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
   ],
   [
    "mds/optimization-newton#thm-newton-quadratic",
@@ -12050,6 +12674,10 @@
   ],
   [
    "mds/optimization-optimality#def-saddle-point",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "mds/optimization-optimality#def-saddle-point",
    "mds/optimization-optimality#def-local-maximizer"
   ],
   [
@@ -12061,8 +12689,68 @@
    "mds/vector-calculus-hessian#def-ball"
   ],
   [
+   "mds/optimization-optimality#lem-qf-eigen-bound",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-eigen-bound",
+   "mds/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-eigen-bound",
+   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-eigen-bound",
+   "mds/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-eigen-bound",
+   "mds/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-eigen-bound",
+   "mds/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-entry-bound",
+   "mds/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-entry-bound",
+   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "mds/optimization-optimality#lem-qf-entry-bound",
+   "mds/linear-algebra-vectors#def-dot-product"
+  ],
+  [
    "mds/optimization-optimality#thm-fermat",
    "mcs/sets#def-open-interval"
+  ],
+  [
+   "mds/optimization-optimality#thm-fermat",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "mds/optimization-optimality#thm-fermat",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/optimization-optimality#thm-fermat",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/optimization-optimality#thm-fermat",
+   "mds/calculus-derivatives#def-one-sided-limit"
+  ],
+  [
+   "mds/optimization-optimality#thm-fermat",
+   "mds/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "mds/optimization-optimality#thm-first-order-condition",
+   "mds/algebra-basics#def-local-minimizer"
   ],
   [
    "mds/optimization-optimality#thm-first-order-condition",
@@ -12075,6 +12763,18 @@
   [
    "mds/optimization-optimality#thm-first-order-condition",
    "mds/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "mds/optimization-optimality#thm-second-order-condition",
+   "mds/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/optimization-optimality#thm-second-order-condition",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-optimality#thm-second-order-condition",
+   "mds/linear-algebra-definite-matrices#thm-definite-eigenvalues"
   ],
   [
    "mds/optimization-optimality#thm-second-order-condition",
@@ -12105,6 +12805,30 @@
    "mds/vector-calculus-hessian#def-continuous-several"
   ],
   [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "mds/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
    "mds/optimization-optimality#thm-taylor-mv",
    "mcs/functions#def-argument"
   ],
@@ -12119,6 +12843,10 @@
   [
    "mds/optimization-optimality#thm-taylor-mv",
    "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-mv",
+   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "mds/optimization-optimality#thm-taylor-mv",
@@ -12142,7 +12870,15 @@
   ],
   [
    "mds/optimization-quasi-newton#def-bfgs-update",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-quasi-newton#def-bfgs-update",
    "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/optimization-quasi-newton#def-bfgs-update",
+   "mds/vector-calculus-hessian#def-hessian"
   ],
   [
    "mds/optimization-quasi-newton#def-lbfgs",
@@ -12158,7 +12894,15 @@
   ],
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
+   "mds/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-quasi-newton#def-quasi-newton-method",
    "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/optimization-quasi-newton#def-quasi-newton-method",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
@@ -12167,6 +12911,10 @@
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
    "mds/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "mds/optimization-quasi-newton#def-secant-condition",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/optimization-quasi-newton#def-secant-condition",
@@ -12183,6 +12931,10 @@
   [
    "mds/vector-calculus-derivative-rules#cor-chain-qf",
    "mds/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "mds/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
+   "mds/linear-algebra-vectors#def-dot-product"
   ],
   [
    "mds/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
@@ -12221,6 +12973,10 @@
    "mds/vector-calculus-derivative-rules#def-squared-error"
   ],
   [
+   "mds/vector-calculus-derivative-rules#def-row-vector-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
    "mds/vector-calculus-derivative-rules#def-squared-error",
    "mds/vector-calculus-derivative-rules#def-residual"
   ],
@@ -12234,11 +12990,19 @@
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
+   "mds/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "mds/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
    "mds/vector-calculus-derivative-rules#thm-deriv-matrix-vector"
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-deriv-matrix-vector",
    "mds/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "mds/vector-calculus-derivative-rules#thm-quadratic-form",
+   "mds/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
@@ -12279,6 +13043,14 @@
   [
    "mds/vector-calculus-gradients#def-linear-approximation-vector",
    "mds/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "mds/vector-calculus-gradients#def-partial-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/vector-calculus-gradients#def-partial-derivative",
+   "mds/calculus-derivatives#def-limit"
   ],
   [
    "mds/vector-calculus-gradients#def-vector-derivative",
@@ -12386,6 +13158,14 @@
   ],
   [
    "mds/vector-calculus-hessian#thm-continuous-several",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/vector-calculus-hessian#thm-continuous-several",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "mds/vector-calculus-hessian#thm-continuous-several",
    "mds/vector-calculus-hessian#def-continuous-several"
   ],
   [
@@ -12395,6 +13175,10 @@
   [
    "mds/vector-calculus-hessian#thm-hessian-quadratic",
    "mds/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "mds/vector-calculus-hessian#thm-hessian-symmetric",
+   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/vector-calculus-hessian#thm-hessian-symmetric",

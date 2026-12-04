@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 > **NOTE:**
 >
@@ -384,7 +384,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Matrix addition is commutative)** For $m \times n$ matrices $\mathbf{A}$ and $\mathbf{B}$, matrix addition is [commutative](algebra-sums.llms.md#def-commutative):
+> **Theorem 3 (Matrix addition is commutative)** For $m \times n$ matrices $\mathbf{A}$ and $\mathbf{B}$, [matrix addition](#def-matrix-addition) is [commutative](algebra-sums.llms.md#def-commutative):
 >
 > $$\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}$$
 
@@ -418,7 +418,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Matrix addition is associative)** For $m \times n$ matrices $\mathbf{A}$, $\mathbf{B}$, and $\mathbf{C}$, matrix addition is [associative](algebra-sums.llms.md#def-associative):
+> **Theorem 4 (Matrix addition is associative)** For $m \times n$ matrices $\mathbf{A}$, $\mathbf{B}$, and $\mathbf{C}$, [matrix addition](#def-matrix-addition) is [associative](algebra-sums.llms.md#def-associative):
 >
 > $$(\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})$$
 

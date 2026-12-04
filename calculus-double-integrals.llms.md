@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Double Integrals
 
@@ -130,7 +130,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-1-1.png)](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 1: Triangular integration region D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}, bounded below by y = 0, above-left by y = x, and on the right by x = 1.")
+> > [![](calculus-double-integrals_files/figure-html/unnamed-chunk-1-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Triangular integration region D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}, bounded below by y = 0, above-left by y = x, and on the right by x = 1.")
 > >
 > > Figure 1: Triangular integration region $D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}$, bounded below by $y = 0$, above-left by $y = x$, and on the right by $x = 1$.
 >
@@ -421,7 +421,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-6-1.png)](calculus-double-integrals_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 4: Integration region R = [0, 1]^2, the unit square.")
+> > [![](calculus-double-integrals_files/figure-html/unnamed-chunk-6-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-6-1.png "Figure 4: Integration region R = [0, 1]^2, the unit square.")
 > >
 > > Figure 4: Integration region $R = [0, 1]^2$, the unit square.
 >
@@ -704,7 +704,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 
 > **NOTE:**
 >
-> **Theorem 4 (Tonelli’s theorem (measure-theoretic form))** Let $(\Omega_1, \mathcal F_1, \mu_1)$ and $(\Omega_2, \mathcal F_2, \mu_2)$ be [measure spaces](measures-measure-spaces.llms.md#def-measure-space) with $\sigma$-finite measures, and let $f : \Omega_1 \times \Omega_2 \to \mathbb{R}$ be [measurable](measures-integrals.llms.md#def-measurable-function) with respect to the [product](measures-product.llms.md#def-product-sigma-algebra) $\sigma$-algebra $\mathcal F_1 \otimes \mathcal F_2$. If $f \ge 0$ [almost everywhere](measures-measure-spaces.llms.md#def-almost-everywhere) with respect to the [product measure](measures-product.llms.md#def-product-measure) $\mu_1 \otimes \mu_2$, then both iterated [integrals](measures-integrals.llms.md#def-integral) exist (possibly equal to $+\infty$), agree with the double integral, and equal each other:
+> **Theorem 4 (Tonelli’s theorem (measure-theoretic form))** Let $(\Omega_1, \mathcal F_1, \mu_1)$ and $(\Omega_2, \mathcal F_2, \mu_2)$ be [measure spaces](measures-measure-spaces.llms.md#def-measure-space) with $\sigma$-finite [measures](measures-measure-spaces.llms.md#def-measure), and let $f : \Omega_1 \times \Omega_2 \to \mathbb{R}$ be [measurable](measures-integrals.llms.md#def-measurable-function) with respect to the [product](measures-product.llms.md#def-product-sigma-algebra) $\sigma$-algebra $\mathcal F_1 \otimes \mathcal F_2$. If $f$ is nonnegative ($f \ge 0$) [almost everywhere](measures-measure-spaces.llms.md#def-almost-everywhere) with respect to the [product measure](measures-product.llms.md#def-product-measure) $\mu_1 \otimes \mu_2$, then both [iterated integrals](calculus-double-integrals.llms.md#def-iterated-integral) exist (possibly equal to $+\infty$), agree with the double integral, and equal each other:
 >
 > $$\begin{aligned}
 > \int_{\Omega_1 \times \Omega_2} f\,d(\mu_1 \otimes \mu_2)
@@ -716,13 +716,14 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 
 > **NOTE:**
 >
-> **Theorem 5 (Fubini’s theorem (measure-theoretic form))** Let $(\Omega_1, \mathcal F_1, \mu_1)$ and $(\Omega_2, \mathcal F_2, \mu_2)$ be [measure spaces](measures-measure-spaces.llms.md#def-measure-space) with $\sigma$-finite measures, and let $f : \Omega_1 \times \Omega_2 \to \mathbb{R}$ be [measurable](measures-integrals.llms.md#def-measurable-function) with respect to the [product](measures-product.llms.md#def-product-sigma-algebra) $\sigma$-algebra $\mathcal F_1 \otimes \mathcal F_2$. If $\int_{\Omega_1 \times \Omega_2} \mathopen{}\left|f\right|\mathclose{}\,d(\mu_1 \otimes \mu_2) < \infty$, that is, $f$ is [absolutely integrable](measures-integrals.llms.md#def-absolutely-integrable), then both iterated [integrals](measures-integrals.llms.md#def-integral) exist, agree with the double integral, and equal each other:
+> **Theorem 5 (Fubini’s theorem (measure-theoretic form))** Let $(\Omega_1, \mathcal F_1, \mu_1)$ and $(\Omega_2, \mathcal F_2, \mu_2)$ be [measure spaces](measures-measure-spaces.llms.md#def-measure-space) with $\sigma$-finite [measures](measures-measure-spaces.llms.md#def-measure), and let $f : \Omega_1 \times \Omega_2 \to \mathbb{R}$ be [measurable](measures-integrals.llms.md#def-measurable-function) with respect to the [product](measures-product.llms.md#def-product-sigma-algebra) $\sigma$-algebra $\mathcal F_1 \otimes \mathcal F_2$. If $f$ is [absolutely integrable](measures-integrals.llms.md#def-absolutely-integrable), meaning the [integral](measures-integrals.llms.md#def-integral) of $\mathopen{}\left|f\right|\mathclose{}$ is finite ($\int_{\Omega_1 \times \Omega_2} \mathopen{}\left|f\right|\mathclose{}\,d(\mu_1 \otimes \mu_2) < \infty$), then both [iterated integrals](calculus-double-integrals.llms.md#def-iterated-integral) exist, agree with the double integral, and equal each other:
 >
 > $$\begin{aligned}
 > \int_{\Omega_1 \times \Omega_2} f\,d(\mu_1 \otimes \mu_2)
 > &= \int_{\Omega_1} \mathopen{}\left(\int_{\Omega_2} f(\omega_1, \omega_2)\,d\mu_2(\omega_2)\right)\mathclose{}\,d\mu_1(\omega_1)\\
 > &= \int_{\Omega_2} \mathopen{}\left(\int_{\Omega_1} f(\omega_1, \omega_2)\,d\mu_1(\omega_1)\right)\mathclose{}\,d\mu_2(\omega_2).
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
 > [\[7\]](#ref-billingsley1995probability), Theorem 18.3, [\[8\]](#ref-gut2013), Theorem 9.1, p. 65, [\[5\]](#ref-wp:fubini), [\[9\]](#ref-fubini1907)
 
@@ -730,11 +731,13 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 >
 > *Remark 1* (Fubini–Tonelli for probability measures). Applied courses rarely need the measure-theoretic generalization itself, but it is what justifies the [joint-distribution form](https://morrison-lab.github.io/pds/expectation.html#cor-fubini-joint) corollary in *Probability for Data Science*. A [probability measure](measures-measure-spaces.llms.md#def-probability-measure) $P$ on $\Omega$ has $P(\Omega) = 1 < \infty$, so it is [finite](measures-measure-spaces.llms.md#def-finite-measure), and hence $\sigma$-finite ([finite and](measures-measure-spaces.llms.md#exm-sigma-finite) $\sigma$-finite measures); for probability measures, the $\sigma$-finiteness condition is automatic.
 >
-> The integrability conditions (nonnegativity or [absolute integrability](measures-integrals.llms.md#def-absolutely-integrable)) still need to be verified in each application. For example, [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) (ordinary length) on $[0, 1]$ is a probability measure, so the $\sigma$-finiteness condition holds for both factors $[0, 1]$, yet the two iterated integrals in [Example 4](#exm-fubini-fail) are $\pi/4$ and $-\pi/4$. So $\sigma$-finiteness alone does not make the iterated integrals agree.
+> The integrability conditions ([nonnegativity](measures-integrals.llms.md#def-integral-nonneg) or [absolute integrability](measures-integrals.llms.md#def-absolutely-integrable)) still need to be verified in each application. For example, [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) (ordinary length) on $[0, 1]$ is a probability measure, so the $\sigma$-finiteness condition holds for both factors $[0, 1]$, yet the two iterated integrals in [Example 4](#exm-fubini-fail) are $\pi/4$ and $-\pi/4$. So $\sigma$-finiteness alone does not make the iterated integrals agree.
 
 > **NOTE:**
 >
-> **Example 6 (Positive application of [Theorem 4](#thm-tonelli-measure))** Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) $\operatorname{Exponential}(1)$ [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $f(x, y) = e^{-(x+y)}$ for $x, y \ge 0$.
+> **Example 6 (Positive application of [Theorem 4](#thm-tonelli-measure))**  
+>
+> Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) $\operatorname{Exponential}(1)$ [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $f(x, y) = e^{-(x+y)}$ for $x, y \ge 0$.
 >
 > The probability $P(X \le 1,\, Y \le 1)$ is the integral of $f$ over $[0, 1]^2$ with respect to Lebesgue measure (ordinary length) in each coordinate. Lebesgue measure on $[0, \infty)$ is $\sigma$-finite, because $[0, \infty)$ is the union of the intervals $[0, n]$, $n \in \mathbb{N}$, each of finite length $n$; so the $\sigma$-finiteness condition of [Theorem 4](#thm-tonelli-measure) holds. Since $f(x,y) = e^{-(x+y)} \ge 0$, the nonnegativity condition is also satisfied.
 >
@@ -757,7 +760,8 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > && \text{(antiderivative of } e^{-x} \text{)}
 > \\&= (1 - e^{-1})^2
 > && \text{(evaluate at the limits)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
 > Integrating $x$ first, then $y$:
 >
@@ -778,7 +782,8 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > && \text{(antiderivative of } e^{-y} \text{)}
 > \\&= (1 - e^{-1})^2
 > && \text{(evaluate at the limits)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
 > Both iterated integrals equal $(1 - e^{-1})^2 \approx 0.400$, as [Theorem 4](#thm-tonelli-measure) guarantees.
 

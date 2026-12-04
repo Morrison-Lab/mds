@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-03 22:58:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 14:16:55 (PST)</p>
 </section><section class="slide level2"><div id="def-measurable-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Measurable function)</strong></span> Let <span class="math inline">\((S, \mathcal{S})\)</span> be a <a href="./measures-measure-spaces.html#def-measurable-space">measurable space</a>. A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f : S \to \mathbb{R}\)</span> is <strong>measurable</strong> (with respect to <span class="math inline">\(\mathcal{S}\)</span>) <span class="citation" data-cites="wikipedia_measurable_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if, for every real number <span class="math inline">\(c\)</span>, the set of elements where <span class="math inline">\(f\)</span> is at most <span class="math inline">\(c\)</span> is measurable:</p>
 <p><span class="math display">\[{\mathopen{}\left\{s \in S : f(s) \le c\right\}\mathclose{}} \in \mathcal{S}\]</span></p>
@@ -374,9 +374,10 @@
 <p>With the <span class="math inline">\(\sigma\)</span>-algebra of all subsets of <span class="math inline">\(D\)</span> instead, every set <span class="math inline">\({\mathopen{}\left\{x \in D : g(x) \le c\right\}\mathclose{}}\)</span> is a subset of <span class="math inline">\(D\)</span>, so every function <span class="math inline">\(D \to \mathbb{R}\)</span>, including <span class="math inline">\(g\)</span>, is measurable.</p>
 </div>
 </section><section class="slide level2"><div id="def-integral-nonneg" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 2 (Integral of a non-negative function)</strong></span> &nbsp;</p>
 <!-- def-equiv-ok: the alternative notation restates the defined integral -->
-<h5 id="integral-of-a-non-negative-function">Integral of a non-negative function</h5>
+<!-- check-definition-expectation: allow -->
+<!-- The sums weight values of f by a measure, which need not be a probability, so no expectation fits. -->
 <p>Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>, and let <span class="math inline">\(f : S \to [0, \infty)\)</span> be <a href="#/def-measurable-function">measurable</a>. The <strong>integral</strong> of <span class="math inline">\(f\)</span> with respect to <span class="math inline">\(\mu\)</span> is <span class="citation" data-cites="wikipedia_lebesgue_integration"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span></p>
 <p><span class="math display">\[
 \int_S f \, d\mu\stackrel{\text{def}}{=}
@@ -526,7 +527,7 @@ Figure&nbsp;1: Let <span class="math inline">\(D\)</span> be the die rolls of <a
 </figure>
 </div>
 </section><section class="slide level2"><div id="def-absolutely-integrable" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Absolutely integrable function, integrable function)</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. A <a href="#/def-measurable-function">measurable</a> function <span class="math inline">\(f : S \to \mathbb{R}\)</span> is <strong>absolutely integrable</strong> with respect to <span class="math inline">\(\mu\)</span> (often just called <strong>integrable</strong>) if the integral of its <a href="./algebra-basics.html#def-absolute-value">absolute value</a> is finite:</p>
+<p><span class="theorem-title"><strong>Definition 4 (Absolutely integrable function, integrable function)</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. A <a href="#/def-measurable-function">measurable</a> function <span class="math inline">\(f : S \to \mathbb{R}\)</span> is <strong>absolutely integrable</strong> with respect to <span class="math inline">\(\mu\)</span> (often just called <strong>integrable</strong>) if the <a href="./measures-integrals.html#def-integral">integral</a> of its <a href="./algebra-basics.html#def-absolute-value">absolute value</a> is finite: <!-- check-term-links: allow: finite here means a real number, not the finite-set sense --></p>
 <p><span class="math display">\[\int_S \mathopen{}\left|f\right|\mathclose{} \, d\mu&lt; \infty\]</span></p>
 <p>The property itself is called absolute integrability.</p>
 </div>

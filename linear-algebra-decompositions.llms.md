@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Matrix Decompositions
 
@@ -93,7 +93,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Real and complex eigenvalues). These notes take $\lambda$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to be real. Banerjee and Roy [\[1, Ch. 11\]](#ref-banerjee2014linear), Definition 11.1, pp. 312-313 also allows [complex](algebra-complex.llms.md#def-complex-number) eigenvalues and eigenvectors, because some real matrices, such as a rotation by $90$ degrees, have no real eigenvalues [\[1, Ch. 11\]](#ref-banerjee2014linear), Example 11.2, p. 312.
+> *Remark 2* (Real and complex eigenvalues). These notes take $\lambda$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to be real. Banerjee and Roy [\[1, Ch. 11\]](#ref-banerjee2014linear), Definition 11.1, pp. 312-313 also allows [complex](algebra-complex.llms.md#def-complex-number) [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector), because some real matrices, such as a rotation by $90$ degrees, have no real eigenvalues [\[1, Ch. 11\]](#ref-banerjee2014linear), Example 11.2, p. 312.
 >
 > For example, $\mathbf{R} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ rotates each vector in the plane counterclockwise by $90$ degrees: $\mathbf{R}\,(v_1, v_2) = (-v_2, v_1)$. Suppose $\mathbf{R}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ for a real number $\lambda$. Matching entries gives $-v_2 = \lambda v_1$ and $v_1 = \lambda v_2$. Substituting the second equation into the first gives $-v_2 = \lambda^2 v_2$, so $(1 + \lambda^2)\, v_2 = 0$. Since $1 + \lambda^2 > 0$, $v_2 = 0$, and then
 >

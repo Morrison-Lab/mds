@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Critical points and optimization
 
@@ -172,7 +172,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 7*. The prediction $3.98$ ([Solution 5](#sol-flat-point-predict)) and the exact [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $3.9801$ ([Solution 6](#sol-flat-point-exact)) differ by $0.0001$, which is $\varepsilon^2$. For this $f$, the difference between $f(w + \varepsilon)$ and its [linear approximation](calculus-derivatives.llms.md#def-linear-approximation) is, at any $w$, exactly
+> *Solution 7*. The prediction $3.98$ ([Solution 5](#sol-flat-point-predict)) and the exact [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $3.9801$ ([Solution 6](#sol-flat-point-exact)) differ by $0.0001$, which is $\varepsilon^2$. For this $f$, the difference between $f(w + \varepsilon)$ and [its linear approximation](calculus-derivatives.llms.md#def-linear-approximation) is, at any $w$, exactly
 >
 > $$f(w + \varepsilon) - [f(w) + f'(w)\,\varepsilon] = \varepsilon^2,$$
 >
@@ -336,6 +336,105 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > Figure 3: The [cubic](algebra-polynomials.llms.md#def-cubic-polynomial) $f(w) = w^3 - 3w$ of [Example 3](#exm-flat-point-critical). Its [flat points](#def-flat-point), where $f'(w) = 3w^2 - 3 = 0$, are $w = -1$ and $w = 1$ (circles): a local peak and a local trough.
 
+[Figure 4](#fig-gradient-surface) shows what the sign of a [derivative](calculus-derivatives.llms.md#def-derivative) says about a cost of one variable:
+
+> **NOTE:**
+>
+> Code: draw a cost curve and its tangent at three points
+>
+> ``` downlit
+> # The cost has derivative (x - 1)(x - 2.3)(x - 4): a local minimum at 1,
+> # a local maximum at 2.3 and a lower minimum at 4.
+> cost <- function(x) { # nolint: function_location_linter
+>   x^4 / 4 - 7.3 * x^3 / 3 + 7.75 * x^2 - 9.2 * x
+> }
+> slope <- function(x) { # nolint: function_location_linter
+>   (x - 1) * (x - 2.3) * (x - 4)
+> }
+> x_grid <- seq(-0.1, 4.7, length.out = 401)
+> cost_grid <- cost(x_grid)
+> # Leave room below the curve for the label under the local minimum.
+> cost_range <- range(cost_grid)
+> y_limits <- cost_range + c(-1.2, 0)
+> # Tangent points: on the fall, at the local minimum, and on the rise.
+> tangent_x <- c(0.35, 1, 1.6)
+> tangent_y <- cost(tangent_x)
+> tangent_slope <- slope(tangent_x)
+> half_width <- 0.2
+> labels <- expression(
+>   frac(dc, dx) < 0,
+>   frac(dc, dx) == 0,
+>   frac(dc, dx) > 0
+> )
+> point_colors <- c("red", "black", "red")
+> x_title <- "x"
+> y_title <- "c(x)"
+> label_x <- c(0.45, 0.9, 1.3)
+> label_y <- tangent_y + c(0.2, -0.9, 0.7)
+> plot(
+>   x_grid, cost_grid,
+>   type = "l", lwd = 3, xaxt = "n", yaxt = "n", ylim = y_limits,
+>   xlab = x_title, ylab = y_title
+> )
+> segments(
+>   tangent_x - half_width, tangent_y - half_width * tangent_slope,
+>   tangent_x + half_width, tangent_y + half_width * tangent_slope,
+>   col = "red", lwd = 2
+> )
+> points(tangent_x, tangent_y, pch = 19, col = point_colors)
+> text(label_x, label_y, labels, col = "red", pos = 4)
+> ```
+>
+> Code: draw a cost curve and its tangent at three points
+>
+> ``` python
+> import matplotlib.pyplot as plt
+> import numpy as np
+>
+>
+> def cost(x):
+>     """A cost whose derivative is (x - 1)(x - 2.3)(x - 4)."""
+>     return x**4 / 4 - 7.3 * x**3 / 3 + 7.75 * x**2 - 9.2 * x
+>
+>
+> def slope(x):
+>     """The derivative of the cost: zero at 1, 2.3 and 4."""
+>     return (x - 1) * (x - 2.3) * (x - 4)
+>
+>
+> x_grid = np.linspace(-0.1, 4.7, 401)
+> # Tangent points: on the fall, at the local minimum, and on the rise.
+> tangent_x = np.array([0.35, 1.0, 1.6])
+> tangent_y = cost(tangent_x)
+> half_width = 0.2
+> labels = [r"$\frac{dc}{dx} < 0$", r"$\frac{dc}{dx} = 0$", r"$\frac{dc}{dx} > 0$"]
+> offsets = [0.2, -0.9, 0.7]
+> fig, ax = plt.subplots(figsize=(6, 4));
+> ax.plot(x_grid, cost(x_grid), color="black", linewidth=3);
+> for x, y, label, offset in zip(tangent_x, tangent_y, labels, offsets):
+>     ends = np.array([x - half_width, x + half_width])
+>     ax.plot(ends, y + slope(x) * (ends - x), color="red", linewidth=2);
+>     ax.plot(x, y, "o", color="black" if label.endswith("= 0$") else "red");
+>     ax.text(x + 0.15, y + offset, label, color="red", fontsize=13,
+>             verticalalignment="center");
+> # Leave room below the curve for the label under the local minimum.
+> ax.set_ylim(cost(x_grid).min() - 1.2, cost(x_grid).max() + 0.3);
+> ax.set_xticks([]);
+> ax.set_yticks([]);
+> ax.set_xlabel("x");
+> ax.set_ylabel("c(x)");
+> ```
+>
+> ## R
+>
+> [![A black curve falls steeply to a black point at a shallow local minimum, rises over a small bump, and then falls to a deeper minimum on the right before rising again. Red tangent lines touch the curve at three points: on the steep fall, labeled dc/dx \< 0; flat at the black point, labeled dc/dx = 0; and on the rise toward the bump, labeled dc/dx \> 0.](optimization-critical-points_files/figure-html/unnamed-chunk-2-3.png)](optimization-critical-points_files/figure-html/unnamed-chunk-2-3.png "Figure 4: A cost c of one variable x, with a red tangent line at three points. Where the cost falls, its derivative \frac{d c}{d x} is negative; where it rises, the derivative is positive; and at the local minimum (black point) it is zero. The derivative is also zero at the local maximum and at the lower minimum on the right,  so a zero derivative does not by itself mark the smallest cost.")
+>
+> ## Python
+>
+> [![A black curve falls steeply to a black point at a shallow local minimum, rises over a small bump, and then falls to a deeper minimum on the right before rising again. Red tangent lines touch the curve at three points: on the steep fall, labeled dc/dx \< 0; flat at the black point, labeled dc/dx = 0; and on the rise toward the bump, labeled dc/dx \> 0.](optimization-critical-points_files/figure-html/unnamed-chunk-3-1.png)](optimization-critical-points_files/figure-html/unnamed-chunk-3-1.png "Figure 4: A cost c of one variable x, with a red tangent line at three points. Where the cost falls, its derivative \frac{d c}{d x} is negative; where it rises, the derivative is positive; and at the local minimum (black point) it is zero. The derivative is also zero at the local maximum and at the lower minimum on the right,  so a zero derivative does not by itself mark the smallest cost.")
+>
+> Figure 4: A cost $c$ of one variable $x$, with a red [tangent line](calculus-derivatives.llms.md#def-tangent-line) at three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space). Where the cost falls, its [derivative](calculus-derivatives.llms.md#def-derivative) $\frac{d c}{d x}$ is negative; where it rises, the derivative is positive; and at the [local minimum](algebra-basics.llms.md#def-local-minimizer) (black point) it is zero. The derivative is also zero at the [local maximum](optimization-optimality.llms.md#def-local-maximizer) and at the lower [minimum](algebra-basics.llms.md#def-minimum) on the right, so a zero derivative does not by itself mark the smallest cost.
+
 > **NOTE:**
 >
 > **Theorem 2 (Second derivative test)** Let $c$ be a [flat point](#def-flat-point) of $f$, where the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $f''(c)$ is defined.
@@ -379,7 +478,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > h''(x) &= 6x, & h''(0) &= 0.
 > \end{aligned}$$
 >
-> Because the second derivative is $0$ in all three cases, [Theorem 2](#thm-second-derivative-test) does not decide any of them. Yet the three behave differently near $0$ ([Figure 4](#fig-second-derivative-test-zero)):
+> Because the second derivative is $0$ in all three cases, [Theorem 2](#thm-second-derivative-test) does not decide any of them. Yet the three behave differently near $0$ ([Figure 5](#fig-second-derivative-test-zero)):
 >
 > - $f(x) = x^4 > 0 = f(0)$ for every $x \ne 0$, so $0$ is a [local minimizer](algebra-basics.llms.md#def-local-minimizer).
 > - $g(x) = -x^4 < 0 = g(0)$ for every $x \ne 0$, so $0$ is a [local maximizer](optimization-optimality.llms.md#def-local-maximizer).
@@ -431,13 +530,13 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >
 > > ## R
 > >
-> > [![Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning.](optimization-critical-points_files/figure-html/second-derivative-test-zero-r-3.png)](optimization-critical-points_files/figure-html/second-derivative-test-zero-r-3.png "Figure 4: This figure shows the functions x^4, -x^4 and x^3 of Example 5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither.")
+> > [![Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning.](optimization-critical-points_files/figure-html/second-derivative-test-zero-r-3.png)](optimization-critical-points_files/figure-html/second-derivative-test-zero-r-3.png "Figure 5: This figure shows the functions x^4, -x^4 and x^3 of Example 5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither.")
 > >
 > > ## Python
 > >
-> > [![Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning.](optimization-critical-points_files/figure-html/second-derivative-test-zero-python-1.png)](optimization-critical-points_files/figure-html/second-derivative-test-zero-python-1.png "Figure 4: This figure shows the functions x^4, -x^4 and x^3 of Example 5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither.")
+> > [![Three side-by-side plots of a function on x from -1 to 1, each with a vermilion circle at the origin. The first, x to the fourth, is a blue U-shaped curve with its lowest point at the origin. The second, minus x to the fourth, is an upside-down U with its highest point at the origin. The third, x cubed, rises steadily from lower left to upper right, flattening at the origin without turning.](optimization-critical-points_files/figure-html/second-derivative-test-zero-python-1.png)](optimization-critical-points_files/figure-html/second-derivative-test-zero-python-1.png "Figure 5: This figure shows the functions x^4, -x^4 and x^3 of Example 5. All three have a flat point at x = 0 (circles) where the second derivative is 0: a local minimizer, a local maximizer, and neither.")
 > >
-> > Figure 4: This figure shows the [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) $x^4$, $-x^4$ and $x^3$ of [Example 5](#exm-second-derivative-test-zero). All three have a [flat point](#def-flat-point) at $x = 0$ (circles) where the [second derivative](calculus-derivatives.llms.md#def-second-derivative) is $0$: a [local minimizer](algebra-basics.llms.md#def-local-minimizer), a [local maximizer](optimization-optimality.llms.md#def-local-maximizer), and neither.
+> > Figure 5: This figure shows the [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) $x^4$, $-x^4$ and $x^3$ of [Example 5](#exm-second-derivative-test-zero). All three have a [flat point](#def-flat-point) at $x = 0$ (circles) where the [second derivative](calculus-derivatives.llms.md#def-second-derivative) is $0$: a [local minimizer](algebra-basics.llms.md#def-local-minimizer), a [local maximizer](optimization-optimality.llms.md#def-local-maximizer), and neither.
 
 > **NOTE:**
 >
@@ -451,7 +550,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > **Example 6 (An inflection point of** $x^3$) For $f(x) = x^3$, the [second derivative](calculus-derivatives.llms.md#def-second-derivative) is $f''(x) = 6x$, which is negative for $x < 0$ and positive for $x > 0$. So $0$ is an [inflection point](#def-inflection-point) of $f$.
 >
-> [Figure 5](#fig-inflection-point) shows $f$ and $f''$.
+> [Figure 6](#fig-inflection-point) shows $f$ and $f''$.
 >
 > > **NOTE:**
 > >
@@ -502,13 +601,13 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >
 > > ## R
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right.](optimization-critical-points_files/figure-html/inflection-point-r-3.png)](optimization-critical-points_files/figure-html/inflection-point-r-3.png "Figure 5: The second derivative 6x of f(x) = x^3 in Example 6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right.](optimization-critical-points_files/figure-html/inflection-point-r-3.png)](optimization-critical-points_files/figure-html/inflection-point-r-3.png "Figure 6: The second derivative 6x of f(x) = x^3 in Example 6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0.")
 > >
 > > ## Python
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right.](optimization-critical-points_files/figure-html/inflection-point-python-1.png)](optimization-critical-points_files/figure-html/inflection-point-python-1.png "Figure 5: The second derivative 6x of f(x) = x^3 in Example 6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, f of x equals x cubed, is a blue curve that bends downward for negative x and upward for positive x. The second, the second derivative 6 x, is a blue straight line that crosses zero at the origin, negative to its left and positive to its right.](optimization-critical-points_files/figure-html/inflection-point-python-1.png)](optimization-critical-points_files/figure-html/inflection-point-python-1.png "Figure 6: The second derivative 6x of f(x) = x^3 in Example 6 changes sign at 0, from negative to positive. So the curve f changes from bending downward to bending upward at the inflection point 0.")
 > >
-> > Figure 5: The [second derivative](calculus-derivatives.llms.md#def-second-derivative) $6x$ of $f(x) = x^3$ in [Example 6](#exm-inflection-point) changes sign at $0$, from negative to positive. So the curve $f$ changes from bending downward to bending upward at the [inflection point](#def-inflection-point) $0$.
+> > Figure 6: The [second derivative](calculus-derivatives.llms.md#def-second-derivative) $6x$ of $f(x) = x^3$ in [Example 6](#exm-inflection-point) changes sign at $0$, from negative to positive. So the curve $f$ changes from bending downward to bending upward at the [inflection point](#def-inflection-point) $0$.
 
 > **NOTE:**
 >
@@ -546,7 +645,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > - $f(x) = x^4$ has the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $0$ at its [flat point](#def-flat-point) $0$, so the [second derivative test](#thm-second-derivative-test) does not decide it ([Example 5](#exm-second-derivative-test-zero)). Its [derivative](calculus-derivatives.llms.md#def-derivative) $f'(x) = 4x^3$ is negative for $x < 0$ and positive for $x > 0$, so the [first derivative test](#thm-first-derivative-test) says that $f$ is smallest at $0$ on every [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) around $0$.
 > - $g(w) = \mathopen{}\left|w\right|\mathclose{}$ is not [differentiable at](calculus-derivatives.llms.md#def-differentiable) $0$, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) without a derivative: $g'(w) = -1$ for $w < 0$ and $g'(w) = 1$ for $w > 0$, so $g$ is smallest at $0$.
 >
-> [Figure 4](#fig-second-derivative-test-zero) draws $x^4$, and [Figure 2](#fig-critical-point) draws $\mathopen{}\left|w\right|\mathclose{}$.
+> [Figure 5](#fig-second-derivative-test-zero) draws $x^4$, and [Figure 2](#fig-critical-point) draws $\mathopen{}\left|w\right|\mathclose{}$.
 
 > **NOTE:**
 >
@@ -576,7 +675,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > \end{aligned}
 > \tag{5}$$
 >
-> The [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is negative, so by [Theorem 4](#thm-one-sided-derivative-necessary), $0$ is not a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $f$. Directly: $f(h) = h \mathopen{}\left(h - 1\right)\mathclose{} < 0 = f(0)$ for every $h$ in $(0, 1)$. The left panel of [Figure 6](#fig-one-sided-derivative-test), after the next example, draws $f$.
+> The [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is negative, so by [Theorem 4](#thm-one-sided-derivative-necessary), $0$ is not a [local minimizer](algebra-basics.llms.md#def-local-minimizer) of $f$. Directly: $f(h) = h \mathopen{}\left(h - 1\right)\mathclose{} < 0 = f(0)$ for every $h$ in $(0, 1)$. The left panel of [Figure 7](#fig-one-sided-derivative-test), after the next example, draws $f$.
 
 > **NOTE:**
 >
@@ -603,7 +702,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > \end{aligned}
 > \tag{7}$$
 >
-> The [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, so by [Theorem 5](#thm-one-sided-derivative-strict), $f(w) > f(0)$ for every $w \ne 0$ near $0$. The middle panel of [Figure 6](#fig-one-sided-derivative-test) draws $f$ with a half-line of each [slope](algebra-polynomials.llms.md#def-slope) leaving the corner.
+> The [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, so by [Theorem 5](#thm-one-sided-derivative-strict), $f(w) > f(0)$ for every $w \ne 0$ near $0$. The middle panel of [Figure 7](#fig-one-sided-derivative-test) draws $f$ with a half-line of each [slope](algebra-polynomials.llms.md#def-slope) leaving the corner.
 
 > **NOTE:**
 >
@@ -685,11 +784,11 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > ## R
 >
-> [![Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin.](optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png)](optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png "Figure 6: ")
+> [![Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin.](optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png)](optimization-critical-points_files/figure-html/one-sided-derivative-test-r-3.png "Figure 7: ")
 >
 > ## Python
 >
-> [![Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin.](optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png)](optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png "Figure 6: ")
+> [![Three panels over w from -1 to 1, each a blue curve with a corner at the origin and two dashed vermilion half-lines leaving the corner, one to the left and one to the right, each touching the curve at the corner and bending away from it. Left: absolute value of w minus 2 w plus w squared, which falls steeply into the corner and keeps falling just to its right, along a half-line of slope -1, so the origin is not its lowest point. Middle: absolute value of w minus w over 2 plus w squared, which falls into the corner and rises out of it along a half-line of slope 1/2, so the origin is its lowest point. Right: the maximum of w squared and w squared plus w, a parabola on the left whose half-line is flat, and a steeper curve on the right, with its lowest point at the origin.](optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png)](optimization-critical-points_files/figure-html/one-sided-derivative-test-python-1.png "Figure 7: ")
 >
 > The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-one-sided-derivative-necessary), [Example 9](#exm-one-sided-derivative-strict) and the [convex corner example](optimization-convexity.llms.md#exm-one-sided-derivative-convex) on a later page, each with a corner at $0$. The dashed half-lines leave the corner with the [slopes](algebra-polynomials.llms.md#def-slope) of the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative).
 >
@@ -697,7 +796,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > - **Middle panel:** the left half-line rises to the left, and the right half-line rises to the right, so $0$ is the lowest point near the corner.
 > - **Right panel:** the left half-line is flat, so the strict test does not decide, and convexity shows that $0$ is the lowest point.
 >
-> Figure 6
+> Figure 7
 
 > **NOTE:**
 >
@@ -765,7 +864,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > Each term $\mathopen{}\left|w - k\right|\mathclose{}$ is [continuous](calculus-integration.llms.md#def-continuous), so $f$ is continuous everywhere, and $f$ is [differentiable](calculus-derivatives.llms.md#def-differentiable) except at the three corners. Take any $a < 1$ and $b > 4$. On $(a, 2)$, $f'(w)$ is $-3$ or $-1$ wherever it [exists](calculus-derivatives.llms.md#def-limit), so it is at most $0$, and on $(2, b)$ it is $1$ or $3$, so it is at least $0$. The [first derivative test](#thm-first-derivative-test) then gives $f(2) \le f(w)$ for every $w$ in $[a, b]$. Every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $w$ lies in such an [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), so $f(2) = 3 \le f(w)$ for every real $w$.
 >
-> [Figure 7](#fig-sum-abs) draws $f$: it falls with [slope](algebra-polynomials.llms.md#def-slope) $-3$, then $-1$, rises with slope $1$, then $3$, and is lowest at $2$.
+> [Figure 8](#fig-sum-abs) draws $f$: it falls with [slope](algebra-polynomials.llms.md#def-slope) $-3$, then $-1$, rises with slope $1$, then $3$, and is lowest at $2$.
 >
 > > **NOTE:**
 > >
@@ -804,13 +903,13 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >
 > > ## R
 > >
-> > [![A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply.](optimization-critical-points_files/figure-html/sum-abs-r-3.png)](optimization-critical-points_files/figure-html/sum-abs-r-3.png "Figure 7: The total absolute error f(w) of Exercise 8,  with its minimum f(2) = 3 marked.")
+> > [![A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply.](optimization-critical-points_files/figure-html/sum-abs-r-3.png)](optimization-critical-points_files/figure-html/sum-abs-r-3.png "Figure 8: The total absolute error f(w) of Exercise 8,  with its minimum f(2) = 3 marked.")
 > >
 > > ## Python
 > >
-> > [![A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply.](optimization-critical-points_files/figure-html/sum-abs-python-1.png)](optimization-critical-points_files/figure-html/sum-abs-python-1.png "Figure 7: The total absolute error f(w) of Exercise 8,  with its minimum f(2) = 3 marked.")
+> > [![A blue piecewise-linear curve of the total absolute error against the prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1, falls gently to its lowest point, 3, at w = 2, marked by a vermilion circle, rises gently to a corner at w = 4, and then rises steeply.](optimization-critical-points_files/figure-html/sum-abs-python-1.png)](optimization-critical-points_files/figure-html/sum-abs-python-1.png "Figure 8: The total absolute error f(w) of Exercise 8,  with its minimum f(2) = 3 marked.")
 > >
-> > Figure 7: The total absolute error $f(w)$ of [Exercise 8](#exr-sum-abs-one-sided), with its [minimum](algebra-basics.llms.md#def-minimum) $f(2) = 3$ marked.
+> > Figure 8: The total absolute error $f(w)$ of [Exercise 8](#exr-sum-abs-one-sided), with its [minimum](algebra-basics.llms.md#def-minimum) $f(2) = 3$ marked.
 
 > **NOTE:**
 >
@@ -856,7 +955,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > **Exercise 11 (Classifying critical points with the second derivative test)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.11.
 >
-> An [optimization algorithm](optimization-constrained.llms.md#def-optimization-algorithm) such as [Newton’s method](optimization-newton.llms.md#def-newton-method) or [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) can stop at a [critical point](#def-critical-point), which may be a local [maximum](algebra-basics.llms.md#def-maximum), a local [minimum](algebra-basics.llms.md#def-minimum), or neither. The [second derivative test](#thm-second-derivative-test) tells these apart.
+> An [optimization algorithm](optimization-constrained.llms.md#def-optimization-algorithm) such as [Newton’s method](optimization-newton.llms.md#def-newton-method) or [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) can stop at a [critical point](#def-critical-point), which may be a [local maximum](optimization-optimality.llms.md#def-local-maximizer), a [local minimum](algebra-basics.llms.md#def-local-minimizer), or neither. The [second derivative test](#thm-second-derivative-test) tells these apart.
 >
 > Consider the [cubic](algebra-polynomials.llms.md#def-cubic-polynomial)
 >

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 > **NOTE:**
 >
@@ -115,7 +115,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >   ggplot2::theme_minimal()
 > ```
 >
-> [![The unit circle with radii to six points, at angles of one twelfth, one eighth, one sixth, one quarter, one half and three quarters of a turn. Each point is labeled with its angle written with tau (tau/12, tau/8, tau/6, tau/4, tau/2, 3 tau/4) and, below it, with pi (pi/6, pi/4, pi/3, pi/2, pi, 3 pi/2).](algebra-trigonometry_files/figure-revealjs/unnamed-chunk-1-1.png)](algebra-trigonometry_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 1: Angles on the unit circle. Each point’s upper, red label writes its angle with \tau,  and its lower, blue label writes the angle with \pi. With \tau, each label is the fraction of a turn times \tau.")
+> [![The unit circle with radii to six points, at angles of one twelfth, one eighth, one sixth, one quarter, one half and three quarters of a turn. Each point is labeled with its angle written with tau (tau/12, tau/8, tau/6, tau/4, tau/2, 3 tau/4) and, below it, with pi (pi/6, pi/4, pi/3, pi/2, pi, 3 pi/2).](algebra-trigonometry_files/figure-html/unnamed-chunk-1-1.png)](algebra-trigonometry_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Angles on the unit circle. Each point’s upper, red label writes its angle with \tau,  and its lower, blue label writes the angle with \pi. With \tau, each label is the fraction of a turn times \tau.")
 >
 > Figure 1: [Angles](#def-angle-unit-circle) on the [unit circle](#def-unit-circle). Each point’s upper, red label writes its angle with $\tau$, and its lower, blue label writes the angle with $\pi$. With $\tau$, each label is the [fraction](algebra-sums.llms.md#def-fraction) of a turn times $\tau$.
 

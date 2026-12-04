@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Polynomials
 
@@ -181,7 +191,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >   ggplot2::geom_point(data = mirror_points, size = 2.5)
 > > ```
 > >
-> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png)](algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png "Figure 1: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
+> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 1: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
 > >
 > > Figure 1: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
 
@@ -231,7 +241,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > >   ggplot2::geom_point(data = origin, size = 2.5, shape = 1)
 > > ```
 > >
-> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png "Figure 2: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
+> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 2: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
 > >
 > > Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
 
@@ -284,6 +294,20 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > **Definition 18 (Linear function of one variable)** A function $f: \mathbb{R}\to \mathbb{R}$ is **linear** [\[8\]](#ref-wikipedia_linear_function) if it is affine ([Definition 13](#def-affine-function)) with intercept $0$; that is, if there is a number $m$ such that
 >
 > $$f(x) = m x \quad \text{for all } x \in \mathbb{R}$$
+
+> **NOTE:**
+>
+> **Exercise 2 (When does a line pass through the origin?)** An [affine function](#def-affine-function) $f(x) = m x + b$ is fixed by its two numbers $m$ and $b$, such as $3 - x$ or $-x$.
+>
+> > **TIP:**
+> >
+> > The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a function contains the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, y)$ exactly when $y$ is the function’s output at $x$.
+>
+> For which values of $m$ and $b$ does the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ pass through the origin $(0, 0)$?
+
+> **NOTE:**
+>
+> *Solution 2*. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ passes through the origin exactly when $b = 0$, whatever $m$ is. The graph holds the origin when the output at $x = 0$ is $0$, and the output at $x = 0$ is $f(0) = m \cdot 0 + b = b$. So $-x$ passes through the origin, and $3 - x$ does not. The [intercept term](#def-intercept-term) $b$ moves the graph up or down, and the [slope](#def-slope) $m$ tilts it.
 
 > **NOTE:**
 >
@@ -375,6 +399,65 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > *Remark 3* (Elementary algebra calls $m x + b$ “linear”). Elementary algebra usually calls $f(x) = m x + b$ a *linear function*, because its graph is a straight line. This site calls that an affine function and keeps “linear” for the case $b = 0$, because that is the sense used in linear algebra, where a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map) must send $0$ to $0$ ([theorem](linear-algebra-linear-maps.llms.md#thm-linear-map-zero)).
 
+> **NOTE:**
+>
+> **Example 12 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 3](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import matplotlib.pyplot as plt
+>
+> # One slope, two intercept terms: the only difference between the two functions.
+> slope = 2.0
+> intercept_lin, intercept_aff = 0.0, 1.0
+>
+> # Evaluate both on one grid of inputs; the plot and the text read these arrays.
+> x_grid = np.linspace(-2, 2, 101)
+> f_lin = slope * x_grid + intercept_lin
+> g_aff = slope * x_grid + intercept_aff
+>
+> fig, ax = plt.subplots(figsize=(4.5, 3.5), layout="constrained")
+> ax.plot(x_grid, f_lin, label="linear: $f(x) = 2x$");
+> ax.plot(x_grid, g_aff, label="affine: $g(x) = 2x + 1$");
+> # Mark the output at x = 0, which is the intercept term by definition.
+> ax.plot([0], [intercept_aff], "o", color="C1");
+> ax.axhline(0, color="gray", linewidth=0.5);
+> ax.axvline(0, color="gray", linewidth=0.5);
+> ax.set_xlabel("Input, $x$");
+> ax.set_ylabel("Output");
+> fig.legend(loc="outside lower center", ncol=2);
+> plt.show()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot.](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png)](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png "Figure 3: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.")
+> >
+> > Figure 3: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
+>
+> The [affine](#def-affine-function) line is the linear line moved up by the intercept term. Doubling the input shows the other difference. The next chunk doubles $x = 1$ and compares the output at the doubled input with twice the original output.
+>
+> Show code
+>
+> ``` python
+> # Compare the output at 2x with twice the output at x, at x = 1, for each function.
+> # A linear function scales exactly; an affine one does not,
+> # because doubling the input doubles the slope term but leaves the intercept term alone.
+> x0 = 1.0
+> gap = {}
+> for name, intercept in [("linear", intercept_lin), ("affine", intercept_aff)]:
+>     out_of_double = slope * (2 * x0) + intercept
+>     double_of_out = 2 * (slope * x0 + intercept)
+>     gap[name] = double_of_out - out_of_double
+>     print(f"{name}: output at 2x = {out_of_double}, twice the output at x = {double_of_out}")
+> #> linear: output at 2x = 4.0, twice the output at x = 4.0
+> #> affine: output at 2x = 5.0, twice the output at x = 6.0
+> ```
+>
+> For the linear function $f$ the two numbers agree. For the affine function $g$ they differ by 1, which is its intercept term.
+
 # 4 Limits of sequences
 
 > **NOTE:**
@@ -385,7 +468,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
+> **Example 13 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
 
 > **NOTE:**
 >
@@ -393,7 +476,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 12](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
+> **Example 14 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 13](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
 
 > **NOTE:**
 >
@@ -401,7 +484,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
+> **Example 15 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
 
 > **NOTE:**
 >
@@ -417,7 +500,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (Non-decreasing and not)**  
+> **Example 16 (Non-decreasing and not)**  
 >
 > - $1, 2, 2, 3, 3, 3, \ldots$ is non-decreasing: a term may equal the one before it.
 >
@@ -443,7 +526,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
+> **Example 17 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
 >
 > $$\begin{aligned}
 > s_2 &= \frac{1}{2} + \frac{1}{4} \\
@@ -465,18 +548,18 @@ Last modified: 2026-12-03 22:58:13 (PST)
 >
 > $$\sum_{i=1}^{\infty} a_i \stackrel{\text{def}}{=}\lim_{n \to \infty} s_n$$
 >
-> Here the limit is a real number when the partial sums are real numbers that [converge](#def-convergent-sequence) to it, and it is $\infty$ when the partial sums [diverge to](#def-diverges-to-infinity) $\infty$ or some partial sum is $\infty$. Sums with other index ranges, such as $\sum_{k=0}^{\infty} a_k$, are defined the same way.
+> Here the limit is a real number when the partial sums are real numbers that [converge](algebra-polynomials.llms.md#def-convergent-sequence) to it, and it is $\infty$ when the partial sums [diverge to](algebra-polynomials.llms.md#def-diverges-to-infinity) $\infty$ or some partial sum is $\infty$. Sums with other index ranges, such as $\sum_{k=0}^{\infty} a_k$, are defined the same way.
 
 > **NOTE:**
 >
-> **Example 17 (A finite and an infinite sum)**  
+> **Example 18 (A finite and an infinite sum)**  
 >
-> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 16](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
+> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 17](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
 > - For $a_i = 1$, the partial sums are $s_n = n$, which diverge to $\infty$. So $\sum_{i=1}^{\infty} 1 = \infty$.
 
 > **NOTE:**
 >
-> **Lemma 1 (Sums of non-negative terms)** Let $a_1, a_2, \ldots$ be values in $[0, \infty]$, with partial sums $s_n$ ([Definition 24](#def-partial-sum)), where $x + \infty = \infty$ for every $x$ in $[0, \infty]$. Then the partial sums are [non-decreasing](#def-non-decreasing), $s_1 \le s_2 \le \cdots$, so their [limit](#def-sequence-limit), the infinite sum $\sum_{i=1}^{\infty} a_i$ ([Definition 25](#def-infinite-sum)), always exists, and it is either a finite number or $\infty$.
+> **Lemma 1 (Sums of non-negative terms)** Let $a_1, a_2, \ldots$ be values in $[0, \infty]$, with partial sums $s_n$ ([Definition 24](#def-partial-sum)), where $x + \infty = \infty$ for every $x$ in $[0, \infty]$. Then the partial sums are [non-decreasing](#def-non-decreasing), $s_1 \le s_2 \le \cdots$, so their [limit](algebra-polynomials.llms.md#def-sequence-limit), the infinite sum $\sum_{i=1}^{\infty} a_i$ ([Definition 25](#def-infinite-sum)), always exists, and it is either a finite number or $\infty$.
 
 > **NOTE:**
 >
@@ -490,7 +573,7 @@ Last modified: 2026-12-03 22:58:13 (PST)
 > && \text{(} a_{n+1} \ge 0 \text{)}
 > \end{aligned}$$
 >
-> If some partial sum $s_N$ is $\infty$, then $s_n = \infty$ for every $n \ge N$, so the limit is $\infty$. Otherwise, the [partial sums](#def-partial-sum) form a [non-decreasing sequence](#def-non-decreasing) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). If that sequence is [bounded above](algebra-convexity.llms.md#def-bounded-above), it [converges](#def-convergent-sequence) to a finite number [\[11\]](#ref-wikipedia_monotone_convergence_theorem). If it is not bounded above, then for every number $M$ some $s_N$ exceeds $M$, and so does every later $s_n \ge s_N$; the limit is $\infty$.
+> If some partial sum $s_N$ is $\infty$, then $s_n = \infty$ for every $n \ge N$, so the limit is $\infty$. Otherwise, the [partial sums](#def-partial-sum) form a [non-decreasing sequence](#def-non-decreasing) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). If that [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is [bounded above](algebra-convexity.llms.md#def-bounded-above), it [converges](algebra-polynomials.llms.md#def-convergent-sequence) to a finite number [\[11\]](#ref-wikipedia_monotone_convergence_theorem). If it is not bounded above, then for every number $M$ some $s_N$ exceeds $M$, and so does every later $s_n \ge s_N$; the limit is $\infty$.
 
 # Definitions on this page
 

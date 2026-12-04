@@ -14,11 +14,11 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 (adapted from Fieller [\[1\]](#ref-fieller2018basics), [Section 7.2](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315370200-7/vector-matrix-calculus-nick-fieller?context=ubx&refId=c310b723-786a-4f33-ae56-720a6cccd3a1))
 
-This section covers [derivatives](calculus-derivatives.llms.md#def-derivative) of functions of vectors and matrices. Its linear algebra prerequisites, such as vectors, matrices, transposes, dot products, and quadratic forms, are covered in [Linear Algebra](linear-algebra.llms.md).
+This section covers [derivatives](calculus-derivatives.llms.md#def-derivative) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of vectors and [matrices](linear-algebra-matrices.llms.md#def-matrix). Its linear algebra prerequisites, such as vectors, matrices, transposes, dot products, and quadratic forms, are covered in [Linear Algebra](linear-algebra.llms.md).
 
 Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ be column vectors of length $p$ (see [column vector](linear-algebra-vectors.llms.md#def-column-vector) and [dot product](linear-algebra-vectors.llms.md#def-dot-product)).
 
@@ -29,7 +29,7 @@ Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 > $$\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}
 > \lim_{h \to 0} \frac{f(x_1, \ldots, x_j + h, \ldots, x_p) - f(x_1, \ldots, x_p)}{h},$$
 >
-> when this [limit](calculus-derivatives.llms.md#def-limit) exists. It is the [derivative](calculus-derivatives.llms.md#def-derivative) at $x_j$ of the one-variable function $t \mapsto f(x_1, \ldots, t, \ldots, x_p)$, which varies the $j$th coordinate and holds the other coordinates fixed.
+> when this [limit exists](calculus-derivatives.llms.md#def-limit). It is the [derivative](calculus-derivatives.llms.md#def-derivative) at $x_j$ of the one-variable function $t \mapsto f(x_1, \ldots, t, \ldots, x_p)$, which varies the $j$th coordinate and holds the other coordinates fixed.
 
 > **NOTE:**
 >
@@ -447,7 +447,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![The plane with axes x1 and x2 from -1.5 to 1.5. A blue circle of radius 1 around the origin is the level set at 1, and a blue point at the origin is the level set at 0. A vermilion circle marks the point (0.6, 0.8), which lies on the circle, and a vermilion triangle marks the point (1, 1), which lies outside it.](vector-calculus-gradients_files/figure-revealjs/level-set-r-1.png)](vector-calculus-gradients_files/figure-revealjs/level-set-r-1.png "Figure 2: The level sets {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}} (blue circle) and {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}} (blue point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2, with the points {(0.6, 0.8)}^{\top} (circle) and {(1, 1)}^{\top} (triangle).")
+> > [![The plane with axes x1 and x2 from -1.5 to 1.5. A blue circle of radius 1 around the origin is the level set at 1, and a blue point at the origin is the level set at 0. A vermilion circle marks the point (0.6, 0.8), which lies on the circle, and a vermilion triangle marks the point (1, 1), which lies outside it.](vector-calculus-gradients_files/figure-html/level-set-r-1.png)](vector-calculus-gradients_files/figure-html/level-set-r-1.png "Figure 2: The level sets {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}} (blue circle) and {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}} (blue point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2, with the points {(0.6, 0.8)}^{\top} (circle) and {(1, 1)}^{\top} (triangle).")
 > >
 > > Figure 2: The [level sets](#def-level-set) ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}}$ (blue circle) and ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}$ (blue point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$, with the points ${(0.6, 0.8)}^{\top}$ (circle) and ${(1, 1)}^{\top}$ (triangle).
 
@@ -750,6 +750,87 @@ Turn the blue arrow in [Figure 3](#fig-gradient-explorer) and watch the rate: i
 > \end{aligned}$$
 >
 > **4.** The input was a vector in $\mathbb{R}^2$ and so is the answer, as [Table 1](#tbl-gradient-shape) requires. Note the signs: from this point, increasing $w_1$ *decreases* $f$ while increasing $w_2$ increases it, so the uphill direction is neither axis.
+
+> **NOTE:**
+>
+> **Exercise 6 (A gradient by hand)** Let $f(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) = 2\beta_{0} + 3\beta_{1} - \beta_{1}\beta_{2}$. Compute $\nabla_{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}} f$.
+
+> **NOTE:**
+>
+> *Solution 6*. Differentiate with respect to each coordinate in turn, treating the others as [constants](algebra-polynomials.llms.md#def-constant-function):
+>
+> $$\nabla_{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}} f =
+>   \begin{bmatrix}
+>   \partial f / \partial \beta_{0} \\
+>   \partial f / \partial \beta_{1} \\
+>   \partial f / \partial \beta_{2}
+>   \end{bmatrix}
+>   =
+>   \begin{bmatrix}
+>   2 \\
+>   3 - \beta_{2} \\
+>   -\beta_{1}
+>   \end{bmatrix} \tag{2}$$
+
+> **NOTE:**
+>
+> **Exercise 7 (A second gradient by hand)** (Continuation of [Exercise 6](#exr-gradient-warmup).)
+>
+> Let $J(z_1, z_2) = 3z_1^2 + 4z_1 z_2 + z_2^2$. Compute $\nabla_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}} J$.
+
+> **NOTE:**
+>
+> *Solution 7*. $$\nabla_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}} J
+>   = \begin{bmatrix} \partial J/\partial z_1 \\ \partial J/\partial z_2 \end{bmatrix}
+>   = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix} \tag{3}$$
+
+> **NOTE:**
+>
+> **Exercise 8 (Where the gradient vanishes)** For $J$ from [Exercise 7](#exr-gradient-warmup-part2), find every [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) where $\nabla_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}} J = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+
+> **NOTE:**
+>
+> *Solution 8*. Setting both components of [Equation 3](#eq-gradient-warmup-saddle-gradient) to zero gives $6z_1 + 4z_2 = 0$ and $4z_1 + 2z_2 = 0$. The second gives $z_2 = -2z_1$; substituting into the first gives
+>
+> $$\begin{aligned}
+> 6z_1 - 8z_1 &= -2z_1 \\
+> &= 0,
+> \end{aligned}
+> \tag{4}$$
+>
+> so $z_1 = 0$ and then $z_2 = 0$. The only [critical point](optimization-critical-points.llms.md#def-critical-point) is $(0,0)$.
+
+> **NOTE:**
+>
+> **Exercise 9 (Is the critical point a minimum?)** Decide whether the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) found in [Exercise 8](#exr-gradient-warmup-critical) is a [minimum](algebra-basics.llms.md#def-minimum) of $J$.
+
+> **NOTE:**
+>
+> *Solution 9*. **The [critical point](optimization-critical-points.llms.md#def-critical-point)** $(0,0)$ is not a [minimum](algebra-basics.llms.md#def-minimum). A vanishing [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) says only that the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) is *critical*. The [matrix of second derivatives](vector-calculus-hessian.llms.md#def-hessian) here is
+>
+> $$\begin{bmatrix} 6 & 4 \\ 4 & 2 \end{bmatrix},
+> \qquad
+> \begin{aligned}
+> \det
+> &= 6\cdot 2 - 4 \cdot 4 \\
+> &= -4 \\
+> &< 0
+> \end{aligned}
+> \tag{5}$$
+>
+> and a negative [determinant](linear-algebra-determinants.llms.md#def-determinant) means the surface curves up along one [direction](vector-calculus-gradients.llms.md#def-direction) and down along another. So $(0,0)$ is a **[saddle point](optimization-optimality.llms.md#def-saddle-point)**.
+>
+> If the determinant test is unfamiliar, check it directly: $J(t, 0) = 3t^2 > 0$, while
+>
+> $$\begin{aligned}
+> J(t, -2t) &= 3t^2 - 8t^2 + 4t^2 \\
+> &= -t^2 < 0.
+> \end{aligned}
+> \tag{6}$$
+>
+> So every neighborhood of the origin contains points where $J$ is larger and points where it is smaller.
+>
+> So solving $\nabla J = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ finds candidates rather than answers. For a [convex function](algebra-convexity.llms.md#def-convex-function), [every stationary point is a global minimizer](optimization-convexity.llms.md#cor-convex-stationary).
 
 # Definitions on this page
 

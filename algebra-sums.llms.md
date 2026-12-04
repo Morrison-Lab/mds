@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:58:13 (PST)
+Last modified: 2026-12-04 14:16:54 (PST)
 
 # 1 Sums
 
@@ -659,8 +659,8 @@ For example, if $x$ is the number of heads in two tosses of a coin, then $\mathc
 >
 > | Shorthand | Full form | Part left out |
 > |:---|:---|:---|
-> | $\sum_{x} f(x)$ | $\sum_{x \in \mathcal{R}(x)} f(x)$ | the set the sum runs over ([sum over a finite set](#def-sum-over-set)) |
-> | $\sum_{i} x_i$ | $\sum_{i=1}^nx_i$ | the lower and upper limits of the index ([summation notation](#def-summation)) |
+> | $\sum_{x} f(x)$ | $\sum_{x \in \mathcal{R}(x)} f(x)$ | the set the [sum](#def-summation) runs over ([sum over a finite set](#def-sum-over-set)) |
+> | $\sum_{i} x_i$ | $\sum_{i=1}^nx_i$ | the [lower](#def-lower-upper-limits) and [upper limits](#def-upper-limit) of the index ([summation notation](#def-summation)) |
 > | $\sum x_i$ | $\sum_{i=1}^nx_i$ | the index and its lower and upper limits |
 > | $\prod_{i} x_i$ | $\prod_{i=1}^nx_i$ | the lower and upper limits of the index |
 > | $\prod x_i$ | $\prod_{i=1}^nx_i$ | the index and its lower and upper limits |
