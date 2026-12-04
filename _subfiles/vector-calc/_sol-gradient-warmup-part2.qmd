@@ -1,0 +1,57 @@
+::: {#sol-gradient-warmup-part2}
+
+$$\grad_{\vz} J
+  = \begin{bmatrix} \partial J/\partial z_1 \\ \partial J/\partial z_2 \end{bmatrix}
+  = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix}$$
+
+Setting both components to zero gives $6z_1 + 4z_2 = 0$ and $4z_1 + 2z_2 = 0$.
+The second gives $z_2 = -2z_1$;
+substituting into the first gives
+
+$$
+\begin{aligned}
+6z_1 - 8z_1 &= -2z_1 \\
+&= 0,
+\end{aligned}
+$$
+
+so $z_1 = 0$ and then $z_2 = 0$.
+The only critical point is $(0,0)$.
+
+**It is not a minimum.**
+A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the point is *critical*.
+The matrix of second derivatives here is
+
+$$
+\begin{bmatrix} 6 & 4 \\ 4 & 2 \end{bmatrix},
+\qquad
+\begin{aligned}
+\det
+&= 6\cdot 2 - 4 \cdot 4 \\
+&= -4 \\
+&< 0
+\end{aligned}
+$$
+
+and a negative determinant means the surface curves up along one direction
+and down along another.
+So $(0,0)$ is a **[saddle point](optimization-optimality.qmd#def-saddle-point)**.
+
+Check it directly if the determinant test is unfamiliar: $J(t, 0) = 3t^2 > 0$
+while
+
+$$
+\begin{aligned}
+J(t, -2t) &= 3t^2 - 8t^2 + 4t^2 \\
+&= -t^2 < 0,
+\end{aligned}
+$$
+
+so every neighborhood of
+the origin contains points where $J$ is larger and points where it is
+smaller.
+
+So solving $\grad J = \vzero$ finds candidates rather than answers.
+For a [convex](algebra-sums.qmd#def-convex-function) function, [every stationary point is a global minimizer](optimization-convexity.qmd#cor-convex-stationary).
+
+:::

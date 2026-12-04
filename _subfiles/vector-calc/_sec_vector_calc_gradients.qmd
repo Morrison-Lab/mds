@@ -131,3 +131,19 @@
 {{< include /mds/_subfiles/vector-calc/_exr-partials-by-hand.qmd >}}
 
 {{< include /mds/_subfiles/vector-calc/_sol-partials-by-hand.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exr-gradient-warmup.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_sol-gradient-warmup.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exr-gradient-warmup-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_sol-gradient-warmup-part2.qmd >}}

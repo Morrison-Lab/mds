@@ -1,0 +1,11 @@
+::: {#exr-gradient-warmup-part2}
+
+#### Two gradients by hand (part 2)
+
+Use the setup of @exr-gradient-warmup.
+
+Let $J(z_1, z_2) = 3z_1^2 + 4z_1 z_2 + z_2^2$.
+Compute $\grad_{\vz} J$, find every point where it vanishes, and
+decide whether that point is a minimum.
+
+:::
