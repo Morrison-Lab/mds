@@ -1,0 +1,14 @@
+:::{#exr-line-through-origin}
+#### When does a line pass through the origin?
+
+An [affine function](#def-affine-function) $f(x) = m x + b$ is fixed by its two numbers $m$ and $b$,
+such as $3 - x$ or $-x$.
+
+::: {.callout-tip}
+#### Hint
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a function contains the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(x, y)$ exactly when $y$ is the function's output at $x$.
+:::
+
+For which values of $m$ and $b$ does the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ pass through the origin $(0, 0)$?
+
+:::
