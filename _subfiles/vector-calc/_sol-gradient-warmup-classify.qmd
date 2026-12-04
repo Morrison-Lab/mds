@@ -1,6 +1,6 @@
 ::: {#sol-gradient-warmup-classify}
 
-**It is not a [minimum](algebra-basics.qmd#def-minimum).**
+**The critical point $(0,0)$ is not a [minimum](algebra-basics.qmd#def-minimum).**
 A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) is *critical*.
 The [matrix of second derivatives](vector-calculus-hessian.qmd#def-hessian) here is
 
