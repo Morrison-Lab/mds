@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-02 17:01:31 (PST)
+Last modified: 2026-12-03 17:39:14 (PST)
 
 # 1 Generalized inverses and linear systems
 
 > **NOTE:**
 >
-> This section is adapted from Zhou [\[1\]](#ref-zhou2024matinv), used under the MIT License (see the license text in [Section  in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source defers the existence of the Moore-Penrose inverse to the singular value decomposition; the proof here builds it from a rank factorization ([Theorem 7 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-factorization)) instead, and the section adds the projection $\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top}$ for any generalized inverse $\mathbf{G}$ of ${\mathbf{X}}^{\top} \mathbf{X}$, which the source does not cover. [Theorem 7](#thm-moore-penrose-full-rank) restores the source’s formulas for the Moore-Penrose inverse of a matrix of full column rank or full row rank, and the fourth equivalent statement in [Theorem 10](#thm-consistency) restores the source’s rank test for consistency. These parts of the source are not part of this section:
+> This section is adapted from Zhou [\[1\]](#ref-zhou2024matinv), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source defers the existence of the Moore-Penrose inverse to the singular value decomposition; the proof here builds it from a rank factorization ([Theorem 7 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-factorization)) instead, and the section adds the projection $\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top}$ for any generalized inverse $\mathbf{G}$ of ${\mathbf{X}}^{\top} \mathbf{X}$, which the source does not cover. [Theorem 7](#thm-moore-penrose-full-rank) restores the source’s formulas for the Moore-Penrose inverse of a matrix of full column rank or full row rank, and the fourth equivalent statement in [Theorem 10](#thm-consistency) restores the source’s rank test for consistency. These parts of the source are not part of this section:
 >
 > - the QR forms of the full-rank formulas
 > - $\operatorname{rank}(\mathbf{A}^-) \ge \operatorname{rank}(\mathbf{A})$, $\mathcal{C}(\mathbf{A}) = \mathcal{C}(\mathbf{A}\mathbf{A}^-)$, $\operatorname{rank}(\mathbf{A}) = \operatorname{rank}(\mathbf{A}\mathbf{A}^-) = \operatorname{rank}(\mathbf{A}^-\mathbf{A})$, and $\operatorname{rank}(\mathbf{A}^+) = \operatorname{rank}(\mathbf{A})$

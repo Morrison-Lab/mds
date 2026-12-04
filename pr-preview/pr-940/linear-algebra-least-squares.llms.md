@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-02 17:01:31 (PST)
+Last modified: 2026-12-03 17:39:14 (PST)
 
 # 1 Solving linear systems and least squares
 
 > **NOTE:**
 >
-> This section is adapted from Zhou [\[1\]](#ref-zhou2024matinv) and Zhou [\[2\]](#ref-zhou2024ls), used under the MIT License (see the license text in [Section  in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The first source states that every invertible matrix has an LU factorization; that is false without reordering rows (the $2 \times 2$ row swap $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ has none), so this section states only how an LU factorization, when one exists, solves a system. The least squares results are proved here from the closest-point theorem ([Theorem 3 in Design Matrices and Projections](linear-algebra-projections.llms.md#thm-closest-point)) rather than by differentiating, and the QR factorization is derived from Gram-Schmidt ([Theorem 4 in Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md#thm-gram-schmidt)). These parts of the source are not part of this section:
+> This section is adapted from Zhou [\[1\]](#ref-zhou2024matinv) and Zhou [\[2\]](#ref-zhou2024ls), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The first source states that every invertible matrix has an LU factorization; that is false without reordering rows (the $2 \times 2$ row swap $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ has none), so this section states only how an LU factorization, when one exists, solves a system. The least squares results are proved here from the closest-point theorem ([Theorem 3 in Design Matrices and Projections](linear-algebra-projections.llms.md#thm-closest-point)) rather than by differentiating, and the QR factorization is derived from Gram-Schmidt ([Theorem 4 in Orthonormal Bases, Outer Products and Hilbert Spaces](linear-algebra-orthonormal-bases.llms.md#thm-gram-schmidt)). These parts of the source are not part of this section:
 >
 > - the operation counts for the triangular solves, LU and QR
 > - solving a system by inverting a matrix through its QR factorization, and the comparison of that with solving it directly
