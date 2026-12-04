@@ -1,6 +1,7 @@
 ```{r}
 #| include: false
-# The example's Python chunks use numpy and matplotlib; reticulate provisions them.
+# The example's Python chunks use numpy and matplotlib;
+# reticulate provisions them.
 als_py_packages <- c("numpy", "matplotlib")
 reticulate::py_require(als_py_packages)
 ```
@@ -14,7 +15,7 @@ which has [intercept term](#def-intercept-term) $0$,
 with the [affine function](#def-affine-function) $g(x) = 2x + 1$,
 which has intercept term $1$.
 @fig-affine-linear-same-slope plots both.
-The chunk computes the two functions on a grid of inputs,
+The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs,
 so the plot and the numbers quoted below come from the same arrays.
 
 ```{python}
@@ -50,7 +51,7 @@ fig.legend(loc="outside lower center", ncol=2);
 plt.show()
 ```
 
-The affine line is the linear line moved up by the intercept term.
+The [affine](#def-affine-function) line is the linear line moved up by the intercept term.
 Doubling the input shows the other difference.
 The next chunk doubles $x = 1$ and compares the output at the doubled input with twice the original output.
 
