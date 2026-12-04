@@ -1,28 +1,28 @@
-{{< include mds/_subfiles/algebra/_def-lower-upper-limits.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-lower-upper-limits.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-lower-upper-limits.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-lower-upper-limits.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-limits-two-meanings.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-limits-two-meanings.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-notational-shorthand.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-notational-shorthand.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-full-form.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-full-form.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_note-full-form-in-these-notes.qmd >}}
+{{< include /mds/_subfiles/algebra/_note-full-form-in-these-notes.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-range-of-variable.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-range-of-variable.qmd >}}
 
 For example,
 if $x$ is the number of heads in two tosses of a coin,
@@ -70,8 +70,8 @@ and, in the first row, $\rangef{x}$ is a finite set.
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-indefinite-integral-not-shorthand.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-indefinite-integral-not-shorthand.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-expand-index-shorthand.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-expand-index-shorthand.qmd >}}

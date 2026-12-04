@@ -1,219 +1,219 @@
 # Sums
 
-{{< include mds/_subfiles/algebra/_def-term.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-term.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-term.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-term.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-identity-element.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-identity-element.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-identity-element.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-identity-element.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-commutative.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-commutative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-commutative.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-commutative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-associative.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-associative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-associative.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-associative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-add-ident.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-add-ident.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-sum-symmetric.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-sum-symmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-sum-assoc.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-sum-assoc.qmd >}}
 
 # Products
 
 <!-- heading shares the slide; do not re-flag -->
 
-{{< include mds/_subfiles/algebra/_thm-mult-one.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-mult-one.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-prod-symmetric.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-prod-symmetric.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-prod-assoc.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-prod-assoc.qmd >}}
 
 # Division
 
-{{< include mds/_subfiles/algebra/_thm-prod-div.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-prod-div.qmd >}}
 
 # Sums and products together
 
 <!-- heading shares the slide; do not re-flag -->
 
-{{< include mds/_subfiles/algebra/_def-distributes-over.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-distributes-over.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-addition-not-distributive.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-addition-not-distributive.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-mult-distr.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-mult-distr.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-distributive.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-distributive.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-distributive.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-distributive.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-like-terms.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-like-terms.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-like-terms.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-like-terms.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-square-of-a-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-square-of-a-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-square-of-a-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-square-of-a-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-product-of-sums.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-product-of-sums.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-product-of-sums.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-product-of-sums.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-square-of-a-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-square-of-a-sum.qmd >}}
 
 # Summation notation {#sec-summation}
 
-{{< include mds/_subfiles/algebra/_exr-expand-a-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-expand-a-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-expand-a-sum.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-expand-a-sum.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-summation.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-summation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-sum-rules.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-sum-rules.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-sum-rules.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-sum-rules.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-sum-constant-factor.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-sum-constant-factor.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-sum-of-sums.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-sum-of-sums.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-sum-over-set.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-sum-over-set.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-sum-over-set.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-sum-over-set.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-sum-over-set-value.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-sum-over-set-value.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-sum-over-set-value.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-sum-over-set-value.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-sum-over-set-reorder.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-sum-over-set-reorder.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-sum-over-set-reorder.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-sum-over-set-reorder.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-sum-over-set-reorder-total.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-sum-over-set-reorder-total.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-sum-over-set-reorder-total.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-sum-over-set-reorder-total.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exr-sum-over-set-order-total.qmd >}}
+{{< include /mds/_subfiles/algebra/_exr-sum-over-set-order-total.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_sol-sum-over-set-order-total.qmd >}}
+{{< include /mds/_subfiles/algebra/_sol-sum-over-set-order-total.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-sum-over-set.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-sum-over-set.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-sum-over-set-order.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-sum-over-set-order.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-sum-without-set.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-sum-without-set.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-sum-over-empty-set.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-sum-over-empty-set.qmd >}}
 
 # Quotients
 
-{{< include mds/_subfiles/algebra/_def-quotient.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-quotient.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-ratio.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-ratio.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-proportion.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-proportion.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-proportional.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-proportional.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_prose-proportion-reference.qmd >}}
+{{< include /mds/_subfiles/algebra/_prose-proportion-reference.qmd >}}
 
 # Limits of sums and notational shorthands {#sec-notational-shorthands}
 
-{{< include mds/_subfiles/algebra/_sec-notational-shorthands.qmd >}}
+{{< include /mds/_subfiles/algebra/_sec-notational-shorthands.qmd >}}

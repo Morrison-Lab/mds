@@ -23,23 +23,23 @@ This section summarizes the principal notational conventions.
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-indicator-function.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-indicator-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-predicate-indicator.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-predicate-indicator.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_exm-indicator-numerical.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_exm-indicator-numerical.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-binary-variable.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-binary-variable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_exm-binary-variable.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_exm-binary-variable.qmd >}}
 
 ## Two primary notational paradigms: set vs. predicate notation
 
@@ -48,15 +48,15 @@ set notation or predicate notation.
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-set-predicate-notation.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-set-predicate-notation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-predicate-notation.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-predicate-notation.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_exm-set-predicate-notation.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_exm-set-predicate-notation.qmd >}}
 
 ### Set notation
 
@@ -103,7 +103,7 @@ $$
 \mathbf{1}_A(x) = \mathbb{I}(x \in A)
 $$
 
-{{< include mds/_subfiles/indicator-functions/_def-support.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-support.qmd >}}
 
 {{< slidebreak >}}
 
@@ -123,23 +123,23 @@ the Iverson bracket
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-iverson-bracket.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-iverson-bracket.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_exm-iverson-bracket.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_exm-iverson-bracket.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_rem-iverson-indicator.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_rem-iverson-indicator.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_def-kronecker-delta.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-kronecker-delta.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_exm-kronecker-delta.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_exm-kronecker-delta.qmd >}}
 
 ## Strengths and limitations of the Iverson bracket
 
@@ -205,11 +205,11 @@ and the observed and expected Fisher information matrices ($\oinf$, $\einf$).
 into ordinary arithmetic on real numbers.
 One of the identities below uses idempotence:
 
-{{< include mds/_subfiles/indicator-functions/_def-idempotent.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_def-idempotent.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/indicator-functions/_exm-idempotent-indicator.qmd >}}
+{{< include /mds/_subfiles/indicator-functions/_exm-idempotent-indicator.qmd >}}
 
 {{< slidebreak >}}
 

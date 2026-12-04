@@ -1,59 +1,59 @@
-{{< include mds/_subfiles/algebra/_def-unit-circle.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-unit-circle.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-pi.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-pi.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-angle-unit-circle.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-angle-unit-circle.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-angle-unit-circle.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-angle-unit-circle.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-radian.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-radian.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-radian.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-radian.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_rem-tau.qmd >}}
+{{< include /mds/_subfiles/algebra/_rem-tau.qmd >}}
 
-{{< include mds/_subfiles/algebra/_fig-tau-turns.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/algebra/_prp-angle-unit-circle-range.qmd >}}
+{{< include /mds/_subfiles/algebra/_fig-tau-turns.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-cosine-sine.qmd >}}
+{{< include /mds/_subfiles/algebra/_prp-angle-unit-circle-range.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-sine.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-cosine-sine.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-cosine-sine-identity.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-sine.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-cosine-sine-unit-circle.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-cosine-sine-identity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_thm-cosine-bijection.qmd >}}
+{{< include /mds/_subfiles/algebra/_exm-cosine-sine-unit-circle.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_def-arccosine.qmd >}}
+{{< include /mds/_subfiles/algebra/_thm-cosine-bijection.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/algebra/_exm-arccosine.qmd >}}
+{{< include /mds/_subfiles/algebra/_def-arccosine.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-arccosine.qmd >}}

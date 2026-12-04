@@ -1,93 +1,93 @@
-{{< include mds/_subfiles/linear-algebra/_prose-subspaces-attribution.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_prose-subspaces-attribution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-subspace.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-subspace.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-subspace-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-subspace-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-subspace-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-subspace-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-subspace-zero.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-subspace-zero.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-subspace-zero-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-subspace-zero-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-subspace-zero-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-subspace-zero-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_def-span.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_def-span.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-span-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-span-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-span-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-span-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-span-subspace.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-span-subspace.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-span-subspace.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-span-subspace.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-span-subspace-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-span-subspace-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-span-subspace-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-span-subspace-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-matvec-columns.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-matvec-columns.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-matvec-columns-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-matvec-columns-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-matvec-columns-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-matvec-columns-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-matvec-linear.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-matvec-linear.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-matvec-linear-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-matvec-linear-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-matvec-linear-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-matvec-linear-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_thm-many-vectors-dependent.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_thm-many-vectors-dependent.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exm-many-vectors-dependent.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exm-many-vectors-dependent.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_exr-many-vectors-dependent-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_exr-many-vectors-dependent-practice.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/linear-algebra/_sol-many-vectors-dependent-practice.qmd >}}
+{{< include /mds/_subfiles/linear-algebra/_sol-many-vectors-dependent-practice.qmd >}}

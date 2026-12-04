@@ -22,11 +22,11 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   None sits at the top of `_subfiles/` (mds#733).
 - `_*.qmd` at the top level (`_algebra.qmd`, `_measures.qmd`, ...) --- section bodies that a page includes
 - `mds` --- a symlink to `.`; the pages write their includes through it (`{{< include mds/_subfiles/... >}}`).
-  `quarto inspect` resolves a nested include from the including file's folder, so on every page with nested includes it logs
-  `ERROR: NotFound ... readfile '.../mds/_subfiles/mds/_subfiles/...'`.
-  `quarto render` resolves it from the top-level page and succeeds, and the publish workflow falls back past the failed inspect
-  ([Morrison-Lab/gha#1214](https://github.com/Morrison-Lab/gha/issues/1214)),
-  so that line is noise: before fixing it, check whether the run actually failed (2026-11-29, run 46329079569 was still rendering)
+  An include inside a subfile starts with `/` (`{{< include /mds/_subfiles/... >}}`, `{{< include /latex-macros/macros.qmd >}}`), which Quarto resolves against the project root.
+  Without it, `quarto render` resolves the path against the page but `quarto inspect` resolves it against the subfile, so `inspect` fails and CI warns.
+  An `ERROR: NotFound ... readfile '.../mds/_subfiles/mds/_subfiles/...'` from `quarto inspect` therefore means a subfile has an include without the leading `/`: fix that include.
+  The render still succeeds, since the publish workflow falls back past a failed inspect
+  ([Morrison-Lab/gha#1214](https://github.com/Morrison-Lab/gha/issues/1214)), but the warning fails the annotation gate.
 - `references.qmd` --- standalone reference page; excluded from the default website
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build
