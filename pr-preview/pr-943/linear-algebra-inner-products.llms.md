@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 17:01:43 (PST)
+Last modified: 2026-12-03 17:41:52 (PST)
 
 # 1 Inner products
 
@@ -250,7 +250,7 @@ Last modified: 2026-12-02 17:01:43 (PST)
 
 > **NOTE:**
 >
-> This section is adapted from Zhou [\[4\]](#ref-zhou2024vector), used under the MIT License (see the license text in [Section  in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source leaves the proof of the triangle inequality to class; it is written out here. These parts of the source are not part of this section:
+> This section is adapted from Zhou [\[4\]](#ref-zhou2024vector), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source leaves the proof of the triangle inequality to class; it is written out here. These parts of the source are not part of this section:
 >
 > - its table of names for the angle between two vectors (aligned, acute, orthogonal, obtuse, opposed)
 > - the triangle inequality for distances

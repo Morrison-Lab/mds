@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-02 17:01:43 (PST)
+Last modified: 2026-12-03 17:41:52 (PST)
 
 # 1 Sums and direct sums
 
 > **NOTE:**
 >
-> This section, [Section  in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#sec-orthogonal-complements) and [Section  in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#sec-fundamental-theorem) are adapted from Zhou [\[1\]](#ref-zhou2024orthproj), used under the MIT License (see the license text in [Section  in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source proves that a subspace and its orthogonal complement together make up $\mathbb{R}^p$ by extending an orthonormal basis; the proof here uses the rank-nullity theorem ([Theorem 2 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-nullity)) instead. The source defines the orthogonal complement inside an ambient vector space $V \subseteq \mathbb{R}^m$; here the ambient space is always $\mathbb{R}^p$, which is all that the fundamental theorem and the projections need.
+> This section, [Section 1 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#sec-orthogonal-complements) and [Section 2 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#sec-fundamental-theorem) are adapted from Zhou [\[1\]](#ref-zhou2024orthproj), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). The source proves that a subspace and its orthogonal complement together make up $\mathbb{R}^p$ by extending an orthonormal basis; the proof here uses the rank-nullity theorem ([Theorem 2 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-nullity)) instead. The source defines the orthogonal complement inside an ambient vector space $V \subseteq \mathbb{R}^m$; here the ambient space is always $\mathbb{R}^p$, which is all that the fundamental theorem and the projections need.
 
 > **NOTE:**
 >

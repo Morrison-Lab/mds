@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-02 17:01:43 (PST)
+Last modified: 2026-12-03 17:41:52 (PST)
 
 # 1 Rank-nullity and rank factorization
 
 > **NOTE:**
 >
-> This section is adapted from Zhou [\[1\]](#ref-zhou2024rank), used under the MIT License (see the license text in [Section  in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). [Theorem 5](#thm-rank-product-right) and [Corollary 2](#cor-rank-product-full-rank) restore the source’s statements that a product has rank at most the rank of either factor, and that multiplying by a matrix of full column rank or by a matrix whose rank is its number of rows does not change the rank. These parts of the source are not part of this section:
+> This section is adapted from Zhou [\[1\]](#ref-zhou2024rank), used under the MIT License (see the license text in [Section 3 in Subspaces and Rank](linear-algebra-subspaces.llms.md#sec-subspaces)). [Theorem 5](#thm-rank-product-right) and [Corollary 2](#cor-rank-product-full-rank) restore the source’s statements that a product has rank at most the rank of either factor, and that multiplying by a matrix of full column rank or by a matrix whose rank is its number of rows does not change the rank. These parts of the source are not part of this section:
 >
 > - the names “full row rank”, “full rank” and “singular”
 > - the statement that $\mathcal{C}(\mathbf{C}) \subseteq \mathcal{C}(\mathbf{A})$ exactly when $\mathbf{C} = \mathbf{A}\mathbf{B}$ for some $\mathbf{B}$, and its row space version, and the containment $\mathcal{N}(\mathbf{B}) \subseteq \mathcal{N}(\mathbf{A}\mathbf{B})$
