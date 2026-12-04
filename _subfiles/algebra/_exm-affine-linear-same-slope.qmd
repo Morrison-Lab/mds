@@ -1,0 +1,76 @@
+```{r}
+#| include: false
+# The example's Python chunks use numpy and matplotlib;
+# reticulate provisions them.
+als_py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(als_py_packages)
+```
+
+:::{#exm-affine-linear-same-slope}
+#### A linear and an affine function with the same slope
+
+Take the [slope](#def-slope) $m = 2$
+and compare the [linear function](#def-linear-function) $f(x) = 2x$,
+which has [intercept term](#def-intercept-term) $0$,
+with the [affine function](#def-affine-function) $g(x) = 2x + 1$,
+which has intercept term $1$.
+@fig-affine-linear-same-slope plots both.
+The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs,
+so the plot and the numbers quoted below come from the same arrays.
+
+```{python}
+#| label: fig-affine-linear-same-slope
+#| fig-cap: "A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2.
+#|   The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1."
+#| fig-alt: "A plot of two parallel straight lines with slope 2.
+#|   The lower line passes through the origin.
+#|   The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot."
+#| code-fold: show
+import numpy as np
+import matplotlib.pyplot as plt
+
+# One slope, two intercept terms: the only difference between the two functions.
+slope = 2.0
+intercept_lin, intercept_aff = 0.0, 1.0
+
+# Evaluate both on one grid of inputs; the plot and the text read these arrays.
+x_grid = np.linspace(-2, 2, 101)
+f_lin = slope * x_grid + intercept_lin
+g_aff = slope * x_grid + intercept_aff
+
+fig, ax = plt.subplots(figsize=(4.5, 3.5), layout="constrained")
+ax.plot(x_grid, f_lin, label="linear: $f(x) = 2x$");
+ax.plot(x_grid, g_aff, label="affine: $g(x) = 2x + 1$");
+# Mark the output at x = 0, which is the intercept term by definition.
+ax.plot([0], [intercept_aff], "o", color="C1");
+ax.axhline(0, color="gray", linewidth=0.5);
+ax.axvline(0, color="gray", linewidth=0.5);
+ax.set_xlabel("Input, $x$");
+ax.set_ylabel("Output");
+fig.legend(loc="outside lower center", ncol=2);
+plt.show()
+```
+
+The [affine](#def-affine-function) line is the linear line moved up by the intercept term.
+Doubling the input shows the other difference.
+The next chunk doubles $x = 1$ and compares the output at the doubled input with twice the original output.
+
+```{python}
+#| code-fold: show
+# Compare the output at 2x with twice the output at x, at x = 1, for each function.
+# A linear function scales exactly; an affine one does not,
+# because doubling the input doubles the slope term but leaves the intercept term alone.
+x0 = 1.0
+gap = {}
+for name, intercept in [("linear", intercept_lin), ("affine", intercept_aff)]:
+    out_of_double = slope * (2 * x0) + intercept
+    double_of_out = 2 * (slope * x0 + intercept)
+    gap[name] = double_of_out - out_of_double
+    print(f"{name}: output at 2x = {out_of_double}, twice the output at x = {double_of_out}")
+```
+
+For the linear function $f$ the two numbers agree.
+For the affine function $g$ they differ by `r reticulate::py$gap[["affine"]]`,
+which is its intercept term.
+
+:::
