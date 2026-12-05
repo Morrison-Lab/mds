@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 20:14:58 (PST)
+Last modified: 2026-12-05 00:44:57 (PST)
 
 # 1 Polynomials
 
@@ -401,7 +401,56 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 3](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
+> **Theorem 2 (The graph of an affine function passes through the origin exactly when its intercept term is zero)** Let $f(x) = m x + b$ be an [affine function](#def-affine-function). The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ contains the origin $(0, 0)$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) its [intercept term](#def-intercept-term) $b$ is $0$:
+>
+> $$(0, 0) \in \text{graph of } f
+> \iff b = 0
+> \tag{7}$$
+
+> **NOTE:**
+>
+> *Proof*. The first step uses the [definition of graph](https://morrison-lab.github.io/mcs/functions.html#def-graph):
+>
+> $$\begin{aligned}
+> (0, 0) \in \text{graph of } f
+> &\iff f(0) = 0
+> && \text{(definition of graph)}
+> \\&\iff b = 0
+> && \text{(}\href{#thm-affine-function-props}{\text{Theorem~1}}\text{, part 1: } f(0) = b \text{)}
+> \end{aligned}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 12 (Which of two lines passes through the origin)**  
+>
+> The [affine function](#def-affine-function) $f(x) = -x$ has [intercept term](#def-intercept-term) $0$, so by [Theorem 2](#thm-affine-origin) its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) passes through the origin: $f(0) = 0$. The affine function $g(x) = 3 - x$ has intercept term $3$, so its graph misses the origin: $g(0) = 3$.
+
+> **NOTE:**
+>
+> **Theorem 3 (Changing the intercept term adds a constant to every output)** Let $f(x) = m x + b$ and $g(x) = m x + (b + \delta)$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$, whose [intercept terms](#def-intercept-term) differ by $\delta$. Then $g$ adds the constant $\delta$ to every output of $f$, that is, for every $x \in \mathbb{R}$,
+>
+> $$g(x) = f(x) + \delta
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. For any $x \in \mathbb{R}$,
+>
+> $$\begin{aligned}
+> g(x)
+> &= m x + (b + \delta)
+> && \text{(definition of } g \text{)}
+> \\&= (m x + b) + \delta
+> && \text{(}\href{algebra-sums.html#thm-sum-assoc}{\text{Theorem~3 in Sums, Products and Quotients}}\text{)}
+> \\&= f(x) + \delta
+> && \text{(definition of } f \text{)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> **Example 13 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 3](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
 >
 > Show code
 >
@@ -458,6 +507,15 @@ Last modified: 2026-12-04 20:14:58 (PST)
 >
 > For the linear function $f$ the two numbers agree. For the affine function $g$ they differ by 1, which is its intercept term.
 
+> **NOTE:**
+>
+> *Remark 4* (Changing the intercept term moves the graph up or down). By [Theorem 3](#thm-affine-intercept-shift), each [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ has the point $(x, f(x) + \delta)$ of the graph of $g$ in the same column, the vertical line through $x$:
+>
+> - **Above:** $\delta > 0$ puts that point directly above $(x, f(x))$.
+> - **Below:** $\delta < 0$ puts that point directly below $(x, f(x))$.
+>
+> The graph of $g$ is therefore the graph of $f$ moved up or down by $\mathopen{}\left|\delta\right|\mathclose{}$, and both graphs keep the [slope](#def-slope) $m$.
+
 # 4 Limits of sequences
 
 > **NOTE:**
@@ -468,7 +526,7 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
+> **Example 14 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
 
 > **NOTE:**
 >
@@ -476,7 +534,7 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 13](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
+> **Example 15 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 14](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
 
 > **NOTE:**
 >
@@ -484,7 +542,7 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
+> **Example 16 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
 
 > **NOTE:**
 >
@@ -500,7 +558,7 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Non-decreasing and not)**  
+> **Example 17 (Non-decreasing and not)**  
 >
 > - $1, 2, 2, 3, 3, 3, \ldots$ is non-decreasing: a term may equal the one before it.
 >
@@ -526,7 +584,7 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
+> **Example 18 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
 >
 > $$\begin{aligned}
 > s_2 &= \frac{1}{2} + \frac{1}{4} \\
@@ -552,9 +610,9 @@ Last modified: 2026-12-04 20:14:58 (PST)
 
 > **NOTE:**
 >
-> **Example 18 (A finite and an infinite sum)**  
+> **Example 19 (A finite and an infinite sum)**  
 >
-> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 17](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
+> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 18](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
 > - For $a_i = 1$, the partial sums are $s_n = n$, which diverge to $\infty$. So $\sum_{i=1}^{\infty} 1 = \infty$.
 
 > **NOTE:**

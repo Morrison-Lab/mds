@@ -1314,6 +1314,24 @@
    "external": false
   },
   {
+   "id": "mds/algebra-polynomials#thm-affine-intercept-shift",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "thm-affine-intercept-shift",
+   "kind": "thm",
+   "title": "Changing the intercept term adds a constant to every output",
+   "external": false
+  },
+  {
+   "id": "mds/algebra-polynomials#thm-affine-origin",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "thm-affine-origin",
+   "kind": "thm",
+   "title": "The graph of an affine function passes through the origin exactly when its intercept term is zero",
+   "external": false
+  },
+  {
    "id": "mds/algebra-sums#def-associative",
    "site": "mds",
    "page": "algebra-sums",
@@ -7923,6 +7941,38 @@
   [
    "mds/algebra-polynomials#thm-affine-function-props",
    "mds/algebra-polynomials#def-affine-function"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-intercept-shift",
+   "mds/algebra-polynomials#def-affine-function"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-intercept-shift",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-intercept-shift",
+   "mds/algebra-polynomials#def-slope"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-origin",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-origin",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-origin",
+   "mds/algebra-polynomials#def-affine-function"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-origin",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "mds/algebra-polynomials#thm-affine-origin",
+   "mds/algebra-polynomials#thm-affine-function-props"
   ],
   [
    "mds/algebra-sums#def-associative",
