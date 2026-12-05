@@ -8,8 +8,8 @@
   the point $(1, 1)$ is not,
   since $1 + 1 - 1 = 1 > 0$,
   so it lies in the [half-space](linear-algebra-affine-subspaces.qmd#def-half-space)
-  where $\dprod{\vcoef}{\vx} + \intcoef > 0$,
-  a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on the page about [affine subspaces](linear-algebra-affine-subspaces.qmd#def-affine-subspace).
+  (a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on that page)
+  where $\dprod{\vcoef}{\vx} + \intcoef > 0$.
 - With $\vcoef = \vzero$, the equation reads $\intcoef = 0$:
   if $\intcoef \ne 0$, no point satisfies it,
   and if $\intcoef = 0$, every point does,
