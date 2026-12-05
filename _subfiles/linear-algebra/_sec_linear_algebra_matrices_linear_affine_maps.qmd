@@ -208,6 +208,14 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_exr-augmented-vector-misaligned.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_sol-augmented-vector-misaligned.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_thm-affine-map-zero.qmd >}}
 
 {{< slidebreak >}}
