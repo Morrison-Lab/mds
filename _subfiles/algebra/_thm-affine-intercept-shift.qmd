@@ -3,7 +3,8 @@
 
 Let $f(x) = m x + b$ and $g(x) = m x + c$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$
 and [intercept terms](#def-intercept-term) $b$ and $c$.
-Then, for every $x \in \reals$,
+Changing the intercept term from $b$ to $c$ adds the constant $c - b$ to every output:
+for every $x \in \reals$,
 
 $$
 g(x) = f(x) + (c - b)
