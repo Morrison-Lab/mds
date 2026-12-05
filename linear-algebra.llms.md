@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:16:54 (PST)
+Last modified: 2026-12-04 16:30:16 (PST)
 
 The linear algebra notes are split across these pages:
 
@@ -61,6 +61,11 @@ A link to a section, theorem or definition on this page from before the split go
 - Stanford University [\[10\]](#ref-stanford2024ee278notes) (Stanford EE 278, taught by Tsachy Weissman) applies this page’s tools to probability and inference. Its “MMSE Geometry” lecture treats the best estimate as an orthogonal [projection](linear-algebra-projections.llms.md), and its lectures on spectral decomposition, the Karhunen-Loeve expansion and principal component analysis treat [diagonalization](linear-algebra-diagonalization.llms.md) of a covariance matrix.
 - Peter Hammond’s lecture notes for a mathematics course for economics graduate students (<https://web.stanford.edu/~hammond/pjhLects.html>) include four parts on matrix algebra: [Part A](https://web.stanford.edu/~hammond/matrixAlgA20.pdf), [Part B](https://web.stanford.edu/~hammond/matrixAlgB20.pdf), [Part C](https://web.stanford.edu/~hammond/matrixAlgC20.pdf), and [Part D](https://web.stanford.edu/~hammond/matrixAlgD20.pdf).
 - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
+- [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342) at Western Washington University covers systems of linear equations, [matrices](linear-algebra-matrices.llms.md#def-matrix), linear independence, bases and [dimension](linear-algebra-bases.llms.md#def-dimension) in $\mathbb{R}^n$, [determinants](linear-algebra-determinants.llms.md#def-determinant), and [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue).
+- [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350) at Western Washington University covers [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) bases, [linear maps](linear-algebra-linear-maps.llms.md#def-linear-map), [least squares](linear-algebra-least-squares.llms.md#def-least-squares), eigenvalues and eigenvectors, and abstract [vector spaces](linear-algebra-subspaces.llms.md#def-vector-space).
+- [MATH 473, Numerical Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165294) at Western Washington University covers [norms](linear-algebra-inner-products.llms.md#def-norm), matrix factorizations, linear least squares, rounding error, conditioning and stability, and computing eigenvalues with the QR method.
+- [MATH 504, Abstract Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164382) at Western Washington University covers abstract vector spaces, linear maps, and spectral theory.
+- [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367) at Western Washington University studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-vectors.llms.md#def-distance-metric), such as the distance from one vector to another, and covers [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on metric spaces, compactness, and [continuity](calculus-integration.llms.md#def-continuous), with an emphasis on writing proofs.
 
 # Definitions on this page
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:16:54 (PST)
+Last modified: 2026-12-04 16:30:16 (PST)
 
 The calculus notes are split across these pages:
 
@@ -28,6 +28,10 @@ A link to a section, theorem or definition on this page from before the split go
 - Grinberg [\[6\]](#ref-realanalysislifesaver) (the rigorous foundations behind these results)
 - Nield [\[7\]](#ref-nield2022essential) is a short, code-driven review of the calculus used in data science (Chapter 1), with Python examples and little rigor.
 - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) is a 12-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops geometric and visual intuition for limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series.
+- [MATH 124, Calculus and Analytic Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164334) at Western Washington University covers [rates](algebra-sums.llms.md#def-rate) of change, [derivatives](calculus-derivatives.llms.md#def-derivative) and their use in optimization, and [antiderivatives](calculus-integration.llms.md#def-antiderivative).
+- [MATH 125, Calculus and Analytic Geometry II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164335) at Western Washington University covers the [definite integral](calculus-integration.llms.md#def-riemann-integral), techniques of integration, and an introduction to differential equations.
+- [MATH 226, Limits and Infinite Series](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164346) at Western Washington University treats [limits](calculus-derivatives.llms.md#def-limit) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) and [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) formally, with epsilon-delta proofs, and covers tests for the [convergence](algebra-polynomials.llms.md#def-convergent-sequence) of series and [Taylor series](calculus-taylor-series.llms.md#def-taylor-series).
+- [MATH 312, Proofs in Elementary Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164351) at Western Washington University covers open and closed [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) in the line and plane, sequences, the axiom that a set of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) that is [bounded above](algebra-convexity.llms.md#def-bounded-above) has a [least upper bound](algebra-convexity.llms.md#def-supremum), and [continuous functions](calculus-integration.llms.md#def-continuous), with an emphasis on writing proofs.
 
 # References
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:16:54 (PST)
+Last modified: 2026-12-04 16:30:16 (PST)
 
 > **NOTE:**
 >
@@ -27,6 +27,8 @@ A link to a section, theorem or definition on this page from before the split go
 - Folland [\[2\]](#ref-folland1999real) is a graduate text on measure and integration; its first chapters treat $\sigma$-algebras and measures.
 - Tao [\[3\]](#ref-tao2011measure) is a one-quarter graduate introduction to measure and integration theory that assumes only an undergraduate analysis course and builds the theory through exercises. It treats $\sigma$-algebras, measures, and Lebesgue integration.
 - Gut [\[4\]](#ref-gut2013) is a graduate course in probability that opens with a chapter on introductory measure theory.
+- [MATH 527, Real Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164391) at Western Washington University covers the theory of [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) and [integration](measures-integrals.llms.md#def-integral).
+- [MATH 528, Functional Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164392) at Western Washington University covers [vector spaces](linear-algebra-subspaces.llms.md#def-vector-space) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function), such as the $L^p$ spaces, and linear functionals on them.
 
 # References
 

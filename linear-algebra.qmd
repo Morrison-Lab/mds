@@ -127,6 +127,41 @@ goes on to the page that now holds it.
   and [Part D](https://web.stanford.edu/~hammond/matrixAlgD20.pdf).
 - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
   is a 16-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops visual and geometric intuition for vectors, linear combinations, spans, linear transformations, matrix multiplication, determinants, inverses, dot and cross products, change of basis, and eigenvectors and eigenvalues.
+- [MATH 204, Elementary Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164342)
+  at Western Washington University
+  covers systems of linear equations,
+  [matrices](linear-algebra-matrices.qmd#def-matrix),
+  linear independence, bases and [dimension](linear-algebra-bases.qmd#def-dimension) in $\reals^n$,
+  [determinants](linear-algebra-determinants.qmd#def-determinant),
+  and [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue).
+- [MATH 304, Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164350)
+  at Western Washington University
+  covers [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) bases,
+  [linear maps](linear-algebra-linear-maps.qmd#def-linear-map),
+  [least squares](linear-algebra-least-squares.qmd#def-least-squares),
+  eigenvalues and eigenvectors,
+  and abstract [vector spaces](linear-algebra-subspaces.qmd#def-vector-space).
+- [MATH 473, Numerical Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165294)
+  at Western Washington University
+  covers [norms](linear-algebra-inner-products.qmd#def-norm),
+  matrix factorizations,
+  linear least squares,
+  rounding error, <!-- check-term-links: allow: floating-point rounding error, not the prediction or iterate errors these notes define -->
+  conditioning and stability,
+  and computing eigenvalues with the QR method.
+- [MATH 504, Abstract Linear Algebra](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164382)
+  at Western Washington University
+  covers abstract vector spaces,
+  linear maps,
+  and spectral theory.
+- [MATH 421, Metric Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164367)
+  at Western Washington University
+  studies [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) with a [metric](linear-algebra-vectors.qmd#def-distance-metric),
+  such as the distance from one vector to another,
+  and covers [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on metric spaces,
+  compactness,
+  and [continuity](calculus-integration.qmd#def-continuous),
+  with an emphasis on writing proofs.
 
 # References {.unnumbered}
 

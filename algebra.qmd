@@ -36,6 +36,23 @@ goes on to the page that now holds it.
 - @rudin1976principles
   develops the real numbers, including the least upper bound property
   behind the infimum and supremum.
+- [MATH 112, Functions and Algebraic Methods](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164328)
+  at Western Washington University
+  covers [polynomials](algebra-polynomials.qmd#def-polynomial),
+  linear and quadratic equations,
+  inequalities,
+  rational expressions, <!-- check-term-links: allow: a ratio of polynomials, not the rational numbers that mcs defines -->
+  and radicals.
+- [MATH 115, Precalculus II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164330)
+  at Western Washington University
+  covers the trigonometric functions,
+  such as the [sine](algebra-trigonometry.qmd#def-sine),
+  the [unit circle](algebra-trigonometry.qmd#def-unit-circle), <!-- no-figure: a course description, and the unit circle figure is on the linked page -->
+  and right triangle trigonometry.
+- [MATH 438, Introduction to Complex Variables](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164373)
+  at Western Washington University
+  covers differentiation and [integration](calculus-integration.qmd#def-riemann-integral)
+  of functions whose values are [complex numbers](algebra-complex.qmd#def-complex-number).
 
 # References {.unnumbered}
 

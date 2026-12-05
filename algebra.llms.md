@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:16:54 (PST)
+Last modified: 2026-12-04 16:30:16 (PST)
 
 The algebra notes are split across these pages:
 
@@ -22,6 +22,9 @@ A link to a section, theorem or definition on this page from before the split go
 
 - Abramson et al. [\[1\]](#ref-abramson2021algebra) is a free online textbook on algebra and trigonometry. It covers equations, inequalities, polynomials, exponentials, logarithms, and trigonometry, which overlap with the algebra in these notes.
 - Rudin [\[2\]](#ref-rudin1976principles) develops the real numbers, including the least upper bound property behind the infimum and supremum.
+- [MATH 112, Functions and Algebraic Methods](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164328) at Western Washington University covers [polynomials](algebra-polynomials.llms.md#def-polynomial), linear and quadratic equations, inequalities, rational expressions, and radicals.
+- [MATH 115, Precalculus II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164330) at Western Washington University covers the trigonometric functions, such as the [sine](algebra-trigonometry.llms.md#def-sine), the [unit circle](algebra-trigonometry.llms.md#def-unit-circle), and right triangle trigonometry.
+- [MATH 438, Introduction to Complex Variables](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164373) at Western Washington University covers differentiation and [integration](calculus-integration.llms.md#def-riemann-integral) of functions whose values are [complex numbers](algebra-complex.llms.md#def-complex-number).
 
 # References
 
