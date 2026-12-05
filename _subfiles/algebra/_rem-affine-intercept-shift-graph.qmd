@@ -2,10 +2,11 @@
 #### Changing the intercept term moves the graph up or down
 
 By @thm-affine-intercept-shift, each [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$
-has the point $(x, f(x) + (c - b))$ of the graph of $g$ in the same column, the vertical line through $x$: <!-- check-term-links: allow: column here is a vertical line in the plane, not a matrix column -->
+has the point $(x, f(x) + (c - b))$ of the graph of $g$ in the same column, <!-- check-term-links: allow: column here is a vertical line in the plane, not a matrix column -->
+the vertical line through $x$:
 
-- **Above:** when $c > b$, that point is directly above $(x, f(x))$.
-- **Below:** when $c < b$, that point is directly below $(x, f(x))$.
+- **Above:** $c > b$ puts that point directly above $(x, f(x))$.
+- **Below:** $c < b$ puts that point directly below $(x, f(x))$.
 
 The graph of $g$ is therefore the graph of $f$ moved up or down by $\abs{c - b}$,
 and both graphs keep the [slope](#def-slope) $m$.
