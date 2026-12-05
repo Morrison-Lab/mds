@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 17:14:04 (PST)
+Last modified: 2026-12-04 20:15:01 (PST)
 
 # 1 Polynomials
 
@@ -428,9 +428,9 @@ Last modified: 2026-12-04 17:14:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Changing the intercept term adds a constant to every output)** Let $f(x) = m x + b$ and $g(x) = m x + c$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$ and [intercept terms](#def-intercept-term) $b$ and $c$. Changing the intercept term from $b$ to $c$ adds the constant $c - b$ to every output, that is, for every $x \in \mathbb{R}$,
+> **Theorem 3 (Changing the intercept term adds a constant to every output)** Let $f(x) = m x + b$ and $g(x) = m x + (b + \delta)$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$, whose [intercept terms](#def-intercept-term) differ by $\delta$. Then $g$ adds the constant $\delta$ to every output of $f$, that is, for every $x \in \mathbb{R}$,
 >
-> $$g(x) = f(x) + (c - b)
+> $$g(x) = f(x) + \delta
 > \tag{9}$$
 
 > **NOTE:**
@@ -438,15 +438,13 @@ Last modified: 2026-12-04 17:14:04 (PST)
 > *Proof*. For any $x \in \mathbb{R}$,
 >
 > $$\begin{aligned}
-> f(x) + (c - b)
-> &= (m x + b) + (c - b)
-> && \text{(definition of } f \text{)}
-> \\&= m x + (b + (c - b))
-> && \text{(}\href{algebra-sums.html#thm-sum-assoc}{\text{Theorem~3 in Sums, Products and Quotients}}\text{)}
-> \\&= m x + c
-> && (b + (c - b) = c)
-> \\&= g(x)
+> g(x)
+> &= m x + (b + \delta)
 > && \text{(definition of } g \text{)}
+> \\&= (m x + b) + \delta
+> && \text{(}\href{algebra-sums.html#thm-sum-assoc}{\text{Theorem~3 in Sums, Products and Quotients}}\text{)}
+> \\&= f(x) + \delta
+> && \text{(definition of } f \text{)}
 > \end{aligned}
 > \tag{10}$$
 
@@ -511,12 +509,12 @@ Last modified: 2026-12-04 17:14:04 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Changing the intercept term moves the graph up or down). By [Theorem 3](#thm-affine-intercept-shift), each [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ has the point $(x, f(x) + (c - b))$ of the graph of $g$ in the same column, the vertical line through $x$:
+> *Remark 4* (Changing the intercept term moves the graph up or down). By [Theorem 3](#thm-affine-intercept-shift), each [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ has the point $(x, f(x) + \delta)$ of the graph of $g$ in the same column, the vertical line through $x$:
 >
-> - **Above:** $c > b$ puts that point directly above $(x, f(x))$.
-> - **Below:** $c < b$ puts that point directly below $(x, f(x))$.
+> - **Above:** $\delta > 0$ puts that point directly above $(x, f(x))$.
+> - **Below:** $\delta < 0$ puts that point directly below $(x, f(x))$.
 >
-> The graph of $g$ is therefore the graph of $f$ moved up or down by $\mathopen{}\left|c - b\right|\mathclose{}$, and both graphs keep the [slope](#def-slope) $m$.
+> The graph of $g$ is therefore the graph of $f$ moved up or down by $\mathopen{}\left|\delta\right|\mathclose{}$, and both graphs keep the [slope](#def-slope) $m$.
 
 # 4 Limits of sequences
 
