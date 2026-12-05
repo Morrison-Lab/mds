@@ -1,16 +1,36 @@
-::: {#thm-bias-trick}
+::: {#thm-augmented-vector-affine}
 
-#### The padded 1 absorbs the intercept
+#### An affine function is a dot product with the augmented vector
 
-Let $\vx \in \reals^p$ and $\vcoef_{\text{slope}} \in \reals^p$, and set $\vfeatmap(\vx) = \tp{[1, \tp{\vx}]} \in \reals^{p^*}$ and $\vcoef = \tp{[\coef{0}, \tp{\vcoef_{\text{slope}}}]} \in \reals^{p^*}$ with $p^* = p + 1$.
-Then the padded 1 absorbs the [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) $\coef{0}$ into one [inner product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product):
+Let $\vec{w} \in \reals^p$ and $b \in \reals$,
+and let $\vecf{v} = \tp{(b, w_1, \ldots, w_p)} \in \reals^{p+1}$.
+Then for every $\vx \in \reals^p$,
+the [affine function](#def-affine-map) $\dprod{\vec{w}}{\vx} + b$ (@eq-linear-scalar)
+is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of $\vecf{v}$ with the [augmented vector](#def-augmented-vector) $\aug{\vx}$:
 
 $$
-\dprod{\vcoef}{\vfeatmap(\vx)} = \dprod{\vcoef_{\text{slope}}}{\vx} + \coef{0}.
-$$
+\dprod{\vecf{v}}{\aug{\vx}} = \dprod{\vec{w}}{\vx} + b.
+$$ {#eq-augmented-vector-affine}
 
 :::
 
 ::: proof
-This is the solution to @exr-bias-trick: see @sol-bias-trick.
+
+By @def-augmented-vector, $\aug{\vx} = \tp{(1, x_1, \ldots, x_p)}$.
+Index the entries of $\vecf{v}$ and $\aug{\vx}$ from $0$, so that $v_0 = b$ and the zeroth entry of $\aug{\vx}$ is $1$.
+
+$$
+\begin{aligned}
+\dprod{\vecf{v}}{\aug{\vx}}
+&= b \cd 1 + \sum_{i=1}^{p} w_i x_i
+&& \text{(definition of the dot product)} \\
+&= b + \sum_{i=1}^{p} w_i x_i
+&& \text{($b \cd 1 = b$)} \\
+&= b + \dprod{\vec{w}}{\vx}
+&& \text{(definition of the dot product)} \\
+&= \dprod{\vec{w}}{\vx} + b
+&& \text{(addition is commutative)}
+\end{aligned}
+$$ {#eq-augmented-vector-affine-proof}
+
 :::

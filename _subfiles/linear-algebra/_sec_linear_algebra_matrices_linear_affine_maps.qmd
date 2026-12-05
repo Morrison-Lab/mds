@@ -188,6 +188,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_thm-augmented-vector-affine.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_thm-affine-map-zero.qmd >}}
 
 {{< slidebreak >}}
