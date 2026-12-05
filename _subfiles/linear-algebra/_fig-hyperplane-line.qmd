@@ -76,7 +76,8 @@ plt.show();
 :::
 
 The [hyperplane](#def-hyperplane) $\dprod{\vcoef}{\vx} + \intcoef = 0$ in @exm-hyperplane, with $\vcoef = (1, 1)$ and $\intcoef = -1$, is the blue line.
-The [normal vector](#def-normal-vector) $\vcoef$ (vermilion arrow) is at a right angle to the line
-and points to the side that holds $(1, 1)$.
+The [normal vector](#def-normal-vector) $\vcoef$ (vermilion arrow) is at a right [angle](linear-algebra-angles.qmd#def-angle) to the line
+and points to the side that holds $(1, 1)$. <!-- check-term-links: allow: "points" is the verb here, not the noun for elements of R^p -->
+
 
 :::
