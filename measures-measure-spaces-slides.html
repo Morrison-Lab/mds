@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 01:30:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-05 03:20:28 (PST)</p>
 </section><section class="slide level2"></section><section id="measures" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Measures</h2>
 </section><section class="slide level2"><div id="def-measure" class="theorem definition">
@@ -537,7 +537,7 @@ Figure&nbsp;1: The plot shows the <a href="https://morrison-lab.github.io/mcs/fu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-measure-spaces_files/figure-revealjs/almost-everywhere-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The plot shows the function g of Example&nbsp;7 on [-3, 3]. It is x^2 except at the integers, where it is -1. It falls below the dashed line g = 0 only at those points, which together have measure zero, so g \ge 0 almost everywhere."><img data-src="measures-measure-spaces_files/figure-revealjs/almost-everywhere-r-1.png" alt="Plot of a function for x from minus 3 to 3. A blue parabola, x squared, opens upward with its lowest value 0 at x of 0. At each of the integers minus 3 to 3, the parabola has an open circle, and a vermilion filled point sits below the axis at the value minus 1." width="480"></a></p>
+<figure><p><a href="measures-measure-spaces_files/figure-html/almost-everywhere-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The plot shows the function g of Example&nbsp;7 on [-3, 3]. It is x^2 except at the integers, where it is -1. It falls below the dashed line g = 0 only at those points, which together have measure zero, so g \ge 0 almost everywhere."><img data-src="measures-measure-spaces_files/figure-html/almost-everywhere-r-1.png" alt="Plot of a function for x from minus 3 to 3. A blue parabola, x squared, opens upward with its lowest value 0 at x of 0. At each of the integers minus 3 to 3, the parabola has an open circle, and a vermilion filled point sits below the axis at the value minus 1." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -547,7 +547,7 @@ Figure&nbsp;1: The plot shows the <a href="https://morrison-lab.github.io/mcs/fu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-measure-spaces_files/figure-revealjs/almost-everywhere-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The plot shows the function g of Example&nbsp;7 on [-3, 3]. It is x^2 except at the integers, where it is -1. It falls below the dashed line g = 0 only at those points, which together have measure zero, so g \ge 0 almost everywhere."><img data-src="measures-measure-spaces_files/figure-revealjs/almost-everywhere-python-1.png" alt="Plot of a function for x from minus 3 to 3. A blue parabola, x squared, opens upward with its lowest value 0 at x of 0. At each of the integers minus 3 to 3, the parabola has an open circle, and a vermilion filled point sits below the axis at the value minus 1." width="480"></a></p>
+<figure><p><a href="measures-measure-spaces_files/figure-html/almost-everywhere-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The plot shows the function g of Example&nbsp;7 on [-3, 3]. It is x^2 except at the integers, where it is -1. It falls below the dashed line g = 0 only at those points, which together have measure zero, so g \ge 0 almost everywhere."><img data-src="measures-measure-spaces_files/figure-html/almost-everywhere-python-1.png" alt="Plot of a function for x from minus 3 to 3. A blue parabola, x squared, opens upward with its lowest value 0 at x of 0. At each of the integers minus 3 to 3, the parabola has an open circle, and a vermilion filled point sits below the axis at the value minus 1." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1132,41 +1132,6 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

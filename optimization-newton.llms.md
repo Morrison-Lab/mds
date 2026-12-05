@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 01:30:36 (PST)
+Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
@@ -523,13 +523,13 @@ Last modified: 2026-12-05 01:30:36 (PST)
 > nc_err_ax = [x - 2 for x in nc_x_ax]
 > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > ax.semilogy(range(4), nc_err_ax, "o-", color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7efd2f279e50>]
+> #> [<matplotlib.lines.Line2D object at 0x73b1435d1e50>]
 > ax.set_xlabel("iteration t")
 > #> Text(0.5, 0, 'iteration t')
 > ax.set_ylabel("error of the iterate")
 > #> Text(0, 0.5, 'error of the iterate')
 > ax.set_xticks(range(4))
-> #> [<matplotlib.axis.XTick object at 0x7efd2f257890>, <matplotlib.axis.XTick object at 0x7efd2f279f90>, <matplotlib.axis.XTick object at 0x7efd2f27a710>, <matplotlib.axis.XTick object at 0x7efd2f27ae90>]
+> #> [<matplotlib.axis.XTick object at 0x73b1435af890>, <matplotlib.axis.XTick object at 0x73b1435d1f90>, <matplotlib.axis.XTick object at 0x73b1435d2710>, <matplotlib.axis.XTick object at 0x73b1435d2e90>]
 > plt.show();
 > ```
 >
@@ -601,15 +601,15 @@ Last modified: 2026-12-05 01:30:36 (PST)
 > > nx_f_max_py = (-2)**3 / 3 - 4 * (-2)
 > > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 > > ax.plot(nx_x_py, nx_f_py, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7efd2f317250>]
+> > #> [<matplotlib.lines.Line2D object at 0x73b1436bb250>]
 > > ax.plot(nx_x_py, nx_q_py, "--", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7efd2f317110>]
+> > #> [<matplotlib.lines.Line2D object at 0x73b1436bb110>]
 > > ax.plot([-2.5], [nx_f0_py], "o", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7efd2f315f90>]
+> > #> [<matplotlib.lines.Line2D object at 0x73b1436b9f90>]
 > > ax.plot([-2.05], [nx_q_step_py], "^", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7efd2f317890>]
+> > #> [<matplotlib.lines.Line2D object at 0x73b1436bb890>]
 > > ax.plot([-2], [nx_f_max_py], "s", color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7efd2f317610>]
+> > #> [<matplotlib.lines.Line2D object at 0x73b1436bb610>]
 > > ax.set_ylim(-2, 6.5)
 > > #> (-2.0, 6.5)
 > > ax.set_xlabel("x")
@@ -723,7 +723,7 @@ Last modified: 2026-12-05 01:30:36 (PST)
 > > nq_z_py = (nq_xx_py**2 + 3 * nq_yy_py**2) / 2
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > > ax.contour(nq_xx_py, nq_yy_py, nq_z_py, levels=10, colors="#0072B2")
-> > #> <matplotlib.contour.QuadContourSet object at 0x7efd2f335d30>
+> > #> <matplotlib.contour.QuadContourSet object at 0x73b1436d9d30>
 > > ax.annotate("", xy=(0.764, -1.236), xytext=(3, 1),
 > >             arrowprops={"arrowstyle": "->", "color": "grey"})
 > > #> Text(3, 1, '')
@@ -731,7 +731,7 @@ Last modified: 2026-12-05 01:30:36 (PST)
 > >             arrowprops={"arrowstyle": "->", "color": "#D55E00"})
 > > #> Text(3, 1, '')
 > > ax.plot([3], [1], "ko")
-> > #> [<matplotlib.lines.Line2D object at 0x7efd2cdc2710>]
+> > #> [<matplotlib.lines.Line2D object at 0x73b1411a6710>]
 > > ax.set_aspect("equal")
 > > ax.set_xlabel("x1")
 > > #> Text(0.5, 0, 'x1')
@@ -826,11 +826,11 @@ Last modified: 2026-12-05 01:30:36 (PST)
 > > fig = plt.figure(figsize=(6, 4.5))
 > > ax = fig.add_subplot(projection="3d")
 > > ax.plot_surface(nq_x1_3d, nq_x2_3d, nq_z_3d, color="#0072B2", alpha=0.6)
-> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x7efd2f3374d0>
+> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x73b1436db4d0>
 > > ax.scatter([3], [1], [6], color="#D55E00", label="start")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7efd2f337620>
+> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x73b1436db620>
 > > ax.scatter([0], [0], [0], color="black", label="minimizer")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7efd2cc72c10>
+> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x73b140f9ec10>
 > > ax.set_xlabel("x1")
 > > #> Text(0.5, 0, 'x1')
 > > ax.set_ylabel("x2")
@@ -838,7 +838,7 @@ Last modified: 2026-12-05 01:30:36 (PST)
 > > ax.set_zlabel("f(x)")
 > > #> Text(0.5, 0, 'f(x)')
 > > ax.legend(loc="upper right")
-> > #> <matplotlib.legend.Legend object at 0x7efd2f337770>
+> > #> <matplotlib.legend.Legend object at 0x73b1436db770>
 > > plt.show();
 > > ```
 > >
