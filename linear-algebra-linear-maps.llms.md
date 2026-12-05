@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 03:20:27 (PST)
+Last modified: 2026-12-05 04:18:13 (PST)
 
 # 1 Linear and affine maps
 
@@ -722,10 +722,50 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (An affine map sends zero to its offset)** An [affine map](#def-affine-map) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ sends the [zero vector](linear-algebra-vectors.llms.md#def-zero-vector) to its [offset](#def-affine-offset) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$:
+> **Theorem 5 (An affine function is a dot product with the augmented vector)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathbb{R}^p$ and $b \in \mathbb{R}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = {(b, w_1, \ldots, w_p)}^{\top} \in \mathbb{R}^{p+1}$. Then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, the [affine function](#def-affine-map) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ ([Equation 1](#eq-linear-scalar)) is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ with the [augmented vector](#def-augmented-vector) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}$:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b.
+> \tag{3}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Definition 9](#def-augmented-vector), ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}} = {(1, x_1, \ldots, x_p)}^{\top}$. Index the entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}$ from $0$, so that $v_0 = b$ and the zeroth entry of ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}$ is $1$.
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}
+> &= b \cdot 1 + \sum_{i=1}^{p} w_i x_i
+> && \text{(definition of the dot product)} \\
+> &= b + \sum_{i=1}^{p} w_i x_i
+> && \text{($b \cdot 1 = b$)} \\
+> &= b + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(definition of the dot product)} \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b
+> && \text{(addition is commutative)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Example 11 (One input)**  
+>
+> With one [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) ($p = 1$), the [affine function of one variable](algebra-polynomials.llms.md#def-affine-function) $f(x) = 7 - 2x$ has $w_1 = -2$ and $b = 7$, so [Theorem 5](#thm-augmented-vector-affine) writes it with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = {(7, -2)}^{\top}$ and ${x}^{\mathrm{aug}} = {(1, x)}^{\top}$. At $x = 3$:
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot {x}^{\mathrm{aug}}
+> &= 7 \cdot 1 + (-2) \cdot 3 \\
+> &= 1, \\
+> f(3)
+> &= 7 - 2 \cdot 3 \\
+> &= 1.
+> \end{aligned}
+> \tag{5}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (An affine map sends zero to its offset)** An [affine map](#def-affine-map) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ sends the [zero vector](linear-algebra-vectors.llms.md#def-zero-vector) to its [offset](#def-affine-offset) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$:
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}.
-> \tag{3}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -755,7 +795,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> **Exercise 15 (Recovering a column of an affine map’s matrix from two values)** [Theorem 5](#thm-affine-map-zero) says that the value of an [affine map](#def-affine-map) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is its [offset](#def-affine-offset), so subtracting that value isolates the [matrix](linear-algebra-matrices.llms.md#def-matrix) part. Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ be an affine map from $\mathbb{R}^2$ to $\mathbb{R}^2$ with
+> **Exercise 15 (Recovering a column of an affine map’s matrix from two values)** [Theorem 6](#thm-affine-map-zero) says that the value of an [affine map](#def-affine-map) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is its [offset](#def-affine-offset), so subtracting that value isolates the [matrix](linear-algebra-matrices.llms.md#def-matrix) part. Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ be an affine map from $\mathbb{R}^2$ to $\mathbb{R}^2$ with
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \begin{bmatrix}1 \\ 2\end{bmatrix},
 > \qquad
@@ -769,7 +809,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> *Solution 15*. By [Theorem 5](#thm-affine-map-zero), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = {(1, 2)}^{\top}$. So
+> *Solution 15*. By [Theorem 6](#thm-affine-map-zero), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = {(1, 2)}^{\top}$. So
 >
 > $$\begin{aligned}
 > \mathbf{A} \begin{bmatrix}1 \\ 0\end{bmatrix}
@@ -784,10 +824,10 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (An affine map is linear exactly when its offset is zero)** An [affine map](#def-affine-map) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is [linear](#def-linear-map) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) its [offset](#def-affine-offset) is zero:
+> **Theorem 7 (An affine map is linear exactly when its offset is zero)** An [affine map](#def-affine-map) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ is [linear](#def-linear-map) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) its [offset](#def-affine-offset) is zero:
 >
 > $$f \text{ is linear} \iff \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
-> \tag{4}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -798,15 +838,15 @@ Last modified: 2026-12-05 03:20:27 (PST)
 > &= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},
 > \end{aligned}$$
 >
-> which is linear by [Theorem 2](#thm-matrix-map-linear). Conversely, if $f$ is linear, then $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ by [Theorem 1](#thm-linear-map-zero), and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ by [Theorem 5](#thm-affine-map-zero), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> which is linear by [Theorem 2](#thm-matrix-map-linear). Conversely, if $f$ is linear, then $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ by [Theorem 1](#thm-linear-map-zero), and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ by [Theorem 6](#thm-affine-map-zero), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >
-> **Example 11 (Two affine maps with the same matrix)** Let $\mathbf{A} = \begin{bmatrix}2 & 0 \\ 1 & 1\end{bmatrix}$, the matrix of the linear map in [Example 3](#exm-linear-map). $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has offset $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so it is linear. $g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}1 \\ 0\end{bmatrix}$ has offset $\begin{bmatrix}1 \\ 0\end{bmatrix} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so by [Theorem 6](#thm-affine-linear-iff) it is not linear: indeed $g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \begin{bmatrix}1 \\ 0\end{bmatrix}$, not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> **Example 12 (Two affine maps with the same matrix)** Let $\mathbf{A} = \begin{bmatrix}2 & 0 \\ 1 & 1\end{bmatrix}$, the matrix of the linear map in [Example 3](#exm-linear-map). $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has offset $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so it is linear. $g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}1 \\ 0\end{bmatrix}$ has offset $\begin{bmatrix}1 \\ 0\end{bmatrix} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so by [Theorem 7](#thm-affine-linear-iff) it is not linear: indeed $g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \begin{bmatrix}1 \\ 0\end{bmatrix}$, not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >
-> **Exercise 16 (Choosing a constant that makes an affine map linear)** By [Theorem 6](#thm-affine-linear-iff), an [affine map](#def-affine-map) is a [linear map](#def-linear-map) exactly when its [offset](#def-affine-offset) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. For $c \in \mathbb{R}$, let $f: \mathbb{R}^2 \to \mathbb{R}^2$ be
+> **Exercise 16 (Choosing a constant that makes an affine map linear)** By [Theorem 7](#thm-affine-linear-iff), an [affine map](#def-affine-map) is a [linear map](#def-linear-map) exactly when its [offset](#def-affine-offset) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. For $c \in \mathbb{R}$, let $f: \mathbb{R}^2 \to \mathbb{R}^2$ be
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 - x_2 + c - 2,\ 3 x_1 + c^2 - 4).$$
 >
@@ -822,7 +862,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix}1 & -1 \\ 3 & 0\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}c - 2 \\ c^2 - 4\end{bmatrix},$$
 >
-> so its [offset](#def-affine-offset) is ${(c - 2,\ c^2 - 4)}^{\top}$. By [Theorem 6](#thm-affine-linear-iff), $f$ is linear exactly when both entries are $0$. The first entry is $0$ only for $c = 2$, and then the second entry is $2^2 - 4 = 0$ too.
+> so its [offset](#def-affine-offset) is ${(c - 2,\ c^2 - 4)}^{\top}$. By [Theorem 7](#thm-affine-linear-iff), $f$ is linear exactly when both entries are $0$. The first entry is $0$ only for $c = 2$, and then the second entry is $2^2 - 4 = 0$ too.
 
 > **NOTE:**
 >
@@ -830,7 +870,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p.
-> \tag{5}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -863,16 +903,16 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (An affine map determines its matrix and offset)** If an [affine map](#def-affine-map) $f$ satisfies $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}'$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, then the two [formulas](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression) have the same [matrix](linear-algebra-matrices.llms.md#def-matrix) and the same [offset](#def-affine-offset):
+> **Theorem 8 (An affine map determines its matrix and offset)** If an [affine map](#def-affine-map) $f$ satisfies $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}'$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, then the two [formulas](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression) have the same [matrix](linear-algebra-matrices.llms.md#def-matrix) and the same [offset](#def-affine-offset):
 >
 > $$\mathbf{A}' = \mathbf{A}
 > \quad \text{and} \quad
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}' = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}.
-> \tag{6}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 5](#thm-affine-map-zero), applied to each formula,
+> *Proof*. By [Theorem 6](#thm-affine-map-zero), applied to each formula,
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} &= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \\
@@ -890,7 +930,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> **Exercise 18 (Matching the offsets of two formulas for one affine map)** [Theorem 7](#thm-affine-map-unique) says that an [affine map](#def-affine-map) has only one [matrix](linear-algebra-matrices.llms.md#def-matrix) and one [offset](#def-affine-offset), so two ways of writing the same map must agree term by term. For $c \in \mathbb{R}$, suppose that
+> **Exercise 18 (Matching the offsets of two formulas for one affine map)** [Theorem 8](#thm-affine-map-unique) says that an [affine map](#def-affine-map) has only one [matrix](linear-algebra-matrices.llms.md#def-matrix) and one [offset](#def-affine-offset), so two ways of writing the same map must agree term by term. For $c \in \mathbb{R}$, suppose that
 >
 > $$\begin{bmatrix}1 & 0 \\ 2 & 1\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}3 \\ 1\end{bmatrix}
 > = \begin{bmatrix}1 & 0 \\ 2 & 1\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}c \\ 1\end{bmatrix}
@@ -904,11 +944,11 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> *Solution 18*. $c = 3$. Both sides describe the same [affine map](#def-affine-map). By [Theorem 7](#thm-affine-map-unique), the two sides have the same [offset](#def-affine-offset), so ${(3, 1)}^{\top} = {(c, 1)}^{\top}$ and $c = 3$. Setting $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ gives the same answer directly.
+> *Solution 18*. $c = 3$. Both sides describe the same [affine map](#def-affine-map). By [Theorem 8](#thm-affine-map-unique), the two sides have the same [offset](#def-affine-offset), so ${(3, 1)}^{\top} = {(c, 1)}^{\top}$ and $c = 3$. Setting $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ gives the same answer directly.
 
 > **NOTE:**
 >
-> *Remark 3* (“Linear” in this site, and in machine learning and statistics). This site uses “linear” only in the sense of [Definition 3](#def-linear-map), so by [Theorem 6](#thm-affine-linear-iff) a function with a nonzero offset is affine but not linear. For functions of one variable, this is the same split as [affine](algebra-polynomials.llms.md#def-affine-function) $a x + b$ versus [linear](algebra-polynomials.llms.md#def-linear-function) $a x$ on the algebra page. (The algebra page writes these as $m x + b$ and $m x$; here $m$ already names the number of outputs.)
+> *Remark 3* (“Linear” in this site, and in machine learning and statistics). This site uses “linear” only in the sense of [Definition 3](#def-linear-map), so by [Theorem 7](#thm-affine-linear-iff) a function with a nonzero offset is affine but not linear. For functions of one variable, this is the same split as [affine](algebra-polynomials.llms.md#def-affine-function) $a x + b$ versus [linear](algebra-polynomials.llms.md#def-linear-function) $a x$ on the algebra page. (The algebra page writes these as $m x + b$ and $m x$; here $m$ already names the number of outputs.)
 >
 > Machine learning and statistics often call any function of the form [Equation 1](#eq-linear-scalar) “linear”, as in a *linear model* in statistics or a *linear layer* in a neural network, and call the offset $b$ the bias (machine learning) or the intercept (statistics), as [Definition 7](#def-affine-map) notes. A model with an intercept is affine in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ but linear in its coefficients $(b, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})$, and that is the sense of “linear” in “linear model”: it stays linear in the coefficients even when the inputs are transformed: $w_1 x + w_2 x^2 + b$ is not affine in $x$, but it is linear in $(b, w_1, w_2)$. Separately, the affine function $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b$ is a linear function of the augmented vector ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}$ ([Definition 9](#def-augmented-vector)), with $b$ as the coefficient on its first entry.
 
@@ -921,7 +961,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 >
 > **Definition 10 (Hyperplane)** A **hyperplane** [\[5\]](#ref-wikipedia_hyperplane) in $\mathbb{R}^p$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ satisfying
 >
-> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 \tag{7}$$
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 \tag{10}$$
 >
 > for some vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^p \setminus \{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\}$ and number $\beta_{0}\in \mathbb{R}$. The number $\beta_{0}$ is the [offset of](#def-affine-offset) the hyperplane.
 
@@ -931,7 +971,7 @@ Last modified: 2026-12-05 03:20:27 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A line in** $\mathbb{R}^2$, and why the normal vector must be nonzero)  
+> **Example 13 (A line in** $\mathbb{R}^2$, and why the normal vector must be nonzero)  
 >
 > - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, the [hyperplane](#def-hyperplane) in $\mathbb{R}^2$ is the line $x_1 + x_2 - 1 = 0$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(1, 0)$ is on it, since $1 + 0 - 1 = 0$; the point $(1, 1)$ is not, since $1 + 1 - 1 = 1 > 0$, so it lies in the [half-space](linear-algebra-affine-subspaces.llms.md#def-half-space) (a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on that page) where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}> 0$.
 > - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the equation reads $\beta_{0}= 0$: if $\beta_{0}\ne 0$, no point satisfies it, and if $\beta_{0}= 0$, every point does, so the set is empty or all of $\mathbb{R}^2$, not a line. That degenerate case is why the definition requires $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
@@ -996,13 +1036,13 @@ Last modified: 2026-12-05 03:20:27 (PST)
 > >
 > > ## R
 > >
-> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -0.5 to 2. The point (1, 0) lies on the line. The point (1, 1) lies above and to the right of it. A vermilion arrow from (0.5, 0.5), a point on the line, to (1.5, 1.5) shows the normal vector (1, 1), at a right angle to the line and pointing toward (1, 1).](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-r-1.png)](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-r-1.png "Figure 1: The hyperplane \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 in Example 12, with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1) and \beta_{0}= -1, is the blue line. The normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} (vermilion arrow) is at a right angle to the line, a term defined later, on the angles page. The arrow aims at the side that holds (1, 1).")
+> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -0.5 to 2. The point (1, 0) lies on the line. The point (1, 1) lies above and to the right of it. A vermilion arrow from (0.5, 0.5), a point on the line, to (1.5, 1.5) shows the normal vector (1, 1), at a right angle to the line and pointing toward (1, 1).](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-r-1.png)](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-r-1.png "Figure 1: The hyperplane \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 in Example 13, with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1) and \beta_{0}= -1, is the blue line. The normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} (vermilion arrow) is at a right angle to the line, a term defined later, on the angles page. The arrow aims at the side that holds (1, 1).")
 > >
 > > ## Python
 > >
-> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -0.5 to 2. The point (1, 0) lies on the line. The point (1, 1) lies above and to the right of it. A vermilion arrow from (0.5, 0.5), a point on the line, to (1.5, 1.5) shows the normal vector (1, 1), at a right angle to the line and pointing toward (1, 1).](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-python-1.png)](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-python-1.png "Figure 1: The hyperplane \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 in Example 12, with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1) and \beta_{0}= -1, is the blue line. The normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} (vermilion arrow) is at a right angle to the line, a term defined later, on the angles page. The arrow aims at the side that holds (1, 1).")
+> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -0.5 to 2. The point (1, 0) lies on the line. The point (1, 1) lies above and to the right of it. A vermilion arrow from (0.5, 0.5), a point on the line, to (1.5, 1.5) shows the normal vector (1, 1), at a right angle to the line and pointing toward (1, 1).](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-python-1.png)](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-python-1.png "Figure 1: The hyperplane \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 in Example 13, with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1) and \beta_{0}= -1, is the blue line. The normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} (vermilion arrow) is at a right angle to the line, a term defined later, on the angles page. The arrow aims at the side that holds (1, 1).")
 > >
-> > Figure 1: The [hyperplane](#def-hyperplane) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$ in [Example 12](#exm-hyperplane), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, is the blue line. The [normal vector](#def-normal-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (vermilion arrow) is at a right [angle](linear-algebra-angles.llms.md#def-angle) to the line, a term defined later, on the angles page. The arrow aims at the side that holds $(1, 1)$.
+> > Figure 1: The [hyperplane](#def-hyperplane) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$ in [Example 13](#exm-hyperplane), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, is the blue line. The [normal vector](#def-normal-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (vermilion arrow) is at a right [angle](linear-algebra-angles.llms.md#def-angle) to the line, a term defined later, on the angles page. The arrow aims at the side that holds $(1, 1)$.
 
 > **NOTE:**
 >

@@ -4131,6 +4131,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-linear-maps#thm-augmented-vector-affine",
+   "site": "mds",
+   "page": "linear-algebra-linear-maps",
+   "div": "thm-augmented-vector-affine",
+   "kind": "thm",
+   "title": "An affine function is a dot product with the augmented vector",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-linear-maps#thm-linear-map-lincom",
    "site": "mds",
    "page": "linear-algebra-linear-maps",
@@ -10053,6 +10062,18 @@
   [
    "mds/linear-algebra-linear-maps#thm-affine-map-zero",
    "mds/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-augmented-vector-affine",
+   "mds/linear-algebra-linear-maps#def-affine-map"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-augmented-vector-affine",
+   "mds/linear-algebra-linear-maps#def-augmented-vector"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#thm-augmented-vector-affine",
+   "mds/linear-algebra-vectors#def-dot-product"
   ],
   [
    "mds/linear-algebra-linear-maps#thm-linear-map-lincom",
