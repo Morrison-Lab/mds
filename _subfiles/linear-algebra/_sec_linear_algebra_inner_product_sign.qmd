@@ -6,4 +6,8 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_rem-linear-function-inner-product.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_rem-angle-unit-circle-angle.qmd >}}
