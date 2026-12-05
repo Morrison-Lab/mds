@@ -168,6 +168,18 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_def-slope-affine-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-slope-affine-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_rem-affine-function-reading.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_exr-affine-offset-practice.qmd >}}
 
 {{< slidebreak >}}
