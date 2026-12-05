@@ -9,10 +9,6 @@ $$
 g(x) = f(x) + (c - b)
 $$ {#eq-affine-intercept-shift}
 
-So the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g$ is the graph of $f$ moved up by $c - b$
-(down, when $c - b$ is negative),
-and both graphs have slope $m$.
-
 :::
 
 ::: proof
@@ -32,8 +28,5 @@ f(x) + (c - b)
 && \text{(definition of } g \text{)}
 \ea
 $$ {#eq-affine-intercept-shift-proof}
-
-So each point $(x, f(x))$ of the graph of $f$ has the point $(x, f(x) + (c - b))$ of the graph of $g$ directly above or below it, a distance $\abs{c - b}$ away.
-Both functions have the same coefficient $m$ on $x$, which is the slope of each (@def-slope).
 
 :::

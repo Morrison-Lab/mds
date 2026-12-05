@@ -2,7 +2,7 @@
 #### The graph of an affine function passes through the origin exactly when its intercept term is zero
 
 Let $f(x) = m x + b$ be an [affine function](#def-affine-function).
-The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ contains the origin $(0, 0)$ if and only if its [intercept term](#def-intercept-term) $b$ is $0$:
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ contains the origin $(0, 0)$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) its [intercept term](#def-intercept-term) $b$ is $0$:
 
 $$
 (0, 0) \in \text{graph of } f

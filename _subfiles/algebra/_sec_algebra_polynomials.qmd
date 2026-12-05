@@ -140,6 +140,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_rem-affine-intercept-shift-graph.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_exm-affine-linear-same-slope.qmd >}}
 
 # Limits of sequences {#sec-sequence-limits}
