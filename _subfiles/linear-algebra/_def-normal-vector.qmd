@@ -5,4 +5,6 @@ In @def-hyperplane, the vector $\vcoef$ is a **normal vector**
 [@wikipedia_normal_geometry]
 of the hyperplane.
 
+<!-- no-figure: @fig-hyperplane-line in @exm-hyperplane, right after this definition, draws a normal vector of a hyperplane -->
+
 :::
