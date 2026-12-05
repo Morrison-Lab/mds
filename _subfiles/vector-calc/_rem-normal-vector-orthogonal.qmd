@@ -1,0 +1,16 @@
+::: {#rem-normal-vector-orthogonal}
+
+#### Why the coefficient vector is called normal
+
+Let $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \coef{0}$ with $\vcoef \neq \vzero$.
+The [normal vector](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-normal-vector) $\vcoef$ is [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors) to the difference of any two vectors in the same [level set](https://morrison-lab.github.io/mds/vector-calculus-gradients.html#def-level-set),
+because [a hyperplane is a translated subspace](https://morrison-lab.github.io/mds/linear-algebra-rank-nullity.html#thm-hyperplane-subspace).
+This orthogonality is why $\vcoef$ is called *normal*. <!-- check-term-links: allow: the sentence names the word itself, which the normal-vector link above defines -->
+
+[A step of $t$ along the normal vector changes $\modmem$ by $t\norm{\vcoef}^2$](https://morrison-lab.github.io/mds/vector-calculus.html#thm-normal-vector-uphill),
+so a step with $t > 0$ lands in a level set with a larger value,
+and $\vcoef$ is directed toward increasing values of $\modmem$.
+Among [unit vectors](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-unit-vector),
+[the direction of $\vcoef$ gives the largest change](https://morrison-lab.github.io/mds/vector-calculus.html#thm-normal-vector-steepest).
+
+:::
