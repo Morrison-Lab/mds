@@ -1,9 +1,10 @@
 :::{#thm-affine-intercept-shift}
-#### Changing the intercept term adds the same number to every output
+#### Changing the intercept term adds a constant to every output
 
 Let $f(x) = m x + b$ and $g(x) = m x + c$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$
 and [intercept terms](#def-intercept-term) $b$ and $c$.
-Changing the intercept term from $b$ to $c$ adds the constant $c - b$ to every output:
+Changing the intercept term from $b$ to $c$ adds the constant $c - b$ to every output: <!-- check-term-links: allow: "constant" here is the number c - b, not a constant function -->
+
 for every $x \in \reals$,
 
 $$
