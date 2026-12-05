@@ -1,0 +1,39 @@
+:::{#thm-affine-intercept-shift}
+#### Changing the intercept term adds a constant to every output
+
+Let $f(x) = m x + b$ and $g(x) = m x + c$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$
+and [intercept terms](#def-intercept-term) $b$ and $c$.
+Then, for every $x \in \reals$,
+
+$$
+g(x) = f(x) + (c - b)
+$$ {#eq-affine-intercept-shift}
+
+So the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g$ is the graph of $f$ moved up by $c - b$
+(down, when $c - b$ is negative),
+and both graphs have slope $m$.
+
+:::
+
+::: proof
+
+For any $x \in \reals$,
+
+$$
+\ba
+f(x) + (c - b)
+&= (m x + b) + (c - b)
+&& \text{(definition of } f \text{)}
+\\&= m x + (b + (c - b))
+&& \text{(@thm-sum-assoc)}
+\\&= m x + c
+&& (b + (c - b) = c)
+\\&= g(x)
+&& \text{(definition of } g \text{)}
+\ea
+$$ {#eq-affine-intercept-shift-proof}
+
+So each point $(x, f(x))$ of the graph of $f$ has the point $(x, f(x) + (c - b))$ of the graph of $g$ directly above or below it, a distance $\abs{c - b}$ away.
+Both functions have the same coefficient $m$ on $x$, which is the slope of each (@def-slope).
+
+:::

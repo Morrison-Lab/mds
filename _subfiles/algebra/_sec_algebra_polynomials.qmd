@@ -128,6 +128,18 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_thm-affine-origin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-affine-origin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-affine-intercept-shift.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_exm-affine-linear-same-slope.qmd >}}
 
 # Limits of sequences {#sec-sequence-limits}
