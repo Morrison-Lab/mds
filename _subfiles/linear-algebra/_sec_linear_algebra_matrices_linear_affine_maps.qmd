@@ -164,6 +164,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_exm-affine-function-two-inputs.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_exr-affine-offset-practice.qmd >}}
 
 {{< slidebreak >}}

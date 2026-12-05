@@ -1,0 +1,20 @@
+:::{#exm-affine-function-two-inputs}
+#### An affine function of two inputs
+
+<!-- no-figure: the example only matches a formula to the remark's form; @exm-hyperplane-graph plots the graph of an affine function of two inputs -->
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f: \reals^2 \to \reals$ given by $f(\vx) = 1 + 2 x_1 - 3 x_2$ is a real-valued [affine map](#def-affine-map).
+In the form of @eq-linear-scalar,
+$\vec{w} = \tp{[2, -3]}$ and $b = 1$:
+
+$$
+\ba
+\dprod{\vec{w}}{\vx} + b
+&= (2 x_1 + (-3) x_2) + 1
+&& \text{(\href{https://morrison-lab.github.io/mds/linear-algebra-vectors.html\#def-dot-product}{definition of dot product})}
+\\&= 1 + 2 x_1 - 3 x_2
+&& \text{(reorder the terms, and write } + (-3) x_2 \text{ as } - 3 x_2 \text{)}
+\\&= f(\vx)
+\ea
+$$ {#eq-affine-function-two-inputs}
+
+:::
