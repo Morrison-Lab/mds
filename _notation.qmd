@@ -3,26 +3,19 @@
 Mathematical notation is not standardized.
 This section states the conventions these notes use,
 and the alternatives you may encounter in other sources.
+The general symbols, such as $\forall$, $\cup$, $\sum$, and $\floor{x}$,
+are on the [Notation](https://morrison-lab.github.io/mcs/notation.html) page of the Math for Computer Science notes.
+@tbl-notation-collected gives the symbols that data science adds.
 
 | symbol | meaning | LaTeX
 |-------------|--------------------------------------------------|-----------
-| $\neg$      | [not](https://morrison-lab.github.io/mcs/proof-writing.html#def-not)                   | `\neg`
-| $\forall$   | [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier)                       | `\forall`
-| $\exists$   | [there exists](https://morrison-lab.github.io/mcs/proof-writing.html#def-existential-quantifier)                  | `\exists`
-| $\cup$      | union, "or"                                      | `\cup`
-| $\cap$      | intersection, "and"                              | `\cap`
 | $\mid$      | given, [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | `\mid`, `|`
-| $\sum$      | [sum](algebra-sums.qmd#sec-summation)                 | `\sum`
-| $\prod$     | product                                          | `\prod`
-| $\mu$       | population mean, $\Expp[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu`
+| $\mu$      | [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), $\Expp[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu`
 | $\Expp$     | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation)   | `\mathbb{E}`
 | $x\'$  | transpose of $x$                                 | `x\'`
 | $'$         | transpose or [derivative](calculus-derivatives.qmd#def-derivative)[^3] | `'`
 | $\ind$      | [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)         | `\perp\!\!\!\perp`
-| $\tf$       | [therefore](https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-entailment), thus       | `\therefore`
 | $\eta$      | [linear predictor][eta] of a generalized linear model[^4] | `\eta`
-| $\floor{x}$ | floor of $x$: largest [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) less than or equal to $x$ | `\lfloor x \rfloor` <!-- check-term-links: allow -->
-| $\ceil{x}$  | ceiling of $x$: smallest [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) greater than or equal to $x$ | `\lceil x \rceil`
 | $\indic{A}(x)$, $\indicp{P}$ | indicator function ([definition](indicator-functions.qmd#def-indicator-function)): $1$ if condition holds, $0$ otherwise | `\indic{A}(x)`, `\indicp{P}` |
 
 : Notation used in this book {#tbl-notation-collected}
