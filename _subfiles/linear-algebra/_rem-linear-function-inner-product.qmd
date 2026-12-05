@@ -3,6 +3,8 @@
 #### An affine function as a projection
 
 By [the sign of the inner product](#thm-inner-product-sign), evaluating an [affine function](linear-algebra-linear-maps.qmd#def-affine-map) $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \intcoef$ is a scaled reading of the [projection](linear-algebra-direct-sums.qmd#def-projection) of $\vx$
-along the parameter direction $\vcoef$, offset by the intercept $\intcoef$.
+along the parameter [direction](vector-calculus-gradients.qmd#def-direction) $\vcoef$,
+offset by the [intercept term](linear-algebra-linear-maps.qmd#def-affine-offset) $\intcoef$. <!-- check-term-links: allow: offset is a verb here -->
+
 
 :::
