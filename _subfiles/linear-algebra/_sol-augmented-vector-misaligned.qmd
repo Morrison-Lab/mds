@@ -1,33 +1,14 @@
 ::: {#sol-augmented-vector-misaligned}
 
 By the [definition of the dot product](linear-algebra-vectors.qmd#def-dot-product),
-each entry of $\vec{v}$ multiplies the entry of $\vec{u}$ in the same position:
+each entry of $\vecf{v}$ multiplies the entry of $\vecf{u}$ in the same position:
 
 $$
-\dprod{\vec{v}}{\vec{u}} = b x_1 + w_1 x_2 + \cdots + w_{p-1} x_p + w_p.
+\dprod{\vecf{v}}{\vecf{u}} = b x_1 + w_1 x_2 + \cdots + w_{p-1} x_p + w_p.
 $$ {#eq-augmented-vector-misaligned}
 
 The [offset](#def-affine-offset) $b$ now multiplies $x_1$,
 each $w_i$ multiplies the next [input](https://morrison-lab.github.io/mcs/functions.html#def-argument),
 and $w_p$ multiplies the $1$.
-
-For $f(\vx) = 2 x_1 - x_2 + 5$,
-@sol-augmented-vector-practice gives $\vec{v} = \tp{(5, 2, -1)}$.
-At $\vx = \tp{(1, 0)}$, $\vec{u} = \tp{(1, 0, 1)}$, so
-
-$$
-\begin{aligned}
-\dprod{\vec{v}}{\vec{u}}
-&= 5 \cd 1 + 2 \cd 0 + (-1) \cd 1 \\
-&= 4, \\
-f(\tp{(1, 0)})
-&= 2 \cd 1 - 0 + 5 \\
-&= 7.
-\end{aligned}
-$$ {#eq-augmented-vector-misaligned-example}
-
-The two vectors still have $p + 1$ entries each,
-so the [dot product](linear-algebra-vectors.qmd#def-dot-product) is defined and no software reports an error. <!-- check-term-links: allow: a software error message, not an estimation error -->
-The result is simply the wrong [function](https://morrison-lab.github.io/mcs/functions.html#def-function).
 
 :::
