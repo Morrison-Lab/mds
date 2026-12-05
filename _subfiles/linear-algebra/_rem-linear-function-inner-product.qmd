@@ -1,0 +1,8 @@
+::: {#rem-linear-function-inner-product}
+
+#### An affine function as a projection
+
+By [the sign of the inner product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#thm-inner-product-sign), evaluating an [affine function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-map) $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \coef{0}$ is a scaled reading of the [projection](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#def-projection) of $\vx$
+along the parameter direction $\vcoef$, offset by the intercept $\coef{0}$.
+
+:::
