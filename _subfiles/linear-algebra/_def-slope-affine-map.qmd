@@ -1,8 +1,10 @@
-::: {#def-slope}
+::: {#def-slope-affine-map}
 
-#### Slope
+#### Slope of an input
 
-The **slope** of [input](#def-feature) $j$ in an [affine function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-map) is the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-lincom-coefficient) $\coef{j}$ of that input:
-$$\modmemf{\vx} = \coef{0} + \coef{1} x_1 + \cdots + \underbrace{\coef{j}}_{\text{slope of input } j} x_j + \cdots + \coef{p} x_p.$$ {#eq-slope}
+The **slope** of input $j$ in a [real-valued](linear-algebra-vectors.qmd#def-real-vector-valued) [affine map](#def-affine-map) $f(\vx) = \dprod{\vec{w}}{\vx} + b$ (@eq-linear-scalar) is the [coefficient](linear-algebra-vectors.qmd#def-lincom-coefficient) $w_j$ of that input:
+$$f(\vx) = b + w_1 x_1 + \cdots + \underbrace{w_j}_{\text{slope of input } j} x_j + \cdots + w_p x_p.$$ {#eq-slope-affine-map}
+
+With one input ($p = 1$), this is the [slope](algebra-polynomials.qmd#def-slope) of an [affine function of one variable](algebra-polynomials.qmd#def-affine-function).
 
 :::

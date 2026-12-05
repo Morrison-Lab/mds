@@ -1,10 +1,10 @@
-::: {#exm-slope}
+::: {#exm-slope-affine-map}
 
 #### Reading off the slopes
 
 <!-- no-figure: the example only reads two coefficients off a formula, so there is nothing to plot -->
-In the [affine function of two inputs](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#exm-affine-function-two-inputs) $\modmemf{\vx} = 1 + 2 \predvar_1 - 3 \predvar_2$,
-the [slope](#def-slope) of input 1 is $\coef{1} = 2$,
-and the slope of input 2 is $\coef{2} = -3$.
+In the [affine function of two inputs](#exm-affine-function-two-inputs) $f(\vx) = 1 + 2 x_1 - 3 x_2$,
+the [slope](#def-slope-affine-map) of input 1 is $w_1 = 2$,
+and the slope of input 2 is $w_2 = -3$.
 
 :::
