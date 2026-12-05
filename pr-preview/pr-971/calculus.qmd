@@ -1,0 +1,73 @@
+---
+title: "Calculus"
+html-only: true
+format:
+  html: default
+---
+
+The calculus notes are split across these pages:
+
+- [Derivatives](calculus-derivatives.qmd):
+  [limits](calculus-derivatives.qmd#def-limit) and [derivatives](calculus-derivatives.qmd#def-derivative),
+  [derivative](calculus-derivatives.qmd#def-derivative) rules, [tangent lines](calculus-derivatives.qmd#def-tangent-line),
+  and [linear approximation](calculus-derivatives.qmd#def-linear-approximation).
+- [Taylor Series](calculus-taylor-series.qmd):
+  Taylor and [Maclaurin polynomials](calculus-taylor-series.qmd#def-maclaurin-polynomial),
+  and [Taylor series](calculus-taylor-series.qmd#def-taylor-series).
+- The [Antiderivatives and Integrability](calculus-integration.qmd) page:
+  antiderivatives and regularity conditions.
+- The [Fundamental Theorem of Calculus](calculus-ftc.qmd) page:
+  [the theorem itself](calculus-ftc.qmd#thm-ftc) and the [gamma function](calculus-ftc.qmd#def-gamma-function).
+- [Double Integrals and Fubini's Theorem](calculus-double-integrals.qmd):
+  double integrals over rectangles and non-rectangular regions,
+  and Fubini's and Tonelli's theorems.
+
+A link to a section, theorem or definition on this page from before the split
+goes on to the page that now holds it.
+
+# Further reading {#sec-additional-resources}
+
+- @mosaiccalc
+- @khuri2003advanced
+- @calclifesaver
+- @larsonCalc11e
+- @problifesavercalc
+  The calculus review exercises and worked solutions across these pages and on the [Partial Derivatives and Gradients](vector-calculus-gradients.qmd) page are adapted from this supplemental review chapter. <!-- check-term-links: allow: worked solutions are answers to exercises -->
+   - <http://www.youtube.com/watch?v=xYzQL0TUtBA>
+   - <http://www.youtube.com/watch?v=Ps2SBo_WjoE>
+- @realanalysislifesaver (the rigorous foundations behind these results)
+- @nield2022essential
+  is a short, code-driven review of the calculus used in data science (Chapter 1),
+  with Python examples and little rigor.
+- [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)
+  is a 12-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops geometric and visual intuition for limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series.
+- [MATH 124, Calculus and Analytic Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164334)
+  at Western Washington University
+  covers [rates](algebra-sums.qmd#def-rate) of change,
+  [derivatives](calculus-derivatives.qmd#def-derivative) and their use in optimization,
+  and [antiderivatives](calculus-integration.qmd#def-antiderivative).
+- [MATH 125, Calculus and Analytic Geometry II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164335)
+  at Western Washington University
+  covers the [definite integral](calculus-integration.qmd#def-riemann-integral),
+  techniques of integration,
+  and an introduction to differential equations.
+- [MATH 226, Limits and Infinite Series](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164346)
+  at Western Washington University
+  treats [limits](calculus-derivatives.qmd#def-limit) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function)
+  and [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) formally,
+  with epsilon-delta proofs,
+  and covers tests for the [convergence](algebra-polynomials.qmd#def-convergent-sequence) of series
+  and [Taylor series](calculus-taylor-series.qmd#def-taylor-series).
+- [MATH 312, Proofs in Elementary Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164351)
+  at Western Washington University
+  covers open and closed [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) in the line and plane,
+  sequences,
+  the axiom that a set of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers)
+  that is [bounded above](algebra-convexity.qmd#def-bounded-above) has a [least upper bound](algebra-convexity.qmd#def-supremum),
+  and [continuous functions](calculus-integration.qmd#def-continuous),
+  with an emphasis on writing proofs.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
