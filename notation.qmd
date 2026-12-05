@@ -38,22 +38,8 @@ format:
 
 # Further reading {#sec-further-reading}
 
-For the logical symbols and proof conventions used in these notes
-(whose definitions are on the [Proof Writing](https://morrison-lab.github.io/mcs/proof-writing.html#sec-proof-definitions) page):
-
-- @velleman2019prove
-  explains how mathematical statements are built from
-  logical connectives ([definition](https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-connective)) and quantifiers ([definition](https://morrison-lab.github.io/mcs/proof-writing.html#def-quantifier)),
-  and how to read and write them.
-- @barkerplummer2011language
-  covers the same symbols as a formal language,
-  with propositional logic (the logic of connectives)
-  and first-order logic (which adds quantifiers).
-
-For [set](https://morrison-lab.github.io/mcs/sets.html#def-set) and [function](https://morrison-lab.github.io/mcs/functions.html#def-function) notation, see the [Sets](https://morrison-lab.github.io/mcs/sets.html), [Functions](https://morrison-lab.github.io/mcs/functions.html), and [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html) pages.
-
-The [Math for Computer Science notes](https://morrison-lab.github.io/mcs/notation.html) keep a copy of this notation page for discrete mathematics.
-Two pages have moved there: [Relations](https://morrison-lab.github.io/mcs/relations.html) and [Growth Rates](https://morrison-lab.github.io/mcs/growth-rates.html).
+For readings on logic, set, and function notation,
+see the [further reading on the mcs Notation page](https://morrison-lab.github.io/mcs/notation.html#sec-further-reading).
 
 # References {.unnumbered}
 
