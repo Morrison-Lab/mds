@@ -44,6 +44,15 @@ goes on to the page that now holds it.
 - @gut2013
   is a graduate course in probability
   that opens with a chapter on introductory measure theory.
+- [MATH 527, Real Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164391)
+  at Western Washington University
+  covers the theory of [Lebesgue measure](measures-measure-spaces.qmd#def-lebesgue-measure)
+  and [integration](measures-integrals.qmd#def-integral).
+- [MATH 528, Functional Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164392)
+  at Western Washington University
+  covers [vector spaces](linear-algebra-subspaces.qmd#def-vector-space) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function),
+  such as the [$L^p$ spaces](measures-lp-spaces.qmd#def-lp-space),
+  and linear functionals on them.
 
 # References {.unnumbered}
 
