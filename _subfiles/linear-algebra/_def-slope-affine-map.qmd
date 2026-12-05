@@ -1,0 +1,8 @@
+::: {#def-slope}
+
+#### Slope
+
+The **slope** of [input](#def-feature) $j$ in an [affine function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-map) is the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-lincom-coefficient) $\coef{j}$ of that input:
+$$\modmemf{\vx} = \coef{0} + \coef{1} x_1 + \cdots + \underbrace{\coef{j}}_{\text{slope of input } j} x_j + \cdots + \coef{p} x_p.$$ {#eq-slope}
+
+:::

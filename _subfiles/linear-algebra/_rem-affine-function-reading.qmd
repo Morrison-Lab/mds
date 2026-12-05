@@ -1,0 +1,15 @@
+::: {#rem-affine-function-reading .remark}
+
+#### Reading an affine function's intercept term and slopes
+
+The [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\coef{0}$ of an [affine function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-affine-map) reads as the output
+when every [input](anatomy.qmd#def-feature) is zero,
+and each [slope](#def-slope) $\coef{j}$ reads as how much the output changes
+when input $j$ goes up by one
+and the others stay fixed.
+With one input, an affine function is
+$$\modmemf{x} = \coef{0} + \coef{1} x,$$
+the [affine function of one variable](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function),
+and these readings are the [intercept term and slope of an affine function of one variable](https://morrison-lab.github.io/mds/algebra-polynomials.html#thm-affine-function-props).
+
+:::
