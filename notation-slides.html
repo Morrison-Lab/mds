@@ -296,7 +296,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 00:44:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-05 01:30:34 (PST)</p>
 </section>
 <section class="slide level2 scrollable">
 
@@ -321,7 +321,7 @@
   location.replace(base + target.slice(0, cut) + location.search + target.slice(cut));
 })();
 </script>
-<p>Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.</p>
+<p>Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources. The general symbols, such as <span class="math inline">\(\forall\)</span>, <span class="math inline">\(\cup\)</span>, <span class="math inline">\(\sum\)</span>, and <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span>, are on the <a href="https://morrison-lab.github.io/mcs/notation.html">Notation</a> page of the Math for Computer Science notes. <a href="#/tbl-notation-collected" class="quarto-xref">Table&nbsp;1</a> gives the symbols that data science adds.</p>
 <div id="tbl-notation-collected" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-notation-collected-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -338,89 +338,39 @@ Table&nbsp;1: Notation used in this book
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">\(\neg\)</span></td>
-<td><a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-not">not</a></td>
-<td><code>\neg</code></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\forall\)</span></td>
-<td><a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a></td>
-<td><code>\forall</code></td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\exists\)</span></td>
-<td><a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-existential-quantifier">there exists</a></td>
-<td><code>\exists</code></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\cup\)</span></td>
-<td>union, “or”</td>
-<td><code>\cup</code></td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(\cap\)</span></td>
-<td>intersection, “and”</td>
-<td><code>\cap</code></td>
-</tr>
-<tr class="even">
 <td><span class="math inline">\(\mid\)</span></td>
 <td>given, <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">conditional on</a></td>
 <td><code>\mid</code>, <code>|</code></td>
 </tr>
-<tr class="odd">
-<td><span class="math inline">\(\sum\)</span></td>
-<td><a href="./algebra-sums.html#sec-summation">sum</a></td>
-<td><code>\sum</code></td>
-</tr>
 <tr class="even">
-<td><span class="math inline">\(\prod\)</span></td>
-<td>product</td>
-<td><code>\prod</code></td>
-</tr>
-<tr class="odd">
 <td><span class="math inline">\(\mu\)</span></td>
-<td>population mean, <span class="math inline">\(\mathbb{E}[X]\)</span>, of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span></td>
+<td><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">population mean</a>, <span class="math inline">\(\mathbb{E}[X]\)</span>, of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span></td>
 <td><code>\mu</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\(\mathbb{E}\)</span></td>
 <td><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a></td>
 <td><code>\mathbb{E}</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(x^{\top}\)</span></td>
 <td>transpose of <span class="math inline">\(x\)</span></td>
 <td><code>x\'</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><span class="math inline">\('\)</span></td>
 <td>transpose or <a href="./calculus-derivatives.html#def-derivative">derivative</a><sup>1</sup></td>
 <td><code>'</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><span class="math inline">\(\perp\!\!\!\perp\)</span></td>
 <td><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a></td>
 <td><code>\perp\!\!\!\perp</code></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\therefore\)</span></td>
-<td><a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-entailment">therefore</a>, thus</td>
-<td><code>\therefore</code></td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(\eta\)</span></td>
 <td><a href="https://en.wikipedia.org/wiki/Generalized_linear_model#:~:text=The%20linear%20predictor%20is%20the,data%20through%20the%20link%20function" title="linear predictor notation">linear predictor</a> of a generalized linear model<sup>2</sup></td>
 <td><code>\eta</code></td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span></td>
-<td>floor of <span class="math inline">\(x\)</span>: largest <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-integers">integer</a> less than or equal to <span class="math inline">\(x\)</span></td>
-<td><code>\lfloor x \rfloor</code> <!-- check-term-links: allow --></td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\({\mathopen{}\left\lceil x\right\rceil\mathclose{}}\)</span></td>
-<td>ceiling of <span class="math inline">\(x\)</span>: smallest <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-integers">integer</a> greater than or equal to <span class="math inline">\(x\)</span></td>
-<td><code>\lceil x \rceil</code></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\mathbb{1}_{A}(x)\)</span>, <span class="math inline">\({\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}\)</span></td>
@@ -495,13 +445,7 @@ Table&nbsp;1: Notation used in this book
 </section>
 <section class="slide level2">
 
-<p>For the logical symbols and proof conventions used in these notes (whose definitions are on the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#sec-proof-definitions">Proof Writing</a> page):</p>
-<ul>
-<li><span class="citation" data-cites="velleman2019prove">Velleman <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> explains how mathematical statements are built from logical connectives (<a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-connective">definition</a>) and quantifiers (<a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-quantifier">definition</a>), and how to read and write them.</li>
-<li><span class="citation" data-cites="barkerplummer2011language">Barker-Plummer et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> covers the same symbols as a formal language, with propositional logic (the logic of connectives) and first-order logic (which adds quantifiers).</li>
-</ul>
-<p>For <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> and <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> notation, see the <a href="https://morrison-lab.github.io/mcs/sets.html">Sets</a>, <a href="https://morrison-lab.github.io/mcs/functions.html">Functions</a>, and <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html">Expressions and Algorithms</a> pages.</p>
-<p>The <a href="https://morrison-lab.github.io/mcs/notation.html">Math for Computer Science notes</a> keep a copy of this notation page for discrete mathematics. Two pages have moved there: <a href="https://morrison-lab.github.io/mcs/relations.html">Relations</a> and <a href="https://morrison-lab.github.io/mcs/growth-rates.html">Growth Rates</a>.</p>
+<p>For readings on the general symbols, see the <a href="https://morrison-lab.github.io/mcs/notation.html#sec-further-reading">further reading on the mcs Notation page</a>.</p>
 </section>
 <section id="references" class="slide level2 unnumbered">
 <h2>References</h2>
@@ -511,12 +455,6 @@ Table&nbsp;1: Notation used in this book
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-nelder1972generalized" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. A. Nelder and R. W. Wedderburn, <span>“Generalized linear models,”</span> <em>Journal of the Royal Statistical Society Series A: Statistics in Society</em>, vol. 135, no. 3, pp. 370–384, 1972, doi: <a href="https://doi.org/10.2307/2344614">10.2307/2344614</a>.</div>
-</div>
-<div id="ref-velleman2019prove" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">D. J. Velleman, <em>How to prove it: A structured approach</em>, 3rd ed. Cambridge University Press, 2019. doi: <a href="https://doi.org/10.1017/9781108539890">10.1017/9781108539890</a>.</div>
-</div>
-<div id="ref-barkerplummer2011language" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">D. Barker-Plummer, J. Barwise, and J. Etchemendy, <em>Language, proof and logic</em>, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <a href="https://www.amazon.com/dp/1575866323">https://www.amazon.com/dp/1575866323</a></div>
 </div>
 </div>
 

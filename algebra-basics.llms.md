@@ -4,18 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-05 00:44:57 (PST)
+Last modified: 2026-12-05 01:30:36 (PST)
 
 # 1 Equalities
 
 Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra) (a.k.a. “College Algebra”) is a prerequisite for calculus, which is in turn a prerequisite for most statistics and data science courses. Nevertheless, each year, some students are still uncomfortable with algebraic manipulations of mathematical formulas. Therefore, I include this section as a quick reference.
-
-> **NOTE:**
->
-> **Example 1 (A transitive relation and one that is not)**  
->
-> - $\le$ is [transitive](https://morrison-lab.github.io/mcs/chapters/relations.html#def-transitive): for example, $1 \le 2$ and $2 \le 5$, and indeed $1 \le 5$.
-> - $\ne$ is not transitive: $1 \ne 2$ and $2 \ne 1$, but $1 \ne 1$ is false.
 
 > **NOTE:**
 >
@@ -31,7 +24,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 2 (An identity, and an equation that is not one)**  
+> **Example 1 (An identity, and an equation that is not one)**  
 >
 > - $2(x + 1) = 2x + 2$ is an identity: it holds for every real $x$. For example, at $x = 3$, both sides equal $8$.
 > - $x + 1 = 3$ is not an identity: it holds at $x = 2$, but at $x = 0$ the left side is $1$ and the right side is $3$.
@@ -51,7 +44,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 3 (Strict and non-strict inequalities)**  
+> **Example 2 (Strict and non-strict inequalities)**  
 >
 > - $3 \le 3$ is true, because $3 = 3$, but $3 < 3$ is false.
 > - $2 < 3$ and $2 \le 3$ are both true.
@@ -63,7 +56,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 4 (Chaining strict inequalities)** Since $1 < 2$ and $2 < 5$, it follows that $1 < 5$.
+> **Example 3 (Chaining strict inequalities)** Since $1 < 2$ and $2 < 5$, it follows that $1 < 5$.
 
 > **NOTE:**
 >
@@ -71,7 +64,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 5 (Chaining non-strict inequalities)** Since $3 \le 3$ and $3 \le 4$, it follows that $3 \le 4$.
+> **Example 4 (Chaining non-strict inequalities)** Since $3 \le 3$ and $3 \le 4$, it follows that $3 \le 4$.
 
 > **NOTE:**
 >
@@ -111,7 +104,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 6 (Powers)**  
+> **Example 5 (Powers)**  
 >
 > - $$\begin{aligned}
 >   2^3 &= 2 \cdot 2 \cdot 2 \\
@@ -158,7 +151,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 7 (Square roots)**  
+> **Example 6 (Square roots)**  
 >
 > - $\sqrt{9} = 3$. Although $(-3)^2 = 9$ too, $-3$ is negative, so $\sqrt{9}$ is not $-3$.
 > - $\sqrt{0} = 0$.
@@ -176,7 +169,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 
 > **NOTE:**
 >
-> **Example 8 (Absolute values)**  
+> **Example 7 (Absolute values)**  
 >
 > - $\mathopen{}\left|2.5\right|\mathclose{} = 2.5$, because $2.5 \ge 0$.
 >
@@ -217,7 +210,7 @@ The word “percent” comes from the Latin “per centum”; “centum” is La
 
 > **NOTE:**
 >
-> **Example 9 (Ten percent is one tenth)** Contrary to what you may have learned previously, the equality $10\% = 0.1$ is true and correct, just as $10 \text{kg} = 10,000 \text{g}$ is true and correct:
+> **Example 8 (Ten percent is one tenth)** Contrary to what you may have learned previously, the equality $10\% = 0.1$ is true and correct, just as $10 \text{kg} = 10,000 \text{g}$ is true and correct:
 >
 > $$\begin{aligned}
 > 10\% &= \frac{10}{100}
@@ -265,7 +258,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 10 (A maximum, and a set without one)**  
+> **Example 9 (A maximum, and a set without one)**  
 >
 > - $\max \mathopen{}\left\{-2, 5, 0\right\}\mathclose{} = 5$: $5$ is in the set, and $-2 \le 5$, $5 \le 5$, $0 \le 5$.
 > - The interval $[0, 1)$ has no maximum. For any $a \in [0, 1)$, the number $\tfrac{a + 1}{2}$ is also in $[0, 1)$, and it is larger than $a$, since $\tfrac{a + 1}{2} > a$ exactly when $a < 1$. So no element of $[0, 1)$ is at least as large as every element.
@@ -294,10 +287,10 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 11 (An argmax with two points, and an empty one)**  
+> **Example 10 (An argmax with two points, and an empty one)**  
 >
 > - Let $g(x) = x^2$ on $A = \mathopen{}\left\{-2, 0, 1, 2\right\}\mathclose{}$. The values are $g(-2) = 4$, $g(0) = 0$, $g(1) = 1$ and $g(2) = 4$, so the largest value is $4$ and $\arg \max_{x \in A} g(x) = \mathopen{}\left\{-2, 2\right\}\mathclose{}$. This argmax has two elements, so it is not written as a single $\hat{x}$.
-> - Let $f(x) = x$ on $[0, 1)$. As in [Example 10](#exm-maximum), for every input $x$ the input $\tfrac{x + 1}{2}$ has a larger value, so no input attains a largest value, and $\arg \max_{x \in [0, 1)} f(x)$ is the [empty set](https://morrison-lab.github.io/mcs/sets.html#def-empty-set).
+> - Let $f(x) = x$ on $[0, 1)$. As in [Example 9](#exm-maximum), for every input $x$ the input $\tfrac{x + 1}{2}$ has a larger value, so no input attains a largest value, and $\arg \max_{x \in [0, 1)} f(x)$ is the [empty set](https://morrison-lab.github.io/mcs/sets.html#def-empty-set).
 
 > **NOTE:**
 >
@@ -347,7 +340,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 12 (A quadratic and its positive multiple)** With $g(x) = x(4 - x)$ of [Exercise 2](#exr-argmax-quadratic) and $f = 5\,g$ of [Exercise 3](#exr-argmax-scaled-quadratic), [Theorem 9](#thm-argmax-positive-multiple) (with $c = 5$) gives $\arg \max_{x \in [0, 4]} f(x) = \arg \max_{x \in [0, 4]} g(x) = \mathopen{}\left\{2\right\}\mathclose{}$, the same [argmax](#def-argmax) as the exercises found. The largest [values](https://morrison-lab.github.io/mcs/functions.html#def-value) differ, $f(2) = 20$ and $g(2) = 4$, so only the argmax is unchanged by the multiple.
+> **Example 11 (A quadratic and its positive multiple)** With $g(x) = x(4 - x)$ of [Exercise 2](#exr-argmax-quadratic) and $f = 5\,g$ of [Exercise 3](#exr-argmax-scaled-quadratic), [Theorem 9](#thm-argmax-positive-multiple) (with $c = 5$) gives $\arg \max_{x \in [0, 4]} f(x) = \arg \max_{x \in [0, 4]} g(x) = \mathopen{}\left\{2\right\}\mathclose{}$, the same [argmax](#def-argmax) as the exercises found. The largest [values](https://morrison-lab.github.io/mcs/functions.html#def-value) differ, $f(2) = 20$ and $g(2) = 4$, so only the argmax is unchanged by the multiple.
 
 > **NOTE:**
 >
@@ -357,7 +350,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 13 (The positive part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [positive part](#def-positive-negative-parts) is $f^{+}(x) = \max\mathopen{}\left\{x, 0\right\}\mathclose{}$. At $x = 3$, $f^{+}(3) = \max\mathopen{}\left\{3, 0\right\}\mathclose{} = 3$, and at $x = -2$, $f^{+}(-2) = \max\mathopen{}\left\{-2, 0\right\}\mathclose{} = 0$.
+> **Example 12 (The positive part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [positive part](#def-positive-negative-parts) is $f^{+}(x) = \max\mathopen{}\left\{x, 0\right\}\mathclose{}$. At $x = 3$, $f^{+}(3) = \max\mathopen{}\left\{3, 0\right\}\mathclose{} = 3$, and at $x = -2$, $f^{+}(-2) = \max\mathopen{}\left\{-2, 0\right\}\mathclose{} = 0$.
 
 > **NOTE:**
 >
@@ -367,7 +360,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 14 (The negative part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [negative part](#def-negative-part) is $f^{-}(x) = \max\mathopen{}\left\{-x, 0\right\}\mathclose{}$. At $x = 3$, $f^{-}(3) = \max\mathopen{}\left\{-3, 0\right\}\mathclose{} = 0$, and at $x = -2$, $f^{-}(-2) = \max\mathopen{}\left\{2, 0\right\}\mathclose{} = 2$.
+> **Example 13 (The negative part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [negative part](#def-negative-part) is $f^{-}(x) = \max\mathopen{}\left\{-x, 0\right\}\mathclose{}$. At $x = 3$, $f^{-}(3) = \max\mathopen{}\left\{-3, 0\right\}\mathclose{} = 0$, and at $x = -2$, $f^{-}(-2) = \max\mathopen{}\left\{2, 0\right\}\mathclose{} = 2$.
 
 # 6 Global and local minimizers
 
@@ -441,7 +434,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 15 (A point that is not a local minimizer)** For $f(x) = x^3 - 3x$, the point $x = -1$ is not a local minimizer. For any $t$,
+> **Example 14 (A point that is not a local minimizer)** For $f(x) = x^3 - 3x$, the point $x = -1$ is not a local minimizer. For any $t$,
 >
 > $$\begin{aligned}
 > f(-1 + t)

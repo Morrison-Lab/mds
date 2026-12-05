@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 00:44:57 (PST)
+Last modified: 2026-12-05 01:30:36 (PST)
 
 # 1 Linear and affine maps
 
@@ -919,22 +919,90 @@ Last modified: 2026-12-05 00:44:57 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Hyperplane)** A **hyperplane** [\[5\]](#ref-wikipedia_hyperplane) in $\mathbb{R}^p$ is the set of points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ satisfying
+> **Definition 10 (Hyperplane)** A **hyperplane** [\[5\]](#ref-wikipedia_hyperplane) in $\mathbb{R}^p$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ satisfying
 >
-> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0$$
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 \tag{7}$$
 >
-> for some vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathbb{R}^p \setminus \{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\}$ and number $b \in \mathbb{R}$. The number $b$ is the offset of the hyperplane.
+> for some vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^p \setminus \{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\}$ and number $\beta_{0}\in \mathbb{R}$. The number $\beta_{0}$ is the [offset of](#def-affine-offset) the hyperplane.
 
 > **NOTE:**
 >
-> **Definition 11 (Normal vector of a hyperplane)** In [Definition 10](#def-hyperplane), the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ is a **normal vector** [\[6\]](#ref-wikipedia_normal_geometry) of the hyperplane.
+> **Definition 11 (Normal vector of a hyperplane)** In [Definition 10](#def-hyperplane), the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is a **normal vector** [\[6\]](#ref-wikipedia_normal_geometry) of the hyperplane.
 
 > **NOTE:**
 >
 > **Example 12 (A line in** $\mathbb{R}^2$, and why the normal vector must be nonzero)  
 >
-> - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (1, 1)$ and $b = -1$, the hyperplane in $\mathbb{R}^2$ is the line $x_1 + x_2 - 1 = 0$. The point $(1, 0)$ is on it, since $1 + 0 - 1 = 0$; the point $(1, 1)$ is not, since $1 + 1 - 1 = 1 > 0$, so it lies in the half-space where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b > 0$.
-> - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the equation reads $b = 0$: if $b \ne 0$ no point satisfies it, and if $b = 0$ every point does, so the set is empty or all of $\mathbb{R}^2$, not a line. That degenerate case is why the definition requires $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, the [hyperplane](#def-hyperplane) in $\mathbb{R}^2$ is the line $x_1 + x_2 - 1 = 0$. The [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(1, 0)$ is on it, since $1 + 0 - 1 = 0$; the point $(1, 1)$ is not, since $1 + 1 - 1 = 1 > 0$, so it lies in the [half-space](linear-algebra-affine-subspaces.llms.md#def-half-space) (a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on that page) where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}> 0$.
+> - With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the equation reads $\beta_{0}= 0$: if $\beta_{0}\ne 0$, no point satisfies it, and if $\beta_{0}= 0$, every point does, so the set is empty or all of $\mathbb{R}^2$, not a line. That degenerate case is why the definition requires $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > hp_line_hp <- tibble::tribble(
+> >   ~x1, ~x2,
+> >   -0.5, 1.5,
+> >   2, -1
+> > )
+> > hp_points_hp <- tibble::tribble(
+> >   ~x1, ~x2, ~label,
+> >   1, 0, "(1, 0)",
+> >   1, 1, "(1, 1)"
+> > )
+> > hp_normal_hp <- tibble::tibble(x = 0.5, y = 0.5, xend = 1.5, yend = 1.5)
+> > hp_head_hp <- grid::unit(0.15, "inches")
+> > hp_arrow_hp <- grid::arrow(length = hp_head_hp)
+> > hp_aes_hp <- ggplot2::aes(x = x1, y = x2)
+> > hp_label_aes_hp <- ggplot2::aes(label = label)
+> > hp_seg_aes_hp <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+> > hp_line_hp |>
+> >   ggplot2::ggplot() +
+> >   hp_aes_hp +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::geom_segment(
+> >     hp_seg_aes_hp,
+> >     data = hp_normal_hp,
+> >     colour = "#D55E00",
+> >     arrow = hp_arrow_hp
+> >   ) +
+> >   ggplot2::geom_point(data = hp_points_hp, size = 2) +
+> >   ggplot2::geom_text(
+> >     hp_label_aes_hp,
+> >     data = hp_points_hp,
+> >     nudge_x = 0.25
+> >   ) +
+> >   ggplot2::coord_fixed()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > fig, ax = plt.subplots(figsize=(4, 3.5), layout="constrained")
+> > ax.plot([-0.5, 2], [1.5, -1], color="#0072B2")
+> > ax.annotate("", xy=(1.5, 1.5), xytext=(0.5, 0.5),
+> >             arrowprops={"arrowstyle": "->", "color": "#D55E00"})
+> > ax.plot([1, 1], [0, 1], "ko")
+> > ax.annotate("(1, 0)", xy=(1, 0), xytext=(1.1, 0))
+> > ax.annotate("(1, 1)", xy=(1, 1), xytext=(1.1, 1))
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("x1")
+> > ax.set_ylabel("x2")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -0.5 to 2. The point (1, 0) lies on the line. The point (1, 1) lies above and to the right of it. A vermilion arrow from (0.5, 0.5), a point on the line, to (1.5, 1.5) shows the normal vector (1, 1), at a right angle to the line and pointing toward (1, 1).](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-r-1.png)](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-r-1.png "Figure 1: The hyperplane \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 in Example 12, with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1) and \beta_{0}= -1, is the blue line. The normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} (vermilion arrow) is at a right angle to the line, a term defined later, on the angles page. The arrow aims at the side that holds (1, 1).")
+> >
+> > ## Python
+> >
+> > [![The line x1 + x2 - 1 = 0 in the plane, drawn in blue for x1 from -0.5 to 2. The point (1, 0) lies on the line. The point (1, 1) lies above and to the right of it. A vermilion arrow from (0.5, 0.5), a point on the line, to (1.5, 1.5) shows the normal vector (1, 1), at a right angle to the line and pointing toward (1, 1).](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-python-1.png)](linear-algebra-linear-maps_files/figure-html/hyperplane-line-fig-python-1.png "Figure 1: The hyperplane \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0 in Example 12, with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1) and \beta_{0}= -1, is the blue line. The normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} (vermilion arrow) is at a right angle to the line, a term defined later, on the angles page. The arrow aims at the side that holds (1, 1).")
+> >
+> > Figure 1: The [hyperplane](#def-hyperplane) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \beta_{0}= 0$ in [Example 12](#exm-hyperplane), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 1)$ and $\beta_{0}= -1$, is the blue line. The [normal vector](#def-normal-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (vermilion arrow) is at a right [angle](linear-algebra-angles.llms.md#def-angle) to the line, a term defined later, on the angles page. The arrow aims at the side that holds $(1, 1)$.
 
 > **NOTE:**
 >
@@ -1076,7 +1144,7 @@ Last modified: 2026-12-05 00:44:57 (PST)
 > })
 > ```
 >
-> Figure 1: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x_1, x_2) = w_1 x_1 + w_2 x_2 + b$, drawn as a surface in $\mathbb{R}^3$ and as seen from above.
+> Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x_1, x_2) = w_1 x_1 + w_2 x_2 + b$, drawn as a surface in $\mathbb{R}^3$ and as seen from above.
 
 > **NOTE:**
 >

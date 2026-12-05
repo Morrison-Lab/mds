@@ -4,31 +4,21 @@ Code
 
 Published
 
-Last modified: 2026-12-05 00:44:57 (PST)
+Last modified: 2026-12-05 01:30:36 (PST)
 
-Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources.
+Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources. The general symbols, such as $\forall$, $\cup$, $\sum$, and $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$, are on the [Notation](https://morrison-lab.github.io/mcs/notation.html) page of the Math for Computer Science notes. [Table 1](#tbl-notation-collected) gives the symbols that data science adds.
 
 > **NOTE:**
 >
 > | symbol | meaning | LaTeX |
 > |----|----|----|
-> | $\neg$ | [not](https://morrison-lab.github.io/mcs/proof-writing.html#def-not) | `\neg` |
-> | $\forall$ | [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) | `\forall` |
-> | $\exists$ | [there exists](https://morrison-lab.github.io/mcs/proof-writing.html#def-existential-quantifier) | `\exists` |
-> | $\cup$ | union, “or” | `\cup` |
-> | $\cap$ | intersection, “and” | `\cap` |
 > | $\mid$ | given, [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | `\mid`, `|` |
-> | $\sum$ | [sum](algebra-sums.llms.md#sec-summation) | `\sum` |
-> | $\prod$ | product | `\prod` |
-> | $\mu$ | population mean, $\mathbb{E}[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu` |
+> | $\mu$ | [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), $\mathbb{E}[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu` |
 > | $\mathbb{E}$ | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | `\mathbb{E}` |
 > | $x^{\top}$ | transpose of $x$ | `x\'` |
 > | $'$ | transpose or [derivative](calculus-derivatives.llms.md#def-derivative)[^1] | `'` |
 > | $\perp\!\!\!\perp$ | [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) | `\perp\!\!\!\perp` |
-> | $\therefore$ | [therefore](https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-entailment), thus | `\therefore` |
 > | $\eta$ | [linear predictor](https://en.wikipedia.org/wiki/Generalized_linear_model#:~:text=The%20linear%20predictor%20is%20the,data%20through%20the%20link%20function "linear predictor notation") of a generalized linear model[^2] | `\eta` |
-> | $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ | floor of $x$: largest [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) less than or equal to $x$ | `\lfloor x \rfloor` |
-> | ${\mathopen{}\left\lceil x\right\rceil\mathclose{}}$ | ceiling of $x$: smallest [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) greater than or equal to $x$ | `\lceil x \rceil` |
 > | $\mathbb{1}_{A}(x)$, ${\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}$ | indicator function ([definition](indicator-functions.llms.md#def-indicator-function)): $1$ if condition holds, $0$ otherwise | `\indic{A}(x)`, `\indicp{P}` |
 >
 > Table 1: Notation used in this book
@@ -80,28 +70,13 @@ It’s worth noting that calculus was formalized in the [1600s](https://en.wikip
 
 # 5 Further reading
 
-For the logical symbols and proof conventions used in these notes (whose definitions are on the [Proof Writing](https://morrison-lab.github.io/mcs/proof-writing.html#sec-proof-definitions) page):
-
-- Velleman [\[2\]](#ref-velleman2019prove) explains how mathematical statements are built from logical connectives ([definition](https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-connective)) and quantifiers ([definition](https://morrison-lab.github.io/mcs/proof-writing.html#def-quantifier)), and how to read and write them.
-- Barker-Plummer et al. [\[3\]](#ref-barkerplummer2011language) covers the same symbols as a formal language, with propositional logic (the logic of connectives) and first-order logic (which adds quantifiers).
-
-For [set](https://morrison-lab.github.io/mcs/sets.html#def-set) and [function](https://morrison-lab.github.io/mcs/functions.html#def-function) notation, see the [Sets](https://morrison-lab.github.io/mcs/sets.html), [Functions](https://morrison-lab.github.io/mcs/functions.html), and [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html) pages.
-
-The [Math for Computer Science notes](https://morrison-lab.github.io/mcs/notation.html) keep a copy of this notation page for discrete mathematics. Two pages have moved there: [Relations](https://morrison-lab.github.io/mcs/relations.html) and [Growth Rates](https://morrison-lab.github.io/mcs/growth-rates.html).
+For readings on the general symbols, see the [further reading on the mcs Notation page](https://morrison-lab.github.io/mcs/notation.html#sec-further-reading).
 
 # References
 
 \[1\]
 
 J. A. Nelder and R. W. Wedderburn, “Generalized linear models,” *Journal of the Royal Statistical Society Series A: Statistics in Society*, vol. 135, no. 3, pp. 370–384, 1972, doi: [10.2307/2344614](https://doi.org/10.2307/2344614).
-
-\[2\]
-
-D. J. Velleman, *How to prove it: A structured approach*, 3rd ed. Cambridge University Press, 2019. doi: [10.1017/9781108539890](https://doi.org/10.1017/9781108539890).
-
-\[3\]
-
-D. Barker-Plummer, J. Barwise, and J. Etchemendy, *Language, proof and logic*, 2nd ed. Stanford, CA: CSLI Publications, 2011. Available: <https://www.amazon.com/dp/1575866323>
 
 Back to top
 

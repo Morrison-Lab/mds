@@ -9943,6 +9943,18 @@
    "mds/linear-algebra-matrices#def-scalar-mult"
   ],
   [
+   "mds/linear-algebra-linear-maps#def-hyperplane",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-hyperplane",
+   "mds/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-hyperplane",
+   "mds/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
    "mds/linear-algebra-linear-maps#def-linear-map",
    "mcs/functions#def-function"
   ],
