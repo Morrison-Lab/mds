@@ -11,9 +11,12 @@ $$
 \dprod{\vec{w}}{\vx} + b
 &= (2 x_1 + (-3) x_2) + 1
 && \text{(\href{https://morrison-lab.github.io/mds/linear-algebra-vectors.html\#def-dot-product}{definition of dot product})}
-\\&= 1 + 2 x_1 - 3 x_2
-&& \text{(reorder the terms, and write } + (-3) x_2 \text{ as } - 3 x_2 \text{)}
+\\&= (2 x_1 - 3 x_2) + 1
+&& \text{(adding a negative is subtracting)}
+\\&= 1 + (2 x_1 - 3 x_2)
+&& \text{(\href{https://morrison-lab.github.io/mds/algebra-sums.html\#thm-sum-symmetric}{addition is commutative})}
 \\&= f(\vx)
+&& \text{(definition of } f \text{)}
 \ea
 $$ {#eq-affine-function-two-inputs}
 
