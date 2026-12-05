@@ -250,6 +250,14 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_def-normal-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-hyperplane.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_exr-hyperplane-practice.qmd >}}
 
 {{< slidebreak >}}
