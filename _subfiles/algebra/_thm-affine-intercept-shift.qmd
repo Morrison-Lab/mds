@@ -1,0 +1,31 @@
+:::{#thm-affine-intercept-shift}
+#### Changing the intercept term adds a constant to every output
+
+Let $f(x) = m x + b$ and $g(x) = m x + (b + \delta)$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$,
+whose [intercept terms](#def-intercept-term) differ by $\delta$.
+Then $g$ adds the constant $\delta$ to every output of $f$, <!-- check-term-links: allow: "constant" here is the number delta, not a constant function -->
+that is, for every $x \in \reals$,
+
+$$
+g(x) = f(x) + \delta
+$$ {#eq-affine-intercept-shift}
+
+:::
+
+::: proof
+
+For any $x \in \reals$,
+
+$$
+\ba
+g(x)
+&= m x + (b + \delta)
+&& \text{(definition of } g \text{)}
+\\&= (m x + b) + \delta
+&& \text{(@thm-sum-assoc)}
+\\&= f(x) + \delta
+&& \text{(definition of } f \text{)}
+\ea
+$$ {#eq-affine-intercept-shift-proof}
+
+:::

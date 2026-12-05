@@ -1,0 +1,28 @@
+:::{#thm-affine-origin}
+#### The graph of an affine function passes through the origin exactly when its intercept term is zero
+
+Let $f(x) = m x + b$ be an [affine function](#def-affine-function).
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ contains the origin $(0, 0)$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) its [intercept term](#def-intercept-term) $b$ is $0$:
+
+$$
+(0, 0) \in \text{graph of } f
+\iff b = 0
+$$ {#eq-affine-origin}
+
+:::
+
+::: proof
+
+The first step uses the [definition of graph](https://morrison-lab.github.io/mcs/functions.html#def-graph):
+
+$$
+\ba
+(0, 0) \in \text{graph of } f
+&\iff f(0) = 0
+&& \text{(definition of graph)}
+\\&\iff b = 0
+&& \text{(@thm-affine-function-props, part 1: } f(0) = b \text{)}
+\ea
+$$ {#eq-affine-origin-proof}
+
+:::

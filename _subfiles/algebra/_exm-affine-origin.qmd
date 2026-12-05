@@ -1,0 +1,12 @@
+:::{#exm-affine-origin}
+#### Which of two lines passes through the origin
+
+<!-- no-figure: @exm-affine-linear-same-slope, after the next theorem, plots a line through the origin and one above it -->
+The [affine function](#def-affine-function) $f(x) = -x$ has [intercept term](#def-intercept-term) $0$,
+so by @thm-affine-origin its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) passes through the origin:
+$f(0) = 0$.
+The affine function $g(x) = 3 - x$ has intercept term $3$,
+so its graph misses the origin:
+$g(0) = 3$.
+
+:::
