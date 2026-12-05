@@ -5,7 +5,7 @@
 #| fig-alt: >-
 #|   The plane with axes x1 and x2 from -2 to 2. Six parallel blue lines
 #|   with slope -2 are the level lines of 2 x1 + x2 + 1 at the values -2
-#|   to 3, each labelled with its value. A vermilion arrow starts at the
+#|   to 3, each labeled with its value. A vermilion arrow starts at the
 #|   point (0, -1) on the level line at 0 and points along (2, 1),
 #|   crossing the level lines at a right angle toward the larger values.
 #| fig-height: 4.5
@@ -44,8 +44,8 @@ nv_lines_nv |>
   ggplot2::theme_minimal()
 ```
 
-The [level lines](#def-level-curve) $\levelsetof{c}{\modmem}$ of $\modmemf{\vx} = 2 x_1 + x_2 + 1$ for $c = -2, \ldots, 3$ (blue, labelled with $c$),
+The [level lines](#def-level-curve) $\levelsetof{c}{\modmem}$ of $\modmemf{\vx} = 2 x_1 + x_2 + 1$ for $c = -2, \ldots, 3$ (blue, labeled with $c$),
 and the [normal vector](linear-algebra-linear-maps.qmd#def-normal-vector) $\vcoef = \tp{(2, 1)}$ (vermilion arrow, scaled by $1/2$),
-drawn from the point $\tp{(0, -1)}$ on $\levelsetof{0}{\modmem}$.
+drawn from the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $\tp{(0, -1)}$ on $\levelsetof{0}{\modmem}$.
 
 :::
