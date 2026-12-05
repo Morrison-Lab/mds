@@ -1,12 +1,21 @@
 :::{#exm-hyperplane}
 #### A line in $\reals^2$, and why the normal vector must be nonzero
 
-- With $\vec{w} = (1, 1)$ and $b = -1$, the hyperplane in $\reals^2$ is the line $x_1 + x_2 - 1 = 0$.
-  The point $(1, 0)$ is on it, since $1 + 0 - 1 = 0$;
-  the point $(1, 1)$ is not, since $1 + 1 - 1 = 1 > 0$, so it lies in the half-space where $\dprod{\vec{w}}{\vx} + b > 0$.
-- With $\vec{w} = \vzero$, the equation reads $b = 0$:
-  if $b \ne 0$ no point satisfies it, and if $b = 0$ every point does,
+- With $\vcoef = (1, 1)$ and $\intcoef = -1$,
+  the [hyperplane](#def-hyperplane) in $\reals^2$ is the line $x_1 + x_2 - 1 = 0$.
+  The [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(1, 0)$ is on it,
+  since $1 + 0 - 1 = 0$;
+  the point $(1, 1)$ is not,
+  since $1 + 1 - 1 = 1 > 0$,
+  so it lies in the [half-space](linear-algebra-affine-subspaces.qmd#def-half-space)
+  (a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) defined later, on that page)
+  where $\dprod{\vcoef}{\vx} + \intcoef > 0$.
+- With $\vcoef = \vzero$, the equation reads $\intcoef = 0$:
+  if $\intcoef \ne 0$, no point satisfies it,
+  and if $\intcoef = 0$, every point does,
   so the set is empty or all of $\reals^2$, not a line.
-  That degenerate case is why the definition requires $\vec{w} \ne \vzero$.
+  That degenerate case is why the definition requires $\vcoef \ne \vzero$.
+
+{{< include /mds/_subfiles/linear-algebra/_fig-hyperplane-line.qmd >}}
 
 :::
