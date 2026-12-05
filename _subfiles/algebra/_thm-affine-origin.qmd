@@ -13,11 +13,13 @@ $$ {#eq-affine-origin}
 
 ::: proof
 
+The first step uses the [definition of graph](https://morrison-lab.github.io/mcs/functions.html#def-graph):
+
 $$
 \ba
 (0, 0) \in \text{graph of } f
 &\iff f(0) = 0
-&& \text{(\href{https://morrison-lab.github.io/mcs/functions.html\#def-graph}{definition of graph})}
+&& \text{(definition of graph)}
 \\&\iff b = 0
 && \text{(@thm-affine-function-props, part 1: } f(0) = b \text{)}
 \ea
