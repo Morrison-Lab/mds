@@ -1,0 +1,16 @@
+::: {#thm-bias-trick}
+
+#### The padded 1 absorbs the intercept
+
+Let $\vx \in \reals^p$ and $\vcoef_{\text{slope}} \in \reals^p$, and set $\vfeatmap(\vx) = \tp{[1, \tp{\vx}]} \in \reals^{p^*}$ and $\vcoef = \tp{[\coef{0}, \tp{\vcoef_{\text{slope}}}]} \in \reals^{p^*}$ with $p^* = p + 1$.
+Then the padded 1 absorbs the [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) $\coef{0}$ into one [inner product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product):
+
+$$
+\dprod{\vcoef}{\vfeatmap(\vx)} = \dprod{\vcoef_{\text{slope}}}{\vx} + \coef{0}.
+$$
+
+:::
+
+::: proof
+This is the solution to @exr-bias-trick: see @sol-bias-trick.
+:::
