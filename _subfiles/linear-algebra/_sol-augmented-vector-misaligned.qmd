@@ -28,6 +28,6 @@ $$ {#eq-augmented-vector-misaligned-example}
 
 The two vectors still have $p + 1$ entries each,
 so the [dot product](linear-algebra-vectors.qmd#def-dot-product) is defined and no software reports an error. <!-- check-term-links: allow: a software error message, not an estimation error -->
-The result is simply the wrong [function](https://morrison-lab.github.io/mcs/functions.html#def-function). <!-- check-term-links: allow: the value computed, not a theorem -->
+The result is simply the wrong [function](https://morrison-lab.github.io/mcs/functions.html#def-function).
 
 :::
