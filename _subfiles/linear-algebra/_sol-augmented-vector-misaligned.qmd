@@ -1,0 +1,14 @@
+::: {#sol-augmented-vector-misaligned}
+
+By the [definition of the dot product](linear-algebra-vectors.qmd#def-dot-product),
+each entry of $\vecf{v}$ multiplies the entry of $\vecf{u}$ in the same position:
+
+$$
+\dprod{\vecf{v}}{\vecf{u}} = b x_1 + w_1 x_2 + \cdots + w_{p-1} x_p + w_p.
+$$ {#eq-augmented-vector-misaligned}
+
+The [offset](#def-affine-offset) $b$ now multiplies $x_1$,
+each $w_i$ multiplies the next [input](https://morrison-lab.github.io/mcs/functions.html#def-argument),
+and $w_p$ multiplies the $1$.
+
+:::

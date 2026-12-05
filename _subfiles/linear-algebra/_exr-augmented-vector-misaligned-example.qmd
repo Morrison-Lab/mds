@@ -1,0 +1,10 @@
+::: {#exr-augmented-vector-misaligned-example}
+
+#### The wrong end for a two-input function
+
+Let $f(\vx) = 2 x_1 - x_2 + 5$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of @exr-augmented-vector-practice,
+and let $\vecf{v}$ and $\vecf{u}$ be as in @exr-augmented-vector-misaligned.
+
+Compare the value of $\dprod{\vecf{v}}{\vecf{u}}$ at $\vx = \tp{(1, 0)}$ with $f(\tp{(1, 0)})$.
+
+:::
