@@ -1,7 +1,7 @@
 :::{#def-normal-vector}
 #### Normal vector of a hyperplane
 
-In @def-hyperplane, the vector $\vec{w}$ is a **normal vector**
+In @def-hyperplane, the vector $\vcoef$ is a **normal vector**
 [@wikipedia_normal_geometry]
 of the hyperplane.
 

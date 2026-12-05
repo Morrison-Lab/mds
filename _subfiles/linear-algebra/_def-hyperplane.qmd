@@ -5,9 +5,9 @@ A **hyperplane**
 [@wikipedia_hyperplane]
 in $\reals^p$ is the set of points $\vx \in \reals^p$ satisfying
 
-$$\dprod{\vec{w}}{\vx} + b = 0$$
+$$\dprod{\vcoef}{\vx} + \intcoef = 0$$ {#eq-hyperplane}
 
-for some vector $\vec{w} \in \reals^p \setminus \{\vzero\}$ and number $b \in \reals$.
-The number $b$ is the offset of the hyperplane.
+for some vector $\vcoef \in \reals^p \setminus \{\vzero\}$ and number $\intcoef \in \reals$.
+The number $\intcoef$ is the offset of the hyperplane.
 
 :::
