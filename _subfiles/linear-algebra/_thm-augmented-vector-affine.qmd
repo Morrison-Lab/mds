@@ -3,13 +3,13 @@
 #### An affine function is a dot product with the augmented vector
 
 Let $\vec{w} \in \reals^p$ and $b \in \reals$,
-and let $\vecf{v} = \tp{(b, w_1, \ldots, w_p)} \in \reals^{p+1}$.
+and let $\vec{v} = \tp{(b, w_1, \ldots, w_p)} \in \reals^{p+1}$.
 Then for every $\vx \in \reals^p$,
 the [affine function](#def-affine-map) $\dprod{\vec{w}}{\vx} + b$ (@eq-linear-scalar)
-is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of $\vecf{v}$ with the [augmented vector](#def-augmented-vector) $\aug{\vx}$:
+is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of $\vec{v}$ with the [augmented vector](#def-augmented-vector) $\aug{\vx}$:
 
 $$
-\dprod{\vecf{v}}{\aug{\vx}} = \dprod{\vec{w}}{\vx} + b.
+\dprod{\vec{v}}{\aug{\vx}} = \dprod{\vec{w}}{\vx} + b.
 $$ {#eq-augmented-vector-affine}
 
 :::
@@ -17,11 +17,11 @@ $$ {#eq-augmented-vector-affine}
 ::: proof
 
 By @def-augmented-vector, $\aug{\vx} = \tp{(1, x_1, \ldots, x_p)}$.
-Index the entries of $\vecf{v}$ and $\aug{\vx}$ from $0$, so that $v_0 = b$ and the zeroth entry of $\aug{\vx}$ is $1$.
+Index the entries of $\vec{v}$ and $\aug{\vx}$ from $0$, so that $v_0 = b$ and the zeroth entry of $\aug{\vx}$ is $1$.
 
 $$
 \begin{aligned}
-\dprod{\vecf{v}}{\aug{\vx}}
+\dprod{\vec{v}}{\aug{\vx}}
 &= b \cd 1 + \sum_{i=1}^{p} w_i x_i
 && \text{(definition of the dot product)} \\
 &= b + \sum_{i=1}^{p} w_i x_i

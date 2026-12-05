@@ -1,0 +1,22 @@
+::: {#exm-augmented-vector-affine}
+
+#### One input
+
+<!-- no-figure: the example rewrites a formula as a dot product, so there is nothing to plot -->
+With one input ($p = 1$), the [affine function of one variable](algebra-polynomials.qmd#def-affine-function) $f(x) = 7 - 2x$
+has $w_1 = -2$ and $b = 7$,
+so @thm-augmented-vector-affine writes it with $\vec{v} = \tp{(7, -2)}$ and $\aug{x} = \tp{(1, x)}$.
+At $x = 3$:
+
+$$
+\begin{aligned}
+\dprod{\vec{v}}{\aug{x}}
+&= 7 \cd 1 + (-2) \cd 3 \\
+&= 1, \\
+f(3)
+&= 7 - 2 \cd 3 \\
+&= 1.
+\end{aligned}
+$$ {#eq-augmented-vector-affine-one-input}
+
+:::
