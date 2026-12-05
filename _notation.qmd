@@ -10,7 +10,7 @@ are on the [Notation](https://morrison-lab.github.io/mcs/notation.html) page of 
 | symbol | meaning | LaTeX
 |-------------|--------------------------------------------------|-----------
 | $\mid$      | given, [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | `\mid`, `|`
-| $\mu$      | population mean, $\Expp[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu`
+| $\mu$      | [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation),$\Expp[X]$, of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ | `\mu`
 | $\Expp$     | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation)   | `\mathbb{E}`
 | $x\'$  | transpose of $x$                                 | `x\'`
 | $'$         | transpose or [derivative](calculus-derivatives.qmd#def-derivative)[^3] | `'`
