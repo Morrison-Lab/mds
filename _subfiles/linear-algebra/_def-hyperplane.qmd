@@ -11,29 +11,3 @@ for some vector $\vec{w} \in \reals^p \setminus \{\vzero\}$ and number $b \in \r
 The number $b$ is the offset of the hyperplane.
 
 :::
-
-{{< slidebreak >}}
-
-:::{#def-normal-vector}
-#### Normal vector of a hyperplane
-
-In @def-hyperplane, the vector $\vec{w}$ is a **normal vector**
-[@wikipedia_normal_geometry]
-of the hyperplane.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-hyperplane}
-#### A line in $\reals^2$, and why the normal vector must be nonzero
-
-- With $\vec{w} = (1, 1)$ and $b = -1$, the hyperplane in $\reals^2$ is the line $x_1 + x_2 - 1 = 0$.
-  The point $(1, 0)$ is on it, since $1 + 0 - 1 = 0$;
-  the point $(1, 1)$ is not, since $1 + 1 - 1 = 1 > 0$, so it lies in the half-space where $\dprod{\vec{w}}{\vx} + b > 0$.
-- With $\vec{w} = \vzero$, the equation reads $b = 0$:
-  if $b \ne 0$ no point satisfies it, and if $b = 0$ every point does,
-  so the set is empty or all of $\reals^2$, not a line.
-  That degenerate case is why the definition requires $\vec{w} \ne \vzero$.
-
-:::
