@@ -38,7 +38,7 @@ format:
 
 # Further reading {#sec-further-reading}
 
-For readings on logic, set, and function notation,
+For readings on the general symbols,
 see the [further reading on the mcs Notation page](https://morrison-lab.github.io/mcs/notation.html#sec-further-reading).
 
 # References {.unnumbered}

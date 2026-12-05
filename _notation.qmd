@@ -3,9 +3,9 @@
 Mathematical notation is not standardized.
 This section states the conventions these notes use,
 and the alternatives you may encounter in other sources.
-The general symbols, such as those for logic, sets, sums, products, and rounding,
+The general symbols, such as $\forall$, $\cup$, $\sum$, and $\floor{x}$,
 are on the [Notation](https://morrison-lab.github.io/mcs/notation.html) page of the Math for Computer Science notes.
-The table below lists the symbols that data science adds.
+@tbl-notation-collected gives the symbols that data science adds.
 
 | symbol | meaning | LaTeX
 |-------------|--------------------------------------------------|-----------
