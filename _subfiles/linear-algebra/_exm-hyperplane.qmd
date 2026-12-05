@@ -3,7 +3,7 @@
 
 - With $\vcoef = (1, 1)$ and $\intcoef = -1$,
   the [hyperplane](#def-hyperplane) in $\reals^2$ is the line $x_1 + x_2 - 1 = 0$.
-  The point $(1, 0)$ is on it,
+  The [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(1, 0)$ is on it,
   since $1 + 0 - 1 = 0$;
   the point $(1, 1)$ is not,
   since $1 + 1 - 1 = 1 > 0$,
