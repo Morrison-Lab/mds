@@ -1,0 +1,7 @@
+# Math for Data Science
+
+> Mathematics prerequisites for data science courses
+
+## Pages
+
+- [Equalities, Inequalities and Minimizers](https://morrison-lab.github.io/mds/algebra-basics.llms.md)
