@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 15:24:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 14:21:39 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-generalized-inverse" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Generalized inverses and linear systems</h2>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
@@ -385,18 +385,18 @@
 <!-- This note names source material by its own words, so its terms are mentions, not first uses. -->
 </section><section class="slide level2"><div id="thm-scalar-matmul" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (A scalar factor passes through a matrix product)</strong></span> For an <span class="math inline">\(m \times k\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, a <span class="math inline">\(k \times n\)</span> matrix <span class="math inline">\(\mathbf{B}\)</span> and a number <span class="math inline">\(c\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-9059d7b5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(c\,\mathbf{B})
 &amp;= c\,(\mathbf{A} \mathbf{B}) \\
 &amp;= (c\,\mathbf{A})\,\mathbf{B}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>In particular, <span class="math inline">\(\mathbf{A}\,(\mathbf{B} - \mathbf{C}) = \mathbf{A} \mathbf{B} - \mathbf{A} \mathbf{C}\)</span> and <span class="math inline">\((\mathbf{B} - \mathbf{C})\,\mathbf{D} = \mathbf{B} \mathbf{D} - \mathbf{C} \mathbf{D}\)</span> for matrices of compatible sizes, where <span class="math inline">\(\mathbf{B} - \mathbf{C} = \mathbf{B} + (-1)\,\mathbf{C}\)</span> (<a href="./linear-algebra-matrices.html#thm-matadd-inverse">Theorem&nbsp;6 in Matrices</a>, <a href="./linear-algebra-matrices.html#def-scalar-mult">Definition&nbsp;9 in Matrices</a>).</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong><span class="math inline">\(\mathbf{A}\,(c\,\mathbf{B}) = c\,(\mathbf{A} \mathbf{B})\)</span>.</strong> For each entry <span class="math inline">\((i, j)\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-86063f46" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(\mathbf{A}\,(c\,\mathbf{B})\right)\mathclose{}_{ij}
 &amp;= \sum_{l=1}^{k} a_{il}\,(c\,\mathbf{B})_{lj}
@@ -417,9 +417,9 @@
 &amp;= \mathopen{}\left(c\,(\mathbf{A} \mathbf{B})\right)\mathclose{}_{ij}.
 &amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong><span class="math inline">\((c\,\mathbf{A})\,\mathbf{B} = c\,(\mathbf{A} \mathbf{B})\)</span>.</strong> For each entry <span class="math inline">\((i, j)\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-7b21eb02" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left((c\,\mathbf{A})\,\mathbf{B}\right)\mathclose{}_{ij}
 &amp;= \sum_{l=1}^{k} (c\,a_{il})\,b_{lj}
@@ -431,9 +431,9 @@
 &amp;= \mathopen{}\left(c\,(\mathbf{A} \mathbf{B})\right)\mathclose{}_{ij}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Differences.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-5dd52d53" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(\mathbf{B} - \mathbf{C})
 &amp;= \mathbf{A}\,(\mathbf{B} + (-1)\,\mathbf{C})
@@ -448,37 +448,37 @@
 &amp;= \mathbf{A} \mathbf{B} - \mathbf{A} \mathbf{C},
 &amp;&amp; \text{(the difference as a sum)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and <span class="math inline">\((\mathbf{B} - \mathbf{C})\,\mathbf{D} = \mathbf{B} \mathbf{D} - \mathbf{C} \mathbf{D}\)</span> the same way, using the second law in <a href="./linear-algebra-matrix-multiplication.html#thm-matmul-distrib">Theorem&nbsp;2 in Matrix Multiplication</a> and the second part. A column vector is a matrix with one column, so all of this applies with <span class="math inline">\(\mathbf{B}\)</span>, <span class="math inline">\(\mathbf{C}\)</span> or <span class="math inline">\(\mathbf{D}\)</span> a vector.</p>
 </div>
 </section><section class="slide level2"><div id="exm-scalar-matmul" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Pulling a scalar out of a product)</strong></span> With <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{B} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4b930281" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(2\,\mathbf{B}) &amp;= \begin{bmatrix} 1 &amp; 2 \end{bmatrix} \begin{bmatrix} 6 \\ 8 \end{bmatrix} \\
 &amp;= 22,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-6051c424" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2\,(\mathbf{A} \mathbf{B}) &amp;= 2\,(3 + 8) \\
 &amp;= 22.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-generalized-inverse" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Generalized inverse)</strong></span> A <strong>generalized inverse</strong> <span class="citation" data-cites="wikipedia_generalized_inverse"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> of an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is an <span class="math inline">\(n \times m\)</span> matrix <span class="math inline">\(\mathbf{G}\)</span> such that</p>
-<p><span class="math display">\[
+<p><span id="eqn-ca4a1cff" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathbf{A}}_{m \times n}\,
 \underbrace{\mathbf{G}}_{n \times m}\,
 \underbrace{\mathbf{A}}_{m \times n}
 = \mathbf{A}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-generalized-inverse" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A matrix with many generalized inverses)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{G} = \begin{bmatrix} g_{11} &amp; g_{12} \\ g_{21} &amp; g_{22} \end{bmatrix}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-8b85b751" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{G} \mathbf{A}
 &amp;= \begin{bmatrix} g_{11} &amp; g_{12} \\ 0 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}
@@ -487,21 +487,21 @@
 &amp;= \begin{bmatrix} g_{11} &amp; 0 \\ 0 &amp; 0 \end{bmatrix},
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which equals <span class="math inline">\(\mathbf{A}\)</span> exactly when <span class="math inline">\(g_{11} = 1\)</span>. So every matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; g_{12} \\ g_{21} &amp; g_{22} \end{bmatrix}\)</span> is a generalized inverse of <span class="math inline">\(\mathbf{A}\)</span>: a generalized inverse need not be unique. The zero matrix is not one, since its <span class="math inline">\((1, 1)\)</span> entry is <span class="math inline">\(0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-generalized-inverse-invertible" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (An invertible matrix has only one generalized inverse)</strong></span> If <span class="math inline">\(\mathbf{A}\)</span> is an invertible <span class="math inline">\(p \times p\)</span> matrix (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>), its only generalized inverse is <span class="math inline">\(\mathbf{A}^{-1}\)</span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-26092e03" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{A}^{-1} \mathbf{A} &amp;= \mathbf{I}_p \mathbf{A} \\
 &amp;= \mathbf{A}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>(<a href="./linear-algebra-special-matrices.html#def-matrix-inverse">Definition&nbsp;5 in Special Matrices, Quadratic Forms and Trace</a>, <a href="./linear-algebra-matrix-multiplication.html#thm-identity">Theorem&nbsp;4 in Matrix Multiplication</a>), so <span class="math inline">\(\mathbf{A}^{-1}\)</span> is a generalized inverse. If <span class="math inline">\(\mathbf{G}\)</span> is any generalized inverse, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-fa8d87f2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G}
 &amp;= \mathbf{I}_p\,\mathbf{G}\,\mathbf{I}_p
@@ -522,7 +522,7 @@
 &amp;= \mathbf{A}^{-1}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-generalized-inverse-invertible" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The generalized inverse of an invertible matrix)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices, Quadratic Forms and Trace</a>, the only generalized inverse is <span class="math inline">\(\mathbf{A}^{-1} = \begin{bmatrix} 0.5 &amp; -0.5 \\ 0 &amp; 1 \end{bmatrix}\)</span>. The matrix of <a href="#/exm-generalized-inverse" class="quarto-xref">Example&nbsp;2</a>, by contrast, has infinitely many, so by <a href="#/thm-generalized-inverse-invertible" class="quarto-xref">Theorem&nbsp;2</a> it is singular.</p>
@@ -532,7 +532,7 @@
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span> be a solution, so <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-408c72f5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(\mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})
 &amp;= \mathbf{A} \mathbf{G}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)
@@ -547,7 +547,7 @@
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}.
 &amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \text{ is a solution)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-generalized-inverse-solves" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Solving with a generalized inverse)</strong></span> With <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> and its generalized inverse <span class="math inline">\(\mathbf{G} = \begin{bmatrix} 1 &amp; 5 \\ 7 &amp; 0 \end{bmatrix}\)</span> (<a href="#/exm-generalized-inverse" class="quarto-xref">Example&nbsp;2</a>), the system <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (2, 0)\)</span> has the solution <span class="math inline">\((2, 0)\)</span>, and <span class="math inline">\(\mathbf{G}\,(2, 0) = (2, 14)\)</span> is a solution too: <span class="math inline">\(\mathbf{A}\,(2, 14) = (2, 0)\)</span>. The system <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (2, 1)\)</span> has no solution, since the second entry of <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is always <span class="math inline">\(0\)</span>; there <span class="math inline">\(\mathbf{G}\,(2, 1) = (7, 14)\)</span> gives <span class="math inline">\(\mathbf{A}\,(7, 14) = (7, 0) \ne (2, 1)\)</span>.</p>
@@ -567,12 +567,12 @@
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Checking the four conditions)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span>, the matrix <span class="math inline">\(\mathbf{G} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> satisfies all four:</p>
-<p><span class="math display">\[
+<p><span id="eqn-401cb69b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{G} &amp;= \mathbf{G} \mathbf{A} \\
 &amp;= \mathbf{A}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and <span class="math inline">\(\mathbf{A}^2 = \mathbf{A}\)</span>, so conditions 1 and 2 read <span class="math inline">\(\mathbf{A} = \mathbf{A}\)</span>, and conditions 3 and 4 hold because <span class="math inline">\(\mathbf{A}\)</span> is symmetric.</p>
 <p>The generalized inverse <span class="math inline">\(\mathbf{G}' = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> of <span class="math inline">\(\mathbf{A}\)</span> (<a href="#/exm-generalized-inverse" class="quarto-xref">Example&nbsp;2</a>) is not a Moore-Penrose inverse: <span class="math inline">\(\mathbf{A} \mathbf{G}' = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>, which is not symmetric, so condition 3 fails.</p>
 </div>
@@ -608,7 +608,7 @@
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong><span class="math inline">\(\mathbf{A} \mathbf{G}_1 = \mathbf{A} \mathbf{G}_2\)</span>.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-66729223" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{G}_1
 &amp;= {(\mathbf{A} \mathbf{G}_1)}^{\top}
@@ -638,9 +638,9 @@
 &amp;= \mathbf{A} \mathbf{G}_2.
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong><span class="math inline">\(\mathbf{G}_1 \mathbf{A} = \mathbf{G}_2 \mathbf{A}\)</span>.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-bf9f4eca" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G}_1 \mathbf{A}
 &amp;= {(\mathbf{G}_1 \mathbf{A})}^{\top}
@@ -670,9 +670,9 @@
 &amp;= \mathbf{G}_2 \mathbf{A}.
 &amp;&amp; \text{(condition 1 for } \mathbf{G}_1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Conclusion.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-ee370933" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G}_1
 &amp;= \mathbf{G}_1 \mathbf{A} \mathbf{G}_1
@@ -696,7 +696,7 @@
 &amp;= \mathbf{G}_2.
 &amp;&amp; \text{(condition 2 for } \mathbf{G}_2 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-unique" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Only one of the many generalized inverses qualifies)</strong></span> The matrix <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> has infinitely many generalized inverses <span class="math inline">\(\begin{bmatrix} 1 &amp; g_{12} \\ g_{21} &amp; g_{22} \end{bmatrix}\)</span> (<a href="#/exm-generalized-inverse" class="quarto-xref">Example&nbsp;2</a>), and <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> is a Moore-Penrose inverse (<a href="#/exm-moore-penrose" class="quarto-xref">Example&nbsp;5</a>). By <a href="#/thm-moore-penrose-unique" class="quarto-xref">Theorem&nbsp;5</a> it is the only one, so every other choice of <span class="math inline">\(g_{12}, g_{21}, g_{22}\)</span> breaks condition 2, 3 or 4. For instance, <span class="math inline">\(g_{21} = 1\)</span> (the rest <span class="math inline">\(0\)</span>) gives <span class="math inline">\(\mathbf{G} \mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{bmatrix}\)</span>, which is not symmetric.</p>
@@ -707,19 +707,19 @@
 <li>If <span class="math inline">\(\mathbf{A} = \mathbf{0}_{m \times n}\)</span>, then <span class="math inline">\(\mathbf{A}^+ = \mathbf{0}_{n \times m}\)</span>.</li>
 <li>If <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = r \ge 1\)</span> and <span class="math inline">\(\mathbf{A} = \mathbf{C} \mathbf{R}\)</span> is a rank factorization (<a href="./linear-algebra-rank-nullity.html#def-rank-factorization">Definition&nbsp;2 in Rank-Nullity and Rank Factorization</a>), then</li>
 </ul>
-<p><span class="math display">\[
+<p><span id="eqn-c40bcb97" class="equation-anchor-auto"><span class="math display">\[
 \underbrace{\mathbf{A}^+}_{n \times m}
 = \underbrace{{\mathbf{R}}^{\top}}_{n \times r}
   \underbrace{(\mathbf{R} {\mathbf{R}}^{\top})^{-1}}_{r \times r}
   \underbrace{({\mathbf{C}}^{\top} \mathbf{C})^{-1}}_{r \times r}
   \underbrace{{\mathbf{C}}^{\top}}_{r \times m}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>The two cases cover every matrix.</strong> If <span class="math inline">\(\mathbf{A} \ne \mathbf{0}_{m \times n}\)</span>, it has a nonzero column, which is linearly independent on its own (<span class="math inline">\(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> forces <span class="math inline">\(c = 0\)</span>), so <span class="math inline">\(\operatorname{rank}(\mathbf{A}) \ge 1\)</span> (<a href="./linear-algebra-subspaces.html#def-rank">Definition&nbsp;2 in Subspaces and Rank</a>).</p>
 <p><strong>The zero matrix.</strong> With <span class="math inline">\(\mathbf{A} = \mathbf{0}_{m \times n}\)</span> and <span class="math inline">\(\mathbf{G} = \mathbf{0}_{n \times m}\)</span>, every product in conditions 1 to 4 is a zero matrix, and a zero matrix equals its own transpose, so all four conditions hold.</p>
 <p><strong>The two inverses exist.</strong> Now suppose <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = r \ge 1\)</span>. A rank factorization exists (<a href="./linear-algebra-rank-nullity.html#thm-rank-factorization">Theorem&nbsp;7 in Rank-Nullity and Rank Factorization</a>). <span class="math inline">\(\mathbf{C}\)</span> is <span class="math inline">\(m \times r\)</span> and <span class="math inline">\(\mathbf{R}\)</span> is <span class="math inline">\(r \times n\)</span>. Both have rank <span class="math inline">\(r\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-20fdb097" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 r
 &amp;= \operatorname{rank}(\mathbf{C} \mathbf{R})
@@ -731,9 +731,9 @@ r
 &amp;\le r,
 &amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } \mathbf{C} \text{ has } r \text{ columns)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and, using <span class="math inline">\({(\mathbf{C} \mathbf{R})}^{\top} = {\mathbf{R}}^{\top} {\mathbf{C}}^{\top}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>),</p>
-<p><span class="math display">\[
+<p><span id="eqn-a0b8c969" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 r
 &amp;= \operatorname{rank}\mathopen{}\left({\mathbf{R}}^{\top} {\mathbf{C}}^{\top}\right)\mathclose{}
@@ -745,17 +745,17 @@ r
 &amp;\le r.
 &amp;&amp; \text{(}\href{linear-algebra-rank-nullity.html#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } {\mathbf{R}}^{\top} \text{ has } r \text{ columns)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(\mathbf{C}\)</span> and <span class="math inline">\({\mathbf{R}}^{\top}\)</span> have full column rank <span class="math inline">\(r\)</span>, and <span class="math inline">\({\mathbf{C}}^{\top} \mathbf{C}\)</span> and <span class="math inline">\(\mathbf{R} {\mathbf{R}}^{\top} = {({\mathbf{R}}^{\top})}^{\top}\,{\mathbf{R}}^{\top}\)</span> are invertible (<a href="./linear-algebra-projections.html#thm-gram-invertible">Theorem&nbsp;1 in Design Matrices and Projections</a>). They are symmetric:</p>
-<p><span class="math display">\[
+<p><span id="eqn-eb9b6ea5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {({\mathbf{C}}^{\top} \mathbf{C})}^{\top} &amp;= {\mathbf{C}}^{\top}\,{({\mathbf{C}}^{\top})}^{\top} \\
 &amp;= {\mathbf{C}}^{\top} \mathbf{C}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>(<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>, <a href="./linear-algebra-matrices.html#def-matrix-transpose">Definition&nbsp;6 in Matrices</a>), and likewise for <span class="math inline">\(\mathbf{R} {\mathbf{R}}^{\top}\)</span>. Write <span class="math inline">\(\mathbf{S} \stackrel{\text{def}}{=}(\mathbf{R} {\mathbf{R}}^{\top})^{-1}\)</span> and <span class="math inline">\(\mathbf{T} \stackrel{\text{def}}{=}({\mathbf{C}}^{\top} \mathbf{C})^{-1}\)</span>, both symmetric (<a href="./linear-algebra-special-matrices.html#cor-inverse-symmetric">Corollary&nbsp;1 in Special Matrices, Quadratic Forms and Trace</a>), and <span class="math inline">\(\mathbf{G} \stackrel{\text{def}}{=}{\mathbf{R}}^{\top} \mathbf{S} \mathbf{T} {\mathbf{C}}^{\top}\)</span>.</p>
 <p><strong>Two products.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-76ff11ad" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{G}
 &amp;= \mathbf{C} \mathbf{R}\,{\mathbf{R}}^{\top} \mathbf{S} \mathbf{T} {\mathbf{C}}^{\top}
@@ -770,8 +770,8 @@ r
 &amp;= \mathbf{C} \mathbf{T} {\mathbf{C}}^{\top},
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-8e3fa031" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G} \mathbf{A}
 &amp;= {\mathbf{R}}^{\top} \mathbf{S} \mathbf{T} {\mathbf{C}}^{\top}\,\mathbf{C} \mathbf{R}
@@ -786,9 +786,9 @@ r
 &amp;= {\mathbf{R}}^{\top} \mathbf{S} \mathbf{R}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Conditions 3 and 4.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-64a28f9b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {(\mathbf{A} \mathbf{G})}^{\top}
 &amp;= {(\mathbf{C} \mathbf{T} {\mathbf{C}}^{\top})}^{\top}
@@ -809,8 +809,8 @@ r
 &amp;= \mathbf{C} \mathbf{T} {\mathbf{C}}^{\top},
 &amp;&amp; \text{(} \mathbf{T} \text{ is symmetric)}
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-f6b16ace" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {(\mathbf{G} \mathbf{A})}^{\top}
 &amp;= {({\mathbf{R}}^{\top} \mathbf{S} \mathbf{R})}^{\top}
@@ -831,9 +831,9 @@ r
 &amp;= {\mathbf{R}}^{\top} \mathbf{S} \mathbf{R}.
 &amp;&amp; \text{(} \mathbf{S} \text{ is symmetric)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Condition 1.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-02b98231" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{G} \mathbf{A}
 &amp;= \mathbf{C} \mathbf{T} {\mathbf{C}}^{\top}\,\mathbf{C} \mathbf{R}
@@ -848,9 +848,9 @@ r
 &amp;= \mathbf{A}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Condition 2.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-3c296a2d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G} \mathbf{A} \mathbf{G}
 &amp;= {\mathbf{R}}^{\top} \mathbf{S} \mathbf{R}\,{\mathbf{R}}^{\top} \mathbf{S} \mathbf{T} {\mathbf{C}}^{\top}
@@ -865,38 +865,38 @@ r
 &amp;= \mathbf{G}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-exists" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (The Moore-Penrose inverse of a rank-one matrix)</strong></span> For <span class="math inline">\(\mathbf{A}\)</span> in <a href="./linear-algebra-column-null-space.html#exm-column-space">Example&nbsp;1 in Column Space and Null Space</a>, the rank factorization <span class="math inline">\(\mathbf{C} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{R} = \begin{bmatrix} 1 &amp; -2 &amp; -2 \end{bmatrix}\)</span> (<a href="./linear-algebra-rank-nullity.html#exm-rank-factorization">Example&nbsp;11 in Rank-Nullity and Rank Factorization</a>) gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-ddb841f2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbf{C}}^{\top} \mathbf{C} &amp;= 1 + 9 \\
 &amp;= 10
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-1969921e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{R} {\mathbf{R}}^{\top} &amp;= 1 + 4 + 4 \\
 &amp;= 9,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so</p>
-<p><span class="math display">\[
+<p><span id="eqn-5d1db51c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}^+
 &amp;= \frac{1}{9 \cdot 10} \begin{bmatrix} 1 \\ -2 \\ -2 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \end{bmatrix} \\
 &amp;= \frac{1}{90} \begin{bmatrix} 1 &amp; 3 \\ -2 &amp; -6 \\ -2 &amp; -6 \end{bmatrix}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>As a check on condition 1,</p>
-<p><span class="math display">\[
+<p><span id="eqn-33f8b723" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{A}^+ &amp;= \mathbf{C} \mathbf{T} {\mathbf{C}}^{\top} \\
 &amp;= \frac{1}{10} \begin{bmatrix} 1 &amp; 3 \\ 3 &amp; 9 \end{bmatrix},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and its first row times <span class="math inline">\(\mathbf{A}\)</span> is <span class="math inline">\(\frac{1}{10}\mathopen{}\left(1 \cdot(1, -2, -2) + 3 \cdot(3, -6, -6)\right)\mathclose{} = (1, -2, -2)\)</span>, the first row of <span class="math inline">\(\mathbf{A}\)</span>; the second row is <span class="math inline">\(3\)</span> times the first, like the second row of <span class="math inline">\(\mathbf{A}\)</span>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="thm-moore-penrose-full-rank" class="theorem">
@@ -909,7 +909,7 @@ r
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-moore-penrose-unique" class="quarto-xref">Theorem&nbsp;5</a>, it is enough to show that the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{G}\)</span> named in each part satisfies the four conditions of <a href="#/def-moore-penrose" class="quarto-xref">Definition&nbsp;2</a>.</p>
 <p><strong>Part 1.</strong> <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A}\)</span> is <a href="./linear-algebra-special-matrices.html#def-matrix-inverse">invertible</a> by <a href="./linear-algebra-projections.html#thm-gram-invertible">Theorem&nbsp;1 in Design Matrices and Projections</a>. Let <span class="math inline">\(\mathbf{G} = {\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-ecbf662c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G} \mathbf{A}
 &amp;= {\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top} \mathbf{A}
@@ -918,7 +918,7 @@ r
 &amp;= \mathbf{I}_n.
 &amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <ul>
 <li>Condition 4: <span class="math inline">\({(\mathbf{G} \mathbf{A})}^{\top} = {\mathbf{I}_n}^{\top} = \mathbf{I}_n = \mathbf{G} \mathbf{A}\)</span>.</li>
 <li>Condition 1: <span class="math inline">\(\mathbf{A} \mathbf{G} \mathbf{A} = \mathbf{A} \mathbf{I}_n = \mathbf{A}\)</span>.</li>
@@ -942,32 +942,32 @@ r
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-full-rank" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Moore-Penrose inverses of a column and a row)</strong></span> The <span class="math inline">\(2 \times 1\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> has <a href="./linear-algebra-subspaces.html#def-full-column-rank">full column rank</a>, and <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} = \begin{bmatrix} 2 \end{bmatrix}\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-8dc51ebb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}^+ &amp;= \tfrac{1}{2} \begin{bmatrix} 1 &amp; 1 \end{bmatrix} \\
 &amp;= \begin{bmatrix} \tfrac{1}{2} &amp; \tfrac{1}{2} \end{bmatrix}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Then <span class="math inline">\(\mathbf{A}^+ \mathbf{A} = \begin{bmatrix} 1 \end{bmatrix}\)</span>, and <span class="math inline">\(\mathbf{A} \mathbf{A}^+ = \begin{bmatrix} \tfrac{1}{2} &amp; \tfrac{1}{2} \\ \tfrac{1}{2} &amp; \tfrac{1}{2} \end{bmatrix}\)</span> is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>.</p>
 <p>The <span class="math inline">\(1 \times 2\)</span> matrix <span class="math inline">\(\mathbf{B} = \begin{bmatrix} 1 &amp; 1 \end{bmatrix}\)</span> has <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(1\)</span>, which is its count of rows, and <span class="math inline">\(\mathbf{B} {\mathbf{B}}^{\top} = \begin{bmatrix} 2 \end{bmatrix}\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-237b2823" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{B}^+ &amp;= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \tfrac{1}{2} \\
 &amp;= \begin{bmatrix} \tfrac{1}{2} \\ \tfrac{1}{2} \end{bmatrix}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-moore-penrose-eigendecomposition" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (The Moore-Penrose inverse of a symmetric matrix from its eigendecomposition)</strong></span> Let <span class="math inline">\(\mathbf{S} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}\)</span> be an eigendecomposition (<a href="./linear-algebra-decompositions.html#def-eigendecomposition">Definition&nbsp;3 in Eigenvalues and Matrix Decompositions</a>) of a <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric matrix</a> <span class="math inline">\(\mathbf{S}\)</span>, with <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entries</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span> in the <a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">diagonal matrix</a> <span class="math inline">\(\mathbf{\Lambda}\)</span>. Let <span class="math inline">\(\mathbf{\Lambda}^+\)</span> be the diagonal matrix with <span class="math inline">\(j\)</span>th <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entry</a> <span class="math inline">\(1/\lambda_j\)</span> if <span class="math inline">\(\lambda_j \ne 0\)</span> and <span class="math inline">\(0\)</span> if <span class="math inline">\(\lambda_j = 0\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-3c6ad3d4" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{S}^+ = \mathbf{Q}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{G} = \mathbf{Q}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}\)</span>. By <a href="#/thm-moore-penrose-unique" class="quarto-xref">Theorem&nbsp;5</a>, it is enough to show that <span class="math inline">\(\mathbf{G}\)</span> satisfies the four conditions of <a href="#/def-moore-penrose" class="quarto-xref">Definition&nbsp;2</a> for <span class="math inline">\(\mathbf{S}\)</span>.</p>
 <p><strong>Two facts about the diagonal matrices.</strong> The <span class="math inline">\(j\)</span>th <a href="./linear-algebra-matrix-multiplication.html#def-diagonal-entry">diagonal entry</a> of <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> is <span class="math inline">\(\lambda_j \cdot (1/\lambda_j) \cdot \lambda_j = \lambda_j\)</span> if <span class="math inline">\(\lambda_j \ne 0\)</span>, and <span class="math inline">\(0 = \lambda_j\)</span> if <span class="math inline">\(\lambda_j = 0\)</span>. So <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\mathbf{\Lambda} = \mathbf{\Lambda}\)</span>. In the same way, <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\mathbf{\Lambda}^+ = \mathbf{\Lambda}^+\)</span>. Both <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\)</span> and <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> are diagonal, so each is <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>.</p>
 <p><strong>Conditions 1 and 2.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-6d2ad48e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{S}\mathbf{G}\mathbf{S}
 &amp;= \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}\,\mathbf{Q}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}\,\mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}
@@ -982,9 +982,9 @@ r
 &amp;= \mathbf{S},
 &amp;&amp; \text{(definition of } \mathbf{S} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and likewise</p>
-<p><span class="math display">\[
+<p><span id="eqn-8b54f7fd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G}\mathbf{S}\mathbf{G}
 &amp;= \mathbf{Q}\mathbf{\Lambda}^+\mathbf{\Lambda}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}
@@ -996,9 +996,9 @@ r
 &amp;= \mathbf{G}.
 &amp;&amp; \text{(definition of } \mathbf{G} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Conditions 3 and 4.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-566882c5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{S}\mathbf{G}
 &amp;= \mathbf{Q}\mathbf{\Lambda}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}
@@ -1010,19 +1010,19 @@ r
 &amp;= {(\mathbf{S}\mathbf{G})}^{\top},
 &amp;&amp; \text{(just shown, in the other order)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and the same steps with <span class="math inline">\(\mathbf{\Lambda}^+\mathbf{\Lambda}\)</span> in place of <span class="math inline">\(\mathbf{\Lambda}\mathbf{\Lambda}^+\)</span> give <span class="math inline">\(\mathbf{G}\mathbf{S} = {(\mathbf{G}\mathbf{S})}^{\top}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-eigendecomposition" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (The Moore-Penrose inverse of a rank-one symmetric matrix)</strong></span> For the <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric matrix</a> <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, an <a href="./linear-algebra-decompositions.html#def-eigendecomposition">eigendecomposition</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-fc5a4bf7" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{S}
 = \underbrace{\frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}}_{\mathbf{Q}}
   \underbrace{\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}}_{\mathbf{\Lambda}}
   {\mathbf{Q}}^{\top}.
-\]</span></p>
+\]</span></span></p>
 <p>Inverting only the nonzero <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a> gives <span class="math inline">\(\mathbf{\Lambda}^+ = \begin{bmatrix} 1/2 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-13a8b599" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{S}^+
 &amp;= \mathbf{Q}\mathbf{\Lambda}^+{\mathbf{Q}}^{\top}
@@ -1033,19 +1033,19 @@ r
 \\
 &amp;= \frac{1}{4}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Condition 1 of <a href="#/def-moore-penrose" class="quarto-xref">Definition&nbsp;2</a> holds: <span class="math inline">\(\mathbf{S}\mathbf{S}^+ = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, and multiplying by <span class="math inline">\(\mathbf{S}\)</span> again gives <span class="math inline">\(\mathbf{S}\)</span>. An <a href="./linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> of <span class="math inline">\(\mathbf{S}\)</span> itself does not exist, because <span class="math inline">\(\mathbf{S}\)</span> has a zero eigenvalue.</p>
 </div>
 </section><section class="slide level2"><div id="thm-moore-penrose-gram" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (The Moore-Penrose inverse of a Gram matrix)</strong></span> For every <span class="math inline">\(m \times n\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-9489de11" class="equation-anchor-auto"><span class="math display">\[
 ({\mathbf{A}}^{\top}\mathbf{A})^+ = \mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{M} = {\mathbf{A}}^{\top}\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{G} = \mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}\)</span>. By <a href="#/thm-moore-penrose-unique" class="quarto-xref">Theorem&nbsp;5</a>, it is enough to show that <span class="math inline">\(\mathbf{G}\)</span> satisfies the four conditions of <a href="#/def-moore-penrose" class="quarto-xref">Definition&nbsp;2</a> for <span class="math inline">\(\mathbf{M}\)</span>.</p>
 <p><strong>Two identities.</strong> Conditions 3 and 4 for <span class="math inline">\(\mathbf{A}^+\)</span> say that <span class="math inline">\(\mathbf{A}\mathbf{A}^+\)</span> and <span class="math inline">\(\mathbf{A}^+\mathbf{A}\)</span> are <a href="./linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric</a>. Using condition 1 for <span class="math inline">\(\mathbf{A}^+\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-514a16c2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbf{A}}^{\top}\,\mathbf{A}\mathbf{A}^+
 &amp;= {\mathbf{A}}^{\top}\,{(\mathbf{A}\mathbf{A}^+)}^{\top}
@@ -1057,9 +1057,9 @@ r
 &amp;= {\mathbf{A}}^{\top}.
 &amp;&amp; \text{(condition 1 for } \mathbf{A}^+ \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So</p>
-<p><span class="math display">\[
+<p><span id="eqn-3ae53ec2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{M}\mathbf{G}
 &amp;= {\mathbf{A}}^{\top}\,\mathbf{A}\mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}
@@ -1071,10 +1071,10 @@ r
 &amp;= {(\mathbf{A}^+\mathbf{A})}^{\top},
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-transpose-product}{\text{Theorem~6 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(\mathbf{A}^+\mathbf{A}\)</span> by condition 4 for <span class="math inline">\(\mathbf{A}^+\)</span>. Hence <span class="math inline">\(\mathbf{M}\mathbf{G} = \mathbf{A}^+\mathbf{A}\)</span>, and it is symmetric, which is condition 3 for <span class="math inline">\(\mathbf{G}\)</span>.</p>
 <p>For the other order,</p>
-<p><span class="math display">\[
+<p><span id="eqn-e68dd228" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{G}\mathbf{M}
 &amp;= \mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}\,{\mathbf{A}}^{\top}\,\mathbf{A}
@@ -1089,10 +1089,10 @@ r
 &amp;= \mathbf{A}^+\mathbf{A},
 &amp;&amp; \text{(condition 1 for } \mathbf{A}^+ \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\mathbf{G}\mathbf{M} = \mathbf{A}^+\mathbf{A}\)</span> is symmetric, which is condition 4 for <span class="math inline">\(\mathbf{G}\)</span>.</p>
 <p><strong>Conditions 1 and 2.</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-187bc1cb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{M}\mathbf{G}\mathbf{M}
 &amp;= \mathbf{A}^+\mathbf{A}\,{\mathbf{A}}^{\top}\mathbf{A}
@@ -1120,13 +1120,13 @@ r
 &amp;= \mathbf{G}.
 &amp;&amp; \text{(definition of } \mathbf{G} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-gram" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (The Moore-Penrose inverse of the Gram matrix of a column of ones)</strong></span> &nbsp;</p>
 <!-- no-figure: the example checks a matrix identity with a 1-by-1 product, so there is no shape or graph to draw -->
 <p>For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span>, the <a href="./linear-algebra-column-null-space.html#def-gram-matrix">Gram matrix</a> is <span class="math inline">\({\mathbf{A}}^{\top}\mathbf{A} = \begin{bmatrix} 2 \end{bmatrix}\)</span>, so <span class="math inline">\(({\mathbf{A}}^{\top}\mathbf{A})^+ = \begin{bmatrix} 1/2 \end{bmatrix}\)</span>. By <a href="#/thm-moore-penrose-full-rank" class="quarto-xref">Theorem&nbsp;7</a>, <span class="math inline">\(\mathbf{A}^+ = {\mathopen{}\left(({\mathbf{A}}^{\top}\mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top} = \begin{bmatrix} 1/2 &amp; 1/2 \end{bmatrix}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-e65dcf53" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}
 &amp;= \begin{bmatrix} 1/2 &amp; 1/2 \end{bmatrix}\begin{bmatrix} 1/2 \\ 1/2 \end{bmatrix}
@@ -1135,17 +1135,17 @@ r
 \\
 &amp;= \frac{1}{2},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(({\mathbf{A}}^{\top}\mathbf{A})^+\)</span>, as <a href="#/thm-moore-penrose-gram" class="quarto-xref">Theorem&nbsp;9</a> states.</p>
 </div>
 </section><section class="slide level2"><div id="cor-moore-penrose-gram" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (The Moore-Penrose inverse from the Gram matrix)</strong></span> For every <span class="math inline">\(m \times n\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-7a436290" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}^+ = ({\mathbf{A}}^{\top}\mathbf{A})^+\,{\mathbf{A}}^{\top}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eqn-42bfa9f0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 ({\mathbf{A}}^{\top}\mathbf{A})^+\,{\mathbf{A}}^{\top}
 &amp;= \mathbf{A}^+\,{(\mathbf{A}^+)}^{\top}\,{\mathbf{A}}^{\top}
@@ -1160,18 +1160,18 @@ r
 &amp;= \mathbf{A}^+.
 &amp;&amp; \text{(condition 2 of }\href{#def-moore-penrose}{\text{Definition~2}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-moore-penrose-gram-cor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Recovering the Moore-Penrose inverse of a column of ones)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span>, <a href="#/exm-moore-penrose-gram" class="quarto-xref">Example&nbsp;11</a> found <span class="math inline">\(({\mathbf{A}}^{\top}\mathbf{A})^+ = \begin{bmatrix} 1/2 \end{bmatrix}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-c0fda076" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 ({\mathbf{A}}^{\top}\mathbf{A})^+\,{\mathbf{A}}^{\top}
 &amp;= \begin{bmatrix} 1/2 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \end{bmatrix}
 \\
 &amp;= \begin{bmatrix} 1/2 &amp; 1/2 \end{bmatrix},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(\mathbf{A}^+\)</span>, as <a href="#/cor-moore-penrose-gram" class="quarto-xref">Corollary&nbsp;1</a> states.</p>
 </div>
 </section><section class="slide level2"><div id="def-consistent-system" class="theorem definition">
@@ -1214,12 +1214,12 @@ r
 <ul>
 <li>
 <p><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 0)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b80c2f41" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} &amp;= (2, 0) \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so the system is consistent.</p>
 </li>
 <li><p><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 1)\)</span>: <span class="math inline">\(\mathbf{A} \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (7, 0) \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, so it is not, as <a href="#/exm-generalized-inverse-solves" class="quarto-xref">Example&nbsp;4</a> found directly.</p></li>
@@ -1231,15 +1231,15 @@ r
 <ol type="1">
 <li>
 <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathcal{C}(\mathbf{I}_n - \mathbf{G} \mathbf{A})\)</span>: <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> solves <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (\mathbf{I}_n - \mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}\)</span> for some <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} \in \mathbb{R}^n\)</span>.</li>
-<li>If <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is consistent (<a href="#/def-consistent-system" class="quarto-xref">Definition&nbsp;3</a>), then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a solution exactly when <span class="math display">\[
+<li>If <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is consistent (<a href="#/def-consistent-system" class="quarto-xref">Definition&nbsp;3</a>), then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a solution exactly when <span id="eqn-e211797b" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} + (\mathbf{I}_n - \mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}
 \quad \text{for some } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} \in \mathbb{R}^n:
-\]</span> one particular solution plus a vector of <span class="math inline">\(\mathcal{N}(\mathbf{A})\)</span>.</li>
+\]</span></span> one particular solution plus a vector of <span class="math inline">\(\mathcal{N}(\mathbf{A})\)</span>.</li>
 </ol>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Part 1.</strong> First,</p>
-<p><span class="math display">\[
+<p><span id="eqn-41b0cc80" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(\mathbf{I}_n - \mathbf{G} \mathbf{A})
 &amp;= \mathbf{A} \mathbf{I}_n - \mathbf{A}\,(\mathbf{G} \mathbf{A})
@@ -1257,9 +1257,9 @@ r
 &amp;= \mathbf{0}_{m \times n},
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\mathbf{A}\,(\mathbf{I}_n - \mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>), and <span class="math inline">\(\mathcal{C}(\mathbf{I}_n - \mathbf{G} \mathbf{A}) \subseteq \mathcal{N}(\mathbf{A})\)</span>. Conversely, if <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-9817de74" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (\mathbf{I}_n - \mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 &amp;= \mathbf{I}_n \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - (\mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -1277,10 +1277,10 @@ r
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},
 &amp;&amp; \text{(} \mathbf{G}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_m = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is in <span class="math inline">\(\mathcal{C}(\mathbf{I}_n - \mathbf{G} \mathbf{A})\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 <p><strong>Part 2.</strong> <span class="math inline">\(\mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is a solution (<a href="#/thm-generalized-inverse-solves" class="quarto-xref">Theorem&nbsp;3</a>). For any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-0a9a5c2d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{A}\,(\mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})
@@ -1292,21 +1292,21 @@ r
 &amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}},
 &amp;&amp; \text{(}\href{#thm-consistency}{\text{Theorem~10}}\text{, statement 3)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> solves <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathcal{N}(\mathbf{A})\)</span>, that is, by part 1, exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (\mathbf{I}_n - \mathbf{G} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}\)</span> for some <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-solution-set" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (All solutions of a consistent system)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{G} = \begin{bmatrix} 1 &amp; 5 \\ 7 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 0)\)</span>: <span class="math inline">\(\mathbf{G} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (2, 14)\)</span>, <span class="math inline">\(\mathbf{G} \mathbf{A} = \begin{bmatrix} 1 &amp; 0 \\ 7 &amp; 0 \end{bmatrix}\)</span>, and <span class="math inline">\(\mathbf{I}_2 - \mathbf{G} \mathbf{A} = \begin{bmatrix} 0 &amp; 0 \\ -7 &amp; 1 \end{bmatrix}\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-36cb2856" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = (2, 14) + (0, -7 q_1 + q_2), \qquad q_1, q_2 \in \mathbb{R}.
-\]</span></p>
+\]</span></span></p>
 <p>Since <span class="math inline">\(-7 q_1 + q_2\)</span> can be any number, the solutions are exactly the vectors <span class="math inline">\((2, t)\)</span>, <span class="math inline">\(t \in \mathbb{R}\)</span>, which is what</p>
-<p><span class="math display">\[
+<p><span id="eqn-3f4e9610" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\,(x_1, x_2) &amp;= (x_1, 0) \\
 &amp;= (2, 0)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>says directly.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="cor-solution-unique" class="theorem corollary">
@@ -1328,12 +1328,12 @@ r
 <li><p>The <span class="math inline">\(3 \times 2\)</span> matrix <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}\)</span> of <a href="./linear-algebra-projections.html#exm-gram-invertible">Example&nbsp;1 in Design Matrices and Projections</a> has rank <span class="math inline">\(2 = n\)</span>, so a consistent system has one solution, but <span class="math inline">\(2 &lt; 3 = m\)</span>, so some systems are inconsistent: <span class="math inline">\((1, 0, 0) \notin \mathcal{C}(\mathbf{X})\)</span>, because <span class="math inline">\(a\,(1, 1, 1) + b\,(1, 2, 3)\)</span> has equal differences between consecutive entries, and <span class="math inline">\((1, 0, 0)\)</span> does not.</p></li>
 <li>
 <p>An invertible <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> has rank <span class="math inline">\(p\)</span>: if <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> then</p>
-<p><span class="math display">\[
+<p><span id="eqn-ad250529" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} &amp;= \mathbf{A}^{-1} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so its nullity is <span class="math inline">\(0\)</span> and its rank is <span class="math inline">\(p\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>). So every system with it is consistent (part 1, with <span class="math inline">\(p = m\)</span>) and has exactly one solution (part 2, with <span class="math inline">\(p = n\)</span>), namely <span class="math inline">\(\mathbf{A}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, since <span class="math inline">\(\mathbf{A}\,(\mathbf{A}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>.</p>
 </li>
 </ul>
@@ -1344,14 +1344,14 @@ r
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong><span class="math inline">\({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is in <span class="math inline">\(\mathcal{C}({\mathbf{X}}^{\top} \mathbf{X})\)</span>.</strong> <span class="math inline">\(\mathcal{C}({\mathbf{X}}^{\top} \mathbf{X}) \subseteq \mathcal{C}({\mathbf{X}}^{\top})\)</span>, since <span class="math inline">\(({\mathbf{X}}^{\top} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} = {\mathbf{X}}^{\top}\,(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>). Both are subspaces of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="./linear-algebra-column-null-space.html#thm-column-space-span">Theorem&nbsp;1 in Column Space and Null Space</a>) with the same dimension: <span class="math inline">\(\operatorname{rank}({\mathbf{X}}^{\top} \mathbf{X}) = \operatorname{rank}({\mathbf{X}}^{\top})\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-transpose">Theorem&nbsp;4 in Rank-Nullity and Rank Factorization</a>, <a href="./linear-algebra-rank-nullity.html#thm-rank-dim">Theorem&nbsp;1 in Rank-Nullity and Rank Factorization</a>). So <span class="math inline">\(\mathcal{C}({\mathbf{X}}^{\top} \mathbf{X}) = \mathcal{C}({\mathbf{X}}^{\top})\)</span> (<a href="./linear-algebra-bases.html#thm-subspace-equal-dim">Theorem&nbsp;6 in Bases and Dimension</a>), and since <span class="math inline">\({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}({\mathbf{X}}^{\top})\)</span> (<a href="./linear-algebra-column-null-space.html#def-column-space">Definition&nbsp;1 in Column Space and Null Space</a>), <span class="math inline">\({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> for some <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \in \mathbb{R}^p\)</span>.</p>
 <p><strong>The split.</strong> Let</p>
-<p><span class="math display">\[
+<p><span id="eqn-f5865dba" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} &amp;= \mathbf{X}\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\\
 &amp;= \mathbf{X}\,(\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>(<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>), which is in <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> (<a href="./linear-algebra-column-null-space.html#def-column-space">Definition&nbsp;1 in Column Space and Null Space</a>). For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-cda6bb6d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbf{X}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})
 &amp;= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}
@@ -1378,13 +1378,13 @@ r
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_p,
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{N}({\mathbf{X}}^{\top}) = \mathcal{C}(\mathbf{X})^\perp\)</span> (<a href="./linear-algebra-orthogonal-complements.html#thm-complement-null-space">Theorem&nbsp;3 in Orthogonal Complements and the Fundamental Theorem</a>). By the uniqueness in <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>.</p>
 <p><strong>Same matrix.</strong> Every choice of <span class="math inline">\(\mathbf{G}\)</span> gives a matrix that projects every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>, so all choices give the same matrix (<a href="./linear-algebra-projections.html#thm-projection-matrix-projects">Theorem&nbsp;5 in Design Matrices and Projections</a>, part 2). When <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, <span class="math inline">\(({\mathbf{X}}^{\top} \mathbf{X})^{-1}\)</span> is one choice (<a href="./linear-algebra-projections.html#thm-gram-invertible">Theorem&nbsp;1 in Design Matrices and Projections</a>, <a href="#/thm-generalized-inverse-invertible" class="quarto-xref">Theorem&nbsp;2</a>), and it gives <span class="math inline">\(\mathbf{H}\)</span>.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-projector-generalized-inverse" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (A design matrix with a repeated column)</strong></span> Let <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, an intercept column entered twice, so <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = 1 &lt; 2\)</span> and <span class="math inline">\({\mathbf{X}}^{\top} \mathbf{X}= \begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}\)</span> is not invertible: its rank is <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = 1 &lt; 2\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-transpose">Theorem&nbsp;4 in Rank-Nullity and Rank Factorization</a>), while an invertible <span class="math inline">\(2 \times 2\)</span> matrix has rank <span class="math inline">\(2\)</span> (<a href="#/exm-solution-unique" class="quarto-xref">Example&nbsp;16</a>). The matrix <span class="math inline">\(\mathbf{G} = \begin{bmatrix} \frac{1}{2} &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> is a generalized inverse of it:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d334925d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 ({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}\,({\mathbf{X}}^{\top} \mathbf{X})
 &amp;= \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}
@@ -1393,9 +1393,9 @@ r
 &amp;= \begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-1bca5277" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{X}\mathbf{G} {\mathbf{X}}^{\top}
 &amp;= \begin{bmatrix} \frac{1}{2} &amp; 0 \\ \frac{1}{2} &amp; 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}
@@ -1404,24 +1404,73 @@ r
 &amp;= \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix},
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>the hat matrix of the intercept-only model (<a href="./linear-algebra-projections.html#exm-hat-matrix">Example&nbsp;2 in Design Matrices and Projections</a>). Another generalized inverse, <span class="math inline">\(\mathbf{G}' = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span>, which is one because <span class="math inline">\(({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}' = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span> and that times <span class="math inline">\({\mathbf{X}}^{\top} \mathbf{X}\)</span> is again <span class="math inline">\(\begin{bmatrix} 2 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}\)</span>, gives <span class="math inline">\(\mathbf{X}\mathbf{G}' = \begin{bmatrix} 0 &amp; \frac{1}{2} \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span> and the same <span class="math inline">\(\mathbf{X}\mathbf{G}' {\mathbf{X}}^{\top} = \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix}\)</span>, as <a href="#/thm-projector-generalized-inverse" class="quarto-xref">Theorem&nbsp;12</a> says it must. Both project onto <span class="math inline">\(\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, the column space of the intercept-only design.</p>
 </div>
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1430,12 +1479,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1452,35 +1508,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [

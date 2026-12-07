@@ -358,25 +358,25 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 15:24:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 14:21:39 (PST)</p>
 </section><section class="slide level2"></section><section id="linear-and-affine-maps" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Linear and affine maps</h2>
 </section><section class="slide level2"><div id="def-additive-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Additive function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is <strong>additive</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if it preserves <a href="./linear-algebra-vectors.html#def-vector-addition">vector addition</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p\)</span>,</p>
-<p><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\]</span></p>
+<p><span id="eqn-8c1ad871" class="equation-anchor-auto"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-additive-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (An additive function, and one that is not)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <p><span class="math inline">\(f(x) = 2x\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is <a href="#/def-additive-function">additive</a>. For <span class="math inline">\(x, y \in \mathbb{R}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-5bcd2d1e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(x + y) &amp;= 2(x + y) \\
 &amp;= 2x + 2y \\
 &amp;= f(x) + f(y)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li><p><span class="math inline">\(g(x) = x + 1\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is not additive, since <span class="math inline">\(g(0 + 0) = 1\)</span> but <span class="math inline">\(g(0) + g(0) = 2\)</span>.</p></li>
 </ul>
@@ -401,41 +401,41 @@ f(x + y) &amp;= 2(x + y) \\
 </div>
 </section><section class="slide level2"><div id="sol-additive-product" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>No. For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, 1)\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 1)\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-ff06e5ac" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 1 \cdot 1 = 1,
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 1 \cdot 0 + 0 \cdot 1 = 0.
-\]</span></p>
+\]</span></span></p>
 <p>These differ, so <span class="math inline">\(f\)</span> does not satisfy <a href="#/def-additive-function" class="quarto-xref">Definition&nbsp;1</a> for this pair of inputs, and <span class="math inline">\(f\)</span> is not <a href="#/def-additive-function">additive</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-homogeneous-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Homogeneous function)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is <strong>homogeneous</strong> <span class="citation" data-cites="wikipedia_linear_map"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if it preserves <a href="./linear-algebra-matrices.html#def-scalar-mult">scalar multiplication</a>: <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[f(c\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = c f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></p>
+<p><span id="eqn-9889a156" class="equation-anchor-auto"><span class="math display">\[f(c\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = c f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-homogeneous-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Homogeneous functions, and one that is not)</strong></span> &nbsp;</p>
 <ul>
 <li>
 <p><span class="math inline">\(f(x) = 2x\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is <a href="#/def-homogeneous-function">homogeneous</a>. For <span class="math inline">\(x, c \in \mathbb{R}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7fb83147" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(c x) &amp;= 2 c x \\
 &amp;= c (2x) \\
 &amp;= c f(x)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li><p><span class="math inline">\(h(x) = x^2\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is not homogeneous, since <span class="math inline">\(h(2 \cdot 1) = 4\)</span> but <span class="math inline">\(2\,h(1) = 2\)</span>.</p></li>
 <li>
 <p><span class="math inline">\(k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left(x_1^3 + x_2^3\right)\mathclose{}^{1/3}\)</span> on <span class="math inline">\(\mathbb{R}^2\)</span> is homogeneous but not <a href="#/def-additive-function">additive</a>. For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e9e08d83" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 k(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= \mathopen{}\left(c^3 x_1^3 + c^3 x_2^3\right)\mathclose{}^{1/3} \\
 &amp;= \mathopen{}\left(c^3 \mathopen{}\left(x_1^3 + x_2^3\right)\mathclose{}\right)\mathclose{}^{1/3} \\
 &amp;= c \mathopen{}\left(x_1^3 + x_2^3\right)\mathclose{}^{1/3} \\
 &amp;= c\, k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>but <span class="math inline">\(k((1, 0) + (0, 1)) = k((1, 1)) = 2^{1/3}\)</span>, while <span class="math inline">\(k((1, 0)) + k((0, 1)) = 2\)</span>.</p>
 </li>
 </ul>
@@ -460,11 +460,11 @@ k(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 </div>
 </section><section class="slide level2"><div id="sol-homogeneous-absolute-value" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>No. Take <span class="math inline">\(c = -1\)</span> and <span class="math inline">\(x = 1\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-911430cf" class="equation-anchor-auto"><span class="math display">\[
 f(c x) = \mathopen{}\left|-1\right|\mathclose{} = 1,
 \qquad
 c f(x) = -1 \cdot\mathopen{}\left|1\right|\mathclose{} = -1.
-\]</span></p>
+\]</span></span></p>
 <p>These differ, so <span class="math inline">\(f\)</span> is not <a href="#/def-homogeneous-function">homogeneous</a>. It does satisfy <span class="math inline">\(f(c x) = c f(x)\)</span> for every <span class="math inline">\(c \ge 0\)</span>, since then <span class="math inline">\(\mathopen{}\left|c x\right|\mathclose{} = c \mathopen{}\left|x\right|\mathclose{}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-linear-map" class="theorem definition">
@@ -475,19 +475,19 @@ c f(x) = -1 \cdot\mathopen{}\left|1\right|\mathclose{} = -1.
 <ul>
 <li>
 <p><span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> on <span class="math inline">\(\mathbb{R}^2\)</span> is linear. For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^2\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3a47b6dc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &amp;= (2 (x_1 + y_1),\ (x_1 + y_1) + (x_2 + y_2)) \\
 &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-f964d2da" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= (2 c x_1,\ c x_1 + c x_2) \\
 &amp;= c f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li><p><span class="math inline">\(g(x) = x + 1\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is not linear: additivity fails, since <span class="math inline">\(g(0 + 0) = 1\)</span> but <span class="math inline">\(g(0) + g(0) = 2\)</span>.</p></li>
 <li><p><span class="math inline">\(h(x) = x^2\)</span> on <span class="math inline">\(\mathbb{R}\)</span> is not linear: <span class="math inline">\(h(2 \cdot 1) = 4\)</span> but <span class="math inline">\(2\,h(1) = 2\)</span>, so <span class="math inline">\(h(c x) \ne c\,h(x)\)</span> for <span class="math inline">\(c = 2\)</span>, <span class="math inline">\(x = 1\)</span>.</p></li>
@@ -512,7 +512,7 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 </div>
 </section><section class="slide level2"><div id="sol-linear-map-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Yes. For any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^2\)</span>, <span class="math inline">\(f\)</span> is <a href="#/def-additive-function">additive</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-df1816fa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 &amp;= 3 (x_1 + y_1) - (x_2 + y_2)
@@ -521,9 +521,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 &amp;&amp; \text{(rearranging the terms)}
 \\&amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>, <span class="math inline">\(f\)</span> is <a href="#/def-homogeneous-function">homogeneous</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-9970b494" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= 3 c x_1 - c x_2
@@ -532,7 +532,7 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 &amp;&amp; \text{(factoring out } c \text{)}
 \\&amp;= c f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Since <span class="math inline">\(f\)</span> is both, it is a <a href="#/def-linear-map">linear map</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-linear-operator" class="theorem definition">
@@ -566,7 +566,7 @@ f(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>On the left, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is the zero vector of length <span class="math inline">\(p\)</span>; on the right, it is the zero vector of length <span class="math inline">\(m\)</span>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-f6b0ff1e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 &amp;= f(0 \cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
@@ -576,7 +576,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 \\&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 &amp;&amp; \text{(every entry of } 0 \cdot f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \text{ is } 0 \text{; }\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-map-zero" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Ruling out linearity at zero)</strong></span> In <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;3</a>, <span class="math inline">\(g(x) = x + 1\)</span> has <span class="math inline">\(g(0) = 1 \neq 0\)</span>, so by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a> it is not linear, without checking additivity or homogeneity.</p>
@@ -584,9 +584,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 </div>
 </section><section class="slide level2"><div id="exr-linear-map-zero-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Ruling out a linear map from its value at zero)</strong></span> <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a> gives a quick test: a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that does not send <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> cannot be a <a href="#/def-linear-map">linear map</a>. Let <span class="math inline">\(g: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
-<p><span class="math display">\[
+<p><span id="eqn-904c9949" class="equation-anchor-auto"><span class="math display">\[
 g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 + x_2,\ x_2 - 1).
-\]</span></p>
+\]</span></span></p>
 <p>Is <span class="math inline">\(g\)</span> a <a href="#/def-linear-map">linear map</a>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -604,9 +604,9 @@ g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-linear-map-zero-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>No.</p>
-<p><span class="math display">\[
+<p><span id="eqn-369a5bc3" class="equation-anchor-auto"><span class="math display">\[
 g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = (0 + 0,\ 0 - 1) = (0, -1) \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
-\]</span></p>
+\]</span></span></p>
 <p>Every <a href="#/def-linear-map">linear map</a> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a>, so <span class="math inline">\(g\)</span> is not one.</p>
 </div>
 </section><section class="slide level2"><div id="thm-matrix-map-linear" class="theorem">
@@ -614,7 +614,7 @@ g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Both conditions are checked one entry at a time. For each <span class="math inline">\(i \in \{1, \ldots, m\}\)</span>, additivity:</p>
-<p><span class="math display">\[
+<p><span id="eqn-33713a1f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(\mathbf{A}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right)\mathclose{}_i
 &amp;= \sum_{j=1}^pa_{ij} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})_j
@@ -630,9 +630,9 @@ g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 \\&amp;= (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})_i
 &amp;&amp; \text{(}\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and homogeneity:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd11bbcc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(\mathbf{A}(c\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}_i
 &amp;= \sum_{j=1}^pa_{ij} (c\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_j
@@ -648,14 +648,14 @@ g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 \\&amp;= (c\, \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i
 &amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The four algebra rules cited here are on the <a href="algebra.qmd">algebra page</a>: <a href="./algebra-sums.html#thm-mult-distr">distributivity</a>, <a href="./algebra-sums.html#thm-sum-of-sums">a sum of sums</a>, <a href="./algebra-sums.html#thm-prod-symmetric">symmetry of products</a>, and <a href="./algebra-sums.html#thm-sum-constant-factor">a constant factor</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-matrix-map-linear-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Recognizing a linear map as multiplication by a matrix)</strong></span> <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a> saves checking additivity and homogeneity by hand: a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that multiplies its input by a fixed <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> is a <a href="#/def-linear-map">linear map</a>. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
-<p><span class="math display">\[
+<p><span id="eqn-1314bc76" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 + 2 x_2,\ 3 x_1 - x_2).
-\]</span></p>
+\]</span></span></p>
 <p>Is <span class="math inline">\(f\)</span> a <a href="#/def-linear-map">linear map</a>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -673,25 +673,25 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-matrix-map-linear-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span>Yes. Let</p>
-<p><span class="math display">\[
+<p><span id="eqn-368498e5" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; -1 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Definition&nbsp;8 in Matrix Multiplication</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-42255705" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 1 \cdot x_1 + 2 \cdot x_2 \\ 3 \cdot x_1 + (-1) \cdot x_2 \end{bmatrix}
 = \begin{bmatrix} x_1 + 2 x_2 \\ 3 x_1 - x_2 \end{bmatrix}
 = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(f\)</span> multiplies its input by <span class="math inline">\(\mathbf{A}\)</span>, and <span class="math inline">\(f\)</span> is a <a href="#/def-linear-map">linear map</a> by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-linear-map-lincom" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (A linear map preserves linear combinations)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;3</a>), then for any vectors <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \in \mathbb{R}^p\)</span> and any coefficients <span class="math inline">\(c_1, \ldots, c_k \in \mathbb{R}\)</span>:</p>
-<p><span class="math display">\[f\mathopen{}\left(\sum_{j=1}^{k} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j\right)\mathclose{} = \sum_{j=1}^{k} c_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j)\]</span></p>
+<p><span id="eqn-23875d36" class="equation-anchor-auto"><span class="math display">\[f\mathopen{}\left(\sum_{j=1}^{k} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j\right)\mathclose{} = \sum_{j=1}^{k} c_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j)\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(k\)</span>. For <span class="math inline">\(k = 1\)</span>, the claim <span class="math inline">\(f(c_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1) = c_1 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1)\)</span> is homogeneity.</p>
 <p>Suppose the claim holds for <span class="math inline">\(k\)</span> vectors. Then for <span class="math inline">\(k + 1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-60744f7e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f\mathopen{}\left(\sum_{j=1}^{k+1} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j\right)\mathclose{}
 &amp;= f\mathopen{}\left(\sum_{j=1}^{k} c_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j + c_{k+1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{k+1}\right)\mathclose{}
@@ -705,15 +705,15 @@ f\mathopen{}\left(\sum_{j=1}^{k+1} c_j \mathord{\smash[b]{\underset{\raise.3ex\h
 \\&amp;= \sum_{j=1}^{k+1} c_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_j)
 &amp;&amp; \text{(join the last term back on)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-linear-map-lincom-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Evaluating a linear map on a linear combination)</strong></span> A <a href="#/def-linear-map">linear map</a> is determined on a <a href="./linear-algebra-vectors.html#def-linear-combination">linear combination</a> of vectors by its values on those vectors alone. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be a linear map with</p>
-<p><span class="math display">\[
+<p><span id="eqn-7809ae41" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1) = \begin{bmatrix} 1 \\ 2 \end{bmatrix},
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2) = \begin{bmatrix} 0 \\ -1 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>Find <span class="math inline">\(f(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2)\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -730,7 +730,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-linear-map-lincom-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Solution 7</em>. </span><span id="eqn-4bd8662b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 - 2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2)
 &amp;= 3 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1) - 2 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2)
@@ -742,16 +742,16 @@ f(3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphant
 \\&amp;= \begin{bmatrix} 3 \\ 8 \end{bmatrix}
 &amp;&amp; \text{(subtracting entry by entry)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-linear-map-matrix" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Every linear map is multiplication by a matrix)</strong></span> If <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}^m\)</span> is a linear map (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;3</a>), then there is exactly one <span class="math inline">\(m \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> such that</p>
-<p><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\]</span></p>
+<p><span id="eqn-860b9b52" class="equation-anchor-auto"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\]</span></span></p>
 <p>Column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span> is <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>, the value of <span class="math inline">\(f\)</span> at the <span class="math inline">\(j\)</span>th indicator vector (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>); that is, <span class="math inline">\(a_{ij} = \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Existence.</strong> Let <span class="math inline">\(\mathbf{A}\)</span> be the <span class="math inline">\(m \times p\)</span> matrix with <span class="math inline">\(a_{ij} = \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i\)</span>. For any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd62bfd7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= f\mathopen{}\left(\sum_{j=1}^px_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\right)\mathclose{}
@@ -759,9 +759,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\&amp;= \sum_{j=1}^px_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)
 &amp;&amp; \text{(}\href{#thm-linear-map-lincom}{\text{Theorem~3}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and entry <span class="math inline">\(i\)</span> of that sum is</p>
-<p><span class="math display">\[
+<p><span id="eqn-c2a249dd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(\sum_{j=1}^px_j f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i
 &amp;= \sum_{j=1}^px_j \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i
@@ -773,9 +773,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\&amp;= (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Uniqueness.</strong> Suppose <span class="math inline">\(\mathbf{B}\)</span> is any <span class="math inline">\(m \times p\)</span> matrix with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. Taking <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, for each <span class="math inline">\(i\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-0592655f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i
 &amp;= (\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)_i
@@ -789,14 +789,14 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\&amp;= b_{ij}
 &amp;&amp; \text{(adding } 0 \text{ changes nothing)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So</p>
-<p><span class="math display">\[
+<p><span id="eqn-92a5a376" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 b_{ij} &amp;= \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\right)\mathclose{}_i \\
 &amp;= a_{ij}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, and <span class="math inline">\(\mathbf{B} = \mathbf{A}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-matrix-of-linear-map" class="theorem definition">
@@ -804,20 +804,20 @@ b_{ij} &amp;= \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\
 </div>
 </section><section class="slide level2"><div id="exm-linear-map-matrix" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Finding the matrix of a linear map)</strong></span> For <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1,\ x_1 + x_2)\)</span> from <a href="#/exm-linear-map" class="quarto-xref">Example&nbsp;3</a>, the values of <span class="math inline">\(f\)</span> at the indicator vectors are</p>
-<p><span class="math display">\[
+<p><span id="eqn-dd4d3dcb" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = f\mathopen{}\left(\begin{bmatrix}1 \\ 0\end{bmatrix}\right)\mathclose{} = \begin{bmatrix}2 \cdot 1 \\ 1 + 0\end{bmatrix} = \begin{bmatrix}2 \\ 1\end{bmatrix},
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = f\mathopen{}\left(\begin{bmatrix}0 \\ 1\end{bmatrix}\right)\mathclose{} = \begin{bmatrix}2 \cdot 0 \\ 0 + 1\end{bmatrix} = \begin{bmatrix}0 \\ 1\end{bmatrix}
-\]</span></p>
+\]</span></span></p>
 <p>and these are the columns of the matrix of <span class="math inline">\(f\)</span> (<a href="#/def-matrix-of-linear-map" class="quarto-xref">Definition&nbsp;5</a>): <span class="math inline">\(\mathbf{A} = \begin{bmatrix}2 &amp; 0 \\ 1 &amp; 1\end{bmatrix}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-linear-map-matrix-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Evaluating a linear map from its values on the indicator vectors)</strong></span> By <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a>, the values of a <a href="#/def-linear-map">linear map</a> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> determine it everywhere. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be a linear map with</p>
-<p><span class="math display">\[
+<p><span id="eqn-2f67845c" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = \begin{bmatrix} 1 \\ 3 \end{bmatrix},
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = \begin{bmatrix} -2 \\ 0 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>Find <span class="math inline">\(f\mathopen{}\left(\begin{bmatrix} 4 \\ 1 \end{bmatrix}\right)\mathclose{}\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -835,21 +835,21 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-linear-map-matrix-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span>By <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, where <a href="./linear-algebra-matrices.html#def-matrix-column">column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span></a> is <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f52825c4" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 1 &amp; -2 \\ 3 &amp; 0 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>So</p>
-<p><span class="math display">\[
+<p><span id="eqn-f0bb0774" class="equation-anchor-auto"><span class="math display">\[
 f\mathopen{}\left(\begin{bmatrix} 4 \\ 1 \end{bmatrix}\right)\mathclose{}
 = \begin{bmatrix} 1 \cdot 4 + (-2) \cdot 1 \\ 3 \cdot 4 + 0 \cdot 1 \end{bmatrix}
 = \begin{bmatrix} 2 \\ 12 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-matrix-of-linear-map-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (Finding the matrix of a linear map into <span class="math inline">\(\mathbb{R}^3\)</span>)</strong></span> The <a href="#/def-matrix-of-linear-map">matrix of a linear map</a> turns the map into a table of numbers that software can store and multiply. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^3\)</span> be the <a href="#/def-linear-map">linear map</a></p>
-<p><span class="math display">\[
+<p><span id="eqn-2ecdb213" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_2,\ x_1,\ x_1 - x_2).
-\]</span></p>
+\]</span></span></p>
 <p>Find the <a href="#/def-matrix-of-linear-map">matrix of <span class="math inline">\(f\)</span></a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -867,25 +867,25 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-matrix-of-linear-map-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span>The values of <span class="math inline">\(f\)</span> at the <a href="./linear-algebra-vectors.html#def-indicator-vector">indicator vectors</a> are</p>
-<p><span class="math display">\[
+<p><span id="eqn-de29a2b6" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = f\mathopen{}\left(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\right)\mathclose{} = \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix},
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = f\mathopen{}\left(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\right)\mathclose{} = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>The <a href="#/def-matrix-of-linear-map">matrix of <span class="math inline">\(f\)</span></a> has these values as its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-b4f08304" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \\ 1 &amp; -1 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>It is <span class="math inline">\(3 \times 2\)</span>, since <span class="math inline">\(f\)</span> sends <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="cor-linear-scalar" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Linear functions from vectors to numbers)</strong></span> A function <span class="math inline">\(f: \mathbb{R}^p \to \mathbb{R}\)</span> is linear (<a href="#/def-linear-map" class="quarto-xref">Definition&nbsp;3</a>) if and only if there is a vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathbb{R}^p\)</span> such that</p>
-<p><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\]</span></p>
+<p><span id="eqn-306eaa33" class="equation-anchor-auto"><span class="math display">\[f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \quad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\]</span></span></p>
 <p>and then <span class="math inline">\(w_j = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span> for each <span class="math inline">\(j\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>If <span class="math inline">\(f\)</span> is linear.</strong> <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(m = 1\)</span> gives a <span class="math inline">\(1 \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(a_{1j} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> be the vector with <span class="math inline">\(w_j = a_{1j}\)</span>, so that <span class="math inline">\(\mathbf{A} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}^{\top}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-be01d757" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -893,42 +893,42 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 \\&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 &amp;&amp; (\mathbf{A} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}^{\top})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-8519fd99" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 w_j &amp;= a_{1j} \\
 &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>If <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</strong> Here <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}^{\top}\)</span> is a <span class="math inline">\(1 \times p\)</span> matrix, so <span class="math inline">\(f\)</span> is linear by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-scalar" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (A linear function from <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 3 x_1 + 5 x_2\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(3, 5)}^{\top}\)</span>, so it is linear by <a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>. The entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> are the values at the indicator vectors:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e2cb9fdd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) &amp;= 3 \cdot 1 + 5 \cdot 0 \\
 &amp;= 3
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-bab8c188" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) &amp;= 3 \cdot 0 + 5 \cdot 1 \\
 &amp;= 5.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 3 x_1 + 5 x_2 + 1\)</span> is not linear, because <span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = 1 \neq 0\)</span> (<a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a>).</p>
 </div>
 </section><section class="slide level2"><div id="exr-linear-scalar-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (Finding the weight vector of a linear score)</strong></span> A linear score of <span class="math inline">\(p\)</span> measurements is a <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> of the measurements with a vector of <a href="./linear-algebra-vectors.html#def-weight">weights</a>, by <a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>. Let <span class="math inline">\(f: \mathbb{R}^3 \to \mathbb{R}\)</span> be a <a href="#/def-linear-map">linear map</a> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-0e104802" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1) = 2,
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2) = 0,
 \qquad
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_3) = -1.
-\]</span></p>
+\]</span></span></p>
 <p>Find the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -946,9 +946,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-linear-scalar-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 10</em>. </span>By <a href="#/cor-linear-scalar" class="quarto-xref">Corollary&nbsp;1</a>, <span class="math inline">\(w_j = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j)\)</span> for each <span class="math inline">\(j\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-649dfefe" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>Then <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 x_1 - x_3\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3\)</span>.</p>
 </div>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -972,15 +972,15 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom
 </div>
 </section><section class="slide level2"><div id="def-translation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Translation)</strong></span> For a fixed vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m\)</span>, the <strong>translation</strong> <span class="citation" data-cites="wikipedia_translation_geometry"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> by <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is the function <span class="math inline">\(t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}} : \mathbb{R}^m \to \mathbb{R}^m\)</span> defined by</p>
-<p><span class="math display">\[t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\]</span></p>
+<p><span id="eqn-19dcfc50" class="equation-anchor-auto"><span class="math display">\[t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-translation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Translating two points)</strong></span> The translation by <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = {(1, -2)}^{\top}\)</span> sends</p>
-<p><span class="math display">\[
+<p><span id="eqn-8bc6cb88" class="equation-anchor-auto"><span class="math display">\[
 t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}\mathopen{}\left(\begin{bmatrix}0 \\ 0\end{bmatrix}\right)\mathclose{} = \begin{bmatrix}0 + 1 \\ 0 + (-2)\end{bmatrix} = \begin{bmatrix}1 \\ -2\end{bmatrix},
 \qquad
 t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}\mathopen{}\left(\begin{bmatrix}3 \\ 4\end{bmatrix}\right)\mathclose{} = \begin{bmatrix}3 + 1 \\ 4 + (-2)\end{bmatrix} = \begin{bmatrix}4 \\ 2\end{bmatrix}
-\]</span></p>
+\]</span></span></p>
 <p>Both points move one unit right and two units down.</p>
 </div>
 </section><section class="slide level2"><div id="rem-translation-moves-every-point" class="proof remark">
@@ -1005,9 +1005,9 @@ t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphanto
 </div>
 </section><section class="slide level2"><div id="sol-translation-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 11</em>. </span>By <a href="#/def-translation" class="quarto-xref">Definition&nbsp;6</a>, <span class="math inline">\(t_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}\mathopen{}\left({(2, 3)}^{\top}\right)\mathclose{} = {(2, 3)}^{\top} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>. Matching this vector with <span class="math inline">\({(5, 1)}^{\top}\)</span> entry by entry gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-0c42817d" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \begin{bmatrix}5 - 2 \\ 1 - 3\end{bmatrix} = \begin{bmatrix}3 \\ -2\end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-affine-map" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Affine map, affine transformation, affine function)</strong></span> &nbsp;</p>
@@ -1023,9 +1023,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="exr-affine-map-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12 (Testing whether a rescale-and-shift is an affine map)</strong></span> Rescaling a measurement and then shifting it, as when converting units with a different zero point, is the typical <a href="#/def-affine-map">affine map</a>. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
-<p><span class="math display">\[
+<p><span id="eqn-38c2077c" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (2 x_1 + 1,\ x_2 - 3).
-\]</span></p>
+\]</span></span></p>
 <p>Is <span class="math inline">\(f\)</span> an <a href="#/def-affine-map">affine map</a>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1043,15 +1043,15 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-affine-map-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 12</em>. </span>Yes. Let</p>
-<p><span class="math display">\[
+<p><span id="eqn-40eeaa33" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A} = \begin{bmatrix}2 &amp; 0 \\ 0 &amp; 1\end{bmatrix},
 \qquad
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \begin{bmatrix}1 \\ -3\end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Definition&nbsp;8 in Matrix Multiplication</a>, <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(2 x_1, x_2)}^{\top}\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-ac3c6c24" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \begin{bmatrix}2 x_1 + 1 \\ x_2 - 3\end{bmatrix} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-\]</span></p>
+\]</span></span></p>
 <p>for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2\)</span>. So <span class="math inline">\(f\)</span> is an <a href="#/def-affine-map">affine map</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-affine-offset" class="theorem definition">
@@ -1093,9 +1093,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="exr-affine-offset-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 13 (Reading off the offset of an affine map)</strong></span> In a fitted model, the <a href="#/def-affine-offset">offset</a> is the part of the output that does not depend on the input. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be the <a href="#/def-affine-map">affine map</a></p>
-<p><span class="math display">\[
+<p><span id="eqn-925ec4c6" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 - x_2 + 4,\ 3 x_2 - 1).
-\]</span></p>
+\]</span></span></p>
 <p>Find the <a href="#/def-affine-offset">offset of <span class="math inline">\(f\)</span></a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1112,24 +1112,24 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </div>
 </section><section class="slide level2"><div id="sol-affine-offset-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 13</em>. </span><span class="math display">\[
+<p><span class="proof-title"><em>Solution 13</em>. </span><span id="eqn-cfde8de1" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix}1 &amp; -1 \\ 0 &amp; 3\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}4 \\ -1\end{bmatrix},
-\]</span></p>
+\]</span></span></p>
 <p>so the <a href="#/def-affine-offset">offset of <span class="math inline">\(f\)</span></a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = {(4, -1)}^{\top}\)</span>. Each entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> is the term with no <span class="math inline">\(x_j\)</span> in the matching entry of <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-augmented-vector" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Augmented vector)</strong></span> The <strong>augmented vector</strong> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span> is the vector <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}} \in \mathbb{R}^{p+1}\)</span> formed by placing a <span class="math inline">\(1\)</span> above the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4be32023" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}
 &amp;= \begin{bmatrix}1 \\ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\end{bmatrix} \\
 &amp;= {(1, x_1, \ldots, x_p)}^{\top}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-augmented-vector" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (An affine function as a dot product with an augmented vector)</strong></span> For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(2, 5)}^{\top}\)</span>, the augmented vector is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}} = {(1, 2, 5)}^{\top}\)</span>. With <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(3, -1)}^{\top}\)</span> and <span class="math inline">\(b = 4\)</span>, the affine function <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b\)</span> (<a href="#/eq-linear-scalar" class="quarto-xref">Equation&nbsp;2</a>) equals the dot product of <span class="math inline">\({(b, w_1, w_2)}^{\top} = {(4, 3, -1)}^{\top}\)</span> with <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6fdd07bc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b
 &amp;= 3 \cdot 2 + (-1) \cdot 5 + 4 \\
@@ -1138,13 +1138,13 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 &amp;= 4 \cdot 1 + 3 \cdot 2 + (-1) \cdot 5 \\
 &amp;= 5
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-augmented-vector-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 14 (Absorbing an offset into a dot product with the augmented vector)</strong></span> The <a href="#/def-augmented-vector">augmented vector</a> lets software treat an <a href="#/def-affine-map">affine</a> score as a <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a>, with the <a href="#/def-affine-offset">offset</a> as one more <a href="./linear-algebra-vectors.html#def-weight">weight</a>. Let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}\)</span> be</p>
-<p><span class="math display">\[
+<p><span id="eqn-dff04be6" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 x_1 - x_2 + 5.
-\]</span></p>
+\]</span></span></p>
 <p>Find the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^3\)</span> with <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}}\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1162,9 +1162,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-augmented-vector-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 14</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = {(5, 2, -1)}^{\top}\)</span>. Since <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}} = {(1, x_1, x_2)}^{\top}\)</span> by <a href="#/def-augmented-vector" class="quarto-xref">Definition&nbsp;10</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-0029abda" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\mathrm{aug}} = 5 \cdot 1 + 2 x_1 + (-1) x_2 = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}).
-\]</span></p>
+\]</span></span></p>
 <p>The first entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is the <a href="#/def-affine-offset">offset</a> <span class="math inline">\(5\)</span>, and the other two are the numbers multiplying <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-augmented-vector-affine" class="theorem">
@@ -1241,7 +1241,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First, <span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>: for each <span class="math inline">\(i\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-6d51b31a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})_i
 &amp;= \sum_{j=1}^pa_{ij} \cdot 0
@@ -1251,9 +1251,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 \\&amp;= 0
 &amp;&amp; \text{(a sum of zeros is } 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-2311c271" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
@@ -1263,15 +1263,15 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom
 \\&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
 &amp;&amp; \text{(adding } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{ changes no entry; }\href{linear-algebra-vectors.html#def-vector-addition}{\text{Definition~9 in Vectors}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-affine-map-zero-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 17 (Recovering a column of an affine map’s matrix from two values)</strong></span> <a href="#/thm-affine-map-zero" class="quarto-xref">Theorem&nbsp;6</a> says that the value of an <a href="#/def-affine-map">affine map</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is its <a href="#/def-affine-offset">offset</a>, so subtracting that value isolates the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> part. Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> be an affine map from <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}^2\)</span> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-af0c9c2c" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \begin{bmatrix}1 \\ 2\end{bmatrix},
 \qquad
 f\mathopen{}\left(\begin{bmatrix}1 \\ 0\end{bmatrix}\right)\mathclose{} = \begin{bmatrix}4 \\ 2\end{bmatrix}.
-\]</span></p>
+\]</span></span></p>
 <p>Find the first <a href="./linear-algebra-matrices.html#def-matrix-column">column of <span class="math inline">\(\mathbf{A}\)</span></a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1289,7 +1289,7 @@ f\mathopen{}\left(\begin{bmatrix}1 \\ 0\end{bmatrix}\right)\mathclose{} = \begin
 </div>
 </section><section class="slide level2"><div id="sol-affine-map-zero-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 17</em>. </span>By <a href="#/thm-affine-map-zero" class="quarto-xref">Theorem&nbsp;6</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = {(1, 2)}^{\top}\)</span>. So</p>
-<p><span class="math display">\[
+<p><span id="eqn-36b4cd2e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A} \begin{bmatrix}1 \\ 0\end{bmatrix}
 &amp;= f\mathopen{}\left(\begin{bmatrix}1 \\ 0\end{bmatrix}\right)\mathclose{} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}
@@ -1298,7 +1298,7 @@ f\mathopen{}\left(\begin{bmatrix}1 \\ 0\end{bmatrix}\right)\mathclose{} = \begin
 &amp;&amp; \text{(the given values)}
 \\&amp;= \begin{bmatrix}3 \\ 0\end{bmatrix}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Definition&nbsp;8 in Matrix Multiplication</a>, <span class="math inline">\(\mathbf{A} {(1, 0)}^{\top}\)</span> is the first <a href="./linear-algebra-matrices.html#def-matrix-column">column of <span class="math inline">\(\mathbf{A}\)</span></a>, which is therefore <span class="math inline">\({(3, 0)}^{\top}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-affine-linear-iff" class="theorem">
@@ -1309,12 +1309,12 @@ f \text{ is linear} \iff \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptst
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-a17d4f0d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\\
 &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is linear by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a>. Conversely, if <span class="math inline">\(f\)</span> is linear, then <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> by <a href="#/thm-linear-map-zero" class="quarto-xref">Theorem&nbsp;1</a>, and <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> by <a href="#/thm-affine-map-zero" class="quarto-xref">Theorem&nbsp;6</a>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-affine-linear-iff" class="theorem example">
@@ -1322,9 +1322,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="exr-affine-linear-iff-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 18 (Choosing a constant that makes an affine map linear)</strong></span> By <a href="#/thm-affine-linear-iff" class="quarto-xref">Theorem&nbsp;7</a>, an <a href="#/def-affine-map">affine map</a> is a <a href="#/def-linear-map">linear map</a> exactly when its <a href="#/def-affine-offset">offset</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. For <span class="math inline">\(c \in \mathbb{R}\)</span>, let <span class="math inline">\(f: \mathbb{R}^2 \to \mathbb{R}^2\)</span> be</p>
-<p><span class="math display">\[
+<p><span id="eqn-88078930" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = (x_1 - x_2 + c - 2,\ 3 x_1 + c^2 - 4).
-\]</span></p>
+\]</span></span></p>
 <p>For which values of <span class="math inline">\(c\)</span> is <span class="math inline">\(f\)</span> linear?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1342,9 +1342,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-affine-linear-iff-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 18</em>. </span>Only for <span class="math inline">\(c = 2\)</span>. The map is</p>
-<p><span class="math display">\[
+<p><span id="eqn-f6d8afeb" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix}1 &amp; -1 \\ 3 &amp; 0\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}c - 2 \\ c^2 - 4\end{bmatrix},
-\]</span></p>
+\]</span></span></p>
 <p>so its <a href="#/def-affine-offset">offset</a> is <span class="math inline">\({(c - 2,\ c^2 - 4)}^{\top}\)</span>. By <a href="#/thm-affine-linear-iff" class="quarto-xref">Theorem&nbsp;7</a>, <span class="math inline">\(f\)</span> is linear exactly when both entries are <span class="math inline">\(0\)</span>. The first entry is <span class="math inline">\(0\)</span> only for <span class="math inline">\(c = 2\)</span>, and then the second entry is <span class="math inline">\(2^2 - 4 = 0\)</span> too.</p>
 </div>
 </section><section class="slide level2"><div id="cor-linear-is-affine" class="theorem corollary">
@@ -1356,12 +1356,12 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(f\)</span> is linear, <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a> gives a matrix <span class="math inline">\(\mathbf{A}\)</span> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-06b9fbfb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\\
 &amp;= \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is an <a href="#/def-affine-map">affine map</a> with <a href="#/def-affine-offset">offset</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-linear-is-affine-practice" class="theorem exercise">
@@ -1383,9 +1383,9 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 </section><section class="slide level2"><div id="sol-linear-is-affine-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 19</em>. </span>Yes. By <a href="#/cor-linear-is-affine" class="quarto-xref">Corollary&nbsp;2</a>, every <a href="#/def-linear-map">linear map</a> is an <a href="#/def-affine-map">affine map</a> with <a href="#/def-affine-offset">offset</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Here</p>
-<p><span class="math display">\[
+<p><span id="eqn-60712983" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix}1 &amp; -4\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ 0,
-\]</span></p>
+\]</span></span></p>
 <p>with the <span class="math inline">\(1 \times 2\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\begin{bmatrix}1 &amp; -4\end{bmatrix}\)</span> and offset <span class="math inline">\(0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-affine-map-unique" class="theorem">
@@ -1398,28 +1398,28 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-affine-map-zero" class="quarto-xref">Theorem&nbsp;6</a>, applied to each formula,</p>
-<p><span class="math display">\[
+<p><span id="eqn-a9296ef2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}'.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-b188a082" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}&amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \\
 &amp;= \mathbf{A}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, so <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{A}'\)</span> are both matrices (<a href="#/def-matrix-of-linear-map" class="quarto-xref">Definition&nbsp;5</a>) of the linear map <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mapsto f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> (linear by <a href="#/thm-matrix-map-linear" class="quarto-xref">Theorem&nbsp;2</a>), and the uniqueness in <a href="#/thm-linear-map-matrix" class="quarto-xref">Theorem&nbsp;4</a> gives <span class="math inline">\(\mathbf{A}' = \mathbf{A}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-affine-map-unique-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 20 (Matching the offsets of two formulas for one affine map)</strong></span> <a href="#/thm-affine-map-unique" class="quarto-xref">Theorem&nbsp;8</a> says that an <a href="#/def-affine-map">affine map</a> has only one <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> and one <a href="#/def-affine-offset">offset</a>, so two ways of writing the same map must agree term by term. For <span class="math inline">\(c \in \mathbb{R}\)</span>, suppose that</p>
-<p><span class="math display">\[
+<p><span id="eqn-5de428a1" class="equation-anchor-auto"><span class="math display">\[
 \begin{bmatrix}1 &amp; 0 \\ 2 &amp; 1\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}3 \\ 1\end{bmatrix}
 = \begin{bmatrix}1 &amp; 0 \\ 2 &amp; 1\end{bmatrix} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \begin{bmatrix}c \\ 1\end{bmatrix}
 \quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2.
-\]</span></p>
+\]</span></span></p>
 <p>Find <span class="math inline">\(c\)</span>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1577,16 +1577,16 @@ Figure&nbsp;1: The <a href="#/def-hyperplane">hyperplane</a> <span class="math i
 </div>
 </section><section class="slide level2"><div id="sol-hyperplane-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 21</em>. </span>Yes. Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(1, 0)}^{\top} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(b = -3\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-a0d25dba" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = x_1 - 3,
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(x_1 = 3\)</span>. So <span class="math inline">\(L\)</span> is the <a href="#/def-hyperplane">hyperplane</a> with these <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> and <span class="math inline">\(b\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-normal-vector-practice" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Finding a normal vector of a plane in <span class="math inline">\(\mathbb{R}^3\)</span>)</strong></span> In <span class="math inline">\(\mathbb{R}^3\)</span> a <a href="#/def-hyperplane">hyperplane</a> is a plane, and a <a href="#/def-normal-vector">normal vector</a> points straight out of it. Let <span class="math inline">\(H\)</span> be the hyperplane of points <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^3\)</span> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-2426c3b4" class="equation-anchor-auto"><span class="math display">\[
 2 x_1 - x_2 + 4 x_3 = 7.
-\]</span></p>
+\]</span></span></p>
 <p>Find a <a href="#/def-normal-vector">normal vector of <span class="math inline">\(H\)</span></a>.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1604,9 +1604,9 @@ Figure&nbsp;1: The <a href="#/def-hyperplane">hyperplane</a> <span class="math i
 </div>
 </section><section class="slide level2"><div id="sol-normal-vector-practice" class="proof solution">
 <p><span class="proof-title"><em>Solution 22</em>. </span>Subtracting <span class="math inline">\(7\)</span> from both sides gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-bd710dba" class="equation-anchor-auto"><span class="math display">\[
 2 x_1 - x_2 + 4 x_3 - 7 = 0,
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + b = 0\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(2, -1, 4)}^{\top}\)</span> and <span class="math inline">\(b = -7\)</span>. So <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = {(2, -1, 4)}^{\top}\)</span> is a <a href="#/def-normal-vector">normal vector of <span class="math inline">\(H\)</span></a>. Any nonzero multiple of it is one too, since multiplying the equation by a nonzero number leaves <span class="math inline">\(H\)</span> unchanged.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" data-startfrom="0" data-source-offset="-0"><pre class="sourceCode numberSource js number-lines code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb3-0"><a aria-label="0"></a>viewof planeW1 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="fl">1.5</span><span class="op">,</span> <span class="fl">1.5</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"w1"</span>})</span>
@@ -1781,13 +1781,13 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </tbody>
 </table>
 <p>The rule in use is</p>
-<p><span class="math display">\[\text{score} = 0.4\,x_1 + 0.2\,x_2 + 1.5\,x_3 - 30\]</span></p>
+<p><span id="eqn-9b810fb4" class="equation-anchor-auto"><span class="math display">\[\text{score} = 0.4\,x_1 + 0.2\,x_2 + 1.5\,x_3 - 30\]</span></span></p>
 <p>Write this rule in the form of <a href="#/eq-linear-scalar" class="quarto-xref">Equation&nbsp;2</a>, naming <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(p\)</span> explicitly.</p>
 </div>
 </section><section class="slide level2"><div id="sol-write-in-matrix-form" class="proof solution">
 <p><span class="proof-title"><em>Solution 23</em>. </span>Read the <a href="./linear-algebra-vectors.html#def-lincom-coefficient">coefficients</a> straight off the rule. There are three inputs, so <span class="math inline">\(p = 3\)</span>:</p>
-<p><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \begin{bmatrix} 0.4 \\ 0.2 \\ 1.5 \end{bmatrix},
-\qquad b = -30\]</span></p>
+<p><span id="eqn-312c7f0a" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \begin{bmatrix} 0.4 \\ 0.2 \\ 1.5 \end{bmatrix},
+\qquad b = -30\]</span></span></p>
 <p>and the rule is <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ b\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-write-in-matrix-form-score" class="theorem exercise">
@@ -1795,22 +1795,22 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 </section><section class="slide level2"><div id="sol-write-in-matrix-form-score" class="proof solution">
 <p><span class="proof-title"><em>Solution 24</em>. </span>For the patient,</p>
-<p><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 50 \\ 130 \\ 28 \end{bmatrix}\]</span></p>
-<p><span class="math display">\[
+<p><span id="eqn-e8face71" class="equation-anchor-auto"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \begin{bmatrix} 50 \\ 130 \\ 28 \end{bmatrix}\]</span></span></p>
+<p><span id="eqn-80a11a7c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 &amp;= (0.4)(50) + (0.2)(130) + (1.5)(28) \\
 &amp;= 20 + 26 + 42 \\
 &amp;= 88
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-f5bdf39e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= 88 - 30 \\
 &amp;= 58
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Two things are worth noticing. The <a href="./linear-algebra-vectors.html#def-lincom-coefficient">coefficients</a> are not comparable as they stand. The <a href="./linear-algebra-vectors.html#def-weight">weight</a> on BMI, <span class="math inline">\(1.5\)</span>, is <span class="math inline">\(7.5\)</span> times the weight on blood pressure, <span class="math inline">\(0.2\)</span>, but the contribution of BMI, <span class="math inline">\(42\)</span>, is less than twice the contribution of blood pressure, <span class="math inline">\(26\)</span>, because the BMI <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a>, <span class="math inline">\(28\)</span>, is much smaller than the blood pressure value, <span class="math inline">\(130\)</span>. So the weight on a feature says nothing on its own about how much that feature contributes to the score. And <span class="math inline">\(b = -30\)</span> changes the score: without it, the score would be <span class="math inline">\(88\)</span> instead of <span class="math inline">\(58\)</span>.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exr-which-are-linear" class="theorem exercise">
@@ -1842,18 +1842,67 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1862,12 +1911,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1884,35 +1940,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [

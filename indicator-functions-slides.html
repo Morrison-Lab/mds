@@ -296,7 +296,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 15:24:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 14:21:39 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -317,24 +317,24 @@
 
 <div id="def-indicator-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Indicator function, set indicator)</strong></span> For any subset <span class="math inline">\(A \subseteq \Omega\)</span> of a universal set <span class="math inline">\(\Omega\)</span>, the <strong>indicator function</strong> of <span class="math inline">\(A\)</span>, <span class="citation" data-cites="wikipedia_indicator_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> or <strong>set indicator</strong>, is the function <span class="math inline">\(\mathbb{1}_{A} : \Omega\to \{0, 1\}\)</span> defined by:</p>
-<p><span class="math display">\[
+<p><span id="eqn-11ebfc7b" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{1}_{A}(x) \stackrel{\text{def}}{=}\begin{cases}
 1, &amp; x \in A \\
 0, &amp; x \notin A
 \end{cases}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-predicate-indicator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Predicate indicator)</strong></span> For any logical proposition or predicate <span class="math inline">\(P\)</span>, the <strong>indicator</strong> of <span class="math inline">\(P\)</span>, or <strong>predicate indicator</strong>, takes the value <span class="math inline">\(1\)</span> when <span class="math inline">\(P\)</span> is true and <span class="math inline">\(0\)</span> when <span class="math inline">\(P\)</span> is false:</p>
-<p><span class="math display">\[
+<p><span id="eqn-edcb4e05" class="equation-anchor-auto"><span class="math display">\[
 {\mathbb{1}\mathopen{}\left(P\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
 1, &amp; \text{if } P \text{ is true} \\
 0, &amp; \text{if } P \text{ is false}
 \end{cases}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2 scrollable">
@@ -411,9 +411,9 @@
 <p>Predicate notation is especially common in applied statistics and survival analysis, where <a href="#/def-indicator-function">indicators</a> frequently depend on <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequalities</a> involving <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, such as <span class="math inline">\({\mathbb{1}\mathopen{}\left(T_i \le t\right)\mathclose{}}\)</span> (an event occurring before time <span class="math inline">\(t\)</span>) or <span class="math inline">\({\mathbb{1}\mathopen{}\left(Y_i = 1\right)\mathclose{}}\)</span> (a binary outcome).</p>
 <h3 data-number="1.3" id="equivalence-between-paradigms"><span class="header-section-number">1.3</span> Equivalence between paradigms</h3>
 <p>The two paradigms are connected by evaluating the predicate indicator at the membership statement <span class="math inline">\(x \in A\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e04b22a6" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{1}_A(x) = \mathbb{I}(x \in A)
-\]</span></p>
+\]</span></span></p>
 <div id="def-support" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Support of a distribution)</strong></span> The <strong>support</strong> of a discrete distribution <span class="citation" data-cites="wikipedia_support_measure_theory"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> is the set of values it gives positive probability. The support of a continuous distribution is the set of values where its density is positive.</p>
 </div>
@@ -440,12 +440,12 @@
 
 <div id="def-iverson-bracket" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Iverson bracket)</strong></span> For any logical proposition <span class="math inline">\(P\)</span>, the <strong>Iverson bracket</strong> of <span class="math inline">\(P\)</span> is <span class="citation" data-cites="wikipedia_iverson_bracket"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span></p>
-<p><span class="math display">\[
+<p><span id="eqn-3c1a803d" class="equation-anchor-auto"><span class="math display">\[
 [P] \stackrel{\text{def}}{=}\begin{cases}
 1, &amp; \text{if } P \text{ is true} \\
 0, &amp; \text{if } P \text{ is false}
 \end{cases}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
@@ -463,26 +463,26 @@
 
 <div id="rem-iverson-indicator" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The Iverson bracket is the predicate indicator). </span>The Iverson bracket <span class="math inline">\([P]\)</span> is the predicate indicator <span class="math inline">\({\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}\)</span> (<a href="#/def-indicator-function" class="quarto-xref">Definition&nbsp;1</a>) in different notation. Under this notation, set membership is written <span class="math inline">\([x \in A]\)</span>, so <span class="math inline">\([x \in A] = \mathbb{1}_{A}(x)\)</span>. For example, the values in <a href="#/exm-indicator-numerical" class="quarto-xref">Example&nbsp;1</a> become</p>
-<p><span class="math display">\[
+<p><span id="eqn-85862143" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 [7.2 &gt; 5] &amp;= {\mathbb{1}\mathopen{}\left(7.2 &gt; 5\right)\mathclose{}} \\
 &amp;= 1
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and, with <span class="math inline">\(A = [0, \infty)\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-1b7499d8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 [-2.1 \in A] &amp;= \mathbb{1}_{A}(-2.1) \\
 &amp;= 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-kronecker-delta" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Kronecker delta)</strong></span> For integers <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, the <strong>Kronecker delta</strong> is <span class="citation" data-cites="wikipedia_kronecker_delta"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span></p>
-<p><span class="math display">\[\delta_{ij} \stackrel{\text{def}}{=}[i = j]\]</span></p>
+<p><span id="eqn-2ef407fd" class="equation-anchor-auto"><span class="math display">\[\delta_{ij} \stackrel{\text{def}}{=}[i = j]\]</span></span></p>
 <p>that is, <span class="math inline">\(\delta_{ij} = 1\)</span> when <span class="math inline">\(i = j\)</span> and <span class="math inline">\(\delta_{ij} = 0\)</span> when <span class="math inline">\(i \neq j\)</span> (<a href="#/def-iverson-bracket" class="quarto-xref">Definition&nbsp;7</a>).</p>
 </div>
 </section>
@@ -491,39 +491,39 @@
 <div id="exm-kronecker-delta" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Evaluating the Kronecker delta)</strong></span> &nbsp;</p>
 <ul>
-<li><p><span class="math display">\[
+<li><p><span id="eqn-53464f3b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \delta_{11} &amp;= [1 = 1] \\
 &amp;= 1.
 \end{aligned}
-\]</span></p></li>
-<li><p><span class="math display">\[
+\]</span></span></p></li>
+<li><p><span id="eqn-08496b33" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \delta_{12} &amp;= [1 = 2] \\
 &amp;= 0.
 \end{aligned}
-\]</span></p></li>
-<li><p><span class="math display">\[
+\]</span></span></p></li>
+<li><p><span id="eqn-fe44f023" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \delta_{22} &amp;= [2 = 2] \\
 &amp;= 1.
 \end{aligned}
-\]</span></p></li>
-<li><p><span class="math display">\[
+\]</span></span></p></li>
+<li><p><span id="eqn-63172350" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \delta_{23} &amp;= [2 = 3] \\
 &amp;= 0.
 \end{aligned}
-\]</span></p></li>
+\]</span></span></p></li>
 </ul>
 </div>
 </section>
 <section id="strengths-and-limitations-of-the-iverson-bracket" class="slide level2" data-number="3">
 <h2><span class="header-section-number">3</span> Strengths and limitations of the Iverson bracket</h2>
 <p>The primary advantage of the Iverson bracket is algebraic conciseness: it turns a sum or integral over a subset into a sum or integral over a larger, fixed set. For example, if <span class="math inline">\(U\)</span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite set</a> that contains <span class="math inline">\(A\)</span>, then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f5fcefe0" class="equation-anchor-auto"><span class="math display">\[
 \sum_{x \in A} f(x) = \sum_{x \in U} f(x) [x \in A]
-\]</span></p>
+\]</span></span></p>
 <p>With <span class="math inline">\(A = \mathopen{}\left\{2, 4\right\}\mathclose{}\)</span>, <span class="math inline">\(f(x) = x\)</span>, and <span class="math inline">\(U = \mathopen{}\left\{1, 2, 3, 4, 5\right\}\mathclose{}\)</span>, both sides equal <span class="math inline">\(2 + 4 = 6\)</span>.</p>
 <p>However, in statistics and epidemiology, square brackets are already heavily overloaded: they denote <a href="https://morrison-lab.github.io/mcs/sets.html#def-closed-interval">closed intervals</a> <span class="math inline">\([a, b]\)</span>, <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation">conditional expectations</a> <span class="math inline">\(\mathbb{E}[Y \mid X]\)</span> (defined in the probability notes), and matrix delimiters. To prevent visual confusion with expectation brackets or intervals, statistical literature predominantly uses <span class="math inline">\(\mathbb{1}\)</span> or <span class="math inline">\(I\)</span> rather than the bare Iverson bracket.</p>
 </section>
@@ -620,13 +620,13 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 <li><p><span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> are idempotent: <span class="math inline">\(0 \cdot 0 = 0\)</span> and <span class="math inline">\(1 \cdot 1 = 1\)</span>.</p></li>
 <li><p><span class="math inline">\(2\)</span> is not idempotent: <span class="math inline">\(2 \cdot 2 = 4 \neq 2\)</span>.</p></li>
 <li><p>Every indicator function <span class="math inline">\(\mathbb{1}_{A}\)</span> is idempotent, because each of its values is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. For example, with <span class="math inline">\(A = [0, \infty)\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-36257c31" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{1}_{A}(3.5) \cdot\mathbb{1}_{A}(3.5) &amp;= 1 \cdot 1 \\
 &amp;= 1 \\
 &amp;= \mathbb{1}_{A}(3.5).
 \end{aligned}
-\]</span></p></li>
+\]</span></span></p></li>
 </ul>
 <p>The <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrices</a> of linear algebra satisfy the same equation with matrix multiplication: <span class="math inline">\(\mathbf{M}^2 = \mathbf{M}\)</span> for a square matrix <span class="math inline">\(\mathbf{M}\)</span>.</p>
 </div>
@@ -640,13 +640,13 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 <li><p><strong>Complement (“not”):</strong> <span class="math inline">\(\mathbb{1}_{A^c}(x) = 1 - \mathbb{1}_{A}(x)\)</span></p></li>
 <li><p><strong>Idempotence (<a href="#/def-idempotent" class="quarto-xref">Definition&nbsp;9</a>):</strong> <span class="math inline">\((\mathbb{1}_{A}(x))^2 = \mathbb{1}_{A}(x)\)</span></p></li>
 <li><p><strong>Expectation gives probability:</strong> When <span class="math inline">\(\Omega\)</span> is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-sample-space">sample space</a> and <span class="math inline">\(A\)</span> is an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of its indicator is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the event (all four terms are defined in the Morrison Lab’s probability notes):</p>
-<p><span class="math display">\[
+<p><span id="eqn-77c106f4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{E}[\mathbb{1}_{A}]
 &amp;= 0 \cdot \Pr(A^c) + 1 \cdot \Pr(A) \\
 &amp;= \Pr(A)
 \end{aligned}
-\]</span></p></li>
+\]</span></span></p></li>
 </ul>
 <p>This <a href="./algebra-basics.html#def-identity">identity</a> turns probabilities into expectations. It is the mathematical foundation for:</p>
 <ul>
@@ -657,18 +657,67 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -677,12 +726,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -699,35 +755,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script>
 
 <script>
