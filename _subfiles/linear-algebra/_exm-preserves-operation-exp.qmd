@@ -1,0 +1,18 @@
+:::{#exm-preserves-operation-exp}
+#### The exponential function preserves addition as multiplication
+
+The function $f(x) = \expf{x}$ on $\reals$ (so $p = m = 1$) [preserves](#def-preserves-operation) addition as multiplication:
+take $g(x, y) = x + y$ and $h(u, v) = u v$, each an [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) on $\reals$ with $k = 2$ inputs.
+For $x, y \in \reals$:
+
+$$
+\begin{aligned}
+f(x + y) &= \expf{x + y} \\
+&= \expf{x} \expf{y} \\
+&= f(x) f(y)
+\end{aligned}
+$$ {#eq-preserves-operation-exp}
+
+<!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
+
+:::

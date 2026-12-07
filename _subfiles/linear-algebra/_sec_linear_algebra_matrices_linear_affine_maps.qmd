@@ -6,6 +6,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_exm-preserves-operation-exp.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_def-additive-function.qmd >}}
 
 {{< slidebreak >}}

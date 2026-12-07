@@ -2,16 +2,19 @@
 #### Preserving an operation
 
 Let $f: \reals^p \to \reals^m$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function),
-and let $g$ stand for an [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) on $\reals^p$ with $k \in \posints$ [inputs](https://morrison-lab.github.io/mcs/functions.html#def-argument)
-and for the matching operation on $\reals^m$, written with the same symbol,
-so $g$ turns $k$ [vectors](linear-algebra-vectors.qmd#def-column-vector) in $\reals^p$ into a vector in $\reals^p$
-and turns $k$ vectors in $\reals^m$ into a vector in $\reals^m$,
-such as [vector addition](linear-algebra-vectors.qmd#def-vector-addition) ($k = 2$)
-or [multiplying by a fixed scalar](linear-algebra-matrices.qmd#def-scalar-mult) ($k = 1$).
-The function $f$ **preserves** $g$
-if applying $g$ and then $f$ gives the same result as applying $f$ and then $g$:
+let $g$ be an [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) on $\reals^p$ with $k \in \posints$ [inputs](https://morrison-lab.github.io/mcs/functions.html#def-argument),
+and let $h$ be an operation on $\reals^m$ with $k$ inputs.
+So $g$ turns $k$ [vectors](linear-algebra-vectors.qmd#def-column-vector) in $\reals^p$ into a vector in $\reals^p$,
+and $h$ turns $k$ vectors in $\reals^m$ into a vector in $\reals^m$.
+The function $f$ **preserves** $g$ as $h$
+if applying $g$ and then $f$ gives the same result as applying $f$ and then $h$:
 [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\vx_1, \ldots, \vx_k \in \reals^p$,
 
-$$f(g(\vx_1, \ldots, \vx_k)) = g(f(\vx_1), \ldots, f(\vx_k))$$ {#eq-preserves-operation}
+$$f(g(\vx_1, \ldots, \vx_k)) = h(f(\vx_1), \ldots, f(\vx_k))$$ {#eq-preserves-operation}
+
+When $g$ on $\reals^p$ and $h$ on $\reals^m$ follow the same rule,
+such as [vector addition](linear-algebra-vectors.qmd#def-vector-addition) ($k = 2$)
+or [multiplying by a fixed scalar](linear-algebra-matrices.qmd#def-scalar-mult) ($k = 1$),
+$f$ **preserves** that operation.
 
 :::
