@@ -15,6 +15,6 @@ $$f(g(\vx_1, \ldots, \vx_k)) = h(f(\vx_1), \ldots, f(\vx_k))$$ {#eq-preserves-op
 When $g$ on $\reals^p$ and $h$ on $\reals^m$ follow the same rule,
 such as [vector addition](linear-algebra-vectors.qmd#def-vector-addition) ($k = 2$)
 or [multiplying by a fixed scalar](linear-algebra-matrices.qmd#def-scalar-mult) ($k = 1$),
-$f$ **preserves** that operation.
+we say simply that $f$ preserves that operation.
 
 :::
