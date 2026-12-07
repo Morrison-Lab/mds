@@ -1,0 +1,15 @@
+:::{#def-preserves-operation}
+#### Preserving an operation
+
+Let $f: \reals^p \to \reals^m$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function),
+and let $g$ be an operation with $k \in \posints$ inputs
+that applies to vectors in $\reals^p$ and to vectors in $\reals^m$,
+such as [vector addition](linear-algebra-vectors.qmd#def-vector-addition) ($k = 2$)
+or [multiplying by a fixed scalar](linear-algebra-matrices.qmd#def-scalar-mult) ($k = 1$).
+The function $f$ **preserves** $g$
+if applying $g$ and then $f$ gives the same result as applying $f$ and then $g$:
+[for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\vx_1, \ldots, \vx_k \in \reals^p$,
+
+$$f(g(\vx_1, \ldots, \vx_k)) = g(f(\vx_1), \ldots, f(\vx_k))$$ {#eq-preserves-operation}
+
+:::

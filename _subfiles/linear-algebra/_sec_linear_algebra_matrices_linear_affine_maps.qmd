@@ -1,8 +1,20 @@
+{{< include /mds/_subfiles/linear-algebra/_def-preserves-operation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-preserves-operation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_def-additive-function.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/linear-algebra/_exm-additive-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-not-additive-function.qmd >}}
 
 {{< slidebreak >}}
 
