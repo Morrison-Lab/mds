@@ -6,6 +6,6 @@ let $g$ be an [operation](https://morrison-lab.github.io/mcs/chapters/relations.
 and let $h$ be an operation on $\reals^m$ with $k$ inputs.
 The function $f$ is a **homomorphism** from $(\reals^p, g)$ to $(\reals^m, h)$
 if $f$ [preserves](#def-preserves-operation) $g$ as $h$,
-that is, if @eq-preserves-operation holds for all inputs $\vx_1, \ldots, \vx_k \in \reals^p$.
+that is, if @eq-preserves-operation holds [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) inputs $\vx_1, \ldots, \vx_k \in \reals^p$.
 
 :::
