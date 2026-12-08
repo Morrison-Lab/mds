@@ -2,7 +2,7 @@
 #### The exponential function preserves addition as multiplication
 
 The function $f(x) = \expf{x}$ on $\reals$ (so $p = m = 1$) [preserves](#def-preserves-operation) addition as multiplication:
-take $g(x, y) = x + y$ and $h(u, v) = u v$, each an [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) on $\reals$ with $k = 2$ inputs.
+take $g(x, y) = x + y$ and $h(u, v) = u v$, each an [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) on $\reals$ with $k = 2$ inputs.
 For $x, y \in \reals$:
 
 $$

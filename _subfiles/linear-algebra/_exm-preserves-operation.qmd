@@ -2,7 +2,7 @@
 #### Cubing preserves multiplication but not addition
 
 The function $f(x) = x^3$ on $\reals$ (so $p = m = 1$) [preserves](#def-preserves-operation) multiplication,
-the [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) $g(x, y) = x y$ with $k = 2$ inputs, taken as both $g$ and $h$.
+the [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) $g(x, y) = x y$ with $k = 2$ inputs, taken as both $g$ and $h$.
 For $x, y \in \reals$:
 
 $$
