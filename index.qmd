@@ -37,14 +37,18 @@ can build on them directly:
   common symbols
 - [Number Systems](https://morrison-lab.github.io/mcs/number-systems.html):
   the integers, natural numbers, even and odd numbers,
-  and the rational, real, and irrational numbers
+  and the rational, real, and irrational numbers;
+  probability and statistics count with the integers and natural numbers
+  and measure with the real numbers
 - [Sets and Functions](sets-functions.qmd), on four pages:
   - [Sets](https://morrison-lab.github.io/mcs/sets.html):
     sets, subsets and supersets, the empty set,
     unions, intersections, and set differences,
-    and the extended non-negative real numbers
+    and the extended non-negative real numbers;
+    probability and statistics describe events, outcomes, and parameters as sets
   - [Functions](https://morrison-lab.github.io/mcs/functions.html):
-    functions with their domains, codomains, and images, sequences, and countable sets
+    functions with their domains, codomains, and images, sequences, and countable sets;
+    random variables, densities, and measures are functions
   - [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html):
     expressions, parse trees, and algorithms
   - [Indicator Functions](indicator-functions.qmd):
