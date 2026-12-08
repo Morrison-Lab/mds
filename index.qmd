@@ -39,7 +39,7 @@ can build on them directly:
   the integers, natural numbers, even and odd numbers,
   and the [rational](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-rational-numbers), [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and [irrational numbers](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-irrational-numbers);
   [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and statistics count with the integers and natural numbers
-  and [measure](measures-measure-spaces.qmd#def-measure) with the real numbers
+  and [measure](measures-measure-spaces.qmd#def-measure) with the [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers)
 - [Sets and Functions](sets-functions.qmd), on four pages:
   - [Sets](https://morrison-lab.github.io/mcs/sets.html):
     sets, subsets and supersets, the empty set,
@@ -47,8 +47,8 @@ can build on them directly:
     and the extended non-negative real numbers;
     probability and statistics describe [events](measures-measure-spaces.qmd#def-event), [outcomes](measures-measure-spaces.qmd#def-outcome), and parameters as sets
   - [Functions](https://morrison-lab.github.io/mcs/functions.html):
-    functions with their [domains](https://morrison-lab.github.io/mcs/chapters/relations.html#def-domain), codomains, and [images](https://morrison-lab.github.io/mcs/chapters/relations.html#def-image), sequences, and countable sets;
-    random variables, densities, and measures are functions
+    functions with their [domains](https://morrison-lab.github.io/mcs/chapters/relations.html#def-domain), codomains, and [images](https://morrison-lab.github.io/mcs/chapters/relations.html#def-image), [sequences](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence), and countable sets;
+    [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), densities, and measures are functions
   - [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html):
     expressions, parse trees, and algorithms
   - [Indicator Functions](indicator-functions.qmd):
