@@ -1,0 +1,9 @@
+:::{#exm-not-additive-function}
+#### A function that is not additive
+
+The function $g(x) = x + 1$ on $\reals$ is not [additive](#def-additive-function),
+since $g(0 + 0) = 1$ but $g(0) + g(0) = 2$.
+
+<!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
+
+:::
