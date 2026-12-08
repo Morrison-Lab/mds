@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 12:15:42 (PST)
+Last modified: 2026-12-08 13:13:57 (PST)
 
 # Welcome
 
@@ -17,10 +17,10 @@ These notes collect the mathematics that data science courses assume: mathematic
 The first six topics are the foundations. Apart from a few remarks in Algebra that touch on calculus, they assume no calculus, so a course on discrete math, such as [Math for Computer Science](https://morrison-lab.github.io/mcs/), can build on them directly:
 
 - [Notation](notation.llms.md): common symbols
-- [Number Systems](https://morrison-lab.github.io/mcs/number-systems.html): the integers, natural numbers, even and odd numbers, and the rational, real, and irrational numbers
+- [Number Systems](https://morrison-lab.github.io/mcs/number-systems.html): the integers, natural numbers, even and odd numbers, and the [rational](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-rational-numbers), [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and [irrational numbers](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-irrational-numbers). [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and statistics count with the integers and natural numbers, and [measure](measures-measure-spaces.llms.md#def-measure) sizes and probabilities with the [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 - [Sets and Functions](sets-functions.llms.md), on four pages:
-  - [Sets](https://morrison-lab.github.io/mcs/sets.html): sets, subsets and supersets, the empty set, unions, intersections, and set differences, and the extended non-negative real numbers
-  - [Functions](https://morrison-lab.github.io/mcs/functions.html): functions with their domains, codomains, and images, sequences, and countable sets
+  - [Sets](https://morrison-lab.github.io/mcs/sets.html): sets, subsets and supersets, the empty set, unions, intersections, and set differences, and the extended non-negative real numbers. Probability describes [events](measures-measure-spaces.llms.md#def-event) as sets of [outcomes](measures-measure-spaces.llms.md#def-outcome).
+  - [Functions](https://morrison-lab.github.io/mcs/functions.html): functions with their [domains](https://morrison-lab.github.io/mcs/chapters/relations.html#def-domain), [codomains](https://morrison-lab.github.io/mcs/chapters/relations.html#def-codomain), and [images](https://morrison-lab.github.io/mcs/chapters/relations.html#def-image), [sequences](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence), and [countable sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set). [Random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), [densities](https://morrison-lab.github.io/pds/random-variables.html#def-density-measure), and measures are functions.
   - [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html): expressions, parse trees, and algorithms
   - [Indicator Functions](indicator-functions.llms.md): set and predicate indicators, the Iverson bracket, the Kronecker delta, and their algebraic properties
 - [Algebra](algebra.llms.md): equalities and [inequalities](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), [infimum](algebra-convexity.llms.md#def-infimum) and [supremum](algebra-convexity.llms.md#def-supremum), percent, sums, products, quotients, limits of sums, notational shorthands, exponentials and logarithms

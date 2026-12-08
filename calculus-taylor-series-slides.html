@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 12:15:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-08 13:13:54 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-taylor-series" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Taylor polynomials and series</h2>
 </section><section class="slide level2"><div id="def-taylor-polynomial" class="theorem definition">
@@ -426,7 +426,7 @@ P_n(x)
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-taylor-polynomial-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0.
 </figcaption><div aria-describedby="fig-taylor-polynomial-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="calculus-taylor-series_files/figure-revealjs/fig-taylor-polynomial-exponential-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0."><img data-src="calculus-taylor-series_files/figure-revealjs/fig-taylor-polynomial-exponential-1.png" alt="The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it." width="672"></a>
+<a href="calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The exponential function and its Taylor polynomials of degree 1, 2 and 3 centered at 0."><img data-src="calculus-taylor-series_files/figure-html/fig-taylor-polynomial-exponential-1.png" alt="The graph of the exponential function, solid, with its Taylor polynomials of degree 1, 2 and 3 centered at 0, dashed, for x from -2 to 2. All four curves pass through the point (0, 1), where they touch. Away from 0 the degree-1 line strays furthest from the exponential curve, and the degree-3 curve stays closest to it." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1499,41 +1499,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
