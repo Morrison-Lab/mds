@@ -358,7 +358,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:03:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 23:18:16 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-limits-derivatives" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Limits and derivatives</h2>
 </section><section class="slide level2"><div id="def-limit" class="theorem definition">
@@ -366,12 +366,12 @@
 <!-- check-informal-definitions: allow -->
 <!-- The bold "exists" names when the one limit just defined is a real number, not a second term. -->
 <p>Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined at every point of an <a href="https://morrison-lab.github.io/mcs/sets.html#def-open-interval">open interval</a> around <span class="math inline">\(c\)</span>, except possibly at <span class="math inline">\(c\)</span> itself, and let <span class="math inline">\(L\)</span> be a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a>. The <strong>limit</strong> of <span class="math inline">\(f(x)\)</span> as <span class="math inline">\(x\)</span> approaches <span class="math inline">\(c\)</span> is <span class="math inline">\(L\)</span> <span class="citation" data-cites="wikipedia_limit_of_a_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, written <span class="math inline">\(\lim_{x \to c} f(x) = L\)</span>, if for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is a <span class="math inline">\(\delta&gt; 0\)</span> such that</p>
-<p><span class="math display">\[\mathopen{}\left|f(x) - L\right|\mathclose{} &lt; \varepsilon\quad \text{for every } x \text{ with } 0 &lt; \mathopen{}\left|x - c\right|\mathclose{} &lt; \delta.\]</span></p>
+<p><span id="eqn-ff0b61a4" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left|f(x) - L\right|\mathclose{} &lt; \varepsilon\quad \text{for every } x \text{ with } 0 &lt; \mathopen{}\left|x - c\right|\mathclose{} &lt; \delta.\]</span></span></p>
 <p>Here <span class="math inline">\(\mathopen{}\left|\cdot\right|\mathclose{}\)</span> is the <a href="./algebra-basics.html#def-absolute-value">absolute value</a>. When such a real number <span class="math inline">\(L\)</span> exists, the limit <strong>exists</strong>; otherwise, the limit does not exist. The value <span class="math inline">\(f(c)\)</span>, if it is defined, plays no role.</p>
 </div>
 </section><section class="slide level2"><div id="exm-limit" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The limit of <span class="math inline">\(3x + 1\)</span> at <span class="math inline">\(2\)</span>)</strong></span> <span class="math inline">\(\lim_{x \to 2} (3x + 1) = 7\)</span>. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, take <span class="math inline">\(\delta= \varepsilon/ 3\)</span>. For every <span class="math inline">\(x\)</span> with <span class="math inline">\(0 &lt; \mathopen{}\left|x - 2\right|\mathclose{} &lt; \delta\)</span>, using the <a href="./algebra-sums.html#def-distributive">distributive law</a> in the second line,</p>
-<p><span class="math display">\[
+<p><span id="eqn-49d77684" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left|(3x + 1) - 7\right|\mathclose{}
 &amp;= \mathopen{}\left|3x - 6\right|\mathclose{}
@@ -389,15 +389,15 @@
 &amp;= \varepsilon
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For example, with <span class="math inline">\(\varepsilon= 0.3\)</span> and <span class="math inline">\(\delta= 0.1\)</span>, the point <span class="math inline">\(x = 2.05\)</span> satisfies <span class="math inline">\(0 &lt; \mathopen{}\left|2.05 - 2\right|\mathclose{} &lt; 0.1\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-ec633962" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left|(3 \cdot 2.05 + 1) - 7\right|\mathclose{} &amp;= \mathopen{}\left|7.15 - 7\right|\mathclose{} \\
 &amp;= 0.15 \\
 &amp;&lt; 0.3.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-right-hand-limit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Right-hand limit)</strong></span> Let <span class="math inline">\(f\)</span> be a function and <span class="math inline">\(L\)</span> a real number. The <strong>right-hand limit</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> is <span class="math inline">\(L\)</span> <span class="citation" data-cites="wikipedia_one_sided_limit"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, written <span class="math inline">\(\lim_{x \to c^+} f(x) = L\)</span>, if for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is a <span class="math inline">\(\delta&gt; 0\)</span> such that <span class="math inline">\(\mathopen{}\left|f(x) - L\right|\mathclose{} &lt; \varepsilon\)</span> for every <span class="math inline">\(x\)</span> with <span class="math inline">\(c &lt; x &lt; c + \delta\)</span>.</p>
@@ -443,14 +443,14 @@
 </div>
 </section><section class="slide level2"><div id="def-difference-quotient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Difference quotient)</strong></span> Let <span class="math inline">\(f\)</span> be a real-valued function of one variable, defined at <span class="math inline">\(c\)</span> and at <span class="math inline">\(c + h\)</span>, with <span class="math inline">\(h \ne 0\)</span>. The <strong>difference quotient</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> with increment <span class="math inline">\(h\)</span> is <span class="citation" data-cites="wikipedia_difference_quotient"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span></p>
-<p><span class="math display">\[
+<p><span id="eqn-a1caefd5" class="equation-anchor-auto"><span class="math display">\[
 \frac{f(c + h) - f(c)}{h},
-\]</span></p>
+\]</span></span></p>
 <p>the <a href="./algebra-polynomials.html#def-slope">slope</a> of the line through the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> <span class="math inline">\((c, f(c))\)</span> and <span class="math inline">\((c + h, f(c + h))\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-difference-quotient" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The difference quotient of <span class="math inline">\(x^2\)</span> at <span class="math inline">\(1\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span>, <span class="math inline">\(c = 1\)</span>, and <span class="math inline">\(h \ne 0\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-97fbdef2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{f(1 + h) - f(1)}{h}
 &amp;= \frac{(1 + h)^2 - 1}{h}
@@ -465,18 +465,18 @@
 &amp;= 2 + h,
 &amp;&amp; \text{(divide by } h \ne 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which tends to <span class="math inline">\(2\)</span> as <span class="math inline">\(h \to 0\)</span> (<a href="#/def-limit" class="quarto-xref">Definition&nbsp;1</a>). With <span class="math inline">\(h = 0.1\)</span> the difference quotient is <span class="math inline">\(2 + 0.1 = 2.1\)</span>: the line through <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1.1, 1.21)\)</span> has slope</p>
-<p><span class="math display">\[
+<p><span id="eqn-eb7757c2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \tfrac{1.21 - 1}{0.1} &amp;= \tfrac{0.21}{0.1} \\
 &amp;= 2.1.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-differentiable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Differentiable function)</strong></span> A function <span class="math inline">\(f\)</span> is <strong>differentiable at</strong> <span class="math inline">\(x = c\)</span> <span class="citation" data-cites="wikipedia_differentiable_function"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> if the limit (<a href="#/def-limit" class="quarto-xref">Definition&nbsp;1</a>) of the difference quotient (<a href="#/def-difference-quotient" class="quarto-xref">Definition&nbsp;5</a>) as <span class="math inline">\(h \to 0\)</span>,</p>
-<p><span class="math display">\[f'(c) \stackrel{\text{def}}{=}\lim_{h \to 0} \frac{f(c + h) - f(c)}{h},\]</span></p>
+<p><span id="eqn-a09a19ab" class="equation-anchor-auto"><span class="math display">\[f'(c) \stackrel{\text{def}}{=}\lim_{h \to 0} \frac{f(c + h) - f(c)}{h},\]</span></span></p>
 <p>exists and is finite. The value of this limit is denoted <span class="math inline">\(f'(c)\)</span>. <!-- check-term-links: allow --></p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 2.1]</a>, p.&nbsp;100</span></p>
 </div>
@@ -485,7 +485,7 @@
 <ul>
 <li>
 <p><span class="math inline">\(f(x) = x^2\)</span> is differentiable at <span class="math inline">\(c = 3\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-6a009829" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{f(3 + h) - f(3)}{h}
 &amp;= \frac{(3 + h)^2 - 3^2}{h}
@@ -500,17 +500,17 @@
 &amp;= 6 + h
 &amp;&amp; \text{(divide by } h \ne 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which tends to the finite limit <span class="math inline">\(f'(3) = 6\)</span> as <span class="math inline">\(h \to 0\)</span>.</p>
 </li>
 <li>
 <p><span class="math inline">\(g(x) = \sqrt[3]{x}\)</span> is not differentiable at <span class="math inline">\(c = 0\)</span>: the difference quotient</p>
-<p><span class="math display">\[
+<p><span id="eqn-ae30a99f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \tfrac{g(h) - g(0)}{h} &amp;= \tfrac{\sqrt[3]{h}}{h} \\
 &amp;= \tfrac{1}{(\sqrt[3]{h})^2}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>grows without bound as <span class="math inline">\(h \to 0\)</span>, so the limit is not finite.</p>
 </li>
 </ul>
@@ -544,22 +544,22 @@
 <ul>
 <li>
 <p>For <span class="math inline">\(h &gt; 0\)</span>, <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{} = h\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-e3f4a07f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{f(0 + h) - f(0)}{h} &amp;= \frac{h - 0}{h} \\
 &amp;= 1.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The right-hand derivative of <span class="math inline">\(f\)</span> at <span class="math inline">\(0\)</span> is <span class="math inline">\(1\)</span>.</p>
 </li>
 <li>
 <p>For <span class="math inline">\(h &lt; 0\)</span>, <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{} = -h\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-7976ea4c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{f(0 + h) - f(0)}{h} &amp;= \frac{-h - 0}{h} \\
 &amp;= -1.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The left-hand derivative of <span class="math inline">\(f\)</span> at <span class="math inline">\(0\)</span> is <span class="math inline">\(-1\)</span>.</p>
 </li>
 </ul>
@@ -570,12 +570,12 @@
 </div>
 </section><section class="slide level2"><div id="exm-second-derivative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The second derivative of <span class="math inline">\(x^3\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^3\)</span>, the power rule (<a href="#/thm-deriv-polynomial" class="quarto-xref">Theorem&nbsp;3</a>) gives <span class="math inline">\(f'(x) = 3x^2\)</span> at every <span class="math inline">\(x\)</span>, and differentiating again, with the constant multiple rule (<a href="#/thm-deriv-const-factor" class="quarto-xref">Theorem&nbsp;2</a>), gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-a1d8ac21" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f''(x) &amp;= 3 \cdot 2x \\
 &amp;= 6x.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(f''(2) = 12\)</span>, <span class="math inline">\(f''(0) = 0\)</span>, and <span class="math inline">\(f''(-1) = -6\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-smooth-function" class="theorem definition">
@@ -662,7 +662,7 @@ Figure&nbsp;1: The function <span class="math inline">\(g(x) = x \mathopen{}\lef
 <span class="header-section-number">2</span> Derivative rules</h2>
 </section><section class="slide level2"><div id="thm-deriv-const" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Constant rule)</strong></span> If <span class="math inline">\(c\)</span> is <a href="./vector-calculus-derivative-rules.html#def-constant-wrt-vector">constant with respect to</a> <span class="math inline">\(x\)</span>, then</p>
-<p><span class="math display">\[\frac{\partial}{\partial x}c = 0\]</span></p>
+<p><span id="eqn-f29f17c9" class="equation-anchor-auto"><span class="math display">\[\frac{\partial}{\partial x}c = 0\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -681,7 +681,7 @@ Figure&nbsp;1: The function <span class="math inline">\(g(x) = x \mathopen{}\lef
 </div>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-const-factor" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Constant multiple rule)</strong></span> If <span class="math inline">\(a\)</span> is <a href="./vector-calculus-derivative-rules.html#def-constant-wrt-vector">constant with respect to</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is a <a href="#/def-differentiable">differentiable function</a> of <span class="math inline">\(x\)</span>, then: <span class="math display">\[\frac{\partial}{\partial x}ay = a \frac{\partial y}{\partial x}\]</span></p>
+<p><span class="theorem-title"><strong>Theorem 2 (Constant multiple rule)</strong></span> If <span class="math inline">\(a\)</span> is <a href="./vector-calculus-derivative-rules.html#def-constant-wrt-vector">constant with respect to</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is a <a href="#/def-differentiable">differentiable function</a> of <span class="math inline">\(x\)</span>, then: <span id="eqn-40a108ff" class="equation-anchor-auto"><span class="math display">\[\frac{\partial}{\partial x}ay = a \frac{\partial y}{\partial x}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -701,7 +701,7 @@ Figure&nbsp;1: The function <span class="math inline">\(g(x) = x \mathopen{}\lef
 </div>
 </section><section class="slide level2"><div id="thm-deriv-polynomial" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Power rule)</strong></span> For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(q\)</span> and every <span class="math inline">\(x &gt; 0\)</span> <span class="citation" data-cites="wikipedia_power_rule"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, the <a href="#/def-derivative">derivative</a> of the <a href="./algebra-exponentials.html#def-real-power">power</a> <span class="math inline">\(x^q\)</span> is:</p>
-<p><span class="math display">\[\frac{\partial}{\partial x}x^q = qx^{q-1}\]</span></p>
+<p><span id="eqn-2ad589f6" class="equation-anchor-auto"><span class="math display">\[\frac{\partial}{\partial x}x^q = qx^{q-1}\]</span></span></p>
 <p>When <span class="math inline">\(q\)</span> is a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer">positive integer</a>, the same <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression">formula</a> holds for every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
@@ -725,11 +725,11 @@ Figure&nbsp;1: The function <span class="math inline">\(g(x) = x \mathopen{}\lef
 </section><section class="slide level2"><div id="exr-miller-deriv-polynomial-root" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Derivative of polynomial and power functions)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.1.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = 4x^5 + 3x^2 + x^{1/3}\]</span></p>
+<p><span id="eqn-63400a00" class="equation-anchor-auto"><span class="math display">\[f(x) = 4x^5 + 3x^2 + x^{1/3}\]</span></span></p>
 </div>
 <div id="sol-miller-deriv-polynomial-root" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Differentiate term by term using the constant multiple rule (<a href="#/thm-deriv-const-factor" class="quarto-xref">Theorem&nbsp;2</a>) and the power rule (<a href="#/thm-deriv-polynomial" class="quarto-xref">Theorem&nbsp;3</a>):</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-592bb587" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \frac{d }{d x}(4x^5) &amp;= 4 \cdot(5x^4) \\
 &amp;= 20x^4
 \\
@@ -738,9 +738,9 @@ Figure&nbsp;1: The function <span class="math inline">\(g(x) = x \mathopen{}\lef
 \\
 \frac{d }{d x}(x^{1/3}) &amp;= \frac{1}{3}x^{1/3 - 1} \\
 &amp;= \frac{1}{3}x^{-2/3}
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p>Combining the three terms yields:</p>
-<p><span class="math display">\[f'(x) = 20x^4 + 6x + \frac{1}{3}x^{-2/3}\]</span></p>
+<p><span id="eqn-f7e84934" class="equation-anchor-auto"><span class="math display">\[f'(x) = 20x^4 + 6x + \frac{1}{3}x^{-2/3}\]</span></span></p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exr-miller-deriv-find-slopes" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Finding points with a prescribed slope)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.14.</p>
@@ -753,106 +753,106 @@ Figure&nbsp;1: The function <span class="math inline">\(g(x) = x \mathopen{}\lef
 </div>
 <div id="sol-miller-deriv-find-slopes" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>The slope is given by the derivative:</p>
-<p><span class="math display">\[f'(x) = x^2 + 2x - 1\]</span></p>
+<p><span id="eqn-8ab7bead" class="equation-anchor-auto"><span class="math display">\[f'(x) = x^2 + 2x - 1\]</span></span></p>
 <p><strong>1. Slope <span class="math inline">\(-1\)</span>:</strong> Solve</p>
-<p><span class="math display">\[
+<p><span id="eqn-cde69a02" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 x^2 + 2x - 1 = -1 &amp;\iff x^2 + 2x = 0 \\
 &amp;\iff x(x + 2) = 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The roots are <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = -2\)</span>. Evaluating <span class="math inline">\(f\)</span>: <span class="math inline">\(f(0) = -1\)</span> and</p>
-<p><span class="math display">\[
+<p><span id="eqn-b7d12dc2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(-2) &amp;= -\frac{8}{3} + 4 + 2 - 1 \\
 &amp;= \frac{7}{3}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The points are <span class="math inline">\((0, -1)\)</span> and <span class="math inline">\((-2, 7/3)\)</span>.</p>
 <p><strong>2. Slope <span class="math inline">\(2\)</span>:</strong> Solve</p>
-<p><span class="math display">\[
+<p><span id="eqn-a4a26f18" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 x^2 + 2x - 1 = 2 &amp;\iff x^2 + 2x - 3 = 0 \\
 &amp;\iff (x + 3)(x - 1) = 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The roots are <span class="math inline">\(x = -3\)</span> and <span class="math inline">\(x = 1\)</span>. Evaluating <span class="math inline">\(f\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4c432601" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(-3) &amp;= -9 + 9 + 3 - 1 \\
 &amp;= 2
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-95ad065f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(1) &amp;= \frac{1}{3} + 1 - 1 - 1 \\
 &amp;= -\frac{2}{3}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The points are <span class="math inline">\((-3, 2)\)</span> and <span class="math inline">\((1, -2/3)\)</span>.</p>
 <p><strong>3. Slope <span class="math inline">\(0\)</span>:</strong> Solve <span class="math inline">\(x^2 + 2x - 1 = 0\)</span>. By the quadratic formula:</p>
-<p><span class="math display">\[
+<p><span id="eqn-13f21fd2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 x
 &amp;= \frac{-2 \pm \sqrt{4 - 4(1)(-1)}}{2} \\
 &amp;= \frac{-2 \pm \sqrt{8}}{2} \\
 &amp;= -1 \pm \sqrt{2}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-log" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Derivative of natural logarithm)</strong></span> For every <span class="math inline">\(x &gt; 0\)</span>, the <a href="#/def-derivative">derivative</a> of the <a href="./algebra-exponentials.html#def-natural-log">natural logarithm</a> is:</p>
-<p><span class="math display">\[
+<p><span id="eqn-aa2f24ef" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}'\mathopen{}\left\{x\right\}\mathclose{}}
 &amp;= \frac{1}{x} \\
 &amp;= x^{-1}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-log-simplify" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Derivative after logarithmic simplification)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.4.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = \log(4x) - \log(2x)\]</span></p>
+<p><span id="eqn-d9501fb1" class="equation-anchor-auto"><span class="math display">\[f(x) = \log(4x) - \log(2x)\]</span></span></p>
 <p>for <span class="math inline">\(x &gt; 0\)</span>.</p>
 </div>
 <div id="sol-miller-deriv-log-simplify" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Simplify before differentiating using the quotient property of logarithms:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7c761664" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(x)
 &amp;= \log(4x) - \log(2x) \\
 &amp;= \log\mathopen{}\left(\frac{4x}{2x}\right)\mathclose{} \\
 &amp;= \log 2
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Because <span class="math inline">\(\log 2\)</span> is constant with respect to <span class="math inline">\(x\)</span>, the constant rule (<a href="#/thm-deriv-const" class="quarto-xref">Theorem&nbsp;1</a>) gives:</p>
-<p><span class="math display">\[f'(x) = 0\]</span></p>
+<p><span id="eqn-f8d916e3" class="equation-anchor-auto"><span class="math display">\[f'(x) = 0\]</span></span></p>
 <p><em>Remark:</em> While one could apply the chain rule separately to each term, giving</p>
-<p><span class="math display">\[
+<p><span id="eqn-8484086b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{4}{4x} - \frac{2}{2x} &amp;= \frac{1}{x} - \frac{1}{x} \\
 &amp;= 0,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>simplifying algebraically first is faster and prevents arithmetic errors.</p>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-exp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Derivative of exponential)</strong></span> For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>, the <a href="#/def-derivative">derivative</a> of the <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a> is:</p>
-<p><span class="math display">\[{\operatorname{exp}'\mathopen{}\left\{x\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-497ad7ce" class="equation-anchor-auto"><span class="math display">\[{\operatorname{exp}'\mathopen{}\left\{x\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-sin" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Derivative of sine)</strong></span> For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>, the <a href="#/def-derivative">derivative</a> of the <a href="./algebra-trigonometry.html#def-sine">sine</a> <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> is:</p>
-<p><span class="math display">\[\frac{\partial}{\partial x}\sin x = \cos x\]</span></p>
+<p><span id="eqn-a138af95" class="equation-anchor-auto"><span class="math display">\[\frac{\partial}{\partial x}\sin x = \cos x\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-cos" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Derivative of cosine)</strong></span> For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>, the <a href="#/def-derivative">derivative</a> of the <a href="./algebra-trigonometry.html#def-cosine-sine">cosine</a> <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> is:</p>
-<p><span class="math display">\[\frac{\partial}{\partial x}\cos x = -\sin x\]</span></p>
+<p><span id="eqn-6f8bd87b" class="equation-anchor-auto"><span class="math display">\[\frac{\partial}{\partial x}\cos x = -\sin x\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-product-rule" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Product rule)</strong></span> If <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are <a href="#/def-differentiable">differentiable functions</a> of <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_product_rule"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>, then</p>
-<p><span class="math display">\[(ab)' = ab' + ba'\]</span></p>
+<p><span id="eqn-cf8f772c" class="equation-anchor-auto"><span class="math display">\[(ab)' = ab' + ba'\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -873,44 +873,44 @@ f(x)
 </section><section class="slide level2"><div id="exr-miller-deriv-product-poly-cos" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Derivative of a product)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.2.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = (x^4 + 3x^2 + 8)\cos x\]</span></p>
+<p><span id="eqn-af85a92c" class="equation-anchor-auto"><span class="math display">\[f(x) = (x^4 + 3x^2 + 8)\cos x\]</span></span></p>
 </div>
 <div id="sol-miller-deriv-product-poly-cos" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>Apply the product rule (<a href="#/thm-product-rule" class="quarto-xref">Theorem&nbsp;8</a>) with:</p>
-<p><span class="math display">\[u(x) = x^4 + 3x^2 + 8, \qquad v(x) = \cos x\]</span></p>
+<p><span id="eqn-dbc29c4f" class="equation-anchor-auto"><span class="math display">\[u(x) = x^4 + 3x^2 + 8, \qquad v(x) = \cos x\]</span></span></p>
 <p>Their derivatives are:</p>
-<p><span class="math display">\[u'(x) = 4x^3 + 6x, \qquad v'(x) = -\sin x\]</span></p>
+<p><span id="eqn-a4401160" class="equation-anchor-auto"><span class="math display">\[u'(x) = 4x^3 + 6x, \qquad v'(x) = -\sin x\]</span></span></p>
 <p>By the product rule:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-294782e9" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 f'(x) &amp;= u'(x)v(x) + u(x)v'(x)
 \\
 &amp;= (4x^3 + 6x)\cos x - (x^4 + 3x^2 + 8)\sin x
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-second-product" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Second derivative of a product)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.15.</p>
 <p>Find the second derivative of</p>
-<p><span class="math display">\[f(x) = (x^4 + 3x^2 + 8)\cos x\]</span></p>
+<p><span id="eqn-af85a92c-2" class="equation-anchor-auto"><span class="math display">\[f(x) = (x^4 + 3x^2 + 8)\cos x\]</span></span></p>
 </div>
 <div id="sol-miller-deriv-second-product" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>From <a href="#/exr-miller-deriv-product-poly-cos" class="quarto-xref">Exercise&nbsp;4</a>, the first derivative is:</p>
-<p><span class="math display">\[f'(x) = (4x^3 + 6x)\cos x - (x^4 + 3x^2 + 8)\sin x\]</span></p>
+<p><span id="eqn-9dc691f5" class="equation-anchor-auto"><span class="math display">\[f'(x) = (4x^3 + 6x)\cos x - (x^4 + 3x^2 + 8)\sin x\]</span></span></p>
 <p>Differentiate each term via the product rule:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-778334f8" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \frac{d }{d x}\mathopen{}\left[(4x^3 + 6x)\cos x\right]\mathclose{} &amp;= (12x^2 + 6)\cos x - (4x^3 + 6x)\sin x
 \\
 \frac{d }{d x}\mathopen{}\left[-(x^4 + 3x^2 + 8)\sin x\right]\mathclose{} &amp;= -(4x^3 + 6x)\sin x - (x^4 + 3x^2 + 8)\cos x
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p>Combining and grouping like trigonometric terms:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-828aeab7" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 f''(x) &amp;= \mathopen{}\left[(12x^2 + 6) - (x^4 + 3x^2 + 8)\right]\mathclose{}\cos x - 2(4x^3 + 6x)\sin x
 \\
 &amp;= (-x^4 + 9x^2 - 2)\cos x - (8x^3 + 12x)\sin x
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-quotient-rule" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Quotient rule)</strong></span> If <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are <a href="#/def-differentiable">differentiable functions</a> of <span class="math inline">\(x\)</span> <span class="citation" data-cites="wikipedia_quotient_rule"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span> and <span class="math inline">\(b \neq 0\)</span>, then</p>
-<p><span class="math display">\[(a/b)' = a'/b - (a/b^2)b'\]</span></p>
+<p><span id="eqn-c31160c6" class="equation-anchor-auto"><span class="math display">\[(a/b)' = a'/b - (a/b^2)b'\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -931,21 +931,21 @@ f''(x) &amp;= \mathopen{}\left[(12x^2 + 6) - (x^4 + 3x^2 + 8)\right]\mathclose{}
 </section><section class="slide level2"><div id="exr-miller-deriv-quotient-or-factor" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Derivative of a rational function)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.12.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = \frac{x^2 - 1}{x - 1}\]</span></p>
+<p><span id="eqn-ac82189c" class="equation-anchor-auto"><span class="math display">\[f(x) = \frac{x^2 - 1}{x - 1}\]</span></span></p>
 <p>for <span class="math inline">\(x \ne 1\)</span>.</p>
 </div>
 <div id="sol-miller-deriv-quotient-or-factor" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span>Factor the numerator before differentiating:</p>
-<p><span class="math display">\[
+<p><span id="eqn-be71adcd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(x)
 &amp;= \frac{(x - 1)(x + 1)}{x - 1} \\
 &amp;= x + 1 \qquad (x \ne 1)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Differentiating directly gives <span class="math inline">\(f'(x) = 1\)</span>.</p>
 <p><em>Alternative (quotient rule):</em> Using <a href="#/thm-quotient-rule" class="quarto-xref">Theorem&nbsp;9</a> with <span class="math inline">\(u(x) = x^2 - 1\)</span> and <span class="math inline">\(v(x) = x - 1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-5196b262" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(x)
 &amp;= \frac{2x(x - 1) - (x^2 - 1)(1)}{(x - 1)^2} \\
@@ -953,39 +953,39 @@ f'(x)
 &amp;= \frac{(x - 1)^2}{(x - 1)^2} \\
 &amp;= 1
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Both methods yield <span class="math inline">\(1\)</span>, but factoring first eliminates tedious algebraic simplification.</p>
 </div>
 </section><section class="slide level2"><div id="thm-chain-rule" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Chain rule)</strong></span> If <span class="math inline">\(a\)</span> is a <a href="#/def-differentiable">differentiable function</a> of <span class="math inline">\(b\)</span> <span class="citation" data-cites="wikipedia_chain_rule"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>, and <span class="math inline">\(b\)</span> is a differentiable function of <span class="math inline">\(c\)</span>, then <span class="math inline">\(a\)</span> is a differentiable function of <span class="math inline">\(c\)</span>, and</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-5423c0d9" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \frac{d a}{d c} &amp;=
 \frac{d a}{d b} \frac{d b}{d c}
 \\
 &amp;= \frac{d b}{d c} \frac{d a}{d b}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>or in Lagrange’s notation (<a href="#/def-derivative" class="quarto-xref">Definition&nbsp;7</a>), if <span class="math inline">\(g\)</span> is <a href="#/def-differentiable">differentiable at</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(g(x)\)</span>, then for the <a href="https://morrison-lab.github.io/mcs/functions.html#def-composition">composition</a> <span class="math inline">\(f \circ g\)</span>, with <a href="https://morrison-lab.github.io/mcs/functions.html#def-inner-function">inner function</a> <span class="math inline">\(g\)</span> and <a href="https://morrison-lab.github.io/mcs/functions.html#def-outer-function">outer function</a> <span class="math inline">\(f\)</span>:</p>
-<p><span class="math display">\[(f(g(x)))' = g'(x) f'(g(x))\]</span></p>
+<p><span id="eqn-ed839a7a" class="equation-anchor-auto"><span class="math display">\[(f(g(x)))' = g'(x) f'(g(x))\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-gaussian-kernel" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Derivative of the standard Gaussian kernel)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.5.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-c2c454c2" class="equation-anchor-auto"><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></span></p>
 </div>
 <div id="sol-miller-deriv-gaussian-kernel" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span>Apply the chain rule (<a href="#/thm-chain-rule" class="quarto-xref">Theorem&nbsp;10</a>) with outer function <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{u\right\}\mathclose{}}\)</span> and inner function <span class="math inline">\(u(x) = -x^2/2\)</span>. Since <span class="math inline">\(\frac{d }{d u}{\operatorname{exp}\mathopen{}\left\{u\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{u\right\}\mathclose{}}\)</span> (<a href="#/thm-deriv-exp" class="quarto-xref">Theorem&nbsp;5</a>) and <span class="math inline">\(u'(x) = -x\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1a27cce5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(x)
 &amp;= u'(x){\operatorname{exp}\mathopen{}\left\{u(x)\right\}\mathclose{}} \\
 &amp;= -x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-gaussian-kernel" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (Derivative of the standard Gaussian kernel)</strong></span> For <span class="math inline">\(f(x) = {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\)</span> and every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[f'(x) = -x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-576a69c7" class="equation-anchor-auto"><span class="math display">\[f'(x) = -x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-deriv-gaussian-kernel" class="quarto-xref">Exercise&nbsp;7</a>, worked in <a href="#/sol-miller-deriv-gaussian-kernel" class="quarto-xref">Solution&nbsp;7</a>.</p>
@@ -993,27 +993,27 @@ f'(x)
 </section><section class="slide level2"><div id="exr-miller-deriv-second-gaussian-kernel" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Second derivative of the Gaussian kernel)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.6.</p>
 <p>Find the second derivative of</p>
-<p><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-c2c454c2-2" class="equation-anchor-auto"><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></span></p>
 </div>
 <div id="sol-miller-deriv-second-gaussian-kernel" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span>From <a href="#/thm-deriv-gaussian-kernel" class="quarto-xref">Theorem&nbsp;11</a>, the first derivative is <span class="math inline">\(f'(x) = -x{\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\)</span>. Apply the product rule (<a href="#/thm-product-rule" class="quarto-xref">Theorem&nbsp;8</a>) to <span class="math inline">\(u(x) = -x\)</span> and <span class="math inline">\(v(x) = {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\)</span>:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-0d487d53" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 u'(x) &amp;= -1
 \\
 v'(x) &amp;= -x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p>Therefore:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-76d545ac" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 f''(x) &amp;= u'(x)v(x) + u(x)v'(x)
 \\
 &amp;= (-1){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}} + (-x)\mathopen{}\left[-x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}
 \\
 &amp;= (x^2 - 1){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-deriv-second-gaussian-kernel" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (Second derivative of the standard Gaussian kernel)</strong></span> For <span class="math inline">\(f(x) = {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\)</span> and every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[f''(x) = (x^2 - 1){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-46c18bcb" class="equation-anchor-auto"><span class="math display">\[f''(x) = (x^2 - 1){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-deriv-second-gaussian-kernel" class="quarto-xref">Exercise&nbsp;8</a>, worked in <a href="#/sol-miller-deriv-second-gaussian-kernel" class="quarto-xref">Solution&nbsp;8</a>.</p>
@@ -1021,57 +1021,57 @@ f''(x) &amp;= u'(x)v(x) + u(x)v'(x)
 </section><section class="slide level2"><div id="exr-miller-deriv-product-chain-composite" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (Combining product and chain rules)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.7.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\cos(3x^4)\]</span></p>
+<p><span id="eqn-21197740" class="equation-anchor-auto"><span class="math display">\[f(x) = {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\cos(3x^4)\]</span></span></p>
 </div>
 <div id="sol-miller-deriv-product-chain-composite" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span>Apply the product rule (<a href="#/thm-product-rule" class="quarto-xref">Theorem&nbsp;8</a>) to <span class="math inline">\(u(x) = {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\)</span> and <span class="math inline">\(v(x) = \cos(3x^4)\)</span>:</p>
-<p><span class="math display">\[f'(x) = u'(x)v(x) + u(x)v'(x)\]</span></p>
+<p><span id="eqn-7483b385" class="equation-anchor-auto"><span class="math display">\[f'(x) = u'(x)v(x) + u(x)v'(x)\]</span></span></p>
 <p>Compute <span class="math inline">\(u'(x)\)</span> and <span class="math inline">\(v'(x)\)</span> via the chain rule (<a href="#/thm-chain-rule" class="quarto-xref">Theorem&nbsp;10</a>):</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-aa55de80" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 u'(x) &amp;= 8x^7 {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}
 \\
 v'(x) &amp;= -12x^3 \sin(3x^4)
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p>Substitute both derivatives into the product rule:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-9e813feb" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 f'(x) &amp;= 8x^7 {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\cos(3x^4) - 12x^3 {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\sin(3x^4)
 \\
 &amp;= 4x^3 {\operatorname{exp}\mathopen{}\left\{x^8\right\}\mathclose{}}\mathopen{}\left[2x^4 \cos(3x^4) - 3\sin(3x^4)\right]\mathclose{}
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-generalized-power-rule" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (Generalized power rule)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.13.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[
+<p><span id="eqn-38977617" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(x)
 &amp;= \sqrt[3]{(5x - 2)^2} \\
 &amp;= (5x - 2)^{2/3}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for <span class="math inline">\(x \ne 2/5\)</span>.</p>
 </div>
 <div id="sol-miller-deriv-generalized-power-rule" class="proof solution">
 <p><span class="proof-title"><em>Solution 10</em>. </span>Apply the generalized power rule <span class="math inline">\(\frac{d }{d x}[g(x)]^r = r[g(x)]^{r-1}g'(x)\)</span> with <span class="math inline">\(g(x) = 5x - 2\)</span> and <span class="math inline">\(r = 2/3\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-70d2a72e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(x)
 &amp;= \frac{2}{3}(5x - 2)^{2/3 - 1} \cdot 5 \\
 &amp;= \frac{10}{3}(5x - 2)^{-1/3} \\
 &amp;= \frac{10}{3(5x - 2)^{1/3}}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><em>Remark:</em> Omitting the inner derivative <span class="math inline">\(g'(x) = 5\)</span> is a frequent mistake when applying the generalized power rule.</p>
 </div>
 </section><section class="slide level2"><div id="cor-deriv-log-chain" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Chain rule for logarithms)</strong></span> If <span class="math inline">\(f\)</span> is <a href="#/def-differentiable">differentiable at</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(f(x) &gt; 0\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-8ea0d0c8" class="equation-anchor-auto"><span class="math display">\[
 \frac{d }{d x}{\operatorname{log}\mathopen{}\left\{f(x)\right\}\mathclose{}} = \frac{f'(x)}{f(x)}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#/thm-chain-rule" class="quarto-xref">Theorem&nbsp;10</a> and <a href="#/thm-deriv-log" class="quarto-xref">Theorem&nbsp;4</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-8b02337d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{d }{d x}{\operatorname{log}\mathopen{}\left\{f(x)\right\}\mathclose{}}
 &amp;= f'(x) \cdot{\operatorname{log}'\mathopen{}\left\{f(x)\right\}\mathclose{}}
@@ -1083,7 +1083,7 @@ f'(x)
 &amp;= \frac{f'(x)}{f(x)}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1106,43 +1106,43 @@ f'(x)
 </section><section class="slide level2"><div id="exr-miller-deriv-chain-log" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11 (Chain rule with logarithm)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.3.</p>
 <p>Find the derivative of</p>
-<p><span class="math display">\[f(x) = \log(1 - x^2)\]</span></p>
+<p><span id="eqn-a5e3f06c" class="equation-anchor-auto"><span class="math display">\[f(x) = \log(1 - x^2)\]</span></span></p>
 <p>for <span class="math inline">\(x \in (-1, 1)\)</span>.</p>
 </div>
 <div id="sol-miller-deriv-chain-log" class="proof solution">
 <p><span class="proof-title"><em>Solution 11</em>. </span>Apply the chain rule for logarithms (<a href="#/cor-deriv-log-chain" class="quarto-xref">Corollary&nbsp;1</a>): if <span class="math inline">\(g(x) = 1 - x^2\)</span>, then <span class="math inline">\(g'(x) = -2x\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-6b9f7512" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(x)
 &amp;= \frac{g'(x)}{g(x)} \\
 &amp;= -\frac{2x}{1 - x^2}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><em>Remark:</em> A common pitfall in chain rule problems is evaluating the outer derivative at <span class="math inline">\(x\)</span> rather than at the inner value <span class="math inline">\(g(x)\)</span>. The denominator is <span class="math inline">\(g(x) = 1 - x^2\)</span>, not <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-second-log-constant" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12 (Second derivative with an added constant)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, Question 1.1.9.</p>
 <p>Find the second derivative of</p>
-<p><span class="math display">\[f(x) = \log x + \sqrt{162}\]</span></p>
+<p><span id="eqn-5fdd8177" class="equation-anchor-auto"><span class="math display">\[f(x) = \log x + \sqrt{162}\]</span></span></p>
 <p>for <span class="math inline">\(x &gt; 0\)</span>.</p>
 </div>
 <div id="sol-miller-deriv-second-log-constant" class="proof solution">
 <p><span class="proof-title"><em>Solution 12</em>. </span>Because <span class="math inline">\(\sqrt{162}\)</span> is constant with respect to <span class="math inline">\(x\)</span>, its derivative is zero (<a href="#/thm-deriv-const" class="quarto-xref">Theorem&nbsp;1</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-1f631d4b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(x)
 &amp;= \frac{1}{x} \\
 &amp;= x^{-1}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Differentiating again via the power rule (<a href="#/thm-deriv-polynomial" class="quarto-xref">Theorem&nbsp;3</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-28adf8ec" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f''(x)
 &amp;= -x^{-2} \\
 &amp;= -\frac{1}{x^2}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section id="sec-function-profile" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Studying a new function</h2>
@@ -1165,15 +1165,15 @@ f''(x)
 </div>
 </section><section class="slide level2"><div id="exm-function-profile-logistic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (The profile of the logistic function)</strong></span> The <strong>logistic function</strong> (also called <span class="math inline">\(\operatorname{expit}\)</span> or the sigmoid) is</p>
-<p><span class="math display">\[
+<p><span id="eqn-e5316c9a" class="equation-anchor-auto"><span class="math display">\[
 f(x) = \frac{1}{1 + e^{-x}}.
-\]</span></p>
+\]</span></span></p>
 <p>The profile in <a href="#/def-function-profile" class="quarto-xref">Definition&nbsp;16</a> of <span class="math inline">\(f\)</span> is as follows. Write <span class="math inline">\(E = e^{-x}\)</span>, so that <span class="math inline">\(f = \frac{1}{1 + E}\)</span> and <span class="math inline">\(1 - f = \frac{E}{1 + E}\)</span>.</p>
 <ul>
 <li><p><strong>Logarithm:</strong> <span class="math inline">\({\operatorname{log}\mathopen{}\left\{f(x)\right\}\mathclose{}} = -{\operatorname{log}\mathopen{}\left\{1 + e^{-x}\right\}\mathclose{}}\)</span>, defined for every real <span class="math inline">\(x\)</span> because <span class="math inline">\(f(x) &gt; 0\)</span>.</p></li>
 <li>
 <p><strong>Derivative:</strong> by the chain rule,</p>
-<p><span class="math display">\[
+<p><span id="eqn-12e087dc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f'(x)
 &amp;= \frac{e^{-x}}{\mathopen{}\left(1 + e^{-x}\right)\mathclose{}^2}
@@ -1183,19 +1183,19 @@ f'(x)
 &amp;= f(x)\,\mathopen{}\left(1 - f(x)\right)\mathclose{}.
 &amp;&amp; \text{(identify } f \text{ and } 1 - f \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Differentiating again with the product rule gives <span class="math inline">\(f''(x) = f'(1 - f) - f f' = f(x)\mathopen{}\left(1 - f(x)\right)\mathclose{}\mathopen{}\left(1 - 2f(x)\right)\mathclose{}\)</span>.</p>
 </li>
 <li><p><strong>Logarithmic derivative:</strong> <span class="math inline">\(\frac{f'(x)}{f(x)} = 1 - f(x)\)</span>, so the relative rate of change of <span class="math inline">\(f\)</span> is the complement of <span class="math inline">\(f\)</span> itself.</p></li>
 <li>
 <p><strong>Inverse:</strong> for <span class="math inline">\(y \in (0, 1)\)</span>, solving <span class="math inline">\(y = \frac{1}{1 + e^{-x}}\)</span> for <span class="math inline">\(x\)</span> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-9f43c16f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{1}{y} &amp;= 1 + e^{-x} \\
 e^{-x} &amp;= \frac{1 - y}{y} \\
 x &amp;= {\operatorname{log}\mathopen{}\left\{\frac{y}{1 - y}\right\}\mathclose{}}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(f^{-1}(y) = {\operatorname{logit}\mathopen{}\left\{y\right\}\mathclose{}}\)</span>, the log-odds. The inverse exists because <span class="math inline">\(f' = f(1 - f) &gt; 0\)</span>, so <span class="math inline">\(f\)</span> is strictly increasing and therefore one-to-one.</p>
 </li>
 <li><p><strong>Complement:</strong> <span class="math inline">\(1 - f(x) = \frac{e^{-x}}{1 + e^{-x}} = \frac{1}{e^{x} + 1} = f(-x)\)</span>.</p></li>
@@ -1264,12 +1264,12 @@ Figure&nbsp;2: The logistic function, its derivative and its logarithm
 <span class="header-section-number">4</span> Tangent lines</h2>
 </section><section class="slide level2"><div id="def-tangent-line" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Tangent line)</strong></span> Let <span class="math inline">\(f\)</span> be differentiable at <span class="math inline">\(c\)</span> (<a href="#/def-differentiable" class="quarto-xref">Definition&nbsp;6</a>). The <strong>tangent line</strong> to the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> is the graph of the <a href="./algebra-polynomials.html#def-affine-function">affine function</a></p>
-<p><span class="math display">\[x \mapsto f(c) + f'(c)\,(x - c),\]</span></p>
+<p><span id="eqn-55ae8b57" class="equation-anchor-auto"><span class="math display">\[x \mapsto f(c) + f'(c)\,(x - c),\]</span></span></p>
 <p>the line through the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((c, f(c))\)</span> with <a href="./algebra-polynomials.html#def-slope">slope</a> <span class="math inline">\(f'(c)\)</span>. The slope <span class="math inline">\(f'(c)\)</span> is also called the <strong>tangent slope</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-tangent-line" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (The tangent line to <span class="math inline">\(x^2\)</span> at <span class="math inline">\(1\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span> at <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(f(1) = 1\)</span> and <span class="math inline">\(f'(1) = 2\)</span> (<a href="#/exm-derivative" class="quarto-xref">Example&nbsp;5</a>), so the tangent line is the graph of</p>
-<p><span class="math display">\[
+<p><span id="eqn-1fb20c2a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 x
 &amp;\mapsto 1 + 2\,(x - 1)
@@ -1278,7 +1278,7 @@ x
 &amp;= 2x - 1
 &amp;&amp; \text{(distribute, and } 1 - 2 = -1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>At <span class="math inline">\(x = 1.1\)</span> the tangent line has height <span class="math inline">\(2(1.1) - 1 = 1.2\)</span>, close to the curve’s height <span class="math inline">\(f(1.1) = 1.21\)</span>; the gap, <span class="math inline">\(1.21 - 1.2 = 0.01\)</span>, is <span class="math inline">\((1.1 - 1)^2\)</span>.</p>
 </div>
 </section><section id="sec-linear-approximation" class="slide level2" data-number="5"><h2>
@@ -1287,7 +1287,7 @@ x
 <p><span id="eq-linear-approx"><span class="math display">\[f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{1}\]</span></span></p>
 </section><section class="slide level2"><div id="def-linear-approximation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Linear approximation (first-order Taylor approximation, first-order Taylor expansion))</strong></span> For a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f\)</span> that is <a href="#/def-differentiable">differentiable at</a> <span class="math inline">\(w\)</span>, the <strong>linear approximation</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(w\)</span> <span class="citation" data-cites="wikipedia_linear_approximation"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span> (also called the <strong>first-order Taylor approximation</strong> or the <strong>first-order Taylor expansion</strong>) is the function of the step <span class="math inline">\(\varepsilon\)</span></p>
-<p><span class="math display">\[\hat{f}_w(\varepsilon) = f(w) + \varepsilon\,\frac{d }{d w}f(w)\]</span></p>
+<p><span id="eqn-376b0100" class="equation-anchor-auto"><span class="math display">\[\hat{f}_w(\varepsilon) = f(w) + \varepsilon\,\frac{d }{d w}f(w)\]</span></span></p>
 <p>so <a href="#/eq-linear-approx" class="quarto-xref">Equation&nbsp;1</a> says <span class="math inline">\(f(w + \varepsilon) \approx \hat{f}_w(\varepsilon)\)</span> for small <span class="math inline">\(\varepsilon\)</span>. <a href="#/fig-linear-approx" class="quarto-xref">Figure&nbsp;3</a> illustrates this approximation interactively for a <a href="./algebra-polynomials.html#def-quadratic-polynomial">quadratic function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-linear-approx-affine" class="proof remark">
@@ -1406,7 +1406,7 @@ Figure&nbsp;3: The linear approximation <a href="#/eq-linear-approx" class="quar
 </div>
 </section><section class="slide level2"><div id="sol-miller-deriv-tangent-line-approx" class="proof solution">
 <p><span class="proof-title"><em>Solution 13</em>. </span>Differentiate each <a href="./algebra-sums.html#def-term">term</a>:</p>
-<p><span class="math display">\[f'(x) = 4 - \sqrt{2}\sin x\]</span></p>
+<p><span id="eqn-ed550d44" class="equation-anchor-auto"><span class="math display">\[f'(x) = 4 - \sqrt{2}\sin x\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-tangent-line-approx-tangent" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 14 (Tangent line at a point)</strong></span> In the setting of <a href="#/exr-miller-deriv-tangent-line-approx" class="quarto-xref">Exercise&nbsp;13</a>, find the equation of the <a href="#/def-tangent-line">tangent line</a> to the curve <span class="math inline">\(y = f(x)\)</span> at <span class="math inline">\(x = \pi/4\)</span>.</p>
@@ -1415,7 +1415,7 @@ Figure&nbsp;3: The linear approximation <a href="#/eq-linear-approx" class="quar
 <p><span class="proof-title"><em>Solution 14</em>. </span></p>
 <!-- restated-ok: the tangent line to one function at one point is a computed answer, not a reusable result -->
 <p>Evaluate <span class="math inline">\(f\)</span> and <span class="math inline">\(f'\)</span> at <span class="math inline">\(x_0 = \pi/4\)</span>:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-72557dac" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 f(\pi/4) &amp;= 4\mathopen{}\left(\frac{\pi}{4}\right)\mathclose{} + \sqrt{2}{\cos\mathopen{}\left(\frac{\pi}{4}\right)\mathclose{}} \\
 &amp;= \pi + \sqrt{2}\mathopen{}\left(\frac{\sqrt{2}}{2}\right)\mathclose{} \\
 &amp;= \pi + 1
@@ -1424,40 +1424,89 @@ f'(\pi/4) &amp;= 4 - \sqrt{2}{\sin\mathopen{}\left(\frac{\pi}{4}\right)\mathclos
 &amp;= 4 - \sqrt{2}\mathopen{}\left(\frac{\sqrt{2}}{2}\right)\mathclose{} \\
 &amp;= 4 - 1 \\
 &amp;= 3
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p>Using the point-slope formula, the tangent line at <span class="math inline">\((\pi/4, \pi + 1)\)</span> is:</p>
-<p><span class="math display">\[y - (\pi + 1) = 3\mathopen{}\left(x - \frac{\pi}{4}\right)\mathclose{} \implies y = \pi + 1 + 3\mathopen{}\left(x - \frac{\pi}{4}\right)\mathclose{}\]</span></p>
+<p><span id="eqn-fa996d74" class="equation-anchor-auto"><span class="math display">\[y - (\pi + 1) = 3\mathopen{}\left(x - \frac{\pi}{4}\right)\mathclose{} \implies y = \pi + 1 + 3\mathopen{}\left(x - \frac{\pi}{4}\right)\mathclose{}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-tangent-line-approx-approx" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 15 (Approximate with the tangent line)</strong></span> Use the <a href="#/def-tangent-line">tangent line</a> from <a href="#/exr-miller-deriv-tangent-line-approx-tangent" class="quarto-xref">Exercise&nbsp;14</a> to approximate <span class="math inline">\(f(\pi/4 + 0.01)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-miller-deriv-tangent-line-approx-approx" class="proof solution">
 <p><span class="proof-title"><em>Solution 15</em>. </span>At <span class="math inline">\(x = \pi/4 + 0.01\)</span>, the <a href="#/def-linear-approximation">linear approximation</a> (<a href="#/eq-linear-approx" class="quarto-xref">Equation&nbsp;1</a>) gives:</p>
-<p><span class="math display">\[f(\pi/4 + 0.01) \approx (\pi + 1) + 3(0.01) = \pi + 1.03 \approx 4.171593\]</span></p>
+<p><span id="eqn-3cdeab4d" class="equation-anchor-auto"><span class="math display">\[f(\pi/4 + 0.01) \approx (\pi + 1) + 3(0.01) = \pi + 1.03 \approx 4.171593\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-deriv-tangent-line-approx-compare" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16 (Check the approximation)</strong></span> Compare the approximation in <a href="#/exr-miller-deriv-tangent-line-approx-approx" class="quarto-xref">Exercise&nbsp;15</a> with the exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> of <span class="math inline">\(f(\pi/4 + 0.01)\)</span>.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="sol-miller-deriv-tangent-line-approx-compare" class="proof solution">
 <p><span class="proof-title"><em>Solution 16</em>. </span>The exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> is:</p>
-<p><span class="math display">\[f(\pi/4 + 0.01) = 4\mathopen{}\left(\frac{\pi}{4} + 0.01\right)\mathclose{} + \sqrt{2}{\cos\mathopen{}\left(\frac{\pi}{4} + 0.01\right)\mathclose{}} \approx 4.171543\]</span></p>
+<p><span id="eqn-f82621e6" class="equation-anchor-auto"><span class="math display">\[f(\pi/4 + 0.01) = 4\mathopen{}\left(\frac{\pi}{4} + 0.01\right)\mathclose{} + \sqrt{2}{\cos\mathopen{}\left(\frac{\pi}{4} + 0.01\right)\mathclose{}} \approx 4.171543\]</span></span></p>
 <p>The approximation error is <span class="math inline">\(|4.171593 - 4.171543| \approx 0.00005\)</span>, on the order of <span class="math inline">\((0.01)^2 = 10^{-4}\)</span>.</p>
 </div>
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1466,12 +1515,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1488,35 +1544,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [

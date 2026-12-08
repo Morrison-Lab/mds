@@ -222,6 +222,36 @@ cookieconsent.run({
 <script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
 <script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -242,16 +272,6 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -261,6 +281,46 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -281,66 +341,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1347,7 +1347,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-07 13:03:07 (PST)</p>
+      <p class="date">Last modified: 2026-12-07 23:18:16 (PST)</p>
     </div>
   </div>
   
@@ -1373,9 +1373,9 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="def-gradient-descent" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Gradient descent)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first partial derivatives, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, and let <span class="math inline">\(s^{(0)}, s^{(1)}, \ldots\)</span> be positive <strong>step lengths</strong>. <strong>Gradient descent</strong> <span class="citation" data-cites="wikipedia_gradient_descent"><a href="#ref-wikipedia_gradient_descent" role="doc-biblioref">[1]</a></span> computes, for <span class="math inline">\(t = 0, 1, 2, \ldots\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-211f21eb" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t+1)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} - s^{(t)}\,\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}).
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1394,12 +1394,12 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="exm-gradient-descent" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Fixed steps on a parabola)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span>, <span class="math inline">\(f'(x) = 2x\)</span>, so gradient descent with fixed step length <span class="math inline">\(s\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-7a9bf50d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 x^{(t+1)} &amp;= x^{(t)} - 2 s\,x^{(t)} \\
 &amp;= (1 - 2s)\,x^{(t)},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and <span class="math inline">\(x^{(t)} = (1 - 2s)^t x^{(0)}\)</span>.</p>
 <ul>
 <li>With <span class="math inline">\(s = 0.25\)</span>, <span class="math inline">\(x^{(t)} = 0.5^t x^{(0)}\)</span>, which tends to the minimizer <span class="math inline">\(0\)</span>.</li>
@@ -1442,9 +1442,9 @@ x^{(t+1)} &amp;= x^{(t)} - 2 s\,x^{(t)} \\
 <div class="callout-body-container callout-body">
 <div id="def-gradient-ascent" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Gradient ascent)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, and let <span class="math inline">\(s^{(0)}, s^{(1)}, \ldots\)</span> be positive <a href="#def-gradient-descent">step lengths</a>. <strong>Gradient ascent</strong> <span class="citation" data-cites="wikipedia_gradient_descent"><a href="#ref-wikipedia_gradient_descent" role="doc-biblioref">[1]</a></span> repeats, for <span class="math inline">\(t = 0, 1, 2, \ldots\)</span>, the update</p>
-<p><span class="math display">\[
+<p><span id="eqn-aa3e3a73" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t+1)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} + s^{(t)}\,\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}).
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1517,7 +1517,7 @@ x^{(t+1)} &amp;= x^{(t)} - 2 s\,x^{(t)} \\
 <div class="callout-body-container callout-body">
 <div id="exm-line-search" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Exact line search on a parabola)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span> and <span class="math inline">\(x^{(t)} = 2\)</span>, the derivative is <span class="math inline">\(f'(2) = 4\)</span>, so the line is <span class="math inline">\(\mathopen{}\left\{2 - 4s : s &gt; 0\right\}\mathclose{}\)</span> and the values along it are</p>
-<p><span class="math display">\[
+<p><span id="eqn-636378f0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \phi(s)
 &amp;= f(2 - 4s)
@@ -1525,14 +1525,14 @@ x^{(t+1)} &amp;= x^{(t)} - 2 s\,x^{(t)} \\
 \\&amp;= (2 - 4s)^2
 &amp;&amp; (f(x) = x^2)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="math inline">\(\phi(s) \ge 0\)</span> for every <span class="math inline">\(s\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-7b051903" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \phi(0.5) &amp;= (2 - 2)^2 \\
 &amp;= 0,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so exact line search chooses <span class="math inline">\(s^{(t)} = 0.5\)</span>, which lands on the minimizer <span class="math inline">\(x^{(t+1)} = 0\)</span> in one step.</p>
 </div>
 </div>
@@ -1570,22 +1570,22 @@ x^{(t+1)} &amp;= x^{(t)} - 2 s\,x^{(t)} \\
 <div class="callout-body-container callout-body">
 <div id="exm-descent-directions" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Descent directions for <span class="math inline">\(x_1^2 + x_2^2\)</span> at <span class="math inline">\({(1, 0)}^{\top}\)</span>)</strong></span> Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 0)}^{\top}\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-4dc5a519" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &amp;= {(2 x_1,\ 2 x_2)}^{\top} \\
 &amp;= {(2, 0)}^{\top}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <ul>
 <li>
 <p><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = {(-1, 1)}^{\top}\)</span> is a descent direction:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4df65766" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} &amp;= -2 + 0 \\
 &amp;= -2 \\
 &amp;&lt; 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li><p><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = {(0, 1)}^{\top}\)</span> is not: <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} = {(-2, 0)}^{\top}\)</span> is: <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot (-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}) = -4 &lt; 0\)</span>.</p></li>
@@ -1626,7 +1626,7 @@ x^{(t+1)} &amp;= x^{(t)} - 2 s\,x^{(t)} \\
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(h(s) \stackrel{\text{def}}{=}f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}})\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-inner-function">inner function</a> <span class="math inline">\(s \mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> has <a href="./vector-calculus-derivative-rules.html#def-vector-valued-derivative">derivative</a> <span class="math inline">\(-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top}\)</span>, so by the <a href="./vector-calculus-derivative-rules.html#thm-chain-vec">vector chain rule</a></p>
-<p><span class="math display">\[
+<p><span id="eqn-8f48f74a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 h'(s)
 &amp;= -{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top}\,\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}),
@@ -1645,7 +1645,7 @@ h'(0)
 &amp;&lt; 0.
 &amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Since <span class="math inline">\(h'(0) = \lim_{s \to 0} (h(s) - h(0)) / s\)</span> is negative, taking <span class="math inline">\(\varepsilon= \mathopen{}\left|h'(0)\right|\mathclose{}\)</span> in the definition of the limit gives an <span class="math inline">\(\bar{s} &gt; 0\)</span> such that <span class="math inline">\((h(s) - h(0)) / s &lt; h'(0) + \mathopen{}\left|h'(0)\right|\mathclose{} = 0\)</span> for <span class="math inline">\(0 &lt; s &lt; \bar{s}\)</span>. Multiplying by <span class="math inline">\(s &gt; 0\)</span>, <span class="math inline">\(h(s) &lt; h(0)\)</span>, that is, <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}) &lt; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 </div>
 </div>
@@ -1755,7 +1755,7 @@ Figure&nbsp;1: The <a href="./algebra-sums.html#def-ratio">ratio</a> <span class
 <div class="callout-body-container callout-body">
 <div id="exm-gd-zigzag" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Gradient descent zigzags)</strong></span> Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + b\,x_2^2)\)</span> with <span class="math inline">\(b &gt; 0\)</span>, so <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {(x_1,\ b x_2)}^{\top}\)</span> and one gradient step of length <span class="math inline">\(s\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> gives <span class="math inline">\({((1 - s) x_1,\ (1 - b s) x_2)}^{\top}\)</span>. For exact line search (<a href="#def-exact-line-search" class="quarto-xref">Definition&nbsp;4</a>), let <span class="math inline">\(\phi(s) \stackrel{\text{def}}{=}f\)</span> at that point:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c0a16f59" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \phi(s)
 &amp;= \tfrac{1}{2} \mathopen{}\left((1 - s)^2 x_1^2 + b (1 - b s)^2 x_2^2\right)\mathclose{},
@@ -1771,9 +1771,9 @@ Figure&nbsp;1: The <a href="./algebra-sums.html#def-ratio">ratio</a> <span class
 &amp;= s\,(x_1^2 + b^3 x_2^2) - (x_1^2 + b^2 x_2^2).
 &amp;&amp; \text{(collect the terms in } s \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, <span class="math inline">\(x_1^2 + b^3 x_2^2 &gt; 0\)</span>, so <span class="math inline">\(\phi'\)</span> is increasing in <span class="math inline">\(s\)</span> with a single zero, and <span class="math inline">\(\phi\)</span> is minimized at <span class="math inline">\(s^* = \dfrac{x_1^2 + b^2 x_2^2}{x_1^2 + b^3 x_2^2}\)</span>. From <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)} = {(b, 1)}^{\top}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-a5823767" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 s^{(0)}
 &amp;= \frac{b^2 + b^2}{b^2 + b^3}
@@ -1782,9 +1782,9 @@ s^{(0)}
 &amp;= \frac{2}{1 + b},
 &amp;&amp; \text{(cancel } b^2 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and, with <span class="math inline">\(r \stackrel{\text{def}}{=}\tfrac{b - 1}{b + 1}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-761338fd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 1 - s^{(0)}
 &amp;= \frac{1 + b - 2}{1 + b} \\
@@ -1801,9 +1801,9 @@ s^{(0)}
 &amp;= r\,{(b, -1)}^{\top}.
 &amp;&amp; \text{(the gradient step from } {(b, 1)}^{\top} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For <span class="math inline">\(b \ne 1\)</span> the same holds at every step, by <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> (when <span class="math inline">\(b = 1\)</span>, <span class="math inline">\(r = 0\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(1)}\)</span> is already the minimizer): if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} = {(c\,b,\ \pm c)}^{\top}\)</span> for a number <span class="math inline">\(c \ne 0\)</span>, then <span class="math inline">\(s^*\)</span>, which depends only on <span class="math inline">\(x_1^2 = c^2 b^2\)</span> and <span class="math inline">\(x_2^2 = c^2\)</span>, is again <span class="math inline">\(\tfrac{2}{1 + b}\)</span> (the factor <span class="math inline">\(c^2\)</span> cancels), and the step multiplies the first entry by <span class="math inline">\(r\)</span> and the second by <span class="math inline">\(-r\)</span>. So</p>
-<p><span class="math display">\[
+<p><span id="eqn-9b696f6d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}
 &amp;= {\mathopen{}\left(b\,r^t,\ (-r)^t\right)\mathclose{}}^{\top}, \\
@@ -1811,7 +1811,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 &amp;= \tfrac{1}{2} (b^2 + b)\,r^{2t} \\
 &amp;= r^{2t} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For <span class="math inline">\(b \ne 1\)</span>, exactly one entry changes sign at every step: the second when <span class="math inline">\(b &gt; 1\)</span> (then <span class="math inline">\(r &gt; 0\)</span>), and the first when <span class="math inline">\(b &lt; 1\)</span> (then <span class="math inline">\(r &lt; 0\)</span>). So the iterates zigzag toward the minimizer <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>.</p>
 <ul>
 <li>With <span class="math inline">\(b = 3\)</span>, <span class="math inline">\(r = \tfrac{1}{2}\)</span>: <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(1)} = {(1.5, -0.5)}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(2)} = {(0.75, 0.25)}^{\top}\)</span>, and <span class="math inline">\(f\)</span> falls from <span class="math inline">\(6\)</span> to <span class="math inline">\(1.5\)</span> to <span class="math inline">\(0.375\)</span>, a quarter at each step.</li>
@@ -2074,9 +2074,9 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <div class="callout-body-container callout-body">
 <div id="def-gradient-flow" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Gradient flow)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>. A <strong>gradient flow</strong> of <span class="math inline">\(f\)</span> is a <a href="./calculus-derivatives.html#def-differentiable">differentiable</a> curve <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: [0, \infty) \to \mathbb{R}^p\)</span> that satisfies</p>
-<p><span class="math display">\[
+<p><span id="eqn-c5e80248" class="equation-anchor-auto"><span class="math display">\[
 \frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)).
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2095,13 +2095,13 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <div class="callout-body-container callout-body">
 <div id="exm-gradient-flow" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Gradient descent follows the gradient flow)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span> on <span class="math inline">\(\mathbb{R}\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>. The gradient flow (<a href="#def-gradient-flow" class="quarto-xref">Definition&nbsp;6</a>) from <span class="math inline">\(x(0) = x_0\)</span> solves <span class="math inline">\(\frac{d x(t)}{d t} = -x(t)\)</span>, whose solution is</p>
-<p><span class="math display">\[
+<p><span id="eqn-deb2cf87" class="equation-anchor-auto"><span class="math display">\[
 x(t) = x_0\,{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 <p><a href="#def-gradient-descent">Gradient descent</a> with a fixed <a href="#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span> multiplies <span class="math inline">\(x\)</span> by <span class="math inline">\(1 - s\)</span> at each step, so after <span class="math inline">\(k\)</span> steps it has reached time <span class="math inline">\(t = ks\)</span> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-91d2220b" class="equation-anchor-auto"><span class="math display">\[
 {{x}^{(k)}} = x_0\,(1 - s)^k.
-\]</span></p>
+\]</span></span></p>
 <p>Start at <span class="math inline">\(x_0 = 1\)</span> and run to time <span class="math inline">\(t = 1\)</span>:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
@@ -2178,9 +2178,9 @@ x(t) = x_0\,{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}.
 <div class="callout-body-container callout-body">
 <div id="def-relative-change-stopping-criterion" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Relative change stopping criterion)</strong></span> Let <span class="math inline">\(f\)</span> and <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}, \ldots\)</span> be as in <a href="#def-gradient-descent">gradient descent</a>, and let <span class="math inline">\(\epsilon &gt; 0\)</span>. The <strong>relative change stopping criterion</strong> with tolerance <span class="math inline">\(\epsilon\)</span> stops the iteration at the first <span class="math inline">\(t\)</span> for which <span class="math inline">\(f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}) \ne 0\)</span> and</p>
-<p><span class="math display">\[
+<p><span id="eqn-810dc757" class="equation-anchor-auto"><span class="math display">\[
 \frac{\mathopen{}\left|f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}) - f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}})\right|\mathclose{}}{\mathopen{}\left|f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}})\right|\mathclose{}} &lt; \epsilon.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2262,10 +2262,10 @@ x(t) = x_0\,{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}.
 <div class="callout-body-container callout-body">
 <div id="def-rosenbrock-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Rosenbrock function)</strong></span> The <strong>Rosenbrock function</strong> on <span class="math inline">\(\mathbb{R}^2\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-9246ee87" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}100\mathopen{}\left(x_2 - x_1^2\right)\mathclose{}^2 + \mathopen{}\left(1 - x_1\right)\mathclose{}^2,
 \qquad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}.
-\]</span></p>
+\]</span></span></p>
 <p>It is a standard test problem for optimizers <span class="citation" data-cites="wikipedia_rosenbrock_function"><a href="#ref-wikipedia_rosenbrock_function" role="doc-biblioref">[3]</a></span>.</p>
 </div>
 </div>
@@ -2837,9 +2837,9 @@ Figure&nbsp;6: <a href="#def-gradient-descent">Gradient descent</a> with <a href
 <div class="callout-body-container callout-body">
 <div id="prp-double-well-divergence" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (Divergence of gradient descent on the double-well function)</strong></span> Let <span class="math inline">\(f(x) = x^4 - 2x^2\)</span>, and run <a href="#def-gradient-descent">gradient descent</a> with a fixed <a href="#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span>. If <span class="math inline">\({{x}^{(0)}}\)</span> satisfies</p>
-<p><span class="math display">\[
+<p><span id="eqn-7689f79b" class="equation-anchor-auto"><span class="math display">\[
 {{x}^{(0)}}^2 &gt; 1 + \frac{1}{2s},
-\]</span></p>
+\]</span></span></p>
 <p>then <span class="math inline">\(\mathopen{}\left|{{x}^{(t)}}\right|\mathclose{} \to \infty\)</span> as <span class="math inline">\(t \to \infty\)</span>.</p>
 </div>
 </div>
@@ -2859,7 +2859,7 @@ Figure&nbsp;6: <a href="#def-gradient-descent">Gradient descent</a> with <a href
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="./calculus-derivatives.html#def-derivative">derivative</a> is <span class="math inline">\(\frac{\partial}{\partial x} f(x) = 4x^3 - 4x\)</span>, so one step of <a href="#def-gradient-descent">gradient descent</a> gives</p>
-<p><span class="math display">\[
+<p><span id="eqn-29bdfc0f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{x}^{(t+1)}}
 &amp;= {{x}^{(t)}} - s\,\mathopen{}\left(4 {{x}^{(t)}}^3 - 4 {{x}^{(t)}}\right)\mathclose{}
@@ -2868,7 +2868,7 @@ Figure&nbsp;6: <a href="#def-gradient-descent">Gradient descent</a> with <a href
 &amp;= -{{x}^{(t)}}\,\mathopen{}\left(4s{{x}^{(t)}}^2 - 4s- 1\right)\mathclose{}.
 &amp;&amp; \text{(factor out } -{{x}^{(t)}} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Write <span class="math inline">\(m(x) \stackrel{\text{def}}{=}4sx^2 - 4s- 1\)</span>. Then <span class="math inline">\(\mathopen{}\left|{{x}^{(t+1)}}\right|\mathclose{} = \mathopen{}\left|{{x}^{(t)}}\right|\mathclose{}\, m({{x}^{(t)}})\)</span> whenever <span class="math inline">\(m({{x}^{(t)}}) \ge 0\)</span>. Now <span class="math inline">\(m(x) &gt; 1\)</span> exactly when <span class="math inline">\(x^2 &gt; 1 + 1 / (2s)\)</span>, and <span class="math inline">\(m(x)\)</span> increases with <span class="math inline">\(x^2\)</span>. So if <span class="math inline">\({{x}^{(t)}}\)</span> satisfies the condition, then <span class="math inline">\(\mathopen{}\left|{{x}^{(t+1)}}\right|\mathclose{} &gt; \mathopen{}\left|{{x}^{(t)}}\right|\mathclose{}\)</span>, and <span class="math inline">\({{x}^{(t+1)}}\)</span> satisfies it too. By <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(t\)</span>, every <a href="./optimization-newton.html#def-iterate">iterate</a> satisfies it. Since <span class="math inline">\(\mathopen{}\left|{{x}^{(t)}}\right|\mathclose{}\)</span> increases at every step, <span class="math inline">\({{x}^{(t)}}^2 \ge {{x}^{(0)}}^2\)</span>, and so <span class="math inline">\(m({{x}^{(t)}}) \ge m({{x}^{(0)}}) &gt; 1\)</span>. Hence <span class="math inline">\(\mathopen{}\left|{{x}^{(t)}}\right|\mathclose{} \ge m({{x}^{(0)}})^t \mathopen{}\left|{{x}^{(0)}}\right|\mathclose{}\)</span>, which tends to <span class="math inline">\(\infty\)</span>.</p>
 </div>
 </div>
@@ -2888,9 +2888,9 @@ Figure&nbsp;6: <a href="#def-gradient-descent">Gradient descent</a> with <a href
 <div class="callout-body-container callout-body">
 <div id="cor-double-well-basin-bound" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Basins of the double-well function are bounded)</strong></span> Let <span class="math inline">\(f(x) = x^4 - 2x^2\)</span>, and run <a href="#def-gradient-descent">gradient descent</a> with a fixed <a href="#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span>. Every start <span class="math inline">\({{x}^{(0)}}\)</span> in the <a href="#def-basin-of-attraction">basin of attraction</a> of a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a> of <span class="math inline">\(f\)</span> satisfies</p>
-<p><span class="math display">\[
+<p><span id="eqn-b6503853" class="equation-anchor-auto"><span class="math display">\[
 {{x}^{(0)}}^2 \le 1 + \frac{1}{2s}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3036,9 +3036,9 @@ Figure&nbsp;7: For each <a href="#def-gradient-descent">step length</a>, the ver
 <div class="callout-body-container callout-body">
 <div id="def-plateau" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Plateau)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> with a <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> at every point of a region, and let <span class="math inline">\(\epsilon &gt; 0\)</span> be a tolerance. The region is a <strong>plateau</strong> of <span class="math inline">\(f\)</span> if the <a href="./linear-algebra-vectors.html#def-euclidean-norm">Euclidean norm</a> of the gradient satisfies</p>
-<p><span class="math display">\[
+<p><span id="eqn-01a3b014" class="equation-anchor-auto"><span class="math display">\[
 0 &lt; \mathopen{}\left\lVert\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{} &lt; \epsilon
-\]</span></p>
+\]</span></span></p>
 <p>at every point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of the region. The function is then nearly flat on the region, and the region contains no <a href="./optimization-optimality.html#def-stationary-point">stationary point</a>.</p>
 </div>
 </div>
@@ -3163,9 +3163,9 @@ Figure&nbsp;8: The size of the <a href="./vector-calculus-gradients.html#def-vec
 <div class="callout-body-container callout-body">
 <div id="def-armijo-condition" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Armijo condition)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first partial derivatives, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. A step length <span class="math inline">\(s &gt; 0\)</span> satisfies the <strong>Armijo condition</strong> <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#ref-wikipedia_backtracking_line_search" role="doc-biblioref">[5]</a></span> with constant <span class="math inline">\(c \in (0, 1)\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> if</p>
-<p><span class="math display">\[
+<p><span id="eqn-ebf03236" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - c\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3184,7 +3184,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <div class="callout-body-container callout-body">
 <div id="exm-armijo-condition" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (The Armijo condition on a parabola)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> and <span class="math inline">\(x = 2\)</span>, so <span class="math inline">\(g = f'(2) = 4\)</span> and <span class="math inline">\(\mathopen{}\left\lVert g\right\rVert\mathclose{}^2 = 16\)</span>. With <span class="math inline">\(c = 1/4\)</span>, the condition on a step length <span class="math inline">\(s &gt; 0\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-d926d008" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (2 - 4s)^2 &amp;\le 4 - 4s
 &amp;&amp; \text{(} f(2 - 4s) \le f(2) - c\, s\, \mathopen{}\left\lVert g\right\rVert\mathclose{}^2 \text{)}
@@ -3198,7 +3198,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 s &amp;\le 3/4.
 &amp;&amp; \text{(divide by } 16 s &gt; 0 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(s = 1/2\)</span> satisfies the condition: <span class="math inline">\(f(0) = 0 \le 4 - 2 = 2\)</span>. And <span class="math inline">\(s = 1\)</span> does not: <span class="math inline">\(f(-2) = 4 &gt; 4 - 4 = 0\)</span>.</p>
 </div>
 </div>
@@ -3254,11 +3254,11 @@ s &amp;\le 3/4.
 <div class="callout-body-container callout-body">
 <div id="thm-gd-quadratic-error" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (A bound on the error of gradient descent on a quadratic)</strong></span> Let <span class="math inline">\(\mathbf{S}\)</span> be a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a> with <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose unique <a href="./algebra-basics.html#def-global-minimizer">minimizer</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> (<a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>). <a href="#def-gradient-descent">Gradient descent</a> with a fixed <a href="#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> from any <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\)</span> has <a href="./optimization-newton.html#def-iterate-error">errors</a> satisfying, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-42d1d3d5" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le \rho(s)^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{},
 \qquad
 \rho(s) \stackrel{\text{def}}{=}\max_{1 \le i \le p} \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3277,7 +3277,7 @@ s &amp;\le 3/4.
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)} \stackrel{\text{def}}{=}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> be the <a href="./optimization-newton.html#def-iterate-error">error</a> at step <span class="math inline">\(t\)</span>. The <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> of <span class="math inline">\(f\)</span> is <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{S}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> (as in the proof of <a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>), and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathbf{S}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-7e1f8c51" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t+1)}
 &amp;= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\,(\mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*
@@ -3289,9 +3289,9 @@ s &amp;\le 3/4.
 &amp;= (\mathbf{I}_p - s\,\mathbf{S})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)}.
 &amp;&amp; \text{(collect the terms in } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(t\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)} = (\mathbf{I}_p - s\,\mathbf{S})^t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\)</span>. By the <a href="./linear-algebra-decompositions.html#thm-spectral">spectral theorem</a>, write <span class="math inline">\(\mathbf{S} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}\)</span>. Then <span class="math inline">\(\mathbf{I}_p - s\,\mathbf{S} = \mathbf{Q}(\mathbf{I}_p - s\,\mathbf{\Lambda}){\mathbf{Q}}^{\top}\)</span> because <span class="math inline">\(\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}_p\)</span>, and the <span class="math inline">\(t\)</span>th <a href="./linear-algebra-special-matrices.html#def-matrix-power">power</a> cancels each inner <span class="math inline">\({\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-b02dc935" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)}\right\rVert\mathclose{}
 &amp;= \mathopen{}\left\lVert\mathbf{Q}(\mathbf{I}_p - s\,\mathbf{\Lambda})^t{\mathbf{Q}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\right\rVert\mathclose{}
@@ -3306,7 +3306,7 @@ s &amp;\le 3/4.
 &amp;= \rho(s)^t\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\right\rVert\mathclose{}.
 &amp;&amp; \text{(orthogonal matrices preserve length)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The length-preserving steps apply <a href="./linear-algebra-special-matrices.html#thm-orthogonal-norm">orthogonal matrices preserve length</a>. The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds because <span class="math inline">\(\mathbf{I}_p - s\,\mathbf{\Lambda}\)</span> is diagonal, so its <span class="math inline">\(t\)</span>th power multiplies coordinate <span class="math inline">\(i\)</span> by <span class="math inline">\((1 - s\,\lambda_i)^t\)</span>, whose <a href="./algebra-basics.html#def-absolute-value">absolute value</a> is at most <span class="math inline">\(\rho(s)^t\)</span>.</p>
 </div>
 </div>
@@ -3326,9 +3326,9 @@ s &amp;\le 3/4.
 <div class="callout-body-container callout-body">
 <div id="exm-gd-quadratic-error" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (The error multiplier for a step length of one quarter)</strong></span> Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>. With <span class="math inline">\(s= 0.25\)</span>, the factors <span class="math inline">\(1 - s\,\lambda_i\)</span> are <span class="math inline">\(0.25\)</span> and <span class="math inline">\(0.75\)</span>, so <span class="math inline">\(\rho(s) = 0.75\)</span> and</p>
-<p><span class="math display">\[
+<p><span id="eqn-33dc316b" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right\rVert\mathclose{} \le 0.75^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right\rVert\mathclose{}.
-\]</span></p>
+\]</span></span></p>
 <p>Along the <a href="./linear-algebra-decompositions.html#def-eigenvector">eigenvector</a> for <span class="math inline">\(\lambda= 3\)</span> the <a href="./optimization-newton.html#def-iterate-error">error</a> shrinks fast, and along the eigenvector for <span class="math inline">\(\lambda= 1\)</span> it shrinks slowly; the <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">bound</a> follows the slower one.</p>
 </div>
 </div>
@@ -3348,15 +3348,15 @@ s &amp;\le 3/4.
 <div class="callout-body-container callout-body">
 <div id="thm-best-constant-step" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The best constant step length)</strong></span> In the setting of <a href="#thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;2</a>, let <span class="math inline">\(\lambda_{\min}\)</span> and <span class="math inline">\(\lambda_{\max}\)</span> be the smallest and largest <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>. The factor <span class="math inline">\(\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}\)</span> of <a href="#thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;2</a> is smallest over <span class="math inline">\(s&gt; 0\)</span> at</p>
-<p><span class="math display">\[
+<p><span id="eqn-aff796a0" class="equation-anchor-auto"><span class="math display">\[
 s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},
-\]</span></p>
+\]</span></span></p>
 <p>where</p>
-<p><span class="math display">\[
+<p><span id="eqn-7b140894" class="equation-anchor-auto"><span class="math display">\[
 \rho(s^*) = \frac{\kappa- 1}{\kappa+ 1},
 \qquad
 \kappa= \kappa(\mathbf{S}),
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(\mathbf{S}\)</span>’s <a href="./linear-algebra-definite-matrices.html#def-condition-number">condition number</a>.</p>
 </div>
 </div>
@@ -3376,11 +3376,11 @@ s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(s&gt; 0\)</span>, each <span class="math inline">\(1 - s\,\lambda_i\)</span> lies between <span class="math inline">\(u_{\min} \stackrel{\text{def}}{=}1 - s\,\lambda_{\max}\)</span> and <span class="math inline">\(u_{\max} \stackrel{\text{def}}{=}1 - s\,\lambda_{\min}\)</span>, so <span class="math inline">\(\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} \le {\max\mathopen{}\left(u_{\max}, -u_{\min}\right)\mathclose{}}\)</span>. Both <span class="math inline">\(\lambda_{\min}\)</span> and <span class="math inline">\(\lambda_{\max}\)</span> occur among the <span class="math inline">\(\lambda_i\)</span>, and <span class="math inline">\(\mathopen{}\left|u_{\max}\right|\mathclose{} \ge u_{\max}\)</span> and <span class="math inline">\(\mathopen{}\left|u_{\min}\right|\mathclose{} \ge -u_{\min}\)</span>, so the <a href="./algebra-basics.html#def-maximum">maximum</a> is attained:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cc40870f" class="equation-anchor-auto"><span class="math display">\[
 \rho(s) = {\max\mathopen{}\left(1 - s\,\lambda_{\min},\ s\,\lambda_{\max} - 1\right)\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 <p>The first <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression">expression</a> is strictly decreasing in <span class="math inline">\(s\)</span>, and the second is strictly increasing, and they coincide when</p>
-<p><span class="math display">\[
+<p><span id="eqn-bd6a6681" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 1 - s\,\lambda_{\min} &amp;= s\,\lambda_{\max} - 1
 &amp;&amp; \text{(set the two expressions equal)}
@@ -3391,9 +3391,9 @@ s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},
 s&amp;= \frac{2}{\lambda_{\min} + \lambda_{\max}} = s^*.
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>For <span class="math inline">\(s&lt; s^*\)</span>, <span class="math inline">\(\rho(s)\)</span> is at least the decreasing expression, which exceeds its <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> at <span class="math inline">\(s^*\)</span>. For <span class="math inline">\(s&gt; s^*\)</span>, <span class="math inline">\(\rho(s)\)</span> is at least the increasing expression, which exceeds its value at <span class="math inline">\(s^*\)</span>. So <span class="math inline">\(s^*\)</span> is the <a href="./algebra-basics.html#def-global-minimizer">minimizer</a>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-0a03a3bb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \rho(s^*)
 &amp;= 1 - \frac{2\,\lambda_{\min}}{\lambda_{\min} + \lambda_{\max}}
@@ -3405,7 +3405,7 @@ s&amp;= \frac{2}{\lambda_{\min} + \lambda_{\max}} = s^*.
 &amp;= \frac{\kappa- 1}{\kappa+ 1}.
 &amp;&amp; \text{(divide the numerator and denominator by } \lambda_{\min} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3534,9 +3534,9 @@ Figure&nbsp;9: The factor <span class="math inline">\(\rho(s)\)</span> of <a hre
 <div class="callout-body-container callout-body">
 <div id="sol-step-length-range" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span><span class="math inline">\(\rho(s) &lt; 1\)</span> says that <span class="math inline">\(\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} &lt; 1\)</span> for every <span class="math inline">\(i\)</span>, which is <span class="math inline">\(-1 &lt; 1 - s\,\lambda_i &lt; 1\)</span>. The right <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds for every <span class="math inline">\(s&gt; 0\)</span> because <span class="math inline">\(\lambda_i &gt; 0\)</span>. The left inequality is <span class="math inline">\(s\,\lambda_i &lt; 2\)</span>, that is, <span class="math inline">\(s&lt; 2 / \lambda_i\)</span>. These <span class="math inline">\(p\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequalities</a>, one for each <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a>, all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7c571976" class="equation-anchor-auto"><span class="math display">\[
 0 &lt; s&lt; \frac{2}{\lambda_{\max}}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3574,9 +3574,9 @@ Figure&nbsp;9: The factor <span class="math inline">\(\rho(s)\)</span> of <a hre
 <div class="callout-body-container callout-body">
 <div id="sol-best-step-length" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(\mathbf{S}\)</span> is diagonal, so its <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> are its <a href="./linear-algebra-matrix-multiplication.html#def-main-diagonal">diagonal entries</a> <span class="math inline">\(1\)</span> and <span class="math inline">\(9\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-4c904ee3" class="equation-anchor-auto"><span class="math display">\[
 s^* = \frac{2}{1 + 9} = 0.2.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3613,9 +3613,9 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <div class="callout-body-container callout-body">
 <div id="sol-best-step-factor" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="./linear-algebra-definite-matrices.html#def-condition-number">condition number</a> is <span class="math inline">\(\kappa(\mathbf{S}) = 9 / 1 = 9\)</span>, so by <a href="#thm-best-constant-step" class="quarto-xref">Theorem&nbsp;3</a></p>
-<p><span class="math display">\[
+<p><span id="eqn-b25f1ee3" class="equation-anchor-auto"><span class="math display">\[
 \rho(s^*) = \frac{9 - 1}{9 + 1} = 0.8.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3672,9 +3672,9 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <div class="callout-body-container callout-body">
 <div id="def-momentum-coefficient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Momentum coefficient)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(1)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(2)}, \ldots\)</span> be vectors in <span class="math inline">\(\mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> be a running <strong>velocity</strong> built from them. The <strong>momentum coefficient</strong> <span class="math inline">\(\beta \in [0, 1)\)</span> is the factor that multiplies the previous velocity in</p>
-<p><span class="math display">\[
+<p><span id="eqn-1c4a5c73" class="equation-anchor-auto"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} \stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)},
-\]</span></p>
+\]</span></span></p>
 <p>for <span class="math inline">\(t = 1, 2, \ldots\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </div>
@@ -3750,12 +3750,12 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <div class="callout-body-container callout-body">
 <div id="def-momentum" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Momentum (heavy-ball method))</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="#def-gradient-descent">step length</a>, and let <span class="math inline">\(\beta \in [0, 1)\)</span> be a <a href="#def-momentum-coefficient">momentum coefficient</a>. <strong>Momentum</strong> (the <strong>heavy-ball method</strong>) updates, for <span class="math inline">\(t = 1, 2, \ldots\)</span>, by</p>
-<p><span class="math display">\[
+<p><span id="eqn-6c763780" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} &amp;\stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)}) \\
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} &amp;\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)} - s\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </div>
@@ -3842,12 +3842,12 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <div class="callout-body-container callout-body">
 <div id="def-adaptive-method" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Adaptive method)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="#def-gradient-descent">step length</a>, let <span class="math inline">\(\rho \in [0, 1)\)</span> be a decay factor, and let <span class="math inline">\(\epsilon &gt; 0\)</span>. Write <span class="math inline">\(g_j^{(t)}\)</span> for coordinate <span class="math inline">\(j\)</span> of <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. An <strong>adaptive method</strong> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span> and each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-b5846d2c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 u_j^{(t)} &amp;\stackrel{\text{def}}{=}\rho\,u_j^{(t-1)} + (1 - \rho)\,\mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2 \\
 x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{g_j^{(t)}}{\sqrt{u_j^{(t)}} + \epsilon},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>with <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
 </div>
 </div>
@@ -3956,7 +3956,7 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{g_j^{(t)}}{\sqrt{u
 <div class="callout-body-container callout-body">
 <div id="def-adam" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Adam)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span>, <span class="math inline">\(s\)</span> and <span class="math inline">\(\epsilon\)</span> be as in an <a href="#def-adaptive-method">adaptive method</a>, and let <span class="math inline">\(\beta_1, \beta_2 \in [0, 1)\)</span>, where <span class="math inline">\(\beta_2\)</span> plays the role of the decay factor <span class="math inline">\(\rho\)</span>. Write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)}\)</span> for <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. The <strong>Adam</strong> method <span class="citation" data-cites="kingma2015adam"><a href="#ref-kingma2015adam" role="doc-biblioref">[7]</a></span> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-88dd5980" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t)} &amp;\stackrel{\text{def}}{=}\beta_1\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t-1)} + (1 - \beta_1)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)} \\
 u_j^{(t)} &amp;\stackrel{\text{def}}{=}\beta_2\,u_j^{(t-1)} + (1 - \beta_2)\,\mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2 \\
@@ -3964,7 +3964,7 @@ u_j^{(t)} &amp;\stackrel{\text{def}}{=}\beta_2\,u_j^{(t-1)} + (1 - \beta_2)\,\ma
 \hat{u}_j^{(t)} &amp;\stackrel{\text{def}}{=}\frac{u_j^{(t)}}{1 - \beta_2^t} \\
 x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{\hat{m}_j^{(t)}}{\sqrt{\hat{u}_j^{(t)}} + \epsilon},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
 </div>
 </div>
@@ -4043,11 +4043,11 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{\hat{m}_j^{(t)}}{\
 <div class="callout-body-container callout-body">
 <div id="def-piecewise-constant-schedule" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Piecewise constant schedule)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a drop factor, and let <span class="math inline">\(t_1 &lt; t_2 &lt; \cdots\)</span> be update counts. The <strong>piecewise constant schedule</strong> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-65882b6e" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^{k(t)},
 \qquad
 k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\right\}\mathclose{}}\right|\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4127,11 +4127,11 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 <div class="callout-body-container callout-body">
 <div id="def-linear-decay" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Linear decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}}, {{s}^{(\tau)}} &gt; 0\)</span> be the <a href="#def-gradient-descent">step lengths</a> before update <span class="math inline">\(1\)</span> and after update <span class="math inline">\(\tau\)</span>. The <strong>linear decay</strong> schedule is</p>
-<p><span class="math display">\[
+<p><span id="eqn-3d589a0b" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}\mathopen{}\left(1 - \zeta\right)\mathclose{}\,{{s}^{(0)}} + \zeta\,{{s}^{(\tau)}},
 \qquad
 \zeta\stackrel{\text{def}}{=}{\min\mathopen{}\left(\frac{t}{\tau}, 1\right)\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4208,9 +4208,9 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 <div class="callout-body-container callout-body">
 <div id="def-exponential-decay" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 19 (Exponential decay)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, and let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a decay factor. The <strong>exponential decay</strong> schedule is</p>
-<p><span class="math display">\[
+<p><span id="eqn-84fdfb34" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^t.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4282,11 +4282,11 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 <div class="callout-body-container callout-body">
 <div id="def-cosine-decay" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Cosine decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>. The <strong>cosine decay</strong> schedule <span class="citation" data-cites="loshchilov2017sgdr"><a href="#ref-loshchilov2017sgdr" role="doc-biblioref">[8]</a></span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-97ce6dc1" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}\frac{{{s}^{(0)}}}{2}\mathopen{}\left(1 + \cos\frac{\pi t}{\tau}\right)\mathclose{},
 \qquad
 t = 0, 1, \ldots, \tau.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4549,18 +4549,67 @@ window.addEventListener("load", () => {
   moveTheoremDivAnchorsInlineWithRetry();
 });
 </script><script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -4569,12 +4618,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -4591,35 +4647,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script></section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-gradient-descent"><span class="quarto-xref">Definition&nbsp;1</span> (Gradient descent)</a></li>

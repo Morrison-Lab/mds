@@ -360,36 +360,36 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:03:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 23:18:16 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-double-integrals" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Double Integrals</h2>
 </section><section class="slide level2"><p>The <strong>Fubini–Tonelli theorem</strong> states conditions under which the order of integration in a double integral can be exchanged <span class="citation" data-cites="wikipedia_tonelli_s_theorem"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. We state them in two settings: the Riemann version (<a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a>) is what applied courses usually use for double integrals of continuous functions on simple regions; the <a href="./measures-measure-spaces.html#def-sigma-finite"><span class="math inline">\(\sigma\)</span>-finite</a> measure-theoretic versions (<a href="#/thm-tonelli-measure" class="quarto-xref">Theorem&nbsp;4</a> and <a href="#/thm-fubini-measure" class="quarto-xref">Theorem&nbsp;5</a>) are included to make the <a href="https://morrison-lab.github.io/pds/expectation.html#cor-fubini-joint">joint-distribution form</a> corollary in <em>Probability for Data Science</em> follow from a stated theorem rather than from an aside.</p>
 </section><section class="slide level2"><div id="def-double-integral" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Double integral)</strong></span> Let <span class="math inline">\(f\)</span> be a bounded function on a closed, bounded plane region <span class="math inline">\(R \subseteq \mathbb{R}^2\)</span> <span class="citation" data-cites="wikipedia_multiple_integral"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. Cover <span class="math inline">\(R\)</span> with a grid of rectangles, keep the <span class="math inline">\(n\)</span> rectangles that lie entirely inside <span class="math inline">\(R\)</span>, with areas <span class="math inline">\(\Delta A_1, \ldots, \Delta A_n\)</span>, and choose a point <span class="math inline">\((x_i, y_i)\)</span> in the <span class="math inline">\(i\)</span>-th rectangle. The <strong>double integral</strong> of <span class="math inline">\(f\)</span> over <span class="math inline">\(R\)</span> is</p>
-<p><span class="math display">\[\iint_R f(x, y)\,dA \stackrel{\text{def}}{=}\lim_{\mathopen{}\left\lVert\Delta\right\rVert\mathclose{} \to 0} \sum_{i=1}^nf(x_i, y_i)\,\Delta A_i,\]</span></p>
+<p><span id="eqn-8a342921" class="equation-anchor-auto"><span class="math display">\[\iint_R f(x, y)\,dA \stackrel{\text{def}}{=}\lim_{\mathopen{}\left\lVert\Delta\right\rVert\mathclose{} \to 0} \sum_{i=1}^nf(x_i, y_i)\,\Delta A_i,\]</span></span></p>
 <p>where <span class="math inline">\(\mathopen{}\left\lVert\Delta\right\rVert\mathclose{}\)</span> is the length of the longest diagonal among the <span class="math inline">\(n\)</span> rectangles, when that limit exists and has the same value for every choice of grids and of the points <span class="math inline">\((x_i, y_i)\)</span>. The symbol <span class="math inline">\(dA\)</span> stands for an element of area.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 14.2]</a></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-double-integral-area" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The double integral of <span class="math inline">\(1\)</span> is an area)</strong></span> Let <span class="math inline">\(f(x, y) = 1\)</span> on the rectangle <span class="math inline">\(R = [0, 2] \times [0, 3]\)</span>. Every sum in <a href="#/def-double-integral" class="quarto-xref">Definition&nbsp;1</a> adds up the areas of rectangles inside <span class="math inline">\(R\)</span>, and those sums approach the area of <span class="math inline">\(R\)</span> as the grid gets finer, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-a32ccd69" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \iint_R 1\,dA &amp;= 2 \cdot 3 \\
 &amp;= 6.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-iterated-integral" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Iterated integral)</strong></span> An <strong>iterated integral</strong> is an integral of an integral <span class="citation" data-cites="wikipedia_iterated_integral"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-21e266aa" class="equation-anchor-auto"><span class="math display">\[
 \int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx
 \stackrel{\text{def}}{=}\int_a^b \mathopen{}\left(\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\right)\mathclose{}\,dx
-\]</span></p>
+\]</span></span></p>
 <p>That is, integrate over the inner variable (<span class="math inline">\(y\)</span>) first, holding the outer variable (<span class="math inline">\(x\)</span>) fixed, and then integrate the result over the outer variable. The inner limits <span class="math inline">\(g_1(x)\)</span> and <span class="math inline">\(g_2(x)\)</span> may depend on the outer variable, or be constants <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span>, as in <span class="math inline">\(\int_a^b \int_c^d f(x, y)\,dy\,dx\)</span>. Iterated integrals in the other order, <span class="math inline">\(\int \int \cdots \,dx\,dy\)</span>, are defined the same way with the roles of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> swapped.</p>
 </div>
 </section><section class="slide level2"><div id="exm-iterated-integral" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (An iterated integral)</strong></span> Integrating over <span class="math inline">\(y\)</span> first, then <span class="math inline">\(x\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-9045a2a0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 \int_0^2 x y\,dy\,dx
 &amp;= \int_0^1 \mathopen{}\left(\int_0^2 x y\,dy\right)\mathclose{}\,dx
@@ -410,28 +410,28 @@
 &amp;= 1
 &amp;&amp; \text{(evaluate at the limits)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2 scrollable"><div id="thm-fubini" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Fubini’s theorem (Riemann version))</strong></span> Let <span class="math inline">\(f\)</span> be <strong>continuous</strong> on a plane region <span class="math inline">\(R \subseteq \mathbb{R}^2\)</span> <span class="citation" data-cites="wp:fubini"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 <ol type="1">
 <li>
 <p><strong>Vertically simple region.</strong> If <span class="math inline">\(R\)</span> is defined by <span class="math inline">\(a \le x \le b\)</span> and <span class="math inline">\(g_1(x) \le y \le g_2(x)\)</span>, where <span class="math inline">\(g_1\)</span> and <span class="math inline">\(g_2\)</span> are continuous on <span class="math inline">\([a, b]\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-7bb7d4fa" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \iint_R f(x, y)\,dA
 &amp;= \int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li>
 <p><strong>Horizontally simple region.</strong> If <span class="math inline">\(R\)</span> is defined by <span class="math inline">\(c \le y \le d\)</span> and <span class="math inline">\(h_1(y) \le x \le h_2(y)\)</span>, where <span class="math inline">\(h_1\)</span> and <span class="math inline">\(h_2\)</span> are continuous on <span class="math inline">\([c, d]\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-c46cae85" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \iint_R f(x, y)\,dA
 &amp;= \int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 </ol>
 <p>When <span class="math inline">\(R\)</span> can be described both ways, the two iterated integrals are equal — so the order of integration can be exchanged.</p>
@@ -441,9 +441,9 @@
 <p><span class="theorem-title"><strong>Example 3 (Changing the order of integration for a non-rectangular region)</strong></span> Adapted from <span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 14.2]</a>, Example 4, pp.&nbsp;984–985</span>.</p>
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform"><span class="math inline">\(\operatorname{Uniform}(0, 1)\)</span></a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">joint density</a> <span class="math inline">\(f(x, y) = 1\)</span> on the unit square <span class="math inline">\([0, 1]^2\)</span>. Define the function <span class="math inline">\(g(x, y) = \text{e}^{-x^2}\,{\mathbb{1}\mathopen{}\left(y \le x\right)\mathclose{}}\)</span>, where <span class="math inline">\(e\)</span> is <a href="./algebra-exponentials.html#def-euler-number">Euler’s number</a>, and compute its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}\)</span>.</p>
 <p>Because the joint density equals <span class="math inline">\(1\)</span> on <span class="math inline">\([0, 1]^2\)</span>, this expectation is the double integral of <span class="math inline">\(g\)</span> over the unit square:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}} = \iint_{[0, 1]^2} g(x, y)\,dA.\]</span></p>
+<p><span id="eqn-2c3b7164" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}} = \iint_{[0, 1]^2} g(x, y)\,dA.\]</span></span></p>
 <p>The <a href="./indicator-functions.html#def-indicator-function">indicator</a> factor <span class="math inline">\({\mathbb{1}\mathopen{}\left(y \le x\right)\mathclose{}}\)</span> equals <span class="math inline">\(1\)</span> on the triangular region where <span class="math inline">\(y \le x\)</span> and <span class="math inline">\(0\)</span> elsewhere, so only that region, namely <span class="math inline">\(D = \{(x, y) : x \in [0, 1],\; y \in [0, x]\}\)</span> (<a href="#/fig-fubini-nonrect-region" class="quarto-xref">Figure&nbsp;1</a>), contributes, and there <span class="math inline">\(g(x, y) = \text{e}^{-x^2}\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}} = \iint_D \text{e}^{-x^2}\,dA.\]</span></p>
+<p><span id="eqn-80139423" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}} = \iint_D \text{e}^{-x^2}\,dA.\]</span></span></p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>region <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>))</span>
 <span id="cb1-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(region, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
 <span id="cb1-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_polygon</span>(</span>
@@ -484,10 +484,10 @@ Figure&nbsp;1: Triangular integration region <span class="math inline">\(D = \{(
 </figure>
 </div>
 <p><strong>Order <span class="math inline">\(dx\,dy\)</span> is intractable.</strong> Re-describing <span class="math inline">\(D\)</span> as <span class="math inline">\(D = \{(x, y) : y \in [0, 1],\; x \in [y, 1]\}\)</span>, the inner integral is</p>
-<p><span class="math display">\[\int_y^1 \text{e}^{-x^2}\,dx,\]</span></p>
+<p><span id="eqn-6e3d7499" class="equation-anchor-auto"><span class="math display">\[\int_y^1 \text{e}^{-x^2}\,dx,\]</span></span></p>
 <p>which cannot be computed with FTC Part 2: no antiderivative of <span class="math inline">\(\text{e}^{-x^2}\)</span> can be written as a finite formula built from powers, exponentials, logarithms, and trigonometric functions (an <strong>elementary</strong> antiderivative).</p>
 <p><strong>Order <span class="math inline">\(dy\,dx\)</span> works.</strong> Applying <a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a> Part 1 (<span class="math inline">\(\text{e}^{-x^2}\)</span> is continuous and <span class="math inline">\(D\)</span> is the vertically simple region <span class="math inline">\(x \in [0, 1]\)</span>, <span class="math inline">\(y \in [0, x]\)</span>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-ded71b39" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \iint_D \text{e}^{-x^2}\,dA
 &amp;= \int_0^1\!\int_0^x \text{e}^{-x^2}\,dy\,dx
@@ -497,9 +497,9 @@ Figure&nbsp;1: Triangular integration region <span class="math inline">\(D = \{(
 \\&amp;= \int_0^1 x\,\text{e}^{-x^2}\,dx
 &amp;&amp; \text{(} \textstyle\int_0^x dy = x \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>To antidifferentiate <span class="math inline">\(x\,\text{e}^{-x^2}\)</span>, let <span class="math inline">\(u = x^2\)</span> be the inner function. By the chain rule (<a href="./calculus-derivatives.html#thm-chain-rule">Theorem&nbsp;10 in Derivatives</a>), with <span class="math inline">\(\frac{d u}{d x} = 2x\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-770a501d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{d }{d x}\mathopen{}\left(-\frac{1}{2}\,\text{e}^{-u}\right)\mathclose{}
 &amp;= -\frac{1}{2}\,\text{e}^{-u} \cdot(-1) \cdot\frac{d u}{d x}
@@ -509,9 +509,9 @@ Figure&nbsp;1: Triangular integration region <span class="math inline">\(D = \{(
 \\&amp;= x\,\text{e}^{-x^2}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(-\frac{1}{2}\,\text{e}^{-x^2}\)</span> is an antiderivative of <span class="math inline">\(x\,\text{e}^{-x^2}\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-1ff30509" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 x\,\text{e}^{-x^2}\,dx
 &amp;= \mathopen{}\left[-\frac{1}{2}\,\text{e}^{-x^2}\right]\mathclose{}_0^1
@@ -526,7 +526,7 @@ Figure&nbsp;1: Triangular integration region <span class="math inline">\(D = \{(
 &amp;&amp; \text{(multiply numerator and denominator by } e \text{)}
 \\&amp;\approx 0.316
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The solid whose volume equals this integral is shown in <a href="#/fig-fubini-nonrect" class="quarto-xref">Figure&nbsp;2</a>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>n_grid <span class="ot">&lt;-</span> <span class="dv">51</span></span>
 <span id="cb2-2"><a aria-label="2"></a>x_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> n_grid)</span>
@@ -563,85 +563,85 @@ Figure&nbsp;2: Surface <span class="math inline">\(z = e^{-x^2}\)</span> over th
 </section><section class="slide level2"><div id="exr-miller-dint-triangular-region" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Double integral over a triangular region)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.50.</p>
 <p>Evaluate the integral:</p>
-<p><span class="math display">\[\int_0^1 \int_0^x xy\,dy\,dx\]</span></p>
+<p><span id="eqn-6d287dc3" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^x xy\,dy\,dx\]</span></span></p>
 <p>and confirm the result by reversing the order of integration.</p>
 </div>
 <div id="sol-miller-dint-triangular-region" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span><strong>1. Given order (<span class="math inline">\(y\)</span> then <span class="math inline">\(x\)</span>):</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-61e3eb83" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^x xy\,dy
 &amp;= x\mathopen{}\left[\frac{y^2}{2}\right]\mathclose{}_0^x \\
 &amp;= \frac{x^3}{2}
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-9e26ece0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 \frac{x^3}{2}\,dx
 &amp;= \mathopen{}\left[\frac{x^4}{8}\right]\mathclose{}_0^1 \\
 &amp;= \frac{1}{8}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>2. Reversed order (<span class="math inline">\(x\)</span> then <span class="math inline">\(y\)</span>):</strong> The triangular region <span class="math inline">\(T = \{(x, y) : 0 \le x \le 1, 0 \le y \le x\}\)</span> is equivalently described by <span class="math inline">\(T = \{(x, y) : 0 \le y \le 1, y \le x \le 1\}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-21cbc427" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 \int_y^1 xy\,dx\,dy
 &amp;= \int_0^1 y\mathopen{}\left[\frac{x^2}{2}\right]\mathclose{}_{x=y}^1\,dy \\
 &amp;= \int_0^1 \frac{y(1 - y^2)}{2}\,dy
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-eb106bd2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 \mathopen{}\left(\frac{y}{2} - \frac{y^3}{2}\right)\mathclose{}\,dy
 &amp;= \mathopen{}\left[\frac{y^2}{4} - \frac{y^4}{8}\right]\mathclose{}_0^1 \\
 &amp;= \frac{1}{4} - \frac{1}{8} \\
 &amp;= \frac{1}{8}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Both orders yield <span class="math inline">\(1/8\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-dint-switch-order" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Switching order of integration on a non-rectangular region)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.51.</p>
 <p>Express the integral:</p>
-<p><span class="math display">\[\int_0^1 \int_0^x y e^{-xy}\,dy\,dx\]</span></p>
+<p><span id="eqn-4fe75781" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^x y e^{-xy}\,dy\,dx\]</span></span></p>
 <p>by reversing the order of integration.</p>
 </div>
 <div id="sol-miller-dint-switch-order" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>In the given order, the inner integral <span class="math inline">\(\int_0^x y e^{-xy}\,dy\)</span> requires integration by parts with respect to <span class="math inline">\(y\)</span>.</p>
 <p>Switching the order over the triangular domain <span class="math inline">\(\{(x, y) : 0 \le y \le 1, y \le x \le 1\}\)</span>:</p>
-<p><span class="math display">\[\int_0^1 \int_y^1 y e^{-xy}\,dx\,dy\]</span></p>
+<p><span id="eqn-9fc29d86" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_y^1 y e^{-xy}\,dx\,dy\]</span></span></p>
 <p>Now the inner integral has the factor <span class="math inline">\(y\)</span> in place for direct integration with respect to <span class="math inline">\(x\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fe5b2e6a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_y^1 y e^{-xy}\,dx
 &amp;= \mathopen{}\left[-e^{-xy}\right]\mathclose{}_{x=y}^1 \\
 &amp;= e^{-y^2} - e^{-y}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The double integral becomes:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3f99275f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 (e^{-y^2} - e^{-y})\,dy
 &amp;= \int_0^1 e^{-y^2}\,dy - \mathopen{}\left[-e^{-y}\right]\mathclose{}_0^1 \\
 &amp;= \int_0^1 e^{-y^2}\,dy - (1 - e^{-1})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The term <span class="math inline">\(\int_0^1 e^{-y^2}\,dy\)</span> has no elementary antiderivative; it can be written using the error function <span class="math inline">\(\operatorname{erf}(z) = \frac{2}{\sqrt{\pi}}\int_0^z e^{-t^2}\,dt\)</span> as <span class="math inline">\(\frac{\sqrt{\pi}}{2}\operatorname{erf}(1) \approx 0.7468\)</span>. The overall value is:</p>
-<p><span class="math display">\[\frac{\sqrt{\pi}}{2}\operatorname{erf}(1) + e^{-1} - 1 \approx 0.1147\]</span></p>
+<p><span id="eqn-95d78157" class="equation-anchor-auto"><span class="math display">\[\frac{\sqrt{\pi}}{2}\operatorname{erf}(1) + e^{-1} - 1 \approx 0.1147\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-fubini-fail" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (When conditions fail: a counterexample)</strong></span> The conditions in <a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a> are not merely technical — when they fail, iterated integrals can exist yet disagree.</p>
-<p>Let <span class="math display">\[f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}\]</span> on the unit square <span class="math inline">\(R = [0, 1] \times [0, 1]\)</span>. Strictly, <span class="math inline">\(f\)</span> is defined on <span class="math inline">\(R \setminus \{(0, 0)\}\)</span>: the denominator vanishes at the origin, so <span class="math inline">\(f\)</span> is undefined there (we return to this point in the condition check).</p>
+<p>Let <span id="eqn-5c517ead" class="equation-anchor-auto"><span class="math display">\[f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}\]</span></span> on the unit square <span class="math inline">\(R = [0, 1] \times [0, 1]\)</span>. Strictly, <span class="math inline">\(f\)</span> is defined on <span class="math inline">\(R \setminus \{(0, 0)\}\)</span>: the denominator vanishes at the origin, so <span class="math inline">\(f\)</span> is undefined there (we return to this point in the condition check).</p>
 <p><strong>Integrating <span class="math inline">\(y\)</span> first, then <span class="math inline">\(x\)</span>:</strong></p>
 <p>Holding <span class="math inline">\(x\)</span> fixed and differentiating in <span class="math inline">\(y\)</span> (by the quotient rule, <a href="./calculus-derivatives.html#thm-quotient-rule">Theorem&nbsp;9 in Derivatives</a>),</p>
-<p><span class="math display">\[
+<p><span id="eqn-dc8e4fd4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{d }{d y}\frac{y}{x^2 + y^2} &amp;= \frac{(x^2 + y^2) - y \cdot 2y}{(x^2 + y^2)^2} \\
 &amp;= \frac{x^2 - y^2}{(x^2 + y^2)^2}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>(A derivative in one variable with the others held fixed is a <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivative</a>, defined on the <a href="./vector-calculus-gradients.html">Partial Derivatives and Gradients</a> page.) The arctangent <span class="math inline">\(\arctan\)</span> is the inverse of the tangent function from trigonometry; all this example needs is that <span class="math inline">\(\frac{d }{d x}\arctan(x) = \frac{1}{1 + x^2}\)</span>, <span class="math inline">\(\arctan(0) = 0\)</span>, and <span class="math inline">\(\arctan(1) = \frac{\pi}{4}\)</span>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-beabce22" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1\!\int_0^1 f(x, y)\,dy\,dx
 &amp;= \int_0^1 \mathopen{}\left[\frac{y}{x^2 + y^2}\right]\mathclose{}_{y=0}^{y=1}\,dx
@@ -649,16 +649,16 @@ Figure&nbsp;2: Surface <span class="math inline">\(z = e^{-x^2}\)</span> over th
 \\&amp;= \mathopen{}\left[\arctan(x)\right]\mathclose{}_0^1
 \\&amp;= \frac{\pi}{4}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Integrating <span class="math inline">\(x\)</span> first, then <span class="math inline">\(y\)</span>:</strong></p>
 <p>Holding <span class="math inline">\(y\)</span> fixed and differentiating in <span class="math inline">\(x\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-c8360091" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{d }{d x}\mathopen{}\left(-\frac{x}{x^2 + y^2}\right)\mathclose{} &amp;= -\frac{(x^2 + y^2) - x \cdot 2x}{(x^2 + y^2)^2} \\
 &amp;= \frac{x^2 - y^2}{(x^2 + y^2)^2}:
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-db273aa9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1\!\int_0^1 f(x, y)\,dx\,dy
 &amp;= \int_0^1 \mathopen{}\left[-\frac{x}{x^2 + y^2}\right]\mathclose{}_{x=0}^{x=1}\,dy
@@ -666,7 +666,7 @@ Figure&nbsp;2: Surface <span class="math inline">\(z = e^{-x^2}\)</span> over th
 \\&amp;= -\mathopen{}\left[\arctan(y)\right]\mathclose{}_0^1
 \\&amp;= -\frac{\pi}{4}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Conclusion:</strong> <span class="math inline">\(\dfrac{\pi}{4} \neq -\dfrac{\pi}{4}\)</span>, so the two iterated integrals are unequal. <a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a> does not apply here.</p>
 <p><strong>Why <a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a>’s condition fails:</strong> <a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a> requires <span class="math inline">\(f\)</span> to be <strong>continuous</strong> on <span class="math inline">\(R\)</span>. The denominator <span class="math inline">\((x^2 + y^2)^2\)</span> vanishes at the origin <span class="math inline">\((0, 0) \in R\)</span>, so <span class="math inline">\(f\)</span> is <em>not even defined</em> there — let alone continuous — and the theorem does not apply.</p>
 <p><span class="citation" data-cites="wp:fubini"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span></p>
@@ -712,13 +712,13 @@ Figure&nbsp;3: Surface <span class="math inline">\(f(x, y) = (x^2 - y^2)/(x^2 + 
 </div>
 </section><section class="slide level2"><div id="cor-fubini-rect" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Continuous functions on a rectangle (corollary of <a href="#/thm-fubini" class="quarto-xref">Theorem&nbsp;1</a>))</strong></span> If <span class="math inline">\(f : [a, b] \times [c, d] \to \mathbb{R}\)</span> is <strong>continuous</strong> on the closed bounded rectangle <span class="math inline">\([a, b] \times [c, d]\)</span>, then:</p>
-<p><span class="math display">\[
+<p><span id="eqn-5ae9c0c9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_a^b \mathopen{}\left(\int_c^d f(x, y)\,dy\right)\mathclose{}\,dx
 &amp;= \int_c^d \mathopen{}\left(\int_a^b f(x, y)\,dx\right)\mathclose{}\,dy\\
 &amp;= \iint_{[a,b]\times[c,d]} f(x, y)\,dA.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, Theorem 14.2, p.&nbsp;982</span></p>
 </div>
 <div class="proof">
@@ -728,7 +728,7 @@ Figure&nbsp;3: Surface <span class="math inline">\(f(x, y) = (x^2 - y^2)/(x^2 + 
 <p><span class="theorem-title"><strong>Example 5 (Evaluating a double integral on a rectangle)</strong></span> Structure adapted from <span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 14.2]</a>, Example 2, pp.&nbsp;982–983</span>; the integrand <span class="math inline">\(x^2 + y^2\)</span> is original, chosen so the integral equals <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}\)</span> for <span class="math inline">\(g(x, y) = x^2 + y^2\)</span>.</p>
 <p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform"><span class="math inline">\(\operatorname{Uniform}(0, 1)\)</span></a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">joint density</a> <span class="math inline">\(f(x, y) = 1\)</span> on the unit square <span class="math inline">\(R = \{(x, y) : x \in [0, 1],\; y \in [0, 1]\}\)</span> (<a href="#/fig-fubini-rect-region" class="quarto-xref">Figure&nbsp;4</a>). Define the function <span class="math inline">\(g(x, y) = x^2 + y^2\)</span>, and compute its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}\)</span>.</p>
 <p>Because the joint density equals <span class="math inline">\(1\)</span> on <span class="math inline">\(R\)</span>, this expectation is the double integral of <span class="math inline">\(g\)</span> over <span class="math inline">\(R\)</span>:</p>
-<p><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}} = \iint_R \mathopen{}\left(x^2 + y^2\right)\mathclose{}\,dA.\]</span></p>
+<p><span id="eqn-1916862a" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}} = \iint_R \mathopen{}\left(x^2 + y^2\right)\mathclose{}\,dA.\]</span></span></p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb4-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
 <span id="cb4-3"><a aria-label="3"></a>    <span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="dv">0</span>, <span class="at">xmax =</span> <span class="dv">1</span>, <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> <span class="dv">1</span>,</span>
@@ -759,7 +759,7 @@ Figure&nbsp;4: Integration region <span class="math inline">\(R = [0, 1]^2\)</sp
 </div>
 <p>The integrand is continuous on <span class="math inline">\(R\)</span>, so <a href="#/cor-fubini-rect" class="quarto-xref">Corollary&nbsp;1</a> applies and either order of integration yields the same value.</p>
 <p><strong>Integrating <span class="math inline">\(y\)</span> first, then <span class="math inline">\(x\)</span>:</strong></p>
-<p><span class="math display">\[
+<p><span id="eqn-7aa2c0de" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}
 &amp;= \int_0^1\!\int_0^1 \mathopen{}\left(x^2 + y^2\right)\mathclose{}\,dy\,dx
@@ -768,9 +768,9 @@ Figure&nbsp;4: Integration region <span class="math inline">\(R = [0, 1]^2\)</sp
 \\&amp;= \mathopen{}\left[\frac{x^3}{3} + \frac{x}{3}\right]\mathclose{}_0^1
 \\&amp;= \frac{2}{3}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><strong>Integrating <span class="math inline">\(x\)</span> first, then <span class="math inline">\(y\)</span></strong> (verifying the order can be swapped):</p>
-<p><span class="math display">\[
+<p><span id="eqn-d70ec8be" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1\!\int_0^1 \mathopen{}\left(x^2 + y^2\right)\mathclose{}\,dx\,dy
 &amp;= \int_0^1 \mathopen{}\left[\frac{x^3}{3} + y^2 x\right]\mathclose{}_0^1\,dy
@@ -778,17 +778,17 @@ Figure&nbsp;4: Integration region <span class="math inline">\(R = [0, 1]^2\)</sp
 \\&amp;= \mathopen{}\left[\frac{y}{3} + \frac{y^3}{3}\right]\mathclose{}_0^1
 \\&amp;= \frac{2}{3}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Both orders give <span class="math inline">\(\frac{2}{3}\)</span>, as <a href="#/cor-fubini-rect" class="quarto-xref">Corollary&nbsp;1</a> guarantees.</p>
 <p>As a cross-check, linearity of expectation gives the same value: since</p>
-<p><span class="math display">\[
+<p><span id="eqn-59b205ca" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} &amp;= \int_0^1 x^2\,dx \\
 &amp;= \frac{1}{3}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for <span class="math inline">\(X \sim \operatorname{Uniform}(0, 1)\)</span> (and likewise for <span class="math inline">\(Y\)</span>),</p>
-<p><span class="math display">\[
+<p><span id="eqn-9ce4ba52" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[X^2 + Y^2\right]\mathclose{}} \\
@@ -796,7 +796,7 @@ Figure&nbsp;4: Integration region <span class="math inline">\(R = [0, 1]^2\)</sp
 &amp;= \frac{1}{3} + \frac{1}{3} \\
 &amp;= \frac{2}{3}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The solid whose volume equals this integral is shown in <a href="#/fig-fubini-rect" class="quarto-xref">Figure&nbsp;5</a>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>n_grid <span class="ot">&lt;-</span> <span class="dv">41</span></span>
 <span id="cb5-2"><a aria-label="2"></a>x_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> n_grid)</span>
@@ -827,17 +827,17 @@ Figure&nbsp;5: Surface <span class="math inline">\(z = x^2 + y^2\)</span> over t
 </section><section class="slide level2"><div id="exr-miller-dint-polynomial-rectangle" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Double integral of a polynomial over a rectangle)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.47.</p>
 <p>Evaluate the double integral:</p>
-<p><span class="math display">\[\int_0^2 \int_0^3 5(x^2 y + xy^2 + 2)\,dy\,dx\]</span></p>
+<p><span id="eqn-0285087a" class="equation-anchor-auto"><span class="math display">\[\int_0^2 \int_0^3 5(x^2 y + xy^2 + 2)\,dy\,dx\]</span></span></p>
 </div>
 <div id="sol-miller-dint-polynomial-rectangle" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Integrate with respect to <span class="math inline">\(y\)</span> first:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-e135803a" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \int_0^3 (x^2 y + xy^2 + 2)\,dy &amp;= \mathopen{}\left[\frac{x^2 y^2}{2} + \frac{x y^3}{3} + 2y\right]\mathclose{}_{y=0}^3
 \\
 &amp;= \frac{9}{2}x^2 + 9x + 6
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p>Now integrate with respect to <span class="math inline">\(x\)</span>:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-54212271" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 5\int_0^2 \mathopen{}\left(\frac{9}{2}x^2 + 9x + 6\right)\mathclose{}\,dx &amp;= 5\mathopen{}\left[\frac{3}{2}x^3 + \frac{9}{2}x^2 + 6x\right]\mathclose{}_0^2
 \\
 &amp;= 5\mathopen{}\left[\frac{3}{2}(8) + \frac{9}{2}(4) + 6(2)\right]\mathclose{}
@@ -845,49 +845,49 @@ Figure&nbsp;5: Surface <span class="math inline">\(z = x^2 + y^2\)</span> over t
 &amp;= 5\mathopen{}\left[12 + 18 + 12\right]\mathclose{} \\
 &amp;= 5(42) \\
 &amp;= 210
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 <p><em>(Note: The source text carried an arithmetic slip in the inner coefficient resulting in <span class="math inline">\(190\)</span>; the exact value is <span class="math inline">\(210\)</span>.)</em></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-dint-order-of-integration" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Choosing the order of integration)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.48.</p>
 <p>Evaluate the double integral:</p>
-<p><span class="math display">\[\int_0^6 \int_0^5 x e^{-xy}\,dy\,dx\]</span></p>
+<p><span id="eqn-a4c2b233" class="equation-anchor-auto"><span class="math display">\[\int_0^6 \int_0^5 x e^{-xy}\,dy\,dx\]</span></span></p>
 </div>
 <div id="sol-miller-dint-order-of-integration" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>Integrating with respect to <span class="math inline">\(x\)</span> first requires integration by parts. Integrating with respect to <span class="math inline">\(y\)</span> first is much simpler because the factor of <span class="math inline">\(x\)</span> is already present:</p>
-<p><span class="math display">\[
+<p><span id="eqn-7324421d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^5 x e^{-xy}\,dy
 &amp;= \mathopen{}\left[-e^{-xy}\right]\mathclose{}_{y=0}^5 \\
 &amp;= 1 - e^{-5x}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Now integrate with respect to <span class="math inline">\(x\)</span>:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-bf2c3e7a" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \int_0^6 (1 - e^{-5x})\,dx &amp;= \mathopen{}\left[x + \frac{1}{5}e^{-5x}\right]\mathclose{}_0^6
 \\
 &amp;= \mathopen{}\left(6 + \frac{1}{5}e^{-30}\right)\mathclose{} - \mathopen{}\left(0 + \frac{1}{5}\right)\mathclose{}
 \\
 &amp;= \frac{29}{5} + \frac{e^{-30}}{5}
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-dint-separable" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Product of single integrals for separable functions)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.49.</p>
 <p>Let <span class="math inline">\(m, n &gt; 0\)</span>. Evaluate:</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx\]</span></p>
+<p><span id="eqn-122ea29f" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx\]</span></span></p>
 </div>
 <div id="sol-miller-dint-separable" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>Because the region of integration is a rectangle <span class="math inline">\([0, 1] \times [0, 1]\)</span> and the integrand factors as <span class="math inline">\(g(x)h(y) = x^m \cdot y^n\)</span>, the double integral splits into the product of two single-variable integrals:</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx = \mathopen{}\left(\int_0^1 x^m\,dx\right)\mathclose{}\mathopen{}\left(\int_0^1 y^n\,dy\right)\mathclose{}\]</span></p>
+<p><span id="eqn-f26e5031" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx = \mathopen{}\left(\int_0^1 x^m\,dx\right)\mathclose{}\mathopen{}\left(\int_0^1 y^n\,dy\right)\mathclose{}\]</span></span></p>
 <p>Evaluating each factor:</p>
-<p><span class="math display">\[\int_0^1 x^m\,dx = \frac{1}{m + 1}, \qquad \int_0^1 y^n\,dy = \frac{1}{n + 1}\]</span></p>
+<p><span id="eqn-5beca3aa" class="equation-anchor-auto"><span class="math display">\[\int_0^1 x^m\,dx = \frac{1}{m + 1}, \qquad \int_0^1 y^n\,dy = \frac{1}{n + 1}\]</span></span></p>
 <p>Therefore:</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx = \frac{1}{(m + 1)(n + 1)}\]</span></p>
+<p><span id="eqn-d097d81a" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx = \frac{1}{(m + 1)(n + 1)}\]</span></span></p>
 <p><em>Remark:</em> When joint random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, their joint density factors as <span class="math inline">\(f_{X, Y}(x, y) = f_X(x)f_Y(y)\)</span>, and joint probabilities over product sets factor in exactly this way.</p>
 </div>
 </section><section class="slide level2"><div id="thm-dint-separable" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Double integral of a product of powers)</strong></span> For <span class="math inline">\(m, n &gt; 0\)</span>,</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx = \frac{1}{(m + 1)(n + 1)}\]</span></p>
+<p><span id="eqn-d097d81a-2" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 x^m y^n\,dy\,dx = \frac{1}{(m + 1)(n + 1)}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-dint-separable" class="quarto-xref">Exercise&nbsp;5</a>, worked in <a href="#/sol-miller-dint-separable" class="quarto-xref">Solution&nbsp;5</a>.</p>
@@ -895,19 +895,19 @@ Figure&nbsp;5: Surface <span class="math inline">\(z = x^2 + y^2\)</span> over t
 </section><section class="slide level2"><div id="exr-miller-dint-square-root-term" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Double integral with polynomial and radical terms)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.52.</p>
 <p>Evaluate the double integral:</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 (x^2 + 2xy + y\sqrt{x})\,dy\,dx\]</span></p>
+<p><span id="eqn-db931960" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 (x^2 + 2xy + y\sqrt{x})\,dy\,dx\]</span></span></p>
 </div>
 <div id="sol-miller-dint-square-root-term" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span>Integrate with respect to <span class="math inline">\(y\)</span> first:</p>
-<p><span class="math display">\[
+<p><span id="eqn-a630a7b5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 (x^2 + 2xy + y\sqrt{x})\,dy
 &amp;= \mathopen{}\left[x^2 y + x y^2 + \frac{y^2 \sqrt{x}}{2}\right]\mathclose{}_{y=0}^1 \\
 &amp;= x^2 + x + \frac{1}{2}x^{1/2}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Now integrate with respect to <span class="math inline">\(x\)</span>:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-10824992" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \int_0^1 \mathopen{}\left(x^2 + x + \frac{1}{2}x^{1/2}\right)\mathclose{}\,dx &amp;= \mathopen{}\left[\frac{x^3}{3} + \frac{x^2}{2} + \frac{1}{2}\cdot\frac{x^{3/2}}{3/2}\right]\mathclose{}_0^1
 \\
 &amp;= \mathopen{}\left[\frac{x^3}{3} + \frac{x^2}{2} + \frac{1}{3}x^{3/2}\right]\mathclose{}_0^1
@@ -915,75 +915,75 @@ Figure&nbsp;5: Surface <span class="math inline">\(z = x^2 + y^2\)</span> over t
 &amp;= \frac{1}{3} + \frac{1}{2} + \frac{1}{3} \\
 &amp;= \frac{2}{3} + \frac{1}{2} \\
 &amp;= \frac{7}{6}
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-dint-linear-plane" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Double integral of an affine function)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.53.</p>
 <p>Let <span class="math inline">\(a, b, c\)</span> be constants. Evaluate:</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 (ax + by + c)\,dy\,dx\]</span></p>
+<p><span id="eqn-9f23a535" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 (ax + by + c)\,dy\,dx\]</span></span></p>
 </div>
 <div id="sol-miller-dint-linear-plane" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span>By linearity of the integral:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span id="eqn-718d0b24" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
 \int_0^1 \int_0^1 (ax + by + c)\,dy\,dx &amp;= a\int_0^1 x\,dx \int_0^1 1\,dy + b\int_0^1 1\,dx \int_0^1 y\,dy + c\int_0^1 1\,dx \int_0^1 1\,dy
 \\
 &amp;= a\mathopen{}\left(\frac{1}{2}\right)\mathclose{}(1) + b(1)\mathopen{}\left(\frac{1}{2}\right)\mathclose{} + c(1)(1)
 \\
 &amp;= \frac{a}{2} + \frac{b}{2} + c
-\end{aligned}\]</span></p>
+\end{aligned}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-miller-dint-harmonic-identity" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (A double integral with a parameter)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Question 1.1.54.</p>
 <p>Evaluate the double integral</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 n(1 - xy)^{n-1}\,dx\,dy\]</span></p>
+<p><span id="eqn-a3daf10f" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 n(1 - xy)^{n-1}\,dx\,dy\]</span></span></p>
 <p>for every positive integer <span class="math inline">\(n\)</span>, and write the result as a sum of reciprocals of integers.</p>
 </div>
 <div id="sol-miller-dint-harmonic-identity" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span><strong>Integration, then a geometric series:</strong> Integrate with respect to <span class="math inline">\(x\)</span> first:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4d9425fd" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 n(1 - xy)^{n-1}\,dx
 &amp;= \mathopen{}\left[-\frac{(1 - xy)^n}{y}\right]\mathclose{}_{x=0}^1 \\
 &amp;= \frac{1 - (1 - y)^n}{y}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Use the finite geometric series identity <span class="math inline">\(\sum_{k=0}^{n-1} r^k = \frac{1 - r^n}{1 - r}\)</span> with <span class="math inline">\(r = 1 - y\)</span>:</p>
-<p><span class="math display">\[\frac{1 - (1 - y)^n}{y} = \sum_{k=0}^{n-1} (1 - y)^k\]</span></p>
+<p><span id="eqn-99e02444" class="equation-anchor-auto"><span class="math display">\[\frac{1 - (1 - y)^n}{y} = \sum_{k=0}^{n-1} (1 - y)^k\]</span></span></p>
 <p>Now integrate each term with respect to <span class="math inline">\(y\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f271fabc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 (1 - y)^k\,dy
 &amp;= \mathopen{}\left[-\frac{(1 - y)^{k+1}}{k+1}\right]\mathclose{}_0^1 \\
 &amp;= \frac{1}{k+1}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Summing over <span class="math inline">\(k = 0, 1, \dots, n-1\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cd6263d9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{k=0}^{n-1} \frac{1}{k+1}
 &amp;= \sum_{j=1}^n\frac{1}{j} \\
 &amp;= 1 + \frac{1}{2} + \dots + \frac{1}{n}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The result is stated as <a href="#/thm-dint-harmonic-identity" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 <p><em>Remark (binomial expansion):</em> The same integral can be expanded in a different way. Expand <span class="math inline">\((1 - xy)^{n-1} = \sum_{k=0}^{n-1} \binom{n-1}{k}(-1)^k (xy)^k\)</span>. Integrating over <span class="math inline">\([0, 1]^2\)</span>:</p>
-<p><span class="math display">\[\int_0^1 \int_0^1 (xy)^k\,dx\,dy = \mathopen{}\left(\frac{1}{k+1}\right)\mathclose{}^2\]</span></p>
+<p><span id="eqn-03579f0c" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \int_0^1 (xy)^k\,dx\,dy = \mathopen{}\left(\frac{1}{k+1}\right)\mathclose{}^2\]</span></span></p>
 <p>Multiplying by <span class="math inline">\(n\)</span> and using the identity <span class="math inline">\(\frac{n}{k+1}\binom{n-1}{k} = \binom{n}{k+1}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-a6dd5f53" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 \int_0^1 n(1 - xy)^{n-1}\,dx\,dy
 &amp;= \sum_{k=0}^{n-1} \binom{n}{k+1}\frac{(-1)^k}{k+1}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>This reaches the alternating binomial sum for the same integral as above, so it inherits the value <span class="math inline">\(\sum_{j=1}^n\frac{1}{j}\)</span> from the integration-then-geometric-series computation.</p>
 <p><em>Remark:</em> This integral identity connects multivariable integration with harmonic numbers <span class="math inline">\(H_n = \sum_{k=1}^{n} \frac{1}{k} \approx \log n + \gamma\)</span>, where <span class="math inline">\(\gamma \approx 0.5772\)</span> is the Euler-Mascheroni constant.</p>
 </div>
 </section><section class="slide level2"><div id="thm-dint-harmonic-identity" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Harmonic numbers as a double integral)</strong></span> For every positive integer <span class="math inline">\(n\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-dd024625" class="equation-anchor-auto"><span class="math display">\[
 \int_0^1 \int_0^1 n(1 - xy)^{n-1}\,dx\,dy
 = \sum_{k=1}^{n} \frac{1}{k}
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-dint-harmonic-identity" class="quarto-xref">Exercise&nbsp;8</a>, worked in <a href="#/sol-miller-dint-harmonic-identity" class="quarto-xref">Solution&nbsp;8</a>.</p>
@@ -991,13 +991,13 @@ Figure&nbsp;5: Surface <span class="math inline">\(z = x^2 + y^2\)</span> over t
 </section><section class="slide level2"><p><span id="thm-fubini-tonelli"></span></p>
 <div id="thm-tonelli-measure" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Tonelli’s theorem (measure-theoretic form))</strong></span> Let <span class="math inline">\((\Omega_1, \mathcal F_1, \mu_1)\)</span> and <span class="math inline">\((\Omega_2, \mathcal F_2, \mu_2)\)</span> be <a href="./measures-measure-spaces.html#def-measure-space">measure spaces</a> with <a href="./measures-measure-spaces.html#def-sigma-finite"><span class="math inline">\(\sigma\)</span>-finite</a> <a href="./measures-measure-spaces.html#def-measure">measures</a>, and let <span class="math inline">\(f : \Omega_1 \times \Omega_2 \to \mathbb{R}\)</span> be <a href="./measures-integrals.html#def-measurable-function">measurable</a> with respect to the <a href="./measures-product.html#def-product-sigma-algebra">product <span class="math inline">\(\sigma\)</span>-algebra</a> <span class="math inline">\(\mathcal F_1 \otimes \mathcal F_2\)</span>. If <span class="math inline">\(f\)</span> is nonnegative (<span class="math inline">\(f \ge 0\)</span>) <a href="./measures-measure-spaces.html#def-almost-everywhere">almost everywhere</a> with respect to the <a href="./measures-product.html#def-product-measure">product measure</a> <span class="math inline">\(\mu_1 \otimes \mu_2\)</span>, then both <a href="./calculus-double-integrals.html#def-iterated-integral">iterated integrals</a> exist (possibly equal to <span class="math inline">\(+\infty\)</span>), <!-- check-term-links: allow: equal compares a number with infinity here, not two matrices --> agree with the double integral, and equal each other:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd134496" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_{\Omega_1 \times \Omega_2} f\,d(\mu_1 \otimes \mu_2)
 &amp;= \int_{\Omega_1} \mathopen{}\left(\int_{\Omega_2} f(\omega_1, \omega_2)\,d\mu_2(\omega_2)\right)\mathclose{}\,d\mu_1(\omega_1)\\
 &amp;= \int_{\Omega_2} \mathopen{}\left(\int_{\Omega_1} f(\omega_1, \omega_2)\,d\mu_1(\omega_1)\right)\mathclose{}\,d\mu_2(\omega_2).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="citation" data-cites="billingsley1995probability gut2013 wp:fubini"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, Theorem 18.3, <a href="#/references" role="doc-biblioref" onclick="">[8]</a>, Theorem 9.1, p.&nbsp;65, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-fubini-measure" class="theorem">
@@ -1067,14 +1067,14 @@ P(X \le 1,\, Y \le 1)
 </section><section class="slide level2"><div id="exm-fubini-fail-tonelli" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (When neither Tonelli’s nor Fubini’s condition is satisfied)</strong></span> The same function <span class="math inline">\(f(x, y) = (x^2 - y^2)/(x^2 + y^2)^2\)</span> from <a href="#/exm-fubini-fail" class="quarto-xref">Example&nbsp;4</a> illustrates a case where neither the hypothesis of <a href="#/thm-tonelli-measure" class="quarto-xref">Theorem&nbsp;4</a> nor that of <a href="#/thm-fubini-measure" class="quarto-xref">Theorem&nbsp;5</a> is satisfied.</p>
 <p><strong>Why the hypotheses fail:</strong> <span class="math inline">\(\iint_R |f|\,dA = \infty\)</span>, which violates the absolute-integrability hypothesis of <a href="#/thm-fubini-measure" class="quarto-xref">Theorem&nbsp;5</a>. Switching to polar coordinates <span class="math inline">\((r, \theta)\)</span> near the origin, the integrand satisfies</p>
-<p><span class="math display">\[
+<p><span id="eqn-0c26569d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 |f(x, y)| &amp;= \mathopen{}\left|x^2 - y^2\right|\mathclose{}/(x^2 + y^2)^2 \\
 &amp;= \mathopen{}\left|\cos 2\theta\right|\mathclose{}/r^2,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so</p>
-<p><span class="math display">\[
+<p><span id="eqn-3e76ad96" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \iint_R |f|\,dA
 &amp;\ge \int_0^{\pi/2}\!\int_0^{\varepsilon}
@@ -1083,7 +1083,7 @@ P(X \le 1,\, Y \le 1)
        \int_0^{\varepsilon} \frac{dr}{r}\\
 &amp;= +\infty,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>since <span class="math inline">\(\int_0^{\varepsilon} dr/r\)</span> diverges. Therefore <span class="math inline">\(\iint_R |f|\,dA = \infty\)</span>, and the hypothesis of <a href="#/thm-fubini-measure" class="quarto-xref">Theorem&nbsp;5</a> is not satisfied. (The hypothesis of <a href="#/thm-tonelli-measure" class="quarto-xref">Theorem&nbsp;4</a> also fails: <span class="math inline">\(f\)</span> takes both positive and negative values, so it is not nonnegative a.e.) The unequal iterated integrals from <a href="#/exm-fubini-fail" class="quarto-xref">Example&nbsp;4</a> are thus consistent with both theorems: neither one applies.</p>
 <p><span class="citation" data-cites="wp:fubini"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span></p>
 </div>
@@ -1095,18 +1095,67 @@ P(X \le 1,\, Y \le 1)
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1115,12 +1164,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1137,35 +1193,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [

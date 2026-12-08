@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:03:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 23:18:16 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-optimality-vector" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Optimality conditions in several variables</h2>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
@@ -393,9 +393,9 @@
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Take <span class="math inline">\(\delta&gt; 0\)</span> as in the definition of a local minimizer, shrunk if needed so that <span class="math inline">\((c - \delta, c + \delta)\)</span> lies inside the interval; then <span class="math inline">\(g(c) \le g(c + h)\)</span> whenever <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{} &lt; \delta\)</span>. For <span class="math inline">\(0 &lt; h &lt; \delta\)</span>, the difference quotient is</p>
-<p><span class="math display">\[
+<p><span id="eqn-05ecdecd" class="equation-anchor-auto"><span class="math display">\[
 \frac{g(c + h) - g(c)}{h} \ge 0,
-\]</span></p>
+\]</span></span></p>
 <p>because its numerator is at least <span class="math inline">\(0\)</span> and its denominator is positive. As <span class="math inline">\(h \to 0\)</span> from the right, these quotients tend to <span class="math inline">\(g'(c)\)</span> (the two-sided <a href="./calculus-derivatives.html#def-limit">limit exists</a>, so the <a href="./calculus-derivatives.html#def-one-sided-limit">one-sided limit</a> equals it), <!-- check-term-links: allow: equals compares two limits, which are numbers, not two matrices --> and a limit of numbers that are all at least <span class="math inline">\(0\)</span> is at least <span class="math inline">\(0\)</span>; so <span class="math inline">\(g'(c) \ge 0\)</span>. For <span class="math inline">\(-\delta&lt; h &lt; 0\)</span>, the numerator is still at least <span class="math inline">\(0\)</span> but the denominator is negative, so the quotient is at most <span class="math inline">\(0\)</span>, and in the same way, with <span class="math inline">\(h \to 0\)</span> from the left, <span class="math inline">\(g'(c) \le 0\)</span>. Together, <span class="math inline">\(g'(c) = 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fermat" class="theorem example">
@@ -403,29 +403,29 @@
 <ul>
 <li>
 <p><span class="math inline">\(g(x) = (x - 2)^2\)</span> has its minimizer at <span class="math inline">\(c = 2\)</span>, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-7bc47e31" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g'(2) &amp;= 2 (2 - 2) \\
 &amp;= 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li>
 <p>The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> fails: <span class="math inline">\(g(x) = x^3\)</span> has</p>
-<p><span class="math display">\[
+<p><span id="eqn-714664ae" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g'(0) &amp;= 3 \cdot 0^2 \\
 &amp;= 0,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>but <span class="math inline">\(0\)</span> is not a local minimizer, since</p>
-<p><span class="math display">\[
+<p><span id="eqn-e7baa116" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g(-h) &amp;= -h^3 \\
 &amp;&lt; 0 \\
 &amp;= g(0)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for every <span class="math inline">\(h &gt; 0\)</span>.</p>
 </li>
 <li><p>Differentiability is needed: <span class="math inline">\(g(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> has its minimizer at <span class="math inline">\(0\)</span>, but the difference quotient <span class="math inline">\(\mathopen{}\left|h\right|\mathclose{} / h\)</span> is <span class="math inline">\(1\)</span> for <span class="math inline">\(h &gt; 0\)</span> and <span class="math inline">\(-1\)</span> for <span class="math inline">\(h &lt; 0\)</span>, so it has no limit and <span class="math inline">\(g'(0)\)</span> does not exist.</p></li>
@@ -433,16 +433,16 @@ g(-h) &amp;= -h^3 \\
 </div>
 </section><section class="slide level2"><div id="def-stationary-point" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Stationary point)</strong></span> Let <span class="math inline">\(f\)</span> be a scalar-valued function of a <span class="math inline">\(p \times 1\)</span> vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. A point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> at which the gradient exists and</p>
-<p><span class="math display">\[
+<p><span id="eqn-a3db18a3" class="equation-anchor-auto"><span class="math display">\[
 \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1}
-\]</span></p>
+\]</span></span></p>
 <p>is a <strong>stationary point</strong> of <span class="math inline">\(f\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-stationary-point" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A stationary point, and a point that is not one)</strong></span> Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2 - 2 x_1\)</span>. Its <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-3f0fe2d8" class="equation-anchor-auto"><span class="math display">\[
 \nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {(2 x_1 - 2,\ 2 x_2)}^{\top},
-\]</span></p>
+\]</span></span></p>
 <p>which is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span> exactly when <span class="math inline">\(x_1 = 1\)</span> and <span class="math inline">\(x_2 = 0\)</span>. So <span class="math inline">\({(1, 0)}^{\top}\)</span> is its only stationary point, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is not one: <span class="math inline">\(\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}) = {(-2, 0)}^{\top}\)</span>.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>sp_x1_fs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="at">length.out =</span> <span class="dv">101</span>)</span>
@@ -655,28 +655,28 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Take <span class="math inline">\(\delta&gt; 0\)</span> as in the definition of a local minimizer. Let <span class="math inline">\(i \in \mathopen{}\left\{1, \ldots, p\right\}\mathclose{}\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i\)</span> be the vector with <span class="math inline">\(1\)</span> in entry <span class="math inline">\(i\)</span> and <span class="math inline">\(0\)</span> elsewhere, and let <span class="math inline">\(g_i(t) \stackrel{\text{def}}{=}f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i)\)</span> for <span class="math inline">\(t \in \mathbb{R}\)</span>. For <span class="math inline">\(\mathopen{}\left|t\right|\mathclose{} &lt; \delta\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-7d46c71a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} &amp;= \mathopen{}\left|t\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i\right\rVert\mathclose{} \\
 &amp;= \mathopen{}\left|t\right|\mathclose{} \\
 &amp;&lt; \delta,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so</p>
-<p><span class="math display">\[
+<p><span id="eqn-1efc788e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g_i(0) &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) \\
 &amp;\le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i) \\
 &amp;= g_i(t):
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><span class="math inline">\(0\)</span> is a local minimizer of <span class="math inline">\(g_i\)</span>. Moving <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> along <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_i\)</span> changes only <span class="math inline">\(x_i\)</span>, so <span class="math inline">\(g_i'(0)\)</span> is the partial derivative <span class="math inline">\(\frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)\)</span>, which exists because the gradient does. By <a href="#/thm-fermat" class="quarto-xref">Theorem&nbsp;1</a>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-39c39c3b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) &amp;= g_i'(0) \\
 &amp;= 0.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The equation <span class="math inline">\(g_i'(0) = 0\)</span> holds for every <span class="math inline">\(i\)</span>, so every entry of the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <span class="math inline">\(0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-first-order-condition" class="theorem example">
@@ -684,24 +684,24 @@ g_i(0) &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}
 <ul>
 <li>
 <p>For <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2 - 2 x_1\)</span> of <a href="#/exm-stationary-point" class="quarto-xref">Example&nbsp;2</a>, any local minimizer must be the stationary point <span class="math inline">\({(1, 0)}^{\top}\)</span>. It is one: completing the square,</p>
-<p><span class="math display">\[
+<p><span id="eqn-13851b22" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= (x_1 - 1)^2 + x_2^2 - 1 \\
 &amp;\ge -1 \\
 &amp;= f(1, 0).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li><p>For <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = e^{2x_1 + x_2} - x_1\)</span> of the <a href="./vector-calculus-hessian.html#exm-hessian">Hessian example</a>, the second entry of <span class="math inline">\(\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> is <span class="math inline">\(e^{2x_1 + x_2} &gt; 0\)</span>, so <span class="math inline">\(f\)</span> has no stationary point, and so no local minimizer.</p></li>
 <li>
 <p>The converse fails: <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2\)</span> has gradient <span class="math inline">\({(2 x_1,\ -2 x_2)}^{\top}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is a stationary point, but</p>
-<p><span class="math display">\[
+<p><span id="eqn-df971892" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(0, t) &amp;= -t^2 \\
 &amp;&lt; 0 \\
 &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for every <span class="math inline">\(t \ne 0\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is not a local minimizer.</p>
 </li>
 </ul>
@@ -709,13 +709,13 @@ f(0, t) &amp;= -t^2 \\
 </section><section class="slide level2"></section><section class="slide level2"><div id="exm-stationary-least-squares" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (A stationary point of the sum of squared errors, on real data)</strong></span> The Auto data record the horsepower and fuel economy (miles per gallon) of 392 car models sold between 1970 and 1982. They come from the StatLib library at Carnegie Mellon University and ship with the book <em>An Introduction to Statistical Learning</em>, in the Python package <a href="https://islp.readthedocs.io/"><code>ISLP</code></a> (<code>ISLP.load_data("Auto")</code>) and the R package <a href="https://cran.r-project.org/package=ISLR2"><code>ISLR2</code></a> (<code>ISLR2::Auto</code>). This site has a copy at <a href="data/auto.csv"><code>data/auto.csv</code></a>, and both code tabs below read that file.</p>
 <p>Let <span class="math inline">\(y_i\)</span> be the miles per gallon and <span class="math inline">\(x_i\)</span> the horsepower of car <span class="math inline">\(i\)</span>. To predict miles per gallon from horsepower with a line, write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(\beta_{0}, \beta_{1})}^{\top}\)</span> and let <span class="math inline">\(\mathbf{X}\)</span> be the matrix whose row <span class="math inline">\(i\)</span> is <span class="math inline">\((1, x_i)\)</span>. The sum of squared errors is</p>
-<p><span class="math display">\[
+<p><span id="eqn-9b5730c7" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{}^2,
-\]</span></p>
+\]</span></span></p>
 <p>a scalar-valued function of the <span class="math inline">\(2 \times 1\)</span> vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Its <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-0af949c0" class="equation-anchor-auto"><span class="math display">\[
 \nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = -2\,{\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}).
-\]</span></p>
+\]</span></span></p>
 <p>By <a href="#/thm-first-order-condition" class="quarto-xref">Theorem&nbsp;2</a>, a minimizer of <span class="math inline">\(f\)</span> must make this gradient <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, which is the equation <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. The code below solves that equation and evaluates the gradient at the solution and at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 <div class="panel-tabset">
 <ul id="tabset-3" class="panel-tabset-tabby">
@@ -801,41 +801,41 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vpha
 </div>
 </section><section class="slide level2"><div id="thm-taylor-1d" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Taylor’s theorem with a second-order remainder)</strong></span> Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a> with <span class="math inline">\(a\)</span> less than <span class="math inline">\(b\)</span> (<span class="math inline">\(a &lt; b\)</span>), and let <span class="math inline">\(g\)</span> be a <a href="./linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> on <span class="math inline">\([a, b]\)</span> whose <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(g'\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([a, b]\)</span> and whose <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> <span class="math inline">\(g''\)</span> exists at every <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> of <span class="math inline">\((a, b)\)</span>. <!-- check-term-links: allow: exists says the second derivative is defined, which the linked definition covers --> Then there is a <span class="math inline">\(\tau\in (a, b)\)</span> with <span class="citation" data-cites="wikipedia_taylors_theorem"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span></p>
-<p><span class="math display">\[
+<p><span id="eqn-c69a24a9" class="equation-anchor-auto"><span class="math display">\[
 g(b) = g(a) + g'(a)\,(b - a) + \frac{1}{2}\,g''(\tau)\,(b - a)^2.
-\]</span></p>
+\]</span></span></p>
 </div>
 <p>This is the case <span class="math inline">\(n = 2\)</span> of <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, Theorem 5.15</span>, whose proof uses the mean value theorem, <!-- check-term-links: allow --> which these notes do not develop.</p>
 </section><section class="slide level2"><div id="exm-taylor-1d" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The remainder point for <span class="math inline">\(e^x\)</span>)</strong></span> Take <span class="math inline">\(g(x) = e^x\)</span> on <span class="math inline">\([0, 1]\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-c248bb44" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g' &amp;= g'' \\
 &amp;= g.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p><a href="#/thm-taylor-1d" class="quarto-xref">Theorem&nbsp;3</a> says <span class="math inline">\(e = 1 + 1 + \tfrac{1}{2}\,e^{\tau}\)</span> for some <span class="math inline">\(\tau\in (0, 1)\)</span>. Solving,</p>
-<p><span class="math display">\[
+<p><span id="eqn-b224f535" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 e^{\tau} &amp;= 2 (e - 2) \\
 &amp;\approx 2 \times 0.71828 \\
 &amp;= 1.43656,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(\tau= \log 1.43656 \approx 0.362\)</span>, where <span class="math inline">\(\log\)</span> is the <a href="./algebra-exponentials.html#def-natural-log">natural logarithm</a>. This <span class="math inline">\(\tau\)</span> is in <span class="math inline">\((0, 1)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-taylor-mv" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Second-order Taylor theorem in several variables)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first and second partial derivatives that are <a href="./vector-calculus-hessian.html#def-continuous-on">continuous on</a> <span class="math inline">\(\mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \in \mathbb{R}^p\)</span>. Then there is a <span class="math inline">\(\tau\in (0, 1)\)</span> with <span class="citation" data-cites="wikipedia_taylors_theorem"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span></p>
-<p><span class="math display">\[
+<p><span id="eqn-cf237a60" class="equation-anchor-auto"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})
 = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
 + {\mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
 + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
-\]</span></p>
+\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(g(t) \stackrel{\text{def}}{=}f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\)</span> for <span class="math inline">\(t \in \mathbb{R}\)</span>, the values of <span class="math inline">\(f\)</span> along the line through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\)</span> in the direction <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-inner-function">inner function</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span> has entries <span class="math inline">\(y_j = z_j + t h_j\)</span>, so <span class="math inline">\(\frac{\partial}{\partial t} y_j = h_j\)</span>, and its <a href="./vector-calculus-derivative-rules.html#def-vector-valued-derivative">derivative</a> is the <span class="math inline">\(1 \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\)</span>. By the <a href="./vector-calculus-derivative-rules.html#thm-chain-vec">vector chain rule</a> applied with the <a href="https://morrison-lab.github.io/mcs/functions.html#def-argument">argument</a> <span class="math inline">\(t\)</span>, the inner function <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span>, and the <a href="https://morrison-lab.github.io/mcs/functions.html#def-outer-function">outer function</a> <span class="math inline">\(f\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-a4f863c9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g'(t)
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})
@@ -844,9 +844,9 @@ g'(t)
 &amp;= \sum_{j=1}^ph_j\,\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}).
 &amp;&amp; \text{(matrix product)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The second step writes out the <a href="./linear-algebra-matrix-multiplication.html#def-matrix-mult">matrix product</a>. <span class="math inline">\(g'\)</span> is <a href="./vector-calculus-hessian.html#def-continuous-several">continuous</a>: <span class="math inline">\(t \mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span> is continuous, since <span class="math inline">\(\mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}) - (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right\rVert\mathclose{} = \mathopen{}\left|s - t\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}\)</span>, each <span class="math inline">\(\frac{\partial}{\partial x_j} f\)</span> is continuous by assumption, and compositions, sums and constant multiples of continuous functions are continuous. Each <span class="math inline">\(\frac{\partial}{\partial x_j} f\)</span> has continuous partial derivatives, the second partial derivatives of <span class="math inline">\(f\)</span>, so the same chain-rule computation applies to it: <span class="math inline">\(\frac{\partial}{\partial t} \mathopen{}\left[\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right]\mathclose{} = \sum_{i=1}^ph_i\,\frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right)\mathclose{}\)</span>. So</p>
-<p><span class="math display">\[
+<p><span id="eqn-8efe401a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g''(t)
 &amp;= \sum_{j=1}^ph_j \sum_{i=1}^ph_i\,\frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right)\mathclose{}
@@ -858,9 +858,9 @@ g''(t)
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 &amp;&amp; \text{(matrix product)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The last step is again the <a href="./linear-algebra-matrix-multiplication.html#def-matrix-mult">matrix product</a>. Now apply <a href="#/thm-taylor-1d" class="quarto-xref">Theorem&nbsp;3</a> to <span class="math inline">\(g\)</span> on <span class="math inline">\([0, 1]\)</span>: there is a <span class="math inline">\(\tau\in (0, 1)\)</span> with</p>
-<p><span class="math display">\[
+<p><span id="eqn-43f4b0c6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})
 &amp;= g(1)
@@ -878,26 +878,26 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom
 &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) + {\mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 &amp;&amp; \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-taylor-mv" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (For a quadratic form the expansion is exact)</strong></span> Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\(\mathbf{S}\)</span> symmetric and constant. Its <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> is <span class="math inline">\(\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (<a href="./vector-calculus-derivative-rules.html#cor-quadratic-form-symmetric">quadratic form gradient</a>) and its <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> is <span class="math inline">\(2 \mathbf{S}\)</span> at every <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> (<a href="./vector-calculus-hessian.html#thm-hessian-quadratic">quadratic form Hessian</a>), so whatever <span class="math inline">\(\tau\)</span> is, <a href="#/thm-taylor-mv" class="quarto-xref">Theorem&nbsp;4</a> reads</p>
-<p><span class="math display">\[
+<p><span id="eqn-24ef28b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + {(2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} (2 \mathbf{S}) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \\
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>using</p>
-<p><span class="math display">\[
+<p><span id="eqn-e149dea1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {(2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})}^{\top} &amp;= 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top}\,{\mathbf{S}}^{\top} \\
 &amp;= 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Multiplying out directly gives the same:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f8893e13" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
@@ -906,7 +906,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 &amp;&amp; \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} = {({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})}^{\top} \text{, which equals } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-strict-local-minimizer" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Strict local minimizer)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span>. A point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is a <strong>strict local minimizer</strong> of <span class="math inline">\(f\)</span> if there is a number <span class="math inline">\(\delta&gt; 0\)</span> such that <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) &lt; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> in the <a href="./vector-calculus-hessian.html#def-ball">open ball</a> <span class="math inline">\({B_{\delta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}\)</span> of radius <span class="math inline">\(\delta\)</span> around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>.</p>
@@ -916,13 +916,13 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom
 <ul>
 <li>
 <p><span class="math inline">\(f(x) = (x - 2)^2\)</span> has</p>
-<p><span class="math display">\[
+<p><span id="eqn-b5252b52" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(2) &amp;= 0 \\
 &amp;&lt; (x - 2)^2 \\
 &amp;= f(x)
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for every <span class="math inline">\(x \ne 2\)</span>, so <span class="math inline">\(2\)</span> is a strict local minimizer (any <span class="math inline">\(\delta&gt; 0\)</span> works).</p>
 </li>
 <li><p>A constant function <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0\)</span> has <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for all <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, so every <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> is a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a>, but no point is a strict one: <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) &lt; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> never holds.</p></li>
@@ -933,7 +933,7 @@ f(2) &amp;= 0 \\
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the <a href="./linear-algebra-decompositions.html#thm-spectral">spectral theorem</a>, write <span class="math inline">\(\mathbf{A} = \mathbf{Q} \mathbf{\Lambda} {\mathbf{Q}}^{\top}\)</span> with <span class="math inline">\(\mathbf{Q}\)</span> an <a href="./linear-algebra-special-matrices.html#def-orthogonal-matrix">orthogonal matrix</a> and <span class="math inline">\(\mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \ldots, \lambda_p)\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-b3b8b344" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{Q} \mathbf{\Lambda} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
@@ -954,21 +954,21 @@ f(2) &amp;= 0 \\
 &amp;= \lambda_{\min}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}^2.
 &amp;&amp; \text{(orthogonal matrices preserve length)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The second step is the <a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">transpose of a product</a>. The last step applies <a href="./linear-algebra-special-matrices.html#thm-orthogonal-norm">orthogonal matrices preserve length</a> to <span class="math inline">\({\mathbf{Q}}^{\top}\)</span>. That theorem applies because <span class="math inline">\({\mathbf{Q}}^{\top}\)</span> is an <a href="./linear-algebra-special-matrices.html#def-orthogonal-matrix">orthogonal matrix</a>: since <span class="math inline">\(\mathbf{Q}\)</span> is <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square</a> with <span class="math inline">\({\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_p\)</span>, also <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top} = \mathbf{I}_p\)</span>, so</p>
-<p><span class="math display">\[
+<p><span id="eqn-8bc22539" class="equation-anchor-auto"><span class="math display">\[
 {({\mathbf{Q}}^{\top})}^{\top} {\mathbf{Q}}^{\top} = \mathbf{Q} {\mathbf{Q}}^{\top} = \mathbf{I}_p.
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-qf-eigen-bound" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Checking the bound)</strong></span> <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> has <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, so <span class="math inline">\(\lambda_{\min} = 1\)</span>. At <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = {(1, 0)}^{\top}\)</span>, <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = 2 \ge 1 \cdot 1\)</span>. At <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = {(1, -1)}^{\top}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-8cbf5d6d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} &amp;= 2 - 1 - 1 + 2 \\
 &amp;= 2 \\
 &amp;= 1 \cdot 2:
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>the bound holds with equality, since this <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span> is an eigenvector for <span class="math inline">\(\lambda_{\min}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="lem-qf-entry-bound" class="theorem lemma">
@@ -976,7 +976,7 @@ f(2) &amp;= 0 \\
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = {(\mathopen{}\left|h_1\right|\mathclose{}, \ldots, \mathopen{}\left|h_p\right|\mathclose{})}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = {(1, \ldots, 1)}^{\top}\)</span>, both in <span class="math inline">\(\mathbb{R}^p\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-9728580a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{E} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right|\mathclose{}
 &amp;= \mathopen{}\left|\sum_{i=1}^p\sum_{j=1}^ph_i\,e_{ij}\,h_j\right|\mathclose{}
@@ -1000,25 +1000,25 @@ f(2) &amp;= 0 \\
 &amp;= m\,p\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}^2.
 &amp;&amp; \text{(} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}\right\rVert\mathclose{}^2 = p \text{ and } \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right\rVert\mathclose{}^2 = \textstyle\sum_i h_i^2 \text{, which equals } \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}^2 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The steps use the <a href="./linear-algebra-matrix-multiplication.html#def-matrix-mult">matrix product</a>, the <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> and the <a href="./linear-algebra-inner-products.html#thm-cauchy-schwarz">Cauchy-Schwarz inequality</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-qf-entry-bound" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Checking the bound)</strong></span> Let <span class="math inline">\(\mathbf{E} = \begin{bmatrix} 0.1 &amp; -0.2 \\ -0.2 &amp; 0.1 \end{bmatrix}\)</span>, so <span class="math inline">\(m = 0.2\)</span> works. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = {(1, 1)}^{\top}\)</span>, so <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}^2 = 2\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-173eb730" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{E} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} &amp;= 0.1 - 0.2 - 0.2 + 0.1 \\
 &amp;= -0.2,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-8bac176d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left|-0.2\right|\mathclose{} &amp;= 0.2 \\
 &amp;\le 2 \cdot 0.2 \cdot 2 \\
 &amp;= 0.8.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-second-order-condition" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Second-order sufficient condition)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first and second partial derivatives that are <a href="./vector-calculus-hessian.html#def-continuous-on">continuous on</a> <span class="math inline">\(\mathbb{R}^p\)</span>. If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is a stationary point of <span class="math inline">\(f\)</span> (<a href="#/def-stationary-point" class="quarto-xref">Definition&nbsp;1</a>) and <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)\)</span> is <a href="./linear-algebra-definite-matrices.html#def-positive-definite">positive definite</a>, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is a strict local minimizer of <span class="math inline">\(f\)</span> (<a href="#/def-strict-local-minimizer" class="quarto-xref">Definition&nbsp;2</a>).</p>
@@ -1026,7 +1026,7 @@ f(2) &amp;= 0 \\
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)\)</span> is positive definite, and so symmetric, so its smallest <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a> <span class="math inline">\(\lambda\)</span> is positive, by the <a href="./linear-algebra-definite-matrices.html#thm-definite-eigenvalues">eigenvalue test for definiteness</a>. Each of the <span class="math inline">\(p^2\)</span> entries of <span class="math inline">\(\mathbf{H}_f\)</span> is <a href="./vector-calculus-hessian.html#def-continuous-several">continuous at</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>: for <span class="math inline">\(\varepsilon= \lambda/ (2p)\)</span> there is a <span class="math inline">\(\delta_{ij} &gt; 0\)</span> with <span class="math inline">\(\mathopen{}\left|\mathopen{}\left[\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right]\mathclose{}_{ij} - \mathopen{}\left[\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)\right]\mathclose{}_{ij}\right|\mathclose{} &lt; \lambda/ (2p)\)</span> whenever <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} &lt; \delta_{ij}\)</span>. Let <span class="math inline">\(\delta\)</span> be the smallest of these <span class="math inline">\(p^2\)</span> numbers.</p>
 <p>Now let <span class="math inline">\(0 &lt; \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{} &lt; \delta\)</span>. By <a href="#/thm-taylor-mv" class="quarto-xref">Theorem&nbsp;4</a> there is a <span class="math inline">\(\tau\in (0, 1)\)</span> for which the first step of the next display holds; let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\)</span> and <span class="math inline">\(\mathbf{E} \stackrel{\text{def}}{=}\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) - \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)\)</span>. Since <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} = \tau\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{} &lt; \delta\)</span>, every entry of <span class="math inline">\(\mathbf{E}\)</span> has absolute value less than <span class="math inline">\(\lambda/ (2p)\)</span>, so <a href="#/lem-qf-entry-bound" class="quarto-xref">Lemma&nbsp;2</a> applies with <span class="math inline">\(m = \lambda/ (2p)\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cee1b0c8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)
 &amp;= {\mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*)\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
@@ -1053,7 +1053,7 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 &amp;&gt; 0.
 &amp;&amp; \text{(} \lambda&gt; 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) &lt; f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> whenever <span class="math inline">\(0 &lt; \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} &lt; \delta\)</span> (take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>).</p>
 </div>
 </section><section class="slide level2"><div id="exm-second-order-condition" class="theorem example">
@@ -1061,12 +1061,12 @@ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom
 <ul>
 <li>
 <p><span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2 - 2 x_1\)</span> has the stationary point <span class="math inline">\({(1, 0)}^{\top}\)</span> (<a href="#/exm-stationary-point" class="quarto-xref">Example&nbsp;2</a>), and its Hessian is</p>
-<p><span class="math display">\[
+<p><span id="eqn-2b3b0494" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix} \\
 &amp;= 2 \mathbf{I}_2,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is <a href="./linear-algebra-definite-matrices.html#def-positive-definite">positive definite</a>, so <span class="math inline">\({(1, 0)}^{\top}\)</span> is a <a href="#/def-strict-local-minimizer">strict local minimizer</a>.</p>
 </li>
 <li><p><span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2\)</span> has the stationary point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and Hessian <span class="math inline">\(\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; -2 \end{bmatrix}\)</span>, which is not positive definite (<span class="math inline">\({(0, 1)}^{\top}\)</span> gives <span class="math inline">\(-2\)</span>). Indeed, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is not a <a href="./algebra-basics.html#def-local-minimizer">local minimizer</a> (<a href="#/exm-first-order-condition" class="quarto-xref">Example&nbsp;3</a>).</p></li>
@@ -1368,20 +1368,20 @@ Figure&nbsp;4: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 </section><section class="slide level2"><div id="exm-second-order-inconclusive" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (The condition is sufficient, not necessary)</strong></span> <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^4\)</span> and <span class="math inline">\(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^4\)</span> both have gradient <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and the same Hessian there, <span class="math inline">\(\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span>, since</p>
-<p><span class="math display">\[
+<p><span id="eqn-ebc52bc9" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial x_2} \mathopen{}\left(\frac{\partial}{\partial x_2} (\pm x_2^4)\right)\mathclose{} &amp;= \pm 12 x_2^2 \\
 &amp;= 0
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>at <span class="math inline">\(x_2 = 0\)</span>. That Hessian is not positive definite (<span class="math inline">\({(0, 1)}^{\top}\)</span> gives <span class="math inline">\(0\)</span>), so <a href="#/thm-second-order-condition" class="quarto-xref">Theorem&nbsp;5</a> says nothing about either function. In fact <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is a strict local minimizer of <span class="math inline">\(f\)</span>, since <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &gt; 0 = f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\)</span> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, but not a local minimizer of <span class="math inline">\(g\)</span>, since</p>
-<p><span class="math display">\[
+<p><span id="eqn-fc8a6349" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g(0, t) &amp;= -t^4 \\
 &amp;&lt; 0 \\
 &amp;= g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for <span class="math inline">\(t \ne 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-local-maximizer" class="theorem definition">
@@ -1389,7 +1389,7 @@ g(0, t) &amp;= -t^4 \\
 </div>
 </section><section class="slide level2"><div id="exm-local-maximizer" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (A local maximizer)</strong></span> Let <span class="math inline">\(f(x) = 1 - x^2\)</span>. For every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-ba22b61b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(0) - f(x)
 &amp;= 1 - (1 - x^2)
@@ -1401,7 +1401,7 @@ f(0) - f(x)
 &amp;\ge 0,
 &amp;&amp; \text{(a square)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(f(0) \ge f(x)\)</span> for all <span class="math inline">\(x\)</span>, and <span class="math inline">\(0\)</span> is a local maximizer of <span class="math inline">\(f\)</span> with any <span class="math inline">\(\delta&gt; 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-saddle-point" class="theorem definition">
@@ -1409,12 +1409,12 @@ f(0) - f(x)
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-saddle-point" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (A saddle point)</strong></span> Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2\)</span>. Its <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-d9601d79" class="equation-anchor-auto"><span class="math display">\[
 \nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(2 x_1,\ -2 x_2\right)\mathclose{}}^{\top}.
-\]</span></p>
+\]</span></span></p>
 <p>At <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, the gradient is <span class="math inline">\(\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span> is a stationary point.</p>
 <p>For every <span class="math inline">\(t \ne 0\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-df7ea87d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(t, 0)
 &amp;= t^2
@@ -1436,7 +1436,7 @@ f(0, t)
 &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}).
 &amp;&amp; \text{(substitute)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So every ball around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span> contains a point with a larger value of <span class="math inline">\(f\)</span> and a point with a smaller one. Hence <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span> is neither a local minimizer nor a local maximizer, and it is a saddle point. <a href="#/fig-saddle-point" class="quarto-xref">Figure&nbsp;5</a> shows the surface: the curve <span class="math inline">\(t \mapsto f(t, 0)\)</span> rises from the origin along the <span class="math inline">\(x_1\)</span> axis, and the curve <span class="math inline">\(t \mapsto f(0, t)\)</span> falls from the origin along the <span class="math inline">\(x_2\)</span> axis.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>sp_x_sf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">61</span>)</span>
 <span id="cb13-2"><a aria-label="2"></a>sp_grid_sf <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">x1 =</span> sp_x_sf, <span class="at">x2 =</span> sp_x_sf)</span>
@@ -1588,18 +1588,67 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1608,12 +1657,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1630,35 +1686,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [

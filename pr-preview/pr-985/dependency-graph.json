@@ -124,16 +124,6 @@
    "url": "https://morrison-lab.github.io/mcs/functions.html#def-inverse-function"
   },
   {
-   "id": "mcs/functions#def-operation",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-operation",
-   "kind": "def",
-   "title": "operation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-operation"
-  },
-  {
    "id": "mcs/functions#def-outer-function",
    "site": "mcs",
    "page": "functions",
@@ -10026,22 +10016,6 @@
   [
    "mds/linear-algebra-linear-maps#def-normal-vector",
    "mds/linear-algebra-linear-maps#def-hyperplane"
-  ],
-  [
-   "mds/linear-algebra-linear-maps#def-preserves-operation",
-   "mcs/functions#def-argument"
-  ],
-  [
-   "mds/linear-algebra-linear-maps#def-preserves-operation",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mds/linear-algebra-linear-maps#def-preserves-operation",
-   "mcs/functions#def-operation"
-  ],
-  [
-   "mds/linear-algebra-linear-maps#def-preserves-operation",
-   "mcs/proof-writing#def-universal-quantifier"
   ],
   [
    "mds/linear-algebra-linear-maps#def-preserves-operation",

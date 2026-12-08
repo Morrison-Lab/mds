@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:03:07 (PST)
+Last modified: 2026-12-07 23:18:16 (PST)
 
 # 1 Linear and affine maps
 
 > **NOTE:**
 >
-> **Definition 1 (Preserving an operation)** Let $f: \mathbb{R}^p \to \mathbb{R}^m$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function), let $g$ be an [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) on $\mathbb{R}^p$ with $k \in {\mathbb{Z}_{> 0}}$ [inputs](https://morrison-lab.github.io/mcs/functions.html#def-argument), and let $h$ be an operation on $\mathbb{R}^m$ with $k$ inputs. So $g$ turns $k$ [vectors](linear-algebra-vectors.llms.md#def-column-vector) in $\mathbb{R}^p$ into a vector in $\mathbb{R}^p$, and $h$ turns $k$ vectors in $\mathbb{R}^m$ into a vector in $\mathbb{R}^m$. The function $f$ **preserves** $g$ as $h$ if applying $g$ and then $f$ gives the same result as applying $f$ and then $h$: [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \in \mathbb{R}^p$,
+> **Definition 1 (Preserving an operation)** Let $f: \mathbb{R}^p \to \mathbb{R}^m$ be a [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function), let $g$ be an [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) on $\mathbb{R}^p$ with $k \in {\mathbb{Z}_{> 0}}$ [inputs](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-argument), and let $h$ be an operation on $\mathbb{R}^m$ with $k$ inputs. So $g$ turns $k$ [vectors](linear-algebra-vectors.llms.md#def-column-vector) in $\mathbb{R}^p$ into a vector in $\mathbb{R}^p$, and $h$ turns $k$ vectors in $\mathbb{R}^m$ into a vector in $\mathbb{R}^m$. The function $f$ **preserves** $g$ as $h$ if applying $g$ and then $f$ gives the same result as applying $f$ and then $h$: [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \in \mathbb{R}^p$,
 >
 > $$f(g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)) = h(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1), \ldots, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)) \tag{1}$$
 >
@@ -18,7 +18,7 @@ Last modified: 2026-12-07 13:03:07 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Cubing preserves multiplication but not addition)** The function $f(x) = x^3$ on $\mathbb{R}$ (so $p = m = 1$) [preserves](#def-preserves-operation) multiplication, the [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) $g(x, y) = x y$ with $k = 2$ inputs, taken as both $g$ and $h$. For $x, y \in \mathbb{R}$:
+> **Example 1 (Cubing preserves multiplication but not addition)** The function $f(x) = x^3$ on $\mathbb{R}$ (so $p = m = 1$) [preserves](#def-preserves-operation) multiplication, the [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) $g(x, y) = x y$ with $k = 2$ inputs, taken as both $g$ and $h$. For $x, y \in \mathbb{R}$:
 >
 > $$\begin{aligned}
 > f(x y) &= (x y)^3 \\
@@ -31,7 +31,7 @@ Last modified: 2026-12-07 13:03:07 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The exponential function preserves addition as multiplication)** The function $f(x) = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ on $\mathbb{R}$ (so $p = m = 1$) [preserves](#def-preserves-operation) addition as multiplication: take $g(x, y) = x + y$ and $h(u, v) = u v$, each an [operation](https://morrison-lab.github.io/mcs/functions.html#def-operation) on $\mathbb{R}$ with $k = 2$ inputs. For $x, y \in \mathbb{R}$:
+> **Example 2 (The exponential function preserves addition as multiplication)** The function $f(x) = {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ on $\mathbb{R}$ (so $p = m = 1$) [preserves](#def-preserves-operation) addition as multiplication: take $g(x, y) = x + y$ and $h(u, v) = u v$, each an [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) on $\mathbb{R}$ with $k = 2$ inputs. For $x, y \in \mathbb{R}$:
 >
 > $$\begin{aligned}
 > f(x + y) &= {\operatorname{exp}\mathopen{}\left\{x + y\right\}\mathclose{}} \\

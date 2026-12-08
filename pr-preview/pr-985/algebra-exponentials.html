@@ -222,36 +222,6 @@ cookieconsent.run({
 <script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
 <script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -261,16 +231,6 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -292,6 +252,36 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -302,14 +292,34 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
   border-left-color: #757575;
 }
-div.callout-tbl.callout-style-default .callout-header {
+div.callout-fig.callout-style-default .callout-header {
   background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
@@ -322,25 +332,15 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
+div.callout-tbl.callout {
   border-left-color: #757575;
 }
-div.callout-fig.callout-style-default .callout-header {
+div.callout-tbl.callout-style-default .callout-header {
   background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1341,7 +1341,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-07 13:03:07 (PST)</p>
+      <p class="date">Last modified: 2026-12-07 23:18:16 (PST)</p>
     </div>
   </div>
   
@@ -1366,7 +1366,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div id="def-exponential-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Exponential function)</strong></span> The <strong>exponential function</strong> <span class="citation" data-cites="wikipedia_exponential_function"><a href="#ref-wikipedia_exponential_function" role="doc-biblioref">[1]</a></span> <span class="math inline">\(\operatorname{exp}: \mathbb{R}\to (0, \infty)\)</span> is</p>
-<p><span class="math display">\[{\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \stackrel{\text{def}}{=}\lim_{n \to \infty} \mathopen{}\left(1 + \frac{x}{n}\right)\mathclose{}^n,\]</span></p>
+<p><span id="eqn-12343f3e" class="equation-anchor-auto"><span class="math display">\[{\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}} \stackrel{\text{def}}{=}\lim_{n \to \infty} \mathopen{}\left(1 + \frac{x}{n}\right)\mathclose{}^n,\]</span></span></p>
 <p>the <a href="./algebra-polynomials.html#def-sequence-limit">limit</a>, as <span class="math inline">\(n \to \infty\)</span>, of the <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a> <span class="math inline">\(\mathopen{}\left(1 + \frac{x}{1}\right)\mathclose{}^1, \mathopen{}\left(1 + \frac{x}{2}\right)\mathclose{}^2, \mathopen{}\left(1 + \frac{x}{3}\right)\mathclose{}^3, \ldots\)</span>. That limit exists for every real number <span class="math inline">\(x\)</span>, and it is positive.</p>
 </div>
 </div>
@@ -1463,7 +1463,7 @@ Figure&nbsp;1: The exponential function for x from -3 to 2.
 <div class="callout-body-container callout-body">
 <div id="def-euler-number" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Euler’s number)</strong></span> <strong>Euler’s number</strong> <span class="citation" data-cites="wikipedia_e_mathematical_constant"><a href="#ref-wikipedia_e_mathematical_constant" role="doc-biblioref">[2]</a></span> is</p>
-<p><span class="math display">\[e \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = 2.71828\ldots\]</span></p>
+<p><span id="eqn-fc018ffb" class="equation-anchor-auto"><span class="math display">\[e \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = 2.71828\ldots\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1563,7 +1563,7 @@ Figure&nbsp;1: The exponential function for x from -3 to 2.
 <div class="callout-body-container callout-body">
 <div id="def-real-power" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Power with a real exponent)</strong></span> For a real number <span class="math inline">\(a &gt; 0\)</span> and a real number <span class="math inline">\(b\)</span>,</p>
-<p><span class="math display">\[a^b \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{b \cdot{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}\right\}\mathclose{}}.\]</span></p>
+<p><span id="eqn-bdb67f10" class="equation-anchor-auto"><span class="math display">\[a^b \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{b \cdot{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}\right\}\mathclose{}}.\]</span></span></p>
 <p>When <span class="math inline">\(b\)</span> is an integer, this agrees with <a href="./algebra-basics.html#def-power">Definition&nbsp;4 in Equalities, Inequalities and Minimizers</a> and <a href="./algebra-basics.html#def-power-integer">Definition&nbsp;8 in Equalities, Inequalities and Minimizers</a>.</p>
 </div>
 </div>
@@ -1586,18 +1586,18 @@ Figure&nbsp;1: The exponential function for x from -3 to 2.
 <ul>
 <li>
 <p><span class="math inline">\(2^3 = {\operatorname{exp}\mathopen{}\left\{3 \cdot{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\right\}\mathclose{}} \approx {\operatorname{exp}\mathopen{}\left\{3 \cdot 0.69315\right\}\mathclose{}} \approx {\operatorname{exp}\mathopen{}\left\{2.07944\right\}\mathclose{}} \approx 8\)</span>, which agrees with</p>
-<p><span class="math display">\[
+<p><span id="eqn-18ba72ec" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2^3 &amp;= 2 \cdot 2 \cdot 2 \\
 &amp;= 8
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>from <a href="./algebra-basics.html#def-power">Definition&nbsp;4 in Equalities, Inequalities and Minimizers</a>.</p>
 </li>
 <li><p><span class="math inline">\(2^{1/2} = {\operatorname{exp}\mathopen{}\left\{\frac{1}{2} \cdot{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\right\}\mathclose{}} \approx {\operatorname{exp}\mathopen{}\left\{0.34657\right\}\mathclose{}} \approx 1.41421\)</span>, which is <span class="math inline">\(\sqrt{2}\)</span> (<a href="./algebra-basics.html#def-square-root">Definition&nbsp;9 in Equalities, Inequalities and Minimizers</a>).</p></li>
 <li>
 <p>For every real <span class="math inline">\(x\)</span>, with base <span class="math inline">\(e\)</span> (<a href="#def-euler-number" class="quarto-xref">Definition&nbsp;2</a>):</p>
-<p><span class="math display">\[
+<p><span id="eqn-04f1bf7c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 e^x
 &amp;= {\operatorname{exp}\mathopen{}\left\{x \cdot{\operatorname{log}\mathopen{}\left\{e\right\}\mathclose{}}\right\}\mathclose{}}
@@ -1609,7 +1609,7 @@ e^x
 &amp;= {\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}
 &amp;&amp; \text{(}\href{algebra-sums.html#thm-mult-one}{\text{Theorem~4 in Sums, Products and Quotients}}\text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(e^x\)</span> and <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}\)</span> are two names for the same number.</p>
 </li>
 </ul>
@@ -1762,7 +1762,7 @@ e^x
 <div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-logarithm-formula" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The logarithm to base <span class="math inline">\(b\)</span> through the natural logarithm). </span>For each <span class="math inline">\(x &gt; 0\)</span>, exactly one <span class="math inline">\(y\)</span> satisfies <a href="#def-logarithm" class="quarto-xref">Definition&nbsp;5</a>, and <span class="math display">\[\log_b x = \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}}.\]</span></p>
+<p><span class="proof-title"><em>Remark 2</em> (The logarithm to base <span class="math inline">\(b\)</span> through the natural logarithm). </span>For each <span class="math inline">\(x &gt; 0\)</span>, exactly one <span class="math inline">\(y\)</span> satisfies <a href="#def-logarithm" class="quarto-xref">Definition&nbsp;5</a>, and <span id="eqn-9998a59c" class="equation-anchor-auto"><span class="math display">\[\log_b x = \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}}.\]</span></span></p>
 <p>To see why, note that by <a href="#def-real-power" class="quarto-xref">Definition&nbsp;4</a>, <span class="math inline">\(b^y = {\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}}\)</span>, so we need <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}} = x\)</span>. If <span class="math inline">\(y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\)</span>, then <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\right\}\mathclose{}} = x\)</span>, by part 1 of <a href="#thm-exp-log-inverse" class="quarto-xref">Theorem&nbsp;1</a>. Conversely, if <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}} = x\)</span>, then applying <span class="math inline">\(\operatorname{log}\)</span> to both sides gives <span class="math inline">\(y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\)</span>, by part 2 of <a href="#thm-exp-log-inverse" class="quarto-xref">Theorem&nbsp;1</a>. Since <span class="math inline">\(b \ne 1\)</span>, <span class="math inline">\({\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} \ne 0\)</span>, so we can divide by it, and <span class="math inline">\(y = \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}}\)</span> is the only solution.</p>
 </div>
 </div>
@@ -1782,9 +1782,9 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-log-prod" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Logarithm of a product)</strong></span> If <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(b &gt; 0\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-9d37264d" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{a \cdot b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1803,7 +1803,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="cor-log-quot" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Logarithm of a quotient)</strong></span> If <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(b &gt; 0\)</span>, then</p>
-<p><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-a72ad773" class="equation-anchor-auto"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1822,7 +1822,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(b &gt; 0\)</span>, the quotient <span class="math inline">\(\frac{a}{b}\)</span> is positive, so <a href="#thm-log-prod" class="quarto-xref">Theorem&nbsp;2</a> applies to the product <span class="math inline">\(\frac{a}{b} \cdot b\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-f71ede45" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
 &amp;= {\operatorname{log}\mathopen{}\left\{\frac{a}{b} \cdot b\right\}\mathclose{}}
@@ -1831,7 +1831,7 @@ e^x
 &amp;= {\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}
 &amp;&amp; \text{(logarithm of a product)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The second step applies <a href="#thm-log-prod" class="quarto-xref">Theorem&nbsp;2</a>. Subtracting <span class="math inline">\({\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\)</span> from both sides gives <span class="math inline">\({\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}}\)</span>.</p>
 </div>
 </div>
@@ -1851,7 +1851,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="cor-log-recip" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (Logarithm of a reciprocal)</strong></span> If <span class="math inline">\(a &gt; 0\)</span>, then the <a href="#def-natural-log">natural logarithm</a> of <span class="math inline">\(\frac{1}{a}\)</span> is the negative of the natural logarithm of <span class="math inline">\(a\)</span>:</p>
-<p><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\frac{1}{a}\right\}\mathclose{}} = -{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-5fdfe344" class="equation-anchor-auto"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{\frac{1}{a}\right\}\mathclose{}} = -{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1870,7 +1870,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(1 &gt; 0\)</span> and <span class="math inline">\(a &gt; 0\)</span>, <a href="#cor-log-quot" class="quarto-xref">Corollary&nbsp;1</a> applies to the <a href="./algebra-sums.html#def-quotient">quotient</a> <span class="math inline">\(\frac{1}{a}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-00fd1fc1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}\mathopen{}\left\{\frac{1}{a}\right\}\mathclose{}}
 &amp;= {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
@@ -1882,7 +1882,7 @@ e^x
 &amp;= -{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
 &amp;&amp; \text{(} 0 - c = -c \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The first step applies <a href="#cor-log-quot" class="quarto-xref">Corollary&nbsp;1</a>, and the second uses <span class="math inline">\({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0\)</span> from <a href="#exm-natural-log" class="quarto-xref">Example&nbsp;3</a>.</p>
 </div>
 </div>
@@ -1901,7 +1901,7 @@ e^x
 <div id="callout-21" class="callout-21-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-log-recip" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The logarithm of <span class="math inline">\(\frac{1}{\text{e}}\)</span>)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 7 (The logarithm of <span class="math inline">\(\frac{1}{\text{e}}\)</span>)</strong></span> <span id="eqn-22f2cd53" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{log}\mathopen{}\left\{\frac{1}{\text{e}}\right\}\mathclose{}}
 &amp;= -{\operatorname{log}\mathopen{}\left\{\text{e}\right\}\mathclose{}}
@@ -1910,7 +1910,7 @@ e^x
 &amp;= -1
 &amp;&amp; \text{(} {\operatorname{log}\mathopen{}\left\{\text{e}\right\}\mathclose{}} = 1 \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The first step applies <a href="#cor-log-recip">the logarithm of a reciprocal</a>, and the second uses <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\text{e}\right\}\mathclose{}} = 1\)</span> from <a href="#exm-natural-log" class="quarto-xref">Example&nbsp;3</a>.</p>
 <p>The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\frac{1}{x}\right\}\mathclose{}}\)</span> is the graph of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\)</span> reflected across the horizontal axis. The dots mark <span class="math inline">\((\text{e}, 1)\)</span> on the graph of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\)</span> and <span class="math inline">\((\text{e}, -1)\)</span> on the graph of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\frac{1}{x}\right\}\mathclose{}}\)</span>.</p>
 <div class="cell">
@@ -1965,9 +1965,9 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-log-exp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Logarithm of a power)</strong></span> If <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(b \in \mathbb{R}\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-0daf2f22" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{a^b\right\}\mathclose{}} = b \cdot{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1986,7 +1986,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-exp-sum" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Exponential of a sum)</strong></span> The exponential of a sum is equal to the product of the exponentials of its <a href="./algebra-sums.html#def-term">terms</a>:</p>
-<p><span class="math display">\[{\operatorname{exp}\mathopen{}\left\{a+b\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}}\]</span></p>
+<p><span id="eqn-76348d1e" class="equation-anchor-auto"><span class="math display">\[{\operatorname{exp}\mathopen{}\left\{a+b\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2023,7 +2023,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="cor-exp-sum" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 3 (Exponential of a difference)</strong></span> The exponential of a difference is the exponential of the first term divided by the exponential of the second term:</p>
-<p><span class="math display">\[{\operatorname{exp}\mathopen{}\left\{a-b\right\}\mathclose{}} = \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}}}\]</span></p>
+<p><span id="eqn-96be441e" class="equation-anchor-auto"><span class="math display">\[{\operatorname{exp}\mathopen{}\left\{a-b\right\}\mathclose{}} = \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}}}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2060,9 +2060,9 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-power-one" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Powers of 1 and first powers)</strong></span> For every <span class="math inline">\(b \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[1^b = 1,\]</span></p>
+<p><span id="eqn-660cab4c" class="equation-anchor-auto"><span class="math display">\[1^b = 1,\]</span></span></p>
 <p>and for every <span class="math inline">\(a \in \mathbb{R}\)</span>,</p>
-<p><span class="math display">\[a^1 = a.\]</span></p>
+<p><span id="eqn-70406e29" class="equation-anchor-auto"><span class="math display">\[a^1 = a.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2081,7 +2081,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-power-sum" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Power of a sum)</strong></span> If <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(b, c \in \mathbb{R}\)</span>, then</p>
-<p><span class="math display">\[a^{b+c} = a^b \cdot a^c\]</span></p>
+<p><span id="eqn-809d6172" class="equation-anchor-auto"><span class="math display">\[a^{b+c} = a^b \cdot a^c\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2100,19 +2100,19 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="exm-power-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Power of a sum)</strong></span> With <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = 3\)</span>, and <span class="math inline">\(c = 4\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-8fde3847" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2^{3+4} &amp;= 2^7 \\
 &amp;= 128,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-feb418b6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2^3 \cdot 2^4 &amp;= 8 \cdot 16 \\
 &amp;= 128.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2131,7 +2131,7 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-power-product" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Power of a product)</strong></span> If <span class="math inline">\(a, b &gt; 0\)</span> and <span class="math inline">\(c \in \mathbb{R}\)</span>, then</p>
-<p><span class="math display">\[(ab)^c = a^c \cdot b^c\]</span></p>
+<p><span id="eqn-6ea62f3a" class="equation-anchor-auto"><span class="math display">\[(ab)^c = a^c \cdot b^c\]</span></span></p>
 <p>When <span class="math inline">\(c\)</span> is a positive integer, the same identity holds for all <span class="math inline">\(a, b \in \mathbb{R}\)</span>, because both sides are products of <span class="math inline">\(c\)</span> copies of <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span> copies of <span class="math inline">\(b\)</span>, which can be regrouped by <a href="./algebra-sums.html#thm-prod-symmetric">Theorem&nbsp;5 in Sums, Products and Quotients</a> and <a href="./algebra-sums.html#thm-prod-assoc">Theorem&nbsp;6 in Sums, Products and Quotients</a>.</p>
 </div>
 </div>
@@ -2151,19 +2151,19 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="exm-power-product" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Power of a product)</strong></span> With <span class="math inline">\(a = 2\)</span>, <span class="math inline">\(b = 3\)</span>, and <span class="math inline">\(c = 2\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-66d7f917" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (2 \cdot 3)^2 &amp;= 6^2 \\
 &amp;= 36,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-79bc2f6b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2^2 \cdot 3^2 &amp;= 4 \cdot 9 \\
 &amp;= 36.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2182,13 +2182,13 @@ e^x
 <div class="callout-body-container callout-body">
 <div id="thm-double-exp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Power of a power)</strong></span> If <span class="math inline">\(a &gt; 0\)</span> and <span class="math inline">\(b, c \in \mathbb{R}\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-f015ad01" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a^{bc}
 &amp;= \mathopen{}\left(a^b\right)\mathclose{}^c \\
 &amp;= \mathopen{}\left(a^c\right)\mathclose{}^b
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2207,7 +2207,7 @@ a^{bc}
 <div class="callout-body-container callout-body">
 <div id="exm-double-exp-negative-base" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (A negative base)</strong></span> With <span class="math inline">\(a = -1\)</span>, <span class="math inline">\(b = 2\)</span>, and <span class="math inline">\(c = \frac{1}{2}\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-1b76a71f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a^{bc}
 &amp;= (-1)^{2 \cdot\frac{1}{2}}
@@ -2216,9 +2216,9 @@ a^{bc}
 \\
 &amp;= -1
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>but</p>
-<p><span class="math display">\[
+<p><span id="eqn-8fb772f0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(a^b\right)\mathclose{}^c
 &amp;= \mathopen{}\left((-1)^2\right)\mathclose{}^{\frac{1}{2}}
@@ -2227,7 +2227,7 @@ a^{bc}
 \\
 &amp;= 1
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(a^{bc} \neq \mathopen{}\left(a^b\right)\mathclose{}^c\)</span> here, which is why <a href="#thm-double-exp" class="quarto-xref">Theorem&nbsp;8</a> requires <span class="math inline">\(a &gt; 0\)</span>. The third expression, <span class="math inline">\(\mathopen{}\left(a^c\right)\mathclose{}^b = \mathopen{}\left((-1)^{\frac{1}{2}}\right)\mathclose{}^2\)</span>, is not even a real number.</p>
 </div>
 </div>
@@ -2246,13 +2246,13 @@ a^{bc}
 <div id="callout-34" class="callout-34-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-exp-ab" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4 (Natural exponential of a product)</strong></span> <span class="math display">\[
+<p><span class="theorem-title"><strong>Corollary 4 (Natural exponential of a product)</strong></span> <span id="eqn-5634ff51" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{exp}\mathopen{}\left\{ab\right\}\mathclose{}}
 &amp;= ({\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}})^b \\
 &amp;= ({\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}})^a
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2313,7 +2313,7 @@ a^{bc}
 <div class="callout-body-container callout-body">
 <div id="def-contour-line" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Contour line)</strong></span> For a function <span class="math inline">\(g\)</span> of two real variables <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> and a number <span class="math inline">\(k\)</span>, the <strong>contour line</strong> <span class="citation" data-cites="wikipedia_contour_line"><a href="#ref-wikipedia_contour_line" role="doc-biblioref">[6]</a></span> of <span class="math inline">\(g\)</span> at height <span class="math inline">\(k\)</span> is the set of points where <span class="math inline">\(g\)</span> equals <span class="math inline">\(k\)</span>:</p>
-<p><span class="math display">\[\mathopen{}\left\{(b, c) : g(b, c) = k\right\}\mathclose{}\]</span></p>
+<p><span id="eqn-64a404de" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\{(b, c) : g(b, c) = k\right\}\mathclose{}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2332,19 +2332,19 @@ a^{bc}
 <div class="callout-body-container callout-body">
 <div id="exm-contour-line" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Contour lines of a bowl)</strong></span> For <span class="math inline">\(g(b, c) = b^2 + c^2\)</span>, the contour line at height <span class="math inline">\(k = 4\)</span> is <span class="math inline">\(\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}\)</span>, the circle of radius <span class="math inline">\(2\)</span> around <span class="math inline">\((0, 0)\)</span>: for example,</p>
-<p><span class="math display">\[
+<p><span id="eqn-26ce733d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g(2, 0) &amp;= 4 + 0 \\
 &amp;= 4
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-6602b2bc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 g(0, -2) &amp;= 0 + 4 \\
 &amp;= 4.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The contour line at height <span class="math inline">\(k = -1\)</span> is empty, because <span class="math inline">\(b^2 + c^2 \ge 0\)</span> for all <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
@@ -2617,40 +2617,40 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <li><p><span class="math inline">\(c = 1\)</span>, for every <span class="math inline">\(b\)</span>.</p></li>
 <li>
 <p><span class="math inline">\(b = 0\)</span> and <span class="math inline">\(c &gt; 0\)</span>, since then</p>
-<p><span class="math display">\[
+<p><span id="eqn-c3d0fb1d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 b^c &amp;= 0 \\
 &amp;= bc.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>(<span class="math inline">\(b = 0\)</span> and <span class="math inline">\(c = 0\)</span> fails, since <span class="math inline">\(0^0 = 1 \neq 0\)</span>.)</p>
 </li>
 <li>
 <p><span class="math inline">\(b &gt; 0\)</span>, <span class="math inline">\(c &gt; 0\)</span>, <span class="math inline">\(c \neq 1\)</span>, and <span class="math inline">\(b = {\operatorname{exp}\mathopen{}\left\{\frac{{\operatorname{log}\mathopen{}\left\{c\right\}\mathclose{}}}{c-1}\right\}\mathclose{}}\)</span>. For <span class="math inline">\(b &gt; 0\)</span>, dividing both sides of <span class="math inline">\(b^c = bc\)</span> by <span class="math inline">\(b\)</span> gives <span class="math inline">\(b^{c-1} = c\)</span>, which needs <span class="math inline">\(c &gt; 0\)</span> because <span class="math inline">\(b^{c-1} &gt; 0\)</span>; taking logarithms then gives <span class="math inline">\((c-1){\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{c\right\}\mathclose{}}\)</span>. For example, <span class="math inline">\(c = 2\)</span> gives <span class="math inline">\(b = 2\)</span>, and indeed</p>
-<p><span class="math display">\[
+<p><span id="eqn-01c21849" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2^2 &amp;= 4 \\
 &amp;= 2 \cdot 2.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li>
 <p><span class="math inline">\(b &lt; 0\)</span> and <span class="math inline">\(c\)</span> is an odd integer with <span class="math inline">\(c \ge 3\)</span>, with <span class="math inline">\(b = -c^{1/(c-1)}\)</span>; for example, <span class="math inline">\(b = -\sqrt{3}\)</span> and <span class="math inline">\(c = 3\)</span> give</p>
-<p><span class="math display">\[
+<p><span id="eqn-63d1a5ac" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 b^c &amp;= -3\sqrt{3} \\
 &amp;= bc.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li>
 <p><span class="math inline">\(b &lt; 0\)</span> and <span class="math inline">\(c\)</span> is an even integer with <span class="math inline">\(c \le -2\)</span>, with <span class="math inline">\(b = -(-c)^{1/(c-1)}\)</span>; for example, <span class="math inline">\(b = -2^{-1/3}\)</span> and <span class="math inline">\(c = -2\)</span> give</p>
-<p><span class="math display">\[
+<p><span id="eqn-2b4999ee" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 b^c &amp;= 2^{2/3} \\
 &amp;= bc.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 </ol>
 <p>For <span class="math inline">\(b &lt; 0\)</span>, cases 4 and 5 come from <span class="math inline">\(b^{c-1} = c\)</span> as well: when <span class="math inline">\(c - 1\)</span> is even, <span class="math inline">\(b^{c-1} &gt; 0\)</span>, so <span class="math inline">\(c\)</span> must be positive; when <span class="math inline">\(c - 1\)</span> is odd, <span class="math inline">\(b^{c-1} &lt; 0\)</span>, so <span class="math inline">\(c\)</span> must be negative.</p>
@@ -2917,33 +2917,33 @@ bc \cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} &amp;= b^c\
 <li><p>If <span class="math inline">\(b &gt; 0\)</span>, then <span class="math inline">\((0^b)^c = 0^c\)</span> and <span class="math inline">\(b^c &gt; 0\)</span>, so <span class="math inline">\(0^{(b^c)} = 0\)</span>; the two sides agree exactly when <span class="math inline">\(c &gt; 0\)</span>.</p></li>
 <li>
 <p>If <span class="math inline">\(b = 0\)</span>, then</p>
-<p><span class="math display">\[
+<p><span id="eqn-840ac590" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (0^0)^c &amp;= 1^c \\
 &amp;= 1;
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>for <span class="math inline">\(c &gt; 0\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-f5f07bc0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0^{(0^c)} &amp;= 0^0 \\
 &amp;= 1,
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so the two sides agree, and for <span class="math inline">\(c \le 0\)</span> they do not.</p>
 </li>
 </ul>
 <p>So for <span class="math inline">\(a = 0\)</span>, <span class="math inline">\((a^b)^c = a^{(b^c)}\)</span> exactly when <span class="math inline">\(b \ge 0\)</span> and <span class="math inline">\(c &gt; 0\)</span>.</p>
 <p>In particular, when <span class="math inline">\(a = 0\)</span>, <span class="math inline">\(b \ge 0\)</span>, and <span class="math inline">\(c = 0\)</span>, the two sides differ:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3fbc03ec" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (a^b)^c
 &amp;= (0^b)^0
 \\
 &amp;= 1
 \end{aligned}
-\]</span></p>
-<p><span class="math display">\[
+\]</span></span></p>
+<p><span id="eqn-ee794073" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a^{(b^c)}
 &amp;= 0^{(b^0)}
@@ -2952,7 +2952,7 @@ a^{(b^c)}
 \\
 &amp;= 0
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3180,18 +3180,67 @@ window.addEventListener("load", () => {
   moveTheoremDivAnchorsInlineWithRetry();
 });
 </script><script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -3200,12 +3249,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -3222,35 +3278,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var moved = {"a-convergent-sequence":"algebra-polynomials.html","a-divergent-sequence":"algebra-polynomials.html","a-finite-and-an-infinite-sum":"algebra-polynomials.html","a-function-that-is-neither-even-nor-odd":"algebra-polynomials.html","a-linear-and-an-affine-function-with-the-same-slope":"algebra-polynomials.html","affine-function-of-one-variable":"algebra-polynomials.html","an-affine-function-and-a-linear-one":"algebra-polynomials.html","changing-the-intercept-term-adds-a-constant-to-every-output":"algebra-polynomials.html","changing-the-intercept-term-moves-the-graph-up-or-down":"algebra-polynomials.html","coefficients-of-a-polynomial":"algebra-polynomials.html","constant-and-non-constant-functions":"algebra-polynomials.html","constant-and-zero-polynomials":"algebra-polynomials.html","constant-function":"algebra-polynomials.html","convergent-sequence-converges":"algebra-polynomials.html","cubic-polynomial":"algebra-polynomials.html","def-affine-function":"algebra-polynomials.html","def-constant-function":"algebra-polynomials.html","def-convergent-sequence":"algebra-polynomials.html","def-cubic-polynomial":"algebra-polynomials.html","def-divergent-sequence":"algebra-polynomials.html","def-diverges-to-infinity":"algebra-polynomials.html","def-even-function":"algebra-polynomials.html","def-infinite-sum":"algebra-polynomials.html","def-intercept":"algebra-polynomials.html","def-intercept-term":"algebra-polynomials.html","def-linear-function":"algebra-polynomials.html","def-monomial":"algebra-polynomials.html","def-monomial-degree":"algebra-polynomials.html","def-non-decreasing":"algebra-polynomials.html","def-odd-function":"algebra-polynomials.html","def-parabola":"algebra-polynomials.html","def-partial-sum":"algebra-polynomials.html","def-polynomial":"algebra-polynomials.html","def-polynomial-coefficient":"algebra-polynomials.html","def-polynomial-degree":"algebra-polynomials.html","def-polynomial-leading-coefficient":"algebra-polynomials.html","def-quadratic-cubic":"algebra-polynomials.html","def-quadratic-polynomial":"algebra-polynomials.html","def-sequence-limit":"algebra-polynomials.html","def-slope":"algebra-polynomials.html","def-x-intercept":"algebra-polynomials.html","degree-of-a-monomial":"algebra-polynomials.html","degree-of-a-polynomial":"algebra-polynomials.html","degrees-of-some-monomials":"algebra-polynomials.html","degrees-of-some-polynomials":"algebra-polynomials.html","divergence-of-a-sequence-to-infinity":"algebra-polynomials.html","divergent-sequence-diverges":"algebra-polynomials.html","elementary-algebra-calls-m-x-b-linear":"algebra-polynomials.html","eq-affine-intercept-shift":"algebra-polynomials.html","eq-affine-intercept-shift-proof":"algebra-polynomials.html","eq-affine-origin":"algebra-polynomials.html","eq-affine-origin-proof":"algebra-polynomials.html","eq-even-function":"algebra-polynomials.html","eq-exm-even-function-square":"algebra-polynomials.html","eq-exm-neither-even-nor-odd-minus":"algebra-polynomials.html","eq-exm-odd-function-cube":"algebra-polynomials.html","eq-monomial":"algebra-polynomials.html","eq-odd-function":"algebra-polynomials.html","even-function":"algebra-polynomials.html","even-function-square-plot":"algebra-polynomials.html","exm-affine-function":"algebra-polynomials.html","exm-affine-linear-same-slope":"algebra-polynomials.html","exm-affine-origin":"algebra-polynomials.html","exm-constant-function":"algebra-polynomials.html","exm-convergent-sequence":"algebra-polynomials.html","exm-divergent-sequence":"algebra-polynomials.html","exm-even-function":"algebra-polynomials.html","exm-infinite-sum":"algebra-polynomials.html","exm-leading-coefficient":"algebra-polynomials.html","exm-monomial":"algebra-polynomials.html","exm-monomial-degree":"algebra-polynomials.html","exm-neither-even-nor-odd":"algebra-polynomials.html","exm-non-decreasing":"algebra-polynomials.html","exm-odd-function":"algebra-polynomials.html","exm-parabola":"algebra-polynomials.html","exm-partial-sum":"algebra-polynomials.html","exm-polynomial-degree":"algebra-polynomials.html","exm-quadratic-cubic":"algebra-polynomials.html","exm-sequence-limit":"algebra-polynomials.html","exr-line-through-origin":"algebra-polynomials.html","exr-polynomial-degree":"algebra-polynomials.html","fig-affine-linear-same-slope":"algebra-polynomials.html","fig-even-function-square":"algebra-polynomials.html","fig-odd-function-cube":"algebra-polynomials.html","hint":"algebra-polynomials.html","infinite-sum-series":"algebra-polynomials.html","intercept-and-slope-of-an-affine-function":"algebra-polynomials.html","intercept-term":"algebra-polynomials.html","intercept-y-intercept":"algebra-polynomials.html","intercepts-of-an-affine-function":"algebra-polynomials.html","leading-coefficient":"algebra-polynomials.html","leading-coefficients":"algebra-polynomials.html","lem-nonneg-series":"algebra-polynomials.html","limit-of-a-sequence":"algebra-polynomials.html","linear-function-of-one-variable":"algebra-polynomials.html","monomial-power-product":"algebra-polynomials.html","non-decreasing-and-not":"algebra-polynomials.html","non-decreasing-sequence":"algebra-polynomials.html","odd-function":"algebra-polynomials.html","odd-function-cube-plot":"algebra-polynomials.html","parabola":"algebra-polynomials.html","partial-sum":"algebra-polynomials.html","partial-sums-of-halves":"algebra-polynomials.html","polynomial":"algebra-polynomials.html","quadratic-and-cubic-polynomials":"algebra-polynomials.html","quadratic-polynomial":"algebra-polynomials.html","reading-a-polynomial":"algebra-polynomials.html","rem-affine-intercept-shift-graph":"algebra-polynomials.html","rem-intercepts-affine":"algebra-polynomials.html","rem-linear-function-terminology":"algebra-polynomials.html","rem-polynomial-nonzero":"algebra-polynomials.html","sec-affine-linear-functions":"algebra-polynomials.html","sec-even-odd-functions":"algebra-polynomials.html","sec-polynomials":"algebra-polynomials.html","sec-sequence-limits":"algebra-polynomials.html","sec-series":"algebra-polynomials.html","slope":"algebra-polynomials.html","sol-line-through-origin":"algebra-polynomials.html","sol-polynomial-degree":"algebra-polynomials.html","sums-of-non-negative-terms":"algebra-polynomials.html","the-cube-function-is-odd":"algebra-polynomials.html","the-graph-of-an-affine-function-passes-through-the-origin-exactly-when-its-intercept-term-is-zero":"algebra-polynomials.html","the-limit-of-a-sequence":"algebra-polynomials.html","the-parabola-y-x2":"algebra-polynomials.html","the-square-function-is-even":"algebra-polynomials.html","thm-affine-function-props":"algebra-polynomials.html","thm-affine-intercept-shift":"algebra-polynomials.html","thm-affine-origin":"algebra-polynomials.html","when-does-a-line-pass-through-the-origin":"algebra-polynomials.html","which-expressions-are-monomials":"algebra-polynomials.html","which-of-two-lines-passes-through-the-origin":"algebra-polynomials.html","x-intercept":"algebra-polynomials.html"};

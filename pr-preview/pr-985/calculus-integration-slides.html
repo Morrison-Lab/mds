@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:03:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 23:18:16 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-integration" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Integration</h2>
 </section><section class="slide level2"><p>Integration is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse</a> operation of differentiation: it recovers a function from its <a href="./calculus-derivatives.html#def-derivative">derivative</a> and accumulates quantities such as areas, totals, and <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>. We begin with <a href="#/def-antiderivative">antiderivatives</a>, then state basic integration rules. The <a href="./calculus-ftc.html#thm-ftc">Fundamental Theorem of Calculus</a>, with an example from probability, builds on these antiderivatives.</p>
@@ -382,24 +382,24 @@
 <span class="header-section-number">2</span> Antiderivatives</h2>
 </section><section class="slide level2"><div id="def-antiderivative" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Antiderivative)</strong></span> A function <span class="math inline">\(F\)</span> is an <strong>antiderivative</strong> of <span class="math inline">\(f\)</span> on an interval <span class="math inline">\(I\)</span> <span class="citation" data-cites="wikipedia_antiderivative"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if:</p>
-<p><span class="math display">\[\frac{\partial}{\partial x} F(x) = f(x), \quad \forall x \in I\]</span></p>
+<p><span id="eqn-ca2198ef" class="equation-anchor-auto"><span class="math display">\[\frac{\partial}{\partial x} F(x) = f(x), \quad \forall x \in I\]</span></span></p>
 <p>Finding an antiderivative of <span class="math inline">\(f\)</span> is called <strong>antidifferentiation</strong>, or <strong>antidifferentiating</strong> <span class="math inline">\(f\)</span>.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.1]</a>, pp.&nbsp;248–249</span></p>
 </div>
 </section><section class="slide level2"><div id="def-indefinite-integral" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Indefinite integral)</strong></span> The <strong>indefinite integral</strong> of <span class="math inline">\(f\)</span> <span class="citation" data-cites="wikipedia_antiderivative"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> is the family of all antiderivatives (<a href="#/def-antiderivative" class="quarto-xref">Definition&nbsp;1</a>) of <span class="math inline">\(f\)</span>:</p>
-<p><span class="math display">\[\int f(x)\,dx = F(x) + C\]</span></p>
+<p><span id="eqn-ede22c6e" class="equation-anchor-auto"><span class="math display">\[\int f(x)\,dx = F(x) + C\]</span></span></p>
 <p>where <span class="math inline">\(F\)</span> is any one antiderivative of <span class="math inline">\(f\)</span> and <span class="math inline">\(C\)</span> is an arbitrary constant of integration.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.1]</a>, pp.&nbsp;248–249</span></p>
 </div>
 </section><section class="slide level2"><div id="exm-antiderivative-power" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Antiderivative of <span class="math inline">\(x^2\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span>, an antiderivative is <span class="math inline">\(F(x) = \frac{x^3}{3}\)</span>, since</p>
-<p><span class="math display">\[
+<p><span id="eqn-26ddf61c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial x}\frac{x^3}{3} &amp;= x^2 \\
 &amp;= f(x).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Adding any constant <span class="math inline">\(C\)</span> gives another antiderivative; for example, with <span class="math inline">\(C = 7\)</span>, <span class="math inline">\(F(x) = \frac{x^3}{3} + 7\)</span> also satisfies <span class="math inline">\(F'(x) = x^2\)</span>, since adding a constant does not change the derivative. <span class="math inline">\(G(x) = x^3\)</span> is not an antiderivative of <span class="math inline">\(x^2\)</span>: <span class="math inline">\(G'(x) = 3x^2 \ne x^2\)</span> for <span class="math inline">\(x \ne 0\)</span>.</p>
 <p>See <a href="#/fig-antiderivatives" class="quarto-xref">Figure&nbsp;1</a>.</p>
 <hr>
@@ -532,20 +532,20 @@ Figure&nbsp;1: The function <span class="math inline">\(f(x) = x^2\)</span> and 
 </div>
 </section><section class="slide level2"><div id="exm-integral-rules-quadratic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Antiderivative of <span class="math inline">\(3x^2 - 1\)</span>)</strong></span> By the power rule (<span class="math inline">\(n = 2\)</span>) and linearity from <a href="#/thm-integral-rules" class="quarto-xref">Theorem&nbsp;1</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-29de2b37" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int \mathopen{}\left(3x^2 - 1\right)\mathclose{}\,dx
 &amp;= 3 \cdot\frac{x^3}{3} - x + C \\
 &amp;= x^3 - x + C.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>Verify by differentiating:</p>
-<p><span class="math display">\[
+<p><span id="eqn-c6ad58b8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial x}\mathopen{}\left(x^3 - x + C\right)\mathclose{} &amp;= 3x^2 - 1 \\
 &amp;= f(x),
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>as required.</p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
@@ -601,21 +601,21 @@ Figure&nbsp;1: The function <span class="math inline">\(f(x) = x^2\)</span> and 
 <ul>
 <li>
 <p><span class="math inline">\(f(x) = x^2\)</span> is continuous at <span class="math inline">\(c = 1\)</span>: <span class="math inline">\(f(1) = 1\)</span> is defined, and</p>
-<p><span class="math display">\[
+<p><span id="eqn-cdb1661d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 1} x^2 &amp;= 1 \\
 &amp;= f(1).
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </li>
 <li>
 <p><span class="math inline">\(g(x) = \tfrac{x^2 - 1}{x - 1}\)</span> fails condition 1 at <span class="math inline">\(c = 1\)</span>: <span class="math inline">\(g(1)\)</span> is not defined (it would divide by zero), even though</p>
-<p><span class="math display">\[
+<p><span id="eqn-f9690a44" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 1} g(x) &amp;= \lim_{x \to 1} (x + 1) \\
 &amp;= 2
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>exists (<span class="math inline">\(x^2 - 1 = (x - 1)(x + 1)\)</span>, and the factor <span class="math inline">\(x - 1\)</span> cancels for <span class="math inline">\(x \ne 1\)</span>).</p>
 </li>
 <li><p>The step function <span class="math inline">\(H(x) = 1\)</span> for <span class="math inline">\(x \ge 0\)</span> and <span class="math inline">\(H(x) = 0\)</span> for <span class="math inline">\(x &lt; 0\)</span> fails condition 2 at <span class="math inline">\(c = 0\)</span>: values to the left are all <span class="math inline">\(0\)</span> and values to the right are all <span class="math inline">\(1\)</span>, so <span class="math inline">\(\lim_{x \to 0} H(x)\)</span> does not exist.</p></li>
@@ -647,19 +647,19 @@ Figure&nbsp;1: The function <span class="math inline">\(f(x) = x^2\)</span> and 
 </div>
 </section><section class="slide level2"><div id="exm-continuous-on-sqrt" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Continuity on <span class="math inline">\(\lbrack 0, 1\rbrack\)</span> uses one-sided limits at the endpoints)</strong></span> Let <span class="math inline">\(f(x) = \sqrt{x}\)</span>, the <a href="./algebra-basics.html#def-square-root">square root</a>, defined for <span class="math inline">\(x \ge 0\)</span>. Because <span class="math inline">\(f\)</span> is undefined for <span class="math inline">\(x &lt; 0\)</span>, only the right-hand limit of <span class="math inline">\(f\)</span> at <span class="math inline">\(0\)</span> makes sense, and <a href="#/def-continuous-on-interval" class="quarto-xref">Definition&nbsp;7</a> asks only for that <a href="./calculus-derivatives.html#def-one-sided-limit">one-sided limit</a> at the endpoint <span class="math inline">\(0\)</span>. Here <span class="math inline">\(f\)</span> is continuous at every point of <span class="math inline">\((0, 1)\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-25bb72ab" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 0^+} \sqrt{x} &amp;= 0 \\
 &amp;= f(0),
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and</p>
-<p><span class="math display">\[
+<p><span id="eqn-82f5cb12" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 1^-} \sqrt{x} &amp;= 1 \\
 &amp;= f(1),
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so <span class="math inline">\(f\)</span> is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\([0, 1]\)</span>. <a href="#/fig-continuous-on-sqrt" class="quarto-xref">Figure&nbsp;2</a> shows its <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a>, which has no break anywhere on <span class="math inline">\([0, 1]\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>x_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
 <span id="cb3-2"><a aria-label="2"></a>root_values <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(x_values)</span>
@@ -693,13 +693,13 @@ Figure&nbsp;2: The <a href="./algebra-basics.html#def-square-root">square root</
 </div>
 </section><section class="slide level2"><div id="exm-not-continuous-on" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (A function not continuous on <span class="math inline">\(\lbrack 0, 1\rbrack\)</span>)</strong></span> Let <span class="math inline">\(f(x) = 0\)</span> for <span class="math inline">\(0 \le x &lt; 1\)</span> and <span class="math inline">\(f(1) = 2\)</span>. Conditions 1 and 2 of <a href="#/def-continuous-on-interval" class="quarto-xref">Definition&nbsp;7</a> hold, but</p>
-<p><span class="math display">\[
+<p><span id="eqn-39d48878" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 1^-} f(x) &amp;= 0 \\
 &amp;\ne 2 \\
 &amp;= f(1),
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so condition 3 fails and <span class="math inline">\(f\)</span> is not continuous on <span class="math inline">\([0, 1]\)</span>. <a href="#/fig-not-continuous-on" class="quarto-xref">Figure&nbsp;3</a> shows the jump at <span class="math inline">\(x = 1\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>segment <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
@@ -736,7 +736,7 @@ Figure&nbsp;3: The function with <span class="math inline">\(f(x) = 0\)</span> f
 <!-- def-equiv-ok: the chain is the defining condition on the points, not a result -->
 <h5 id="partition-of-an-interval">Partition of an interval</h5>
 <p>A <strong>partition</strong> <span class="math inline">\(\mathcal{P}\)</span> of a closed interval <span class="math inline">\([a, b]\)</span> <span class="citation" data-cites="wikipedia_partition_of_an_interval"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is a finite list of points</p>
-<p><span class="math display">\[
+<p><span id="eqn-784297eb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a
 &amp;= x_0 \\
@@ -745,7 +745,7 @@ a
 &amp;&lt; x_n \\
 &amp;= b.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>It splits <span class="math inline">\([a, b]\)</span> into the <span class="math inline">\(n\)</span> subintervals <span class="math inline">\([x_{i-1}, x_i]\)</span>, of widths <span class="math inline">\(\Delta x_i \stackrel{\text{def}}{=}x_i - x_{i-1}\)</span>.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.3]</a></span></p>
 </div>
@@ -763,7 +763,7 @@ a
 </div>
 </section><section class="slide level2"><div id="def-mesh" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Mesh of a partition)</strong></span> The <strong>mesh</strong> of a partition <span class="math inline">\(\mathcal{P}\)</span> (<a href="#/def-partition" class="quarto-xref">Definition&nbsp;8</a>) is its largest subinterval width,</p>
-<p><span class="math display">\[\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{} \stackrel{\text{def}}{=}\max_{i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}} \Delta x_i,\]</span></p>
+<p><span id="eqn-e768479c" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{} \stackrel{\text{def}}{=}\max_{i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}} \Delta x_i,\]</span></span></p>
 <p>where <span class="math inline">\(n\)</span> is the number of subintervals of <span class="math inline">\(\mathcal{P}\)</span>.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.3]</a></span></p>
 </div>
@@ -776,7 +776,7 @@ a
 </div>
 </section><section class="slide level2"><div id="def-riemann-sum" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Riemann sum)</strong></span> Let <span class="math inline">\(f\)</span> be a function on <span class="math inline">\([a, b]\)</span>, let <span class="math inline">\(\mathcal{P}\)</span> be a partition</p>
-<p><span class="math display">\[
+<p><span id="eqn-913d5e16" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 a &amp;= x_0 \\
 &amp;&lt; x_1 \\
@@ -784,15 +784,15 @@ a &amp;= x_0 \\
 &amp;&lt; x_n \\
 &amp;= b
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>of <span class="math inline">\([a, b]\)</span> (<a href="#/def-partition" class="quarto-xref">Definition&nbsp;8</a>), and choose a sample point <span class="math inline">\(x_i^*\)</span> (<a href="#/def-sample-point" class="quarto-xref">Definition&nbsp;10</a>) in each subinterval <span class="math inline">\([x_{i-1}, x_i]\)</span>. The <strong>Riemann sum</strong> of <span class="math inline">\(f\)</span> for <span class="math inline">\(\mathcal{P}\)</span> <span class="citation" data-cites="wikipedia_riemann_sum"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> and these sample points is</p>
-<p><span class="math display">\[\sum_{i=1}^nf(x_i^*)\,\Delta x_i,\]</span></p>
+<p><span id="eqn-f7e21cba" class="equation-anchor-auto"><span class="math display">\[\sum_{i=1}^nf(x_i^*)\,\Delta x_i,\]</span></span></p>
 <p>where <span class="math inline">\(\Delta x_i = x_i - x_{i-1}\)</span>.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.3]</a></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-riemann-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (A Riemann sum for <span class="math inline">\(x^2\)</span> on <span class="math inline">\(\lbrack 0, 1\rbrack\)</span>)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span>, take the partition <span class="math inline">\(0 &lt; 0.25 &lt; 0.5 &lt; 1\)</span> of <a href="#/exm-partition" class="quarto-xref">Example&nbsp;8</a>, with widths <span class="math inline">\(\Delta x_1 = 0.25\)</span>, <span class="math inline">\(\Delta x_2 = 0.25\)</span>, and <span class="math inline">\(\Delta x_3 = 0.5\)</span>, and take each sample point at the right end of its subinterval: <span class="math inline">\(x_1^* = 0.25\)</span>, <span class="math inline">\(x_2^* = 0.5\)</span>, and <span class="math inline">\(x_3^* = 1\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-1101f622" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} f(x_i^*)\,\Delta x_i
 &amp;= f(0.25) \cdot 0.25 + f(0.5) \cdot 0.25 + f(1) \cdot 0.5
@@ -807,14 +807,14 @@ a &amp;= x_0 \\
 &amp;= 0.578125
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-riemann-integral" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Riemann integral (definite integral))</strong></span> &nbsp;</p>
 <!-- check-definition-expectation: allow -->
 <!-- The sums weight values of f by subinterval lengths, not probabilities, so no expectation fits. -->
 <p>Let <span class="math inline">\(f\)</span> be a <a href="./algebra-convexity.html#def-bounded">bounded</a> function on <span class="math inline">\([a, b]\)</span>. For each partition <span class="math inline">\(\mathcal{P}\)</span> of <span class="math inline">\([a, b]\)</span> (<a href="#/def-partition" class="quarto-xref">Definition&nbsp;8</a>), choose a sample point <span class="math inline">\(x_i^*\)</span> in each subinterval <span class="math inline">\([x_{i-1}, x_i]\)</span>. The <strong>Riemann integral</strong> of <span class="math inline">\(f\)</span> over <span class="math inline">\([a, b]\)</span> <span class="citation" data-cites="wikipedia_riemann_integral"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> (also called the <strong>definite integral</strong> of <span class="math inline">\(f\)</span> from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span>) is the limit of the Riemann sums (<a href="#/def-riemann-sum" class="quarto-xref">Definition&nbsp;11</a>) as the mesh (<a href="#/def-mesh" class="quarto-xref">Definition&nbsp;9</a>) shrinks to zero:</p>
-<p><span class="math display">\[\int_a^b f(x)\,dx \stackrel{\text{def}}{=}\lim_{\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{} \to 0} \sum_{i=1}^nf(x_i^*)\,\Delta x_i,\]</span></p>
+<p><span id="eqn-1cfab753" class="equation-anchor-auto"><span class="math display">\[\int_a^b f(x)\,dx \stackrel{\text{def}}{=}\lim_{\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{} \to 0} \sum_{i=1}^nf(x_i^*)\,\Delta x_i,\]</span></span></p>
 <p>when that limit exists and has the same value for every choice of the partitions and of the sample points <span class="math inline">\(x_i^*\)</span>.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.3]</a>, p.&nbsp;272</span></p>
 </div>
@@ -824,7 +824,7 @@ a &amp;= x_0 \\
 </div>
 </section><section class="slide level2"><div id="exm-integrable-constant" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (A constant function is integrable)</strong></span> Let <span class="math inline">\(f(x) = 2\)</span> on <span class="math inline">\([0, 3]\)</span>. For every partition and every choice of sample points,</p>
-<p><span class="math display">\[
+<p><span id="eqn-11e0ad8a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^nf(x_i^*)\,\Delta x_i
 &amp;= \sum_{i=1}^n2\,\Delta x_i
@@ -839,7 +839,7 @@ a &amp;= x_0 \\
 &amp;= 6,
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>so the sums have the same limit, <span class="math inline">\(6\)</span>, for every choice: <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([0, 3]\)</span> (<a href="#/def-integrable" class="quarto-xref">Definition&nbsp;13</a>), and <span class="math inline">\(\int_0^3 2\,dx = 6\)</span> (<a href="#/def-riemann-integral" class="quarto-xref">Definition&nbsp;12</a>).</p>
 </div>
 </section><section class="slide level2"><div id="def-integrand" class="theorem definition">
@@ -857,11 +857,11 @@ a &amp;= x_0 \\
 </div>
 </section><section class="slide level2"><div id="def-riemann-sum-equal-width" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Equal-width Riemann sum)</strong></span> For a bounded function <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span> and a positive integer <span class="math inline">\(n\)</span>, split <span class="math inline">\([a, b]\)</span> into <span class="math inline">\(n\)</span> subintervals of equal width <span class="math inline">\(\Delta x \stackrel{\text{def}}{=}(b - a)/n\)</span>, and let <span class="math inline">\(x_i^*\)</span> be any point in the <span class="math inline">\(i\)</span>-th subinterval. The <strong>equal-width Riemann sum</strong> is</p>
-<p><span class="math display">\[S_n \stackrel{\text{def}}{=}\sum_{i=1}^nf(x_i^*)\,\Delta x.\]</span></p>
+<p><span id="eqn-4aaf6a86" class="equation-anchor-auto"><span class="math display">\[S_n \stackrel{\text{def}}{=}\sum_{i=1}^nf(x_i^*)\,\Delta x.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-equal-width-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (An equal-width Riemann sum)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> on <span class="math inline">\([0, 1]\)</span>, with <span class="math inline">\(n = 2\)</span>, so <span class="math inline">\(\Delta x = 1/2\)</span>, and take each sample point at the right end of its subinterval: <span class="math inline">\(x_1^* = \frac{1}{2}\)</span> and <span class="math inline">\(x_2^* = 1\)</span>. Then</p>
-<p><span class="math display">\[
+<p><span id="eqn-92ef2db2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 S_2
 &amp;= f\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{} \cdot\tfrac{1}{2} + f(1) \cdot\tfrac{1}{2}
@@ -873,7 +873,7 @@ S_2
 &amp;= \tfrac{5}{8}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -899,7 +899,7 @@ S_2
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(f'(c)\)</span> exists, <span class="math inline">\(f(c)\)</span> is defined, and:</p>
-<p><span class="math display">\[
+<p><span id="eqn-cd84aef0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{h \to 0} \mathopen{}\left(f(c + h) - f(c)\right)\mathclose{}
 &amp;= \lim_{h \to 0} \mathopen{}\left(\frac{f(c + h) - f(c)}{h} \cdot h\right)\mathclose{}
@@ -914,7 +914,7 @@ S_2
 &amp;= 0
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(\lim_{h \to 0} f(c + h) = f(c)\)</span>, which is <span class="math inline">\(\lim_{x \to c} f(x) = f(c)\)</span> with <span class="math inline">\(x = c + h\)</span>; all three conditions of <a href="#/def-continuous" class="quarto-xref">Definition&nbsp;4</a> hold.</p>
 </div>
 <div id="exm-diff-implies-cont" class="theorem example">
@@ -922,12 +922,12 @@ S_2
 </div>
 </section><section class="slide level2"><div id="exm-cont-not-diff" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Continuous but not differentiable: <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span>)</strong></span> The absolute-value function <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> is continuous at <span class="math inline">\(x = 0\)</span>, since</p>
-<p><span class="math display">\[
+<p><span id="eqn-0d71abf4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 0}\mathopen{}\left|x\right|\mathclose{} &amp;= 0 \\
 &amp;= \mathopen{}\left|0\right|\mathclose{},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>but it is not differentiable at <span class="math inline">\(x = 0\)</span>: its left-hand derivative there is <span class="math inline">\(-1\)</span> and its right-hand derivative is <span class="math inline">\(+1\)</span> (<a href="./calculus-derivatives.html#exm-one-sided-derivative">Example&nbsp;6 in Derivatives</a>).</p>
 <p>This <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample">counterexample</a> shows that the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> of <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> fails: continuity does not imply differentiability. See <a href="#/fig-abs-value" class="quarto-xref">Figure&nbsp;4</a>.</p>
 <hr>
@@ -961,14 +961,14 @@ Figure&nbsp;4: <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\math
 </div>
 </section><section class="slide level2"><div id="exm-int-not-cont" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Integrable but not continuous: a step function)</strong></span> Let <span class="math inline">\(f(x) = 0\)</span> for <span class="math inline">\(x &lt; \tfrac{1}{2}\)</span> and <span class="math inline">\(f(x) = 1\)</span> for <span class="math inline">\(x \ge \tfrac{1}{2}\)</span>. Then <span class="math inline">\(f\)</span> has a jump discontinuity (<a href="#/def-jump-discontinuity" class="quarto-xref">Definition&nbsp;6</a>) at <span class="math inline">\(x = \tfrac{1}{2}\)</span>, but it is integrable on <span class="math inline">\([0, 1]\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-e8b23351" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 f(x)\,dx
 &amp;= \int_0^{1/2} 0\,dx + \int_{1/2}^1 1\,dx \\
 &amp;= 0 + \tfrac{1}{2} \\
 &amp;= \tfrac{1}{2}.
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>This counterexample shows that the converse of <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> fails: integrability does not imply continuity. See <a href="#/fig-step" class="quarto-xref">Figure&nbsp;5</a>.</p>
 <hr>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>step_df <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
@@ -1013,18 +1013,18 @@ Figure&nbsp;5: Step function: <span class="math inline">\(f(x) = 0\)</span> on <
 </div>
 </div>
 </section><section class="slide level2"><p>Together, <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> and <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> establish the chain:</p>
-<p><span class="math display">\[\text{differentiable on } [a, b] \;\Rightarrow\; \text{continuous on } [a, b] \;\Rightarrow\; \text{integrable on } [a, b]\]</span></p>
+<p><span id="eqn-0bd6620f" class="equation-anchor-auto"><span class="math display">\[\text{differentiable on } [a, b] \;\Rightarrow\; \text{continuous on } [a, b] \;\Rightarrow\; \text{integrable on } [a, b]\]</span></span></p>
 <p><a href="#/exm-cont-not-diff" class="quarto-xref">Example&nbsp;16</a> and <a href="#/exm-int-not-cont" class="quarto-xref">Example&nbsp;18</a> show that neither implication reverses in general.</p>
 </section><section class="slide level2"><div id="thm-riemann-general" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Equal-width Riemann sums converge to the integral)</strong></span> If <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([a, b]\)</span> (<a href="#/def-integrable" class="quarto-xref">Definition&nbsp;13</a>), then for every choice of the sample points <span class="math inline">\(x_i^*\)</span>, the equal-width Riemann sums (<a href="#/def-riemann-sum-equal-width" class="quarto-xref">Definition&nbsp;15</a>) converge to the integral:</p>
-<p><span class="math display">\[\lim_{n \to \infty} S_n = \int_a^b f(x)\,dx.\]</span></p>
+<p><span id="eqn-03c0607f" class="equation-anchor-auto"><span class="math display">\[\lim_{n \to \infty} S_n = \int_a^b f(x)\,dx.\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <span class="math inline">\(n\)</span> equal-width subintervals form a partition of <span class="math inline">\([a, b]\)</span> whose mesh (<a href="#/def-mesh" class="quarto-xref">Definition&nbsp;9</a>) is <span class="math inline">\((b - a)/n\)</span>, which goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(n \to \infty\)</span>. So <span class="math inline">\(S_n\)</span> is one of the sums in the limit that defines the integral (<a href="#/def-riemann-integral" class="quarto-xref">Definition&nbsp;12</a>), along a sequence of partitions whose mesh goes to <span class="math inline">\(0\)</span>, and a limit that has the same value for every choice of partitions has that value along this sequence too.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-riemann-equal-width" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Equal-width sums for <span class="math inline">\(\int_0^1 x\,dx\)</span>)</strong></span> Let <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([0, 1]\)</span>, which is continuous and so Riemann integrable (<a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a>), and take each sample point at the right end of its subinterval, <span class="math inline">\(x_i^* = i/n\)</span>. With <span class="math inline">\(\Delta x = 1/n\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-fd233b02" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 S_n
 &amp;= \sum_{i=1}^n\frac{i}{n} \cdot\frac{1}{n}
@@ -1039,24 +1039,73 @@ S_n
 &amp;= \frac{n+1}{2n}
 &amp;&amp; \text{(cancel one factor of } n \text{)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>So <span class="math inline">\(S_{10} = 0.55\)</span>, <span class="math inline">\(S_{100} = 0.505\)</span>, <span class="math inline">\(S_{1000} = 0.5005\)</span>, and <span class="math inline">\(S_n \to \frac{1}{2}\)</span> as <span class="math inline">\(n \to \infty\)</span>. By <a href="#/thm-riemann-general" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\(\int_0^1 x\,dx = \frac{1}{2}\)</span>.</p>
 </div>
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -1065,12 +1114,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -1087,35 +1143,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [
