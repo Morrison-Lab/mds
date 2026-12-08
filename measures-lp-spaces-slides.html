@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 14:21:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-08 00:29:05 (PST)</p>
 </section><section class="slide level2"><div id="def-lp-norm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (<span class="math inline">\(L^p\)</span> norm (<span class="math inline">\(p\)</span>-norm of a function))</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. For any <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(p \ge 1\)</span>, the <strong><span class="math inline">\(L^p\)</span> norm</strong> of a <a href="./measures-integrals.html#def-measurable-function">measurable function</a> <span class="math inline">\(f : S \to \mathbb{R}\)</span> is:</p>
 <p><span id="eqn-615d45c8" class="equation-anchor-auto"><span class="math display">\[
@@ -405,7 +405,7 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-lp-spaces_files/figure-revealjs/lp-norm-areas-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example&nbsp;1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}."><img data-src="measures-lp-spaces_files/figure-revealjs/lp-norm-areas-r-1.png" alt="Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third." width="672"></a></p>
+<figure><p><a href="measures-lp-spaces_files/figure-html/lp-norm-areas-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example&nbsp;1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}."><img data-src="measures-lp-spaces_files/figure-html/lp-norm-areas-r-1.png" alt="Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -415,7 +415,7 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-lp-spaces_files/figure-revealjs/lp-norm-areas-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example&nbsp;1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}."><img data-src="measures-lp-spaces_files/figure-revealjs/lp-norm-areas-python-1.png" alt="Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third." width="672"></a></p>
+<figure><p><a href="measures-lp-spaces_files/figure-html/lp-norm-areas-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x on [0, 1] in Example&nbsp;1. The area is \mathopen{}\left\lVert f\right\rVert\mathclose{}_p^p: 1/2 for p = 1 and 1/3 for p = 2, so \mathopen{}\left\lVert f\right\rVert\mathclose{}_2 = \sqrt{1/3}."><img data-src="measures-lp-spaces_files/figure-html/lp-norm-areas-python-1.png" alt="Two side-by-side plots of a curve over x from 0 to 1, each with the area under the curve shaded blue. The left plot, titled p equals 1, shows the straight line from 0 at x of 0 to 1 at x of 1, with a shaded triangle of area one half. The right plot, titled p equals 2, shows the parabola from 0 to 1, with the shaded region under it of area one third." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -496,13 +496,13 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <span id="cb4-14"><a aria-label="14"></a>    ax.set_title(title)</span>
 <span id="cb4-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
 <span id="cb4-16"><a aria-label="16"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x782dcff55a90&gt;</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x782dcff55bd0&gt;]</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7eaf19751a90&gt;</span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7eaf19751bd0&gt;]</span></span>
 <span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 1: area = 2')</span></span>
 <span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x782dcff55d10&gt;</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x782dcff55e50&gt;]</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7eaf19751d10&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7eaf19751e50&gt;]</span></span>
 <span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 2: area = infinity')</span></span>
 <span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-26"><a aria-label="26"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
@@ -522,7 +522,7 @@ Figure&nbsp;2: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-lp-spaces_files/figure-revealjs/lp-space-singularity-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example&nbsp;2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10."><img data-src="measures-lp-spaces_files/figure-revealjs/lp-space-singularity-r-3.png" alt="Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite." width="672"></a></p>
+<figure><p><a href="measures-lp-spaces_files/figure-html/lp-space-singularity-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example&nbsp;2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10."><img data-src="measures-lp-spaces_files/figure-html/lp-space-singularity-r-3.png" alt="Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -532,7 +532,7 @@ Figure&nbsp;2: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-lp-spaces_files/figure-revealjs/lp-space-singularity-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example&nbsp;2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10."><img data-src="measures-lp-spaces_files/figure-revealjs/lp-space-singularity-python-1.png" alt="Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite." width="672"></a></p>
+<figure><p><a href="measures-lp-spaces_files/figure-html/lp-space-singularity-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The area under \mathopen{}\left|f\right|\mathclose{}^p for f(x) = x^{-1/2} on (0, 1) in Example&nbsp;2. The curve for p = 1 has area 2, so f \in \mathcal{L}^1. The curve for p = 2 keeps climbing toward x = 0 and its area is \infty, so f \notin \mathcal{L}^2. The plots cut the curves off at 10."><img data-src="measures-lp-spaces_files/figure-html/lp-space-singularity-python-1.png" alt="Two side-by-side plots over x from 0 to 1, with the vertical axis cut off at 10. The left plot, titled p equals 1, shows the curve one over the square root of x falling steeply from 10 at x of 0.01 to 1 at x of 1, with the area under it shaded blue; the area is 2. The right plot, titled p equals 2, shows the curve one over x, which rises past 10 just left of x of 0.1 and keeps climbing toward x of 0. The area under it is shaded vermilion and runs off the top of the plot, because its area is infinite." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -601,7 +601,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The function in Example&nbsp;5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1."><img data-src="measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-r-3.png" alt="Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum." width="480"></a></p>
+<figure><p><a href="measures-lp-spaces_files/figure-html/essential-supremum-norm-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The function in Example&nbsp;5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1."><img data-src="measures-lp-spaces_files/figure-html/essential-supremum-norm-r-3.png" alt="Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -611,7 +611,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The function in Example&nbsp;5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1."><img data-src="measures-lp-spaces_files/figure-revealjs/essential-supremum-norm-python-1.png" alt="Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum." width="480"></a></p>
+<figure><p><a href="measures-lp-spaces_files/figure-html/essential-supremum-norm-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The function in Example&nbsp;5: f(s) = s except f(0) = 5. The supremum is 5, reached only at the single point s = 0, which has measure zero, so the essential supremum norm is the dashed height 1."><img data-src="measures-lp-spaces_files/figure-html/essential-supremum-norm-python-1.png" alt="Plot of a function on x from 0 to 1. A solid blue diagonal line rises from an open circle at the origin to the point 1 at x of 1. A single vermilion filled point sits far above, at the value 5 at x of 0. A dashed horizontal line at height 1 marks the essential supremum." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1334,41 +1334,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

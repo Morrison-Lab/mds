@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 14:21:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-08 00:29:05 (PST)</p>
 </section><section class="slide level2"><div id="def-measurable-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Measurable function)</strong></span> Let <span class="math inline">\((S, \mathcal{S})\)</span> be a <a href="./measures-measure-spaces.html#def-measurable-space">measurable space</a>. A <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f : S \to \mathbb{R}\)</span> is <strong>measurable</strong> (with respect to <span class="math inline">\(\mathcal{S}\)</span>) <span class="citation" data-cites="wikipedia_measurable_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if, for every real number <span class="math inline">\(c\)</span>, the set of elements where <span class="math inline">\(f\)</span> is at most <span class="math inline">\(c\)</span> is measurable:</p>
 <p><span id="eqn-f15089d8" class="equation-anchor-auto"><span class="math display">\[{\mathopen{}\left\{s \in S : f(s) \le c\right\}\mathclose{}} \in \mathcal{S}\]</span></span></p>
@@ -505,7 +505,7 @@ Figure&nbsp;1: Let <span class="math inline">\(D\)</span> be the die rolls of <a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Let D be the die rolls of Example&nbsp;3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
+<figure><p><a href="measures-integrals_files/figure-html/positive-negative-parts-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Let D be the die rolls of Example&nbsp;3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-html/positive-negative-parts-r-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -515,7 +515,7 @@ Figure&nbsp;1: Let <span class="math inline">\(D\)</span> be the die rolls of <a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Let D be the die rolls of Example&nbsp;3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
+<figure><p><a href="measures-integrals_files/figure-html/positive-negative-parts-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Let D be the die rolls of Example&nbsp;3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-html/positive-negative-parts-python-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1208,41 +1208,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

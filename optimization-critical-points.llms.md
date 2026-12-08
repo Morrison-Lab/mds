@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 14:21:41 (PST)
+Last modified: 2026-12-08 00:29:06 (PST)
 
 # 1 Critical points and optimization
 
@@ -688,7 +688,7 @@ Last modified: 2026-12-07 14:21:41 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(c + h) - f(c)\right)\mathclose{} / h$ has the positive [right-hand limit](calculus-derivatives.llms.md#def-right-hand-limit) $f'_+(c)$ as $h \to 0^+$, so it is positive for every $h > 0$ close enough to $0$. For such an $h$, the [denominator](https://morrison-lab.github.io/mcs/number-systems.html#def-denominator) $h$ is positive, so the [numerator](https://morrison-lab.github.io/mcs/number-systems.html#def-numerator) $f(c + h) - f(c)$ is positive too.
+> *Proof*. The [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) $\mathopen{}\left(f(c + h) - f(c)\right)\mathclose{} / h$ has the positive [right-hand limit](calculus-derivatives.llms.md#def-right-hand-limit) $f'_+(c)$ as $h \to 0^+$, so it is positive for every $h > 0$ close enough to $0$. For such an $h$, the [denominator](algebra-sums.llms.md#def-denominator) $h$ is positive, so the [numerator](algebra-sums.llms.md#def-numerator) $f(c + h) - f(c)$ is positive too.
 >
 > The difference quotient has the negative [left-hand limit](calculus-derivatives.llms.md#def-left-hand-limit) $f'_-(c)$ as $h \to 0^-$, so it is negative for every $h < 0$ close enough to $0$. For such an $h$, the denominator $h$ is negative, so the numerator $f(c + h) - f(c)$ is positive. In both cases $f(c + h) > f(c)$.
 
