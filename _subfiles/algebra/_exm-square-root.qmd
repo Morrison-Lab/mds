@@ -8,6 +8,8 @@
 - $\sqrt{2} \approx 1.41421$.
 - $\sqrt{-4}$ is not a real number,
   because no real number squares to $-4$
-  (see [Complex numbers](algebra-complex.qmd#sec-complex-numbers)).
+  (see the [Complex numbers](algebra-complex.qmd#sec-complex-numbers) section).
+
+<!-- no-figure: the example evaluates square roots at single points; it has no data or fitted model to plot -->
 
 :::
