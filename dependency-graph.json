@@ -4095,6 +4095,15 @@
    "external": false
   },
   {
+   "id": "mds/linear-algebra-linear-maps#def-preserves-operation",
+   "site": "mds",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-preserves-operation",
+   "kind": "def",
+   "title": "Preserving an operation",
+   "external": false
+  },
+  {
    "id": "mds/linear-algebra-linear-maps#def-slope-affine-map",
    "site": "mds",
    "page": "linear-algebra-linear-maps",
@@ -9926,6 +9935,10 @@
   ],
   [
    "mds/linear-algebra-linear-maps#def-additive-function",
+   "mds/linear-algebra-linear-maps#def-preserves-operation"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-additive-function",
    "mds/linear-algebra-vectors#def-vector-addition"
   ],
   [
@@ -9959,6 +9972,10 @@
   [
    "mds/linear-algebra-linear-maps#def-homogeneous-function",
    "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-homogeneous-function",
+   "mds/linear-algebra-linear-maps#def-preserves-operation"
   ],
   [
    "mds/linear-algebra-linear-maps#def-homogeneous-function",
@@ -9999,6 +10016,18 @@
   [
    "mds/linear-algebra-linear-maps#def-normal-vector",
    "mds/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-preserves-operation",
+   "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-preserves-operation",
+   "mds/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-preserves-operation",
+   "mds/linear-algebra-vectors#def-vector-addition"
   ],
   [
    "mds/linear-algebra-linear-maps#def-slope-affine-map",
