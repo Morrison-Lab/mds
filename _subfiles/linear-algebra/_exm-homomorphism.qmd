@@ -1,8 +1,8 @@
 :::{#exm-homomorphism}
 #### Absolute value is a homomorphism for multiplication
 
-The function $f(x) = \abs{x}$ on $\reals$ (so $p = m = 1$)
-is a [homomorphism](#def-homomorphism) from $(\reals, g)$ to $(\reals, g)$,
+Let $f(x) = \abs{x}$ on $\reals$ (so $p = m = 1$).
+Then $f$ is a [homomorphism](#def-homomorphism) from $(\reals, g)$ to $(\reals, g)$,
 where $g(x, y) = x y$ is multiplication, an [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) on $\reals$ with $k = 2$ inputs.
 For $x, y \in \reals$:
 
