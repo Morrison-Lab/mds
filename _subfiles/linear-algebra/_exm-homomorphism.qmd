@@ -1,0 +1,22 @@
+:::{#exm-homomorphism}
+#### Absolute value is a homomorphism for multiplication
+
+The function $f(x) = \abs{x}$ on $\reals$ (so $p = m = 1$)
+is a [homomorphism](#def-homomorphism) from $(\reals, g)$ to $(\reals, g)$,
+where $g(x, y) = x y$ is multiplication, an [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) on $\reals$ with $k = 2$ inputs.
+For $x, y \in \reals$:
+
+$$
+\begin{aligned}
+f(x y) &= \abs{x y} \\
+&= \abs{x} \abs{y} \\
+&= f(x) f(y)
+\end{aligned}
+$$ {#eq-homomorphism-abs}
+
+The same $f$ is not a homomorphism from $(\reals, +)$ to $(\reals, +)$,
+since $f(1 + (-1)) = 0$ but $f(1) + f(-1) = 2$.
+
+<!-- no-figure: the example checks an algebraic identity; it has no data or fitted model to plot -->
+
+:::
