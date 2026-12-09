@@ -32,37 +32,46 @@ orth_vectors <- tibble::tribble(
   ~x, ~y, ~xend, ~yend, ~vector,
   0, 0, 1, 2, "v = (1, 2)",
   0, 0, 1, 0, "Pv = (1, 0)"
-)
+) |>
+  labelled::set_variable_labels(
+    x = "first coordinate",
+    y = "second coordinate"
+  )
 orth_residual <- tibble::tibble(
   x = 1,
   y = 2,
   xend = 1,
   yend = 0,
   segment = "from v to Pv"
-)
+) |>
+  labelled::set_variable_labels(
+    x = "first coordinate",
+    y = "second coordinate"
+  )
 segment_aes <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
 vector_aes <- ggplot2::aes(colour = vector)
 vector_colours <- c("#D55E00", "#0072B2")
 names(vector_colours) <- c("v = (1, 2)", "Pv = (1, 0)")
 residual_aes <- ggplot2::aes(linetype = segment)
-ggplot2::ggplot(mapping = segment_aes) +
+x_limits <- c(-0.5, 3.5)
+y_limits <- c(-0.5, 2.5)
+orth_vectors |>
+  ggplot2::ggplot() +
+  segment_aes +
   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
   ggplot2::geom_segment(
     data = orth_residual,
     mapping = residual_aes
   ) +
   ggplot2::geom_segment(
-    data = orth_vectors,
     mapping = vector_aes,
     arrow = vector_arrow,
     linewidth = 1
   ) +
   ggplot2::scale_linetype_manual(values = "dashed") +
   ggplot2::scale_colour_manual(values = vector_colours) +
-  ggplot2::coord_fixed(xlim = c(-0.5, 3.5), ylim = c(-0.5, 2.5)) +
+  ggplot2::coord_fixed(xlim = x_limits, ylim = y_limits) +
   ggplot2::labs(
-    x = "first coordinate",
-    y = "second coordinate",
     colour = NULL,
     linetype = NULL
   ) +
@@ -106,9 +115,21 @@ plane_height <- matrix(0, nrow = 2, ncol = 2)
 plane_colours <- c("#56B4E9", "#56B4E9")
 plane_stops <- c(0, 1)
 plane_scale <- list(plane_stops, plane_colours)
-v_path <- tibble::tibble(x1 = c(0, 1), x2 = c(0, 1), x3 = c(0, 2), tip = c("", "v"))
-pv_path <- tibble::tibble(x1 = c(0, 1), x2 = c(0, 1), x3 = c(0, 0), tip = c("", "Pv"))
-gap_path <- tibble::tibble(x1 = c(1, 1), x2 = c(1, 1), x3 = c(2, 0))
+v_path <- tibble::tribble(
+  ~x1, ~x2, ~x3, ~tip,
+  0, 0, 0, "",
+  1, 1, 2, "v"
+)
+pv_path <- tibble::tribble(
+  ~x1, ~x2, ~x3, ~tip,
+  0, 0, 0, "",
+  1, 1, 0, "Pv"
+)
+gap_path <- tibble::tribble(
+  ~x1, ~x2, ~x3,
+  1, 1, 2,
+  1, 1, 0
+)
 v_line <- list(color = "#D55E00", width = 6)
 pv_line <- list(color = "#0072B2", width = 6)
 gap_line <- list(color = "#000000", width = 4, dash = "dash")
@@ -185,29 +206,64 @@ plotly::plot_ly() |>
 x1 <- c(-0.5, 3.5)
 x2 <- x1
 x3 <- matrix(0, nrow = 2, ncol = 2)
+z_range <- c(0, 2)
 view <- graphics::persp(
   x = x1,
   y = x2,
   z = x3,
-  zlim = c(0, 2),
+  zlim = z_range,
   theta = 30,
   phi = 20,
   col = "#56B4E9",
   ticktype = "detailed",
   scale = FALSE
 )
-origin_v <- grDevices::trans3d(x = c(0, 1), y = c(0, 1), z = c(0, 2), pmat = view)
-origin_pv <- grDevices::trans3d(x = c(0, 1), y = c(0, 1), z = c(0, 0), pmat = view)
-v_pv <- grDevices::trans3d(x = c(1, 1), y = c(1, 1), z = c(2, 0), pmat = view)
+origin_v_ends <- tibble::tribble(
+  ~x1, ~x2, ~x3,
+  0, 0, 0,
+  1, 1, 2
+)
+origin_v <- grDevices::trans3d(
+  x = origin_v_ends$x1,
+  y = origin_v_ends$x2,
+  z = origin_v_ends$x3,
+  pmat = view
+)
+origin_pv_ends <- tibble::tribble(
+  ~x1, ~x2, ~x3,
+  0, 0, 0,
+  1, 1, 0
+)
+origin_pv <- grDevices::trans3d(
+  x = origin_pv_ends$x1,
+  y = origin_pv_ends$x2,
+  z = origin_pv_ends$x3,
+  pmat = view
+)
+v_pv_ends <- tibble::tribble(
+  ~x1, ~x2, ~x3,
+  1, 1, 2,
+  1, 1, 0
+)
+v_pv <- grDevices::trans3d(
+  x = v_pv_ends$x1,
+  y = v_pv_ends$x2,
+  z = v_pv_ends$x3,
+  pmat = view
+)
 graphics::lines(origin_v, lwd = 3, col = "#D55E00")
 graphics::lines(origin_pv, lwd = 3, col = "#0072B2")
 graphics::lines(v_pv, lwd = 2, lty = "dashed")
+legend_labels <- c("v = (1, 1, 2)", "Pv = (1, 1, 0)", "from v to Pv")
+legend_colours <- c("#D55E00", "#0072B2", "#000000")
+legend_types <- c("solid", "solid", "dashed")
+legend_widths <- c(3, 3, 2)
 graphics::legend(
   "bottom",
-  legend = c("v = (1, 1, 2)", "Pv = (1, 1, 0)", "from v to Pv"),
-  col = c("#D55E00", "#0072B2", "#000000"),
-  lty = c("solid", "solid", "dashed"),
-  lwd = c(3, 3, 2),
+  legend = legend_labels,
+  col = legend_colours,
+  lty = legend_types,
+  lwd = legend_widths,
   horiz = TRUE,
   bty = "n"
 )
