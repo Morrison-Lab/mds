@@ -57,6 +57,11 @@ jobs:
       # The html and slide render outlasts gha's default 45-minute cap: with only
       # the PDFs skipped, the preview of mds#443 took 89 of 90 minutes.
       timeout-minutes: 120
+      # Quarto prints this warning for pages whose {ojs} chunks come in through
+      # includes; it only says that line numbers in an OJS error message may be
+      # off, and the pages render correctly. gha#2352 made every render warning
+      # fail the build, so list it as known-benign.
+      allow-render-warnings: 'OJS block count mismatch\. Line number reporting is likely to be wrong'
       # Rebuild when this label is added or removed (it toggles highlighting below).
       extra-preview-labels: '["no-preview-highlights"]'
       # Compare against the published render: banner on the home page naming the
