@@ -1,8 +1,15 @@
 :::{#thm-gram-invertible}
 #### $\tp{\mX}\mX$ is invertible when $\mX$ has full column rank
 
-If $\mX$ is an $n \times p$ matrix with $\operatorname{rank}(\mX) = p$ (@def-rank),
-then the $p \times p$ matrix $\tp{\mX}\mX$ is invertible.
+If $\mX$ is an $n \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix)
+with [rank](linear-algebra-subspaces.qmd#def-rank) $\rank(\mX) = p$,
+then the $p \times p$ matrix $\tp{\mX}\mX$ is [invertible](linear-algebra-special-matrices.qmd#def-invertible-matrix):
+its [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) exists <!-- check-term-links: allow: "exists" says the inverse matrix exists, not that a limit does -->
+and satisfies
+
+$$
+\paren{\tp{\mX}\mX}^{-1}\paren{\tp{\mX}\mX} = \matr{I}_p.
+$$ {#eq-gram-invertible}
 
 :::
 

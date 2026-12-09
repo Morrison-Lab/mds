@@ -5,7 +5,8 @@ In "[orthogonal projection matrix](#def-projection-matrix)"
 and "[orthogonal matrix](#def-orthogonal-matrix)",
 "orthogonal" has two different senses. <!-- check-term-links: allow: the word itself, quoted, not a use of the term -->
 In the first, a [vector](linear-algebra-vectors.qmd#def-column-vector) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) differ by a vector [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the [column space](linear-algebra-column-null-space.qmd#def-column-space) of the [matrix](linear-algebra-matrices.qmd#def-matrix).
-In the second, [multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by the matrix keeps [dot products](linear-algebra-vectors.qmd#def-dot-product) unchanged, as @rem-orthogonal-matrix-name shows.
+In the second, [multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by the matrix keeps [dot products](linear-algebra-vectors.qmd#def-dot-product) unchanged,
+as @rem-orthogonal-matrix-name shows.
 The only [matrix](linear-algebra-matrices.qmd#def-matrix) that is both is the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix) $\matr{I}_p$.
 If $\matr{P}$ is a $p \times p$ orthogonal projection matrix
 and also an orthogonal matrix, then
