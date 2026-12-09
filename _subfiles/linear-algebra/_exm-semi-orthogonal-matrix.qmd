@@ -30,7 +30,8 @@ $$
 $$ {#eq-semi-orthogonal-example-qtq}
 
 so $\matr{Q}$ is [semi-orthogonal](#def-semi-orthogonal-matrix).
-It is not a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix), so it is not an [orthogonal matrix](#def-orthogonal-matrix).
+It is not a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix),
+so it is not an [orthogonal matrix](#def-orthogonal-matrix).
 [Multiplying](linear-algebra-matrix-multiplication.qmd#def-matrix-mult) in the other order does not give $\matr{I}_3$:
 
 $$
@@ -52,7 +53,9 @@ $$
 $$ {#eq-semi-orthogonal-example-qqt}
 
 Instead, $\matr{Q}\tp{\matr{Q}}$ is an [orthogonal projection matrix](#def-projection-matrix).
-It is [symmetric](#def-symmetric-matrix), as its entries show, and it is [idempotent](#def-idempotent-matrix):
+It is [symmetric](#def-symmetric-matrix),
+as its entries show,
+and it is [idempotent](#def-idempotent-matrix):
 
 $$
 \ba

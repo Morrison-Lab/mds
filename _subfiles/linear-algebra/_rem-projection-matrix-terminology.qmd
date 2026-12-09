@@ -1,8 +1,9 @@
 :::{#rem-projection-matrix-terminology}
 #### "Projection matrix" in regression texts
 
-In these notes, as in most linear algebra texts,
-a [projection matrix](#def-idempotent-matrix) is any [idempotent matrix](#def-idempotent-matrix),
+In these notes,
+a [projection matrix](#def-idempotent-matrix) is any [idempotent matrix](#def-idempotent-matrix)
+[@wikipedia_projection_linear_algebra],
 so both $\matr{P}$ in @exm-projection-matrix
 and $\matr{Q}$ in @exm-oblique-projection-matrix are projection matrices.
 Regression texts often say "projection matrix"

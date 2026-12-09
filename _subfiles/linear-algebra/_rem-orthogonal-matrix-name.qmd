@@ -1,7 +1,8 @@
 :::{#rem-orthogonal-matrix-name}
 #### Why an orthogonal matrix is called "orthogonal"
 
-The name describes what [multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by $\matr{Q}$ does to [vectors](linear-algebra-vectors.qmd#def-column-vector),
+The name "orthogonal" in "[orthogonal matrix](#def-orthogonal-matrix)" describes <!-- check-term-links: allow: the word itself, quoted, not a use of the term -->
+what [multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by $\matr{Q}$ does to [vectors](linear-algebra-vectors.qmd#def-column-vector),
 not the [columns of](linear-algebra-matrices.qmd#def-matrix-column) $\matr{Q}$:
 it keeps [dot products](linear-algebra-vectors.qmd#def-dot-product) unchanged
 [@wikipedia_orthogonal_matrix].
@@ -14,7 +15,7 @@ $$
 && \text{(dot product as a matrix product)}
 \\
 &= \tp{\vx}\tp{\matr{Q}}\matr{Q}\vy
-&& \text{(\href{linear-algebra-matrix-multiplication.html\#thm-transpose-product}{transpose of a product})}
+&& \text{(transpose of a product)}
 \\
 &= \tp{\vx}\matr{I}_p\vy
 && \text{(@def-orthogonal-matrix)}
@@ -23,6 +24,8 @@ $$
 && \text{(}\matr{I}_p \text{ is the identity)}
 \ea
 $$ {#eq-orthogonal-matrix-dot-product}
+
+The second step uses the [transpose of a product](linear-algebra-matrix-multiplication.qmd#thm-transpose-product).
 
 So $\matr{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-vectors.qmd#def-orthogonal-vectors) to orthogonal vectors,
 and, with $\vy = \vx$, [keeps Euclidean norms unchanged](#thm-orthogonal-norm).

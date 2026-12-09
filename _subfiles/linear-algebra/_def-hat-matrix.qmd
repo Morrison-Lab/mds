@@ -2,7 +2,7 @@
 #### Hat matrix
 
 For an $n \times p$ design matrix $\mX$ (@def-design-matrix)
-with $\operatorname{rank}(\mX) = p$,
+with $\rank(\mX) = p$,
 the **hat matrix**
 [@wikipedia_projection_matrix]
 is the $n \times n$ matrix
