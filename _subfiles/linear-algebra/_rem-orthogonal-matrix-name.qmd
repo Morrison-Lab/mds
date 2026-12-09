@@ -1,11 +1,11 @@
 :::{#rem-orthogonal-matrix-name}
 #### Why an orthogonal matrix is called "orthogonal"
 
-The name describes what multiplying by $\matr{Q}$ does to vectors,
-not the columns of $\matr{Q}$:
+The name describes what [multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by $\matr{Q}$ does to [vectors](linear-algebra-vectors.qmd#def-column-vector),
+not the [columns of](linear-algebra-matrices.qmd#def-matrix-column) $\matr{Q}$:
 it keeps [dot products](linear-algebra-vectors.qmd#def-dot-product) unchanged
 [@wikipedia_orthogonal_matrix].
-For vectors $\vx$ and $\vy$ of length $p$,
+For vectors $\vx$ and $\vy$ of length $p$, <!-- check-term-links: allow: "length" is the number of entries here, not the Euclidean norm -->
 
 $$
 \ba
@@ -24,13 +24,13 @@ $$
 \ea
 $$
 
-So $\matr{Q}$ maps orthogonal vectors to orthogonal vectors,
-and, with $\vy = \vx$, keeps lengths unchanged (@thm-orthogonal-norm).
-The columns being orthonormal (@rem-orthogonal-matrix-columns) is a consequence,
-which is why some texts prefer the name "orthonormal matrix".
+So $\matr{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-vectors.qmd#def-orthogonal-vectors) to orthogonal vectors,
+and, with $\vy = \vx$, keeps [Euclidean norms](linear-algebra-vectors.qmd#def-euclidean-norm) unchanged (@thm-orthogonal-norm).
+The [columns](linear-algebra-matrices.qmd#def-matrix-column) being orthonormal (@rem-orthogonal-matrix-columns) is a consequence,
+which is why some texts prefer the name "[orthonormal matrix](#def-orthogonal-matrix)".
 
 For example, $\matr{Q}$ in @exm-orthogonal-matrix maps
-$(1, 0)$ and $(0, 1)$, which are orthogonal,
+$(1, 0)$ and $(0, 1)$, which are [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors),
 to its columns $(0.6, 0.8)$ and $(-0.8, 0.6)$,
 whose dot product is $-0.48 + 0.48 = 0$.
 

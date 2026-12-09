@@ -1,10 +1,10 @@
 :::{#rem-orthogonal-projection-not-orthogonal}
 #### An orthogonal projection matrix is not an orthogonal matrix
 
-The word "orthogonal" means different things in
-"orthogonal projection matrix" (@def-projection-matrix)
-and "orthogonal matrix" (@def-orthogonal-matrix).
-The only matrix that is both is the identity matrix $\matr{I}_p$.
+The word "orthogonal" has different senses in <!-- check-term-links: allow: the word itself, quoted, not a use of the term -->
+"[orthogonal projection matrix](#def-projection-matrix)"
+and "[orthogonal matrix](#def-orthogonal-matrix)".
+The only [matrix](linear-algebra-matrices.qmd#def-matrix) that is both is the [identity matrix](linear-algebra-matrix-multiplication.qmd#def-identity-matrix) $\matr{I}_p$.
 If $\matr{P}$ is a $p \times p$ orthogonal projection matrix
 and also an orthogonal matrix, then
 

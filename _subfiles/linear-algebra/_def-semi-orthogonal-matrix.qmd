@@ -1,7 +1,7 @@
 :::{#def-semi-orthogonal-matrix}
 #### Semi-orthogonal matrix (matrix with orthonormal columns)
 
-An $n \times k$ matrix $\matr{Q}$ with $n \ge k$ is **semi-orthogonal**,
+An $n \times k$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\matr{Q}$ with $n \ge k$ is **semi-orthogonal**,
 or a **matrix with orthonormal columns**
 [@wikipedia_semi_orthogonal_matrix],
 if

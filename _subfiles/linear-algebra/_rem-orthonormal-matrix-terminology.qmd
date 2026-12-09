@@ -1,16 +1,16 @@
 :::{#rem-orthonormal-matrix-terminology}
 #### "Orthonormal matrix" is ambiguous
 
-For a square matrix,
-"orthogonal matrix" and "orthonormal matrix" mean the same thing (@def-orthogonal-matrix),
-and its columns are orthonormal (@rem-orthogonal-matrix-columns).
+For a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix),
+"[orthogonal matrix](#def-orthogonal-matrix)" and "[orthonormal matrix](#def-orthogonal-matrix)" are two names for one thing,
+and its [columns](linear-algebra-matrices.qmd#def-matrix-column) are orthonormal (@rem-orthogonal-matrix-columns).
 Some texts also say "orthonormal matrix",
 or even "orthogonal matrix",
-for a non-square matrix with orthonormal columns
+for a non-square [matrix with orthonormal columns](#def-semi-orthogonal-matrix)
 [@wikipedia_orthogonal_matrix].
-These notes call such a matrix semi-orthogonal (@def-semi-orthogonal-matrix),
-and keep "orthogonal" and "orthonormal" matrix for square matrices,
-because only for a square $\matr{Q}$ does $\tp{\matr{Q}}\matr{Q} = \matr{I}$
+These notes call such a [matrix](linear-algebra-matrices.qmd#def-matrix) [semi-orthogonal](#def-semi-orthogonal-matrix),
+and keep the names "orthogonal matrix" and "orthonormal matrix" for square matrices,
+because only for a square matrix $\matr{Q}$ does $\tp{\matr{Q}}\matr{Q} = \matr{I}$
 imply $\matr{Q}\tp{\matr{Q}} = \matr{I}$ (@exm-semi-orthogonal-matrix).
 
 :::

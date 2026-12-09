@@ -2,12 +2,12 @@
 #### "Projection matrix" in regression texts
 
 In these notes, as in most linear algebra texts,
-a projection matrix is any idempotent matrix (@def-idempotent-matrix),
+a [projection matrix](#def-idempotent-matrix) is any [idempotent matrix](#def-idempotent-matrix),
 so both $\matr{P}$ and $\matr{Q}$ in @exm-projection-matrix are projection matrices.
 Regression texts often say "projection matrix"
-when they mean an orthogonal projection matrix (@def-projection-matrix),
+when they mean an [orthogonal projection matrix](#def-projection-matrix), <!-- check-term-links: allow: "mean" is the verb, not the statistical mean -->
 such as the [hat matrix](linear-algebra-projections.qmd#def-hat-matrix).
 These notes write "orthogonal projection matrix"
-whenever a result needs the matrix to be symmetric.
+whenever a result needs the [matrix](linear-algebra-matrices.qmd#def-matrix) to be [symmetric](#def-symmetric-matrix).
 
 :::
