@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:01:17 (PST)
+Last modified: 2026-12-09 00:46:00 (PST)
 
 The optimization notes are split across these pages:
 
@@ -22,6 +22,7 @@ A link to a section, theorem or definition on this page from before the split go
 
 - Boyd and Vandenberghe [\[1\]](#ref-boyd2004convex) is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
 - Nocedal and Wright [\[2\]](#ref-nocedal2006numerical) is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
+- [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game) is a free browser game in which you prove results in [Lean](https://lean-lang.org/), a programming language that checks proofs. Its Optimization Arena world proves facts about [critical points](optimization-critical-points.llms.md#def-critical-point), second variation, [saddle points](optimization-optimality.llms.md#def-saddle-point), and [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers). See the [Vector Calculus further reading](#sec-additional-resources) for its other worlds.
 - [M/CS 335, Linear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164321) at Western Washington University covers optimizing [linear functions](algebra-polynomials.llms.md#def-linear-function) under linear [constraints](optimization-constrained.llms.md#def-constraints), including linear programming and duality.
 - [M/CS 375, Numerical Computation](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164322) at Western Washington University covers computer arithmetic, solving nonlinear equations, optimization in a single variable, [matrix](linear-algebra-matrices.llms.md#def-matrix) factorization, and [iterative methods](optimization-newton.llms.md#def-iterative-method) for matrices.
 - [M/CS 435, Nonlinear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164323) at Western Washington University covers the theory of nonlinear optimization, including [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers) and the Kuhn-Tucker conditions, algorithms that solve such problems numerically, and dynamic programming.

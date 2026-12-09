@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:01:17 (PST)
+Last modified: 2026-12-09 00:46:00 (PST)
 
 The linear algebra notes are split across these pages:
 
@@ -53,6 +53,7 @@ A link to a section, theorem or definition on this page from before the split go
 - Strang [\[3\]](#ref-strang2023linear) is a widely used first course in linear algebra. It covers vectors, elimination, vector spaces, orthogonality, determinants, eigenvalues, and the singular value decomposition.
 - Nield [\[4\]](#ref-nield2022essential) is a short, code-driven introduction to the linear algebra used in data science (Chapter 4).
 - Axler [\[5\]](#ref-axler2024linear) is a proof-based treatment centered on vector spaces and linear maps. A free electronic version is available from the publisher.
+- [The Linear Algebra Game](https://adam.math.hhu.de/g/zrtmrh/linearalgebragame) is a free browser game in which you prove linear algebra results in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. It follows Axler [\[5\]](#ref-axler2024linear) and works up to [inner products](linear-algebra-inner-products.llms.md#def-inner-product) and the [Cauchy-Schwarz inequality](linear-algebra-inner-products.llms.md#thm-cauchy-schwarz). It is optional.
 - Lange [\[6\]](#ref-lange2010numerical) covers computing [eigenvalues](linear-algebra-decompositions.llms.md#def-eigenvalue) and [eigenvectors](linear-algebra-decompositions.llms.md#def-eigenvector), including Jacobi’s method (Chapter 8), and the singular value decomposition, its properties, and its applications (Chapter 9).
 - Fieller [\[7\]](#ref-fieller2018basics)
 - Banerjee and Roy [\[2\]](#ref-banerjee2014linear)

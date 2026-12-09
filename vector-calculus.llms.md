@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:01:17 (PST)
+Last modified: 2026-12-09 00:46:00 (PST)
 
 The notes on this topic are split across these pages:
 
@@ -28,6 +28,7 @@ See also the [Linear Algebra and Vector Calculus further reading](#sec-additiona
 
 - [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes for “UCLA Biostat 216 - Mathematical Methods for Biostatistics” (2023 Fall)](https://ucla-biostat-216.github.io/2023fall/schedule/schedule.html)
 - [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) is a YouTube playlist by Grant Sanderson (3Blue1Brown); its chapters on gradient descent and backpropagation calculus visually illustrate how gradients of multivariate cost functions are computed and used for optimization.
+- [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game) by Andrew Pringle is a free browser game in which you prove multivariable calculus results in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. Its 16 worlds run from [vectors](linear-algebra-vectors.llms.md#def-column-vector), lines and planes through [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), [gradients](vector-calculus-gradients.llms.md#def-vector-derivative) and [Jacobian matrices](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix), optimization and [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers), and multiple integrals, to the theorems of Green, Stokes and Gauss. The game assumes you have finished the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4) and single-variable calculus. It is optional.
 - [MATH 224, Multivariable Calculus and Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164344) at Western Washington University covers curves and vectors in the plane and in three-dimensional [space](linear-algebra-vectors.llms.md#def-real-coordinate-space), [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) and their use in optimization, and multiple integrals.
 - [MATH 225, Multivariable Calculus and Geometry II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164345) at Western Washington University covers multiple integrals, line and surface integrals, gradient fields, and the theorems of Green and Stokes.
 - [MATH 422, Analysis on Euclidean Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164368) at Western Washington University proves the results behind differentiation and [integration](calculus-double-integrals.llms.md#def-double-integral) in $\mathbb{R}^n$, including the implicit function theorem and the theorem that gives an [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function).

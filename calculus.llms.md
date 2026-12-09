@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:01:17 (PST)
+Last modified: 2026-12-09 00:46:00 (PST)
 
 The calculus notes are split across these pages:
 
@@ -26,6 +26,7 @@ A link to a section, theorem or definition on this page from before the split go
   - <http://www.youtube.com/watch?v=xYzQL0TUtBA>
   - <http://www.youtube.com/watch?v=Ps2SBo_WjoE>
 - Grinberg [\[6\]](#ref-realanalysislifesaver) (the rigorous foundations behind these results)
+- [Real Analysis, The Game](https://adam.math.hhu.de/g/alexkontorovich/realanalysisgame) by Alex Kontorovich is a free browser game in which you prove the rigorous foundations behind these results in [Lean](https://lean-lang.org/), a programming language that checks proofs, with nothing to install. Its lectures cover the [convergence](algebra-polynomials.llms.md#def-convergent-sequence) of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) and [series](algebra-polynomials.llms.md#def-infinite-sum), [limits](calculus-derivatives.llms.md#def-limit) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function), [continuous functions](calculus-integration.llms.md#def-continuous), the [derivative](calculus-derivatives.llms.md#def-derivative), and the [Riemann integral](calculus-integration.llms.md#def-riemann-integral). It is optional: it teaches Lean along the way, and you can skip it without losing anything the notes need.
 - Nield [\[7\]](#ref-nield2022essential) is a short, code-driven review of the calculus used in data science (Chapter 1), with Python examples and little rigor.
 - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) is a 12-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops geometric and visual intuition for limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series.
 - [MATH 124, Calculus and Analytic Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164334) at Western Washington University covers [rates](algebra-sums.llms.md#def-rate) of change, [derivatives](calculus-derivatives.llms.md#def-derivative) and their use in optimization, and [antiderivatives](calculus-integration.llms.md#def-antiderivative).

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 00:01:17 (PST)
+Last modified: 2026-12-09 00:46:00 (PST)
 
 This page moved to [Growth Rates](https://morrison-lab.github.io/mcs/growth-rates.html) in the Math for Computer Science notes.
 

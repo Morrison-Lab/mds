@@ -4644,7 +4644,7 @@
    "kind": "cor",
    "title": "Every linear map is affine",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "mds/linear-algebra-linear-maps#cor-linear-scalar",
@@ -4654,7 +4654,7 @@
    "kind": "cor",
    "title": "Linear functions from vectors to numbers",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-additive-function",
@@ -4664,7 +4664,7 @@
    "kind": "def",
    "title": "Additive function",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-affine-map",
@@ -4674,7 +4674,7 @@
    "kind": "def",
    "title": "Affine map, affine transformation, affine function",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-affine-offset",
@@ -4684,7 +4684,7 @@
    "kind": "def",
    "title": "Offset of an affine map, intercept, bias",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-augmented-vector",
@@ -4694,7 +4694,7 @@
    "kind": "def",
    "title": "Augmented vector",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-homogeneous-function",
@@ -4704,7 +4704,17 @@
    "kind": "def",
    "title": "Homogeneous function",
    "external": false,
-   "position": 2
+   "position": 3
+  },
+  {
+   "id": "mds/linear-algebra-linear-maps#def-homomorphism",
+   "site": "mds",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-homomorphism",
+   "kind": "def",
+   "title": "Homomorphism",
+   "external": false,
+   "position": 1
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-hyperplane",
@@ -4714,7 +4724,7 @@
    "kind": "def",
    "title": "Hyperplane",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-linear-map",
@@ -4724,7 +4734,7 @@
    "kind": "def",
    "title": "Linear map, linear transformation, linear function",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-linear-operator",
@@ -4734,7 +4744,7 @@
    "kind": "def",
    "title": "Linear operator",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-matrix-of-linear-map",
@@ -4744,7 +4754,7 @@
    "kind": "def",
    "title": "Matrix of a linear map",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-normal-vector",
@@ -4754,7 +4764,7 @@
    "kind": "def",
    "title": "Normal vector of a hyperplane",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-preserves-operation",
@@ -4774,7 +4784,7 @@
    "kind": "def",
    "title": "Slope of an input",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "mds/linear-algebra-linear-maps#def-translation",
@@ -4784,7 +4794,7 @@
    "kind": "def",
    "title": "Translation",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-affine-linear-iff",
@@ -4794,7 +4804,7 @@
    "kind": "thm",
    "title": "An affine map is linear exactly when its offset is zero",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-affine-map-unique",
@@ -4804,7 +4814,7 @@
    "kind": "thm",
    "title": "An affine map determines its matrix and offset",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-affine-map-zero",
@@ -4814,7 +4824,7 @@
    "kind": "thm",
    "title": "An affine map sends zero to its offset",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-augmented-vector-affine",
@@ -4824,7 +4834,7 @@
    "kind": "thm",
    "title": "An affine function is a dot product with the augmented vector",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-linear-map-lincom",
@@ -4834,7 +4844,7 @@
    "kind": "thm",
    "title": "A linear map preserves linear combinations",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-linear-map-matrix",
@@ -4844,7 +4854,7 @@
    "kind": "thm",
    "title": "Every linear map is multiplication by a matrix",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-linear-map-zero",
@@ -4854,7 +4864,7 @@
    "kind": "thm",
    "title": "A linear map sends zero to zero",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "mds/linear-algebra-linear-maps#thm-matrix-map-linear",
@@ -4864,7 +4874,7 @@
    "kind": "thm",
    "title": "Multiplying by a matrix is a linear map",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "mds/linear-algebra-mahalanobis#cor-a-orthogonal-right-angle",
@@ -11017,6 +11027,10 @@
   [
    "mds/linear-algebra-linear-maps#def-homogeneous-function",
    "mds/linear-algebra-matrices#def-scalar-mult"
+  ],
+  [
+   "mds/linear-algebra-linear-maps#def-homomorphism",
+   "mds/linear-algebra-linear-maps#def-preserves-operation"
   ],
   [
    "mds/linear-algebra-linear-maps#def-hyperplane",
