@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 13:13:57 (PST)
+Last modified: 2026-12-08 17:52:22 (PST)
 
 # 1 Equalities
 
@@ -156,7 +156,7 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 > - $\sqrt{9} = 3$. Although $(-3)^2 = 9$ too, $-3$ is negative, so $\sqrt{9}$ is not $-3$.
 > - $\sqrt{0} = 0$.
 > - $\sqrt{2} \approx 1.41421$.
-> - $\sqrt{-4}$ is not a real number, because no real number squares to $-4$ (see **?@sec-complex-numbers**).
+> - $\sqrt{-4}$ is not a real number, because no real number squares to $-4$ (see the [Complex numbers](algebra-complex.llms.md#sec-complex-numbers) section).
 
 > **NOTE:**
 >
