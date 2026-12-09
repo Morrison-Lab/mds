@@ -79,3 +79,7 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/linear-algebra/_thm-projector-generalized-inverse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-projector-generalized-inverse.qmd >}}

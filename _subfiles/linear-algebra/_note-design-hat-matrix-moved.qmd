@@ -1,0 +1,7 @@
+::: {.callout-note title="Design matrix and hat matrix"}
+<span id="def-design-matrix"></span><span id="rem-design-matrix-products"></span><span id="def-hat-matrix"></span><span id="eq-hat-matrix"></span><span id="exm-hat-matrix"></span><span id="rem-hat-matrix-name"></span><span id="thm-hat-matrix"></span><span id="thm-hat-matrix-projects"></span><span id="eq-hat-matrix-projects"></span> <!-- check-term-links: allow: span is the HTML tag that keeps the old anchors -->
+The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) and the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) of a regression model,
+with their examples and results,
+are in [Statistics for Data Science](https://morrison-lab.github.io/sds/correlation-regression.html#sec-hat-matrix).
+This page states the linear algebra they rely on, for a general [matrix](linear-algebra-matrices.qmd#def-matrix) $\mX$.
+:::
