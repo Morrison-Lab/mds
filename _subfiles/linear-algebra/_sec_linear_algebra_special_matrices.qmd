@@ -78,6 +78,9 @@
 
 {{< include /mds/_subfiles/linear-algebra/_exm-projection-matrix.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-oblique-projection-matrix.qmd >}}
 
 {{< slidebreak >}}
 
