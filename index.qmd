@@ -37,14 +37,18 @@ can build on them directly:
   common symbols
 - [Number Systems](https://morrison-lab.github.io/mcs/number-systems.html):
   the integers, natural numbers, even and odd numbers,
-  and the rational, real, and irrational numbers
+  and the [rational](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-rational-numbers), [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and [irrational numbers](https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-irrational-numbers).
+  [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and statistics count with the integers and natural numbers,
+  and [measure](measures-measure-spaces.qmd#def-measure) sizes and probabilities with the [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 - [Sets and Functions](sets-functions.qmd), on four pages:
   - [Sets](https://morrison-lab.github.io/mcs/sets.html):
     sets, subsets and supersets, the empty set,
     unions, intersections, and set differences,
-    and the extended non-negative real numbers
+    and the extended non-negative real numbers.
+    Probability describes [events](measures-measure-spaces.qmd#def-event) as sets of [outcomes](measures-measure-spaces.qmd#def-outcome).
   - [Functions](https://morrison-lab.github.io/mcs/functions.html):
-    functions with their domains, codomains, and images, sequences, and countable sets
+    functions with their [domains](https://morrison-lab.github.io/mcs/chapters/relations.html#def-domain), [codomains](https://morrison-lab.github.io/mcs/chapters/relations.html#def-codomain), and [images](https://morrison-lab.github.io/mcs/chapters/relations.html#def-image), [sequences](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence), and [countable sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-countable-set).
+    [Random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), [densities](https://morrison-lab.github.io/pds/random-variables.html#def-density-measure), and measures are functions.
   - [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html):
     expressions, parse trees, and algorithms
   - [Indicator Functions](indicator-functions.qmd):
