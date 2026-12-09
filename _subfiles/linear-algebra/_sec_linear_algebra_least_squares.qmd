@@ -38,6 +38,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_rem-normal-equations-name.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_thm-qr-least-squares.qmd >}}
 
 {{< slidebreak >}}
