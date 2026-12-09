@@ -8,7 +8,7 @@ its [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) exists <!-
 and satisfies
 
 $$
-\paren{\tp{\mX}\mX}^{-1}\paren{\tp{\mX}\mX} = \matr{I}_p.
+\inv{\tp{\mX}\mX}\,\paren{\tp{\mX}\mX} = \matr{I}_p.
 $$ {#eq-gram-invertible}
 
 :::
