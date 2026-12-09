@@ -63,8 +63,8 @@ The linear algebra notes are split across these pages:
   [matrix-induced inner products](linear-algebra-mahalanobis.qmd#def-matrix-induced-inner-product),
   the [Mahalanobis distance](linear-algebra-mahalanobis.qmd#def-mahalanobis),
   and [$\matr{A}$-orthogonal vectors](linear-algebra-mahalanobis.qmd#def-a-orthogonal).
-- The [Design Matrices and Projections](linear-algebra-projections.qmd) page:
-  design matrices, the [hat matrix](linear-algebra-projections.qmd#def-hat-matrix) and [orthogonal projection](linear-algebra-projections.qmd#def-orthogonal-projection).
+- The [Projections](linear-algebra-projections.qmd) page:
+  the [projection matrix onto a column space](linear-algebra-projections.qmd#def-column-space-projector) and [orthogonal projection](linear-algebra-projections.qmd#def-orthogonal-projection).
 - The [Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.qmd) page:
   generalized inverses, the [Moore-Penrose inverse](linear-algebra-generalized-inverses.qmd#def-moore-penrose),
   and when a linear system has a solution.
