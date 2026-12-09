@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 10:39:54 (PST)
+Last modified: 2026-12-09 11:52:53 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources. The general symbols, such as $\forall$, $\cup$, $\sum$, and $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$, are on the [Notation](https://morrison-lab.github.io/mcs/notation.html) page of the Math for Computer Science notes. [Table 1](#tbl-notation-collected) gives the symbols that data science adds.
 
