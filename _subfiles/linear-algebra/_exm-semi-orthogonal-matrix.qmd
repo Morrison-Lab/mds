@@ -7,7 +7,7 @@ Let
 
 $$
 \matr{Q} = \begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}.
-$$
+$$ {#eq-semi-orthogonal-example}
 
 Then
 
@@ -27,7 +27,7 @@ $$
 &= \matr{I}_2,
 && \text{(add)}
 \ea
-$$
+$$ {#eq-semi-orthogonal-example-qtq}
 
 so $\matr{Q}$ is [semi-orthogonal](#def-semi-orthogonal-matrix).
 It is not a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix), so it is not an [orthogonal matrix](#def-orthogonal-matrix).
@@ -49,7 +49,7 @@ $$
 \\
 &\neq \matr{I}_3.
 \ea
-$$
+$$ {#eq-semi-orthogonal-example-qqt}
 
 Instead, $\matr{Q}\tp{\matr{Q}}$ is an [orthogonal projection matrix](#def-projection-matrix).
 It is [symmetric](#def-symmetric-matrix), as its entries show, and it is [idempotent](#def-idempotent-matrix):
@@ -61,12 +61,12 @@ $$
 && \text{(associativity of matrix multiplication)}
 \\
 &= \matr{Q}\,\matr{I}_2\,\tp{\matr{Q}}
-&& \text{(}\tp{\matr{Q}}\matr{Q} = \matr{I}_2\text{, shown above)}
+&& \text{(}\tp{\matr{Q}}\matr{Q} = \matr{I}_2\text{, @eq-semi-orthogonal-example-qtq)}
 \\
 &= \matr{Q}\tp{\matr{Q}}.
 && \text{(}\matr{I}_2 \text{ is the identity)}
 \ea
-$$
+$$ {#eq-semi-orthogonal-example-idempotent}
 
 It projects onto the [column space](linear-algebra-column-null-space.qmd#def-column-space) of $\matr{Q}$,
 as the [orthonormal-basis formula for an orthogonal projection matrix](linear-algebra-projections.qmd#thm-projector-onb) says.

@@ -2,7 +2,7 @@
 #### "Orthonormal matrix" is ambiguous
 
 For a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix),
-"[orthogonal matrix](#def-orthogonal-matrix)" and "[orthonormal matrix](#def-orthogonal-matrix)" are two names for one thing,
+"[orthogonal matrix](#def-orthogonal-matrix)" and "[orthonormal matrix](#def-orthogonal-matrix)" are two names for the same [matrices](linear-algebra-matrices.qmd#def-matrix),
 and its [columns](linear-algebra-matrices.qmd#def-matrix-column) are orthonormal (@rem-orthogonal-matrix-columns).
 Some texts also say "orthonormal matrix",
 or even "orthogonal matrix",

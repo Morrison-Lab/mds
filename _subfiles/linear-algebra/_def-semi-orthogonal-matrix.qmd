@@ -8,6 +8,6 @@ if
 
 $$
 \underbrace{\tp{\matr{Q}}}_{k \times n}\,\underbrace{\matr{Q}}_{n \times k} = \matr{I}_k
-$$
+$$ {#eq-semi-orthogonal-matrix}
 
 :::

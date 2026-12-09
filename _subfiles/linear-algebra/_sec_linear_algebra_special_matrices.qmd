@@ -136,12 +136,12 @@
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/linear-algebra/_rem-orthogonal-projection-not-orthogonal.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include /mds/_subfiles/linear-algebra/_thm-orthogonal-norm.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/linear-algebra/_rem-orthogonal-matrix-name.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_rem-orthogonal-projection-not-orthogonal.qmd >}}

@@ -22,10 +22,10 @@ $$
 &= \dprod{\vx}{\vy}.
 && \text{(}\matr{I}_p \text{ is the identity)}
 \ea
-$$
+$$ {#eq-orthogonal-matrix-dot-product}
 
 So $\matr{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-vectors.qmd#def-orthogonal-vectors) to orthogonal vectors,
-and, with $\vy = \vx$, keeps [Euclidean norms](linear-algebra-vectors.qmd#def-euclidean-norm) unchanged (@thm-orthogonal-norm).
+and, with $\vy = \vx$, [keeps Euclidean norms unchanged](#thm-orthogonal-norm).
 The [columns](linear-algebra-matrices.qmd#def-matrix-column) being orthonormal (@rem-orthogonal-matrix-columns) is a consequence,
 which is why some texts prefer the name "[orthonormal matrix](#def-orthogonal-matrix)".
 
