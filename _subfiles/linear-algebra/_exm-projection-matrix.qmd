@@ -1,25 +1,218 @@
 :::{#exm-projection-matrix}
-#### An orthogonal projection and an oblique one
+#### An orthogonal projection matrix
 
 $\matr{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$
-is symmetric, and $\matr{P}^2 = \matr{P}$,
-so $\matr{P}$ is an orthogonal projection matrix;
+is [symmetric](#def-symmetric-matrix), and $\matr{P}^2 = \matr{P}$,
+so $\matr{P}$ is an [orthogonal projection matrix](#def-projection-matrix);
 it maps $(v_1, v_2)$ to $(v_1, 0)$.
+For $\vecf{v} = (1, 2)$,
+$\matr{P}\vecf{v} = (1, 0)$,
+and the [vector](linear-algebra-vectors.qmd#def-column-vector) from $\matr{P}\vecf{v}$ to $\vecf{v}$ is
+$\vecf{v} - \matr{P}\vecf{v} = (0, 2)$,
+which is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the horizontal axis:
+$\dprod{(0, 2)}{(1, 0)} = 0$.
+@fig-projection-matrix-2d draws $\vecf{v}$, $\matr{P}\vecf{v}$
+and the segment between them.
 
-$\matr{Q} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$
-is idempotent:
+:::{#fig-projection-matrix-2d}
 
-$$
-\begin{aligned}
-\matr{Q}^2
-&= \begin{bmatrix} 1 \cd 1 + 1 \cd 0 & 1 \cd 1 + 1 \cd 0 \\ 0 \cd 1 + 0 \cd 0 & 0 \cd 1 + 0 \cd 0 \end{bmatrix} \\
-&= \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix} \\
-&= \matr{Q},
-\end{aligned}
-$$
+```{r}
+#| label: projection-matrix-2d-plot
+#| fig-alt: >-
+#|   A grey horizontal line, the first-coordinate axis.
+#|   An arrow from the origin to v = (1, 2)
+#|   and an arrow from the origin to Pv = (1, 0) on the axis.
+#|   A dashed segment drops straight down from v to Pv,
+#|   meeting the axis at a right angle.
+#| fig-height: 4
+#| fig-width: 4
+arrow_length <- grid::unit(0.12, "inches")
+vector_arrow <- grid::arrow(length = arrow_length)
+orth_vectors <- tibble::tribble(
+  ~x, ~y, ~xend, ~yend, ~vector,
+  0, 0, 1, 2, "v = (1, 2)",
+  0, 0, 1, 0, "Pv = (1, 0)"
+)
+orth_residual <- tibble::tibble(
+  x = 1,
+  y = 2,
+  xend = 1,
+  yend = 0,
+  segment = "from v to Pv"
+)
+segment_aes <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+vector_aes <- ggplot2::aes(colour = vector)
+residual_aes <- ggplot2::aes(linetype = segment)
+ggplot2::ggplot(mapping = segment_aes) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_segment(
+    data = orth_residual,
+    mapping = residual_aes
+  ) +
+  ggplot2::geom_segment(
+    data = orth_vectors,
+    mapping = vector_aes,
+    arrow = vector_arrow,
+    linewidth = 1
+  ) +
+  ggplot2::scale_linetype_manual(values = "dashed") +
+  ggplot2::coord_fixed(xlim = c(-0.5, 3.5), ylim = c(-0.5, 2.5)) +
+  ggplot2::labs(
+    x = "first coordinate",
+    y = "second coordinate",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
+```
 
-but $\tp{\matr{Q}} \neq \matr{Q}$,
-so $\matr{Q}$ is an oblique projection,
-not an orthogonal projection matrix.
+The orthogonal projection matrix $\matr{P}$ of @exm-projection-matrix
+maps $\vecf{v} = (1, 2)$ to $\matr{P}\vecf{v} = (1, 0)$ on the horizontal axis (grey).
+The segment from $\vecf{v}$ to $\matr{P}\vecf{v}$ (dashed) meets the axis at a right angle.
+:::
+
+{{< slidebreak >}}
+
+The same holds in $\reals^3$.
+$\matr{P}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$
+is symmetric, and,
+since it is [diagonal](#def-diagonal-matrix) with entries $0$ and $1$,
+$\matr{P}_3^2 = \diag(1^2, 1^2, 0^2) = \matr{P}_3$.
+It maps $(v_1, v_2, v_3)$ to $(v_1, v_2, 0)$, a point on the horizontal plane.
+For $\vecf{v} = (1, 1, 2)$,
+$\matr{P}_3\vecf{v} = (1, 1, 0)$,
+and $\vecf{v} - \matr{P}_3\vecf{v} = (0, 0, 2)$ points straight up,
+orthogonal to every vector $(a, b, 0)$ in the plane:
+$\dprod{(0, 0, 2)}{(a, b, 0)} = 0$.
+@fig-projection-matrix-3d draws them.
+
+:::{#fig-projection-matrix-3d}
+
+```{r}
+#| label: projection-matrix-3d-html
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Interactive 3D plot of a flat, light blue horizontal plane at height 0.
+#|   An orange line runs from the origin up to v = (1, 1, 2),
+#|   a blue line runs from the origin to Pv = (1, 1, 0) in the plane,
+#|   and a dashed black line drops straight down from v to Pv,
+#|   perpendicular to the plane.
+plane_grid <- c(-0.5, 3.5)
+plane_height <- matrix(0, nrow = 2, ncol = 2)
+plane_colours <- c("#56B4E9", "#56B4E9")
+plane_stops <- c(0, 1)
+plane_scale <- list(plane_stops, plane_colours)
+v_path <- tibble::tibble(x1 = c(0, 1), x2 = c(0, 1), x3 = c(0, 2), tip = c("", "v"))
+pv_path <- tibble::tibble(x1 = c(0, 1), x2 = c(0, 1), x3 = c(0, 0), tip = c("", "Pv"))
+gap_path <- tibble::tibble(x1 = c(1, 1), x2 = c(1, 1), x3 = c(2, 0))
+v_line <- list(color = "#D55E00", width = 6)
+pv_line <- list(color = "#0072B2", width = 6)
+gap_line <- list(color = "#000000", width = 4, dash = "dash")
+x1_axis <- list(title = "x<sub>1</sub>")
+x2_axis <- list(title = "x<sub>2</sub>")
+x3_axis <- list(title = "x<sub>3</sub>")
+scene_eye <- list(x = 1.8, y = -1.6, z = 0.9)
+scene_camera <- list(eye = scene_eye)
+scene <- list(
+  xaxis = x1_axis,
+  yaxis = x2_axis,
+  zaxis = x3_axis,
+  aspectmode = "data",
+  camera = scene_camera
+)
+legend_below <- list(orientation = "h", x = 0, y = 0)
+plotly::plot_ly() |>
+  plotly::add_surface(
+    x = plane_grid,
+    y = plane_grid,
+    z = plane_height,
+    colorscale = plane_scale,
+    showscale = FALSE,
+    opacity = 0.5,
+    name = "plane x3 = 0",
+    showlegend = TRUE
+  ) |>
+  plotly::add_trace(
+    data = v_path,
+    x = ~x1,
+    y = ~x2,
+    z = ~x3,
+    text = ~tip,
+    type = "scatter3d",
+    mode = "lines+text",
+    line = v_line,
+    name = "v = (1, 1, 2)"
+  ) |>
+  plotly::add_trace(
+    data = pv_path,
+    x = ~x1,
+    y = ~x2,
+    z = ~x3,
+    text = ~tip,
+    type = "scatter3d",
+    mode = "lines+text",
+    line = pv_line,
+    name = "Pv = (1, 1, 0)"
+  ) |>
+  plotly::add_trace(
+    data = gap_path,
+    x = ~x1,
+    y = ~x2,
+    z = ~x3,
+    type = "scatter3d",
+    mode = "lines",
+    line = gap_line,
+    name = "from v to Pv"
+  ) |>
+  plotly::layout(scene = scene, legend = legend_below)
+```
+
+```{r}
+#| label: projection-matrix-3d-static
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| fig-alt: >-
+#|   3D perspective plot of a flat horizontal plane at height 0.
+#|   An orange line runs from the origin up to v = (1, 1, 2),
+#|   a blue line runs from the origin to Pv = (1, 1, 0) in the plane,
+#|   and a dashed black line drops straight down from v to Pv,
+#|   perpendicular to the plane.
+# persp() labels each axis with the name of the object passed to it
+x1 <- c(-0.5, 3.5)
+x2 <- x1
+x3 <- matrix(0, nrow = 2, ncol = 2)
+view <- graphics::persp(
+  x = x1,
+  y = x2,
+  z = x3,
+  zlim = c(0, 2),
+  theta = 30,
+  phi = 20,
+  col = "#56B4E9",
+  ticktype = "detailed",
+  scale = FALSE
+)
+origin_v <- grDevices::trans3d(x = c(0, 1), y = c(0, 1), z = c(0, 2), pmat = view)
+origin_pv <- grDevices::trans3d(x = c(0, 1), y = c(0, 1), z = c(0, 0), pmat = view)
+v_pv <- grDevices::trans3d(x = c(1, 1), y = c(1, 1), z = c(2, 0), pmat = view)
+graphics::lines(origin_v, lwd = 3, col = "#D55E00")
+graphics::lines(origin_pv, lwd = 3, col = "#0072B2")
+graphics::lines(v_pv, lwd = 2, lty = "dashed")
+graphics::legend(
+  "bottom",
+  legend = c("v = (1, 1, 2)", "Pv = (1, 1, 0)", "from v to Pv"),
+  col = c("#D55E00", "#0072B2", "#000000"),
+  lty = c("solid", "solid", "dashed"),
+  lwd = c(3, 3, 2),
+  horiz = TRUE,
+  bty = "n"
+)
+```
+
+The orthogonal projection matrix $\matr{P}_3$ of @exm-projection-matrix
+maps $\vecf{v} = (1, 1, 2)$ to $\matr{P}_3\vecf{v} = (1, 1, 0)$ in the plane $x_3 = 0$ (blue).
+The segment from $\vecf{v}$ to $\matr{P}_3\vecf{v}$ (dashed) is perpendicular to the plane.
+:::
 
 :::
