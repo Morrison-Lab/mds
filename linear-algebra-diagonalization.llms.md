@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 08:05:04 (PST)
+Last modified: 2026-12-09 14:42:54 (PST)
 
 # 1 Similarity and diagonalization
 
@@ -295,11 +295,11 @@ Last modified: 2026-12-09 08:05:04 (PST)
 >
 > **Example 7 (Projections and reflections)**  
 >
-> - The idempotent matrix $\begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}$ of [Example 3 in Design Matrices and Projections](linear-algebra-projections.llms.md#exm-hat-matrix-projection) sends $(1, 1)$ to $(1, 1)$ and $(1, -1)$ to $(0, 0)$: eigenvalues $1$ and $0$.
+> - The [idempotent matrix](linear-algebra-special-matrices.llms.md#def-idempotent-matrix) $\begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}$ of [the column-of-ones projection example](linear-algebra-projections.llms.md#exm-column-space-projector-projection) sends $(1, 1)$ to $(1, 1)$ and $(1, -1)$ to $(0, 0)$: eigenvalues $1$ and $0$.
 >
-> - The matrix $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$, which swaps the two entries, is orthogonal: its columns $(0, 1)$ and $(1, 0)$ are orthonormal ([Remark 6 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#rem-orthogonal-matrix-columns)). It sends $(1, 1)$ to $(1, 1)$ and $(1, -1)$ to $(-1, 1)$: eigenvalues $1$ and $-1$.
+> - The matrix $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$, which swaps the two entries, is [orthogonal](linear-algebra-special-matrices.llms.md#def-orthogonal-matrix): its [columns](linear-algebra-matrices.llms.md#def-matrix-column) $(0, 1)$ and $(1, 0)$ are orthonormal, [as an orthogonal matrix’s columns are](linear-algebra-special-matrices.llms.md#rem-orthogonal-matrix-columns). It sends $(1, 1)$ to $(1, 1)$ and $(1, -1)$ to $(-1, 1)$: eigenvalues $1$ and $-1$.
 >
-> - The rotation $\mathbf{Q}$ of [Example 14 in Special Matrices, Quadratic Forms and Trace](linear-algebra-special-matrices.llms.md#exm-orthogonal-matrix) has no real eigenvalue. By part 2 the only candidates are $\pm 1$. $\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ reads $-0.4\,v_1 - 0.8\,v_2 = 0$ and $0.8\,v_1 - 0.4\,v_2 = 0$, so $v_1 = -2 v_2$ and
+> - The rotation $\mathbf{Q}$ of [the orthogonal-matrix example](linear-algebra-special-matrices.llms.md#exm-orthogonal-matrix) has no [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) eigenvalue. By part 2 the only candidates are $\pm 1$. $\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ reads $-0.4\,v_1 - 0.8\,v_2 = 0$ and $0.8\,v_1 - 0.4\,v_2 = 0$, so $v_1 = -2 v_2$ and
 >
 >   $$\begin{aligned}
 >   v_2 &= 2 v_1 \\

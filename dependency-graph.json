@@ -180,7 +180,7 @@
     },
     {
      "page": "linear-algebra-projections",
-     "title": "Design Matrices and Projections"
+     "title": "Projections"
     },
     {
      "page": "linear-algebra-generalized-inverses",
@@ -5587,24 +5587,14 @@
    "position": 16
   },
   {
-   "id": "mds/linear-algebra-projections#def-design-matrix",
+   "id": "mds/linear-algebra-projections#def-column-space-projector",
    "site": "mds",
    "page": "linear-algebra-projections",
-   "div": "def-design-matrix",
+   "div": "def-column-space-projector",
    "kind": "def",
-   "title": "Design matrix, model matrix",
+   "title": "Projection matrix onto a column space",
    "external": false,
-   "position": 0
-  },
-  {
-   "id": "mds/linear-algebra-projections#def-hat-matrix",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "def-hat-matrix",
-   "kind": "def",
-   "title": "Hat matrix",
-   "external": false,
-   "position": 2
+   "position": 1
   },
   {
    "id": "mds/linear-algebra-projections#def-orthogonal-projection",
@@ -5614,7 +5604,7 @@
    "kind": "def",
    "title": "Orthogonal projection onto a subspace",
    "external": false,
-   "position": 4
+   "position": 3
   },
   {
    "id": "mds/linear-algebra-projections#thm-closest-point",
@@ -5624,7 +5614,27 @@
    "kind": "thm",
    "title": "The orthogonal projection is the closest point",
    "external": false,
-   "position": 5
+   "position": 4
+  },
+  {
+   "id": "mds/linear-algebra-projections#thm-column-space-projector",
+   "site": "mds",
+   "page": "linear-algebra-projections",
+   "div": "thm-column-space-projector",
+   "kind": "thm",
+   "title": "The projection matrix onto a column space is an orthogonal projection matrix",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "site": "mds",
+   "page": "linear-algebra-projections",
+   "div": "thm-column-space-projector-projects",
+   "kind": "thm",
+   "title": "Multiplying by the projection matrix onto a column space gives the orthogonal projection onto that column space",
+   "external": false,
+   "position": 7
   },
   {
    "id": "mds/linear-algebra-projections#thm-gram-invertible",
@@ -5634,27 +5644,7 @@
    "kind": "thm",
    "title": "$\\tp{\\mX}\\mX$ is invertible when $\\mX$ has full column rank",
    "external": false,
-   "position": 1
-  },
-  {
-   "id": "mds/linear-algebra-projections#thm-hat-matrix",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "thm-hat-matrix",
-   "kind": "thm",
-   "title": "Hat matrix is a projection matrix",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "mds/linear-algebra-projections#thm-hat-matrix-projects",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "thm-hat-matrix-projects",
-   "kind": "thm",
-   "title": "The hat matrix projects onto the column space of the design matrix",
-   "external": false,
-   "position": 8
+   "position": 0
   },
   {
    "id": "mds/linear-algebra-projections#thm-projection-matrix-projects",
@@ -5662,9 +5652,9 @@
    "page": "linear-algebra-projections",
    "div": "thm-projection-matrix-projects",
    "kind": "thm",
-   "title": "A projection matrix projects onto its column space, and is the only one that does",
+   "title": "An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does",
    "external": false,
-   "position": 7
+   "position": 6
   },
   {
    "id": "mds/linear-algebra-projections#thm-projector-onb",
@@ -5674,7 +5664,7 @@
    "kind": "thm",
    "title": "Projecting with an orthonormal basis",
    "external": false,
-   "position": 6
+   "position": 5
   },
   {
    "id": "mds/linear-algebra-rank-nullity#cor-rank-bound",
@@ -5824,7 +5814,7 @@
    "kind": "cor",
    "title": "The trace of a self outer product is a squared norm",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-bilinear-form",
@@ -5834,7 +5824,7 @@
    "kind": "def",
    "title": "Bilinear form",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-diagonal-matrix",
@@ -5854,7 +5844,7 @@
    "kind": "def",
    "title": "Frobenius norm",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-idempotent-matrix",
@@ -5862,7 +5852,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-idempotent-matrix",
    "kind": "def",
-   "title": "Idempotent matrix",
+   "title": "Idempotent matrix (projection matrix)",
    "external": false,
    "position": 11
   },
@@ -5884,7 +5874,7 @@
    "kind": "def",
    "title": "Matrix inner product",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-matrix-inverse",
@@ -5932,7 +5922,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-orthogonal-matrix",
    "kind": "def",
-   "title": "Orthogonal matrix",
+   "title": "Orthogonal matrix (orthonormal matrix)",
    "external": false,
    "position": 17
   },
@@ -5954,7 +5944,17 @@
    "kind": "def",
    "title": "Quadratic form",
    "external": false,
-   "position": 22
+   "position": 23
+  },
+  {
+   "id": "mds/linear-algebra-special-matrices#def-semi-orthogonal-matrix",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-semi-orthogonal-matrix",
+   "kind": "def",
+   "title": "Semi-orthogonal matrix (matrix with orthonormal columns)",
+   "external": false,
+   "position": 18
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-symmetric-bilinear-form",
@@ -5964,7 +5964,7 @@
    "kind": "def",
    "title": "Symmetric bilinear form",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-symmetric-matrix",
@@ -5984,7 +5984,7 @@
    "kind": "def",
    "title": "Symmetric part of a square matrix",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-trace",
@@ -5994,7 +5994,7 @@
    "kind": "def",
    "title": "Trace",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-frobenius-norm-columns",
@@ -6004,7 +6004,7 @@
    "kind": "thm",
    "title": "The squared Frobenius norm adds up the squared column norms",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-inverse-product",
@@ -6044,7 +6044,7 @@
    "kind": "thm",
    "title": "The matrix inner product multiplies matching entries",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-orthogonal-norm",
@@ -6054,7 +6054,7 @@
    "kind": "thm",
    "title": "Orthogonal matrices preserve length",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-outer-product-trace",
@@ -6064,7 +6064,7 @@
    "kind": "thm",
    "title": "The trace of an outer product is a dot product",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-projection-complement",
@@ -6072,7 +6072,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "thm-projection-complement",
    "kind": "thm",
-   "title": "Complement of a projection matrix",
+   "title": "The complement of an orthogonal projection matrix is an orthogonal projection matrix",
    "external": false,
    "position": 14
   },
@@ -6092,7 +6092,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "thm-projection-orthogonal",
    "kind": "thm",
-   "title": "Projection matrices produce orthogonal decompositions",
+   "title": "Orthogonal projection matrices produce orthogonal decompositions",
    "external": false,
    "position": 15
   },
@@ -6104,7 +6104,7 @@
    "kind": "thm",
    "title": "A quadratic form is additive in its matrix",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-difference",
@@ -6114,7 +6114,7 @@
    "kind": "thm",
    "title": "A difference of symmetric quadratic forms is a bilinear form of the sum and the difference",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-scaling",
@@ -6124,7 +6124,7 @@
    "kind": "thm",
    "title": "The quadratic form of a scaled vector is scaled by the square",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-sum",
@@ -6134,7 +6134,7 @@
    "kind": "thm",
    "title": "The quadratic form of a sum of vectors has a cross term",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-quadratic-form-symmetric",
@@ -6144,7 +6144,7 @@
    "kind": "thm",
    "title": "A quadratic form depends only on the symmetric part",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-symmetric-bilinear-form-swap",
@@ -6154,7 +6154,7 @@
    "kind": "thm",
    "title": "A symmetric bilinear form does not depend on the order of its vectors",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "mds/linear-algebra-special-matrices#thm-trace-cyclic",
@@ -6164,7 +6164,7 @@
    "kind": "thm",
    "title": "The trace of a product does not depend on the order",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "mds/linear-algebra-subspaces#def-full-column-rank",
@@ -10593,6 +10593,10 @@
    "mds/linear-algebra-generalized-inverses#thm-generalized-inverse-invertible"
   ],
   [
+   "mds/linear-algebra-generalized-inverses#thm-projector-generalized-inverse",
+   "mds/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
    "mds/linear-algebra-generalized-inverses#thm-solution-set",
    "mds/linear-algebra-generalized-inverses#def-consistent-system"
   ],
@@ -11789,48 +11793,100 @@
    "mds/linear-algebra-orthonormal-bases#def-vectorization"
   ],
   [
-   "mds/linear-algebra-projections#def-design-matrix",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mds/linear-algebra-projections#def-design-matrix",
-   "mds/algebra-polynomials#def-intercept"
-  ],
-  [
-   "mds/linear-algebra-projections#def-design-matrix",
+   "mds/linear-algebra-projections#def-column-space-projector",
    "mds/linear-algebra-matrices#def-matrix"
   ],
   [
-   "mds/linear-algebra-projections#def-hat-matrix",
-   "mds/linear-algebra-projections#def-design-matrix"
+   "mds/linear-algebra-projections#def-column-space-projector",
+   "mds/linear-algebra-projections#thm-gram-invertible"
   ],
   [
-   "mds/linear-algebra-projections#def-hat-matrix",
-   "mds/linear-algebra-projections#thm-gram-invertible"
+   "mds/linear-algebra-projections#def-column-space-projector",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-projections#def-column-space-projector",
+   "mds/linear-algebra-subspaces#def-rank"
   ],
   [
    "mds/linear-algebra-projections#thm-closest-point",
    "mds/linear-algebra-projections#def-orthogonal-projection"
   ],
   [
-   "mds/linear-algebra-projections#thm-hat-matrix",
-   "mds/linear-algebra-projections#def-hat-matrix"
+   "mds/linear-algebra-projections#thm-column-space-projector",
+   "mds/linear-algebra-matrices#def-matrix"
   ],
   [
-   "mds/linear-algebra-projections#thm-hat-matrix-projects",
-   "mds/linear-algebra-projections#def-hat-matrix"
+   "mds/linear-algebra-projections#thm-column-space-projector",
+   "mds/linear-algebra-projections#def-column-space-projector"
   ],
   [
-   "mds/linear-algebra-projections#thm-hat-matrix-projects",
-   "mds/linear-algebra-projections#thm-hat-matrix"
+   "mds/linear-algebra-projections#thm-column-space-projector",
+   "mds/linear-algebra-special-matrices#def-projection-matrix"
   ],
   [
-   "mds/linear-algebra-projections#thm-hat-matrix-projects",
+   "mds/linear-algebra-projections#thm-column-space-projector",
+   "mds/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-matrix-multiplication#thm-matmul-assoc"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-orthonormal-bases#def-orthonormal-basis"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-projections#def-orthogonal-projection"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-projections#thm-column-space-projector"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
    "mds/linear-algebra-projections#thm-projection-matrix-projects"
   ],
   [
-   "mds/linear-algebra-projections#thm-hat-matrix-projects",
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
    "mds/linear-algebra-projections#thm-projector-onb"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "mds/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-gram-invertible",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-gram-invertible",
+   "mds/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-gram-invertible",
+   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "mds/linear-algebra-projections#thm-gram-invertible",
+   "mds/linear-algebra-subspaces#def-rank"
   ],
   [
    "mds/linear-algebra-projections#thm-projection-matrix-projects",
@@ -12007,6 +12063,10 @@
   [
    "mds/linear-algebra-special-matrices#def-projection-matrix",
    "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "mds/linear-algebra-special-matrices#def-semi-orthogonal-matrix",
+   "mds/linear-algebra-matrices#def-matrix"
   ],
   [
    "mds/linear-algebra-special-matrices#def-symmetric-bilinear-form",

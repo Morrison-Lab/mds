@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 08:05:04 (PST)
+Last modified: 2026-12-09 14:42:54 (PST)
 
 # 1 Gram matrices, Schur complements and Cholesky
 
@@ -83,7 +83,7 @@ Last modified: 2026-12-09 08:05:04 (PST)
 > **Example 1 (Gram factorizations)**  
 >
 > - With $\mathbf{R} = \begin{bmatrix} 1 & 1 \end{bmatrix}$ ($1 \times 2$), ${\mathbf{R}}^{\top} \mathbf{R} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$, the positive semidefinite matrix of [Example 1 in Definite Matrices](linear-algebra-definite-matrices.llms.md#exm-positive-semidefinite); the two columns of $\mathbf{R}$, $1$ and $1$, are dependent, so part 2 does not apply to $\mathbf{R}$; ${\mathbf{R}}^{\top} \mathbf{R}$ is in fact not positive definite ([Example 4 in Definite Matrices](linear-algebra-definite-matrices.llms.md#exm-positive-definite)).
-> - With $\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$, whose columns are independent ([Example 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-rank)), ${\mathbf{X}}^{\top} \mathbf{X}= \begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix}$ ([Example 1 in Design Matrices and Projections](linear-algebra-projections.llms.md#exm-gram-invertible)) is positive definite.
+> - With $\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$, whose columns are independent ([Example 2 in Subspaces and Rank](linear-algebra-subspaces.llms.md#exm-rank)), ${\mathbf{X}}^{\top} \mathbf{X}= \begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix}$ ([Example 1 in Projections](linear-algebra-projections.llms.md#exm-gram-invertible)) is positive definite.
 > - $\mathbf{D} = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ of [Example 4 in Definite Matrices](linear-algebra-definite-matrices.llms.md#exm-positive-definite) is symmetric but not positive semidefinite, so by part 1 it is not ${\mathbf{B}}^{\top} \mathbf{B}$ for any $\mathbf{B}$.
 
 > **NOTE:**
@@ -157,7 +157,7 @@ Last modified: 2026-12-09 08:05:04 (PST)
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{linear-algebra-special-matrices.html#def-quadratic-form}{\text{Definition~13 in Special Matrices, Quadratic Forms and Trace}}\text{)}
+> && \text{(}\href{linear-algebra-special-matrices.html#def-quadratic-form}{\text{Definition~14 in Special Matrices, Quadratic Forms and Trace}}\text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_p
 > && \text{(} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_p \text{)}
@@ -239,7 +239,7 @@ Last modified: 2026-12-09 08:05:04 (PST)
 >
 > $${\mathbf{X}}^{\top}\mathbf{X}= \begin{bmatrix} 3 & 6 \\ 6 & 12 \end{bmatrix},$$
 >
-> which is singular: $(2, -1)$ is in its null space, because $\mathbf{X}(2, -1) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_3$ ([Example 5 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#exm-independent-null-space)). For the full-column-rank matrix of [Example 1 in Design Matrices and Projections](linear-algebra-projections.llms.md#exm-gram-invertible), ${\mathbf{X}}^{\top}\mathbf{X}$ is invertible.
+> which is singular: $(2, -1)$ is in its null space, because $\mathbf{X}(2, -1) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_3$ ([Example 5 in Column Space and Null Space](linear-algebra-column-null-space.llms.md#exm-independent-null-space)). For the full-column-rank matrix of [Example 1 in Projections](linear-algebra-projections.llms.md#exm-gram-invertible), ${\mathbf{X}}^{\top}\mathbf{X}$ is invertible.
 
 > **NOTE:**
 >

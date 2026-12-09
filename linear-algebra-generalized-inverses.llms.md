@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 08:05:04 (PST)
+Last modified: 2026-12-09 14:42:54 (PST)
 
 # 1 Generalized inverses and linear systems
 
@@ -394,7 +394,7 @@ Last modified: 2026-12-09 08:05:04 (PST)
 > && \text{(}\href{linear-algebra-rank-nullity.html#cor-rank-bound}{\text{Corollary~1 in Rank-Nullity and Rank Factorization}}\text{, } {\mathbf{R}}^{\top} \text{ has } r \text{ columns)}
 > \end{aligned}$$
 >
-> So $\mathbf{C}$ and ${\mathbf{R}}^{\top}$ have full column rank $r$, and ${\mathbf{C}}^{\top} \mathbf{C}$ and $\mathbf{R} {\mathbf{R}}^{\top} = {({\mathbf{R}}^{\top})}^{\top}\,{\mathbf{R}}^{\top}$ are invertible ([Theorem 1 in Design Matrices and Projections](linear-algebra-projections.llms.md#thm-gram-invertible)). They are symmetric:
+> So $\mathbf{C}$ and ${\mathbf{R}}^{\top}$ have full column rank $r$, and ${\mathbf{C}}^{\top} \mathbf{C}$ and $\mathbf{R} {\mathbf{R}}^{\top} = {({\mathbf{R}}^{\top})}^{\top}\,{\mathbf{R}}^{\top}$ are invertible ([Theorem 1 in Projections](linear-algebra-projections.llms.md#thm-gram-invertible)). They are symmetric:
 >
 > $$\begin{aligned}
 > {({\mathbf{C}}^{\top} \mathbf{C})}^{\top} &= {\mathbf{C}}^{\top}\,{({\mathbf{C}}^{\top})}^{\top} \\
@@ -557,7 +557,7 @@ Last modified: 2026-12-09 08:05:04 (PST)
 >
 > *Proof*. By [Theorem 5](#thm-moore-penrose-unique), it is enough to show that the [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{G}$ named in each part satisfies the four conditions of [Definition 2](#def-moore-penrose).
 >
-> **Part 1.** ${\mathbf{A}}^{\top} \mathbf{A}$ is [invertible](linear-algebra-special-matrices.llms.md#def-matrix-inverse) by [Theorem 1 in Design Matrices and Projections](linear-algebra-projections.llms.md#thm-gram-invertible). Let $\mathbf{G} = {\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}$. Then
+> **Part 1.** ${\mathbf{A}}^{\top} \mathbf{A}$ is [invertible](linear-algebra-special-matrices.llms.md#def-matrix-inverse) by [Theorem 1 in Projections](linear-algebra-projections.llms.md#thm-gram-invertible). Let $\mathbf{G} = {\mathopen{}\left(({\mathbf{A}}^{\top} \mathbf{A})\right)\mathclose{}}^{-1}\,{\mathbf{A}}^{\top}$. Then
 >
 > $$\begin{aligned}
 > \mathbf{G} \mathbf{A}
@@ -982,7 +982,7 @@ Last modified: 2026-12-09 08:05:04 (PST)
 >
 > - The $2 \times 3$ matrix $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ of [Example 6 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#exm-rank-bound) has rank $2 = m$, so every system with it is consistent, but $2 < 3 = n$, so the solutions are never unique.
 >
-> - The $3 \times 2$ matrix $\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$ of [Example 1 in Design Matrices and Projections](linear-algebra-projections.llms.md#exm-gram-invertible) has rank $2 = n$, so a consistent system has one solution, but $2 < 3 = m$, so some systems are inconsistent: $(1, 0, 0) \notin \mathcal{C}(\mathbf{X})$, because $a\,(1, 1, 1) + b\,(1, 2, 3)$ has equal differences between consecutive entries, and $(1, 0, 0)$ does not.
+> - The $3 \times 2$ matrix $\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$ of [Example 1 in Projections](linear-algebra-projections.llms.md#exm-gram-invertible) has rank $2 = n$, so a consistent system has one solution, but $2 < 3 = m$, so some systems are inconsistent: $(1, 0, 0) \notin \mathcal{C}(\mathbf{X})$, because $a\,(1, 1, 1) + b\,(1, 2, 3)$ has equal differences between consecutive entries, and $(1, 0, 0)$ does not.
 >
 > - An invertible $p \times p$ matrix $\mathbf{A}$ has rank $p$: if $\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ then
 >
@@ -995,7 +995,14 @@ Last modified: 2026-12-09 08:05:04 (PST)
 
 > **NOTE:**
 >
-> **Theorem 12 (The projection onto a column space, with any generalized inverse)** Let $\mathbf{X}$ be an $n \times p$ matrix of any rank, and let $\mathbf{G}$ be any generalized inverse of ${\mathbf{X}}^{\top} \mathbf{X}$ ([Definition 1](#def-generalized-inverse)). Then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$ ([Definition 3 in Design Matrices and Projections](linear-algebra-projections.llms.md#def-orthogonal-projection)). So the matrix $\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top}$ is the same for every choice of $\mathbf{G}$, and when $\operatorname{rank}(\mathbf{X}) = p$ it is the hat matrix $\mathbf{H}$ ([Definition 2 in Design Matrices and Projections](linear-algebra-projections.llms.md#def-hat-matrix)).
+> **Theorem 12 (The projection onto a column space, with any generalized inverse)** Let $\mathbf{X}$ be an $n \times p$ matrix of any rank, and let $\mathbf{G}$ be any generalized inverse of ${\mathbf{X}}^{\top} \mathbf{X}$ ([Definition 1](#def-generalized-inverse)). Then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$ ([Definition 2 in Projections](linear-algebra-projections.llms.md#def-orthogonal-projection)):
+>
+> $$\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})
+> \quad \text{and} \quad
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathbf{G} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})^\perp.
+> \tag{1}$$
+>
+> So the matrix $\mathbf{X}\mathbf{G} {\mathbf{X}}^{\top}$ is the same for every choice of $\mathbf{G}$, and when $\operatorname{rank}(\mathbf{X}) = p$ it is the [projection matrix onto the column space](linear-algebra-projections.llms.md#def-column-space-projector) $\mathbf{P}_{\mathbf{X}}$.
 
 > **NOTE:**
 >
@@ -1039,11 +1046,13 @@ Last modified: 2026-12-09 08:05:04 (PST)
 >
 > so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{N}({\mathbf{X}}^{\top}) = \mathcal{C}(\mathbf{X})^\perp$ ([Theorem 3 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-complement-null-space)). By the uniqueness in [Theorem 4 in Orthogonal Complements and the Fundamental Theorem](linear-algebra-orthogonal-complements.llms.md#thm-orthogonal-direct-sum), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ is the orthogonal projection of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
 >
-> **Same matrix.** Every choice of $\mathbf{G}$ gives a matrix that projects every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$, so all choices give the same matrix ([Theorem 5 in Design Matrices and Projections](linear-algebra-projections.llms.md#thm-projection-matrix-projects), part 2). When $\operatorname{rank}(\mathbf{X}) = p$, $({\mathbf{X}}^{\top} \mathbf{X})^{-1}$ is one choice ([Theorem 1 in Design Matrices and Projections](linear-algebra-projections.llms.md#thm-gram-invertible), [Theorem 2](#thm-generalized-inverse-invertible)), and it gives $\mathbf{H}$.
+> **Same matrix.** Every choice of $\mathbf{G}$ gives a matrix that projects every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$, so all choices give the same matrix ([Theorem 5 in Projections](linear-algebra-projections.llms.md#thm-projection-matrix-projects), part 2). When $\operatorname{rank}(\mathbf{X}) = p$, $({\mathbf{X}}^{\top} \mathbf{X})^{-1}$ is one choice ([Theorem 1 in Projections](linear-algebra-projections.llms.md#thm-gram-invertible), [Theorem 2](#thm-generalized-inverse-invertible)), and it gives the [projection matrix onto the column space](linear-algebra-projections.llms.md#def-column-space-projector) $\mathbf{P}_{\mathbf{X}}$.
 
 > **NOTE:**
 >
-> **Example 17 (A design matrix with a repeated column)** Let $\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$, an intercept column entered twice, so $\operatorname{rank}(\mathbf{X}) = 1 < 2$ and ${\mathbf{X}}^{\top} \mathbf{X}= \begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix}$ is not invertible: its rank is $\operatorname{rank}(\mathbf{X}) = 1 < 2$ ([Theorem 4 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-transpose)), while an invertible $2 \times 2$ matrix has rank $2$ ([Example 16](#exm-solution-unique)). The matrix $\mathbf{G} = \begin{bmatrix} \frac{1}{2} & 0 \\ 0 & 0 \end{bmatrix}$ is a generalized inverse of it:
+> **Example 17 (A design matrix with a repeated column)**  
+>
+> Let $\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$, an intercept column entered twice, so $\operatorname{rank}(\mathbf{X}) = 1 < 2$ and ${\mathbf{X}}^{\top} \mathbf{X}= \begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix}$ is not invertible: its rank is $\operatorname{rank}(\mathbf{X}) = 1 < 2$ ([Theorem 4 in Rank-Nullity and Rank Factorization](linear-algebra-rank-nullity.llms.md#thm-rank-transpose)), while an invertible $2 \times 2$ matrix has rank $2$ ([Example 16](#exm-solution-unique)). The matrix $\mathbf{G} = \begin{bmatrix} \frac{1}{2} & 0 \\ 0 & 0 \end{bmatrix}$ is a generalized inverse of it:
 >
 > $$\begin{aligned}
 > ({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}\,({\mathbf{X}}^{\top} \mathbf{X})
@@ -1052,7 +1061,8 @@ Last modified: 2026-12-09 08:05:04 (PST)
 > \\
 > &= \begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix}.
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
 > Then
 >
@@ -1063,9 +1073,10 @@ Last modified: 2026-12-09 08:05:04 (PST)
 > \\
 > &= \begin{bmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} \end{bmatrix},
 > && \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
-> the hat matrix of the intercept-only model ([Example 2 in Design Matrices and Projections](linear-algebra-projections.llms.md#exm-hat-matrix)). Another generalized inverse, $\mathbf{G}' = \begin{bmatrix} 0 & 0 \\ 0 & \frac{1}{2} \end{bmatrix}$, which is one because $({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}' = \begin{bmatrix} 0 & 1 \\ 0 & 1 \end{bmatrix}$ and that times ${\mathbf{X}}^{\top} \mathbf{X}$ is again $\begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix}$, gives $\mathbf{X}\mathbf{G}' = \begin{bmatrix} 0 & \frac{1}{2} \\ 0 & \frac{1}{2} \end{bmatrix}$ and the same $\mathbf{X}\mathbf{G}' {\mathbf{X}}^{\top} = \begin{bmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} \end{bmatrix}$, as [Theorem 12](#thm-projector-generalized-inverse) says it must. Both project onto $\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}$, the column space of the intercept-only design.
+> the [projection matrix onto the column space of a column of ones](linear-algebra-projections.llms.md#exm-column-space-projector). Another generalized inverse, $\mathbf{G}' = \begin{bmatrix} 0 & 0 \\ 0 & \frac{1}{2} \end{bmatrix}$, which is one because $({\mathbf{X}}^{\top} \mathbf{X})\,\mathbf{G}' = \begin{bmatrix} 0 & 1 \\ 0 & 1 \end{bmatrix}$ and that times ${\mathbf{X}}^{\top} \mathbf{X}$ is again $\begin{bmatrix} 2 & 2 \\ 2 & 2 \end{bmatrix}$, gives $\mathbf{X}\mathbf{G}' = \begin{bmatrix} 0 & \frac{1}{2} \\ 0 & \frac{1}{2} \end{bmatrix}$ and the same $\mathbf{X}\mathbf{G}' {\mathbf{X}}^{\top} = \begin{bmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} \end{bmatrix}$, as [Theorem 12](#thm-projector-generalized-inverse) says it must. Both project onto $\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}$, the column space of the intercept-only design.
 
 # Definitions on this page
 

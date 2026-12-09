@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 08:05:04 (PST)
+Last modified: 2026-12-09 14:42:54 (PST)
 
 The linear algebra notes are split across these pages:
 
@@ -27,7 +27,7 @@ The linear algebra notes are split across these pages:
 - The [Determinants](linear-algebra-determinants.llms.md) page: the [determinant](linear-algebra-determinants.llms.md#def-determinant) and its value for [diagonal matrices](linear-algebra-special-matrices.llms.md#def-diagonal-matrix), matrix products, and in terms of eigenvalues.
 - The [Definite Matrices](linear-algebra-definite-matrices.llms.md) page: [positive definite](linear-algebra-definite-matrices.llms.md#def-positive-definite) and semidefinite matrices, and [condition numbers](linear-algebra-definite-matrices.llms.md#def-condition-number).
 - The [Matrix-Induced Inner Products and Mahalanobis Distance](linear-algebra-mahalanobis.llms.md) page: [matrix-induced inner products](linear-algebra-mahalanobis.llms.md#def-matrix-induced-inner-product), the [Mahalanobis distance](linear-algebra-mahalanobis.llms.md#def-mahalanobis), and $\mathbf{A}$-orthogonal vectors.
-- The [Design Matrices and Projections](linear-algebra-projections.llms.md) page: design matrices, the [hat matrix](linear-algebra-projections.llms.md#def-hat-matrix) and [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection).
+- The [Projections](linear-algebra-projections.llms.md) page: the [projection matrix onto a column space](linear-algebra-projections.llms.md#def-column-space-projector) and [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection).
 - The [Generalized Inverses and Linear Systems](linear-algebra-generalized-inverses.llms.md) page: generalized inverses, the [Moore-Penrose inverse](linear-algebra-generalized-inverses.llms.md#def-moore-penrose), and when a linear system has a solution.
 - The [Solving Linear Systems and Least Squares](linear-algebra-least-squares.llms.md) page: back substitution, the QR factorization, the [LU factorization](linear-algebra-least-squares.llms.md#def-lu), least squares and the [normal equations](linear-algebra-least-squares.llms.md#def-normal-equations).
 - The [Similarity and Diagonalization](linear-algebra-diagonalization.llms.md) page: [eigenspaces](linear-algebra-diagonalization.llms.md#def-eigenspace), [similar matrices](linear-algebra-diagonalization.llms.md#def-similar), and [diagonalizable matrices](linear-algebra-diagonalization.llms.md#def-diagonalizable).

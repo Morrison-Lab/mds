@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Design Matrices and Projections – Math for Data Science</title>
+<title>Projections – Math for Data Science</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -229,46 +229,6 @@ cookieconsent.run({
 })();
 </script>
 <style>
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -279,55 +239,15 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-tbl.callout {
   border-left-color: #757575;
@@ -339,15 +259,95 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 
@@ -777,7 +777,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="./linear-algebra-projections.html">
- <span class="dropdown-text">Design Matrices and Projections</span></a>
+ <span class="dropdown-text">Projections</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./linear-algebra-generalized-inverses.html">
@@ -892,7 +892,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">Design Matrices and Projections</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">Projections</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1200,7 +1200,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./linear-algebra-projections.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Design Matrices and Projections</span></a>
+ <span class="menu-text">Projections</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1333,7 +1333,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#design-matrix" id="toc-design-matrix" class="nav-link active" data-scroll-target="#design-matrix"><span class="header-section-number">1</span> Design Matrix</a>
+  <li><a href="#sec-column-space-projector" id="toc-sec-column-space-projector" class="nav-link active" data-scroll-target="#sec-column-space-projector"><span class="header-section-number">1</span> Projection onto a column space</a>
   <ul class="collapse">
   <li><a href="#sec-orthogonal-projection" id="toc-sec-orthogonal-projection" class="nav-link" data-scroll-target="#sec-orthogonal-projection"><span class="header-section-number">1.1</span> Orthogonal projection onto a subspace</a></li>
   </ul></li>
@@ -1345,9 +1345,9 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">Design Matrices and Projections</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-projections.html">Projections</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Design Matrices and Projections</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Projections</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 
@@ -1358,7 +1358,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-09 08:05:04 (PST)</p>
+      <p class="date">Last modified: 2026-12-09 14:42:54 (PST)</p>
     </div>
   </div>
   
@@ -1370,95 +1370,48 @@ window.Quarto = {
 </header>
 
 
-<section id="design-matrix" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Design Matrix</h1>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<section id="sec-column-space-projector" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Projection onto a column space</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-design-matrix" class="quarto-xref">Definition&nbsp;1</a>
+<span class="screen-reader-only">Note</span>Design matrix and hat matrix
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="def-design-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1</strong></span> &nbsp;</p>
-<!-- def-equiv-ok: the chain spells out the matrix entries that define it -->
-<section id="design-matrix-model-matrix" class="level4">
-<h4 class="anchored" data-anchor-id="design-matrix-model-matrix">Design matrix, model matrix</h4>
-<p>In a regression model with <span class="math inline">\(n\)</span> observations and <span class="math inline">\(p\)</span> predictors, the <strong>design matrix</strong> <span class="citation" data-cites="wikipedia_design_matrix"><a href="#ref-wikipedia_design_matrix" role="doc-biblioref">[1]</a></span> (or <strong>model matrix</strong>) <span class="math inline">\(\mathbf{X}\)</span> is the <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> whose <span class="math inline">\(i\)</span>-th row <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span> holds, for observation <span class="math inline">\(i\)</span>, the <span class="math inline">\(p\)</span> entries the model uses. These can be covariates, a <span class="math inline">\(1\)</span> for the <a href="./algebra-polynomials.html#def-intercept">intercept</a>, <span class="math inline">\(0/1\)</span> columns for categories, or <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> of covariates, such as <span class="math inline">\(x^2\)</span>. For a straight-line fit, for example, the design matrix has a first column of 1s, which allows the intercept to be estimated <span class="citation" data-cites="wikipedia_design_matrix dobson4e"><a href="#ref-wikipedia_design_matrix" role="doc-biblioref">[1]</a>, <a href="#ref-dobson4e" role="doc-biblioref">[2, Sec. 2.4]</a></span>. In symbols,</p>
-<p><span id="eqn-5abcf9d4" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{X}
-&amp;=
-\begin{bmatrix}
-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top} \\
-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2}^{\top} \\
-\vdots \\
-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n}^{\top}
-\end{bmatrix} \\
-&amp;=
-\begin{bmatrix}
-x_{11} &amp; x_{12} &amp; \cdots &amp; x_{1p} \\
-x_{21} &amp; x_{22} &amp; \cdots &amp; x_{2p} \\
-\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
-x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
-\end{bmatrix}
-\end{aligned}
-\]</span></span></p>
-</section>
+<p>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix">design matrix</a> and the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix">hat matrix</a> of a regression model, with their examples and results, are in <a href="https://morrison-lab.github.io/sds/correlation-regression.html#sec-hat-matrix">Statistics for Data Science</a>. This page states the linear algebra they rely on, for a general <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{X}\)</span>.</p>
 </div>
 </div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-design-matrix-products" class="quarto-xref">Remark&nbsp;1</a> (Products with the design matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="rem-design-matrix-products" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Products with the design matrix). </span>The product <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> collects the values <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> for all <span class="math inline">\(n\)</span> observations into a single <span class="math inline">\(n \times 1\)</span> vector:</p>
-<p><span id="eqn-f91cadaf" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}=
-\begin{bmatrix}
-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\\
-\vdots \\
-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\end{bmatrix}
-\]</span></span></p>
-<p>For example, take the rank-<span class="math inline">\(2\)</span> matrix from <a href="./linear-algebra-subspaces.html#exm-rank">Example&nbsp;2 in Subspaces and Rank</a> as <span class="math inline">\(\mathbf{X}\)</span>, with <span class="math inline">\(n = 3\)</span> observations and <span class="math inline">\(p = 2\)</span> columns: an intercept column and one covariate. With <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (1, 2)\)</span>,</p>
-<p><span id="eqn-7099d14c" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;= \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}
-\begin{bmatrix} 1 \\ 2 \end{bmatrix} \\
-&amp;= \begin{bmatrix} 3 \\ 5 \\ 7 \end{bmatrix}.
-\end{aligned}
-\]</span></span></p>
-<p>The matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is <span class="math inline">\(p \times p\)</span> and symmetric, since</p>
-<p><span id="eqn-f2ff2b86" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{({\mathbf{X}}^{\top}\mathbf{X})}^{\top} &amp;= {\mathbf{X}}^{\top}\,{({\mathbf{X}}^{\top})}^{\top} \\
-&amp;= {\mathbf{X}}^{\top}\mathbf{X}
-\end{aligned}
-\]</span></span></p>
-<p>(<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>). When <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is invertible, it appears in the least squares solution (<a href="./linear-algebra-least-squares.html#def-least-squares">Definition&nbsp;4 in Solving Linear Systems and Least Squares</a>, defined later in this chapter) <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= ({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
+<script>
+// A link to an id that moved to sds goes on to the same id there.
+// anchor-landing.html and page-xrefs.lua forward a moved id only within mds,
+// so a move to another site needs this script.
+// The ids are not kept on this page, so they stay out of anchor-index.json,
+// which check-duplicate-definitions reads.
+(function () {
+  var moved = {
+    "def-design-matrix": "def-design-matrix",
+    "design-matrix": "sec-hat-matrix",
+    "rem-design-matrix-products": "rem-design-matrix-products",
+    "def-hat-matrix": "def-hat-matrix",
+    "eq-hat-matrix": "eq-hat-matrix",
+    "exm-hat-matrix": "exm-hat-matrix",
+    "rem-hat-matrix-name": "rem-hat-matrix-name",
+    "thm-hat-matrix": "thm-hat-matrix",
+    "thm-hat-matrix-projects": "thm-hat-matrix-projects",
+    "eq-hat-matrix-projects": "eq-hat-matrix-projects"
+  };
+  var id = decodeURIComponent(window.location.hash.slice(1));
+  if (Object.prototype.hasOwnProperty.call(moved, id)) {
+    window.location.replace("https://morrison-lab.github.io/sds/correlation-regression.html#" + moved[id]);
+  }
+})();
+</script>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1467,16 +1420,19 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-gram-invertible" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (<span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is invertible when <span class="math inline">\(\mathbf{X}\)</span> has full column rank)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> matrix with <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span> (<a href="./linear-algebra-subspaces.html#def-rank">Definition&nbsp;2 in Subspaces and Rank</a>), then the <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is invertible.</p>
+<p><span class="theorem-title"><strong>Theorem 1 (<span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is invertible when <span class="math inline">\(\mathbf{X}\)</span> has full column rank)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, then the <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">invertible</a>: its <a href="./linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> exists <!-- check-term-links: allow: "exists" says the inverse matrix exists, not that a limit does --> and satisfies</p>
+<p><span id="eq-gram-invertible"><span class="math display">\[
+{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}\,\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{} = \mathbf{I}_p.
+\tag{1}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1485,7 +1441,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> be a vector of length <span class="math inline">\(p\)</span> with <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then</p>
@@ -1502,13 +1458,13 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 &amp;&amp; \text{(definition of the Euclidean norm)}
 \end{aligned}
 \]</span></span></p>
-<p>so <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Because <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = c_1 (\text{column } 1) + \cdots + c_p (\text{column } p)\)</span> and the columns of <span class="math inline">\(\mathbf{X}\)</span> are linearly independent, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. So the only solution of <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, which says that the columns of the square matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> are linearly independent, and a square matrix with linearly independent columns is invertible <span class="citation" data-cites="banerjee2014linear"><a href="#ref-banerjee2014linear" role="doc-biblioref">[3]</a>, Corollary 5.7, p.&nbsp;143</span>.</p>
+<p>so <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Because <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = c_1 (\text{column } 1) + \cdots + c_p (\text{column } p)\)</span> and the columns of <span class="math inline">\(\mathbf{X}\)</span> are linearly independent, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. So the only solution of <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, which says that the columns of the square matrix <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> are linearly independent, and a square matrix with linearly independent columns is invertible <span class="citation" data-cites="banerjee2014linear"><a href="#ref-banerjee2014linear" role="doc-biblioref">[1]</a>, Corollary 5.7, p.&nbsp;143</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1517,7 +1473,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-gram-invertible" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Inverting <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span>)</strong></span> For the rank-<span class="math inline">\(2\)</span> matrix <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}\)</span> from <a href="./linear-algebra-subspaces.html#exm-rank">Example&nbsp;2 in Subspaces and Rank</a>:</p>
@@ -1532,77 +1488,89 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-hat-matrix" class="quarto-xref">Definition&nbsp;2</a> (Hat matrix)
+<span class="screen-reader-only">Def</span><a href="#def-column-space-projector" class="quarto-xref">Definition&nbsp;1</a> (Projection matrix onto a column space)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="def-hat-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Hat matrix)</strong></span> For an <span class="math inline">\(n \times p\)</span> design matrix <span class="math inline">\(\mathbf{X}\)</span> (<a href="#def-design-matrix" class="quarto-xref">Definition&nbsp;1</a>) with <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, the <strong>hat matrix</strong> <span class="citation" data-cites="wikipedia_projection_matrix"><a href="#ref-wikipedia_projection_matrix" role="doc-biblioref">[4]</a></span> is the <span class="math inline">\(n \times n\)</span> matrix</p>
-<p><span id="eqn-1091d8d7" class="equation-anchor-auto"><span class="math display">\[
-\underbrace{\mathbf{H}}_{n \times n}
+<div id="def-column-space-projector" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Projection matrix onto a column space)</strong></span> &nbsp;</p>
+<!-- no-figure: @exm-projection-matrix draws orthogonal projections onto a line and a plane -->
+<p>For an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> <span class="math inline">\(\mathbf{X}\)</span> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, the <strong>projection matrix onto the column space</strong> of <span class="math inline">\(\mathbf{X}\)</span> <!-- check-term-links: allow: the bolded phrase is the term this div defines --> <span class="citation" data-cites="wikipedia_projection_matrix"><a href="#ref-wikipedia_projection_matrix" role="doc-biblioref">[2]</a></span> is the <span class="math inline">\(n \times n\)</span> matrix</p>
+<p><span id="eq-column-space-projector"><span class="math display">\[
+\underbrace{\mathbf{P}_{\mathbf{X}}}_{n \times n}
 \stackrel{\text{def}}{=}
 \underbrace{\mathbf{X}}_{n \times p}
-\underbrace{({\mathbf{X}}^{\top}\mathbf{X})^{-1}}_{p \times p}
-\underbrace{{\mathbf{X}}^{\top}}_{p \times n}
-\]</span></span></p>
-<p>The inverse exists by <a href="#thm-gram-invertible" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}}_{p \times p}
+\underbrace{{\mathbf{X}}^{\top}}_{p \times n}.
+\tag{2}\]</span></span></p>
+<p>The <a href="./linear-algebra-special-matrices.html#def-matrix-inverse">inverse</a> exists <!-- check-term-links: allow: "exists" says the inverse matrix exists, not that a limit does --> by <a href="#thm-gram-invertible" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-hat-matrix" class="quarto-xref">Example&nbsp;2</a> (The hat matrix of an intercept-only model)
+<span class="screen-reader-only">Exm</span><a href="#exm-column-space-projector" class="quarto-xref">Example&nbsp;2</a> (Projecting onto the span of a column of ones)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exm-hat-matrix" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The hat matrix of an intercept-only model)</strong></span> With <span class="math inline">\(n = 2\)</span> observations and only an intercept, <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> (<span class="math inline">\(2 \times 1\)</span>, rank <span class="math inline">\(1\)</span>), so <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}= 2\)</span> and</p>
-<p><span id="eqn-5e77dd7d" class="equation-anchor-auto"><span class="math display">\[
+<div id="exm-column-space-projector" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Projecting onto the span of a column of ones)</strong></span> &nbsp;</p>
+<!-- no-figure: a 2 x 2 matrix product -->
+<p>Let <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span>, a <span class="math inline">\(2 \times 1\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(1\)</span>. Then <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}= 2\)</span>, so</p>
+<p><span id="eq-column-space-projector-ones"><span class="math display">\[
 \begin{aligned}
-\mathbf{H}
-&amp;= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cdot\frac{1}{2} \cdot\begin{bmatrix} 1 &amp; 1 \end{bmatrix} \\
+\mathbf{P}_{\mathbf{X}}
+&amp;= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cdot\frac{1}{2} \cdot\begin{bmatrix} 1 &amp; 1 \end{bmatrix}
+&amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
+\\
 &amp;= \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}.
+&amp;&amp; \text{(definition of matrix multiplication)}
 \end{aligned}
-\]</span></span></p>
-<p>Then <span class="math inline">\(\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (\bar{y}, \bar{y})\)</span>, where <span class="math inline">\(\bar{y} = (y_1 + y_2)/2\)</span>: the fitted values of an intercept-only model are the <a href="./linear-algebra-vectors.html#def-mean">sample mean</a>.</p>
+\tag{3}\]</span></span></p>
+<p>For <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, y_2)\)</span>, <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (\bar{y}, \bar{y})\)</span> with <span class="math inline">\(\bar{y} = (y_1 + y_2)/2\)</span>: <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">multiplying</a> by <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\)</span> replaces each entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> with the <a href="./linear-algebra-vectors.html#def-mean">mean</a> of its entries.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-hat-matrix" class="quarto-xref">Theorem&nbsp;2</a> (Hat matrix is a projection matrix)
+<span class="screen-reader-only">Lem</span><a href="#thm-column-space-projector" class="quarto-xref">Theorem&nbsp;2</a> (The projection matrix onto a column space is an orthogonal projection matrix)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="thm-hat-matrix" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Hat matrix is a projection matrix)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> design matrix with <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, then the hat matrix <span class="math inline">\(\mathbf{H}\)</span> (<a href="#def-hat-matrix" class="quarto-xref">Definition&nbsp;2</a>) is an orthogonal projection matrix (<a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;8 in Special Matrices, Quadratic Forms and Trace</a>).</p>
+<div id="thm-column-space-projector" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (The projection matrix onto a column space is an orthogonal projection matrix)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, then the <a href="#def-column-space-projector">projection matrix onto its column space</a>, <span class="math inline">\(\mathbf{P}_{\mathbf{X}}\)</span>, is an <a href="./linear-algebra-special-matrices.html#def-projection-matrix">orthogonal projection matrix</a>:</p>
+<p><span id="eq-column-space-projector-orthogonal"><span class="math display">\[
+{\mathbf{P}_{\mathbf{X}}}^{\top} = \mathbf{P}_{\mathbf{X}}
+\quad \text{and} \quad
+\mathbf{P}_{\mathbf{X}}^2 = \mathbf{P}_{\mathbf{X}}.
+\tag{4}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1611,104 +1579,84 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We verify symmetry and idempotency. Both use that <span class="math inline">\({\mathbf{X}}^{\top}\mathbf{X}\)</span> is symmetric,</p>
-<p><span id="eqn-375aa657" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gram-symmetric"><span class="math display">\[
 \begin{aligned}
 {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{\top} &amp;= {\mathbf{X}}^{\top}\,{\mathopen{}\left({\mathbf{X}}^{\top}\right)\mathclose{}}^{\top} \\
 &amp;= {\mathbf{X}}^{\top}\mathbf{X}
 \end{aligned}
-\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>(<a href="./linear-algebra-matrix-multiplication.html#thm-transpose-product">Theorem&nbsp;6 in Matrix Multiplication</a>), so its inverse is symmetric too (<a href="./linear-algebra-special-matrices.html#cor-inverse-symmetric">Corollary&nbsp;1 in Special Matrices, Quadratic Forms and Trace</a>).</p>
-<p><strong>Symmetry:</strong> <span id="eqn-559e35ee" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
-{\mathbf{H}}^{\top}
-&amp;= {\mathopen{}\left(\mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}\right)\mathclose{}}^{\top}
-&amp;&amp; \text{(definition of } \mathbf{H} \text{)}
+<p><strong>Symmetry:</strong> <span id="eq-column-space-projector-symmetric"><span class="math display">\[\begin{aligned}
+{\mathbf{P}_{\mathbf{X}}}^{\top}
+&amp;= {\mathopen{}\left(\mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\right)\mathclose{}}^{\top}
+&amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
 \\
-&amp;= {({\mathbf{X}}^{\top})}^{\top} \cdot {\mathopen{}\left(({\mathbf{X}}^{\top}\mathbf{X})^{-1}\right)\mathclose{}}^{\top} \cdot {\mathbf{X}}^{\top}
+&amp;= {({\mathbf{X}}^{\top})}^{\top} \cdot {\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top} \cdot {\mathbf{X}}^{\top}
 &amp;&amp; \text{(transpose of a product, twice)}
 \\
-&amp;= \mathbf{X}\cdot {\mathopen{}\left(({\mathbf{X}}^{\top}\mathbf{X})^{-1}\right)\mathclose{}}^{\top} \cdot {\mathbf{X}}^{\top}
+&amp;= \mathbf{X}\cdot {\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top} \cdot {\mathbf{X}}^{\top}
 &amp;&amp; \text{(transposing twice changes nothing)}
 \\
-&amp;= \mathbf{X}\cdot ({\mathbf{X}}^{\top}\mathbf{X})^{-1} \cdot {\mathbf{X}}^{\top}
+&amp;= \mathbf{X}\cdot {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1} \cdot {\mathbf{X}}^{\top}
 &amp;&amp; \text{(the inverse of a symmetric matrix is symmetric)}
 \\
-&amp;= \mathbf{H}
-&amp;&amp; \text{(definition of } \mathbf{H} \text{)}
-\end{aligned}\]</span></span></p>
-<p><strong>Idempotency:</strong> <span id="eqn-6940872c" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
-\mathbf{H}^2
-&amp;= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top} \cdot \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}
-&amp;&amp; \text{(definition of } \mathbf{H} \text{)}
+&amp;= \mathbf{P}_{\mathbf{X}}
+&amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
+\end{aligned} \tag{6}\]</span></span></p>
+<p><strong>Idempotency:</strong> <span id="eq-column-space-projector-idempotent"><span class="math display">\[\begin{aligned}
+\mathbf{P}_{\mathbf{X}}^2
+&amp;= \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top} \cdot \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}
+&amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
 \\
-&amp;= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}({\mathbf{X}}^{\top}\mathbf{X})({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}
+&amp;= \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}({\mathbf{X}}^{\top}\mathbf{X}){\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}
 &amp;&amp; \text{(regroup; matrix multiplication is associative)}
 \\
-&amp;= \mathbf{X}\,\mathbf{I}_p\,({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}
+&amp;= \mathbf{X}\,\mathbf{I}_p\,{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}
 &amp;&amp; \text{(definition of the inverse)}
 \\
-&amp;= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}
+&amp;= \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}
 &amp;&amp; \text{(identity matrix)}
 \\
-&amp;= \mathbf{H}
-&amp;&amp; \text{(definition of } \mathbf{H} \text{)}
-\end{aligned}\]</span></span></p>
+&amp;= \mathbf{P}_{\mathbf{X}}
+&amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
+\end{aligned} \tag{7}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-hat-matrix-projection" class="quarto-xref">Example&nbsp;3</a> (The intercept-only hat matrix is a projection)
+<span class="screen-reader-only">Exm</span><a href="#exm-column-space-projector-projection" class="quarto-xref">Example&nbsp;3</a> (The projection onto the span of a column of ones is an orthogonal projection matrix)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exm-hat-matrix-projection" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The intercept-only hat matrix is a projection)</strong></span> For <span class="math inline">\(\mathbf{H} = \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}\)</span> from <a href="#exm-hat-matrix" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\({\mathbf{H}}^{\top} = \mathbf{H}\)</span>, and</p>
-<p><span id="eqn-0733b211" class="equation-anchor-auto"><span class="math display">\[
+<div id="exm-column-space-projector-projection" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The projection onto the span of a column of ones is an orthogonal projection matrix)</strong></span> &nbsp;</p>
+<!-- no-figure: a 2 x 2 matrix product -->
+<p>For <span class="math inline">\(\mathbf{P}_{\mathbf{X}} = \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}\)</span> from <a href="#exm-column-space-projector" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\({\mathbf{P}_{\mathbf{X}}}^{\top} = \mathbf{P}_{\mathbf{X}}\)</span>, and</p>
+<p><span id="eq-column-space-projector-ones-idempotent"><span class="math display">\[
 \begin{aligned}
-\mathbf{H}^2
-&amp;= \begin{bmatrix} 0.5 \cdot 0.5 + 0.5 \cdot 0.5 &amp; 0.5 \cdot 0.5 + 0.5 \cdot 0.5 \\ 0.5 \cdot 0.5 + 0.5 \cdot 0.5 &amp; 0.5 \cdot 0.5 + 0.5 \cdot 0.5 \end{bmatrix} \\
-&amp;= \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix} \\
-&amp;= \mathbf{H},
+\mathbf{P}_{\mathbf{X}}^2
+&amp;= \begin{bmatrix} 0.5 \cdot 0.5 + 0.5 \cdot 0.5 &amp; 0.5 \cdot 0.5 + 0.5 \cdot 0.5 \\ 0.5 \cdot 0.5 + 0.5 \cdot 0.5 &amp; 0.5 \cdot 0.5 + 0.5 \cdot 0.5 \end{bmatrix}
+&amp;&amp; \text{(definition of matrix multiplication)}
+\\
+&amp;= \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}
+&amp;&amp; \text{(multiply and add)}
+\\
+&amp;= \mathbf{P}_{\mathbf{X}},
 \end{aligned}
-\]</span></span></p>
-<p>as <a href="#thm-hat-matrix" class="quarto-xref">Theorem&nbsp;2</a> says.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-hat-matrix-name" class="quarto-xref">Remark&nbsp;2</a> (Why it is called the hat matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="rem-hat-matrix-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Why it is called the hat matrix). </span>The hat matrix gives the fitted values of the least squares solution (<a href="./linear-algebra-least-squares.html#def-least-squares">Definition&nbsp;4 in Solving Linear Systems and Least Squares</a>, defined later in this chapter):</p>
-<p><span id="eqn-8bb5b6ca" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} &amp;= \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\\
-&amp;= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\\
-&amp;= \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
-\end{aligned}
-\]</span></span></p>
-<p>Multiplying by <span class="math inline">\(\mathbf{H}\)</span> “puts a hat” on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, which is where the name comes from. In <a href="#exm-hat-matrix" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(\mathbf{H}\)</span> puts a hat on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> by replacing each <span class="math inline">\(y_i\)</span> with the sample mean <span class="math inline">\(\bar{y}\)</span>.</p>
+\tag{8}\]</span></span></p>
+<p>as <a href="#thm-column-space-projector" class="quarto-xref">Theorem&nbsp;2</a> says.</p>
 </div>
 </div>
 </div>
@@ -1716,7 +1664,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 <section id="sec-orthogonal-projection" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="sec-orthogonal-projection"><span class="header-section-number">1.1</span> Orthogonal projection onto a subspace</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1725,32 +1673,32 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This section is adapted from the second half of <span class="citation" data-cites="zhou2024orthproj">Zhou <a href="#ref-zhou2024orthproj" role="doc-biblioref">[5]</a></span>, used under the MIT License (see the license text in <a href="./linear-algebra-subspaces.html#sec-subspaces">Section&nbsp;3 in Subspaces and Rank</a>). It connects the orthogonal projection matrices of <a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;8 in Special Matrices, Quadratic Forms and Trace</a>, defined by an algebraic property, to the geometric decomposition of <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>.</p>
+<p>This section is adapted from the second half of <span class="citation" data-cites="zhou2024orthproj">Zhou <a href="#ref-zhou2024orthproj" role="doc-biblioref">[3]</a></span>, used under the MIT License (see the license text in <a href="./linear-algebra-subspaces.html#sec-subspaces">Section&nbsp;3 in Subspaces and Rank</a>). It connects the orthogonal projection matrices of <a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;8 in Special Matrices, Quadratic Forms and Trace</a>, defined by an algebraic property, to the geometric decomposition of <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>.</p>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;3</a> (Orthogonal projection onto a subspace)
+<span class="screen-reader-only">Def</span><a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a> (Orthogonal projection onto a subspace)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-orthogonal-projection" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Orthogonal projection onto a subspace)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. By <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> for exactly one <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}^\perp\)</span>. The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is the <strong>orthogonal projection</strong> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>. It is the projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{S}^\perp\)</span> (<a href="./linear-algebra-direct-sums.html#def-projection">Definition&nbsp;4 in Sums and Direct Sums</a>).</p>
+<p><span class="theorem-title"><strong>Definition 2 (Orthogonal projection onto a subspace)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>. By <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> for exactly one <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{S}^\perp\)</span>. The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is the <strong>orthogonal projection</strong> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>. It is the projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> along <span class="math inline">\(\mathcal{S}^\perp\)</span> (<a href="./linear-algebra-direct-sums.html#def-projection">Definition&nbsp;4 in Sums and Direct Sums</a>).</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1759,7 +1707,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-orthogonal-projection" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Projecting onto a line in <span class="math inline">\(\mathbb{R}^3\)</span>)</strong></span> In <a href="./linear-algebra-orthogonal-complements.html#exm-orthogonal-direct-sum">Example&nbsp;5 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = (3, 1, 2)\)</span> splits as <span class="math inline">\((2, 2, 0) + (1, -1, 2)\)</span>, with <span class="math inline">\((2, 2, 0) \in \mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span> and <span class="math inline">\((1, -1, 2) \in \mathcal{S}^\perp\)</span>. So the orthogonal projection of <span class="math inline">\((3, 1, 2)\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> is <span class="math inline">\((2, 2, 0)\)</span>. A vector already in <span class="math inline">\(\mathcal{S}\)</span>, such as <span class="math inline">\((5, 5, 0)\)</span>, is its own projection, since <span class="math inline">\((5, 5, 0) = (5, 5, 0) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}^\perp\)</span> (<a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-complement-subspace">Theorem&nbsp;2 in Orthogonal Complements and the Fundamental Theorem</a>, <a href="./linear-algebra-subspaces.html#thm-subspace-zero">Theorem&nbsp;1 in Subspaces and Rank</a>); a vector of <span class="math inline">\(\mathcal{S}^\perp\)</span>, such as <span class="math inline">\((1, -1, 2)\)</span>, projects to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, since <span class="math inline">\((1, -1, 2) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}+ (1, -1, 2)\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in \mathcal{S}\)</span> (<a href="./linear-algebra-subspaces.html#thm-subspace-zero">Theorem&nbsp;1 in Subspaces and Rank</a>).</p>
@@ -1768,7 +1716,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1777,7 +1725,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-not-orthogonal-projection" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (A split that is not the orthogonal one)</strong></span> <span class="math inline">\((3, 1, 2) = (3, 3, 0) + (0, -2, 2)\)</span> also writes <span class="math inline">\((3, 1, 2)\)</span> as a vector of <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span> plus a remainder, but <span class="math inline">\((1, 1, 0) \cdot (0, -2, 2) = -2 \ne 0\)</span>, so the remainder is not in <span class="math inline">\(\mathcal{S}^\perp\)</span>, and <span class="math inline">\((3, 3, 0)\)</span> is not the orthogonal projection of <span class="math inline">\((3, 1, 2)\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>.</p>
@@ -1786,7 +1734,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1795,10 +1743,10 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-closest-point" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (The orthogonal projection is the closest point)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> be the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> (<a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;3</a>). Then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathcal{S}\)</span>,</p>
+<p><span class="theorem-title"><strong>Theorem 3 (The orthogonal projection is the closest point)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> be the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span> (<a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>). Then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathcal{S}\)</span>,</p>
 <p><span id="eqn-dfb113ee" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right\rVert\mathclose{},
 \]</span></span></p>
@@ -1808,7 +1756,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1817,10 +1765,10 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;3</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}^\perp\)</span>. Both <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> are in <span class="math inline">\(\mathcal{S}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + (-1)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathcal{S}\)</span> (<a href="./linear-algebra-subspaces.html#def-subspace">Definition&nbsp;5 in Subspaces and Rank</a>), and therefore <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) \perp (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})\)</span> (<a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">Definition&nbsp;1 in Orthogonal Complements and the Fundamental Theorem</a>). Then</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \in \mathcal{S}^\perp\)</span>. Both <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> are in <span class="math inline">\(\mathcal{S}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + (-1)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \in \mathcal{S}\)</span> (<a href="./linear-algebra-subspaces.html#def-subspace">Definition&nbsp;5 in Subspaces and Rank</a>), and therefore <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) \perp (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}})\)</span> (<a href="./linear-algebra-orthogonal-complements.html#def-orthogonal-complement">Definition&nbsp;1 in Orthogonal Complements and the Fundamental Theorem</a>). Then</p>
 <p><span id="eqn-6b52c9c4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right\rVert\mathclose{}^2
@@ -1840,7 +1788,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1849,7 +1797,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-closest-point" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (No point of the line is closer)</strong></span> In <a href="#exm-orthogonal-projection" class="quarto-xref">Example&nbsp;4</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = (3, 1, 2)\)</span> has projection <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (2, 2, 0)\)</span> onto <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span>, at distance <span class="math inline">\(\mathopen{}\left\lVert(1, -1, 2)\right\rVert\mathclose{} = \sqrt{6}\)</span>. Another point of <span class="math inline">\(\mathcal{S}\)</span>, such as <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = (3, 3, 0)\)</span>, is farther:</p>
@@ -1874,7 +1822,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1883,7 +1831,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse show">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-projector-onb" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Projecting with an orthonormal basis)</strong></span> Let <span class="math inline">\(\mathcal{S}\)</span> be a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> with <span class="math inline">\(\dim(\mathcal{S}) = r \ge 1\)</span>, and let <span class="math inline">\(\mathbf{Q}\)</span> be the <span class="math inline">\(p \times r\)</span> matrix whose columns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_r\)</span> are an orthonormal basis of <span class="math inline">\(\mathcal{S}\)</span> (<a href="./linear-algebra-orthonormal-bases.html#def-orthonormal-basis">Definition&nbsp;1 in Orthonormal Bases, Outer Products and Hilbert Spaces</a>, <a href="./linear-algebra-orthonormal-bases.html#cor-orthonormal-basis-exists">Corollary&nbsp;1 in Orthonormal Bases, Outer Products and Hilbert Spaces</a>). Then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{S}\)</span>, and <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top}\)</span> is an orthogonal projection matrix (<a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;8 in Special Matrices, Quadratic Forms and Trace</a>).</p>
@@ -1892,7 +1840,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1901,7 +1849,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong><span class="math inline">\({\mathbf{Q}}^{\top} \mathbf{Q} = \mathbf{I}_r\)</span>.</strong> Write <span class="math inline">\(q_{ki}\)</span> for entry <span class="math inline">\(k\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_i\)</span>, which is entry <span class="math inline">\((k, i)\)</span> of <span class="math inline">\(\mathbf{Q}\)</span>. Then</p>
@@ -1980,19 +1928,21 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-projector-onb" class="quarto-xref">Example&nbsp;7</a> (The projection matrix onto a line)
+<span class="screen-reader-only">Exm</span><a href="#exm-projector-onb" class="quarto-xref">Example&nbsp;7</a> (The orthogonal projection matrix onto a line)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-projector-onb" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The projection matrix onto a line)</strong></span> For <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span>, the single vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1, 0)\)</span> is an orthonormal basis: it spans <span class="math inline">\(\mathcal{S}\)</span>, it is nonzero and so linearly independent, and</p>
+<p><span class="theorem-title"><strong>Example 7 (The orthogonal projection matrix onto a line)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes a 3 x 3 matrix from a formula; there is no data or geometry beyond the line itself -->
+<p>For <span class="math inline">\(\mathcal{S} = \operatorname{span}\mathopen{}\left\{(1, 1, 0)\right\}\mathclose{}\)</span>, the single vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1, 0)\)</span> is an orthonormal basis: it spans <span class="math inline">\(\mathcal{S}\)</span>, it is nonzero and so linearly independent, and</p>
 <p><span id="eqn-d30d7b3b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1\right\rVert\mathclose{} &amp;= \sqrt{\tfrac{1}{2} + \tfrac{1}{2} + 0} \\
@@ -2013,29 +1963,35 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-projection-matrix-projects" class="quarto-xref">Theorem&nbsp;5</a> (A projection matrix projects onto its column space, and is the only one that does)
+<span class="screen-reader-only">Lem</span><a href="#thm-projection-matrix-projects" class="quarto-xref">Theorem&nbsp;5</a> (An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-projection-matrix-projects" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (A projection matrix projects onto its column space, and is the only one that does)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Theorem 5 (An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does)</strong></span> &nbsp;</p>
 <ol type="1">
-<li>If <span class="math inline">\(\mathbf{P}\)</span> is a <span class="math inline">\(p \times p\)</span> orthogonal projection matrix (<a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;8 in Special Matrices, Quadratic Forms and Trace</a>), then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> (<a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;3</a>).</li>
+<li>If <span class="math inline">\(\mathbf{P}\)</span> is a <span class="math inline">\(p \times p\)</span> orthogonal projection matrix (<a href="./linear-algebra-special-matrices.html#def-projection-matrix">Definition&nbsp;8 in Special Matrices, Quadratic Forms and Trace</a>), then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> (<a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>).</li>
 <li>If <span class="math inline">\(\mathbf{P}_1\)</span> and <span class="math inline">\(\mathbf{P}_2\)</span> are <span class="math inline">\(p \times p\)</span> matrices such that, for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, both <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and <span class="math inline">\(\mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> are the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto the same subspace <span class="math inline">\(\mathcal{S}\)</span>, then <span class="math inline">\(\mathbf{P}_1 = \mathbf{P}_2\)</span>.</li>
 </ol>
+<p>In symbols, part 1 says that for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathbb{R}^p\)</span>,</p>
+<p><span id="eq-projection-matrix-projects"><span class="math display">\[
+\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \in \mathcal{C}(\mathbf{P})
+\quad \text{and} \quad
+\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{} \perp \mathcal{C}(\mathbf{P})
+\tag{9}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2044,7 +2000,7 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Part 1.</strong> Write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span>. The first term is in <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span> (<a href="./linear-algebra-column-null-space.html#def-column-space">Definition&nbsp;1 in Column Space and Null Space</a>). For the second,</p>
@@ -2075,25 +2031,27 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 \end{aligned}
 \]</span></span></p>
 <p>(<a href="./linear-algebra-orthogonal-complements.html#thm-complement-null-space">Theorem&nbsp;3 in Orthogonal Complements and the Fundamental Theorem</a>). By the uniqueness in <a href="./linear-algebra-orthogonal-complements.html#thm-orthogonal-direct-sum">Theorem&nbsp;4 in Orthogonal Complements and the Fundamental Theorem</a>, <span class="math inline">\(\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{P})\)</span>.</p>
-<p><strong>Part 2.</strong> The orthogonal projection of a vector onto <span class="math inline">\(\mathcal{S}\)</span> is unique (<a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;3</a>), so <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j = \mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> for each indicator vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>). <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{P}_1\)</span>: by <a href="./linear-algebra-subspaces.html#thm-matvec-columns">Theorem&nbsp;3 in Subspaces and Rank</a> it is the combination of the columns of <span class="math inline">\(\mathbf{P}_1\)</span> with coefficients the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which are <span class="math inline">\(1\)</span> in place <span class="math inline">\(j\)</span> and <span class="math inline">\(0\)</span> elsewhere (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>). Likewise for <span class="math inline">\(\mathbf{P}_2\)</span>, so the two matrices have the same columns.</p>
+<p><strong>Part 2.</strong> The orthogonal projection of a vector onto <span class="math inline">\(\mathcal{S}\)</span> is unique (<a href="#def-orthogonal-projection" class="quarto-xref">Definition&nbsp;2</a>), so <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j = \mathbf{P}_2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> for each indicator vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>). <span class="math inline">\(\mathbf{P}_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> is column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{P}_1\)</span>: by <a href="./linear-algebra-subspaces.html#thm-matvec-columns">Theorem&nbsp;3 in Subspaces and Rank</a> it is the combination of the columns of <span class="math inline">\(\mathbf{P}_1\)</span> with coefficients the entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span>, which are <span class="math inline">\(1\)</span> in place <span class="math inline">\(j\)</span> and <span class="math inline">\(0\)</span> elsewhere (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>). Likewise for <span class="math inline">\(\mathbf{P}_2\)</span>, so the two matrices have the same columns.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-projection-matrix-projects" class="quarto-xref">Example&nbsp;8</a> (Two routes to the same projection matrix)
+<span class="screen-reader-only">Exm</span><a href="#exm-projection-matrix-projects" class="quarto-xref">Example&nbsp;8</a> (Two routes to the same orthogonal projection matrix)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse show">
+<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-projection-matrix-projects" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Two routes to the same projection matrix)</strong></span> The matrix <span class="math inline">\(\mathbf{P} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-projection-matrix">Example&nbsp;12 in Special Matrices, Quadratic Forms and Trace</a> is an orthogonal projection matrix, and its column space is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 0)\right\}\mathclose{}\)</span>, the horizontal axis. By part 1, <span class="math inline">\(\mathbf{P}(v_1, v_2) = (v_1, 0)\)</span> is the orthogonal projection onto that axis: the remainder <span class="math inline">\((0, v_2)\)</span> is orthogonal to <span class="math inline">\((1, 0)\)</span>. The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = (1, 0)\)</span> has length <span class="math inline">\(1\)</span> and spans the axis, so it is an orthonormal basis of it, and with <span class="math inline">\(\mathbf{B} = [\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1]\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 8 (Two routes to the same orthogonal projection matrix)</strong></span> &nbsp;</p>
+<!-- no-figure: the special-matrices page draws these two matrices acting on a vector, in the orthogonal and oblique projection examples -->
+<p>The matrix <span class="math inline">\(\mathbf{P} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-projection-matrix">Example&nbsp;12 in Special Matrices, Quadratic Forms and Trace</a> is an orthogonal projection matrix, and its column space is <span class="math inline">\(\operatorname{span}\mathopen{}\left\{(1, 0)\right\}\mathclose{}\)</span>, the horizontal axis. By part 1, <span class="math inline">\(\mathbf{P}(v_1, v_2) = (v_1, 0)\)</span> is the orthogonal projection onto that axis: the remainder <span class="math inline">\((0, v_2)\)</span> is orthogonal to <span class="math inline">\((1, 0)\)</span>. The vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = (1, 0)\)</span> has length <span class="math inline">\(1\)</span> and spans the axis, so it is an orthonormal basis of it, and with <span class="math inline">\(\mathbf{B} = [\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1]\)</span>,</p>
 <p><span id="eqn-fdc7217f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{B} {\mathbf{B}}^{\top} &amp;= \begin{bmatrix} 1 \\ 0 \end{bmatrix} \begin{bmatrix} 1 &amp; 0 \end{bmatrix} \\
@@ -2101,31 +2059,34 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 \end{aligned}
 \]</span></span></p>
 <p>as part 2 and <a href="#thm-projector-onb" class="quarto-xref">Theorem&nbsp;4</a> require.</p>
-<p>The oblique projection <span class="math inline">\(\mathbf{Q} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-projection-matrix">Example&nbsp;12 in Special Matrices, Quadratic Forms and Trace</a> also maps every vector into the horizontal axis. It sends <span class="math inline">\((0, 1)\)</span> to <span class="math inline">\((1, 0)\)</span>, but the remainder <span class="math inline">\((0, 1) - (1, 0) = (-1, 1)\)</span> is not orthogonal to the axis, so <span class="math inline">\((1, 0)\)</span> is not the orthogonal projection of <span class="math inline">\((0, 1)\)</span> onto the axis, which is <span class="math inline">\(\mathbf{P}(0, 1) = (0, 0)\)</span>.</p>
+<p>The oblique projection <span class="math inline">\(\mathbf{Q} = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> of the <a href="./linear-algebra-special-matrices.html#exm-oblique-projection-matrix">oblique projection example</a> also <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">maps</a> every vector into the horizontal axis. It sends <span class="math inline">\((0, 1)\)</span> to <span class="math inline">\((1, 0)\)</span>, but the remainder <span class="math inline">\((0, 1) - (1, 0) = (-1, 1)\)</span> is not orthogonal to the axis, so <span class="math inline">\((1, 0)\)</span> is not the orthogonal projection of <span class="math inline">\((0, 1)\)</span> onto the axis, which is <span class="math inline">\(\mathbf{P}(0, 1) = (0, 0)\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-hat-matrix-projects" class="quarto-xref">Theorem&nbsp;6</a> (The hat matrix projects onto the column space of the design matrix)
+<span class="screen-reader-only">Lem</span><a href="#thm-column-space-projector-projects" class="quarto-xref">Theorem&nbsp;6</a> (Multiplying by the projection matrix onto a column space gives the orthogonal projection onto that column space)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse show">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="thm-hat-matrix-projects" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The hat matrix projects onto the column space of the design matrix)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> design matrix with <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n\)</span>, <span class="math inline">\(\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> (<a href="#def-hat-matrix" class="quarto-xref">Definition&nbsp;2</a>) is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>. So <span class="math inline">\(\mathbf{H} = \mathbf{Q} {\mathbf{Q}}^{\top}\)</span> for any <span class="math inline">\(n \times p\)</span> matrix <span class="math inline">\(\mathbf{Q}\)</span> whose columns are an orthonormal basis of <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>.</p>
+<div id="thm-column-space-projector-projects" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Multiplying by the projection matrix onto a column space gives the orthogonal projection onto that column space)</strong></span> If <span class="math inline">\(\mathbf{X}\)</span> is an <span class="math inline">\(n \times p\)</span> <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> with <a href="./linear-algebra-subspaces.html#def-rank">rank</a> <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p\)</span>, and <span class="math inline">\(\mathbf{Q}\)</span> is an <span class="math inline">\(n \times p\)</span> matrix whose <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> are an <a href="./linear-algebra-orthonormal-bases.html#def-orthonormal-basis">orthonormal basis</a> of the <a href="./linear-algebra-column-null-space.html#def-column-space">column space</a> <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>, then for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n\)</span>, <a href="#def-column-space-projector"><span class="math inline">\(\mathbf{P}_{\mathbf{X}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span></a> is the <a href="#def-orthogonal-projection">orthogonal projection</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>, and</p>
+<p><span id="eq-column-space-projector-onb"><span class="math display">\[
+\mathbf{P}_{\mathbf{X}} = \mathbf{Q} {\mathbf{Q}}^{\top}.
+\tag{10}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2134,19 +2095,19 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\mathbf{H}\)</span> is an orthogonal projection matrix (<a href="#thm-hat-matrix" class="quarto-xref">Theorem&nbsp;2</a>), so <span class="math inline">\(\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{H})\)</span> (<a href="#thm-projection-matrix-projects" class="quarto-xref">Theorem&nbsp;5</a>, part 1). It remains to show <span class="math inline">\(\mathcal{C}(\mathbf{H}) = \mathcal{C}(\mathbf{X})\)</span>.</p>
-<p><strong><span class="math inline">\(\mathcal{C}(\mathbf{H}) \subseteq \mathcal{C}(\mathbf{X})\)</span>.</strong> <span class="math inline">\(\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} = \mathbf{X}\,\mathopen{}\left(({\mathbf{X}}^{\top}\mathbf{X})^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>), which is in <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> (<a href="./linear-algebra-column-null-space.html#def-column-space">Definition&nbsp;1 in Column Space and Null Space</a>).</p>
-<p><strong><span class="math inline">\(\mathcal{C}(\mathbf{X}) \subseteq \mathcal{C}(\mathbf{H})\)</span>.</strong> First,</p>
-<p><span id="eqn-15802d76" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\mathbf{P}_{\mathbf{X}}\)</span> is an <a href="#thm-column-space-projector">orthogonal projection matrix</a>, so <span class="math inline">\(\mathbf{P}_{\mathbf{X}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> is <a href="#thm-projection-matrix-projects">the orthogonal projection of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf{P}_{\mathbf{X}})\)</span></a> (part 1). It remains to show <span class="math inline">\(\mathcal{C}(\mathbf{P}_{\mathbf{X}}) = \mathcal{C}(\mathbf{X})\)</span>.</p>
+<p><strong><span class="math inline">\(\mathcal{C}(\mathbf{P}_{\mathbf{X}}) \subseteq \mathcal{C}(\mathbf{X})\)</span>.</strong> By <a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">associativity</a>, <span class="math inline">\(\mathbf{P}_{\mathbf{X}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} = \mathbf{X}\,\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}\)</span>, which is in <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> (<a href="./linear-algebra-column-null-space.html#def-column-space">Definition&nbsp;1 in Column Space and Null Space</a>).</p>
+<p><strong><span class="math inline">\(\mathcal{C}(\mathbf{X}) \subseteq \mathcal{C}(\mathbf{P}_{\mathbf{X}})\)</span>.</strong> First,</p>
+<p><span id="eq-column-space-projector-fixes-columns"><span class="math display">\[
 \begin{aligned}
-\mathbf{H} \mathbf{X}
-&amp;= \mathbf{X}({\mathbf{X}}^{\top}\mathbf{X})^{-1} {\mathbf{X}}^{\top} \mathbf{X}
-&amp;&amp; \text{(}\href{#def-hat-matrix}{\text{Definition~2}}\text{)}
+\mathbf{P}_{\mathbf{X}} \mathbf{X}
+&amp;= \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathbf{X}
+&amp;&amp; \text{(}\href{#eq-column-space-projector}{\text{Equation~2}}\text{)}
 \\
-&amp;= \mathbf{X}\,\mathopen{}\left(({\mathbf{X}}^{\top}\mathbf{X})^{-1} ({\mathbf{X}}^{\top}\mathbf{X})\right)\mathclose{}
+&amp;= \mathbf{X}\,\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1} ({\mathbf{X}}^{\top}\mathbf{X})\right)\mathclose{}
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
 \\
 &amp;= \mathbf{X}\,\mathbf{I}_p
@@ -2155,48 +2116,50 @@ x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{np}
 &amp;= \mathbf{X}.
 &amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
 \end{aligned}
-\]</span></span></p>
-<p>So for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (\mathbf{H} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, since <span class="math inline">\(\mathbf{H} \mathbf{X}= \mathbf{X}\)</span>, and <span class="math inline">\((\mathbf{H} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathbf{H}\,(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>), which is in <span class="math inline">\(\mathcal{C}(\mathbf{H})\)</span>.</p>
-<p><span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> has dimension <span class="math inline">\(p \ge 1\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-dim">Theorem&nbsp;1 in Rank-Nullity and Rank Factorization</a>), so an orthonormal basis of it has <span class="math inline">\(p\)</span> vectors (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>), and <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top}\)</span> also gives the orthogonal projection onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> (<a href="#thm-projector-onb" class="quarto-xref">Theorem&nbsp;4</a>, with <span class="math inline">\(n\)</span> in place of <span class="math inline">\(p\)</span> and <span class="math inline">\(r = p\)</span>). By <a href="#thm-projection-matrix-projects" class="quarto-xref">Theorem&nbsp;5</a>, part 2, <span class="math inline">\(\mathbf{H} = \mathbf{Q} {\mathbf{Q}}^{\top}\)</span>.</p>
+\tag{11}\]</span></span></p>
+<p>So for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^p\)</span>, <span class="math inline">\(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (\mathbf{P}_{\mathbf{X}} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span>, since <span class="math inline">\(\mathbf{P}_{\mathbf{X}} \mathbf{X}= \mathbf{X}\)</span>, and by <a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">associativity</a>, <span class="math inline">\((\mathbf{P}_{\mathbf{X}} \mathbf{X})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = \mathbf{P}_{\mathbf{X}}\,(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}})\)</span>, which is in <span class="math inline">\(\mathcal{C}(\mathbf{P}_{\mathbf{X}})\)</span>.</p>
+<p><span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> has dimension <span class="math inline">\(p \ge 1\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-dim">Theorem&nbsp;1 in Rank-Nullity and Rank Factorization</a>), so an orthonormal basis of it has <span class="math inline">\(p\)</span> vectors (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>), and <span class="math inline">\(\mathbf{Q} {\mathbf{Q}}^{\top}\)</span> also gives the orthogonal projection onto <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> (<a href="#thm-projector-onb" class="quarto-xref">Theorem&nbsp;4</a>, with <span class="math inline">\(n\)</span> in place of <span class="math inline">\(p\)</span> and <span class="math inline">\(r = p\)</span>). By <a href="#thm-projection-matrix-projects" class="quarto-xref">Theorem&nbsp;5</a>, part 2, <span class="math inline">\(\mathbf{P}_{\mathbf{X}} = \mathbf{Q} {\mathbf{Q}}^{\top}\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-hat-matrix-projects" class="quarto-xref">Example&nbsp;9</a> (The intercept-only hat matrix, from an orthonormal basis)
+<span class="screen-reader-only">Exm</span><a href="#exm-column-space-projector-projects" class="quarto-xref">Example&nbsp;9</a> (The projection onto the span of a column of ones, from an orthonormal basis)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exm-hat-matrix-projects" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (The intercept-only hat matrix, from an orthonormal basis)</strong></span> For the intercept-only design <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> of <a href="#exm-hat-matrix" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, with orthonormal basis <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1)\)</span>, since</p>
-<p><span id="eqn-3301a267" class="equation-anchor-auto"><span class="math display">\[
+<div id="exm-column-space-projector-projects" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The projection onto the span of a column of ones, from an orthonormal basis)</strong></span> &nbsp;</p>
+<!-- no-figure: @exm-orthogonal-projection draws nothing either; this is a 2 x 2 matrix product -->
+<p>For <span class="math inline">\(\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> of <a href="#exm-column-space-projector" class="quarto-xref">Example&nbsp;2</a>, <span class="math inline">\(\mathcal{C}(\mathbf{X}) = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, with orthonormal basis <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1)\)</span>, since</p>
+<p><span id="eq-column-space-projector-ones-basis"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1\right\rVert\mathclose{} &amp;= \sqrt{\tfrac{1}{2} + \tfrac{1}{2}} \\
 &amp;= 1.
 \end{aligned}
-\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>With <span class="math inline">\(\mathbf{Q} = [\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}_1]\)</span>,</p>
-<p><span id="eqn-7209dee4" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-column-space-projector-ones-qqt"><span class="math display">\[
 \begin{aligned}
 \mathbf{Q} {\mathbf{Q}}^{\top}
 &amp;= \tfrac{1}{2} \begin{bmatrix} 1 \\ 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \end{bmatrix} \\
 &amp;= \begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix},
 \end{aligned}
-\]</span></span></p>
-<p>the hat matrix found in <a href="#exm-hat-matrix" class="quarto-xref">Example&nbsp;2</a>. The fitted values <span class="math inline">\((\bar{y}, \bar{y})\)</span> are the closest point to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> on the line of constant vectors (<a href="#thm-closest-point" class="quarto-xref">Theorem&nbsp;3</a>), and the residuals <span class="math inline">\((y_1 - \bar{y}, y_2 - \bar{y})\)</span> are orthogonal to <span class="math inline">\((1, 1)\)</span>:</p>
-<p><span id="eqn-05a17085" class="equation-anchor-auto"><span class="math display">\[
+\tag{13}\]</span></span></p>
+<p>the <a href="./linear-algebra-matrices.html#def-matrix">matrix</a> found in <a href="#exm-column-space-projector" class="quarto-xref">Example&nbsp;2</a>. The <a href="./linear-algebra-direct-sums.html#def-projection">projection</a> <span class="math inline">\((\bar{y}, \bar{y})\)</span> is the closest <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> on the line of <a href="./linear-algebra-vectors.html#def-column-vector">vectors</a> with equal entries <!-- check-term-links: allow: equality of real numbers, not of matrices --> (<a href="#thm-closest-point" class="quarto-xref">Theorem&nbsp;3</a>), and the difference <span class="math inline">\((y_1 - \bar{y}, y_2 - \bar{y})\)</span> is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to <span class="math inline">\((1, 1)\)</span>:</p>
+<p><span id="eq-column-space-projector-ones-orthogonal"><span class="math display">\[
 \begin{aligned}
 (1, 1) \cdot (y_1 - \bar{y}, y_2 - \bar{y}) &amp;= y_1 + y_2 - 2\bar{y} \\
 &amp;= 0,
 \end{aligned}
-\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>since <span class="math inline">\(2\bar{y} = y_1 + y_2\)</span>.</p>
 </div>
 </div>
@@ -2661,7 +2624,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 
 <script>
 (function () {
-  var moved = {"a-consistent-system-and-an-inconsistent-one":"linear-algebra-generalized-inverses.html","a-design-matrix-with-a-repeated-column":"linear-algebra-generalized-inverses.html","a-generalized-inverse-solves-every-solvable-system":"linear-algebra-generalized-inverses.html","a-least-squares-line":"linear-algebra-least-squares.html","a-matrix-has-at-most-one-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","a-matrix-with-many-generalized-inverses":"linear-algebra-generalized-inverses.html","a-moore-penrose-inverse-is-a-generalized-inverse":"linear-algebra-generalized-inverses.html","a-qr-factorization-from-gram-schmidt":"linear-algebra-least-squares.html","a-rank-deficient-least-squares-problem":"linear-algebra-least-squares.html","a-scalar-factor-passes-through-a-matrix-product":"linear-algebra-generalized-inverses.html","all-solutions-of-a-consistent-system":"linear-algebra-generalized-inverses.html","all-solutions-of-a-linear-system":"linear-algebra-generalized-inverses.html","an-invertible-matrix-has-only-one-generalized-inverse":"linear-algebra-generalized-inverses.html","an-invertible-matrix-with-no-lu-factorization":"linear-algebra-least-squares.html","an-lu-factorization-of-a-3-times-3-matrix":"linear-algebra-least-squares.html","back-substitution-on-a-3-times-3-system":"linear-algebra-least-squares.html","checking-the-four-conditions":"linear-algebra-generalized-inverses.html","consistent-linear-system":"linear-algebra-generalized-inverses.html","cor-moore-penrose-gram":"linear-algebra-generalized-inverses.html","cor-solution-unique":"linear-algebra-generalized-inverses.html","def-consistent-system":"linear-algebra-generalized-inverses.html","def-generalized-inverse":"linear-algebra-generalized-inverses.html","def-least-squares":"linear-algebra-least-squares.html","def-lower-triangular-matrix":"linear-algebra-least-squares.html","def-lu":"linear-algebra-least-squares.html","def-moore-penrose":"linear-algebra-generalized-inverses.html","def-normal-equations":"linear-algebra-least-squares.html","def-triangular-matrix":"linear-algebra-least-squares.html","def-unit-lower-triangular-matrix":"linear-algebra-least-squares.html","every-matrix-has-a-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","exm-back-substitution":"linear-algebra-least-squares.html","exm-consistency":"linear-algebra-generalized-inverses.html","exm-consistent-system":"linear-algebra-generalized-inverses.html","exm-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","exm-least-squares":"linear-algebra-least-squares.html","exm-lu":"linear-algebra-least-squares.html","exm-lu-solve":"linear-algebra-least-squares.html","exm-moore-penrose":"linear-algebra-generalized-inverses.html","exm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","exm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","exm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","exm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram-cor":"linear-algebra-generalized-inverses.html","exm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","exm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","exm-normal-equations":"linear-algebra-least-squares.html","exm-normal-equations-rank-deficient":"linear-algebra-least-squares.html","exm-not-lu":"linear-algebra-least-squares.html","exm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-qr":"linear-algebra-least-squares.html","exm-qr-least-squares":"linear-algebra-least-squares.html","exm-scalar-matmul":"linear-algebra-generalized-inverses.html","exm-solution-set":"linear-algebra-generalized-inverses.html","exm-solution-unique":"linear-algebra-generalized-inverses.html","exm-triangular-matrix":"linear-algebra-least-squares.html","fitting-a-constant":"linear-algebra-least-squares.html","generalized-inverse":"linear-algebra-generalized-inverses.html","least-squares-solution":"linear-algebra-least-squares.html","least-squares-solutions-solve-the-normal-equations":"linear-algebra-least-squares.html","lower-triangular-matrix":"linear-algebra-least-squares.html","lu-factorization":"linear-algebra-least-squares.html","many-least-squares-solutions-one-fitted-vector":"linear-algebra-least-squares.html","moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverses-of-a-column-and-a-row":"linear-algebra-generalized-inverses.html","normal-equations":"linear-algebra-least-squares.html","only-one-of-the-many-generalized-inverses-qualifies":"linear-algebra-generalized-inverses.html","pulling-a-scalar-out-of-a-product":"linear-algebra-generalized-inverses.html","qr-factorization":"linear-algebra-least-squares.html","recovering-the-moore-penrose-inverse-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","rem-normal-equations-name":"linear-algebra-least-squares.html","sec-generalized-inverse":"linear-algebra-generalized-inverses.html","sec-solving-linear-systems":"linear-algebra-least-squares.html","solvable-for-every-right-hand-side-and-solvable-uniquely":"linear-algebra-generalized-inverses.html","solving-a-system-with-an-lu-factorization":"linear-algebra-least-squares.html","solving-a-triangular-system-by-substitution":"linear-algebra-least-squares.html","solving-least-squares-by-qr":"linear-algebra-least-squares.html","solving-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","testing-consistency-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","the-generalized-inverse-of-an-invertible-matrix":"linear-algebra-generalized-inverses.html","the-least-squares-line-by-qr":"linear-algebra-least-squares.html","the-moore-penrose-inverse-from-the-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-gives-a-least-squares-solution":"linear-algebra-least-squares.html","the-moore-penrose-inverse-gives-the-least-squares-solution-of-smallest-norm":"linear-algebra-least-squares.html","the-moore-penrose-inverse-of-a-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-matrix-of-full-column-rank-or-full-row-rank":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix-1":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-symmetric-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-symmetric-matrix-from-its-eigendecomposition":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-the-gram-matrix-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","the-projection-onto-a-column-space-with-any-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-back-substitution":"linear-algebra-least-squares.html","thm-consistency":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","thm-lu-solve":"linear-algebra-least-squares.html","thm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","thm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","thm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","thm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","thm-moore-penrose-least-squares":"linear-algebra-least-squares.html","thm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","thm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","thm-normal-equations":"linear-algebra-least-squares.html","thm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-qr":"linear-algebra-least-squares.html","thm-qr-least-squares":"linear-algebra-least-squares.html","thm-scalar-matmul":"linear-algebra-generalized-inverses.html","thm-solution-set":"linear-algebra-generalized-inverses.html","three-systems":"linear-algebra-generalized-inverses.html","triangular-and-not":"linear-algebra-least-squares.html","two-triangular-solves":"linear-algebra-least-squares.html","unit-lower-triangular-matrix":"linear-algebra-least-squares.html","upper-triangular-matrix":"linear-algebra-least-squares.html","when-a-linear-system-has-a-solution":"linear-algebra-generalized-inverses.html","why-they-are-called-the-normal-equations":"linear-algebra-least-squares.html"};
+  var moved = {"a-consistent-system-and-an-inconsistent-one":"linear-algebra-generalized-inverses.html","a-design-matrix-with-a-repeated-column":"linear-algebra-generalized-inverses.html","a-generalized-inverse-solves-every-solvable-system":"linear-algebra-generalized-inverses.html","a-least-squares-line":"linear-algebra-least-squares.html","a-matrix-has-at-most-one-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","a-matrix-with-many-generalized-inverses":"linear-algebra-generalized-inverses.html","a-moore-penrose-inverse-is-a-generalized-inverse":"linear-algebra-generalized-inverses.html","a-qr-factorization-from-gram-schmidt":"linear-algebra-least-squares.html","a-rank-deficient-least-squares-problem":"linear-algebra-least-squares.html","a-scalar-factor-passes-through-a-matrix-product":"linear-algebra-generalized-inverses.html","all-solutions-of-a-consistent-system":"linear-algebra-generalized-inverses.html","all-solutions-of-a-linear-system":"linear-algebra-generalized-inverses.html","an-invertible-matrix-has-only-one-generalized-inverse":"linear-algebra-generalized-inverses.html","an-invertible-matrix-with-no-lu-factorization":"linear-algebra-least-squares.html","an-lu-factorization-of-a-3-times-3-matrix":"linear-algebra-least-squares.html","back-substitution-on-a-3-times-3-system":"linear-algebra-least-squares.html","checking-the-four-conditions":"linear-algebra-generalized-inverses.html","consistent-linear-system":"linear-algebra-generalized-inverses.html","cor-moore-penrose-gram":"linear-algebra-generalized-inverses.html","cor-solution-unique":"linear-algebra-generalized-inverses.html","def-consistent-system":"linear-algebra-generalized-inverses.html","def-generalized-inverse":"linear-algebra-generalized-inverses.html","def-least-squares":"linear-algebra-least-squares.html","def-lower-triangular-matrix":"linear-algebra-least-squares.html","def-lu":"linear-algebra-least-squares.html","def-moore-penrose":"linear-algebra-generalized-inverses.html","def-normal-equations":"linear-algebra-least-squares.html","def-triangular-matrix":"linear-algebra-least-squares.html","def-unit-lower-triangular-matrix":"linear-algebra-least-squares.html","eq-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","eq-projector-generalized-inverse-check":"linear-algebra-generalized-inverses.html","eq-projector-generalized-inverse-product":"linear-algebra-generalized-inverses.html","every-matrix-has-a-moore-penrose-inverse":"linear-algebra-generalized-inverses.html","exm-back-substitution":"linear-algebra-least-squares.html","exm-consistency":"linear-algebra-generalized-inverses.html","exm-consistent-system":"linear-algebra-generalized-inverses.html","exm-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","exm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","exm-least-squares":"linear-algebra-least-squares.html","exm-lu":"linear-algebra-least-squares.html","exm-lu-solve":"linear-algebra-least-squares.html","exm-moore-penrose":"linear-algebra-generalized-inverses.html","exm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","exm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","exm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","exm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","exm-moore-penrose-gram-cor":"linear-algebra-generalized-inverses.html","exm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","exm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","exm-normal-equations":"linear-algebra-least-squares.html","exm-normal-equations-rank-deficient":"linear-algebra-least-squares.html","exm-not-lu":"linear-algebra-least-squares.html","exm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","exm-qr":"linear-algebra-least-squares.html","exm-qr-least-squares":"linear-algebra-least-squares.html","exm-scalar-matmul":"linear-algebra-generalized-inverses.html","exm-solution-set":"linear-algebra-generalized-inverses.html","exm-solution-unique":"linear-algebra-generalized-inverses.html","exm-triangular-matrix":"linear-algebra-least-squares.html","fitting-a-constant":"linear-algebra-least-squares.html","generalized-inverse":"linear-algebra-generalized-inverses.html","least-squares-solution":"linear-algebra-least-squares.html","least-squares-solutions-solve-the-normal-equations":"linear-algebra-least-squares.html","lower-triangular-matrix":"linear-algebra-least-squares.html","lu-factorization":"linear-algebra-least-squares.html","many-least-squares-solutions-one-fitted-vector":"linear-algebra-least-squares.html","moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverse":"linear-algebra-generalized-inverses.html","moore-penrose-inverses-of-a-column-and-a-row":"linear-algebra-generalized-inverses.html","normal-equations":"linear-algebra-least-squares.html","only-one-of-the-many-generalized-inverses-qualifies":"linear-algebra-generalized-inverses.html","pulling-a-scalar-out-of-a-product":"linear-algebra-generalized-inverses.html","qr-factorization":"linear-algebra-least-squares.html","recovering-the-moore-penrose-inverse-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","rem-normal-equations-name":"linear-algebra-least-squares.html","sec-generalized-inverse":"linear-algebra-generalized-inverses.html","sec-solving-linear-systems":"linear-algebra-least-squares.html","solvable-for-every-right-hand-side-and-solvable-uniquely":"linear-algebra-generalized-inverses.html","solving-a-system-with-an-lu-factorization":"linear-algebra-least-squares.html","solving-a-triangular-system-by-substitution":"linear-algebra-least-squares.html","solving-least-squares-by-qr":"linear-algebra-least-squares.html","solving-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","testing-consistency-with-a-generalized-inverse":"linear-algebra-generalized-inverses.html","the-generalized-inverse-of-an-invertible-matrix":"linear-algebra-generalized-inverses.html","the-least-squares-line-by-qr":"linear-algebra-least-squares.html","the-moore-penrose-inverse-from-the-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-gives-a-least-squares-solution":"linear-algebra-least-squares.html","the-moore-penrose-inverse-gives-the-least-squares-solution-of-smallest-norm":"linear-algebra-least-squares.html","the-moore-penrose-inverse-of-a-gram-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-matrix-of-full-column-rank-or-full-row-rank":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-matrix-1":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-rank-one-symmetric-matrix":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-a-symmetric-matrix-from-its-eigendecomposition":"linear-algebra-generalized-inverses.html","the-moore-penrose-inverse-of-the-gram-matrix-of-a-column-of-ones":"linear-algebra-generalized-inverses.html","the-projection-onto-a-column-space-with-any-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-back-substitution":"linear-algebra-least-squares.html","thm-consistency":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-invertible":"linear-algebra-generalized-inverses.html","thm-generalized-inverse-solves":"linear-algebra-generalized-inverses.html","thm-lu-solve":"linear-algebra-least-squares.html","thm-moore-penrose-eigendecomposition":"linear-algebra-generalized-inverses.html","thm-moore-penrose-exists":"linear-algebra-generalized-inverses.html","thm-moore-penrose-full-rank":"linear-algebra-generalized-inverses.html","thm-moore-penrose-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-moore-penrose-gram":"linear-algebra-generalized-inverses.html","thm-moore-penrose-least-squares":"linear-algebra-least-squares.html","thm-moore-penrose-minimum-norm":"linear-algebra-least-squares.html","thm-moore-penrose-unique":"linear-algebra-generalized-inverses.html","thm-normal-equations":"linear-algebra-least-squares.html","thm-projector-generalized-inverse":"linear-algebra-generalized-inverses.html","thm-qr":"linear-algebra-least-squares.html","thm-qr-least-squares":"linear-algebra-least-squares.html","thm-scalar-matmul":"linear-algebra-generalized-inverses.html","thm-solution-set":"linear-algebra-generalized-inverses.html","three-systems":"linear-algebra-generalized-inverses.html","triangular-and-not":"linear-algebra-least-squares.html","two-triangular-solves":"linear-algebra-least-squares.html","unit-lower-triangular-matrix":"linear-algebra-least-squares.html","upper-triangular-matrix":"linear-algebra-least-squares.html","when-a-linear-system-has-a-solution":"linear-algebra-generalized-inverses.html","why-they-are-called-the-normal-equations":"linear-algebra-least-squares.html"};
   function follow() {
     var id = decodeURIComponent(location.hash.slice(1));
     if (id && !document.getElementById(id) && moved[id]) {
@@ -2677,28 +2640,21 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <section id="def-list-section" class="level1 unnumbered">
 <h1 class="unnumbered">Definitions on this page</h1>
 <ul>
-<li><a href="#def-design-matrix"><span class="quarto-xref">Definition&nbsp;1</span></a></li>
-<li><a href="#def-hat-matrix"><span class="quarto-xref">Definition&nbsp;2</span> (Hat matrix)</a></li>
-<li><a href="#def-orthogonal-projection"><span class="quarto-xref">Definition&nbsp;3</span> (Orthogonal projection onto a subspace)</a></li>
+<li><a href="#def-column-space-projector"><span class="quarto-xref">Definition&nbsp;1</span> (Projection matrix onto a column space)</a></li>
+<li><a href="#def-orthogonal-projection"><span class="quarto-xref">Definition&nbsp;2</span> (Orthogonal projection onto a subspace)</a></li>
 </ul>
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_design_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Design matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Design_matrix">https://en.wikipedia.org/wiki/Design_matrix</a></div>
-</div>
-<div id="ref-dobson4e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. doi: <a href="https://doi.org/10.1201/9781315182780">10.1201/9781315182780</a>.</div>
-</div>
 <div id="ref-banerjee2014linear" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">S. Banerjee and A. Roy, <em>Linear algebra and matrix analysis for statistics</em>, vol. 181. Crc Press Boca Raton, 2014. Available: <a href="https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388">https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388</a></div>
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Banerjee and A. Roy, <em>Linear algebra and matrix analysis for statistics</em>, vol. 181. Crc Press Boca Raton, 2014. Available: <a href="https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388">https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388</a></div>
 </div>
 <div id="ref-wikipedia_projection_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a></div>
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Projection matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Projection_matrix">https://en.wikipedia.org/wiki/Projection_matrix</a></div>
 </div>
 <div id="ref-zhou2024orthproj" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">H. Zhou, <span>“Orthogonal projections.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html">https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html</a></div>
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Zhou, <span>“Orthogonal projections.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html">https://ucla-biostat-216.github.io/2024fall/slides/06-orthproj/06-orthproj.html</a></div>
 </div>
 </div></section></div></main> <!-- /main -->
 <script>
@@ -3805,7 +3761,7 @@ document.querySelectorAll("main table").forEach(function (t) {
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Design Matrices and Projections"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Projections"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>

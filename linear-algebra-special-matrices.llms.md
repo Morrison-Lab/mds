@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 08:05:04 (PST)
+Last modified: 2026-12-09 14:42:54 (PST)
 
 # 1 Special Matrices
 
@@ -377,7 +377,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 7 (Idempotent matrix)** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix) if
+> **Definition 7 (Idempotent matrix (projection matrix))** A [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{A}$ is **idempotent** [\[4\]](#ref-wikipedia_idempotent_matrix), or a **projection matrix** [\[5\]](#ref-wikipedia_projection_linear_algebra), if
 >
 > $$\mathbf{A}^2 = \mathbf{A}$$
 
@@ -424,26 +424,357 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 12 (An orthogonal projection and an oblique one)** $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ is symmetric, and $\mathbf{P}^2 = \mathbf{P}$, so $\mathbf{P}$ is an orthogonal projection matrix; it maps $(v_1, v_2)$ to $(v_1, 0)$.
+> **Example 12 (An orthogonal projection matrix)** $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ is [symmetric](#def-symmetric-matrix), and $\mathbf{P}^2 = \mathbf{P}$, so $\mathbf{P}$ is an [orthogonal projection matrix](#def-projection-matrix); it maps $(v_1, v_2)$ to $(v_1, 0)$. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$, $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 0)$, and the [vector](linear-algebra-vectors.llms.md#def-column-vector) from $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (0, 2)$, which is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the horizontal axis: $(0, 2) \cdot (1, 0) = 0$. [Figure 1](#fig-projection-matrix-2d) draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and the segment between them.
 >
-> $\mathbf{Q} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ is idempotent:
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > arrow_length <- grid::unit(0.12, "inches")
+> > vector_arrow <- grid::arrow(length = arrow_length)
+> > orth_vectors <- tibble::tribble(
+> >   ~x, ~y, ~xend, ~yend, ~vector,
+> >   0, 0, 1, 2, "v = (1, 2)",
+> >   0, 0, 1, 0, "Pv = (1, 0)"
+> > ) |>
+> >   labelled::set_variable_labels(
+> >     x = "first coordinate",
+> >     y = "second coordinate"
+> >   )
+> > orth_residual <- tibble::tibble(
+> >   x = 1,
+> >   y = 2,
+> >   xend = 1,
+> >   yend = 0,
+> >   segment = "from v to Pv"
+> > ) |>
+> >   labelled::set_variable_labels(
+> >     x = "first coordinate",
+> >     y = "second coordinate"
+> >   )
+> > segment_aes <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+> > vector_aes <- ggplot2::aes(colour = vector)
+> > vector_colours <- c("#D55E00", "#0072B2")
+> > names(vector_colours) <- c("v = (1, 2)", "Pv = (1, 0)")
+> > residual_aes <- ggplot2::aes(linetype = segment)
+> > x_limits <- c(-0.5, 3.5)
+> > y_limits <- c(-0.5, 2.5)
+> > orth_vectors |>
+> >   ggplot2::ggplot() +
+> >   segment_aes +
+> >   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+> >   ggplot2::geom_segment(
+> >     data = orth_residual,
+> >     mapping = residual_aes
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     mapping = vector_aes,
+> >     arrow = vector_arrow,
+> >     linewidth = 1
+> >   ) +
+> >   ggplot2::scale_linetype_manual(values = "dashed") +
+> >   ggplot2::scale_colour_manual(values = vector_colours) +
+> >   ggplot2::coord_fixed(xlim = x_limits, ylim = y_limits) +
+> >   ggplot2::labs(
+> >     colour = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
+> > ```
+> >
+> > [![A grey horizontal line, the first-coordinate axis. An arrow from the origin to v = (1, 2) and an arrow from the origin to Pv = (1, 0) on the axis. A dashed segment drops straight down from v to Pv, meeting the axis at a right angle.](linear-algebra-special-matrices_files/figure-html/projection-matrix-2d-plot-1.png)](linear-algebra-special-matrices_files/figure-html/projection-matrix-2d-plot-1.png "Figure 1: The orthogonal projection matrix \mathbf{P} of Example 12 maps \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2) to \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 0) on the horizontal axis (gray). The segment from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} to \mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} (dashed) meets the axis at a right angle.")
+> >
+> > Figure 1: The [orthogonal projection matrix](#def-projection-matrix) $\mathbf{P}$ of [Example 12](#exm-projection-matrix) [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$ to $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 0)$ on the horizontal axis (gray). The segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ (dashed) meets the axis at a right [angle](linear-algebra-angles.llms.md#def-angle).
+>
+> The same holds in $\mathbb{R}^3$. $\mathbf{P}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ is [symmetric](#def-symmetric-matrix), and, since it is [diagonal](#def-diagonal-matrix) with entries $0$ and $1$, $\mathbf{P}_3^2 = \operatorname{diag}(1^2, 1^2, 0^2) = \mathbf{P}_3$. It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1, v_2, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal plane. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$, $\mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (0, 0, 2)$ points straight up, [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every [vector](linear-algebra-vectors.llms.md#def-column-vector) $(a, b, 0)$ in the plane: $(0, 0, 2) \cdot (a, b, 0) = 0$. [Figure 2](#fig-projection-matrix-3d) draws them.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > plane_grid <- c(-0.5, 3.5)
+> > plane_height <- matrix(0, nrow = 2, ncol = 2)
+> > plane_colours <- c("#56B4E9", "#56B4E9")
+> > plane_stops <- c(0, 1)
+> > plane_scale <- list(plane_stops, plane_colours)
+> > v_path <- tibble::tribble(
+> >   ~x1, ~x2, ~x3, ~tip,
+> >   0, 0, 0, "",
+> >   1, 1, 2, "v"
+> > )
+> > pv_path <- tibble::tribble(
+> >   ~x1, ~x2, ~x3, ~tip,
+> >   0, 0, 0, "",
+> >   1, 1, 0, "Pv"
+> > )
+> > gap_path <- tibble::tribble(
+> >   ~x1, ~x2, ~x3,
+> >   1, 1, 2,
+> >   1, 1, 0
+> > )
+> > v_line <- list(color = "#D55E00", width = 6)
+> > pv_line <- list(color = "#0072B2", width = 6)
+> > gap_line <- list(color = "#000000", width = 4, dash = "dash")
+> > x1_axis <- list(title = "x<sub>1</sub>")
+> > x2_axis <- list(title = "x<sub>2</sub>")
+> > x3_axis <- list(title = "x<sub>3</sub>")
+> > scene_eye <- list(x = 1.8, y = -1.6, z = 0.9)
+> > scene_camera <- list(eye = scene_eye)
+> > scene <- list(
+> >   xaxis = x1_axis,
+> >   yaxis = x2_axis,
+> >   zaxis = x3_axis,
+> >   aspectmode = "data",
+> >   camera = scene_camera
+> > )
+> > legend_below <- list(orientation = "h", x = 0, y = 0)
+> > plotly::plot_ly() |>
+> >   plotly::add_surface(
+> >     x = plane_grid,
+> >     y = plane_grid,
+> >     z = plane_height,
+> >     colorscale = plane_scale,
+> >     showscale = FALSE,
+> >     opacity = 0.5,
+> >     name = "plane x3 = 0",
+> >     showlegend = TRUE
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = v_path,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~x3,
+> >     text = ~tip,
+> >     type = "scatter3d",
+> >     mode = "lines+text",
+> >     line = v_line,
+> >     name = "v = (1, 1, 2)"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = pv_path,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~x3,
+> >     text = ~tip,
+> >     type = "scatter3d",
+> >     mode = "lines+text",
+> >     line = pv_line,
+> >     name = "Pv = (1, 1, 0)"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = gap_path,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~x3,
+> >     type = "scatter3d",
+> >     mode = "lines",
+> >     line = gap_line,
+> >     name = "from v to Pv"
+> >   ) |>
+> >   plotly::layout(scene = scene, legend = legend_below)
+> > ```
+> >
+> > Figure 2: The [orthogonal projection matrix](#def-projection-matrix) $\mathbf{P}_3$ of [Example 12](#exm-projection-matrix) [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$ to $\mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 0)$ in the plane $x_3 = 0$ (blue). The segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathbf{P}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ (dashed) is perpendicular to the plane.
+
+> **NOTE:**
+>
+> **Example 13 (An oblique projection matrix)** $\mathbf{Q} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ is [idempotent](#def-idempotent-matrix):
 >
 > $$\begin{aligned}
 > \mathbf{Q}^2
 > &= \begin{bmatrix} 1 \cdot 1 + 1 \cdot 0 & 1 \cdot 1 + 1 \cdot 0 \\ 0 \cdot 1 + 0 \cdot 0 & 0 \cdot 1 + 0 \cdot 0 \end{bmatrix} \\
 > &= \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix} \\
 > &= \mathbf{Q},
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
-> but ${\mathbf{Q}}^{\top} \neq \mathbf{Q}$, so $\mathbf{Q}$ is an oblique projection, not an orthogonal projection matrix.
+> but ${\mathbf{Q}}^{\top} \neq \mathbf{Q}$, so $\mathbf{Q}$ is an [oblique projection](#def-oblique-projection), not an [orthogonal projection matrix](#def-projection-matrix). It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2)$ to $(v_1 + v_2, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal axis, as $\mathbf{P}$ in [Example 12](#exm-projection-matrix) does, but along a slanted line instead of straight down. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$, $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-2, 2)$, which is not [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the axis: $(-2, 2) \cdot (1, 0) = -2 \neq 0$. Every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-v_2, v_2)$ lies on the line $\operatorname{span}\mathopen{}\left\{(1, -1)\right\}\mathclose{}$, so $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is the [projection](linear-algebra-direct-sums.llms.md#def-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ onto the horizontal axis along that line. [Figure 3](#fig-oblique-projection-matrix-2d) draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$, $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and the segment between them.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > arrow_length <- grid::unit(0.12, "inches")
+> > vector_arrow <- grid::arrow(length = arrow_length)
+> > oblique_vectors <- tibble::tribble(
+> >   ~x, ~y, ~xend, ~yend, ~vector,
+> >   0, 0, 1, 2, "v = (1, 2)",
+> >   0, 0, 3, 0, "Qv = (3, 0)"
+> > ) |>
+> >   labelled::set_variable_labels(
+> >     x = "first coordinate",
+> >     y = "second coordinate"
+> >   )
+> > oblique_residual <- tibble::tibble(
+> >   x = 1,
+> >   y = 2,
+> >   xend = 3,
+> >   yend = 0,
+> >   segment = "from v to Qv"
+> > ) |>
+> >   labelled::set_variable_labels(
+> >     x = "first coordinate",
+> >     y = "second coordinate"
+> >   )
+> > segment_aes <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
+> > vector_aes <- ggplot2::aes(colour = vector)
+> > vector_colours <- c("#D55E00", "#0072B2")
+> > names(vector_colours) <- c("v = (1, 2)", "Qv = (3, 0)")
+> > residual_aes <- ggplot2::aes(linetype = segment)
+> > x_limits <- c(-0.5, 3.5)
+> > y_limits <- c(-0.5, 2.5)
+> > oblique_vectors |>
+> >   ggplot2::ggplot() +
+> >   segment_aes +
+> >   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+> >   ggplot2::geom_segment(
+> >     data = oblique_residual,
+> >     mapping = residual_aes
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     mapping = vector_aes,
+> >     arrow = vector_arrow,
+> >     linewidth = 1
+> >   ) +
+> >   ggplot2::scale_linetype_manual(values = "dashed") +
+> >   ggplot2::scale_colour_manual(values = vector_colours) +
+> >   ggplot2::coord_fixed(xlim = x_limits, ylim = y_limits) +
+> >   ggplot2::labs(
+> >     colour = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
+> > ```
+> >
+> > [![A grey horizontal line, the first-coordinate axis. An arrow from the origin to v = (1, 2) and an arrow from the origin to Qv = (3, 0) on the axis. A dashed segment runs down and to the right from v to Qv, meeting the axis at a 45-degree angle, not a right angle.](linear-algebra-special-matrices_files/figure-html/oblique-projection-matrix-2d-plot-1.png)](linear-algebra-special-matrices_files/figure-html/oblique-projection-matrix-2d-plot-1.png "Figure 3: The oblique projection \mathbf{Q} of Example 13 maps \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2) to \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 0) on the horizontal axis (gray). The segment from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} to \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} (dashed) runs along (1, -1) and meets the axis at 45 degrees, not at a right angle. ")
+> >
+> > Figure 3: The [oblique projection](#def-oblique-projection) $\mathbf{Q}$ of [Example 13](#exm-oblique-projection-matrix) [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 2)$ to $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 0)$ on the horizontal axis (gray). The segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ (dashed) runs along $(1, -1)$ and meets the axis at $45$ degrees, not at a right [angle](linear-algebra-angles.llms.md#def-angle).
+>
+> The same holds in $\mathbb{R}^3$. Let
+>
+> $$\mathbf{Q}_3 = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix}.
+> \tag{2}$$
+>
+> Then
+>
+> $$\begin{aligned}
+> \mathbf{Q}_3^2
+> &= \begin{bmatrix}
+> 1 \cdot 1 + 0 \cdot 0 + 1 \cdot 0 & 1 \cdot 0 + 0 \cdot 1 + 1 \cdot 0 & 1 \cdot 1 + 0 \cdot 1 + 1 \cdot 0 \\
+> 0 \cdot 1 + 1 \cdot 0 + 1 \cdot 0 & 0 \cdot 0 + 1 \cdot 1 + 1 \cdot 0 & 0 \cdot 1 + 1 \cdot 1 + 1 \cdot 0 \\
+> 0 & 0 & 0
+> \end{bmatrix} \\
+> &= \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix} \\
+> &= \mathbf{Q}_3,
+> \end{aligned}
+> \tag{3}$$
+>
+> and ${\mathbf{Q}_3}^{\top} \neq \mathbf{Q}_3$, so $\mathbf{Q}_3$ is an [oblique projection](#def-oblique-projection). It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1 + v_3, v_2 + v_3, 0)$, a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) on the horizontal plane. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$, $\mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 3, 0)$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-2, -2, 2)$, which is not [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the plane: $(-2, -2, 2) \cdot (1, 0, 0) = -2 \neq 0$. Every [vector](linear-algebra-vectors.llms.md#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (-v_3, -v_3, v_3)$ lies on the line $\operatorname{span}\mathopen{}\left\{(1, 1, -1)\right\}\mathclose{}$, so $\mathbf{Q}_3$ projects onto the plane along that line. [Figure 4](#fig-oblique-projection-matrix-3d) draws them.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > plane_grid <- c(-0.5, 3.5)
+> > plane_height <- matrix(0, nrow = 2, ncol = 2)
+> > plane_colours <- c("#56B4E9", "#56B4E9")
+> > plane_stops <- c(0, 1)
+> > plane_scale <- list(plane_stops, plane_colours)
+> > v_path <- tibble::tribble(
+> >   ~x1, ~x2, ~x3, ~tip,
+> >   0, 0, 0, "",
+> >   1, 1, 2, "v"
+> > )
+> > qv_path <- tibble::tribble(
+> >   ~x1, ~x2, ~x3, ~tip,
+> >   0, 0, 0, "",
+> >   3, 3, 0, "Qv"
+> > )
+> > gap_path <- tibble::tribble(
+> >   ~x1, ~x2, ~x3,
+> >   1, 1, 2,
+> >   3, 3, 0
+> > )
+> > v_line <- list(color = "#D55E00", width = 6)
+> > qv_line <- list(color = "#0072B2", width = 6)
+> > gap_line <- list(color = "#000000", width = 4, dash = "dash")
+> > x1_axis <- list(title = "x<sub>1</sub>")
+> > x2_axis <- list(title = "x<sub>2</sub>")
+> > x3_axis <- list(title = "x<sub>3</sub>")
+> > scene_eye <- list(x = 1.8, y = -1.6, z = 0.9)
+> > scene_camera <- list(eye = scene_eye)
+> > scene <- list(
+> >   xaxis = x1_axis,
+> >   yaxis = x2_axis,
+> >   zaxis = x3_axis,
+> >   aspectmode = "data",
+> >   camera = scene_camera
+> > )
+> > legend_below <- list(orientation = "h", x = 0, y = 0)
+> > plotly::plot_ly() |>
+> >   plotly::add_surface(
+> >     x = plane_grid,
+> >     y = plane_grid,
+> >     z = plane_height,
+> >     colorscale = plane_scale,
+> >     showscale = FALSE,
+> >     opacity = 0.5,
+> >     name = "plane x3 = 0",
+> >     showlegend = TRUE
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = v_path,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~x3,
+> >     text = ~tip,
+> >     type = "scatter3d",
+> >     mode = "lines+text",
+> >     line = v_line,
+> >     name = "v = (1, 1, 2)"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = qv_path,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~x3,
+> >     text = ~tip,
+> >     type = "scatter3d",
+> >     mode = "lines+text",
+> >     line = qv_line,
+> >     name = "Qv = (3, 3, 0)"
+> >   ) |>
+> >   plotly::add_trace(
+> >     data = gap_path,
+> >     x = ~x1,
+> >     y = ~x2,
+> >     z = ~x3,
+> >     type = "scatter3d",
+> >     mode = "lines",
+> >     line = gap_line,
+> >     name = "from v to Qv"
+> >   ) |>
+> >   plotly::layout(scene = scene, legend = legend_below)
+> > ```
+> >
+> > Figure 4: The [oblique projection](#def-oblique-projection) $\mathbf{Q}_3$ of [Example 13](#exm-oblique-projection-matrix) [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (1, 1, 2)$ to $\mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (3, 3, 0)$ in the plane $x_3 = 0$ (blue). The segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ to $\mathbf{Q}_3\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ (dashed) runs along $(1, 1, -1)$, at a slant to the plane.
 
 > **NOTE:**
 >
-> *Remark 5* (What “projection matrix” means in these notes). Some texts call any idempotent matrix a projection matrix, so that both $\mathbf{P}$ and $\mathbf{Q}$ in [Example 12](#exm-projection-matrix) would count as one. Regression texts often say “projection matrix” when they mean an orthogonal one. In these notes, “projection matrix” always means an orthogonal projection matrix in the sense of [Definition 8](#def-projection-matrix), such as $\mathbf{P}$ in [Example 12](#exm-projection-matrix), and never an oblique projection ([Definition 9](#def-oblique-projection)) such as $\mathbf{Q}$.
+> *Remark 5* (“Projection matrix” in regression texts). In these notes, a [projection matrix](#def-idempotent-matrix) is any [idempotent matrix](#def-idempotent-matrix) [\[5\]](#ref-wikipedia_projection_linear_algebra), so both $\mathbf{P}$ in [Example 12](#exm-projection-matrix) and $\mathbf{Q}$ in [Example 13](#exm-oblique-projection-matrix) are projection matrices. Regression texts often say “projection matrix” when they mean an [orthogonal projection matrix](#def-projection-matrix), such as the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix). These notes write “orthogonal projection matrix” whenever a result needs the [matrix](linear-algebra-matrices.llms.md#def-matrix) to be [symmetric](#def-symmetric-matrix).
 
 > **NOTE:**
 >
-> **Theorem 4 (Complement of a projection matrix)** If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix ([Definition 8](#def-projection-matrix)), then $\mathbf{I}_p - \mathbf{P}$ is also an orthogonal projection matrix.
+> **Theorem 4 (The complement of an orthogonal projection matrix is an orthogonal projection matrix)** If $\mathbf{P}$ is a $p \times p$ [orthogonal projection matrix](#def-projection-matrix), then $\mathbf{I}_p - \mathbf{P}$ is also an orthogonal projection matrix:
+>
+> $${\mathopen{}\left(\mathbf{I}_p - \mathbf{P}\right)\mathclose{}}^{\top} = \mathbf{I}_p - \mathbf{P}
+> \quad \text{and} \quad
+> \mathopen{}\left(\mathbf{I}_p - \mathbf{P}\right)\mathclose{}^2 = \mathbf{I}_p - \mathbf{P}
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -465,7 +796,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Theorem 5 (Projection matrices produce orthogonal decompositions)** If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix ([Definition 8](#def-projection-matrix)) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is any vector of length $p$, then the two components of the decomposition
+> **Theorem 5 (Orthogonal projection matrices produce orthogonal decompositions)** If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix ([Definition 8](#def-projection-matrix)) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is any vector of length $p$, then the two components of the decomposition
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \underbrace{\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{\text{projected}} + \underbrace{(\mathbf{I}_p - \mathbf{P})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{\text{residual}}$$
 >
@@ -517,7 +848,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 13 (Diagonal of a projection onto a line)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (1, 1, 0)$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P} = \frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}$ is the [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection) onto the line through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$. To see this, take the [unit vector](linear-algebra-vectors.llms.md#def-unit-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}/\sqrt{2}$, for which $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}}^{\top} = \mathbf{P}$, and apply [projecting with an orthonormal basis](linear-algebra-projections.llms.md#thm-projector-onb):
+> **Example 14 (Diagonal of a projection onto a line)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} = (1, 1, 0)$. The [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{P} = \frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}$ is the [orthogonal projection](linear-algebra-projections.llms.md#def-orthogonal-projection) onto the line through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$. To see this, take the [unit vector](linear-algebra-vectors.llms.md#def-unit-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}/\sqrt{2}$, for which $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{q}}\vphantom{q}}}^{\top} = \mathbf{P}$, and apply [projecting with an orthonormal basis](linear-algebra-projections.llms.md#thm-projector-onb):
 >
 > $$\mathbf{P} = \frac{1}{2}
 > \begin{bmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}.$$
@@ -526,17 +857,17 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 10 (Orthogonal matrix)** A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{Q}$ is **orthogonal** [\[5\]](#ref-wikipedia_orthogonal_matrix) if
+> **Definition 10 (Orthogonal matrix (orthonormal matrix))** A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{Q}$ is **orthogonal** (also called **orthonormal**) [\[6\]](#ref-wikipedia_orthogonal_matrix) if
 >
 > $$\underbrace{{\mathbf{Q}}^{\top}}_{p \times p}\,\underbrace{\mathbf{Q}}_{p \times p} = \mathbf{I}_p$$
 
 > **NOTE:**
 >
-> **Example 14 (A rotation matrix)** The matrix
+> **Example 15 (A rotation matrix)** The matrix
 >
 > $$\mathbf{Q} = \begin{bmatrix} 0.6 & -0.8 \\ 0.8 & 0.6 \end{bmatrix}$$
 >
-> rotates each vector in the plane counterclockwise by the angle $\theta$ with $\cos\theta= 0.6$ and $\sin\theta= 0.8$ (about $53$ degrees) [\[6, Ch. 8\]](#ref-banerjee2014linear), Example 8.1, p. 207. It is orthogonal:
+> rotates each vector in the plane counterclockwise by the angle $\theta$ with $\cos\theta= 0.6$ and $\sin\theta= 0.8$ (about $53$ degrees) [\[7, Ch. 8\]](#ref-banerjee2014linear), Example 8.1, p. 207. It is orthogonal:
 >
 > $$\begin{aligned}
 > {\mathbf{Q}}^{\top}\mathbf{Q}
@@ -556,7 +887,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 15 (Orthogonal columns are not enough)** $\mathbf{Q} = 2 \mathbf{I}_2$ has orthogonal columns $(2, 0)$ and $(0, 2)$, but
+> **Example 16 (Orthogonal columns are not enough)** $\mathbf{Q} = 2 \mathbf{I}_2$ has orthogonal columns $(2, 0)$ and $(0, 2)$, but
 >
 > $$\begin{aligned}
 > {\mathbf{Q}}^{\top} \mathbf{Q}
@@ -569,9 +900,9 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 6* (The columns of an orthogonal matrix are orthonormal). Entry $(i, j)$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ is the dot product of column $i$ and column $j$ of $\mathbf{Q}$, so ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ says that the columns of $\mathbf{Q}$ are orthonormal ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)). For a square matrix, ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ also implies $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}_p$, so $\mathbf{Q}^{-1} = {\mathbf{Q}}^{\top}$ ([Definition 5](#def-matrix-inverse)) [\[6, Ch. 8\]](#ref-banerjee2014linear), Theorem 8.1 and Definition 8.1, p. 209.
+> *Remark 6* (The columns of an orthogonal matrix are orthonormal). Entry $(i, j)$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ is the dot product of column $i$ and column $j$ of $\mathbf{Q}$, so ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ says that the columns of $\mathbf{Q}$ are orthonormal ([Definition 29 in Vectors](linear-algebra-vectors.llms.md#def-orthonormal-vectors)). For a square matrix, ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p$ also implies $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}_p$, so $\mathbf{Q}^{-1} = {\mathbf{Q}}^{\top}$ ([Definition 5](#def-matrix-inverse)) [\[7, Ch. 8\]](#ref-banerjee2014linear), Theorem 8.1 and Definition 8.1, p. 209.
 >
-> For example, the columns of $\mathbf{Q}$ in [Example 14](#exm-orthogonal-matrix) are $(0.6, 0.8)$ and $(-0.8, 0.6)$. The diagonal entries $0.36 + 0.64 = 1$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ are their squared norms, and the off-diagonal entries $-0.48 + 0.48 = 0$ are their dot product. Multiplying in the other order also gives $\mathbf{I}_2$:
+> For example, the columns of $\mathbf{Q}$ in [Example 15](#exm-orthogonal-matrix) are $(0.6, 0.8)$ and $(-0.8, 0.6)$. The diagonal entries $0.36 + 0.64 = 1$ of ${\mathbf{Q}}^{\top}\mathbf{Q}$ are their squared norms, and the off-diagonal entries $-0.48 + 0.48 = 0$ are their dot product. Multiplying in the other order also gives $\mathbf{I}_2$:
 >
 > $$\begin{aligned}
 > \mathbf{Q}{\mathbf{Q}}^{\top}
@@ -590,6 +921,81 @@ Some special matrices appeared earlier:
 > \end{aligned}$$
 >
 > So $\mathbf{Q}^{-1} = {\mathbf{Q}}^{\top}$.
+
+> **NOTE:**
+>
+> **Definition 11 (Semi-orthogonal matrix (matrix with orthonormal columns))** An $n \times k$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{Q}$ with $n \ge k$ is **semi-orthogonal**, or a **matrix with orthonormal columns** [\[8\]](#ref-wikipedia_semi_orthogonal_matrix), if
+>
+> $$\underbrace{{\mathbf{Q}}^{\top}}_{k \times n}\,\underbrace{\mathbf{Q}}_{n \times k} = \mathbf{I}_k
+> \tag{5}$$
+
+> **NOTE:**
+>
+> **Example 17 (A semi-orthogonal matrix that is not orthogonal)**  
+>
+> Let
+>
+> $$\mathbf{Q} = \begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}.
+> \tag{6}$$
+>
+> Then
+>
+> $$\begin{aligned}
+> {\mathbf{Q}}^{\top}\mathbf{Q}
+> &= \begin{bmatrix} 0.6 & 0.8 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+> \begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}
+> && \text{(definition of the transpose)}
+> \\
+> &= \begin{bmatrix}
+> 0.36 + 0.64 + 0 & 0 + 0 + 0 \\
+> 0 + 0 + 0 & 0 + 0 + 1
+> \end{bmatrix}
+> && \text{(definition of matrix multiplication)}
+> \\
+> &= \mathbf{I}_2,
+> && \text{(add)}
+> \end{aligned}
+> \tag{7}$$
+>
+> so $\mathbf{Q}$ is [semi-orthogonal](#def-semi-orthogonal-matrix). It is not a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix), so it is not an [orthogonal matrix](#def-orthogonal-matrix). [Multiplying](linear-algebra-matrix-multiplication.llms.md#def-matrix-mult) in the other order does not give $\mathbf{I}_3$:
+>
+> $$\begin{aligned}
+> \mathbf{Q}{\mathbf{Q}}^{\top}
+> &= \begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}
+> \begin{bmatrix} 0.6 & 0.8 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+> && \text{(definition of the transpose)}
+> \\
+> &= \begin{bmatrix}
+> 0.36 & 0.48 & 0 \\
+> 0.48 & 0.64 & 0 \\
+> 0 & 0 & 1
+> \end{bmatrix}
+> && \text{(definition of matrix multiplication)}
+> \\
+> &\neq \mathbf{I}_3.
+> \end{aligned}
+> \tag{8}$$
+>
+> Instead, $\mathbf{Q}{\mathbf{Q}}^{\top}$ is an [orthogonal projection matrix](#def-projection-matrix). It is [symmetric](#def-symmetric-matrix), as its entries show, and it is [idempotent](#def-idempotent-matrix):
+>
+> $$\begin{aligned}
+> \mathopen{}\left(\mathbf{Q}{\mathbf{Q}}^{\top}\right)\mathclose{}\mathopen{}\left(\mathbf{Q}{\mathbf{Q}}^{\top}\right)\mathclose{}
+> &= \mathbf{Q}\mathopen{}\left({\mathbf{Q}}^{\top}\mathbf{Q}\right)\mathclose{}{\mathbf{Q}}^{\top}
+> && \text{(associativity of matrix multiplication)}
+> \\
+> &= \mathbf{Q}\,\mathbf{I}_2\,{\mathbf{Q}}^{\top}
+> && \text{(}{\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_2\text{, }\href{#eq-semi-orthogonal-example-qtq}{\text{Equation~7}}\text{)}
+> \\
+> &= \mathbf{Q}{\mathbf{Q}}^{\top}.
+> && \text{(}\mathbf{I}_2 \text{ is the identity)}
+> \end{aligned}
+> \tag{9}$$
+>
+> It projects onto the [column space](linear-algebra-column-null-space.llms.md#def-column-space) of $\mathbf{Q}$, as the [orthonormal-basis formula for an orthogonal projection matrix](linear-algebra-projections.llms.md#thm-projector-onb) says.
+
+> **NOTE:**
+>
+> *Remark 7* (“Orthonormal matrix” is ambiguous). For a [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix), “[orthogonal matrix](#def-orthogonal-matrix)” and “[orthonormal matrix](#def-orthogonal-matrix)” are two names for the same [matrices](linear-algebra-matrices.llms.md#def-matrix), and its [columns](linear-algebra-matrices.llms.md#def-matrix-column) are orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)). Some texts also say “orthonormal matrix”, or even “orthogonal matrix”, for a non-square [matrix with orthonormal columns](#def-semi-orthogonal-matrix) [\[6\]](#ref-wikipedia_orthogonal_matrix). These notes call such a [matrix](linear-algebra-matrices.llms.md#def-matrix) [semi-orthogonal](#def-semi-orthogonal-matrix), and keep the names “orthogonal matrix” and “orthonormal matrix” for square matrices, because only for a square matrix $\mathbf{Q}$ does ${\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}$ imply $\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}$ ([Example 17](#exm-semi-orthogonal-matrix)).
 
 > **NOTE:**
 >
@@ -627,7 +1033,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 16 (Rotating a vector keeps its length)** With $\mathbf{Q}$ from [Example 14](#exm-orthogonal-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)$ from [Example 18 in Vectors](linear-algebra-vectors.llms.md#exm-euclidean-norm):
+> **Example 18 (Rotating a vector keeps its length)** With $\mathbf{Q}$ from [Example 15](#exm-orthogonal-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (3, 4)$ from [Example 18 in Vectors](linear-algebra-vectors.llms.md#exm-euclidean-norm):
 >
 > $$\begin{aligned}
 > \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -658,17 +1064,62 @@ Some special matrices appeared earlier:
 >
 > which is $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} = 5$.
 
+> **NOTE:**
+>
+> *Remark 8* (Why an orthogonal matrix is called “orthogonal”). The name “orthogonal” in “[orthogonal matrix](#def-orthogonal-matrix)” describes what [multiplying](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) by $\mathbf{Q}$ does to [vectors](linear-algebra-vectors.llms.md#def-column-vector), not the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{Q}$: it keeps [dot products](linear-algebra-vectors.llms.md#def-dot-product) unchanged [\[6\]](#ref-wikipedia_orthogonal_matrix). For vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ of length $p$,
+>
+> $$\begin{aligned}
+> \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> &= {\mathopen{}\left(\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(dot product as a matrix product)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}{\mathbf{Q}}^{\top}\mathbf{Q}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(transpose of a product)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathbf{I}_p\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(}\href{#def-orthogonal-matrix}{\text{Definition~10}}\text{)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
+> && \text{(}\mathbf{I}_p \text{ is the identity)}
+> \end{aligned}
+> \tag{10}$$
+>
+> The second step uses the [transpose of a product](linear-algebra-matrix-multiplication.llms.md#thm-transpose-product).
+>
+> So $\mathbf{Q}$ [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) [orthogonal vectors](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to orthogonal vectors, and, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [keeps Euclidean norms unchanged](#thm-orthogonal-norm). The [columns](linear-algebra-matrices.llms.md#def-matrix-column) being orthonormal ([Remark 6](#rem-orthogonal-matrix-columns)) is a consequence, which is why some texts prefer the name “[orthonormal matrix](#def-orthogonal-matrix)”.
+>
+> For example, $\mathbf{Q}$ in [Example 15](#exm-orthogonal-matrix) maps $(1, 0)$ and $(0, 1)$, which are [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors), to its columns $(0.6, 0.8)$ and $(-0.8, 0.6)$, whose dot product is $-0.48 + 0.48 = 0$.
+
+> **NOTE:**
+>
+> *Remark 9* (An orthogonal projection matrix is not an orthogonal matrix). In “[orthogonal projection matrix](#def-projection-matrix)” and “[orthogonal matrix](#def-orthogonal-matrix)”, “orthogonal” has two different senses. In the first, a [vector](linear-algebra-vectors.llms.md#def-column-vector) and its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) differ by a vector [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to the [column space](linear-algebra-column-null-space.llms.md#def-column-space) of the [matrix](linear-algebra-matrices.llms.md#def-matrix). In the second, [multiplying](linear-algebra-matrix-multiplication.llms.md#def-matvec-mult) by the matrix keeps [dot products](linear-algebra-vectors.llms.md#def-dot-product) unchanged, as [Remark 8](#rem-orthogonal-matrix-name) shows. The only [matrix](linear-algebra-matrices.llms.md#def-matrix) that is both is the [identity matrix](linear-algebra-matrix-multiplication.llms.md#def-identity-matrix) $\mathbf{I}_p$. If $\mathbf{P}$ is a $p \times p$ orthogonal projection matrix and also an orthogonal matrix, then
+>
+> $$\begin{aligned}
+> \mathbf{P}
+> &= \mathbf{P}^2
+> && \text{(idempotent)}
+> \\
+> &= {\mathbf{P}}^{\top}\,\mathbf{P}
+> && \text{(symmetric)}
+> \\
+> &= \mathbf{I}_p.
+> && \text{(orthogonal matrix)}
+> \end{aligned}
+> \tag{11}$$
+>
+> For example, $\mathbf{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ in [Example 12](#exm-projection-matrix) is an orthogonal projection matrix, but ${\mathbf{P}}^{\top}\,\mathbf{P} = \mathbf{P} \neq \mathbf{I}_2$, so it is not an orthogonal matrix.
+
 # 2 Quadratic Forms
 
 > **NOTE:**
 >
-> **Definition 11 (Bilinear form)** The **bilinear form** of a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ [\[7\]](#ref-wikipedia_bilinear_form) is the function ${B_{\mathbf{A}}}$ that [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) each pair of vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ to the [scalar](linear-algebra-vectors.llms.md#def-scalar)
+> **Definition 12 (Bilinear form)** The **bilinear form** of a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ [\[9\]](#ref-wikipedia_bilinear_form) is the function ${B_{\mathbf{A}}}$ that [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) each pair of vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ to the [scalar](linear-algebra-vectors.llms.md#def-scalar)
 >
 > $${{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.$$
 
 > **NOTE:**
 >
-> **Example 17 (A bilinear form that depends on the order of its vectors)**  
+> **Example 19 (A bilinear form that depends on the order of its vectors)**  
 >
 > Let
 >
@@ -681,7 +1132,7 @@ Some special matrices appeared earlier:
 > &= \begin{bmatrix} 1 & 2 \end{bmatrix}
 > \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
 > \begin{bmatrix} 3 \\ -1 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~11}}\text{)}
+> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
 > \\
 > &= \begin{bmatrix} 1 & 2 \end{bmatrix}
 > \begin{bmatrix} 1 \cdot 3 + 2 \cdot(-1) \\ 0 \cdot 3 + 3 \cdot(-1) \end{bmatrix}
@@ -705,7 +1156,7 @@ Some special matrices appeared earlier:
 > &= \begin{bmatrix} 3 & -1 \end{bmatrix}
 > \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
 > \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~11}}\text{)}
+> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
 > \\
 > &= \begin{bmatrix} 3 & -1 \end{bmatrix}
 > \begin{bmatrix} 1 \cdot 1 + 2 \cdot 2 \\ 0 \cdot 1 + 3 \cdot 2 \end{bmatrix}
@@ -726,7 +1177,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 12 (Symmetric bilinear form)** A **symmetric bilinear form** [\[7\]](#ref-wikipedia_bilinear_form) is a [bilinear form](#def-bilinear-form) ${B_{\mathbf{A}}}$ whose [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is [symmetric](#def-symmetric-matrix):
+> **Definition 13 (Symmetric bilinear form)** A **symmetric bilinear form** [\[9\]](#ref-wikipedia_bilinear_form) is a [bilinear form](#def-bilinear-form) ${B_{\mathbf{A}}}$ whose [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{A}$ is [symmetric](#def-symmetric-matrix):
 >
 > $${\mathbf{A}}^{\top} = \mathbf{A}.$$
 
@@ -743,7 +1194,7 @@ Some special matrices appeared earlier:
 > $$\begin{aligned}
 > {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\, \mathbf{A}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~11}}\text{)}
+> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\, {\mathbf{A}}^{\top}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > && \text{(a } 1 \times 1 \text{ product equals its own transpose)}
@@ -752,12 +1203,12 @@ Some special matrices appeared earlier:
 > && \text{(}\href{#def-symmetric-matrix}{\text{Definition~3}}\text{)}
 > \\
 > &= {{B_{\mathbf{A}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}.
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~11}}\text{)}
+> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Example 18 (A symmetric bilinear form)**  
+> **Example 20 (A symmetric bilinear form)**  
 >
 > Let
 >
@@ -770,7 +1221,7 @@ Some special matrices appeared earlier:
 > &= \begin{bmatrix} 1 & 2 \end{bmatrix}
 > \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
 > \begin{bmatrix} 3 \\ -1 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~11}}\text{)}
+> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
 > \\
 > &= \begin{bmatrix} 1 & 2 \end{bmatrix}
 > \begin{bmatrix} 1 \cdot 3 + 2 \cdot(-1) \\ 2 \cdot 3 + 1 \cdot(-1) \end{bmatrix}
@@ -794,7 +1245,7 @@ Some special matrices appeared earlier:
 > &= \begin{bmatrix} 3 & -1 \end{bmatrix}
 > \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}
 > \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-> && \text{(}\href{#def-bilinear-form}{\text{Definition~11}}\text{)}
+> && \text{(}\href{#def-bilinear-form}{\text{Definition~12}}\text{)}
 > \\
 > &= \begin{bmatrix} 3 & -1 \end{bmatrix}
 > \begin{bmatrix} 1 \cdot 1 + 2 \cdot 2 \\ 2 \cdot 1 + 1 \cdot 2 \end{bmatrix}
@@ -811,11 +1262,11 @@ Some special matrices appeared earlier:
 > && \text{(multiply and add)}
 > \end{aligned}$$
 >
-> the same value, as [Theorem 8](#thm-symmetric-bilinear-form-swap) says it must be. By contrast, $\mathbf{A}$ in [Example 17](#exm-bilinear-form) is not symmetric, so its bilinear form is not a symmetric bilinear form, and swapping the vectors changed its value from $-5$ to $9$.
+> the same value, as [Theorem 8](#thm-symmetric-bilinear-form-swap) says it must be. By contrast, $\mathbf{A}$ in [Example 19](#exm-bilinear-form) is not symmetric, so its bilinear form is not a symmetric bilinear form, and swapping the vectors changed its value from $-5$ to $9$.
 
 > **NOTE:**
 >
-> **Definition 13 (Quadratic form)** A **quadratic form** [\[8\]](#ref-wikipedia_quadratic_form) is a mathematical expression of the structure
+> **Definition 14 (Quadratic form)** A **quadratic form** [\[10\]](#ref-wikipedia_quadratic_form) is a mathematical expression of the structure
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\, \mathbf{S}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$$
 >
@@ -823,7 +1274,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 7* (Quadratic forms in statistics). A quadratic form extends the scalar expression $c x^2$ to vectors: with $p = 1$ and $\mathbf{S} = [c]$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,\mathbf{S}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= c x^2$. With $p = 2$,
+> *Remark 10* (Quadratic forms in statistics). A quadratic form extends the scalar expression $c x^2$ to vectors: with $p = 1$ and $\mathbf{S} = [c]$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\,\mathbf{S}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= c x^2$. With $p = 2$,
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}
 > \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}
@@ -839,7 +1290,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 8* (A quadratic form is a bilinear form with equal vectors).
+> *Remark 11* (A quadratic form is a bilinear form with equal vectors).
 >
 > Setting $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the [bilinear form](#def-bilinear-form) of $\mathbf{S}$ gives the [quadratic form](#def-quadratic-form) of $\mathbf{S}$:
 >
@@ -873,7 +1324,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 19 (Combining two quadratic forms into one)** Take $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, $\mathbf{B} = \mathbf{I}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$. Then
+> **Example 21 (Combining two quadratic forms into one)** Take $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, $\mathbf{B} = \mathbf{I}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$. Then
 >
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} &= 1 + 4 + 12 = 17, \\
@@ -892,7 +1343,7 @@ Some special matrices appeared earlier:
 >
 > $${(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})
 > = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}. % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
-> \tag{1}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -915,18 +1366,18 @@ Some special matrices appeared earlier:
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}. % <!-- check-macro-expansions: allow -->: the transpose is a macro argument, not a product
 > && \text{(distribute in reverse)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
-> **Example 20 (Expanding the quadratic form of a sum of two basis vectors)** Take $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, 1)$. The two [quadratic forms](#def-quadratic-form) on the right of [Equation 1](#eq-quadratic-form-sum) are the [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) of $\mathbf{S}$:
+> **Example 22 (Expanding the quadratic form of a sum of two basis vectors)** Take $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, 1)$. The two [quadratic forms](#def-quadratic-form) on the right of [Equation 12](#eq-quadratic-form-sum) are the [diagonal entries](linear-algebra-matrix-multiplication.llms.md#def-diagonal-entry) of $\mathbf{S}$:
 >
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} &= 1,
 > \\
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} &= 3.
 > \end{aligned}
-> \tag{3}$$
+> \tag{14}$$
 >
 > The cross term is the entry in [row](linear-algebra-matrices.llms.md#def-matrix-row) $1$ and [column](linear-algebra-matrices.llms.md#def-matrix-column) $2$ of $\mathbf{S} + {\mathbf{S}}^{\top}$:
 >
@@ -938,7 +1389,7 @@ Some special matrices appeared earlier:
 > &= 2.
 > && \text{(row 1, column 2)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{15}$$
 >
 > So [Theorem 10](#thm-quadratic-form-sum) gives $1 + 3 + 2 = 6$. Computing the left side directly agrees. Since $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 1)$, the quadratic form at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [sum](algebra-sums.llms.md#def-summation) of the entries of $\mathbf{S}$:
 >
@@ -950,7 +1401,7 @@ Some special matrices appeared earlier:
 > &= 6.
 > && \text{(add)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{16}$$
 >
 > The cross term is not zero, so the quadratic form of the sum is not the sum of the quadratic forms.
 
@@ -959,7 +1410,7 @@ Some special matrices appeared earlier:
 > **Theorem 11 (The quadratic form of a scaled vector is scaled by the square)** If $\mathbf{S}$ is a $p \times p$ [matrix](linear-algebra-matrices.llms.md#def-matrix), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ and $c$ is a number, then
 >
 > $${(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = c^2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
-> \tag{6}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -968,7 +1419,7 @@ Some special matrices appeared earlier:
 > $$\begin{aligned}
 > {(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= {(c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (c\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> && \text{(}\href{#rem-quadratic-form-bilinear}{\text{Remark~8}}\text{)}
+> && \text{(}\href{#rem-quadratic-form-bilinear}{\text{Remark~11}}\text{)}
 > \\
 > &= c \cdot c\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
 > && \text{(move both numbers out of the product)}
@@ -976,11 +1427,11 @@ Some special matrices appeared earlier:
 > &= c^2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
-> **Example 21 (Doubling the vector multiplies a quadratic form by four)** Take $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$. Then the [quadratic form](#def-quadratic-form) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $6$, by [Equation 5](#eq-quadratic-form-sum-example-direct). Doubling the vector gives $2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, 2)$, and each entry of $\mathbf{S}$ is multiplied by $2 \cdot 2$:
+> **Example 23 (Doubling the vector multiplies a quadratic form by four)** Take $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$. Then the [quadratic form](#def-quadratic-form) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $6$, by [Equation 16](#eq-quadratic-form-sum-example-direct). Doubling the vector gives $2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (2, 2)$, and each entry of $\mathbf{S}$ is multiplied by $2 \cdot 2$:
 >
 > $$\begin{aligned}
 > {(2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}^{\top} \mathbf{S} (2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -993,7 +1444,7 @@ Some special matrices appeared earlier:
 > &= 2^2 \cdot 6,
 > && \text{(factor)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{19}$$
 >
 > as [Theorem 11](#thm-quadratic-form-scaling) says. Doubling the vector did not double the quadratic form.
 
@@ -1003,7 +1454,7 @@ Some special matrices appeared earlier:
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}^{\top} \mathbf{S} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-> \tag{9}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -1029,11 +1480,11 @@ Some special matrices appeared earlier:
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}.
 > && \text{(adding } 0 \text{ changes nothing)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
-> **Example 22 (Factoring a difference of two quadratic forms)** Take the [symmetric matrix](#def-symmetric-matrix) $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 1)$. The left side of [Equation 9](#eq-quadratic-form-difference) is
+> **Example 24 (Factoring a difference of two quadratic forms)** Take the [symmetric matrix](#def-symmetric-matrix) $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 0)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 1)$. The left side of [Equation 20](#eq-quadratic-form-difference) is
 >
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
@@ -1046,7 +1497,7 @@ Some special matrices appeared earlier:
 > &= -4.
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{22}$$
 >
 > For the right side, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (2, 1)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (0, -1)$, so
 >
@@ -1064,19 +1515,19 @@ Some special matrices appeared earlier:
 > &= -4,
 > && \text{(add)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{23}$$
 >
 > as [Theorem 12](#thm-quadratic-form-difference) says.
 
 > **NOTE:**
 >
-> **Definition 14 (Symmetric part of a square matrix)** The **symmetric part** of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{S}$ is
+> **Definition 15 (Symmetric part of a square matrix)** The **symmetric part** of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{S}$ is
 >
 > $$\frac{1}{2}\mathopen{}\left(\mathbf{S} + {\mathbf{S}}^{\top}\right)\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 23 (The symmetric part of a** $2 \times 2$ matrix) For $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, the symmetric part is
+> **Example 25 (The symmetric part of a** $2 \times 2$ matrix) For $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$, the symmetric part is
 >
 > $$\begin{aligned}
 > \frac{1}{2}\mathopen{}\left(
@@ -1097,7 +1548,7 @@ Some special matrices appeared earlier:
 > =
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathopen{}\left(\frac{1}{2}(\mathbf{S}+{\mathbf{S}}^{\top})\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.$$
 >
-> So the value of a quadratic form depends only on the symmetric part ([Definition 14](#def-symmetric-part)) of $\mathbf{S}$.
+> So the value of a quadratic form depends only on the symmetric part ([Definition 15](#def-symmetric-part)) of $\mathbf{S}$.
 
 > **NOTE:**
 >
@@ -1133,7 +1584,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 24 (Replacing a matrix by its symmetric part)** With $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ from [Example 23](#exm-symmetric-part) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$:
+> **Example 26 (Replacing a matrix by its symmetric part)** With $\mathbf{S} = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ from [Example 25](#exm-symmetric-part) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1)$:
 >
 > $$\begin{aligned}
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
@@ -1150,13 +1601,13 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 15 (Trace)** The **trace** [\[9\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{M}$ is the sum of its diagonal entries:
+> **Definition 16 (Trace)** The **trace** [\[11\]](#ref-wikipedia_trace_linear_algebra) of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.llms.md#def-square-matrix) $\mathbf{M}$ is the sum of its diagonal entries:
 >
 > $$\operatorname{tr}(\mathbf{M}) \stackrel{\text{def}}{=}\sum_{i=1}^pM_{ii}$$
 
 > **NOTE:**
 >
-> **Example 25 (The trace of a** $2 \times 2$ matrix) $$\begin{aligned}
+> **Example 27 (The trace of a** $2 \times 2$ matrix) $$\begin{aligned}
 > {\operatorname{tr}\mathopen{}\left(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\right)\mathclose{}}
 > &= 1 + 4 \\
 > &= 5
@@ -1194,7 +1645,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 26 (Traces of the two products of a** $2 \times 3$ and a $3 \times 2$ matrix) Let
+> **Example 28 (Traces of the two products of a** $2 \times 3$ and a $3 \times 2$ matrix) Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{bmatrix}
 > \qquad
@@ -1250,7 +1701,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> *Remark 9* (Moving a factor of a triple product). Let $\mathbf{A}$ be $m \times n$, $\mathbf{B}$ be $n \times k$, and $\mathbf{C}$ be $k \times m$, so that $\mathbf{A}\mathbf{B}$ is $m \times k$ and $\mathbf{A}\mathbf{B}\mathbf{C}$ is square. Applying [Theorem 14](#thm-trace-cyclic) to the $m \times k$ matrix $\mathbf{A}\mathbf{B}$ and the $k \times m$ matrix $\mathbf{C}$ moves the last factor of the triple product to the front [\[6, Ch. 1\]](#ref-banerjee2014linear), Theorem 1.5 and eq. 1.17, p. 19:
+> *Remark 12* (Moving a factor of a triple product). Let $\mathbf{A}$ be $m \times n$, $\mathbf{B}$ be $n \times k$, and $\mathbf{C}$ be $k \times m$, so that $\mathbf{A}\mathbf{B}$ is $m \times k$ and $\mathbf{A}\mathbf{B}\mathbf{C}$ is square. Applying [Theorem 14](#thm-trace-cyclic) to the $m \times k$ matrix $\mathbf{A}\mathbf{B}$ and the $k \times m$ matrix $\mathbf{C}$ moves the last factor of the triple product to the front [\[7, Ch. 1\]](#ref-banerjee2014linear), Theorem 1.5 and eq. 1.17, p. 19:
 >
 > $$\begin{aligned}
 > \operatorname{tr}(\mathbf{A}\mathbf{B}\mathbf{C})
@@ -1329,7 +1780,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 27 (The trace of an outer product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = (1, 2)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (3, 4)$, [the remark on outer and dot products](linear-algebra-orthonormal-bases.llms.md#rem-outer-vs-dot-product) found the [outer product](linear-algebra-orthonormal-bases.llms.md#def-outer-product) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}^{\top}$ and the [dot product](linear-algebra-vectors.llms.md#def-dot-product) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = 11$. The [trace](#def-trace) of the outer product is
+> **Example 29 (The trace of an outer product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = (1, 2)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = (3, 4)$, [the remark on outer and dot products](linear-algebra-orthonormal-bases.llms.md#rem-outer-vs-dot-product) found the [outer product](linear-algebra-orthonormal-bases.llms.md#def-outer-product) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}^{\top}$ and the [dot product](linear-algebra-vectors.llms.md#def-dot-product) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} = 11$. The [trace](#def-trace) of the outer product is
 >
 > $$\begin{aligned}
 > {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}}^{\top}\right)\mathclose{}}
@@ -1369,7 +1820,7 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Example 28 (The trace of a self outer product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$, [the example of a self outer product](linear-algebra-orthonormal-bases.llms.md#exm-self-outer-product) found $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. Its [trace](#def-trace) and the squared [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are
+> **Example 30 (The trace of a self outer product)** For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)$, [the example of a self outer product](linear-algebra-orthonormal-bases.llms.md#exm-self-outer-product) found $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. Its [trace](#def-trace) and the squared [Euclidean norm](linear-algebra-vectors.llms.md#def-euclidean-norm) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are
 >
 > $$\begin{aligned}
 > {\operatorname{tr}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\right)\mathclose{}}
@@ -1390,13 +1841,13 @@ Some special matrices appeared earlier:
 
 > **NOTE:**
 >
-> **Definition 16 (Matrix inner product)** The **inner product** of two $n \times p$ matrices $\mathbf{A}$ and $\mathbf{B}$ is
+> **Definition 17 (Matrix inner product)** The **inner product** of two $n \times p$ matrices $\mathbf{A}$ and $\mathbf{B}$ is
 >
 > $${\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}
 > \stackrel{\text{def}}{=}
 > {\operatorname{tr}\mathopen{}\left(\underbrace{{\mathbf{A}}^{\top}\mathbf{B}}_{p \times p}\right)\mathclose{}}$$
 
-Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 defines the same inner product on $n \times p$ matrices with the trace.
+Banerjee and Roy [\[7, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 defines the same inner product on $n \times p$ matrices with the trace.
 
 > **NOTE:**
 >
@@ -1426,13 +1877,13 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 
 > **NOTE:**
 >
-> **Example 29 (The inner product of two** $2 \times 2$ matrices) Let
+> **Example 31 (The inner product of two** $2 \times 2$ matrices) Let
 >
 > $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
 > \qquad
 > \mathbf{B} = \begin{bmatrix} 0 & 1 \\ -1 & 2 \end{bmatrix}$$
 >
-> From [Definition 16](#def-matrix-inner-product):
+> From [Definition 17](#def-matrix-inner-product):
 >
 > $$\begin{aligned}
 > {\mathopen{}\left\langle \mathbf{A}, \mathbf{B}\right\rangle\mathclose{}}
@@ -1477,9 +1928,9 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 
 > **NOTE:**
 >
-> *Remark 10* (The matrix inner product as a dot product). [Theorem 16](#thm-matrix-inner-product-entries) says that the matrix inner product is the dot product ([Definition 10 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)) of the two matrices’ entries, each listed as one vector of length $np$, with both matrices’ entries listed in the same order.
+> *Remark 13* (The matrix inner product as a dot product). [Theorem 16](#thm-matrix-inner-product-entries) says that the matrix inner product is the dot product ([Definition 10 in Vectors](linear-algebra-vectors.llms.md#def-dot-product)) of the two matrices’ entries, each listed as one vector of length $np$, with both matrices’ entries listed in the same order.
 >
-> For example, listing the entries of $\mathbf{A}$ and $\mathbf{B}$ in [Example 29](#exm-matrix-inner-product) row by row gives $(1, 2, 3, 4)$ and $(0, 1, -1, 2)$, and
+> For example, listing the entries of $\mathbf{A}$ and $\mathbf{B}$ in [Example 31](#exm-matrix-inner-product) row by row gives $(1, 2, 3, 4)$ and $(0, 1, -1, 2)$, and
 >
 > $$\begin{aligned}
 > (1, 2, 3, 4) \cdot (0, 1, -1, 2) &= 7 \\
@@ -1488,15 +1939,15 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 
 > **NOTE:**
 >
-> **Definition 17 (Frobenius norm)** The **Frobenius norm** [\[10\]](#ref-wikipedia_frobenius_norm) of an $n \times p$ matrix $\mathbf{A}$ is
+> **Definition 18 (Frobenius norm)** The **Frobenius norm** [\[12\]](#ref-wikipedia_frobenius_norm) of an $n \times p$ matrix $\mathbf{A}$ is
 >
 > $$\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F \stackrel{\text{def}}{=}\sqrt{{\mathopen{}\left\langle \mathbf{A}, \mathbf{A}\right\rangle\mathclose{}}}$$
 >
-> where ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ is the matrix inner product ([Definition 16](#def-matrix-inner-product)).
+> where ${\mathopen{}\left\langle \cdot, \cdot\right\rangle\mathclose{}}$ is the matrix inner product ([Definition 17](#def-matrix-inner-product)).
 
 > **NOTE:**
 >
-> **Example 30 (The Frobenius norm of a** $2 \times 2$ matrix) For $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$:
+> **Example 32 (The Frobenius norm of a** $2 \times 2$ matrix) For $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$:
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F
@@ -1517,9 +1968,9 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 
 > **NOTE:**
 >
-> *Remark 11* (The Frobenius norm is the Euclidean norm of the entries). By [Theorem 16](#thm-matrix-inner-product-entries), $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2 = \sum_{i=1}^n\sum_{j=1}^pa_{ij}^2$, a sum of squares, so the square root is always defined. $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F$ is the Euclidean norm ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)) of the entries of $\mathbf{A}$, listed as one vector of length $np$ [\[6, Ch. 15\]](#ref-banerjee2014linear), Definition 15.4, p. 492.
+> *Remark 14* (The Frobenius norm is the Euclidean norm of the entries). By [Theorem 16](#thm-matrix-inner-product-entries), $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2 = \sum_{i=1}^n\sum_{j=1}^pa_{ij}^2$, a sum of squares, so the square root is always defined. $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F$ is the Euclidean norm ([Definition 23 in Vectors](linear-algebra-vectors.llms.md#def-euclidean-norm)) of the entries of $\mathbf{A}$, listed as one vector of length $np$ [\[7, Ch. 15\]](#ref-banerjee2014linear), Definition 15.4, p. 492.
 >
-> For example, listing the entries of $\mathbf{A}$ in [Example 30](#exm-frobenius-norm) row by row gives the vector $(1, 2, 3, 4)$ of length $2 \cdot 2 = 4$, and
+> For example, listing the entries of $\mathbf{A}$ in [Example 32](#exm-frobenius-norm) row by row gives the vector $(1, 2, 3, 4)$ of length $2 \cdot 2 = 4$, and
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert(1, 2, 3, 4)\right\rVert\mathclose{} &= \sqrt{1 + 4 + 9 + 16} \\
@@ -1540,7 +1991,7 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2
 > &= \sum_{i=1}^n\sum_{j=1}^pa_{ij}^2
-> && \text{(}\href{#rem-frobenius-norm-entries}{\text{Remark~11}}\text{)}
+> && \text{(}\href{#rem-frobenius-norm-entries}{\text{Remark~14}}\text{)}
 > \\
 > &= \sum_{j=1}^p\sum_{i=1}^na_{ij}^2
 > && \text{(swap the order of two finite sums)}
@@ -1551,7 +2002,7 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 
 > **NOTE:**
 >
-> **Example 31 (The Frobenius norm of a** $2 \times 2$ matrix, column by column) The matrix $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ in [Example 30](#exm-frobenius-norm) has columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1 = (1, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_2 = (2, 4)$, so
+> **Example 33 (The Frobenius norm of a** $2 \times 2$ matrix, column by column) The matrix $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ in [Example 32](#exm-frobenius-norm) has columns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_1 = (1, 3)$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}_2 = (2, 4)$, so
 >
 > $$\begin{aligned}
 > \mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F^2
@@ -1568,7 +2019,7 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 > && \text{(add)}
 > \end{aligned}$$
 >
-> which matches $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F = \sqrt{30}$ from [Example 30](#exm-frobenius-norm).
+> which matches $\mathopen{}\left\lVert\mathbf{A}\right\rVert\mathclose{}_F = \sqrt{30}$ from [Example 32](#exm-frobenius-norm).
 
 # Definitions on this page
 
@@ -1578,17 +2029,18 @@ Banerjee and Roy [\[6, Ch. 15\]](#ref-banerjee2014linear), eq. 15.7, p. 491 def
 - [Definition 4 (Diagonal matrix)](#def-diagonal-matrix)
 - [Definition 5 (Matrix inverse)](#def-matrix-inverse)
 - [Definition 6 (Invertible matrix, non-singular matrix)](#def-invertible-matrix)
-- [Definition 7 (Idempotent matrix)](#def-idempotent-matrix)
+- [Definition 7 (Idempotent matrix (projection matrix))](#def-idempotent-matrix)
 - [Definition 8 (Orthogonal projection matrix)](#def-projection-matrix)
 - [Definition 9 (Oblique projection)](#def-oblique-projection)
-- [Definition 10 (Orthogonal matrix)](#def-orthogonal-matrix)
-- [Definition 11 (Bilinear form)](#def-bilinear-form)
-- [Definition 12 (Symmetric bilinear form)](#def-symmetric-bilinear-form)
-- [Definition 13 (Quadratic form)](#def-quadratic-form)
-- [Definition 14 (Symmetric part of a square matrix)](#def-symmetric-part)
-- [Definition 15 (Trace)](#def-trace)
-- [Definition 16 (Matrix inner product)](#def-matrix-inner-product)
-- [Definition 17 (Frobenius norm)](#def-frobenius-norm)
+- [Definition 10 (Orthogonal matrix (orthonormal matrix))](#def-orthogonal-matrix)
+- [Definition 11 (Semi-orthogonal matrix (matrix with orthonormal columns))](#def-semi-orthogonal-matrix)
+- [Definition 12 (Bilinear form)](#def-bilinear-form)
+- [Definition 13 (Symmetric bilinear form)](#def-symmetric-bilinear-form)
+- [Definition 14 (Quadratic form)](#def-quadratic-form)
+- [Definition 15 (Symmetric part of a square matrix)](#def-symmetric-part)
+- [Definition 16 (Trace)](#def-trace)
+- [Definition 17 (Matrix inner product)](#def-matrix-inner-product)
+- [Definition 18 (Frobenius norm)](#def-frobenius-norm)
 
 Back to top
 
@@ -1612,24 +2064,32 @@ Wikipedia contributors, “Idempotent matrix — Wikipedia, the free encyclopedi
 
 \[5\]
 
-Wikipedia contributors, “Orthogonal matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Orthogonal_matrix>
+Wikipedia contributors, “Projection (linear algebra) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_(linear_algebra)>
 
 \[6\]
 
-S. Banerjee and A. Roy, *Linear algebra and matrix analysis for statistics*, vol. 181. Crc Press Boca Raton, 2014. Available: <https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388>
+Wikipedia contributors, “Orthogonal matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Orthogonal_matrix>
 
 \[7\]
 
-Wikipedia contributors, “Bilinear form — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bilinear_form>
+S. Banerjee and A. Roy, *Linear algebra and matrix analysis for statistics*, vol. 181. Crc Press Boca Raton, 2014. Available: <https://www.routledge.com/Linear-Algebra-and-Matrix-Analysis-for-Statistics/Banerjee-Roy/p/book/9781420095388>
 
 \[8\]
 
-Wikipedia contributors, “Quadratic form — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_form>
+Wikipedia contributors, “Semi-orthogonal matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Semi-orthogonal_matrix>
 
 \[9\]
 
-Wikipedia contributors, “Trace (linear algebra) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Trace_(linear_algebra)>
+Wikipedia contributors, “Bilinear form — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bilinear_form>
 
 \[10\]
+
+Wikipedia contributors, “Quadratic form — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_form>
+
+\[11\]
+
+Wikipedia contributors, “Trace (linear algebra) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Trace_(linear_algebra)>
+
+\[12\]
 
 Wikipedia contributors, “Frobenius norm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Frobenius_norm>
