@@ -1,0 +1,25 @@
+:::{#exm-column-space-projector-projection}
+#### The projection onto the span of a column of ones is an orthogonal projection matrix
+
+<!-- no-figure: a 2 x 2 matrix product -->
+
+For $\matr{P}_{\mX} = \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}$
+from @exm-column-space-projector,
+$\tp{\matr{P}_{\mX}} = \matr{P}_{\mX}$, and
+
+$$
+\begin{aligned}
+\matr{P}_{\mX}^2
+&= \begin{bmatrix} 0.5 \cd 0.5 + 0.5 \cd 0.5 & 0.5 \cd 0.5 + 0.5 \cd 0.5 \\ 0.5 \cd 0.5 + 0.5 \cd 0.5 & 0.5 \cd 0.5 + 0.5 \cd 0.5 \end{bmatrix}
+&& \text{(definition of matrix multiplication)}
+\\
+&= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}
+&& \text{(multiply and add)}
+\\
+&= \matr{P}_{\mX},
+\end{aligned}
+$$ {#eq-column-space-projector-ones-idempotent}
+
+as @thm-column-space-projector says.
+
+:::

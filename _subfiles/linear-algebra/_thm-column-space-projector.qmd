@@ -1,0 +1,14 @@
+:::{#thm-column-space-projector}
+#### The projection matrix onto a column space is an orthogonal projection matrix
+
+If $\mX$ is an $n \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) with [rank](linear-algebra-subspaces.qmd#def-rank) $\rank(\mX) = p$,
+then the [projection matrix onto its column space](#def-column-space-projector), $\matr{P}_{\mX}$,
+is an [orthogonal projection matrix](linear-algebra-special-matrices.qmd#def-projection-matrix):
+
+$$
+\tp{\matr{P}_{\mX}} = \matr{P}_{\mX}
+\quad \text{and} \quad
+\matr{P}_{\mX}^2 = \matr{P}_{\mX}.
+$$ {#eq-column-space-projector-orthogonal}
+
+:::

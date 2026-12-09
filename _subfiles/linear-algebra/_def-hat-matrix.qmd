@@ -1,20 +1,14 @@
 :::{#def-hat-matrix}
 #### Hat matrix
 
-For an $n \times p$ design matrix $\mX$ (@def-design-matrix)
-with $\rank(\mX) = p$,
+For an $n \times p$ [design matrix](#def-design-matrix) $\mX$
+with [rank](linear-algebra-subspaces.qmd#def-rank) $\rank(\mX) = p$,
 the **hat matrix**
 [@wikipedia_projection_matrix]
-is the $n \times n$ matrix
+is the [projection matrix onto the column space](#def-column-space-projector) of $\mX$:
 
 $$
-\underbrace{\matr{H}}_{n \times n}
-\eqdef
-\underbrace{\mX}_{n \times p}
-\underbrace{(\tp{\mX}\mX)^{-1}}_{p \times p}
-\underbrace{\tp{\mX}}_{p \times n}
-$$
-
-The inverse exists by @thm-gram-invertible.
+\matr{H} \eqdef \matr{P}_{\mX}.
+$$ {#eq-hat-matrix}
 
 :::

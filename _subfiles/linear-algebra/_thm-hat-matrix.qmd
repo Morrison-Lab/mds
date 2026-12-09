@@ -12,3 +12,8 @@ $$
 $$ {#eq-hat-matrix-projection}
 
 :::
+
+::: proof
+$\matr{H} = \matr{P}_{\mX}$ (@eq-hat-matrix),
+and $\matr{P}_{\mX}$ is an [orthogonal projection matrix](#thm-column-space-projector).
+:::
