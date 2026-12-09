@@ -90,7 +90,7 @@ $$
 as part 2 and @thm-projector-onb require.
 
 The oblique projection $\matr{Q} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$
-of the [oblique projection example](linear-algebra-special-matrices.qmd#exm-oblique-projection-matrix) also maps every vector into the horizontal axis.
+of the [oblique projection example](linear-algebra-special-matrices.qmd#exm-oblique-projection-matrix) also [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) every vector into the horizontal axis.
 It sends $(0, 1)$ to $(1, 0)$,
 but the remainder $(0, 1) - (1, 0) = (-1, 1)$ is not orthogonal to the axis,
 so $(1, 0)$ is not the orthogonal projection of $(0, 1)$ onto the axis,

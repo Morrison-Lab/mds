@@ -78,23 +78,23 @@ orth_vectors |>
   ggplot2::theme(legend.position = "bottom", legend.direction = "vertical")
 ```
 
-The orthogonal projection matrix $\matr{P}$ of @exm-projection-matrix
-maps $\vecf{v} = (1, 2)$ to $\matr{P}\vecf{v} = (1, 0)$ on the horizontal axis (grey).
-The segment from $\vecf{v}$ to $\matr{P}\vecf{v}$ (dashed) meets the axis at a right angle.
+The [orthogonal projection matrix](#def-projection-matrix) $\matr{P}$ of @exm-projection-matrix
+[maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\vecf{v} = (1, 2)$ to $\matr{P}\vecf{v} = (1, 0)$ on the horizontal axis (grey).
+The segment from $\vecf{v}$ to $\matr{P}\vecf{v}$ (dashed) meets the axis at a right [angle](linear-algebra-angles.qmd#def-angle).
 :::
 
 {{< slidebreak >}}
 
 The same holds in $\reals^3$.
 $\matr{P}_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$
-is symmetric, and,
+is [symmetric](#def-symmetric-matrix), and,
 since it is [diagonal](#def-diagonal-matrix) with entries $0$ and $1$,
 $\matr{P}_3^2 = \diag(1^2, 1^2, 0^2) = \matr{P}_3$.
-It maps $(v_1, v_2, v_3)$ to $(v_1, v_2, 0)$, a point on the horizontal plane.
+It [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $(v_1, v_2, v_3)$ to $(v_1, v_2, 0)$, a [point](linear-algebra-vectors.qmd#def-real-coordinate-space) on the horizontal plane.
 For $\vecf{v} = (1, 1, 2)$,
 $\matr{P}_3\vecf{v} = (1, 1, 0)$,
 and $\vecf{v} - \matr{P}_3\vecf{v} = (0, 0, 2)$ points straight up,
-orthogonal to every vector $(a, b, 0)$ in the plane:
+[orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to every [vector](linear-algebra-vectors.qmd#def-column-vector) $(a, b, 0)$ in the plane:
 $\dprod{(0, 0, 2)}{(a, b, 0)} = 0$.
 @fig-projection-matrix-3d draws them.
 
@@ -269,8 +269,8 @@ graphics::legend(
 )
 ```
 
-The orthogonal projection matrix $\matr{P}_3$ of @exm-projection-matrix
-maps $\vecf{v} = (1, 1, 2)$ to $\matr{P}_3\vecf{v} = (1, 1, 0)$ in the plane $x_3 = 0$ (blue).
+The [orthogonal projection matrix](#def-projection-matrix) $\matr{P}_3$ of @exm-projection-matrix
+[maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\vecf{v} = (1, 1, 2)$ to $\matr{P}_3\vecf{v} = (1, 1, 0)$ in the plane $x_3 = 0$ (blue).
 The segment from $\vecf{v}$ to $\matr{P}_3\vecf{v}$ (dashed) is perpendicular to the plane.
 :::
 
