@@ -9,4 +9,6 @@ if
 
 $$\matr{A}^2 = \matr{A}$$
 
+<!-- no-figure: @exm-projection-matrix draws orthogonal and oblique projection matrices acting on vectors -->
+
 :::

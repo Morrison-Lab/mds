@@ -108,36 +108,3 @@ $$
 $$
 
 :::
-
-{{< slidebreak >}}
-
-:::{#exm-projector-onb}
-#### The orthogonal projection matrix onto a line
-
-For $\mathcal{S} = \operatorname{span}\cb{(1, 1, 0)}$,
-the single vector $\vecf{q}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1, 0)$ is an orthonormal basis:
-it spans $\mathcal{S}$, it is nonzero and so linearly independent,
-and
-
-$$
-\begin{aligned}
-\norm{\vecf{q}_1} &= \sqrt{\tfrac{1}{2} + \tfrac{1}{2} + 0} \\
-&= 1.
-\end{aligned}
-$$
-
-With $\matr{Q} = [\vecf{q}_1]$,
-
-$$
-\begin{aligned}
-\matr{Q} \tp{\matr{Q}}
-&= \tfrac{1}{2} \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} \begin{bmatrix} 1 & 1 & 0 \end{bmatrix} \\
-&= \begin{bmatrix} \tfrac{1}{2} & \tfrac{1}{2} & 0 \\ \tfrac{1}{2} & \tfrac{1}{2} & 0 \\ 0 & 0 & 0 \end{bmatrix}.
-\end{aligned}
-$$
-
-Applied to $\vecf{y} = (3, 1, 2)$, it gives
-$\paren{\tfrac{3 + 1}{2}, \tfrac{3 + 1}{2}, 0} = (2, 2, 0)$,
-the projection found in @exm-orthogonal-projection.
-
-:::
