@@ -3,15 +3,15 @@
 
 The [normal equations](#def-normal-equations) $\tp{\matr{A}} \matr{A} \vecf{x} = \tp{\matr{A}} \vecf{b}$ say that $\tp{\matr{A}}\,(\vecf{b} - \matr{A} \vecf{x}) = \vzero_n$,
 as the proof of @thm-normal-equations shows.
-Entry $j$ of $\tp{\matr{A}}\,(\vecf{b} - \matr{A} \vecf{x})$ is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of [column $j$ of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-column) with $\vecf{b} - \matr{A} \vecf{x}$,
-so the equations hold exactly when the residual $\vecf{b} - \matr{A} \vecf{x}$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to every column of $\matr{A}$.
-Being orthogonal to every [column](linear-algebra-matrices.qmd#def-matrix-column) is the same as lying in the [orthogonal complement](linear-algebra-orthogonal-complements.qmd#def-orthogonal-complement) of the [column space](linear-algebra-column-null-space.qmd#def-column-space) $\mathcal{C}(\matr{A})$,
-because [that complement is the null space of $\tp{\matr{A}}$](linear-algebra-orthogonal-complements.qmd#thm-complement-null-space).
-"Normal" is the geometric word for perpendicular, as in a [normal vector of a hyperplane](linear-algebra-linear-maps.qmd#def-normal-vector):
+Entry $j$ of $\tp{\matr{A}}\,(\vecf{b} - \matr{A} \vecf{x})$ is the [dot product](linear-algebra-vectors.qmd#def-dot-product) of [column $j$ of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-column) with the [residual](vector-calculus-derivative-rules.qmd#def-residual) $\vecf{b} - \matr{A} \vecf{x}$,
+which vector calculus defines later.
+So the equations hold
+exactly when the residual is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to every [column](linear-algebra-matrices.qmd#def-matrix-column) of $\matr{A}$.
+"Normal" is the geometric word for perpendicular.
+It has the same sense in a [normal vector of a hyperplane](linear-algebra-linear-maps.qmd#def-normal-vector).
 <!-- no-figure: this remark explains a name; @fig-hyperplane-line, with the normal vector's definition, draws a normal vector at a right angle to a line -->
-the equations say that the residual is normal to the [columns of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-column).
+The equations say that the residual is normal to the [columns of $\matr{A}$](linear-algebra-matrices.qmd#def-matrix-column).
 @exm-normal-equations checks this orthogonality for a fitted line.
-The [residual vector](vector-calculus-derivative-rules.qmd#def-residual) and the [same reading of "normal" for a normal vector](vector-calculus-gradients.qmd#rem-normal-vector-orthogonal) come later, in vector calculus.
-The name has nothing to do with the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) of [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), which is also called the normal distribution. <!-- check-avoided-words: allow -->
+The name has nothing to do with the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) of [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). <!-- check-avoided-words: allow -->
 
 :::
