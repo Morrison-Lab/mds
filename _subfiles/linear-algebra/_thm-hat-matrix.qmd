@@ -103,8 +103,8 @@ the fitted values of an intercept-only model are the [sample mean](#def-mean).
 :::{#thm-hat-matrix}
 #### Hat matrix is an orthogonal projection matrix
 
-If $\mX$ is an $n \times p$ design matrix with $\operatorname{rank}(\mX) = p$,
-then the hat matrix $\matr{H}$ (@def-hat-matrix)
-is an orthogonal projection matrix (@def-projection-matrix).
+If $\mX$ is an $n \times p$ [design matrix](#def-design-matrix) with [rank](linear-algebra-subspaces.qmd#def-rank) $\rank(\mX) = p$,
+then the [hat matrix](#def-hat-matrix) $\matr{H}$
+is an [orthogonal projection matrix](linear-algebra-special-matrices.qmd#def-projection-matrix).
 
 :::
