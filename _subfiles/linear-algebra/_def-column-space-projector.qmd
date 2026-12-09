@@ -1,0 +1,23 @@
+:::{#def-column-space-projector}
+#### Projection matrix onto a column space
+
+<!-- no-figure: @exm-projection-matrix draws orthogonal projections onto a line and a plane -->
+
+For an $n \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) $\mX$
+with [rank](linear-algebra-subspaces.qmd#def-rank) $\rank(\mX) = p$,
+the **projection matrix onto the column space** of $\mX$ <!-- check-term-links: allow: the bolded phrase is the term this div defines -->
+[@wikipedia_projection_matrix]
+is the $n \times n$ matrix
+
+$$
+\underbrace{\matr{P}_{\mX}}_{n \times n}
+\eqdef
+\underbrace{\mX}_{n \times p}
+\underbrace{\inv{\tp{\mX}\mX}}_{p \times p}
+\underbrace{\tp{\mX}}_{p \times n}.
+$$ {#eq-column-space-projector}
+
+The [inverse](linear-algebra-special-matrices.qmd#def-matrix-inverse) exists <!-- check-term-links: allow: "exists" says the inverse matrix exists, not that a limit does -->
+by @thm-gram-invertible.
+
+:::

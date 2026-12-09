@@ -1,0 +1,60 @@
+:::{#thm-column-space-projector-projects}
+#### Multiplying by the projection matrix onto a column space gives the orthogonal projection onto that column space
+
+If $\mX$ is an $n \times p$ [matrix](linear-algebra-matrices.qmd#def-matrix) with [rank](linear-algebra-subspaces.qmd#def-rank) $\rank(\mX) = p$,
+and $\matr{Q}$ is an $n \times p$ matrix whose [columns](linear-algebra-matrices.qmd#def-matrix-column) are an [orthonormal basis](linear-algebra-orthonormal-bases.qmd#def-orthonormal-basis) of the [column space](linear-algebra-column-null-space.qmd#def-column-space) $\mathcal{C}(\mX)$,
+then for every $\vy \in \reals^n$,
+[$\matr{P}_{\mX} \vy$](#def-column-space-projector) is the [orthogonal projection](#def-orthogonal-projection) of $\vy$ onto $\mathcal{C}(\mX)$,
+and
+
+$$
+\matr{P}_{\mX} = \matr{Q} \tp{\matr{Q}}.
+$$ {#eq-column-space-projector-onb}
+
+:::
+
+::: proof
+
+$\matr{P}_{\mX}$ is an [orthogonal projection matrix](#thm-column-space-projector),
+so $\matr{P}_{\mX} \vy$ is [the orthogonal projection of $\vy$ onto $\mathcal{C}(\matr{P}_{\mX})$](#thm-projection-matrix-projects)
+(part 1).
+It remains to show $\mathcal{C}(\matr{P}_{\mX}) = \mathcal{C}(\mX)$.
+
+**$\mathcal{C}(\matr{P}_{\mX}) \subseteq \mathcal{C}(\mX)$.**
+By [associativity](linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc),
+$\matr{P}_{\mX} \vecf{z} = \mX\,\paren{\inv{\tp{\mX}\mX} \tp{\mX} \vecf{z}}$,
+which is in $\mathcal{C}(\mX)$ (@def-column-space).
+
+**$\mathcal{C}(\mX) \subseteq \mathcal{C}(\matr{P}_{\mX})$.**
+First,
+
+$$
+\ba
+\matr{P}_{\mX} \mX
+&= \mX \inv{\tp{\mX}\mX} \tp{\mX} \mX
+&& \text{(@eq-column-space-projector)}
+\\
+&= \mX\,\paren{\inv{\tp{\mX}\mX} (\tp{\mX}\mX)}
+&& \text{(@thm-matmul-assoc)}
+\\
+&= \mX\,\matr{I}_p
+&& \text{(@def-matrix-inverse)}
+\\
+&= \mX.
+&& \text{(@thm-identity)}
+\ea
+$$ {#eq-column-space-projector-fixes-columns}
+
+So for every $\vecf{b} \in \reals^p$,
+$\mX \vecf{b} = (\matr{P}_{\mX} \mX)\,\vecf{b}$, since $\matr{P}_{\mX} \mX = \mX$,
+and by [associativity](linear-algebra-matrix-multiplication.qmd#thm-matmul-assoc),
+$(\matr{P}_{\mX} \mX)\,\vecf{b} = \matr{P}_{\mX}\,(\mX \vecf{b})$,
+which is in $\mathcal{C}(\matr{P}_{\mX})$.
+
+$\mathcal{C}(\mX)$ has dimension $p \ge 1$ (@thm-rank-dim),
+so an orthonormal basis of it has $p$ vectors (@def-dimension),
+and $\matr{Q} \tp{\matr{Q}}$ also gives the orthogonal projection onto $\mathcal{C}(\mX)$
+(@thm-projector-onb, with $n$ in place of $p$ and $r = p$).
+By @thm-projection-matrix-projects, part 2, $\matr{P}_{\mX} = \matr{Q} \tp{\matr{Q}}$.
+
+:::

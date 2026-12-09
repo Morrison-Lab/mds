@@ -1,17 +1,15 @@
 :::{#exm-hat-matrix}
 #### The hat matrix of an intercept-only model
 
-With $n = 2$ observations and only an intercept,
-$\mX = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ ($2 \times 1$, rank $1$),
-so $\tp{\mX}\mX = 2$ and
+<!-- no-figure: the matrix comes from @exm-column-space-projector -->
+
+With $n = 2$ observations and only an [intercept](algebra-polynomials.qmd#def-intercept),
+the [design matrix](#def-design-matrix) is $\mX = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$,
+so by @exm-column-space-projector,
 
 $$
-\begin{aligned}
-\matr{H}
-&= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cd \frac{1}{2} \cd \begin{bmatrix} 1 & 1 \end{bmatrix} \\
-&= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
-\end{aligned}
-$$
+\matr{H} = \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
+$$ {#eq-hat-matrix-intercept}
 
 Then $\matr{H}\vy = (\bar{y}, \bar{y})$, where $\bar{y} = (y_1 + y_2)/2$:
 the fitted values of an intercept-only model are the [sample mean](#def-mean).

@@ -44,6 +44,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_exm-eigen-idempotent-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_def-similar.qmd >}}
 
 {{< slidebreak >}}

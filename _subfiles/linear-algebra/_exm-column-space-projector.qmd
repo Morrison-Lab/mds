@@ -1,0 +1,25 @@
+:::{#exm-column-space-projector}
+#### Projecting onto the span of a column of ones
+
+<!-- no-figure: a 2 x 2 matrix product -->
+
+Let $\mX = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$,
+a $2 \times 1$ [matrix](linear-algebra-matrices.qmd#def-matrix) with [rank](linear-algebra-subspaces.qmd#def-rank) $1$.
+Then $\tp{\mX}\mX = 2$, so
+
+$$
+\begin{aligned}
+\matr{P}_{\mX}
+&= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cd \frac{1}{2} \cd \begin{bmatrix} 1 & 1 \end{bmatrix}
+&& \text{(@eq-column-space-projector)}
+\\
+&= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
+&& \text{(definition of matrix multiplication)}
+\end{aligned}
+$$ {#eq-column-space-projector-ones}
+
+For $\vy = (y_1, y_2)$,
+$\matr{P}_{\mX}\vy = (\bar{y}, \bar{y})$ with $\bar{y} = (y_1 + y_2)/2$:
+[multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by $\matr{P}_{\mX}$ replaces each entry of $\vy$ with the [mean](#def-mean) of its entries.
+
+:::

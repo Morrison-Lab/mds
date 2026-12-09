@@ -1,0 +1,44 @@
+:::{#exm-column-space-projector-projects}
+#### The projection onto the span of a column of ones, from an orthonormal basis
+
+<!-- no-figure: @exm-orthogonal-projection draws nothing either; this is a 2 x 2 matrix product -->
+
+For $\mX = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ of @exm-column-space-projector,
+$\mathcal{C}(\mX) = \operatorname{span}\cb{(1, 1)}$,
+with orthonormal basis $\vecf{q}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1)$,
+since
+
+$$
+\begin{aligned}
+\norm{\vecf{q}_1} &= \sqrt{\tfrac{1}{2} + \tfrac{1}{2}} \\
+&= 1.
+\end{aligned}
+$$ {#eq-column-space-projector-ones-basis}
+
+With $\matr{Q} = [\vecf{q}_1]$,
+
+$$
+\begin{aligned}
+\matr{Q} \tp{\matr{Q}}
+&= \tfrac{1}{2} \begin{bmatrix} 1 \\ 1 \end{bmatrix} \begin{bmatrix} 1 & 1 \end{bmatrix} \\
+&= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix},
+\end{aligned}
+$$ {#eq-column-space-projector-ones-qqt}
+
+the [matrix](linear-algebra-matrices.qmd#def-matrix) found in @exm-column-space-projector.
+The [projection](linear-algebra-direct-sums.qmd#def-projection) $(\bar{y}, \bar{y})$
+is the closest [point](linear-algebra-vectors.qmd#def-real-coordinate-space) to $\vy$
+on the line of [vectors](linear-algebra-vectors.qmd#def-column-vector) with equal entries <!-- check-term-links: allow: equality of real numbers, not of matrices -->
+(@thm-closest-point),
+and the difference $(y_1 - \bar{y}, y_2 - \bar{y})$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to $(1, 1)$:
+
+$$
+\begin{aligned}
+(1, 1) \cdot (y_1 - \bar{y}, y_2 - \bar{y}) &= y_1 + y_2 - 2\bar{y} \\
+&= 0,
+\end{aligned}
+$$ {#eq-column-space-projector-ones-orthogonal}
+
+since $2\bar{y} = y_1 + y_2$.
+
+:::
