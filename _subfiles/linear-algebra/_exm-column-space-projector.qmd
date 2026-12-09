@@ -20,6 +20,6 @@ $$ {#eq-column-space-projector-ones}
 
 For $\vy = (y_1, y_2)$,
 $\matr{P}_{\mX}\vy = (\bar{y}, \bar{y})$ with $\bar{y} = (y_1 + y_2)/2$:
-[multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by $\matr{P}_{\mX}$ replaces each entry of $\vy$ with the [mean](#def-mean) of its entries.
+[multiplying](linear-algebra-matrix-multiplication.qmd#def-matvec-mult) by $\matr{P}_{\mX}$ replaces each entry of $\vy$ with the [mean](linear-algebra-vectors.qmd#def-mean) of its entries.
 
 :::

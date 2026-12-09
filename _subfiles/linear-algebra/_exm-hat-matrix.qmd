@@ -12,6 +12,6 @@ $$
 $$ {#eq-hat-matrix-intercept}
 
 Then $\matr{H}\vy = (\bar{y}, \bar{y})$, where $\bar{y} = (y_1 + y_2)/2$:
-the fitted values of an intercept-only model are the [sample mean](#def-mean).
+the fitted values of an intercept-only model are the [sample mean](linear-algebra-vectors.qmd#def-mean).
 
 :::
