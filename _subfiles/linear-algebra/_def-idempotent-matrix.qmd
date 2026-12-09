@@ -1,8 +1,10 @@
 :::{#def-idempotent-matrix}
-#### Idempotent matrix
+#### Idempotent matrix (projection matrix)
 
 A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{A}$ is **idempotent**
-[@wikipedia_idempotent_matrix]
+[@wikipedia_idempotent_matrix],
+or a **projection matrix**
+[@wikipedia_projection_linear_algebra],
 if
 
 $$\matr{A}^2 = \matr{A}$$

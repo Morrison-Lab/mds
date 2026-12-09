@@ -1,7 +1,8 @@
 :::{#def-orthogonal-matrix}
-#### Orthogonal matrix
+#### Orthogonal matrix (orthonormal matrix)
 
 A $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{Q}$ is **orthogonal** <!-- check-term-links: allow: this div defines orthogonal for matrices, so the bold word is the defined term -->
+(also called **orthonormal**)
 [@wikipedia_orthogonal_matrix]
 if
 

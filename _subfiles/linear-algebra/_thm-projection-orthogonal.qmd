@@ -1,5 +1,5 @@
 :::{#thm-projection-orthogonal}
-#### Projection matrices produce orthogonal decompositions
+#### Orthogonal projection matrices produce orthogonal decompositions
 
 If $\matr{P}$ is a $p \times p$ orthogonal projection matrix (@def-projection-matrix)
 and $\vecf{v}$ is any vector of length $p$, then

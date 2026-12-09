@@ -1,0 +1,74 @@
+:::{#exm-semi-orthogonal-matrix}
+#### A semi-orthogonal matrix that is not orthogonal
+
+<!-- no-figure: the example is matrix arithmetic; @exm-projection-matrix draws orthogonal projections -->
+
+Let
+
+$$
+\matr{Q} = \begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}.
+$$
+
+Then
+
+$$
+\ba
+\tp{\matr{Q}}\matr{Q}
+&= \begin{bmatrix} 0.6 & 0.8 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}
+&& \text{(definition of the transpose)}
+\\
+&= \begin{bmatrix}
+0.36 + 0.64 + 0 & 0 + 0 + 0 \\
+0 + 0 + 0 & 0 + 0 + 1
+\end{bmatrix}
+&& \text{(definition of matrix multiplication)}
+\\
+&= \matr{I}_2,
+&& \text{(add)}
+\ea
+$$
+
+so $\matr{Q}$ is semi-orthogonal (@def-semi-orthogonal-matrix).
+It is not square, so it is not an orthogonal matrix (@def-orthogonal-matrix).
+Multiplying in the other order does not give $\matr{I}_3$:
+
+$$
+\ba
+\matr{Q}\tp{\matr{Q}}
+&= \begin{bmatrix} 0.6 & 0 \\ 0.8 & 0 \\ 0 & 1 \end{bmatrix}
+\begin{bmatrix} 0.6 & 0.8 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+&& \text{(definition of the transpose)}
+\\
+&= \begin{bmatrix}
+0.36 & 0.48 & 0 \\
+0.48 & 0.64 & 0 \\
+0 & 0 & 1
+\end{bmatrix}
+&& \text{(definition of matrix multiplication)}
+\\
+&\neq \matr{I}_3.
+\ea
+$$
+
+Instead, $\matr{Q}\tp{\matr{Q}}$ is an orthogonal projection matrix (@def-projection-matrix).
+It is symmetric, as its entries show, and it is idempotent:
+
+$$
+\ba
+\paren{\matr{Q}\tp{\matr{Q}}}\paren{\matr{Q}\tp{\matr{Q}}}
+&= \matr{Q}\paren{\tp{\matr{Q}}\matr{Q}}\tp{\matr{Q}}
+&& \text{(associativity of matrix multiplication)}
+\\
+&= \matr{Q}\,\matr{I}_2\,\tp{\matr{Q}}
+&& \text{(}\tp{\matr{Q}}\matr{Q} = \matr{I}_2\text{, shown above)}
+\\
+&= \matr{Q}\tp{\matr{Q}}.
+&& \text{(}\matr{I}_2 \text{ is the identity)}
+\ea
+$$
+
+It projects onto the column space of $\matr{Q}$,
+as the [orthonormal-basis formula for an orthogonal projection matrix](linear-algebra-projections.qmd#thm-projector-onb) says.
+
+:::

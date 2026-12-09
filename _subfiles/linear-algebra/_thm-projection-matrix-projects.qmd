@@ -1,5 +1,5 @@
 :::{#thm-projection-matrix-projects}
-#### A projection matrix projects onto its column space, and is the only one that does
+#### An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does
 
 1. If $\matr{P}$ is a $p \times p$ orthogonal projection matrix (@def-projection-matrix),
    then for every $\vecf{y} \in \reals^p$,
@@ -70,7 +70,7 @@ so the two matrices have the same columns.
 {{< slidebreak >}}
 
 :::{#exm-projection-matrix-projects}
-#### Two routes to the same projection matrix
+#### Two routes to the same orthogonal projection matrix
 
 The matrix $\matr{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$
 of @exm-projection-matrix is an orthogonal projection matrix,

@@ -1,0 +1,37 @@
+:::{#rem-orthogonal-matrix-name}
+#### Why an orthogonal matrix is called "orthogonal"
+
+The name describes what multiplying by $\matr{Q}$ does to vectors,
+not the columns of $\matr{Q}$:
+it keeps [dot products](linear-algebra-vectors.qmd#def-dot-product) unchanged
+[@wikipedia_orthogonal_matrix].
+For vectors $\vx$ and $\vy$ of length $p$,
+
+$$
+\ba
+\dprod{\matr{Q}\vx}{\matr{Q}\vy}
+&= \tp{\paren{\matr{Q}\vx}}\matr{Q}\vy
+&& \text{(dot product as a matrix product)}
+\\
+&= \tp{\vx}\tp{\matr{Q}}\matr{Q}\vy
+&& \text{(\href{linear-algebra-matrix-multiplication.html\#thm-transpose-product}{transpose of a product})}
+\\
+&= \tp{\vx}\matr{I}_p\vy
+&& \text{(@def-orthogonal-matrix)}
+\\
+&= \dprod{\vx}{\vy}.
+&& \text{(}\matr{I}_p \text{ is the identity)}
+\ea
+$$
+
+So $\matr{Q}$ maps orthogonal vectors to orthogonal vectors,
+and, with $\vy = \vx$, keeps lengths unchanged (@thm-orthogonal-norm).
+The columns being orthonormal (@rem-orthogonal-matrix-columns) is a consequence,
+which is why some texts prefer the name "orthonormal matrix".
+
+For example, $\matr{Q}$ in @exm-orthogonal-matrix maps
+$(1, 0)$ and $(0, 1)$, which are orthogonal,
+to its columns $(0.6, 0.8)$ and $(-0.8, 0.6)$,
+whose dot product is $-0.48 + 0.48 = 0$.
+
+:::

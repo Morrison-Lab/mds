@@ -112,7 +112,7 @@ $$
 {{< slidebreak >}}
 
 :::{#exm-projector-onb}
-#### The projection matrix onto a line
+#### The orthogonal projection matrix onto a line
 
 For $\mathcal{S} = \operatorname{span}\cb{(1, 1, 0)}$,
 the single vector $\vecf{q}_1 = \tfrac{1}{\sqrt{2}}\,(1, 1, 0)$ is an orthonormal basis:
