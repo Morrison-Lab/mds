@@ -106,7 +106,8 @@ goes on to the page that now holds it.
   in which you prove linear algebra results in [Lean](https://lean-lang.org/),
   a programming language that checks proofs, with nothing to install.
   It follows @axler2024linear
-  and works up to [inner products](linear-algebra-inner-products.qmd#def-inner-product) and the [Cauchy-Schwarz inequality](linear-algebra-inner-products.qmd#thm-cauchy-schwarz).
+  and works up to [inner products](linear-algebra-inner-products.qmd#def-inner-product)
+  and the [Cauchy-Schwarz inequality](linear-algebra-inner-products.qmd#thm-cauchy-schwarz).
   It is optional.
 - @lange2010numerical
   covers computing [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) and [eigenvectors](linear-algebra-decompositions.qmd#def-eigenvector),
