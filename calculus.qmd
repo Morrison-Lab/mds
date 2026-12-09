@@ -40,8 +40,8 @@ goes on to the page that now holds it.
   by Alex Kontorovich is a free browser game
   in which you prove the rigorous foundations behind these results in [Lean](https://lean-lang.org/),
   a programming language that checks proofs, with nothing to install.
-  Its lectures cover the [convergence](algebra-polynomials.qmd#def-convergent-sequence) of sequences and series,
-  [limits](calculus-derivatives.qmd#def-limit) of functions,
+  Its lectures cover the [convergence](algebra-polynomials.qmd#def-convergent-sequence) of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) and [series](algebra-polynomials.qmd#def-infinite-sum),
+  [limits](calculus-derivatives.qmd#def-limit) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function),
   [continuous functions](calculus-integration.qmd#def-continuous),
   the [derivative](calculus-derivatives.qmd#def-derivative),
   and the [Riemann integral](calculus-integration.qmd#def-riemann-integral).
