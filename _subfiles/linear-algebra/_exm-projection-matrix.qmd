@@ -79,7 +79,7 @@ orth_vectors |>
 ```
 
 The [orthogonal projection matrix](#def-projection-matrix) $\matr{P}$ of @exm-projection-matrix
-[maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\vecf{v} = (1, 2)$ to $\matr{P}\vecf{v} = (1, 0)$ on the horizontal axis (grey).
+[maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\vecf{v} = (1, 2)$ to $\matr{P}\vecf{v} = (1, 0)$ on the horizontal axis (gray).
 The segment from $\vecf{v}$ to $\matr{P}\vecf{v}$ (dashed) meets the axis at a right [angle](linear-algebra-angles.qmd#def-angle).
 :::
 

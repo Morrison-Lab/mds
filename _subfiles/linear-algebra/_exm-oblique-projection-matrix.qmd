@@ -11,7 +11,7 @@ $$
 &= \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix} \\
 &= \matr{Q},
 \end{aligned}
-$$
+$$ {#eq-oblique-projection-2d-idempotent}
 
 but $\tp{\matr{Q}} \neq \matr{Q}$,
 so $\matr{Q}$ is an [oblique projection](#def-oblique-projection),
@@ -95,7 +95,7 @@ oblique_vectors |>
 ```
 
 The [oblique projection](#def-oblique-projection) $\matr{Q}$ of @exm-oblique-projection-matrix
-[maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\vecf{v} = (1, 2)$ to $\matr{Q}\vecf{v} = (3, 0)$ on the horizontal axis (grey).
+[maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $\vecf{v} = (1, 2)$ to $\matr{Q}\vecf{v} = (3, 0)$ on the horizontal axis (gray).
 The segment from $\vecf{v}$ to $\matr{Q}\vecf{v}$ (dashed) runs along $(1, -1)$
 and meets the axis at $45$ degrees, not at a right [angle](linear-algebra-angles.qmd#def-angle). <!-- check-term-links: allow: degrees is the unit of angle, not the degree of a polynomial -->
 :::
@@ -107,7 +107,7 @@ Let
 
 $$
 \matr{Q}_3 = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix}.
-$$
+$$ {#eq-oblique-projection-3d}
 
 Then
 
@@ -122,7 +122,7 @@ $$
 &= \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix} \\
 &= \matr{Q}_3,
 \end{aligned}
-$$
+$$ {#eq-oblique-projection-3d-idempotent}
 
 and $\tp{\matr{Q}_3} \neq \matr{Q}_3$,
 so $\matr{Q}_3$ is an [oblique projection](#def-oblique-projection).
