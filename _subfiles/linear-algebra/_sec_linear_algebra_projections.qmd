@@ -6,6 +6,22 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_thm-gram-invertible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-gram-invertible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_def-hat-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-hat-matrix.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_thm-hat-matrix.qmd >}}
 
 {{< include /mds/_subfiles/linear-algebra/_proof-thm-hat-matrix.qmd >}}
@@ -34,7 +50,15 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_exm-projector-onb.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_thm-projection-matrix-projects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-projection-matrix-projects.qmd >}}
 
 {{< slidebreak >}}
 

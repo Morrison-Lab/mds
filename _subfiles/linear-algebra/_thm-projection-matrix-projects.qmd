@@ -1,5 +1,5 @@
 :::{#thm-projection-matrix-projects}
-#### A projection matrix projects onto its column space, and is the only one that does
+#### An orthogonal projection matrix projects orthogonally onto its column space, and is the only one that does
 
 1. If $\matr{P}$ is a $p \times p$ orthogonal projection matrix (@def-projection-matrix),
    then for every $\vecf{y} \in \reals^p$,
@@ -10,6 +10,14 @@
    both $\matr{P}_1 \vecf{y}$ and $\matr{P}_2 \vecf{y}$
    are the orthogonal projection of $\vecf{y}$ onto the same subspace $\mathcal{S}$,
    then $\matr{P}_1 = \matr{P}_2$.
+
+In symbols, part 1 says that for every $\vecf{y} \in \reals^p$,
+
+$$
+\matr{P} \vecf{y} \in \mathcal{C}(\matr{P})
+\quad \text{and} \quad
+\paren{\vecf{y} - \matr{P} \vecf{y}} \perp \mathcal{C}(\matr{P})
+$$ {#eq-projection-matrix-projects}
 
 :::
 
@@ -64,36 +72,5 @@ with coefficients the entries of $\vecf{e}_j$,
 which are $1$ in place $j$ and $0$ elsewhere (@def-indicator-vector).
 Likewise for $\matr{P}_2$,
 so the two matrices have the same columns.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-projection-matrix-projects}
-#### Two routes to the same projection matrix
-
-The matrix $\matr{P} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$
-of @exm-projection-matrix is an orthogonal projection matrix,
-and its column space is $\operatorname{span}\cb{(1, 0)}$, the horizontal axis.
-By part 1, $\matr{P}(v_1, v_2) = (v_1, 0)$ is the orthogonal projection onto that axis:
-the remainder $(0, v_2)$ is orthogonal to $(1, 0)$.
-The vector $\vecf{q}_1 = (1, 0)$ has length $1$ and spans the axis,
-so it is an orthonormal basis of it, and with $\matr{B} = [\vecf{q}_1]$,
-
-$$
-\begin{aligned}
-\matr{B} \tp{\matr{B}} &= \begin{bmatrix} 1 \\ 0 \end{bmatrix} \begin{bmatrix} 1 & 0 \end{bmatrix} \\
-&= \matr{P},
-\end{aligned}
-$$
-
-as part 2 and @thm-projector-onb require.
-
-The oblique projection $\matr{Q} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$
-of @exm-projection-matrix also maps every vector into the horizontal axis.
-It sends $(0, 1)$ to $(1, 0)$,
-but the remainder $(0, 1) - (1, 0) = (-1, 1)$ is not orthogonal to the axis,
-so $(1, 0)$ is not the orthogonal projection of $(0, 1)$ onto the axis,
-which is $\matr{P}(0, 1) = (0, 0)$.
 
 :::

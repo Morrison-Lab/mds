@@ -1,0 +1,20 @@
+:::{#def-hat-matrix}
+#### Hat matrix
+
+For an $n \times p$ design matrix $\mX$ (@def-design-matrix)
+with $\rank(\mX) = p$,
+the **hat matrix**
+[@wikipedia_projection_matrix]
+is the $n \times n$ matrix
+
+$$
+\underbrace{\matr{H}}_{n \times n}
+\eqdef
+\underbrace{\mX}_{n \times p}
+\underbrace{(\tp{\mX}\mX)^{-1}}_{p \times p}
+\underbrace{\tp{\mX}}_{p \times n}
+$$
+
+The inverse exists by @thm-gram-invertible.
+
+:::

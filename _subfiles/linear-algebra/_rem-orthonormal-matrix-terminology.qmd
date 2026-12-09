@@ -1,0 +1,16 @@
+:::{#rem-orthonormal-matrix-terminology}
+#### "Orthonormal matrix" is ambiguous
+
+For a [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix),
+"[orthogonal matrix](#def-orthogonal-matrix)" and "[orthonormal matrix](#def-orthogonal-matrix)" are two names for the same [matrices](linear-algebra-matrices.qmd#def-matrix),
+and its [columns](linear-algebra-matrices.qmd#def-matrix-column) are orthonormal (@rem-orthogonal-matrix-columns).
+Some texts also say "orthonormal matrix",
+or even "orthogonal matrix",
+for a non-square [matrix with orthonormal columns](#def-semi-orthogonal-matrix)
+[@wikipedia_orthogonal_matrix].
+These notes call such a [matrix](linear-algebra-matrices.qmd#def-matrix) [semi-orthogonal](#def-semi-orthogonal-matrix),
+and keep the names "orthogonal matrix" and "orthonormal matrix" for square matrices,
+because only for a square matrix $\matr{Q}$ does $\tp{\matr{Q}}\matr{Q} = \matr{I}$
+imply $\matr{Q}\tp{\matr{Q}} = \matr{I}$ (@exm-semi-orthogonal-matrix).
+
+:::
