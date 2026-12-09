@@ -10,6 +10,14 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/linear-algebra/_def-homomorphism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/linear-algebra/_exm-homomorphism.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/linear-algebra/_def-additive-function.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,11 @@
+:::{#def-homomorphism}
+#### Homomorphism
+
+Let $f: \reals^p \to \reals^m$ be a [function](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-function),
+let $g$ be an [operation](https://morrison-lab.github.io/mcs/chapters/relations.html#def-operation) on $\reals^p$ with $k \in \posints$ [inputs](https://morrison-lab.github.io/mcs/chapters/functional-programming.html#def-argument),
+and let $h$ be an operation on $\reals^m$ with $k$ inputs.
+The function $f$ is a **homomorphism** from $(\reals^p, g)$ to $(\reals^m, h)$
+if $f$ [preserves](#def-preserves-operation) $g$ as $h$,
+that is, if @eq-preserves-operation holds [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) inputs $\vx_1, \ldots, \vx_k \in \reals^p$.
+
+:::
