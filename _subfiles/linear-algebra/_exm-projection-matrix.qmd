@@ -42,6 +42,8 @@ orth_residual <- tibble::tibble(
 )
 segment_aes <- ggplot2::aes(x = x, y = y, xend = xend, yend = yend)
 vector_aes <- ggplot2::aes(colour = vector)
+vector_colours <- c("#D55E00", "#0072B2")
+names(vector_colours) <- c("v = (1, 2)", "Pv = (1, 0)")
 residual_aes <- ggplot2::aes(linetype = segment)
 ggplot2::ggplot(mapping = segment_aes) +
   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
@@ -56,6 +58,7 @@ ggplot2::ggplot(mapping = segment_aes) +
     linewidth = 1
   ) +
   ggplot2::scale_linetype_manual(values = "dashed") +
+  ggplot2::scale_colour_manual(values = vector_colours) +
   ggplot2::coord_fixed(xlim = c(-0.5, 3.5), ylim = c(-0.5, 2.5)) +
   ggplot2::labs(
     x = "first coordinate",
