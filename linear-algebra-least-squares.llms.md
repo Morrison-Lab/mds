@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 07:16:06 (PST)
+Last modified: 2026-12-09 08:05:04 (PST)
 
 # 1 Solving linear systems and least squares
 
@@ -276,6 +276,10 @@ Last modified: 2026-12-09 07:16:06 (PST)
 > \end{aligned}$$
 >
 > as part 3 says.
+
+> **NOTE:**
+>
+> *Remark 1* (Why they are called the normal equations). The [normal equations](#def-normal-equations) ${\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$ say that ${\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n$, as the proof of [Theorem 3](#thm-normal-equations) shows. Entry $j$ of ${\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [dot product](linear-algebra-vectors.llms.md#def-dot-product) of [column](linear-algebra-matrices.llms.md#def-matrix-column) $j$ of $\mathbf{A}$ with the [residual](vector-calculus-derivative-rules.llms.md#def-residual) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, which vector calculus defines later. So the equations hold exactly when the residual is [orthogonal](linear-algebra-vectors.llms.md#def-orthogonal-vectors) to every [column](linear-algebra-matrices.llms.md#def-matrix-column) of $\mathbf{A}$. “Normal” is the geometric word for perpendicular. It has the same sense in a [normal vector of a hyperplane](linear-algebra-linear-maps.llms.md#def-normal-vector). The equations say that the residual is normal to the [columns of](linear-algebra-matrices.llms.md#def-matrix-column) $\mathbf{A}$. [Example 5](#exm-normal-equations) checks this orthogonality for a fitted line. The name has nothing to do with the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) of [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 > **NOTE:**
 >

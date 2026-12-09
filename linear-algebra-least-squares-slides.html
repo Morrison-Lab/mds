@@ -296,7 +296,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-09 07:16:05 (PST)</p>
+  <p class="date">Last modified: 2026-12-09 08:05:00 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -618,6 +618,12 @@ x_1 &amp;= \frac{1}{2} \mathopen{}\left(8 - 1 \cdot 3 - (-1)(-1)\right)\mathclos
 \end{aligned}
 \]</span></span></p>
 <p>as part 3 says.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-normal-equations-name" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Why they are called the normal equations). </span>The <a href="#/def-normal-equations">normal equations</a> <span class="math inline">\({\mathbf{A}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = {\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> say that <span class="math inline">\({\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\)</span>, as the proof of <a href="#/thm-normal-equations" class="quarto-xref">Theorem&nbsp;3</a> shows. Entry <span class="math inline">\(j\)</span> of <span class="math inline">\({\mathbf{A}}^{\top}\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> is the <a href="./linear-algebra-vectors.html#def-dot-product">dot product</a> of <a href="./linear-algebra-matrices.html#def-matrix-column">column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span></a> with the <a href="./vector-calculus-derivative-rules.html#def-residual">residual</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} - \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, which vector calculus defines later. So the equations hold exactly when the residual is <a href="./linear-algebra-vectors.html#def-orthogonal-vectors">orthogonal</a> to every <a href="./linear-algebra-matrices.html#def-matrix-column">column</a> of <span class="math inline">\(\mathbf{A}\)</span>. “Normal” is the geometric word for perpendicular. It has the same sense in a <a href="./linear-algebra-linear-maps.html#def-normal-vector">normal vector of a hyperplane</a>. <!-- no-figure: this remark explains a name; @fig-hyperplane-line, with the normal vector's definition, draws a normal vector at a right angle to a line --> The equations say that the residual is normal to the <a href="./linear-algebra-matrices.html#def-matrix-column">columns of <span class="math inline">\(\mathbf{A}\)</span></a>. <a href="#/exm-normal-equations" class="quarto-xref">Example&nbsp;5</a> checks this orthogonality for a fitted line. The name has nothing to do with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">normal distribution</a> of <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. <!-- check-avoided-words: allow --></p>
 </div>
 </section>
 <section class="slide level2">
