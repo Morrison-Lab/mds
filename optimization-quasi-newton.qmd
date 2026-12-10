@@ -1,23 +1,17 @@
 ---
 title: "Quasi-Newton Methods"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: optimization-quasi-newton-slides.html
-  pdf:
-    output-file: optimization-quasi-newton-handout.pdf
-  docx:
-    output-file: optimization-quasi-newton.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
-
-```{r}
-#| include: false
-py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
-reticulate::py_require(py_packages)
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/optimization-quasi-newton.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/optimization-quasi-newton.html" + location.search + location.hash);
+</script>
 ```
 
-[]{#sec-quasi-newton}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_quasi_newton.qmd >}}
+This page moved to [Quasi-Newton Methods](https://morrison-lab.github.io/vcods/optimization-quasi-newton.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

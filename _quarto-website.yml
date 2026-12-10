@@ -89,24 +89,6 @@ website:
           - calculus-integration.qmd
           - calculus-ftc.qmd
           - calculus-double-integrals.qmd
-      - text: "Vector Calculus"
-        menu:
-          - text: "Overview"
-            href: vector-calculus.qmd
-          - vector-calculus-gradients.qmd
-          - vector-calculus-derivative-rules.qmd
-          - vector-calculus-hessian.qmd
-      - text: "Optimization"
-        menu:
-          - text: "Overview"
-            href: optimization.qmd
-          - optimization-critical-points.qmd
-          - optimization-optimality.qmd
-          - optimization-convexity.qmd
-          - optimization-constrained.qmd
-          - optimization-newton.qmd
-          - optimization-gradient-descent.qmd
-          - optimization-quasi-newton.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
     right:
@@ -160,22 +142,6 @@ website:
           - calculus-integration.qmd
           - calculus-ftc.qmd
           - calculus-double-integrals.qmd
-      - section: "Vector Calculus"
-        href: vector-calculus.qmd
-        contents:
-          - vector-calculus-gradients.qmd
-          - vector-calculus-derivative-rules.qmd
-          - vector-calculus-hessian.qmd
-      - section: "Optimization"
-        href: optimization.qmd
-        contents:
-          - optimization-critical-points.qmd
-          - optimization-optimality.qmd
-          - optimization-convexity.qmd
-          - optimization-constrained.qmd
-          - optimization-newton.qmd
-          - optimization-gradient-descent.qmd
-          - optimization-quasi-newton.qmd
       - dependency-tree.qmd
 
 # Each type below gets a title bar (type, number, name) apart from the body,

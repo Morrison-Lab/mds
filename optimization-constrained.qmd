@@ -1,23 +1,17 @@
 ---
 title: "Quadratic Minimization under Linear Constraints"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: optimization-constrained-slides.html
-  pdf:
-    output-file: optimization-constrained-handout.pdf
-  docx:
-    output-file: optimization-constrained.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
-
-```{r}
-#| include: false
-py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
-reticulate::py_require(py_packages)
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/optimization-constrained.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/optimization-constrained.html" + location.search + location.hash);
+</script>
 ```
 
-[]{#sec-lagrange}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_constrained.qmd >}}
+This page moved to [Quadratic Minimization under Linear Constraints](https://morrison-lab.github.io/vcods/optimization-constrained.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

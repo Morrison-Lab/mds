@@ -1,15 +1,17 @@
 ---
 title: "Jacobians and Derivative Rules"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: vector-calculus-derivative-rules-slides.html
-  pdf:
-    output-file: vector-calculus-derivative-rules-handout.pdf
-  docx:
-    output-file: vector-calculus-derivative-rules.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html" + location.search + location.hash);
+</script>
+```
 
-{{< include mds/_subfiles/vector-calc/_sec_vector_calc_derivative_rules.qmd >}}
+This page moved to [Jacobians and Derivative Rules](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->
