@@ -15,7 +15,7 @@ The common readings are:
   $f'$ is the derivative of $f$,
   and $f''$ is its [second derivative](calculus-derivatives.qmd#def-second-derivative).
 - **[Transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose).**
-  For a vector or [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mX$, $\mX'$ is the transpose of $\mX$.
+  For a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) or [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mX$, $\mX'$ is the transpose of $\mX$.
 - **Another value.**
   For a quantity $x$, $x'$ is a second value of the same kind,
   as in a threshold $\thresh'$ that is compared with a threshold $\thresh$.
