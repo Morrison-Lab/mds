@@ -26,7 +26,7 @@ $$
 
 (A derivative in one variable with the others held fixed is a
 [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative),
-defined on the [Partial Derivatives and Gradients](vector-calculus-gradients.qmd) page.)
+defined on the [Partial Derivatives and Gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html) page.)
 The arctangent $\arctan$ is the inverse of the tangent function from trigonometry;
 all this example needs is that $\dif{}{x}\arctan(x) = \frac{1}{1 + x^2}$,
 $\arctan(0) = 0$, and $\arctan(1) = \frac{\pi}{4}$.
