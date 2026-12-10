@@ -61,27 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -91,8 +71,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./linear-algebra-cholesky.html" rel="next">
-<link href="./linear-algebra-least-squares.html" rel="prev">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -107,9 +85,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
@@ -229,6 +207,46 @@ cookieconsent.run({
 })();
 </script>
 <style>
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -249,36 +267,6 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -288,46 +276,6 @@ div.callout-exr.callout-style-default .callout-header {
 div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -339,15 +287,45 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 
@@ -691,117 +669,6 @@ window.Quarto = {
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-linear-algebra" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Linear Algebra</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-linear-algebra">    
-        <li>
-    <a class="dropdown-item" href="./linear-algebra.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-vectors.html">
- <span class="dropdown-text">Vectors</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-matrices.html">
- <span class="dropdown-text">Matrices</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-matrix-multiplication.html">
- <span class="dropdown-text">Matrix Multiplication</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-linear-maps.html">
- <span class="dropdown-text">Linear and Affine Maps</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-subspaces.html">
- <span class="dropdown-text">Subspaces and Rank</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-bases.html">
- <span class="dropdown-text">Bases and Dimension</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-column-null-space.html">
- <span class="dropdown-text">Column Space and Null Space</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-rank-nullity.html">
- <span class="dropdown-text">Rank-Nullity and Rank Factorization</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-affine-subspaces.html">
- <span class="dropdown-text">Affine Subspaces and Half-Spaces</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-direct-sums.html">
- <span class="dropdown-text">Sums and Direct Sums</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-orthogonal-complements.html">
- <span class="dropdown-text">Orthogonal Complements and the Fundamental Theorem</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-inner-products.html">
- <span class="dropdown-text">Inner Products and the Cauchy-Schwarz Inequality</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-angles.html">
- <span class="dropdown-text">Angles and Cosine Similarity</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-orthonormal-bases.html">
- <span class="dropdown-text">Orthonormal Bases, Outer Products and Hilbert Spaces</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-special-matrices.html">
- <span class="dropdown-text">Special Matrices, Quadratic Forms and Trace</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-decompositions.html">
- <span class="dropdown-text">Eigenvalues and Matrix Decompositions</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-determinants.html">
- <span class="dropdown-text">Determinants</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-definite-matrices.html">
- <span class="dropdown-text">Definite Matrices</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-mahalanobis.html">
- <span class="dropdown-text">Matrix-Induced Inner Products and Mahalanobis Distance</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-projections.html">
- <span class="dropdown-text">Projections</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-generalized-inverses.html">
- <span class="dropdown-text">Generalized Inverses and Linear Systems</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-least-squares.html">
- <span class="dropdown-text">Solving Linear Systems and Least Squares</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-diagonalization.html">
- <span class="dropdown-text">Similarity and Diagonalization</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-cholesky.html">
- <span class="dropdown-text">Schur Complements and the Cholesky Factorization</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-complex.html">
- <span class="dropdown-text">Complex Vectors and Matrices</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vector-calculus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Vector Calculus</span>
     </a>
@@ -892,7 +759,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-diagonalization.html">Similarity and Diagonalization</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Similarity and Diagonalization</li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1076,174 +943,13 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./linear-algebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Linear Algebra</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Linear Algebra">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-vectors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Vectors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-matrices.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matrices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-matrix-multiplication.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matrix Multiplication</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-linear-maps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Linear and Affine Maps</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-subspaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Subspaces and Rank</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-bases.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bases and Dimension</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-column-null-space.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Column Space and Null Space</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-rank-nullity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Rank-Nullity and Rank Factorization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-affine-subspaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Affine Subspaces and Half-Spaces</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-direct-sums.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sums and Direct Sums</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-orthogonal-complements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Orthogonal Complements and the Fundamental Theorem</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-inner-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Inner Products and the Cauchy-Schwarz Inequality</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-angles.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Angles and Cosine Similarity</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-orthonormal-bases.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Orthonormal Bases, Outer Products and Hilbert Spaces</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-special-matrices.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Special Matrices, Quadratic Forms and Trace</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-decompositions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Eigenvalues and Matrix Decompositions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-determinants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Determinants</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-definite-matrices.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Definite Matrices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-mahalanobis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matrix-Induced Inner Products and Mahalanobis Distance</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-projections.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Projections</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-generalized-inverses.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Generalized Inverses and Linear Systems</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-least-squares.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Solving Linear Systems and Least Squares</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-diagonalization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Similarity and Diagonalization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-cholesky.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Schur Complements and the Cholesky Factorization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-complex.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Complex Vectors and Matrices</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
             <a href="./vector-calculus.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Vector Calculus</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Vector Calculus">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Vector Calculus</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Vector Calculus">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./vector-calculus-gradients.html" class="sidebar-item-text sidebar-link">
@@ -1267,12 +973,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./optimization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Optimization</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Optimization">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Optimization</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Optimization">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./optimization-critical-points.html" class="sidebar-item-text sidebar-link">
@@ -1328,21 +1034,14 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#sec-diagonalization" id="toc-sec-diagonalization" class="nav-link active" data-scroll-target="#sec-diagonalization"><span class="header-section-number">1</span> Similarity and diagonalization</a></li>
-  <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/linear-algebra-diagonalization.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/linear-algebra-diagonalization.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-diagonalization-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-diagonalization-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-diagonalization.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-diagonalization.html">Similarity and Diagonalization</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Similarity and Diagonalization</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
@@ -1355,7 +1054,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-10 00:49:13 (PST)</p>
+      <p class="date">Last modified: 2026-12-10 01:32:19 (PST)</p>
     </div>
   </div>
   
@@ -1367,1209 +1066,13 @@ window.Quarto = {
 </header>
 
 
-<section id="sec-diagonalization" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Similarity and diagonalization</h1>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Source
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This section is adapted from <span class="citation" data-cites="zhou2024eig">Zhou <a href="#ref-zhou2024eig" role="doc-biblioref">[1]</a></span>, used under the MIT License (see the license text in <a href="./linear-algebra-subspaces.html#sec-subspaces">Section&nbsp;3 in Subspaces and Rank</a>). These notes take eigenvalues to be real numbers (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>), so the source’s complex eigenvalues are left out, and eigenvalues are characterized through null spaces rather than through the characteristic polynomial. Only the source’s material on similarity, diagonalization and the basic eigenvalue properties is adapted; its characteristic polynomial and algebraic multiplicity, its trace and determinant identities, and the part of its section on symmetric matrices that builds bases of the column space and null space from eigenvectors are left out. The rest of that section is covered by <a href="./linear-algebra-decompositions.html#thm-spectral">Theorem&nbsp;1 in Eigenvalues and Matrix Decompositions</a> and <a href="./linear-algebra-decompositions.html#thm-symmetric-eigenvectors-orthogonal">Theorem&nbsp;2 in Eigenvalues and Matrix Decompositions</a>. Its result that eigenvalues of orthogonal matrices have modulus <span class="math inline">\(1\)</span> appears here in the real form <span class="math inline">\(\pm 1\)</span>. Three other parts of the source are not part of this section:</p>
-<ul>
-<li>its statement that the eigenvalues of a lower triangular matrix are also its diagonal entries (<a href="#thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a> states the upper triangular case)</li>
-<li>its three further examples of matrices with geometric multiplicity smaller than algebraic multiplicity (<a href="#exm-eigenspace" class="quarto-xref">Example&nbsp;2</a> gives one nilpotent example)</li>
-<li>its code cells The source’s two-vector argument that eigenvectors for distinct eigenvalues are independent is extended here to any number of eigenvectors.</li>
-</ul>
-</div>
-</div>
-</div>
-<!-- check-term-links: ignore-file -->
-<!-- This note names source material by its own words, so its terms are mentions, not first uses. -->
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a> (A square matrix is invertible exactly when it has full column rank)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-invertible-rank" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A square matrix is invertible exactly when it has full column rank)</strong></span> An <span class="math inline">\(n \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is invertible (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>) exactly when <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span> (full column rank, <a href="./linear-algebra-subspaces.html#def-full-column-rank">Definition&nbsp;3 in Subspaces and Rank</a>), that is, exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>Invertible implies rank <span class="math inline">\(n\)</span>.</strong> If <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\)</span>, then</p>
-<p><span id="eqn-a9b5d592" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;= \mathbf{I}_n \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\\
-&amp;= (\mathbf{A}^{-1} \mathbf{A})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= \mathbf{A}^{-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{A}^{-1}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n
-&amp;&amp; \text{(} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n \text{)}
-\\
-&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n,
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matvec-mult}{\text{Definition~8 in Matrix Multiplication}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, the nullity is <span class="math inline">\(0\)</span>, and <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = n\)</span> (<a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>).</p>
-<p><strong>Rank <span class="math inline">\(n\)</span> implies invertible.</strong> Every system <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\)</span> has exactly one solution (<a href="./linear-algebra-generalized-inverses.html#cor-solution-unique">Corollary&nbsp;2 in Generalized Inverses and Linear Systems</a>, both parts, with <span class="math inline">\(m = n\)</span>). Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_j\)</span> solve <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_j = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> (<a href="./linear-algebra-vectors.html#def-indicator-vector">Definition&nbsp;21 in Vectors</a>), and let <span class="math inline">\(\mathbf{B}\)</span> have columns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_n\)</span>. Column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A} \mathbf{B}\)</span> is <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_j = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j\)</span> (1), so <span class="math inline">\(\mathbf{A} \mathbf{B} = \mathbf{I}_n\)</span>. For the other order,</p>
-<p><span id="eqn-8e6c67d0" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A}\,(\mathbf{B} \mathbf{A} - \mathbf{I}_n)
-&amp;= \mathbf{A} \mathbf{B} \mathbf{A} - \mathbf{A} \mathbf{I}_n
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{I}_n \mathbf{A} - \mathbf{A} \mathbf{I}_n
-&amp;&amp; \text{(} \mathbf{A} \mathbf{B} = \mathbf{I}_n \text{)}
-\\
-&amp;= \mathbf{A} - \mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{0}_{n \times n},
-&amp;&amp; \text{(arithmetic)}
-\end{aligned}
-\]</span></span></p>
-<p>so every column of <span class="math inline">\(\mathbf{B} \mathbf{A} - \mathbf{I}_n\)</span> is in <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span> (1), and <span class="math inline">\(\mathbf{B} \mathbf{A} = \mathbf{I}_n\)</span>. So <span class="math inline">\(\mathbf{B}\)</span> satisfies <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>. The two conditions in the statement are equivalent by <a href="./linear-algebra-rank-nullity.html#thm-rank-nullity">Theorem&nbsp;2 in Rank-Nullity and Rank Factorization</a>: the nullity is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(\mathcal{N}(\mathbf{A}) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_n\right\}\mathclose{}\)</span>, because a subspace of dimension <span class="math inline">\(0\)</span> has the empty list as a basis, whose span is <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>, <a href="./linear-algebra-subspaces.html#def-span">Definition&nbsp;6 in Subspaces and Rank</a>), and <span class="math inline">\(\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span> has dimension <span class="math inline">\(0\)</span> (<a href="./linear-algebra-bases.html#exm-dimension">Example&nbsp;6 in Bases and Dimension</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-invertible-rank" class="quarto-xref">Example&nbsp;1</a> (Rank decides invertibility)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-invertible-rank" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Rank decides invertibility)</strong></span> &nbsp;</p>
-<ul>
-<li><span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices, Quadratic Forms and Trace</a> has rank <span class="math inline">\(2\)</span>: <span class="math inline">\(c_1 (2, 0) + c_2 (1, 1) = (2c_1 + c_2, c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if <span class="math inline">\(c_2 = 0\)</span> and then <span class="math inline">\(c_1 = 0\)</span>. So it is invertible, as that example found by exhibiting the inverse.</li>
-<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> has rank less than <span class="math inline">\(2\)</span>: <span class="math inline">\((1, -1)\)</span> is a nonzero vector in its null space. So it is singular, as <a href="./linear-algebra-special-matrices.html#exm-invertible-matrix">Example&nbsp;5 in Special Matrices, Quadratic Forms and Trace</a> found.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-eigenspace" class="quarto-xref">Definition&nbsp;1</a> (Eigenspace)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-eigenspace" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Eigenspace)</strong></span> Let <span class="math inline">\(\lambda\)</span> be an <a href="./linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a> of a <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{A}\)</span>. The <strong>eigenspace</strong> <span class="citation" data-cites="wikipedia_eigenvalues_and_eigenvectors"><a href="#ref-wikipedia_eigenvalues_and_eigenvectors" role="doc-biblioref">[2]</a></span> of <span class="math inline">\(\lambda\)</span> is <span class="math inline">\(\mathcal{E}_\lambda\stackrel{\text{def}}{=}\mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)\)</span>. It is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> (<a href="./linear-algebra-column-null-space.html#thm-null-space-subspace">Theorem&nbsp;2 in Column Space and Null Space</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-geometric-multiplicity" class="quarto-xref">Definition&nbsp;2</a> (Geometric multiplicity)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-geometric-multiplicity" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Geometric multiplicity)</strong></span> The dimension (<a href="./linear-algebra-bases.html#def-dimension">Definition&nbsp;4 in Bases and Dimension</a>) of the eigenspace <span class="math inline">\(\mathcal{E}_\lambda\)</span> (<a href="#def-eigenspace" class="quarto-xref">Definition&nbsp;1</a>) of an eigenvalue <span class="math inline">\(\lambda\)</span> is the <strong>geometric multiplicity</strong> of <span class="math inline">\(\lambda\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-eigenspace" class="quarto-xref">Example&nbsp;2</a> (Eigenspaces of two matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-eigenspace" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Eigenspaces of two matrices)</strong></span> &nbsp;</p>
-<ul>
-<li><p>For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> of <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>, <span class="math inline">\(\mathbf{A} - 3\,\mathbf{I}_2 = \begin{bmatrix} -1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> to <span class="math inline">\((v_2 - v_1)\,(1, -1)\)</span>, so <span class="math inline">\(\mathcal{E}_3 = \operatorname{span}\mathopen{}\left\{(1, 1)\right\}\mathclose{}\)</span>, with geometric multiplicity <span class="math inline">\(1\)</span>.</p></li>
-<li><p>For <span class="math inline">\(\mathbf{J} = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = (v_2, 0)\)</span>.</p>
-<p><span id="eqn-be7f90e8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{J}\,(1, 0) &amp;= (0, 0) \\
-&amp;= 0\,(1, 0),
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(0\)</span> is an eigenvalue. If <span class="math inline">\(\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> with <span class="math inline">\(\lambda\ne 0\)</span>, the second entry gives <span class="math inline">\(\lambda v_2 = 0\)</span>, so <span class="math inline">\(v_2 = 0\)</span>, and then the first gives <span class="math inline">\(\lambda v_1 = 0\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. So <span class="math inline">\(0\)</span> is the only eigenvalue, and</p>
-<p><span id="eqn-bacb0c4f" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathcal{E}_0 &amp;= \mathcal{N}(\mathbf{J}) \\
-&amp;= \mathopen{}\left\{(t, 0) : t \in \mathbb{R}\right\}\mathclose{},
-\end{aligned}
-\]</span></span></p>
-<p>with geometric multiplicity <span class="math inline">\(1\)</span>.</p></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-not-eigenspace" class="quarto-xref">Example&nbsp;3</a> (A number that is not an eigenvalue has no eigenspace)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-not-eigenspace" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A number that is not an eigenvalue has no eigenspace)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(\lambda= 2\)</span>, <span class="math inline">\(\mathbf{A} - 2\,\mathbf{I}_2 = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> sends <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> to <span class="math inline">\((v_2, v_1)\)</span>, which is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(\mathcal{N}(\mathbf{A} - 2\,\mathbf{I}_2) = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right\}\mathclose{}\)</span>. And <span class="math inline">\(2\)</span> is not an eigenvalue (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>): <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = 2\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\((2v_1 + v_2, v_1 + 2v_2) = (2v_1, 2v_2)\)</span>, so <span class="math inline">\(v_2 = 0\)</span> and <span class="math inline">\(v_1 = 0\)</span>. So <a href="#def-eigenspace" class="quarto-xref">Definition&nbsp;1</a> does not apply to <span class="math inline">\(2\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-eigenvalue-singular" class="quarto-xref">Theorem&nbsp;2</a> (Eigenvalues are where <span class="math inline">\(\mathbf{A} - \lambda\mathbf{I}\)</span> is singular)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-eigenvalue-singular" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Eigenvalues are where <span class="math inline">\(\mathbf{A} - \lambda\mathbf{I}\)</span> is singular)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p \times p\)</span> matrix and <span class="math inline">\(\lambda\)</span> a real number. Then <span class="math inline">\(\lambda\)</span> is an eigenvalue of <span class="math inline">\(\mathbf{A}\)</span> (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>) exactly when <span class="math inline">\(\mathbf{A} - \lambda\,\mathbf{I}_p\)</span> is singular (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>). In particular, <span class="math inline">\(\mathbf{A}\)</span> is singular exactly when <span class="math inline">\(0\)</span> is one of its eigenvalues; and each eigenspace <span class="math inline">\(\mathcal{E}_\lambda\)</span> (<a href="#def-eigenspace" class="quarto-xref">Definition&nbsp;1</a>) is a subspace of <span class="math inline">\(\mathbb{R}^p\)</span> consisting of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and the eigenvectors for <span class="math inline">\(\lambda\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^p\)</span>,</p>
-<p><span id="eqn-ef62d2a6" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(\mathbf{A} - \lambda\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - (\lambda\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, the difference law)}
-\\
-&amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \lambda\,(\mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{, the scalar factor)}
-\\
-&amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> exactly when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathcal{N}(\mathbf{A} - \lambda\,\mathbf{I}_p)\)</span>; the nonzero such <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> are the eigenvectors for <span class="math inline">\(\lambda\)</span>. So <span class="math inline">\(\lambda\)</span> is an eigenvalue exactly when that null space contains a nonzero vector, which by <a href="#thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a> is exactly when <span class="math inline">\(\mathbf{A} - \lambda\,\mathbf{I}_p\)</span> is singular. With <span class="math inline">\(\lambda= 0\)</span>, <span class="math inline">\(\mathbf{A} - 0\,\mathbf{I}_p = \mathbf{A}\)</span>. An eigenspace is a null space, so it is a subspace (<a href="./linear-algebra-column-null-space.html#thm-null-space-subspace">Theorem&nbsp;2 in Column Space and Null Space</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-eigenvalue-singular" class="quarto-xref">Example&nbsp;4</a> (Eigenvalues and singular matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-eigenvalue-singular" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Eigenvalues and singular matrices)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{A} - 3\,\mathbf{I}_2 = \begin{bmatrix} -1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span> is singular (its columns are negatives of each other, so its rank is <span class="math inline">\(1\)</span>), matching the eigenvalue <span class="math inline">\(3\)</span> of <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>. <span class="math inline">\(\mathbf{A}\)</span> itself has rank <span class="math inline">\(2\)</span>, since <span class="math inline">\(c_1 (2, 1) + c_2 (1, 2) = (2c_1 + c_2, c_1 + 2c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if</p>
-<p><span id="eqn-f84258c1" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-c_1 &amp;= c_2 \\
-&amp;= 0
-\end{aligned}
-\]</span></span></p>
-<p>(subtract twice the second entry from the first: <span class="math inline">\(-3c_2 = 0\)</span>, and then the second entry gives <span class="math inline">\(c_1 = 0\)</span>); so it is invertible (<a href="#thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a>), and <span class="math inline">\(0\)</span> is not an eigenvalue. The singular matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> has eigenvalue <span class="math inline">\(0\)</span>, with eigenvector <span class="math inline">\((1, -1)\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-eigen-shift-power" class="quarto-xref">Theorem&nbsp;3</a> (Eigenvalues of shifts and powers)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-eigen-shift-power" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Eigenvalues of shifts and powers)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> be an eigenvector of a <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> for the eigenvalue <span class="math inline">\(\lambda\)</span> (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>). Then</p>
-<ol type="1">
-<li><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A} + s\,\mathbf{I}_p\)</span> for <span class="math inline">\(\lambda+ s\)</span>, for every number <span class="math inline">\(s\)</span>;</li>
-<li><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}^k\)</span> (<a href="./linear-algebra-special-matrices.html#def-matrix-power">Definition&nbsp;2 in Special Matrices, Quadratic Forms and Trace</a>) for <span class="math inline">\(\lambda^k\)</span>, for every positive integer <span class="math inline">\(k\)</span>.</li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>Part 1.</strong></p>
-<p><span id="eqn-8db76029" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(\mathbf{A} + s\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + (s\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-distrib}{\text{Theorem~2 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + s\,(\mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
-\\
-&amp;= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + s\,(\mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(eigenvector)}
-\\
-&amp;= \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\\
-&amp;= (\lambda+ s)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}.
-&amp;&amp; \text{(add entrywise)}
-\end{aligned}
-\]</span></span></p>
-<p><strong>Part 2, by <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(k\)</span>.</strong> For <span class="math inline">\(k = 1\)</span> it is the assumption. If <span class="math inline">\(\mathbf{A}^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>, then</p>
-<p><span id="eqn-d754f778" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A}^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;= \mathbf{A}\,(\mathbf{A}^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{A}\,(\lambda^{k-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(induction hypothesis)}
-\\
-&amp;= \lambda^{k-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
-\\
-&amp;= \lambda^{k-1}\,(\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(eigenvector)}
-\\
-&amp;= \lambda^k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}.
-&amp;&amp; \text{(multiply the numbers)}
-\end{aligned}
-\]</span></span></p>
-<p>In both parts <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-eigen-shift-power" class="quarto-xref">Example&nbsp;5</a> (Shifting and squaring)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-eigen-shift-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Shifting and squaring)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with eigenvector <span class="math inline">\((1, 1)\)</span> for <span class="math inline">\(3\)</span> (<a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>):</p>
-<ul>
-<li><p><span class="math inline">\(\mathbf{A} - 2\,\mathbf{I}_2 = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((1, 1) = (3 - 2)\,(1, 1)\)</span>;</p></li>
-<li><p><span id="eqn-437424f4" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A}^2 &amp;= \begin{bmatrix} 2 \cdot 2 + 1 \cdot 1 &amp; 2 \cdot 1 + 1 \cdot 2 \\ 1 \cdot 2 + 2 \cdot 1 &amp; 1 \cdot 1 + 2 \cdot 2 \end{bmatrix} \\
-&amp;= \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}
-\end{aligned}
-\]</span></span></p>
-<ol class="example" type="1">
-<li>sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((9, 9) = 3^2\,(1, 1)\)</span>.</li>
-</ol></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a> (The eigenvalues of an upper triangular matrix are its diagonal entries)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-eigen-triangular" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (The eigenvalues of an upper triangular matrix are its diagonal entries)</strong></span> The eigenvalues (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>) of an upper triangular <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{U}\)</span> (<a href="./linear-algebra-least-squares.html#def-triangular-matrix">Definition&nbsp;1 in Solving Linear Systems and Least Squares</a>) are exactly its diagonal entries <span class="math inline">\(u_{11}, \ldots, u_{pp}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\mathbf{U} - \lambda\,\mathbf{I}_p\)</span> is upper triangular, with diagonal entries <span class="math inline">\(u_{ii} - \lambda\)</span> (<a href="./linear-algebra-matrix-multiplication.html#def-identity-matrix">Definition&nbsp;7 in Matrix Multiplication</a>, <a href="./linear-algebra-matrices.html#def-matrix-addition">Definition&nbsp;8 in Matrices</a>).</p>
-<p><strong>If <span class="math inline">\(\lambda\)</span> is not a diagonal entry,</strong> every <span class="math inline">\(u_{ii} - \lambda\ne 0\)</span>, so <span class="math inline">\((\mathbf{U} - \lambda\,\mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> has exactly one solution, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> (<a href="./linear-algebra-least-squares.html#thm-back-substitution">Theorem&nbsp;1 in Solving Linear Systems and Least Squares</a>), and <span class="math inline">\(\lambda\)</span> is not an eigenvalue (<a href="#thm-eigenvalue-singular" class="quarto-xref">Theorem&nbsp;2</a>).</p>
-<p><strong>If <span class="math inline">\(\lambda\)</span> is a diagonal entry,</strong> let <span class="math inline">\(k\)</span> be the smallest index with <span class="math inline">\(u_{kk} = \lambda\)</span>, and write <span class="math inline">\(\mathbf{M} = \mathbf{U} - \lambda\,\mathbf{I}_p\)</span>, so <span class="math inline">\(m_{kk} = 0\)</span> and <span class="math inline">\(m_{ii} \ne 0\)</span> for <span class="math inline">\(i &lt; k\)</span>. Look for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> with <span class="math inline">\(v_k = 1\)</span> and <span class="math inline">\(v_j = 0\)</span> for <span class="math inline">\(j &gt; k\)</span>. Entry <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is</p>
-<p><span id="eqn-09d1a300" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\sum_{j=1}^pm_{ij}\,v_j
-&amp;= \sum_{j=i}^{p} m_{ij}\,v_j
-&amp;&amp; \text{(} m_{ij} = 0 \text{ for } j &lt; i \text{)}
-\\
-&amp;= \sum_{j=i}^{k} m_{ij}\,v_j,
-&amp;&amp; \text{(} v_j = 0 \text{ for } j &gt; k \text{)}
-\end{aligned}
-\]</span></span></p>
-<p>where the last sum is empty, and so <span class="math inline">\(0\)</span>, when <span class="math inline">\(i &gt; k\)</span>. So:</p>
-<ul>
-<li>for <span class="math inline">\(i &gt; k\)</span> entry <span class="math inline">\(i\)</span> is <span class="math inline">\(0\)</span>;</li>
-<li>for <span class="math inline">\(i = k\)</span> it is <span class="math inline">\(m_{kk}\,v_k = 0\)</span>;</li>
-<li>for <span class="math inline">\(i &lt; k\)</span> it is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(v_i = -\frac{1}{m_{ii}} \sum_{j=i+1}^{k} m_{ij}\,v_j\)</span>, and these equations fix <span class="math inline">\(v_{k-1}, \ldots, v_1\)</span> in turn, as in <a href="./linear-algebra-least-squares.html#thm-back-substitution">Theorem&nbsp;1 in Solving Linear Systems and Least Squares</a>.</li>
-</ul>
-<p>So <span class="math inline">\(\mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> with <span class="math inline">\(v_k = 1\)</span>, hence <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, and <span class="math inline">\(\lambda\)</span> is an eigenvalue.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-eigen-triangular" class="quarto-xref">Example&nbsp;6</a> (Eigenvalues read off the diagonal)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-eigen-triangular" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Eigenvalues read off the diagonal)</strong></span> <span class="math inline">\(\mathbf{U} = \begin{bmatrix} 2 &amp; 1 &amp; -1 \\ 0 &amp; \frac{1}{2} &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; -1 \end{bmatrix}\)</span> of <a href="./linear-algebra-least-squares.html#exm-triangular-matrix">Example&nbsp;1 in Solving Linear Systems and Least Squares</a> has eigenvalues <span class="math inline">\(2\)</span>, <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(-1\)</span>. For <span class="math inline">\(\lambda= \tfrac{1}{2}\)</span> (so <span class="math inline">\(k = 2\)</span>), take <span class="math inline">\(v_2 = 1\)</span>, <span class="math inline">\(v_3 = 0\)</span>; row 1 of <span class="math inline">\((\mathbf{U} - \tfrac{1}{2}\,\mathbf{I}_3)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is <span class="math inline">\(\tfrac{3}{2}\,v_1 + 1 = 0\)</span>, so <span class="math inline">\(v_1 = -\tfrac{2}{3}\)</span>. Check:</p>
-<p><span id="eqn-e0a00afd" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{U}\,(-\tfrac{2}{3}, 1, 0) &amp;= (-\tfrac{4}{3} + 1, \tfrac{1}{2}, 0) \\
-&amp;= \tfrac{1}{2}\,(-\tfrac{2}{3}, 1, 0).
-\end{aligned}
-\]</span></span></p>
-<p>The matrix <span class="math inline">\(\mathbf{J}\)</span> of <a href="#exm-eigenspace" class="quarto-xref">Example&nbsp;2</a> is upper triangular with both diagonal entries <span class="math inline">\(0\)</span>, and <span class="math inline">\(0\)</span> is its only eigenvalue.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-eigen-idempotent-orthogonal" class="quarto-xref">Theorem&nbsp;5</a> (Eigenvalues of idempotent and orthogonal matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-eigen-idempotent-orthogonal" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Eigenvalues of idempotent and orthogonal matrices)</strong></span> &nbsp;</p>
-<ol type="1">
-<li>Every eigenvalue of an idempotent matrix (<a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">Definition&nbsp;7 in Special Matrices, Quadratic Forms and Trace</a>) is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>.</li>
-<li>Every eigenvalue of an orthogonal matrix (<a href="./linear-algebra-special-matrices.html#def-orthogonal-matrix">Definition&nbsp;10 in Special Matrices, Quadratic Forms and Trace</a>) is <span class="math inline">\(1\)</span> or <span class="math inline">\(-1\)</span>.</li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> with <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>.</p>
-<p><strong>Part 1.</strong> If <span class="math inline">\(\mathbf{A}^2 = \mathbf{A}\)</span>, then</p>
-<p><span id="eqn-a8b6ac06" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;= \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(eigenvector)}
-\\
-&amp;= \mathbf{A}^2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(idempotent)}
-\\
-&amp;= \lambda^2 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}},
-&amp;&amp; \text{(}\href{#thm-eigen-shift-power}{\text{Theorem~3}}\text{, part 2)}
-\end{aligned}
-\]</span></span></p>
-<p>and subtracting <span class="math inline">\(\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> from both sides gives <span class="math inline">\((\lambda^2 - \lambda)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Some entry of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is nonzero, so</p>
-<p><span id="eqn-55aa9572" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\lambda^2 - \lambda&amp;= \lambda\,(\lambda- 1) \\
-&amp;= 0,
-\end{aligned}
-\]</span></span></p>
-<p>and a product of two numbers is <span class="math inline">\(0\)</span> only when one of them is: <span class="math inline">\(\lambda= 0\)</span> or <span class="math inline">\(\lambda= 1\)</span>.</p>
-<p><strong>Part 2.</strong> If <span class="math inline">\(\mathbf{A}\)</span> is orthogonal, then</p>
-<p><span id="eqn-a29917b2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-&amp;= \mathopen{}\left\lVert\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#thm-orthogonal-norm}{\text{Theorem~7 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= \mathopen{}\left\lVert\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}
-&amp;&amp; \text{(eigenvector)}
-\\
-&amp;= \mathopen{}\left|\lambda\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{},
-&amp;&amp; \text{(}\href{linear-algebra-inner-products.html#thm-norm-properties}{\text{Theorem~1 in Inner Products and the Cauchy-Schwarz Inequality}}\text{, part 2)}
-\end{aligned}
-\]</span></span></p>
-<p>and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{} &gt; 0\)</span> (<a href="./linear-algebra-inner-products.html#thm-norm-properties">Theorem&nbsp;1 in Inner Products and the Cauchy-Schwarz Inequality</a>, part 1), so dividing by <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\)</span> gives <span class="math inline">\(\mathopen{}\left|\lambda\right|\mathclose{} = 1\)</span>; since <span class="math inline">\(\lambda\)</span> is real (<a href="./linear-algebra-decompositions.html#def-eigenvalue">Definition&nbsp;1 in Eigenvalues and Matrix Decompositions</a>), <span class="math inline">\(\lambda= 1\)</span> or <span class="math inline">\(\lambda= -1\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-eigen-idempotent-orthogonal" class="quarto-xref">Example&nbsp;7</a> (Projections and reflections)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-eigen-idempotent-orthogonal" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Projections and reflections)</strong></span> &nbsp;</p>
-<!-- no-figure: eigenvectors of 2 x 2 matrices, checked by multiplication -->
-<ul>
-<li><p>The <a href="./linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrix</a> <span class="math inline">\(\begin{bmatrix} 0.5 &amp; 0.5 \\ 0.5 &amp; 0.5 \end{bmatrix}\)</span> of <a href="./linear-algebra-projections.html#exm-column-space-projector-projection">the column-of-ones projection example</a> sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> to <span class="math inline">\((0, 0)\)</span>: eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(0\)</span>.</p></li>
-<li><p>The matrix <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, which swaps the two entries, is <a href="./linear-algebra-special-matrices.html#def-orthogonal-matrix">orthogonal</a>: its <a href="./linear-algebra-matrices.html#def-matrix-column">columns</a> <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 0)\)</span> are orthonormal, <a href="./linear-algebra-special-matrices.html#rem-orthogonal-matrix-columns">as an orthogonal matrix’s columns are</a>. It sends <span class="math inline">\((1, 1)\)</span> to <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> to <span class="math inline">\((-1, 1)\)</span>: eigenvalues <span class="math inline">\(1\)</span> and <span class="math inline">\(-1\)</span>.</p></li>
-<li><p>The rotation <span class="math inline">\(\mathbf{Q}\)</span> of <a href="./linear-algebra-special-matrices.html#exm-orthogonal-matrix">the orthogonal-matrix example</a> has no <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> eigenvalue. By part 2 the only candidates are <span class="math inline">\(\pm 1\)</span>. <span class="math inline">\(\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\(-0.4\,v_1 - 0.8\,v_2 = 0\)</span> and <span class="math inline">\(0.8\,v_1 - 0.4\,v_2 = 0\)</span>, so <span class="math inline">\(v_1 = -2 v_2\)</span> and</p>
-<p><span id="eqn-4a232aae" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-v_2 &amp;= 2 v_1 \\
-&amp;= -4 v_2,
-\end{aligned}
-\]</span></span></p>
-<p>forcing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>; <span class="math inline">\(\mathbf{Q} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> reads <span class="math inline">\(1.6\,v_1 - 0.8\,v_2 = 0\)</span> and <span class="math inline">\(0.8\,v_1 + 1.6\,v_2 = 0\)</span>, so <span class="math inline">\(v_2 = 2 v_1\)</span> and <span class="math inline">\(0.8\,v_1 + 3.2\,v_1 = 0\)</span>, forcing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> again.</p></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-similar" class="quarto-xref">Definition&nbsp;3</a> (Similar matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-similar" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Similar matrices)</strong></span> Two <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrices</a> <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are <strong>similar</strong> <span class="citation" data-cites="wikipedia_matrix_similarity"><a href="#ref-wikipedia_matrix_similarity" role="doc-biblioref">[3]</a></span> if <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> for some invertible <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{P}\)</span> (<a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a> (Similarity read both ways)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="rem-similar-both-ways" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Similarity read both ways). </span></p>
-<!-- check-results-in-remarks: allow -->
-<p>If <span class="math inline">\(\mathbf{P}\)</span> is invertible, then <span class="math inline">\(\mathbf{P}^{-1}\)</span> is invertible with inverse <span class="math inline">\(\mathbf{P}\)</span>:</p>
-<p><span id="eqn-0a80b941" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P}^{-1} \mathbf{P} &amp;= \mathbf{P} \mathbf{P}^{-1} \\
-&amp;= \mathbf{I}_p
-\end{aligned}
-\]</span></span></p>
-<ol start="2" class="example" type="1">
-<li>is the condition of <a href="./linear-algebra-special-matrices.html#def-invertible-matrix">Definition&nbsp;6 in Special Matrices, Quadratic Forms and Trace</a> for <span class="math inline">\(\mathbf{P}^{-1}\)</span> with <span class="math inline">\(\mathbf{P}\)</span> as the other factor, and that factor is unique (<a href="./linear-algebra-special-matrices.html#rem-invertible-inverse">Remark&nbsp;3 in Special Matrices, Quadratic Forms and Trace</a>). If <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span>, then</li>
-</ol>
-<p><span id="eqn-ecd07f3d" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P} \mathbf{B} \mathbf{P}^{-1}
-&amp;= \mathbf{P}\,(\mathbf{P}^{-1} \mathbf{A} \mathbf{P})\,\mathbf{P}^{-1}
-&amp;&amp; \text{(substitute } \mathbf{B} \text{)}
-\\
-&amp;= (\mathbf{P} \mathbf{P}^{-1})\,\mathbf{A}\,(\mathbf{P} \mathbf{P}^{-1})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{I}_p\,\mathbf{A}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= \mathbf{A},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>and the same steps with <span class="math inline">\(\mathbf{P}\)</span> and <span class="math inline">\(\mathbf{P}^{-1}\)</span> exchanged turn <span class="math inline">\(\mathbf{A} = \mathbf{P} \mathbf{B} \mathbf{P}^{-1}\)</span> back into <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span>. So <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> exactly when <span class="math inline">\(\mathbf{A} = \mathbf{P} \mathbf{B} \mathbf{P}^{-1}\)</span>, and similarity goes both ways: <span class="math inline">\(\mathbf{A}\)</span> is similar to <span class="math inline">\(\mathbf{B}\)</span> through <span class="math inline">\(\mathbf{P}^{-1}\)</span>, whose inverse is <span class="math inline">\(\mathbf{P}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-similar" class="quarto-xref">Example&nbsp;8</a> (A matrix similar to a diagonal one)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-similar" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A matrix similar to a diagonal one)</strong></span> Let <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{P} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span>. Then</p>
-<p><span id="eqn-b3a94af7" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P}^2
-&amp;= \begin{bmatrix} 1 \cdot 1 + 1 \cdot 1 &amp; 1 \cdot 1 + 1 \cdot(-1) \\ 1 \cdot 1 + (-1) \cdot 1 &amp; 1 \cdot 1 + (-1)(-1) \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}
-&amp;&amp; \text{(arithmetic)}
-\\
-&amp;= 2\,\mathbf{I}_2,
-&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{, }\href{linear-algebra-matrix-multiplication.html#def-identity-matrix}{\text{Definition~7 in Matrix Multiplication}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>so</p>
-<p><span id="eqn-561a471c" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P}\,(\tfrac{1}{2}\,\mathbf{P}) &amp;= \tfrac{1}{2}\,\mathbf{P}^2 \\
-&amp;= \mathbf{I}_2
-\end{aligned}
-\]</span></span></p>
-<p>and likewise <span class="math inline">\((\tfrac{1}{2}\,\mathbf{P})\,\mathbf{P} = \mathbf{I}_2\)</span> (<a href="./linear-algebra-generalized-inverses.html#thm-scalar-matmul">Theorem&nbsp;1 in Generalized Inverses and Linear Systems</a>): <span class="math inline">\(\mathbf{P}^{-1} = \tfrac{1}{2}\,\mathbf{P}\)</span> (2). Then</p>
-<p><span id="eqn-788f11bf" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P}^{-1} \mathbf{A} \mathbf{P}
-&amp;= (\tfrac{1}{2}\,\mathbf{P})\,\mathbf{A} \mathbf{P}
-&amp;&amp; \text{(substitute } \mathbf{P}^{-1} \text{)}
-\\
-&amp;= \tfrac{1}{2}\,(\mathbf{P} \mathbf{A} \mathbf{P})
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
-\\
-&amp;= \tfrac{1}{2}\,\mathbf{P}\,(\mathbf{A} \mathbf{P})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \tfrac{1}{2} \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} \begin{bmatrix} 3 &amp; 1 \\ 3 &amp; -1 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{A} \mathbf{P} \text{)}
-\\
-&amp;= \tfrac{1}{2} \begin{bmatrix} 6 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 1 \end{bmatrix},
-&amp;&amp; \text{(}\href{linear-algebra-matrices.html#def-scalar-mult}{\text{Definition~9 in Matrices}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>so <span class="math inline">\(\mathbf{A}\)</span> is similar to <span class="math inline">\(\operatorname{diag}(3, 1)\)</span>. At the other extreme, the identity matrix is similar only to itself:</p>
-<p><span id="eqn-db1c49b7" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P}^{-1} \mathbf{I}_p \mathbf{P} &amp;= \mathbf{P}^{-1} \mathbf{P} \\
-&amp;= \mathbf{I}_p
-\end{aligned}
-\]</span></span></p>
-<p>for every invertible <span class="math inline">\(\mathbf{P}\)</span> (<a href="./linear-algebra-matrix-multiplication.html#thm-identity">Theorem&nbsp;4 in Matrix Multiplication</a>, 2).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-similar-eigenvalues" class="quarto-xref">Theorem&nbsp;6</a> (Similar matrices have the same eigenvalues)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-similar-eigenvalues" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Similar matrices have the same eigenvalues)</strong></span> If <span class="math inline">\(\mathbf{B} = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span> (<a href="#def-similar" class="quarto-xref">Definition&nbsp;3</a>), then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}\)</span> for <span class="math inline">\(\lambda\)</span> exactly when <span class="math inline">\(\mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{B}\)</span> for <span class="math inline">\(\lambda\)</span>. So <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> have the same eigenvalues.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>From <span class="math inline">\(\mathbf{A}\)</span> to <span class="math inline">\(\mathbf{B}\)</span>.</strong> Let <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span>. Then</p>
-<p><span id="eqn-8db6f5fa" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
-&amp;= (\mathbf{P}^{-1} \mathbf{A} \mathbf{P})\,(\mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(substitute } \mathbf{B} \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
-\\
-&amp;= \mathbf{P}^{-1} \mathbf{A}\,(\mathbf{P} \mathbf{P}^{-1})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{P}^{-1} \mathbf{A}\,\mathbf{I}_p\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= \mathbf{P}^{-1} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{P}^{-1}\,(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{P}^{-1}\,(\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})
-&amp;&amp; \text{(eigenvector)}
-\\
-&amp;= \lambda\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}.
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>And <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>: if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, then</p>
-<p><span id="eqn-a38bd330" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} &amp;= \mathbf{I}_p \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \\
-&amp;= \mathbf{P}\,(\mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) \\
-&amp;= \mathbf{P}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\\
-&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
-\end{aligned}
-\]</span></span></p>
-<p>(<a href="./linear-algebra-matrix-multiplication.html#thm-identity">Theorem&nbsp;4 in Matrix Multiplication</a>, 2, <a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>, <a href="./linear-algebra-matrix-multiplication.html#def-matvec-mult">Definition&nbsp;8 in Matrix Multiplication</a>), which is false.</p>
-<p><strong>From <span class="math inline">\(\mathbf{B}\)</span> to <span class="math inline">\(\mathbf{A}\)</span>.</strong> By <a href="#rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a>,</p>
-<p><span id="eqn-2bb32b08" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A} &amp;= \mathbf{P} \mathbf{B} \mathbf{P}^{-1} \\
-&amp;= (\mathbf{P}^{-1})^{-1} \mathbf{B}\,\mathbf{P}^{-1},
-\end{aligned}
-\]</span></span></p>
-<p>so the first part, with <span class="math inline">\(\mathbf{P}^{-1}\)</span> in place of <span class="math inline">\(\mathbf{P}\)</span> and the roles of <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> exchanged, shows that if <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} = \mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{B}\)</span> for <span class="math inline">\(\lambda\)</span>, then <span class="math inline">\(\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\)</span> is an eigenvector of <span class="math inline">\(\mathbf{A}\)</span> for <span class="math inline">\(\lambda\)</span>; and</p>
-<p><span id="eqn-161fe4e4" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} &amp;= \mathbf{P} \mathbf{P}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \\
-&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-\end{aligned}
-\]</span></span></p>
-<p>(<a href="./linear-algebra-matrix-multiplication.html#thm-matmul-assoc">Theorem&nbsp;1 in Matrix Multiplication</a>, 2, <a href="./linear-algebra-matrix-multiplication.html#thm-identity">Theorem&nbsp;4 in Matrix Multiplication</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-similar-eigenvalues" class="quarto-xref">Example&nbsp;9</a> (Eigenvectors carried across a similarity)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-similar-eigenvalues" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Eigenvectors carried across a similarity)</strong></span> In <a href="#exm-similar" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\(\mathbf{B} = \operatorname{diag}(3, 1)\)</span> has eigenvectors <span class="math inline">\((1, 0)\)</span> for <span class="math inline">\(3\)</span> and <span class="math inline">\((0, 1)\)</span> for <span class="math inline">\(1\)</span>: <span class="math inline">\(\operatorname{diag}(3, 1)\,(1, 0) = (3, 0)\)</span> and <span class="math inline">\(\operatorname{diag}(3, 1)\,(0, 1) = (0, 1)\)</span>. <span class="math inline">\(\mathbf{P}\,(1, 0) = (1, 1)\)</span> and <span class="math inline">\(\mathbf{P}\,(0, 1) = (1, -1)\)</span> are the eigenvectors of <span class="math inline">\(\mathbf{A}\)</span> for <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span> found in <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-eigenvectors-independent" class="quarto-xref">Theorem&nbsp;7</a> (Eigenvectors for distinct eigenvalues are linearly independent)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-eigenvectors-independent" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Eigenvectors for distinct eigenvalues are linearly independent)</strong></span> If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\)</span> are eigenvectors of a <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> for eigenvalues <span class="math inline">\(\lambda_1, \ldots, \lambda_k\)</span> that are all different, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k\)</span> are linearly independent (<a href="./linear-algebra-subspaces.html#def-linearly-independent">Definition&nbsp;1 in Subspaces and Rank</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(k\)</span>. For <span class="math inline">\(k = 1\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is linearly independent on its own. Suppose the result holds for <span class="math inline">\(k - 1\)</span> eigenvectors, and <span class="math inline">\(\sum_{i=1}^{k} c_i \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then</p>
-<p><span id="eqn-f840aa98" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
-&amp;= (\mathbf{A} - \lambda_k \mathbf{I}_p) \sum_{i=1}^{k} c_i \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i
-&amp;&amp; \text{(multiply the supposed equation by } \mathbf{A} - \lambda_k \mathbf{I}_p \text{)}
-\\
-&amp;= \sum_{i=1}^{k} c_i\,(\mathbf{A} - \lambda_k \mathbf{I}_p)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i
-&amp;&amp; \text{(}\href{linear-algebra-subspaces.html#thm-matvec-linear}{\text{Theorem~4 in Subspaces and Rank}}\text{)}
-\\
-&amp;= \sum_{i=1}^{k} c_i\,(\lambda_i - \lambda_k)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i
-&amp;&amp; \text{(}\href{#thm-eigen-shift-power}{\text{Theorem~3}}\text{, part 1, with } s = -\lambda_k \text{)}
-\\
-&amp;= \sum_{i=1}^{k-1} c_i\,(\lambda_i - \lambda_k)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_i.
-&amp;&amp; \text{(the } i = k \text{ term is } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>By the induction hypothesis <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{k-1}\)</span> are linearly independent, so every <span class="math inline">\(c_i\,(\lambda_i - \lambda_k) = 0\)</span> for <span class="math inline">\(i &lt; k\)</span>, and since <span class="math inline">\(\lambda_i \ne \lambda_k\)</span>, every <span class="math inline">\(c_i = 0\)</span> for <span class="math inline">\(i &lt; k\)</span>. The supposed equation then reads <span class="math inline">\(c_k \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_k \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, so <span class="math inline">\(c_k = 0\)</span> too.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-eigenvectors-independent" class="quarto-xref">Example&nbsp;10</a> (Independent eigenvectors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-eigenvectors-independent" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Independent eigenvectors)</strong></span> The eigenvectors <span class="math inline">\((1, 1)\)</span> for <span class="math inline">\(3\)</span> and <span class="math inline">\((1, -1)\)</span> for <span class="math inline">\(1\)</span> of <a href="./linear-algebra-decompositions.html#exm-eigenvalue">Example&nbsp;1 in Eigenvalues and Matrix Decompositions</a> are linearly independent, as <a href="#thm-eigenvectors-independent" class="quarto-xref">Theorem&nbsp;7</a> says they must be: <span class="math inline">\(c_1 (1, 1) + c_2 (1, -1) = (c_1 + c_2, c_1 - c_2)\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> only if</p>
-<p><span id="eqn-1f48fac8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-c_1 &amp;= c_2 \\
-&amp;= 0.
-\end{aligned}
-\]</span></span></p>
-<p>Two eigenvectors for the same eigenvalue need not be independent: <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((2, 2)\)</span> are both eigenvectors for <span class="math inline">\(3\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-diagonalizable" class="quarto-xref">Definition&nbsp;4</a> (Diagonalizable matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-diagonalizable" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Diagonalizable matrix)</strong></span> &nbsp;</p>
-<!-- def-equiv-ok: an existing defining display, untouched here; this PR only links square matrix in the opening line -->
-<p>A <span class="math inline">\(p \times p\)</span> <a href="./linear-algebra-matrix-multiplication.html#def-square-matrix">square matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is <strong>diagonalizable</strong> <span class="citation" data-cites="wikipedia_diagonalizable_matrix"><a href="#ref-wikipedia_diagonalizable_matrix" role="doc-biblioref">[4]</a></span> if <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span> for some invertible <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{X}\)</span> and diagonal <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{\Lambda}\)</span> (<a href="./linear-algebra-special-matrices.html#def-diagonal-matrix">Definition&nbsp;4 in Special Matrices, Quadratic Forms and Trace</a>); by <a href="#rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a>, that is the same as <span class="math inline">\(\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{A} \mathbf{X}\)</span>, so a diagonalizable matrix is one similar to a diagonal matrix (<a href="#def-similar" class="quarto-xref">Definition&nbsp;3</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-diagonalizable" class="quarto-xref">Example&nbsp;11</a> (Diagonalizable and not)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-diagonalizable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Diagonalizable and not)</strong></span> &nbsp;</p>
-<ul>
-<li><p><span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> is diagonalizable: with <span class="math inline">\(\mathbf{P}\)</span> as in <a href="#exm-similar" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\(\operatorname{diag}(3, 1) = \mathbf{P}^{-1} \mathbf{A} \mathbf{P}\)</span>.</p></li>
-<li><p><span class="math inline">\(\mathbf{J} = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span> is not. Suppose <span class="math inline">\(\mathbf{J} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span>, so <span class="math inline">\(\mathbf{\Lambda} = \mathbf{X}^{-1} \mathbf{J} \mathbf{X}\)</span> (<a href="#rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a>). The eigenvalues of <span class="math inline">\(\mathbf{\Lambda}\)</span> are its diagonal entries (<a href="#thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a>, since a diagonal matrix is upper triangular) and are the eigenvalues of <span class="math inline">\(\mathbf{J}\)</span> (<a href="#thm-similar-eigenvalues" class="quarto-xref">Theorem&nbsp;6</a>), of which <span class="math inline">\(0\)</span> is the only one (<a href="#exm-eigenspace" class="quarto-xref">Example&nbsp;2</a>). So <span class="math inline">\(\mathbf{\Lambda} = \mathbf{0}_{2 \times 2}\)</span>, and then</p>
-<p><span id="eqn-02bcb8a6" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{J} &amp;= \mathbf{X}\,\mathbf{0}_{2 \times 2}\,\mathbf{X}^{-1} \\
-&amp;= \mathbf{0}_{2 \times 2}
-\end{aligned}
-\]</span></span></p>
-<p>(1), which it is not.</p></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-diagonalizable" class="quarto-xref">Theorem&nbsp;8</a> (Diagonalizable means a basis of eigenvectors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-diagonalizable" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Diagonalizable means a basis of eigenvectors)</strong></span> A <span class="math inline">\(p \times p\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is diagonalizable (<a href="#def-diagonalizable" class="quarto-xref">Definition&nbsp;4</a>) exactly when it has <span class="math inline">\(p\)</span> linearly independent eigenvectors. Then <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span> with the eigenvectors as the columns of <span class="math inline">\(\mathbf{X}\)</span> and their eigenvalues, in the same order, on the diagonal of <span class="math inline">\(\mathbf{\Lambda}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{X}\)</span> have columns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_p\)</span> and <span class="math inline">\(\mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \ldots, \lambda_p)\)</span>. Column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A} \mathbf{X}\)</span> is <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span>, and column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{X} \mathbf{\Lambda}\)</span> is <span class="math inline">\(\mathbf{X}\)</span> times column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{\Lambda}\)</span> (1), which is</p>
-<p><span id="eqn-70a830a2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{X}\,(\lambda_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j) &amp;= \lambda_j\,(\mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_j) \\
-&amp;= \lambda_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j
-\end{aligned}
-\]</span></span></p>
-<p>(<a href="./linear-algebra-generalized-inverses.html#thm-scalar-matmul">Theorem&nbsp;1 in Generalized Inverses and Linear Systems</a>, <a href="./linear-algebra-subspaces.html#thm-matvec-columns">Theorem&nbsp;3 in Subspaces and Rank</a>), so</p>
-<p><span id="eq-ax-xlambda"><span class="math display">\[
-\mathbf{A} \mathbf{X} = \mathbf{X} \mathbf{\Lambda}
-\iff \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j = \lambda_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \text{ for every } j.
-\tag{1}\]</span></span></p>
-<p>Also, <span class="math inline">\(\mathbf{X}\)</span> has rank <span class="math inline">\(p\)</span> exactly when its <span class="math inline">\(p\)</span> columns are linearly independent (<a href="./linear-algebra-subspaces.html#def-rank">Definition&nbsp;2 in Subspaces and Rank</a>), which by <a href="#thm-invertible-rank" class="quarto-xref">Theorem&nbsp;1</a> is exactly when <span class="math inline">\(\mathbf{X}\)</span> is invertible.</p>
-<p><strong>Eigenvectors give a diagonalization.</strong> If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_p\)</span> are linearly independent eigenvectors, then <span class="math inline">\(\mathbf{X}\)</span> is invertible and <a href="#eq-ax-xlambda" class="quarto-xref">Equation&nbsp;1</a> gives <span class="math inline">\(\mathbf{A} \mathbf{X} = \mathbf{X} \mathbf{\Lambda}\)</span>, so</p>
-<p><span id="eqn-043ac74a" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A}
-&amp;= \mathbf{A}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{A}\,(\mathbf{X} \mathbf{X}^{-1})
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= (\mathbf{A} \mathbf{X})\,\mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}.
-&amp;&amp; \text{(} \mathbf{A} \mathbf{X} = \mathbf{X} \mathbf{\Lambda} \text{)}
-\end{aligned}
-\]</span></span></p>
-<p><strong>A diagonalization gives eigenvectors.</strong> If <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span>, then</p>
-<p><span id="eqn-dba2f493" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A} \mathbf{X}
-&amp;= (\mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1})\,\mathbf{X}
-&amp;&amp; \text{(substitute } \mathbf{A} \text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}\,(\mathbf{X}^{-1} \mathbf{X})
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}\,\mathbf{I}_p
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda},
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>so each column satisfies <span class="math inline">\(\mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j = \lambda_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span> (<a href="#eq-ax-xlambda" class="quarto-xref">Equation&nbsp;1</a>). <span class="math inline">\(\mathbf{X}\)</span> is invertible, so its columns are linearly independent, and in particular nonzero; they are <span class="math inline">\(p\)</span> linearly independent eigenvectors.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-thm-diagonalizable" class="quarto-xref">Example&nbsp;12</a> (Building the diagonalization from eigenvectors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-thm-diagonalizable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Building the diagonalization from eigenvectors)</strong></span> The eigenvectors <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> of <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> are linearly independent (<a href="#exm-eigenvectors-independent" class="quarto-xref">Example&nbsp;10</a>), so with <span class="math inline">\(\mathbf{X} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{\Lambda} = \operatorname{diag}(3, 1)\)</span>, <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span>; by <a href="#rem-similar-both-ways" class="quarto-xref">Remark&nbsp;1</a> this is the similarity of <a href="#exm-similar" class="quarto-xref">Example&nbsp;8</a>, with <span class="math inline">\(\mathbf{X} = \mathbf{P}\)</span>. Because <span class="math inline">\(\mathbf{A}\)</span> is symmetric, <a href="./linear-algebra-decompositions.html#thm-spectral">Theorem&nbsp;1 in Eigenvalues and Matrix Decompositions</a> even gives such a factorization with orthonormal eigenvectors (<a href="./linear-algebra-decompositions.html#def-eigendecomposition">Definition&nbsp;3 in Eigenvalues and Matrix Decompositions</a>): dividing each column of <span class="math inline">\(\mathbf{X}\)</span> by its length <span class="math inline">\(\sqrt{2}\)</span> gives one. By contrast, every eigenvector of <span class="math inline">\(\mathbf{J}\)</span> in <a href="#exm-eigenspace" class="quarto-xref">Example&nbsp;2</a> has the form <span class="math inline">\((t, 0)\)</span>, so any two of them are multiples of each other, and <span class="math inline">\(\mathbf{J}\)</span> has no two linearly independent eigenvectors: another way to see that it is not diagonalizable.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Cor</span><a href="#cor-distinct-diagonalizable" class="quarto-xref">Corollary&nbsp;1</a> (Distinct eigenvalues make a matrix diagonalizable)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="cor-distinct-diagonalizable" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (Distinct eigenvalues make a matrix diagonalizable)</strong></span> A <span class="math inline">\(p \times p\)</span> matrix with <span class="math inline">\(p\)</span> different eigenvalues is diagonalizable.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-36" class="callout-36-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Choose one eigenvector for each eigenvalue. These <span class="math inline">\(p\)</span> eigenvectors are linearly independent (<a href="#thm-eigenvectors-independent" class="quarto-xref">Theorem&nbsp;7</a>), so the matrix is diagonalizable (<a href="#thm-diagonalizable" class="quarto-xref">Theorem&nbsp;8</a>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-distinct-diagonalizable" class="quarto-xref">Example&nbsp;13</a> (A triangular matrix with distinct diagonal entries)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-distinct-diagonalizable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (A triangular matrix with distinct diagonal entries)</strong></span> <span class="math inline">\(\mathbf{U}\)</span> of <a href="#exm-eigen-triangular" class="quarto-xref">Example&nbsp;6</a> has the three different eigenvalues <span class="math inline">\(2\)</span>, <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(-1\)</span> (<a href="#thm-eigen-triangular" class="quarto-xref">Theorem&nbsp;4</a>), so it is diagonalizable, even though it is not symmetric, so <a href="./linear-algebra-decompositions.html#thm-spectral">Theorem&nbsp;1 in Eigenvalues and Matrix Decompositions</a> does not apply to it. The converse fails: <span class="math inline">\(\mathbf{I}_2\)</span> is diagonal, hence diagonalizable (<span class="math inline">\(\mathbf{I}_2 = \mathbf{I}_2\,\mathbf{I}_2\,\mathbf{I}_2^{-1}\)</span>), but has only the eigenvalue <span class="math inline">\(1\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-diagonalizable-powers" class="quarto-xref">Theorem&nbsp;9</a> (Powers of a diagonalizable matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-diagonalizable-powers" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 9 (Powers of a diagonalizable matrix)</strong></span> If <span class="math inline">\(\mathbf{A} = \mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}\)</span> (<a href="#def-diagonalizable" class="quarto-xref">Definition&nbsp;4</a>) with <span class="math inline">\(\mathbf{\Lambda} = \operatorname{diag}(\lambda_1, \ldots, \lambda_p)\)</span>, then for every positive integer <span class="math inline">\(k\)</span>, <span class="math inline">\(\mathbf{A}^k = \mathbf{X} \mathbf{\Lambda}^k \mathbf{X}^{-1}\)</span> and <span class="math inline">\(\mathbf{\Lambda}^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_p^k)\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>Powers of <span class="math inline">\(\mathbf{\Lambda}\)</span>.</strong> If <span class="math inline">\(\mathbf{D} = \operatorname{diag}(d_1, \ldots, d_p)\)</span> and <span class="math inline">\(\mathbf{E} = \operatorname{diag}(e_1, \ldots, e_p)\)</span>, with entries <span class="math inline">\(d_{il}\)</span> and <span class="math inline">\(e_{lj}\)</span> (so <span class="math inline">\(d_{ii} = d_i\)</span> and <span class="math inline">\(e_{jj} = e_j\)</span>), entry <span class="math inline">\((i, j)\)</span> of <span class="math inline">\(\mathbf{D} \mathbf{E}\)</span> is <span class="math inline">\(\sum_l d_{il}\,e_{lj}\)</span> (1), where <span class="math inline">\(d_{il} = 0\)</span> unless <span class="math inline">\(l = i\)</span> and <span class="math inline">\(e_{lj} = 0\)</span> unless <span class="math inline">\(l = j\)</span>. For <span class="math inline">\(i \ne j\)</span> no term survives, so the entry is <span class="math inline">\(0\)</span>; for <span class="math inline">\(i = j\)</span> only <span class="math inline">\(l = i\)</span> survives, giving <span class="math inline">\(d_i\,e_i\)</span>. So <span class="math inline">\(\mathbf{D} \mathbf{E} = \operatorname{diag}(d_1 e_1, \ldots, d_p e_p)\)</span>, and <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(k\)</span> gives <span class="math inline">\(\mathbf{\Lambda}^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_p^k)\)</span>.</p>
-<p><strong>Powers of <span class="math inline">\(\mathbf{A}\)</span>, by induction on <span class="math inline">\(k\)</span>.</strong> <span class="math inline">\(k = 1\)</span> is the assumption. If it holds for <span class="math inline">\(k - 1\)</span>,</p>
-<p><span id="eqn-de3bf8e7" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A}^k
-&amp;= \mathbf{A}^{k-1} \mathbf{A}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{, }\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{X}^{-1}\,\mathbf{A}
-&amp;&amp; \text{(induction hypothesis)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{X}^{-1}\,\mathbf{X} \mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(the assumption)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}^{k-1}\,(\mathbf{X}^{-1} \mathbf{X})\,\mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-matmul-assoc}{\text{Theorem~1 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}^{k-1}\,\mathbf{I}_p\,\mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-inverse}{\text{Definition~5 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}^{k-1} \mathbf{\Lambda} \mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#thm-identity}{\text{Theorem~4 in Matrix Multiplication}}\text{)}
-\\
-&amp;= \mathbf{X} \mathbf{\Lambda}^{k} \mathbf{X}^{-1}.
-&amp;&amp; \text{(}\href{linear-algebra-special-matrices.html#def-matrix-power}{\text{Definition~2 in Special Matrices, Quadratic Forms and Trace}}\text{)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-diagonalizable-powers" class="quarto-xref">Example&nbsp;14</a> (A closed form for the powers)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-40" class="callout-40-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-diagonalizable-powers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (A closed form for the powers)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>, with <span class="math inline">\(\mathbf{X}\)</span> as in <a href="#exm-thm-diagonalizable" class="quarto-xref">Example&nbsp;12</a> and <span class="math inline">\(\mathbf{X}^{-1} = \tfrac{1}{2}\,\mathbf{X}\)</span> (<a href="#exm-similar" class="quarto-xref">Example&nbsp;8</a>),</p>
-<p><span id="eqn-6eb58574" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A}^k
-&amp;= \mathbf{X}\,\operatorname{diag}(3^k, 1)\,\mathbf{X}^{-1}
-&amp;&amp; \text{(}\href{#thm-diagonalizable-powers}{\text{Theorem~9}}\text{)}
-\\
-&amp;= \mathbf{X}\,\operatorname{diag}(3^k, 1)\,(\tfrac{1}{2}\,\mathbf{X})
-&amp;&amp; \text{(substitute } \mathbf{X}^{-1} \text{)}
-\\
-&amp;= \tfrac{1}{2}\,\mathbf{X}\,\operatorname{diag}(3^k, 1)\,\mathbf{X}
-&amp;&amp; \text{(}\href{linear-algebra-generalized-inverses.html#thm-scalar-matmul}{\text{Theorem~1 in Generalized Inverses and Linear Systems}}\text{)}
-\\
-&amp;= \tfrac{1}{2} \begin{bmatrix} 3^k &amp; 1 \\ 3^k &amp; -1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{, for } \mathbf{X}\,\operatorname{diag}(3^k, 1) \text{)}
-\\
-&amp;= \tfrac{1}{2} \begin{bmatrix} 3^k + 1 &amp; 3^k - 1 \\ 3^k - 1 &amp; 3^k + 1 \end{bmatrix}.
-&amp;&amp; \text{(}\href{linear-algebra-matrix-multiplication.html#def-matrix-mult}{\text{Definition~1 in Matrix Multiplication}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>For <span class="math inline">\(k = 2\)</span> this gives <span class="math inline">\(\tfrac{1}{2} \begin{bmatrix} 10 &amp; 8 \\ 8 &amp; 10 \end{bmatrix} = \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}\)</span>, which matches <span class="math inline">\(\mathbf{A}^2\)</span> in <a href="#exm-eigen-shift-power" class="quarto-xref">Example&nbsp;5</a>.</p>
-</div>
-</div>
-</div>
-</div>
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html" + location.search + location.hash);
+</script>
+<p>This page moved to <a href="https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html">Similarity and Diagonalization</a> in the Linear Algebra for Data Science notes.</p>
 
 
 <!-- -->
@@ -3027,45 +1530,7 @@ window.addEventListener("load", function () {
 window.addEventListener("hashchange", revealEquationHashTarget);
 </script>
 
-<script>
-(function () {
-  var moved = {"a-design-matrix-with-a-repeated-column":"linear-algebra-cholesky.html","a-positive-definite-matrix-is-invertible":"linear-algebra-cholesky.html","a-quick-necessary-test":"linear-algebra-cholesky.html","adding-a-positive-multiple-of-the-identity-makes-a-matrix-positive-definite":"linear-algebra-cholesky.html","block-matrix":"linear-algebra-cholesky.html","building-positive-definite-matrices":"linear-algebra-cholesky.html","cholesky-factorization":"linear-algebra-cholesky.html","cor-gram-invertible-iff":"linear-algebra-cholesky.html","cutting-a-3-times-3-matrix-into-blocks":"linear-algebra-cholesky.html","def-block-matrix":"linear-algebra-cholesky.html","def-leading-block":"linear-algebra-cholesky.html","def-schur-complement":"linear-algebra-cholesky.html","definite-matrices-are-gram-matrices":"linear-algebra-cholesky.html","eq-block-quadratic":"linear-algebra-cholesky.html","exm-block-inverse":"linear-algebra-cholesky.html","exm-block-matrix":"linear-algebra-cholesky.html","exm-block-quadratic":"linear-algebra-cholesky.html","exm-cholesky":"linear-algebra-cholesky.html","exm-gram-invertible-iff":"linear-algebra-cholesky.html","exm-pd-gram":"linear-algebra-cholesky.html","exm-pd-invertible":"linear-algebra-cholesky.html","exm-pd-operations":"linear-algebra-cholesky.html","exm-pd-submatrix":"linear-algebra-cholesky.html","exm-psd-plus-multiple-identity":"linear-algebra-cholesky.html","exm-schur-complement":"linear-algebra-cholesky.html","exm-schur-test":"linear-algebra-cholesky.html","gram-factorizations":"linear-algebra-cholesky.html","leading-block-of-a-square-matrix-top-left-block":"linear-algebra-cholesky.html","leading-blocks-of-a-positive-definite-matrix-are-positive-definite":"linear-algebra-cholesky.html","operations-that-preserve-definiteness":"linear-algebra-cholesky.html","positive-definite-matrices-are-invertible-the-converse-fails":"linear-algebra-cholesky.html","repairing-a-singular-matrix":"linear-algebra-cholesky.html","schur-complement":"linear-algebra-cholesky.html","schur-complement-test":"linear-algebra-cholesky.html","schur-complements-of-2-times-2-matrices":"linear-algebra-cholesky.html","sec-cholesky":"linear-algebra-cholesky.html","testing-2-times-2-matrices":"linear-algebra-cholesky.html","the-2-times-2-case":"linear-algebra-cholesky.html","the-bottom-right-entry-of-the-inverse-of-a-2-times-2-matrix":"linear-algebra-cholesky.html","the-inverse-of-a-positive-definite-block-matrix":"linear-algebra-cholesky.html","the-quadratic-form-of-a-block-matrix":"linear-algebra-cholesky.html","thm-block-inverse":"linear-algebra-cholesky.html","thm-block-quadratic":"linear-algebra-cholesky.html","thm-cholesky":"linear-algebra-cholesky.html","thm-pd-gram":"linear-algebra-cholesky.html","thm-pd-invertible":"linear-algebra-cholesky.html","thm-pd-operations":"linear-algebra-cholesky.html","thm-pd-submatrix":"linear-algebra-cholesky.html","thm-psd-plus-multiple-identity":"linear-algebra-cholesky.html","thm-schur-test":"linear-algebra-cholesky.html","tpmxmx-is-invertible-exactly-when-mx-has-full-column-rank":"linear-algebra-cholesky.html","two-cholesky-factors":"linear-algebra-cholesky.html"};
-  function follow() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (id && !document.getElementById(id) && moved[id]) {
-      location.replace(moved[id] + location.hash);
-    }
-  }
-  follow();
-  window.addEventListener('hashchange', follow);
-})();
-</script>
-</section>
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
-<ul>
-<li><a href="#def-eigenspace"><span class="quarto-xref">Definition&nbsp;1</span> (Eigenspace)</a></li>
-<li><a href="#def-geometric-multiplicity"><span class="quarto-xref">Definition&nbsp;2</span> (Geometric multiplicity)</a></li>
-<li><a href="#def-similar"><span class="quarto-xref">Definition&nbsp;3</span> (Similar matrices)</a></li>
-<li><a href="#def-diagonalizable"><span class="quarto-xref">Definition&nbsp;4</span> (Diagonalizable matrix)</a></li>
-</ul>
-
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-zhou2024eig" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Zhou, <span>“Eigen-decomposition.”</span> Lecture notes for Biostat 216, Mathematical Methods for Biostatistics, University of California, Los Angeles, 2024. Accessed: Oct. 05, 2026. [Online]. Available: <a href="https://ucla-biostat-216.github.io/2024fall/slides/10-eig/10-eig.html">https://ucla-biostat-216.github.io/2024fall/slides/10-eig/10-eig.html</a></div>
-</div>
-<div id="ref-wikipedia_eigenvalues_and_eigenvectors" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Eigenvalues and eigenvectors — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors">https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors</a></div>
-</div>
-<div id="ref-wikipedia_matrix_similarity" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Matrix similarity — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_similarity">https://en.wikipedia.org/wiki/Matrix_similarity</a></div>
-</div>
-<div id="ref-wikipedia_diagonalizable_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Diagonalizable matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Diagonalizable_matrix">https://en.wikipedia.org/wiki/Diagonalizable_matrix</a></div>
-</div>
-</div></section></div></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
@@ -4156,34 +2621,24 @@ document.querySelectorAll("main table").forEach(function (t) {
   </script>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
-      <a href="./linear-algebra-least-squares.html" class="pagination-link" aria-label="Solving Linear Systems and Least Squares">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Solving Linear Systems and Least Squares</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./linear-algebra-cholesky.html" class="pagination-link" aria-label="Schur Complements and the Cholesky Factorization">
-        <span class="nav-page-text">Schur Complements and the Cholesky Factorization</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Similarity and Diagonalization"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-diagonalization-slides.html</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-diagonalization-handout.pdf</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-diagonalization.docx</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/linear-algebra/_sec_linear_algebra_diagonalization.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">redirect-stub:</span><span class="co"> true</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html"&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;script&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="in">// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="in">// Send the reader, with any #id, to the same page there; the ids did not change.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="in">location.replace("https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html" + location.search + location.hash);</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/script&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>This page moved to <span class="co">[</span><span class="ot">Similarity and Diagonalization</span><span class="co">](https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html)</span> in the Linear Algebra for Data Science notes.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -4193,7 +2648,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     </div>   
     <div class="nav-footer-center">
 <p>Built with <a href="https://quarto.org/">Quarto</a></p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/linear-algebra-diagonalization.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/linear-algebra-diagonalization.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/linear-algebra-diagonalization.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/linear-algebra-diagonalization.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

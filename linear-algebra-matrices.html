@@ -61,27 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -91,8 +71,6 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./linear-algebra-matrix-multiplication.html" rel="next">
-<link href="./linear-algebra-vectors.html" rel="prev">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -107,9 +85,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
@@ -229,6 +207,26 @@ cookieconsent.run({
 })();
 </script>
 <style>
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -249,46 +247,6 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -298,16 +256,6 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -319,6 +267,16 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -329,6 +287,36 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -338,16 +326,6 @@ div.callout-tbl.callout-style-default .callout-header {
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 
@@ -691,117 +669,6 @@ window.Quarto = {
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-linear-algebra" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Linear Algebra</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-linear-algebra">    
-        <li>
-    <a class="dropdown-item" href="./linear-algebra.html">
- <span class="dropdown-text">Overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-vectors.html">
- <span class="dropdown-text">Vectors</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-matrices.html">
- <span class="dropdown-text">Matrices</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-matrix-multiplication.html">
- <span class="dropdown-text">Matrix Multiplication</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-linear-maps.html">
- <span class="dropdown-text">Linear and Affine Maps</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-subspaces.html">
- <span class="dropdown-text">Subspaces and Rank</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-bases.html">
- <span class="dropdown-text">Bases and Dimension</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-column-null-space.html">
- <span class="dropdown-text">Column Space and Null Space</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-rank-nullity.html">
- <span class="dropdown-text">Rank-Nullity and Rank Factorization</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-affine-subspaces.html">
- <span class="dropdown-text">Affine Subspaces and Half-Spaces</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-direct-sums.html">
- <span class="dropdown-text">Sums and Direct Sums</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-orthogonal-complements.html">
- <span class="dropdown-text">Orthogonal Complements and the Fundamental Theorem</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-inner-products.html">
- <span class="dropdown-text">Inner Products and the Cauchy-Schwarz Inequality</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-angles.html">
- <span class="dropdown-text">Angles and Cosine Similarity</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-orthonormal-bases.html">
- <span class="dropdown-text">Orthonormal Bases, Outer Products and Hilbert Spaces</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-special-matrices.html">
- <span class="dropdown-text">Special Matrices, Quadratic Forms and Trace</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-decompositions.html">
- <span class="dropdown-text">Eigenvalues and Matrix Decompositions</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-determinants.html">
- <span class="dropdown-text">Determinants</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-definite-matrices.html">
- <span class="dropdown-text">Definite Matrices</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-mahalanobis.html">
- <span class="dropdown-text">Matrix-Induced Inner Products and Mahalanobis Distance</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-projections.html">
- <span class="dropdown-text">Projections</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-generalized-inverses.html">
- <span class="dropdown-text">Generalized Inverses and Linear Systems</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-least-squares.html">
- <span class="dropdown-text">Solving Linear Systems and Least Squares</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-diagonalization.html">
- <span class="dropdown-text">Similarity and Diagonalization</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-cholesky.html">
- <span class="dropdown-text">Schur Complements and the Cholesky Factorization</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./linear-algebra-complex.html">
- <span class="dropdown-text">Complex Vectors and Matrices</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vector-calculus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Vector Calculus</span>
     </a>
@@ -892,7 +759,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-matrices.html">Matrices</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Matrices</li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1076,174 +943,13 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./linear-algebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Linear Algebra</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Linear Algebra">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-vectors.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Vectors</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-matrices.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Matrices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-matrix-multiplication.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matrix Multiplication</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-linear-maps.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Linear and Affine Maps</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-subspaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Subspaces and Rank</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-bases.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bases and Dimension</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-column-null-space.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Column Space and Null Space</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-rank-nullity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Rank-Nullity and Rank Factorization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-affine-subspaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Affine Subspaces and Half-Spaces</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-direct-sums.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sums and Direct Sums</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-orthogonal-complements.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Orthogonal Complements and the Fundamental Theorem</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-inner-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Inner Products and the Cauchy-Schwarz Inequality</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-angles.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Angles and Cosine Similarity</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-orthonormal-bases.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Orthonormal Bases, Outer Products and Hilbert Spaces</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-special-matrices.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Special Matrices, Quadratic Forms and Trace</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-decompositions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Eigenvalues and Matrix Decompositions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-determinants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Determinants</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-definite-matrices.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Definite Matrices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-mahalanobis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matrix-Induced Inner Products and Mahalanobis Distance</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-projections.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Projections</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-generalized-inverses.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Generalized Inverses and Linear Systems</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-least-squares.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Solving Linear Systems and Least Squares</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-diagonalization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Similarity and Diagonalization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-cholesky.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Schur Complements and the Cholesky Factorization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./linear-algebra-complex.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Complex Vectors and Matrices</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
             <a href="./vector-calculus.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Vector Calculus</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Vector Calculus">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Vector Calculus</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Vector Calculus">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./vector-calculus-gradients.html" class="sidebar-item-text sidebar-link">
@@ -1267,12 +973,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./optimization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Optimization</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Optimization">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Optimization</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Optimization">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./optimization-critical-points.html" class="sidebar-item-text sidebar-link">
@@ -1328,23 +1034,14 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#sec-matrix-transpose" id="toc-sec-matrix-transpose" class="nav-link active" data-scroll-target="#sec-matrix-transpose"><span class="header-section-number">1</span> Matrix transpose</a></li>
-  <li><a href="#matrix-addition" id="toc-matrix-addition" class="nav-link" data-scroll-target="#matrix-addition"><span class="header-section-number">2</span> Matrix addition</a></li>
-  <li><a href="#scalar-multiplication" id="toc-scalar-multiplication" class="nav-link" data-scroll-target="#scalar-multiplication"><span class="header-section-number">3</span> Scalar multiplication</a></li>
-  <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/linear-algebra-matrices.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/linear-algebra-matrices.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="linear-algebra-matrices-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="linear-algebra-matrices-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="linear-algebra-matrices.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linear-algebra.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="./linear-algebra-matrices.html">Matrices</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Matrices</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
@@ -1357,7 +1054,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-10 00:49:13 (PST)</p>
+      <p class="date">Last modified: 2026-12-10 01:32:19 (PST)</p>
     </div>
   </div>
   
@@ -1369,1468 +1066,13 @@ window.Quarto = {
 </header>
 
 
-<p><span id="matrices"></span></p>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-matrix" class="quarto-xref">Definition&nbsp;1</a> (Matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Matrix)</strong></span> A <strong>matrix</strong> <span class="citation" data-cites="wikipedia_matrix_mathematics"><a href="#ref-wikipedia_matrix_mathematics" role="doc-biblioref">[1]</a></span> of dimensions <span class="math inline">\(m \times n\)</span> is a rectangular array of <span class="math inline">\(m \cdot n\)</span> numbers, arranged in <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns:</p>
-<p><span id="eqn-8b602840" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A} =
-\begin{bmatrix}
-a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
-a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
-\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
-a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
-\end{bmatrix}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-matrix-entries" class="quarto-xref">Remark&nbsp;1</a> (Matrix entries, and vectors as matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="rem-matrix-entries" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Matrix entries, and vectors as matrices). </span>The entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{A}\)</span> is written <span class="math inline">\(a_{ij}\)</span> or <span class="math inline">\((\mathbf{A})_{ij}\)</span>. For example, for the <span class="math inline">\(2 \times 3\)</span> matrix</p>
-<p><span id="eqn-92d2e40b" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A} =
-\begin{bmatrix}
-1 &amp; 2 &amp; 3 \\
-4 &amp; 5 &amp; 6
-\end{bmatrix},
-\]</span></span></p>
-<p><span class="math inline">\(a_{12} = 2\)</span> and <span class="math inline">\(a_{23} = 6\)</span>.</p>
-<p>A column vector of length <span class="math inline">\(p\)</span> is a <span class="math inline">\(p \times 1\)</span> matrix, and a row vector of length <span class="math inline">\(p\)</span> is a <span class="math inline">\(1 \times p\)</span> matrix. For example, the column vector <span class="math inline">\((7, 8)\)</span> is a <span class="math inline">\(2 \times 1\)</span> matrix, and the row vector <span class="math inline">\([7,\; 8]\)</span> is a <span class="math inline">\(1 \times 2\)</span> matrix.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-matrix-equality" class="quarto-xref">Definition&nbsp;2</a> (Equal matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-matrix-equality" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Equal matrices)</strong></span> Two <a href="#def-matrix">matrices</a> <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are <strong>equal</strong>, written <span class="math inline">\(\mathbf{A} = \mathbf{B}\)</span>, if both are <span class="math inline">\(m \times n\)</span> and <span class="math inline">\(a_{ij} = b_{ij}\)</span> for every <span class="math inline">\(i = 1, \ldots, m\)</span> and <span class="math inline">\(j = 1, \ldots, n\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-matrix-equality" class="quarto-xref">Example&nbsp;1</a> (Equal and unequal matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-matrix-equality" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Equal and unequal matrices)</strong></span> <span id="eqn-d30d09f4" class="equation-anchor-auto"><span class="math display">\[
-\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix},
-\qquad
-\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \ne \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 5 \end{bmatrix},
-\qquad
-\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 4 \end{bmatrix} \ne \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}.
-\]</span></span></p>
-<p>The second pair differs in one entry. The third pair lists the same four numbers in the same order, but one <a href="#def-matrix">matrix</a> is <span class="math inline">\(1 \times 4\)</span> and the other <span class="math inline">\(2 \times 2\)</span>, so the two are not <a href="#def-matrix-equality">equal</a>.</p>
-<!-- no-figure: the displayed matrices are the whole example -->
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-equality-practice" class="quarto-xref">Exercise&nbsp;1</a> (Solving for an unknown entry)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-equality-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Solving for an unknown entry)</strong></span> Two <a href="#def-matrix">matrices</a> are <a href="#def-matrix-equality">equal</a> only when every pair of matching entries agrees, so one matrix equation stands for several equations between numbers. Let</p>
-<p><span id="eqn-7eaf06b2" class="equation-anchor-auto"><span class="math display">\[
-\begin{bmatrix} 2 &amp; x + 1 \\ 0 &amp; 5 \end{bmatrix}
-= \begin{bmatrix} 2 &amp; 4 \\ 0 &amp; 5 \end{bmatrix}.
-\]</span></span></p>
-<p>Find <span class="math inline">\(x\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Both <a href="#def-matrix">matrices</a> are <span class="math inline">\(2 \times 2\)</span>, so by <a href="#def-matrix-equality" class="quarto-xref">Definition&nbsp;2</a> each entry on the left is the same number as the entry in the same position on the right.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-equality-practice" class="quarto-xref">Solution&nbsp;1</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-equality-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Both <a href="#def-matrix">matrices</a> are <span class="math inline">\(2 \times 2\)</span>, so they are <a href="#def-matrix-equality">equal</a> when their entries in each position agree. Three positions already agree, and the entries in position <span class="math inline">\((1, 2)\)</span> give</p>
-<p><span id="eqn-95526859" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-x + 1 &amp;= 4
-&amp;&amp; \text{(}\href{#def-matrix-equality}{\text{Definition~2}}\text{)}
-\\
-x &amp;= 3.
-&amp;&amp; \text{(subtract } 1 \text{ from both sides)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-matrix-row" class="quarto-xref">Definition&nbsp;3</a> (Row of a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-matrix-row" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Row of a matrix)</strong></span> The <span class="math inline">\(i\)</span>th <strong>row</strong> of an <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <span class="math inline">\(1 \times n\)</span> row vector of the entries in row <span class="math inline">\(i\)</span>:</p>
-<p><span id="eqn-a20d448e" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A}_{i,:} = \begin{bmatrix} a_{i1} &amp; a_{i2} &amp; \cdots &amp; a_{in} \end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-matrix-column" class="quarto-xref">Definition&nbsp;4</a> (Column of a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-matrix-column" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Column of a matrix)</strong></span> The <span class="math inline">\(j\)</span>th <strong>column</strong> of an <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <a href="./linear-algebra-vectors.html#def-column-vector">column vector</a> of the entries in column <span class="math inline">\(j\)</span>:</p>
-<p><span id="eqn-90337214" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A}_{:,j} =
-\begin{bmatrix} a_{1j} \\ a_{2j} \\ \vdots \\ a_{mj} \end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-matrix-rows-columns" class="quarto-xref">Example&nbsp;2</a> (Rows and columns of a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-matrix-rows-columns" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Rows and columns of a matrix)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>, the <a href="#def-matrix-row">rows</a> are <span class="math inline">\(\mathbf{A}_{1,:} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{A}_{2,:} = \begin{bmatrix} 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>, and the <a href="#def-matrix-column">columns</a> are <span class="math inline">\(\mathbf{A}_{:,1} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}\)</span>, <span class="math inline">\(\mathbf{A}_{:,2} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{A}_{:,3} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}\)</span>.</p>
-<!-- no-figure: the example lists the rows and columns of one small matrix -->
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-column-practice" class="quarto-xref">Exercise&nbsp;2</a> (Reading off a column of a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-column-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Reading off a column of a matrix)</strong></span> When each <a href="#def-matrix-row">row of a matrix</a> records one observation, each <a href="#def-matrix-column">column</a> holds one measured quantity for every observation, so reading off a column extracts that quantity’s values. Let</p>
-<p><span id="eqn-45c9cd3d" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A} = \begin{bmatrix} 2 &amp; 0 &amp; -1 \\ 5 &amp; 3 &amp; 4 \end{bmatrix}.
-\]</span></span></p>
-<p>Find <span class="math inline">\(\mathbf{A}_{:,2}\)</span>, the second <a href="#def-matrix-column">column of <span class="math inline">\(\mathbf{A}\)</span></a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The <span class="math inline">\(j\)</span>th <a href="#def-matrix-column">column of an <span class="math inline">\(m \times n\)</span> matrix</a> lists the entries <span class="math inline">\(a_{1j}, \ldots, a_{mj}\)</span> from top to bottom, as in <a href="#exm-matrix-rows-columns" class="quarto-xref">Example&nbsp;2</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-column-practice" class="quarto-xref">Solution&nbsp;2</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-column-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(\mathbf{A}\)</span> has <span class="math inline">\(m = 2\)</span> <a href="#def-matrix-row">row</a>s, so its second <a href="#def-matrix-column">column</a> holds the two entries <span class="math inline">\(a_{12}\)</span> and <span class="math inline">\(a_{22}\)</span>:</p>
-<p><span id="eqn-12c368f6" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A}_{:,2} = \begin{bmatrix} a_{12} \\ a_{22} \end{bmatrix}
-= \begin{bmatrix} 0 \\ 3 \end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-size-practice" class="quarto-xref">Exercise&nbsp;3</a> (Counting the rows and columns of a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-size-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Counting the rows and columns of a matrix)</strong></span> Data with one <a href="#def-matrix-row">row</a> per observation and one <a href="#def-matrix-column">column</a> per measured quantity is stored as a <a href="#def-matrix">matrix</a>, so the matrix’s number of rows is the number of observations and its number of columns is the number of quantities. Let</p>
-<p><span id="eqn-33572c53" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{C} = \begin{bmatrix} 4 &amp; 0 \\ 1 &amp; -3 \\ 2 &amp; 7 \end{bmatrix}.
-\]</span></span></p>
-<p>Find <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> such that <span class="math inline">\(\mathbf{C}\)</span> is an <span class="math inline">\(m \times n\)</span> matrix.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>In <a href="#def-matrix" class="quarto-xref">Definition&nbsp;1</a>, <span class="math inline">\(m\)</span> counts the <a href="#def-matrix-row">row</a>s and <span class="math inline">\(n\)</span> counts the <a href="#def-matrix-column">column</a>s.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-size-practice" class="quarto-xref">Solution&nbsp;3</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-size-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(\mathbf{C}\)</span> has three <a href="#def-matrix-row">row</a>s, <span class="math inline">\(\begin{bmatrix} 4 &amp; 0 \end{bmatrix}\)</span>, <span class="math inline">\(\begin{bmatrix} 1 &amp; -3 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} 2 &amp; 7 \end{bmatrix}\)</span>, and each row has two entries, so <span class="math inline">\(\mathbf{C}\)</span> has two <a href="#def-matrix-column">column</a>s. So <span class="math inline">\(m = 3\)</span> and <span class="math inline">\(n = 2\)</span>: <span class="math inline">\(\mathbf{C}\)</span> is a <span class="math inline">\(3 \times 2\)</span> <a href="#def-matrix">matrix</a>, with <span class="math inline">\(3 \cdot 2 = 6\)</span> entries.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-row-practice" class="quarto-xref">Exercise&nbsp;4</a> (Reading off a row of a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-row-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Reading off a row of a matrix)</strong></span> When each <a href="#def-matrix-row">row of a matrix</a> records one observation, reading off a <a href="#def-matrix-row">row</a> extracts every measured quantity for that one observation. Let</p>
-<p><span id="eqn-52207046" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{D} = \begin{bmatrix} 1 &amp; -4 &amp; 2 \\ 0 &amp; 6 &amp; 3 \\ 5 &amp; 5 &amp; -1 \end{bmatrix}.
-\]</span></span></p>
-<p>Find <span class="math inline">\(\mathbf{D}_{3,:}\)</span>, the third <a href="#def-matrix-row">row of <span class="math inline">\(\mathbf{D}\)</span></a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A <a href="#def-matrix-row">row of a matrix</a> lists the entries <span class="math inline">\(a_{i1}, \ldots, a_{in}\)</span> from left to right, as in <a href="#exm-matrix-rows-columns" class="quarto-xref">Example&nbsp;2</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-row-practice" class="quarto-xref">Solution&nbsp;4</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-row-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Write <span class="math inline">\(d_{ij}\)</span> for the entry of <span class="math inline">\(\mathbf{D}\)</span> in <a href="#def-matrix-row">row</a> <span class="math inline">\(i\)</span> and <a href="#def-matrix-column">column</a> <span class="math inline">\(j\)</span>. <span class="math inline">\(\mathbf{D}\)</span> has <span class="math inline">\(n = 3\)</span> columns, so its third <a href="#def-matrix-row">row</a> holds the three entries <span class="math inline">\(d_{31}\)</span>, <span class="math inline">\(d_{32}\)</span> and <span class="math inline">\(d_{33}\)</span>:</p>
-<p><span id="eqn-18715fd6" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{D}_{3,:} = \begin{bmatrix} d_{31} &amp; d_{32} &amp; d_{33} \end{bmatrix}
-= \begin{bmatrix} 5 &amp; 5 &amp; -1 \end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-matrix-column-of-rows" class="quarto-xref">Theorem&nbsp;1</a> (A matrix is a column of its rows)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-matrix-column-of-rows" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (A matrix is a column of its rows)</strong></span> An <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the <a href="./linear-algebra-vectors.html#def-column-vector">column vector</a> whose entries are its <a href="#def-matrix-row">rows</a>:</p>
-<p><span id="eqn-2194e077" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A} =
-\begin{bmatrix}
-\mathbf{A}_{1,:} \\
-\vdots \\
-\mathbf{A}_{m,:}
-\end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-from-rows-practice" class="quarto-xref">Exercise&nbsp;5</a> (Stacking rows into a matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-from-rows-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Stacking rows into a matrix)</strong></span> <a href="#thm-matrix-column-of-rows" class="quarto-xref">Theorem&nbsp;1</a> says that a <a href="#def-matrix">matrix</a> is determined by its <a href="#def-matrix-row">row</a>s, so data recorded one observation at a time can be assembled into a matrix by stacking those records. Let <span class="math inline">\(\mathbf{M}\)</span> be the <span class="math inline">\(3 \times 2\)</span> matrix with</p>
-<p><span id="eqn-c618ca45" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{M}_{1,:} = \begin{bmatrix} 1 &amp; 2 \end{bmatrix},
-\qquad
-\mathbf{M}_{2,:} = \begin{bmatrix} 3 &amp; -1 \end{bmatrix},
-\qquad
-\mathbf{M}_{3,:} = \begin{bmatrix} 0 &amp; 4 \end{bmatrix}.
-\]</span></span></p>
-<p>What is <span class="math inline">\(\mathbf{M}_{:,2}\)</span>, the second <a href="#def-matrix-column">column of <span class="math inline">\(\mathbf{M}\)</span></a>?</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Stack the <a href="#def-matrix-row">row</a>s from top to bottom, as in <a href="#thm-matrix-column-of-rows" class="quarto-xref">Theorem&nbsp;1</a>, then read down the second <a href="#def-matrix-column">column</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-from-rows-practice" class="quarto-xref">Solution&nbsp;5</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-from-rows-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Stacking the three <a href="#def-matrix-row">row</a>s from top to bottom gives</p>
-<p><span id="eqn-e301d72a" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{M}
-&amp;= \begin{bmatrix} \mathbf{M}_{1,:} \\ \mathbf{M}_{2,:} \\ \mathbf{M}_{3,:} \end{bmatrix}
-&amp;&amp; \text{(}\href{#thm-matrix-column-of-rows}{\text{Theorem~1}}\text{)}
-\\
-&amp;= \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; -1 \\ 0 &amp; 4 \end{bmatrix},
-&amp;&amp; \text{(substitute the rows)}
-\end{aligned}
-\]</span></span></p>
-<p>so the second <a href="#def-matrix-column">column of <span class="math inline">\(\mathbf{M}\)</span></a> lists the second entry of each <a href="#def-matrix-row">row</a>:</p>
-<p><span id="eqn-35f53392" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{M}_{:,2} = \begin{bmatrix} 2 \\ -1 \\ 4 \end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-matrix-row-of-columns" class="quarto-xref">Theorem&nbsp;2</a> (A matrix is a row of its columns)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-matrix-row-of-columns" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (A matrix is a row of its columns)</strong></span> An <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> is the row vector whose entries are its <a href="#def-matrix-column">columns</a>:</p>
-<p><span id="eqn-fc1ee231" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A} =
-\begin{bmatrix}
-\mathbf{A}_{:,1} &amp; \cdots &amp; \mathbf{A}_{:,n}
-\end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-from-columns-practice" class="quarto-xref">Exercise&nbsp;6</a> (Placing columns side by side)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-from-columns-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Placing columns side by side)</strong></span> <a href="#thm-matrix-row-of-columns" class="quarto-xref">Theorem&nbsp;2</a> says that a <a href="#def-matrix">matrix</a> is determined by its <a href="#def-matrix-column">column</a>s, so measurements recorded one quantity at a time can be assembled into a matrix by placing those lists side by side. Let <span class="math inline">\(\mathbf{N}\)</span> be the <span class="math inline">\(2 \times 3\)</span> matrix with</p>
-<p><span id="eqn-cdf5f67a" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{N}_{:,1} = \begin{bmatrix} 2 \\ -1 \end{bmatrix},
-\qquad
-\mathbf{N}_{:,2} = \begin{bmatrix} 0 \\ 3 \end{bmatrix},
-\qquad
-\mathbf{N}_{:,3} = \begin{bmatrix} 4 \\ 1 \end{bmatrix}.
-\]</span></span></p>
-<p>What is <span class="math inline">\(\mathbf{N}_{2,:}\)</span>, the second <a href="#def-matrix-row">row of <span class="math inline">\(\mathbf{N}\)</span></a>?</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Place the <a href="#def-matrix-column">column</a>s from left to right, as in <a href="#thm-matrix-row-of-columns" class="quarto-xref">Theorem&nbsp;2</a>, then read across the second <a href="#def-matrix-row">row</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-from-columns-practice" class="quarto-xref">Solution&nbsp;6</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-from-columns-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Placing the three <a href="#def-matrix-column">column</a>s from left to right gives</p>
-<p><span id="eqn-90907c3a" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{N}
-&amp;= \begin{bmatrix} \mathbf{N}_{:,1} &amp; \mathbf{N}_{:,2} &amp; \mathbf{N}_{:,3} \end{bmatrix}
-&amp;&amp; \text{(}\href{#thm-matrix-row-of-columns}{\text{Theorem~2}}\text{)}
-\\
-&amp;= \begin{bmatrix} 2 &amp; 0 &amp; 4 \\ -1 &amp; 3 &amp; 1 \end{bmatrix},
-&amp;&amp; \text{(substitute the columns)}
-\end{aligned}
-\]</span></span></p>
-<p>so the second <a href="#def-matrix-row">row of <span class="math inline">\(\mathbf{N}\)</span></a> lists the second entry of each <a href="#def-matrix-column">column</a>:</p>
-<p><span id="eqn-9a7551b4" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{N}_{2,:} = \begin{bmatrix} -1 &amp; 3 &amp; 1 \end{bmatrix}.
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<!--
-Source: Goodfellow, Bengio and Courville (2016), Deep Learning,
-section 2.1, p. 33 ("an array of numbers arranged on a regular grid
-with a variable number of axes is known as a tensor").
-The term "order" for the number of indices, the notation $\mathcal{A}$,
-and the image examples in @exm-tensor are this repository's own illustration,
-not taken from that page.
--->
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-tensor" class="quarto-xref">Definition&nbsp;5</a> (Tensor)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-tensor" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Tensor)</strong></span> A <strong>tensor</strong> <span class="citation" data-cites="wikipedia_tensor"><a href="#ref-wikipedia_tensor" role="doc-biblioref">[2]</a></span> of order <span class="math inline">\(k \ge 1\)</span> is an array of numbers with <span class="math inline">\(k\)</span> indices, <span id="eqn-afc756be" class="equation-anchor-auto"><span class="math display">\[
-\mathcal{A} = \mathopen{}\left(a_{i_1 i_2 \cdots i_k}\right)\mathclose{},
-\quad i_1 = 1, \ldots, n_1, \ \ldots, \ i_k = 1, \ldots, n_k,
-\]</span></span> and its dimensions are <span class="math inline">\(n_1 \times n_2 \times \cdots \times n_k\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-tensor" class="quarto-xref">Example&nbsp;3</a> (Vectors, matrices and images as tensors)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-tensor" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Vectors, matrices and images as tensors)</strong></span> A vector of length <span class="math inline">\(p\)</span> is a tensor of order <span class="math inline">\(1\)</span>, and an <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrix</a> is a tensor of order <span class="math inline">\(2\)</span>. A <span class="math inline">\(28 \times 28\)</span> grayscale image is a matrix: the entry <span class="math inline">\(a_{ij}\)</span> is the brightness of the pixel in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>. A <span class="math inline">\(28 \times 28\)</span> color image stores three numbers per pixel (red, green, blue), so it is an order-3 tensor with dimensions <span class="math inline">\(28 \times 28 \times 3\)</span>, and <span class="math inline">\(a_{ijc}\)</span> is the value of color channel <span class="math inline">\(c\)</span> at the pixel in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>. It has <span class="math inline">\(28 \cdot 28 \cdot 3 = 2352\)</span> entries.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-tensor-entries-practice" class="quarto-xref">Exercise&nbsp;7</a> (Counting the entries of a batch of photos)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-tensor-entries-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Counting the entries of a batch of photos)</strong></span> Software for neural networks often stores a batch of color photos as one <a href="#def-tensor">tensor</a>, with one index for the photo, two for the pixel’s position, and one for the color channel, and the software stores one number per entry, so the count of entries determines how much memory the batch needs. Let <span class="math inline">\(\mathcal{B}\)</span> be the order-4 tensor for a batch of <span class="math inline">\(10\)</span> color photos of <span class="math inline">\(32 \times 32\)</span> pixels, with <span class="math inline">\(n_1 = 10\)</span>, <span class="math inline">\(n_2 = 32\)</span>, <span class="math inline">\(n_3 = 32\)</span> and <span class="math inline">\(n_4 = 3\)</span>.</p>
-<p>How many entries does <span class="math inline">\(\mathcal{B}\)</span> have?</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Each index <span class="math inline">\(i_r\)</span> in <a href="#def-tensor" class="quarto-xref">Definition&nbsp;5</a> takes <span class="math inline">\(n_r\)</span> values, and each choice of all four indices picks one entry, as in <a href="#exm-tensor" class="quarto-xref">Example&nbsp;3</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-tensor-entries-practice" class="quarto-xref">Solution&nbsp;7</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-tensor-entries-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>An entry of <span class="math inline">\(\mathcal{B}\)</span> is picked by choosing <span class="math inline">\(i_1\)</span> from <span class="math inline">\(10\)</span> values, <span class="math inline">\(i_2\)</span> and <span class="math inline">\(i_3\)</span> from <span class="math inline">\(32\)</span> values each, and <span class="math inline">\(i_4\)</span> from <span class="math inline">\(3\)</span> values, so the number of entries is</p>
-<p><span id="eqn-9fbd4f87" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-n_1 \cdot n_2 \cdot n_3 \cdot n_4
-&amp;= 10 \cdot 32 \cdot 32 \cdot 3
-&amp;&amp; \text{(substitute the index ranges)}
-\\
-&amp;= 30720.
-&amp;&amp; \text{(multiply)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<section id="sec-matrix-transpose" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Matrix transpose</h1>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-matrix-transpose" class="quarto-xref">Definition&nbsp;6</a> (Matrix transpose)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-matrix-transpose" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Matrix transpose)</strong></span> The <strong>transpose</strong> <span class="citation" data-cites="wikipedia_transpose"><a href="#ref-wikipedia_transpose" role="doc-biblioref">[3]</a></span> of an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span> is the <span class="math inline">\(n \times m\)</span> matrix <span class="math inline">\({\mathbf{A}}^{\top}\)</span> obtained by swapping the rows and columns of <span class="math inline">\(\mathbf{A}\)</span>:</p>
-<p><span id="eqn-102fcd14" class="equation-anchor-auto"><span class="math display">\[({\mathbf{A}}^{\top})_{ij} = a_{ji}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-matrix-transpose" class="quarto-xref">Example&nbsp;4</a> (Transposing a <span class="math inline">\(2 \times 3\)</span> matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-matrix-transpose" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Transposing a <span class="math inline">\(2 \times 3\)</span> matrix)</strong></span> For <span class="math inline">\(\mathbf{A} = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>,</p>
-<p><span id="eqn-24002226" class="equation-anchor-auto"><span class="math display">\[
-{\mathbf{A}}^{\top}
-= \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix},
-\]</span></span></p>
-<p>a <span class="math inline">\(3 \times 2\)</span> matrix. For instance, entry <span class="math inline">\((1, 2)\)</span> of the transpose is <span class="math inline">\(a_{21} = 4\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-transpose-practice" class="quarto-xref">Exercise&nbsp;8</a> (Transposing a <span class="math inline">\(3 \times 2\)</span> matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-36" class="callout-36-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-transpose-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Transposing a <span class="math inline">\(3 \times 2\)</span> matrix)</strong></span> The <a href="#def-matrix-transpose">transpose</a> turns the <a href="#def-matrix-row">row</a>s of a <a href="#def-matrix">matrix</a> into <a href="#def-matrix-column">column</a>s, just as the <a href="./linear-algebra-vectors.html#def-transpose">transpose of a vector</a> turns a column into a row. Let</p>
-<p><span id="eqn-397744f0" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{B} = \begin{bmatrix} 1 &amp; -2 \\ 0 &amp; 3 \\ 4 &amp; 5 \end{bmatrix}.
-\]</span></span></p>
-<p>Compute <span class="math inline">\({\mathbf{B}}^{\top}\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Entry <span class="math inline">\((i, j)\)</span> of the <a href="#def-matrix-transpose">transpose</a> is entry <span class="math inline">\((j, i)\)</span> of the original <a href="#def-matrix">matrix</a>, as in <a href="#exm-matrix-transpose" class="quarto-xref">Example&nbsp;4</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-transpose-practice" class="quarto-xref">Solution&nbsp;8</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-37" class="callout-37-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-transpose-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span><span class="math inline">\(\mathbf{B}\)</span> is <span class="math inline">\(3 \times 2\)</span>, so its <a href="#def-matrix-transpose">transpose</a> is <span class="math inline">\(2 \times 3\)</span>. The <span class="math inline">\(i\)</span>th <a href="#def-matrix-row">row of <span class="math inline">\({\mathbf{B}}^{\top}\)</span></a> is the <span class="math inline">\(i\)</span>th <a href="#def-matrix-column">column of <span class="math inline">\(\mathbf{B}\)</span></a>:</p>
-<p><span id="eqn-7370618f" class="equation-anchor-auto"><span class="math display">\[
-{\mathbf{B}}^{\top} = \begin{bmatrix} 1 &amp; 0 &amp; 4 \\ -2 &amp; 3 &amp; 5 \end{bmatrix}.
-\]</span></span></p>
-<p>For instance, entry <span class="math inline">\((2, 3)\)</span> of <span class="math inline">\({\mathbf{B}}^{\top}\)</span> is <span class="math inline">\(b_{32} = 5\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="matrix-addition" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Matrix addition</h1>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-zero-matrix" class="quarto-xref">Definition&nbsp;7</a> (Zero matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-zero-matrix" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Zero matrix)</strong></span> The <span class="math inline">\(m \times n\)</span> <strong>zero matrix</strong> <span class="citation" data-cites="wikipedia_zero_matrix"><a href="#ref-wikipedia_zero_matrix" role="doc-biblioref">[4]</a></span> <span class="math inline">\(\mathbf{0}_{m \times n}\)</span> (or <span class="math inline">\(\mathbf{0}\)</span> when dimensions are clear from context) has all entries equal to zero:</p>
-<p><span id="eqn-c9d38ac7" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{0}_{m \times n} =
-\begin{bmatrix}
-0      &amp; 0      &amp; \cdots &amp; 0      \\
-0      &amp; 0      &amp; \cdots &amp; 0      \\
-\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
-0      &amp; 0      &amp; \cdots &amp; 0
-\end{bmatrix}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-zero-matrix" class="quarto-xref">Example&nbsp;5</a> (Zero matrices of two shapes)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-zero-matrix" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Zero matrices of two shapes)</strong></span> <span id="eqn-8bef7441" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{0}_{2 \times 3} = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix},
-\qquad
-\mathbf{0}_{3 \times 2} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
-\]</span></span></p>
-<p>Both have all entries <span class="math inline">\(0\)</span>, but one is <span class="math inline">\(2 \times 3\)</span> and the other <span class="math inline">\(3 \times 2\)</span>, so they are different matrices.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-zero-matrix-practice" class="quarto-xref">Exercise&nbsp;9</a> (Whether a matrix of zeros is a given zero matrix)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-zero-matrix-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Whether a matrix of zeros is a given zero matrix)</strong></span> A <a href="#def-zero-matrix">zero matrix</a> carries its shape in its subscript, because, as <a href="#exm-zero-matrix" class="quarto-xref">Example&nbsp;5</a> shows, <a href="#def-zero-matrix">zero matrices</a> of different shapes are different <a href="#def-matrix">matrices</a>. Let</p>
-<p><span id="eqn-8b397d88" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{Z} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}.
-\]</span></span></p>
-<p>Is <span class="math inline">\(\mathbf{Z} = \mathbf{0}_{2 \times 3}\)</span>?</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Compare the shapes of the two <a href="#def-matrix">matrices</a>, using <a href="#def-matrix-equality" class="quarto-xref">Definition&nbsp;2</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-zero-matrix-practice" class="quarto-xref">Solution&nbsp;9</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-zero-matrix-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>No. <span class="math inline">\(\mathbf{Z}\)</span> has three <a href="#def-matrix-row">row</a>s and two <a href="#def-matrix-column">column</a>s, so it is <span class="math inline">\(3 \times 2\)</span>. But <span class="math inline">\(\mathbf{0}_{2 \times 3}\)</span> is <span class="math inline">\(2 \times 3\)</span>. Two <a href="#def-matrix">matrices</a> of different shapes are not <a href="#def-matrix-equality">equal</a>, even when every entry of both is <span class="math inline">\(0\)</span>. Instead, <span class="math inline">\(\mathbf{Z}\)</span> is the <a href="#def-zero-matrix">zero matrix</a> <span class="math inline">\(\mathbf{0}_{3 \times 2}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-matrix-addition" class="quarto-xref">Definition&nbsp;8</a> (Matrix addition)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-43" class="callout-43-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-matrix-addition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Matrix addition)</strong></span> Two matrices <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span> of the same dimensions <span class="math inline">\(m \times n\)</span> can be added element-wise; their <strong>matrix sum</strong> <span class="citation" data-cites="wikipedia_matrix_addition"><a href="#ref-wikipedia_matrix_addition" role="doc-biblioref">[5]</a></span> is:</p>
-<p><span id="eqn-b2c14528" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A} + \mathbf{B})_{ij} = a_{ij} + b_{ij}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-matrix-addition" class="quarto-xref">Example&nbsp;6</a> (Adding matrices, and a sum that is not defined)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-44" class="callout-44-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-matrix-addition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Adding matrices, and a sum that is not defined)</strong></span> <span id="eqn-6cd9faed" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}
-+ \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}
-&amp;= \begin{bmatrix} 1 + 0 &amp; 2 + 1 \\ 3 + 1 &amp; 4 + 0 \end{bmatrix}
-&amp;&amp; \text{(add entry by entry)}
-\\
-&amp;= \begin{bmatrix} 1 &amp; 3 \\ 4 &amp; 4 \end{bmatrix}.
-&amp;&amp; \text{(add)}
-\end{aligned}
-\]</span></span></p>
-<p>A <span class="math inline">\(2 \times 2\)</span> matrix and a <span class="math inline">\(2 \times 3\)</span> matrix cannot be added: they do not have the same dimensions, so entry <span class="math inline">\((1, 3)\)</span> of the sum would have no first term.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matrix-addition-practice" class="quarto-xref">Exercise&nbsp;10</a> (Adding two <span class="math inline">\(2 \times 2\)</span> matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-46" class="callout-46-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matrix-addition-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Adding two <span class="math inline">\(2 \times 2\)</span> matrices)</strong></span> A <a href="#def-matrix-addition">matrix sum</a> combines two tables of the same shape entry by entry, such as two months of counts recorded in the same <a href="#def-matrix-row">row</a>s and <a href="#def-matrix-column">column</a>s. Let</p>
-<p><span id="eqn-6fbeb264" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{A} = \begin{bmatrix} 1 &amp; -1 \\ 2 &amp; 0 \end{bmatrix},
-\qquad
-\mathbf{B} = \begin{bmatrix} 3 &amp; 2 \\ -2 &amp; 5 \end{bmatrix}.
-\]</span></span></p>
-<p>Compute <span class="math inline">\(\mathbf{A} + \mathbf{B}\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Add the entries in the same position, as in <a href="#exm-matrix-addition" class="quarto-xref">Example&nbsp;6</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matrix-addition-practice" class="quarto-xref">Solution&nbsp;10</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-47" class="callout-47-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matrix-addition-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>Both <a href="#def-matrix">matrices</a> are <span class="math inline">\(2 \times 2\)</span>, so the <a href="#def-matrix-addition">matrix sum</a> is defined:</p>
-<p><span id="eqn-8ed60dd5" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{A} + \mathbf{B}
-&amp;= \begin{bmatrix} 1 + 3 &amp; -1 + 2 \\ 2 + (-2) &amp; 0 + 5 \end{bmatrix}
-&amp;&amp; \text{(add entry by entry)}
-\\
-&amp;= \begin{bmatrix} 4 &amp; 1 \\ 0 &amp; 5 \end{bmatrix}.
-&amp;&amp; \text{(add)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-matadd-commutative" class="quarto-xref">Theorem&nbsp;3</a> (Matrix addition is commutative)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-48" class="callout-48-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-matadd-commutative" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Matrix addition is commutative)</strong></span> For <span class="math inline">\(m \times n\)</span> matrices <span class="math inline">\(\mathbf{A}\)</span> and <span class="math inline">\(\mathbf{B}\)</span>, <a href="#def-matrix-addition">matrix addition</a> is <a href="./algebra-sums.html#def-commutative">commutative</a>:</p>
-<p><span id="eqn-db258d2f" class="equation-anchor-auto"><span class="math display">\[\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matadd-commutative-proof" class="quarto-xref">Exercise&nbsp;11</a> (Proving that matrix addition is commutative)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-50" class="callout-50-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matadd-commutative-proof" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Proving that matrix addition is commutative)</strong></span> <a href="#thm-matadd-commutative" class="quarto-xref">Theorem&nbsp;3</a> lets two <a href="#def-matrix">matrices</a> be added in either order, just as two numbers can be (<a href="./algebra-sums.html#thm-sum-symmetric">sums are symmetric</a>).</p>
-<p>Prove <a href="#thm-matadd-commutative" class="quarto-xref">Theorem&nbsp;3</a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Two <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrices</a> are <a href="#def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. Express the <span class="math inline">\((i, j)\)</span> entry of each side with <a href="#def-matrix-addition" class="quarto-xref">Definition&nbsp;8</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matadd-commutative-proof" class="quarto-xref">Solution&nbsp;11</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-51" class="callout-51-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matadd-commutative-proof" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrices</a>, so they are <a href="#def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
-<p><span id="eqn-b3d41b65" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(\mathbf{A} + \mathbf{B})_{ij}
-&amp;= a_{ij} + b_{ij}
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\\
-&amp;= b_{ij} + a_{ij}
-&amp;&amp; \text{(sums of numbers are symmetric)}
-\\
-&amp;= (\mathbf{B} + \mathbf{A})_{ij},
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>where the middle step uses <a href="./algebra-sums.html#thm-sum-symmetric">the symmetry of sums of numbers</a>. So <span class="math inline">\(\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-matadd-assoc" class="quarto-xref">Theorem&nbsp;4</a> (Matrix addition is associative)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-matadd-assoc" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Matrix addition is associative)</strong></span> For <span class="math inline">\(m \times n\)</span> matrices <span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{B}\)</span>, and <span class="math inline">\(\mathbf{C}\)</span>, <a href="#def-matrix-addition">matrix addition</a> is <a href="./algebra-sums.html#def-associative">associative</a>:</p>
-<p><span id="eqn-8e2ad5e5" class="equation-anchor-auto"><span class="math display">\[(\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matadd-assoc-proof" class="quarto-xref">Exercise&nbsp;12</a> (Proving that matrix addition is associative)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matadd-assoc-proof" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12 (Proving that matrix addition is associative)</strong></span> <a href="#thm-matadd-assoc" class="quarto-xref">Theorem&nbsp;4</a> lets three <a href="#def-matrix">matrices</a> be added without parentheses, just as three numbers can be (<a href="./algebra-sums.html#thm-sum-assoc">sums are associative</a>).</p>
-<p>Prove <a href="#thm-matadd-assoc" class="quarto-xref">Theorem&nbsp;4</a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Two <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrices</a> are <a href="#def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. Apply <a href="#def-matrix-addition" class="quarto-xref">Definition&nbsp;8</a> twice on each side.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matadd-assoc-proof" class="quarto-xref">Solution&nbsp;12</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matadd-assoc-proof" class="proof solution">
-<p><span class="proof-title"><em>Solution 12</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrices</a>, so they are <a href="#def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
-<p><span id="eqn-fdd187b8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-((\mathbf{A} + \mathbf{B}) + \mathbf{C})_{ij}
-&amp;= (\mathbf{A} + \mathbf{B})_{ij} + c_{ij}
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\\
-&amp;= (a_{ij} + b_{ij}) + c_{ij}
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\\
-&amp;= a_{ij} + (b_{ij} + c_{ij})
-&amp;&amp; \text{(sums of numbers are associative)}
-\\
-&amp;= a_{ij} + (\mathbf{B} + \mathbf{C})_{ij}
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\\
-&amp;= (\mathbf{A} + (\mathbf{B} + \mathbf{C}))_{ij},
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>where the middle step uses <a href="./algebra-sums.html#thm-sum-assoc">the associativity of sums of numbers</a>. So <span class="math inline">\((\mathbf{A} + \mathbf{B}) + \mathbf{C} = \mathbf{A} + (\mathbf{B} + \mathbf{C})\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-matadd-identity" class="quarto-xref">Theorem&nbsp;5</a> (Zero matrix is the additive identity)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-matadd-identity" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Zero matrix is the additive identity)</strong></span> For an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>:</p>
-<p><span id="eqn-5baa5bef" class="equation-anchor-auto"><span class="math display">\[\mathbf{A} + \mathbf{0}_{m \times n} = \mathbf{A}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matadd-identity-proof" class="quarto-xref">Exercise&nbsp;13</a> (Proving that the zero matrix is the additive identity)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matadd-identity-proof" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 13 (Proving that the zero matrix is the additive identity)</strong></span> <a href="#thm-matadd-identity" class="quarto-xref">Theorem&nbsp;5</a> says that adding the <a href="#def-zero-matrix">zero matrix</a> leaves a <a href="#def-matrix">matrix</a> unchanged, just as adding the number <span class="math inline">\(0\)</span> leaves a number unchanged.</p>
-<p>Prove <a href="#thm-matadd-identity" class="quarto-xref">Theorem&nbsp;5</a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Express the <span class="math inline">\((i, j)\)</span> entry of <span class="math inline">\(\mathbf{A} + \mathbf{0}_{m \times n}\)</span> with <a href="#def-matrix-addition" class="quarto-xref">Definition&nbsp;8</a>, and use that every entry of <span class="math inline">\(\mathbf{0}_{m \times n}\)</span> is <span class="math inline">\(0\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matadd-identity-proof" class="quarto-xref">Solution&nbsp;13</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-59" class="callout-59-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matadd-identity-proof" class="proof solution">
-<p><span class="proof-title"><em>Solution 13</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrices</a>, so they are <a href="#def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
-<p><span id="eqn-2d77b9a3" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(\mathbf{A} + \mathbf{0}_{m \times n})_{ij}
-&amp;= a_{ij} + (\mathbf{0}_{m \times n})_{ij}
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\\
-&amp;= a_{ij} + 0
-&amp;&amp; \text{(}\href{#def-zero-matrix}{\text{Definition~7}}\text{)}
-\\
-&amp;= a_{ij}.
-&amp;&amp; \text{(adding } 0 \text{ to a number leaves it unchanged)}
-\end{aligned}
-\]</span></span></p>
-<p>So <span class="math inline">\(\mathbf{A} + \mathbf{0}_{m \times n} = \mathbf{A}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-matadd-inverse" class="quarto-xref">Theorem&nbsp;6</a> (Additive inverse)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-matadd-inverse" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Additive inverse)</strong></span> For any <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, the <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(-\mathbf{A}\)</span> (defined by <span class="math inline">\((-\mathbf{A})_{ij} = -a_{ij}\)</span>) satisfies:</p>
-<p><span id="eqn-316217ed" class="equation-anchor-auto"><span class="math display">\[\mathbf{A} + (-\mathbf{A}) = \mathbf{0}_{m \times n}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-matadd-inverse-proof" class="quarto-xref">Exercise&nbsp;14</a> (Proving that a matrix plus its negation is zero)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-matadd-inverse-proof" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 14 (Proving that a matrix plus its negation is zero)</strong></span> <a href="#thm-matadd-inverse" class="quarto-xref">Theorem&nbsp;6</a> says that adding <span class="math inline">\(-\mathbf{A}\)</span> to a <a href="#def-matrix">matrix</a> <span class="math inline">\(\mathbf{A}\)</span> gives the <a href="#def-zero-matrix">zero matrix</a>, just as adding <span class="math inline">\(-a\)</span> to a number <span class="math inline">\(a\)</span> gives <span class="math inline">\(0\)</span>. Here <span class="math inline">\(-\mathbf{A}\)</span>, the negation of <span class="math inline">\(\mathbf{A}\)</span>, negates every entry of <span class="math inline">\(\mathbf{A}\)</span>.</p>
-<p>Prove <a href="#thm-matadd-inverse" class="quarto-xref">Theorem&nbsp;6</a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Express the <span class="math inline">\((i, j)\)</span> entry of <span class="math inline">\(\mathbf{A} + (-\mathbf{A})\)</span> with <a href="#def-matrix-addition" class="quarto-xref">Definition&nbsp;8</a>, and use <span class="math inline">\((-\mathbf{A})_{ij} = -a_{ij}\)</span> from <a href="#thm-matadd-inverse" class="quarto-xref">Theorem&nbsp;6</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-matadd-inverse-proof" class="quarto-xref">Solution&nbsp;14</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-63" class="callout-63-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-matadd-inverse-proof" class="proof solution">
-<p><span class="proof-title"><em>Solution 14</em>. </span>Both sides are <span class="math inline">\(m \times n\)</span> <a href="#def-matrix">matrices</a>, so they are <a href="#def-matrix-equality">equal</a> when their <span class="math inline">\((i, j)\)</span> entries agree for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. For each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>,</p>
-<p><span id="eqn-fa448b49" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-(\mathbf{A} + (-\mathbf{A}))_{ij}
-&amp;= a_{ij} + (-\mathbf{A})_{ij}
-&amp;&amp; \text{(}\href{#def-matrix-addition}{\text{Definition~8}}\text{)}
-\\
-&amp;= a_{ij} + (-a_{ij})
-&amp;&amp; \text{(definition of } -\mathbf{A} \text{ in }\href{#thm-matadd-inverse}{\text{Theorem~6}}\text{)}
-\\
-&amp;= 0
-&amp;&amp; \text{(a number plus its negative is } 0 \text{)}
-\\
-&amp;= (\mathbf{0}_{m \times n})_{ij}.
-&amp;&amp; \text{(}\href{#def-zero-matrix}{\text{Definition~7}}\text{)}
-\end{aligned}
-\]</span></span></p>
-<p>So <span class="math inline">\(\mathbf{A} + (-\mathbf{A}) = \mathbf{0}_{m \times n}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="scalar-multiplication" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Scalar multiplication</h1>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-scalar-mult" class="quarto-xref">Definition&nbsp;9</a> (Scalar multiplication)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-scalar-mult" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Scalar multiplication)</strong></span> The <strong>scalar multiple</strong> <span class="citation" data-cites="wikipedia_scalar_multiplication"><a href="#ref-wikipedia_scalar_multiplication" role="doc-biblioref">[6]</a></span> of a matrix <span class="math inline">\(\mathbf{A}\)</span> by a scalar <span class="math inline">\(c\)</span> is:</p>
-<p><span id="eqn-83e5620b" class="equation-anchor-auto"><span class="math display">\[(c\mathbf{A})_{ij} = c \cdot a_{ij}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-scalar-mult" class="quarto-xref">Example&nbsp;7</a> (A scalar multiple)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-65" class="callout-65-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-scalar-mult" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A scalar multiple)</strong></span> <span id="eqn-65ad17d8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-3 \begin{bmatrix} 1 &amp; -2 \\ 0 &amp; 4 \end{bmatrix}
-&amp;= \begin{bmatrix} 3 \cdot 1 &amp; 3 \cdot(-2) \\ 3 \cdot 0 &amp; 3 \cdot 4 \end{bmatrix} \\
-&amp;= \begin{bmatrix} 3 &amp; -6 \\ 0 &amp; 12 \end{bmatrix}.
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-scalar-mult-practice" class="quarto-xref">Exercise&nbsp;15</a> (Multiplying a matrix by a negative factor)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-scalar-mult-practice" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 15 (Multiplying a matrix by a negative factor)</strong></span> A <a href="#def-scalar-mult">scalar multiple</a> rescales every entry of a <a href="#def-matrix">matrix</a> by the same factor, as when a table of distances is converted from meters to centimeters. A negative factor flips the sign of every entry, and a factor between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> shrinks every entry toward <span class="math inline">\(0\)</span>. Let</p>
-<p><span id="eqn-f23e8037" class="equation-anchor-auto"><span class="math display">\[
-\mathbf{C} = \begin{bmatrix} 4 &amp; -2 \\ 0 &amp; 6 \end{bmatrix}.
-\]</span></span></p>
-<p>Compute <span class="math inline">\(-\frac{1}{2} \mathbf{C}\)</span>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Multiply each entry by <span class="math inline">\(-\frac{1}{2}\)</span>, as in <a href="#exm-scalar-mult" class="quarto-xref">Example&nbsp;7</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-scalar-mult-practice" class="quarto-xref">Solution&nbsp;15</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-68" class="callout-68-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-scalar-mult-practice" class="proof solution">
-<p><span class="proof-title"><em>Solution 15</em>. </span><span id="eqn-1b48d924" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
--\frac{1}{2} \mathbf{C}
-&amp;= \begin{bmatrix}
--\frac{1}{2} \cdot 4 &amp; -\frac{1}{2} \cdot(-2) \\
--\frac{1}{2} \cdot 0 &amp; -\frac{1}{2} \cdot 6
-\end{bmatrix}
-&amp;&amp; \text{(}\href{#def-scalar-mult}{\text{Definition~9}}\text{)}
-\\
-&amp;= \begin{bmatrix} -2 &amp; 1 \\ 0 &amp; -3 \end{bmatrix}.
-&amp;&amp; \text{(multiply)}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-matrices.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-matrices.html" + location.search + location.hash);
+</script>
+<p>This page moved to <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html">Matrices</a> in the Linear Algebra for Data Science notes.</p>
 
 
 <!-- -->
@@ -3288,56 +1530,7 @@ window.addEventListener("load", function () {
 window.addEventListener("hashchange", revealEquationHashTarget);
 </script>
 
-<script>
-(function () {
-  var moved = {"a-1-times-1-product-equals-its-own-transpose":"linear-algebra-matrix-multiplication.html","a-function-that-is-not-additive":"linear-algebra-linear-maps.html","a-line-in-reals2-and-why-the-normal-vector-must-be-nonzero":"linear-algebra-linear-maps.html","a-linear-function-from-reals2-to-reals":"linear-algebra-linear-maps.html","a-linear-map-and-two-functions-that-are-not":"linear-algebra-linear-maps.html","a-linear-map-preserves-linear-combinations":"linear-algebra-linear-maps.html","a-linear-map-sends-zero-to-zero":"linear-algebra-linear-maps.html","a-linear-operator-and-a-linear-map-that-is-not-one":"linear-algebra-linear-maps.html","a-matrix-vector-product-with-more-columns-than-rows":"linear-algebra-matrix-multiplication.html","a-product-that-the-shape-rule-rules-out":"linear-algebra-matrix-multiplication.html","a-translation-moves-every-point-by-the-same-vector":"linear-algebra-linear-maps.html","absolute-value-is-a-homomorphism-for-multiplication":"linear-algebra-linear-maps.html","absorbing-an-offset-into-a-dot-product-with-the-augmented-vector":"linear-algebra-linear-maps.html","adding-the-diagonal-entries-of-a-square-matrix":"linear-algebra-matrix-multiplication.html","additive-function":"linear-algebra-linear-maps.html","affine-map-affine-transformation-affine-function":"linear-algebra-linear-maps.html","an-additive-function":"linear-algebra-linear-maps.html","an-affine-function-as-a-dot-product-with-an-augmented-vector":"linear-algebra-linear-maps.html","an-affine-function-is-a-dot-product-with-the-augmented-vector":"linear-algebra-linear-maps.html","an-affine-function-of-two-inputs":"linear-algebra-linear-maps.html","an-affine-map-determines-its-matrix-and-offset":"linear-algebra-linear-maps.html","an-affine-map-is-linear-exactly-when-its-offset-is-zero":"linear-algebra-linear-maps.html","an-affine-map-sends-zero-to-its-offset":"linear-algebra-linear-maps.html","augmented-vector":"linear-algebra-linear-maps.html","checking-whether-a-vector-solves-a-linear-system":"linear-algebra-matrix-multiplication.html","choosing-a-constant-that-makes-an-affine-map-linear":"linear-algebra-linear-maps.html","comparing-matra-matrbmatra-matrb-with-the-rule-for-numbers":"linear-algebra-matrix-multiplication.html","computing-the-product-of-a-2-times-3-and-a-3-times-2-matrix":"linear-algebra-matrix-multiplication.html","cor-linear-is-affine":"linear-algebra-linear-maps.html","cor-linear-scalar":"linear-algebra-linear-maps.html","counting-the-off-diagonal-entries-of-a-square-matrix":"linear-algebra-matrix-multiplication.html","cubing-preserves-multiplication-but-not-addition":"linear-algebra-linear-maps.html","def-additive-function":"linear-algebra-linear-maps.html","def-affine-map":"linear-algebra-linear-maps.html","def-affine-offset":"linear-algebra-linear-maps.html","def-augmented-vector":"linear-algebra-linear-maps.html","def-diagonal-entry":"linear-algebra-matrix-multiplication.html","def-homogeneous-function":"linear-algebra-linear-maps.html","def-homomorphism":"linear-algebra-linear-maps.html","def-hyperplane":"linear-algebra-linear-maps.html","def-identity-matrix":"linear-algebra-matrix-multiplication.html","def-linear-map":"linear-algebra-linear-maps.html","def-linear-operator":"linear-algebra-linear-maps.html","def-linear-system":"linear-algebra-matrix-multiplication.html","def-main-diagonal":"linear-algebra-matrix-multiplication.html","def-matrix-mult":"linear-algebra-matrix-multiplication.html","def-matrix-of-linear-map":"linear-algebra-linear-maps.html","def-matvec-mult":"linear-algebra-matrix-multiplication.html","def-normal-vector":"linear-algebra-linear-maps.html","def-off-diagonal-entry":"linear-algebra-matrix-multiplication.html","def-preserves-operation":"linear-algebra-linear-maps.html","def-shape-rule":"linear-algebra-matrix-multiplication.html","def-slope-affine-map":"linear-algebra-linear-maps.html","def-square-matrix":"linear-algebra-matrix-multiplication.html","def-translation":"linear-algebra-linear-maps.html","diagonal-entries-of-a-square-and-a-non-square-matrix":"linear-algebra-matrix-multiplication.html","diagonal-entry":"linear-algebra-matrix-multiplication.html","dot-product-as-matrix-multiplication":"linear-algebra-matrix-multiplication.html","each-entry-is-a-dot-product":"linear-algebra-matrix-multiplication.html","eq-additive-function":"linear-algebra-linear-maps.html","eq-additive-function-double":"linear-algebra-linear-maps.html","eq-affine-function-reading-one-input":"linear-algebra-linear-maps.html","eq-affine-function-two-inputs":"linear-algebra-linear-maps.html","eq-affine-linear-iff":"linear-algebra-linear-maps.html","eq-affine-map":"linear-algebra-linear-maps.html","eq-affine-map-unique":"linear-algebra-linear-maps.html","eq-affine-map-zero":"linear-algebra-linear-maps.html","eq-augmented-vector-affine":"linear-algebra-linear-maps.html","eq-augmented-vector-affine-one-input":"linear-algebra-linear-maps.html","eq-augmented-vector-affine-proof":"linear-algebra-linear-maps.html","eq-augmented-vector-misaligned":"linear-algebra-linear-maps.html","eq-augmented-vector-misaligned-example":"linear-algebra-linear-maps.html","eq-homogeneous-function":"linear-algebra-linear-maps.html","eq-homomorphism-abs":"linear-algebra-linear-maps.html","eq-hyperplane":"linear-algebra-linear-maps.html","eq-linear-is-affine":"linear-algebra-linear-maps.html","eq-linear-scalar":"linear-algebra-linear-maps.html","eq-preserves-operation":"linear-algebra-linear-maps.html","eq-preserves-operation-cube":"linear-algebra-linear-maps.html","eq-preserves-operation-exp":"linear-algebra-linear-maps.html","eq-shape-rule":"linear-algebra-matrix-multiplication.html","eq-slope-affine-map":"linear-algebra-linear-maps.html","evaluating-a-linear-map-from-its-values-on-the-indicator-vectors":"linear-algebra-linear-maps.html","evaluating-a-linear-map-on-a-linear-combination":"linear-algebra-linear-maps.html","evaluating-a-product-of-a-vector-a-matrix-and-a-vector":"linear-algebra-matrix-multiplication.html","every-linear-map-is-affine":"linear-algebra-linear-maps.html","every-linear-map-is-multiplication-by-a-matrix":"linear-algebra-linear-maps.html","exm-additive-function":"linear-algebra-linear-maps.html","exm-affine-function-two-inputs":"linear-algebra-linear-maps.html","exm-affine-linear-iff":"linear-algebra-linear-maps.html","exm-augmented-vector":"linear-algebra-linear-maps.html","exm-augmented-vector-affine":"linear-algebra-linear-maps.html","exm-dot-product-matmul":"linear-algebra-matrix-multiplication.html","exm-homogeneous-function":"linear-algebra-linear-maps.html","exm-homomorphism":"linear-algebra-linear-maps.html","exm-hyperplane":"linear-algebra-linear-maps.html","exm-identity-matrix":"linear-algebra-matrix-multiplication.html","exm-linear-map":"linear-algebra-linear-maps.html","exm-linear-map-matrix":"linear-algebra-linear-maps.html","exm-linear-map-zero":"linear-algebra-linear-maps.html","exm-linear-operator":"linear-algebra-linear-maps.html","exm-linear-scalar":"linear-algebra-linear-maps.html","exm-linear-system":"linear-algebra-matrix-multiplication.html","exm-main-diagonal":"linear-algebra-matrix-multiplication.html","exm-matmul-product-of-sums":"linear-algebra-matrix-multiplication.html","exm-not-additive-function":"linear-algebra-linear-maps.html","exm-preserves-operation":"linear-algebra-linear-maps.html","exm-preserves-operation-exp":"linear-algebra-linear-maps.html","exm-scalar-transpose":"linear-algebra-matrix-multiplication.html","exm-shape-rule":"linear-algebra-matrix-multiplication.html","exm-shape-rule-undefined":"linear-algebra-matrix-multiplication.html","exm-slope-affine-map":"linear-algebra-linear-maps.html","exm-square-matrix":"linear-algebra-matrix-multiplication.html","exm-translation":"linear-algebra-linear-maps.html","exr-additive-product":"linear-algebra-linear-maps.html","exr-affine-linear-iff-practice":"linear-algebra-linear-maps.html","exr-affine-map-practice":"linear-algebra-linear-maps.html","exr-affine-map-unique-practice":"linear-algebra-linear-maps.html","exr-affine-map-zero-practice":"linear-algebra-linear-maps.html","exr-affine-offset-practice":"linear-algebra-linear-maps.html","exr-augmented-vector-misaligned":"linear-algebra-linear-maps.html","exr-augmented-vector-misaligned-example":"linear-algebra-linear-maps.html","exr-augmented-vector-practice":"linear-algebra-linear-maps.html","exr-diagonal-entries-practice":"linear-algebra-matrix-multiplication.html","exr-homogeneous-absolute-value":"linear-algebra-linear-maps.html","exr-hyperplane-practice":"linear-algebra-linear-maps.html","exr-identity-matrix-shape":"linear-algebra-matrix-multiplication.html","exr-identity-product-practice":"linear-algebra-matrix-multiplication.html","exr-linear-is-affine-practice":"linear-algebra-linear-maps.html","exr-linear-map-lincom-practice":"linear-algebra-linear-maps.html","exr-linear-map-matrix-practice":"linear-algebra-linear-maps.html","exr-linear-map-practice":"linear-algebra-linear-maps.html","exr-linear-map-zero-practice":"linear-algebra-linear-maps.html","exr-linear-operator-practice":"linear-algebra-linear-maps.html","exr-linear-scalar-practice":"linear-algebra-linear-maps.html","exr-linear-system-check":"linear-algebra-matrix-multiplication.html","exr-main-diagonal-practice":"linear-algebra-matrix-multiplication.html","exr-matmul-assoc-practice":"linear-algebra-matrix-multiplication.html","exr-matmul-distrib-proof":"linear-algebra-matrix-multiplication.html","exr-matmul-product-of-sums-practice":"linear-algebra-matrix-multiplication.html","exr-matrix-map-linear-practice":"linear-algebra-linear-maps.html","exr-matrix-mult-practice":"linear-algebra-matrix-multiplication.html","exr-matrix-of-linear-map-practice":"linear-algebra-linear-maps.html","exr-matvec-practice":"linear-algebra-matrix-multiplication.html","exr-normal-vector-practice":"linear-algebra-linear-maps.html","exr-off-diagonal-count":"linear-algebra-matrix-multiplication.html","exr-scalar-transpose-practice":"linear-algebra-matrix-multiplication.html","exr-shape-rule":"linear-algebra-matrix-multiplication.html","exr-square-matrix-practice":"linear-algebra-matrix-multiplication.html","exr-translation-practice":"linear-algebra-linear-maps.html","exr-transpose-product-practice":"linear-algebra-matrix-multiplication.html","exr-transpose-sum-practice":"linear-algebra-matrix-multiplication.html","exr-which-are-linear":"linear-algebra-linear-maps.html","exr-write-in-matrix-form":"linear-algebra-linear-maps.html","exr-write-in-matrix-form-score":"linear-algebra-linear-maps.html","fig-hyperplane-line":"linear-algebra-linear-maps.html","fig-tilt-a-plane":"linear-algebra-linear-maps.html","finding-a-normal-vector-of-a-plane-in-reals3":"linear-algebra-linear-maps.html","finding-the-matrix-of-a-linear-map":"linear-algebra-linear-maps.html","finding-the-matrix-of-a-linear-map-into-reals3":"linear-algebra-linear-maps.html","finding-the-translation-that-moves-one-point-to-another":"linear-algebra-linear-maps.html","finding-the-weight-vector-of-a-linear-score":"linear-algebra-linear-maps.html","grouping-a-product-of-three-matrices":"linear-algebra-matrix-multiplication.html","hint-15":"linear-algebra-linear-maps.html","hint-16":"linear-algebra-linear-maps.html","hint-17":"linear-algebra-linear-maps.html","hint-18":"linear-algebra-linear-maps.html","hint-19":"linear-algebra-linear-maps.html","homogeneous-function":"linear-algebra-linear-maps.html","homogeneous-functions-and-one-that-is-not":"linear-algebra-linear-maps.html","homomorphism":"linear-algebra-linear-maps.html","hyperplane":"linear-algebra-linear-maps.html","hyperplane-line-fig-python":"linear-algebra-linear-maps.html","hyperplane-line-fig-r":"linear-algebra-linear-maps.html","identity-matrix":"linear-algebra-matrix-multiplication.html","identity-matrix-is-a-multiplicative-identity":"linear-algebra-matrix-multiplication.html","linear-and-affine-maps":"linear-algebra-linear-maps.html","linear-functions-from-vectors-to-numbers":"linear-algebra-linear-maps.html","linear-in-this-site-and-in-machine-learning-and-statistics":"linear-algebra-linear-maps.html","linear-map-linear-transformation-linear-function":"linear-algebra-linear-maps.html","linear-operator":"linear-algebra-linear-maps.html","linear-system-system-of-linear-equations":"linear-algebra-matrix-multiplication.html","main-diagonal":"linear-algebra-matrix-multiplication.html","matching-the-offsets-of-two-formulas-for-one-affine-map":"linear-algebra-linear-maps.html","matrix-multiplication":"linear-algebra-matrix-multiplication.html","matrix-multiplication-1":"linear-algebra-matrix-multiplication.html","matrix-multiplication-is-associative":"linear-algebra-matrix-multiplication.html","matrix-multiplication-is-distributive-over-addition":"linear-algebra-matrix-multiplication.html","matrix-multiplication-is-not-commutative":"linear-algebra-matrix-multiplication.html","matrix-of-a-linear-map":"linear-algebra-linear-maps.html","matrix-vector-multiplication":"linear-algebra-matrix-multiplication.html","matrix-vector-multiplication-1":"linear-algebra-matrix-multiplication.html","multiplying-by-a-matrix-is-a-linear-map":"linear-algebra-linear-maps.html","multiplying-by-an-identity-matrix":"linear-algebra-matrix-multiplication.html","normal-vector-of-a-hyperplane":"linear-algebra-linear-maps.html","off-diagonal-entry":"linear-algebra-matrix-multiplication.html","offset-of-an-affine-map-intercept-bias":"linear-algebra-linear-maps.html","one-input":"linear-algebra-linear-maps.html","preserving-an-operation":"linear-algebra-linear-maps.html","product-of-two-sums-of-matrices":"linear-algebra-matrix-multiplication.html","proving-that-matrix-multiplication-distributes-from-the-left":"linear-algebra-matrix-multiplication.html","putting-the-1-at-the-wrong-end":"linear-algebra-linear-maps.html","python":"linear-algebra-linear-maps.html","r":"linear-algebra-linear-maps.html","reading-an-affine-functions-intercept-term-and-slopes":"linear-algebra-linear-maps.html","reading-off-the-offset-of-an-affine-map":"linear-algebra-linear-maps.html","reading-off-the-slopes":"linear-algebra-linear-maps.html","real-valued-affine-maps":"linear-algebra-linear-maps.html","recognizing-a-linear-map-as-multiplication-by-a-matrix":"linear-algebra-linear-maps.html","recovering-a-column-of-an-affine-maps-matrix-from-two-values":"linear-algebra-linear-maps.html","rem-affine-function-reading":"linear-algebra-linear-maps.html","rem-affine-map-real-valued":"linear-algebra-linear-maps.html","rem-identity-matrix-kronecker-delta":"linear-algebra-matrix-multiplication.html","rem-linear-affine-terminology":"linear-algebra-linear-maps.html","rem-matmul-not-commutative":"linear-algebra-matrix-multiplication.html","rem-matvec-row-dot-products":"linear-algebra-matrix-multiplication.html","rem-translation-moves-every-point":"linear-algebra-linear-maps.html","rem-transpose-product-order":"linear-algebra-matrix-multiplication.html","ruling-out-a-linear-map-from-its-value-at-zero":"linear-algebra-linear-maps.html","ruling-out-linearity-at-zero":"linear-algebra-linear-maps.html","score-a-patient":"linear-algebra-linear-maps.html","shape-of-a-product-of-three-matrices":"linear-algebra-matrix-multiplication.html","shape-rule":"linear-algebra-matrix-multiplication.html","slope-of-an-input":"linear-algebra-linear-maps.html","sol-additive-product":"linear-algebra-linear-maps.html","sol-affine-linear-iff-practice":"linear-algebra-linear-maps.html","sol-affine-map-practice":"linear-algebra-linear-maps.html","sol-affine-map-unique-practice":"linear-algebra-linear-maps.html","sol-affine-map-zero-practice":"linear-algebra-linear-maps.html","sol-affine-offset-practice":"linear-algebra-linear-maps.html","sol-augmented-vector-misaligned":"linear-algebra-linear-maps.html","sol-augmented-vector-misaligned-example":"linear-algebra-linear-maps.html","sol-augmented-vector-practice":"linear-algebra-linear-maps.html","sol-diagonal-entries-practice":"linear-algebra-matrix-multiplication.html","sol-homogeneous-absolute-value":"linear-algebra-linear-maps.html","sol-hyperplane-practice":"linear-algebra-linear-maps.html","sol-identity-matrix-shape":"linear-algebra-matrix-multiplication.html","sol-identity-product-practice":"linear-algebra-matrix-multiplication.html","sol-linear-is-affine-practice":"linear-algebra-linear-maps.html","sol-linear-map-lincom-practice":"linear-algebra-linear-maps.html","sol-linear-map-matrix-practice":"linear-algebra-linear-maps.html","sol-linear-map-practice":"linear-algebra-linear-maps.html","sol-linear-map-zero-practice":"linear-algebra-linear-maps.html","sol-linear-operator-practice":"linear-algebra-linear-maps.html","sol-linear-scalar-practice":"linear-algebra-linear-maps.html","sol-linear-system-check":"linear-algebra-matrix-multiplication.html","sol-main-diagonal-practice":"linear-algebra-matrix-multiplication.html","sol-matmul-assoc-practice":"linear-algebra-matrix-multiplication.html","sol-matmul-distrib-proof":"linear-algebra-matrix-multiplication.html","sol-matmul-product-of-sums-practice":"linear-algebra-matrix-multiplication.html","sol-matrix-map-linear-practice":"linear-algebra-linear-maps.html","sol-matrix-mult-practice":"linear-algebra-matrix-multiplication.html","sol-matrix-of-linear-map-practice":"linear-algebra-linear-maps.html","sol-matvec-practice":"linear-algebra-matrix-multiplication.html","sol-normal-vector-practice":"linear-algebra-linear-maps.html","sol-off-diagonal-count":"linear-algebra-matrix-multiplication.html","sol-scalar-transpose-practice":"linear-algebra-matrix-multiplication.html","sol-shape-rule":"linear-algebra-matrix-multiplication.html","sol-square-matrix-practice":"linear-algebra-matrix-multiplication.html","sol-translation-practice":"linear-algebra-linear-maps.html","sol-transpose-product-practice":"linear-algebra-matrix-multiplication.html","sol-transpose-sum-practice":"linear-algebra-matrix-multiplication.html","sol-which-are-linear":"linear-algebra-linear-maps.html","sol-write-in-matrix-form":"linear-algebra-linear-maps.html","sol-write-in-matrix-form-score":"linear-algebra-linear-maps.html","square-and-identity-matrices":"linear-algebra-matrix-multiplication.html","square-and-not-square":"linear-algebra-matrix-multiplication.html","square-matrix":"linear-algebra-matrix-multiplication.html","testing-whether-a-difference-of-scaled-measurements-is-a-linear-map":"linear-algebra-linear-maps.html","testing-whether-a-linear-score-is-an-affine-map":"linear-algebra-linear-maps.html","testing-whether-a-projection-is-a-linear-operator":"linear-algebra-linear-maps.html","testing-whether-a-rescale-and-shift-is-an-affine-map":"linear-algebra-linear-maps.html","testing-whether-a-vertical-line-is-a-hyperplane":"linear-algebra-linear-maps.html","testing-whether-the-absolute-value-is-homogeneous":"linear-algebra-linear-maps.html","testing-whether-x_1-x_2-is-additive":"linear-algebra-linear-maps.html","the-3-times-3-identity":"linear-algebra-matrix-multiplication.html","the-exponential-function-preserves-addition-as-multiplication":"linear-algebra-linear-maps.html","the-identity-matrix-and-the-kronecker-delta":"linear-algebra-matrix-multiplication.html","the-main-diagonal-of-a-tall-matrix":"linear-algebra-matrix-multiplication.html","the-order-of-the-factors-in-a-transposed-square-product":"linear-algebra-matrix-multiplication.html","the-order-of-the-factors-reverses":"linear-algebra-matrix-multiplication.html","the-wrong-end-for-a-two-input-function":"linear-algebra-linear-maps.html","thm-affine-linear-iff":"linear-algebra-linear-maps.html","thm-affine-map-unique":"linear-algebra-linear-maps.html","thm-affine-map-zero":"linear-algebra-linear-maps.html","thm-augmented-vector-affine":"linear-algebra-linear-maps.html","thm-identity":"linear-algebra-matrix-multiplication.html","thm-linear-map-lincom":"linear-algebra-linear-maps.html","thm-linear-map-matrix":"linear-algebra-linear-maps.html","thm-linear-map-zero":"linear-algebra-linear-maps.html","thm-matmul-assoc":"linear-algebra-matrix-multiplication.html","thm-matmul-distrib":"linear-algebra-matrix-multiplication.html","thm-matmul-product-of-sums":"linear-algebra-matrix-multiplication.html","thm-matrix-map-linear":"linear-algebra-linear-maps.html","thm-scalar-transpose":"linear-algebra-matrix-multiplication.html","thm-transpose-product":"linear-algebra-matrix-multiplication.html","thm-transpose-sum":"linear-algebra-matrix-multiplication.html","translating-two-points":"linear-algebra-linear-maps.html","translation":"linear-algebra-linear-maps.html","transpose-of-a-product":"linear-algebra-matrix-multiplication.html","transpose-of-a-sum":"linear-algebra-matrix-multiplication.html","transposes-of-sums-and-products":"linear-algebra-matrix-multiplication.html","transposing-a-sum-of-two-matrices":"linear-algebra-matrix-multiplication.html","two-affine-maps-with-the-same-matrix":"linear-algebra-linear-maps.html","two-equations-in-two-unknowns":"linear-algebra-matrix-multiplication.html","two-ways-to-write-the-same-number":"linear-algebra-matrix-multiplication.html","whether-a-data-matrix-times-its-transpose-is-square":"linear-algebra-matrix-multiplication.html","whether-a-matrix-with-the-identity-pattern-is-an-identity-matrix":"linear-algebra-matrix-multiplication.html","which-of-these-are-affine-in-vec-w":"linear-algebra-linear-maps.html","which-of-these-products-are-defined":"linear-algebra-matrix-multiplication.html","why-the-middle-terms-do-not-combine":"linear-algebra-matrix-multiplication.html","write-a-rule-in-matrix-form":"linear-algebra-linear-maps.html"};
-  function follow() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (id && !document.getElementById(id) && moved[id]) {
-      location.replace(moved[id] + location.hash);
-    }
-  }
-  follow();
-  window.addEventListener('hashchange', follow);
-})();
-</script>
-</section>
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
-<ul>
-<li><a href="#def-matrix"><span class="quarto-xref">Definition&nbsp;1</span> (Matrix)</a></li>
-<li><a href="#def-matrix-equality"><span class="quarto-xref">Definition&nbsp;2</span> (Equal matrices)</a></li>
-<li><a href="#def-matrix-row"><span class="quarto-xref">Definition&nbsp;3</span> (Row of a matrix)</a></li>
-<li><a href="#def-matrix-column"><span class="quarto-xref">Definition&nbsp;4</span> (Column of a matrix)</a></li>
-<li><a href="#def-tensor"><span class="quarto-xref">Definition&nbsp;5</span> (Tensor)</a></li>
-<li><a href="#def-matrix-transpose"><span class="quarto-xref">Definition&nbsp;6</span> (Matrix transpose)</a></li>
-<li><a href="#def-zero-matrix"><span class="quarto-xref">Definition&nbsp;7</span> (Zero matrix)</a></li>
-<li><a href="#def-matrix-addition"><span class="quarto-xref">Definition&nbsp;8</span> (Matrix addition)</a></li>
-<li><a href="#def-scalar-mult"><span class="quarto-xref">Definition&nbsp;9</span> (Scalar multiplication)</a></li>
-</ul>
-
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_matrix_mathematics" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Matrix (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_(mathematics)">https://en.wikipedia.org/wiki/Matrix_(mathematics)</a></div>
-</div>
-<div id="ref-wikipedia_tensor" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Tensor — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Tensor">https://en.wikipedia.org/wiki/Tensor</a></div>
-</div>
-<div id="ref-wikipedia_transpose" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Transpose — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Transpose">https://en.wikipedia.org/wiki/Transpose</a></div>
-</div>
-<div id="ref-wikipedia_zero_matrix" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Zero matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Zero_matrix">https://en.wikipedia.org/wiki/Zero_matrix</a></div>
-</div>
-<div id="ref-wikipedia_matrix_addition" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Matrix addition — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Matrix_addition">https://en.wikipedia.org/wiki/Matrix_addition</a></div>
-</div>
-<div id="ref-wikipedia_scalar_multiplication" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Scalar multiplication — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Scalar_multiplication">https://en.wikipedia.org/wiki/Scalar_multiplication</a></div>
-</div>
-</div></section></div></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
@@ -4428,50 +2621,24 @@ document.querySelectorAll("main table").forEach(function (t) {
   </script>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
-      <a href="./linear-algebra-vectors.html" class="pagination-link" aria-label="Vectors">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Vectors</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./linear-algebra-matrix-multiplication.html" class="pagination-link" aria-label="Matrix Multiplication">
-        <span class="nav-page-text">Matrix Multiplication</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Matrices"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-matrices-slides.html</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-matrices-handout.pdf</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: linear-algebra-matrices.docx</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - split-page-headings.lua</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">redirect-stub:</span><span class="co"> true</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-matrices.html"&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;script&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="in">// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="in">// Send the reader, with any #id, to the same page there; the ids did not change.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="in">location.replace("https://morrison-lab.github.io/lads/linear-algebra-matrices.html" + location.search + location.hash);</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/script&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu"># Matrices</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_intro.qmd &gt;}}</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Matrix transpose {#sec-matrix-transpose}</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose.qmd &gt;}}</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## Matrix addition</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_addition.qmd &gt;}}</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## Scalar multiplication</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_scalar_mult.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>This page moved to <span class="co">[</span><span class="ot">Matrices</span><span class="co">](https://morrison-lab.github.io/lads/linear-algebra-matrices.html)</span> in the Linear Algebra for Data Science notes.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -4481,7 +2648,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     </div>   
     <div class="nav-footer-center">
 <p>Built with <a href="https://quarto.org/">Quarto</a></p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/linear-algebra-matrices.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/linear-algebra-matrices.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/linear-algebra-matrices.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/linear-algebra-matrices.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
