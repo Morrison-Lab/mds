@@ -125,7 +125,7 @@ These resources cover related material.
   - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)
     covers limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series, overlapping with our [calculus](calculus.qmd) page.
   - [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
-    covers gradient descent and backpropagation calculus, visualizing multivariable optimization in connection with our [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) and [optimization](https://morrison-lab.github.io/vcods/optimization.html) pages.
+    covers gradient descent and backpropagation calculus, visualizing multivariable optimization in connection with our [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) and [optimization](https://morrison-lab.github.io/vcods/optimization.html) pages. <!-- check-term-links: allow: lists the topics of an external video series, whose terms the linked vcods pages define -->
 
 # Using these notes in another site {.unnumbered}
 
