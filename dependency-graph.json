@@ -5150,6 +5150,26 @@
    "title": "Symmetry of the Hessian",
    "external": false,
    "position": 10
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-constant-wrt-vector",
+   "kind": "def",
+   "title": "constant wrt vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-constant-wrt-vector"
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-ball",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-ball",
+   "kind": "def",
+   "title": "ball",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball"
   }
  ],
  "edges": [
@@ -5183,7 +5203,7 @@
   ],
   [
    "mds/algebra-basics#def-local-minimizer",
-   "mds/vector-calculus-hessian#def-ball"
+   "vcods/vector-calculus-hessian#def-ball"
   ],
   [
    "mds/algebra-basics#def-negative-part",
@@ -6019,7 +6039,7 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-const",
-   "mds/vector-calculus-derivative-rules#def-constant-wrt-vector"
+   "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-const-factor",
@@ -6027,7 +6047,7 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-const-factor",
-   "mds/vector-calculus-derivative-rules#def-constant-wrt-vector"
+   "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-cos",

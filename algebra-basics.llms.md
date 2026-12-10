@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:18:22 (PST)
+Last modified: 2026-12-10 13:02:24 (PST)
 
 # 1 Equalities
 
@@ -422,7 +422,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Definition 19 (Local minimizer)** Let $A \subseteq \mathbb{R}^p$ and let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A point $x^* \in A$ is a **local minimizer** of $f$ if there is a number $\delta> 0$ such that $f(x^*) \le f(x)$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x \in A$ in the [open ball](vector-calculus-hessian.llms.md#def-ball) ${B_{\delta}\mathopen{}\left(x^*\right)\mathclose{}}$ of radius $\delta$ around $x^*$.
+> **Definition 19 (Local minimizer)** Let $A \subseteq \mathbb{R}^p$ and let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A point $x^* \in A$ is a **local minimizer** of $f$ if there is a number $\delta> 0$ such that $f(x^*) \le f(x)$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x \in A$ in the [open ball](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball) ${B_{\delta}\mathopen{}\left(x^*\right)\mathclose{}}$ of radius $\delta$ around $x^*$.
 
 > **NOTE:**
 >

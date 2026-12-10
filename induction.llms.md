@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:18:22 (PST)
+Last modified: 2026-12-10 13:02:24 (PST)
 
 This page moved to [Induction and Recursion](https://morrison-lab.github.io/mcs/induction.html) in the Math for Computer Science notes.
 

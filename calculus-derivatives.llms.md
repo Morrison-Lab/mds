@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:18:22 (PST)
+Last modified: 2026-12-10 13:02:24 (PST)
 
 # 1 Limits and derivatives
 
@@ -315,7 +315,7 @@ Last modified: 2026-12-10 02:18:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Constant rule)** If $c$ is [constant with respect to](vector-calculus-derivative-rules.llms.md#def-constant-wrt-vector) $x$, then
+> **Theorem 1 (Constant rule)** If $c$ is [constant with respect to](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-constant-wrt-vector) $x$, then
 >
 > $$\frac{\partial}{\partial x}c = 0$$
 
@@ -327,7 +327,7 @@ Last modified: 2026-12-10 02:18:22 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Constant multiple rule)** If $a$ is [constant with respect to](vector-calculus-derivative-rules.llms.md#def-constant-wrt-vector) $x$ and $y$ is a [differentiable function](#def-differentiable) of $x$, then: $$\frac{\partial}{\partial x}ay = a \frac{\partial y}{\partial x}$$
+> **Theorem 2 (Constant multiple rule)** If $a$ is [constant with respect to](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-constant-wrt-vector) $x$ and $y$ is a [differentiable function](#def-differentiable) of $x$, then: $$\frac{\partial}{\partial x}ay = a \frac{\partial y}{\partial x}$$
 
 > **TIP:**
 >
