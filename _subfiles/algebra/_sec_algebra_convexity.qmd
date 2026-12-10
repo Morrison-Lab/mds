@@ -32,6 +32,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_rem-convex-direction.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_exm-cubic-not-convex.qmd >}}
 
 {{< slidebreak >}}
