@@ -72,6 +72,8 @@ goes on to the page that now holds it.
   with epsilon-delta proofs,
   and covers tests for the [convergence](algebra-polynomials.qmd#def-convergent-sequence) of series
   and [Taylor series](calculus-taylor-series.qmd#def-taylor-series).
+  Branko Curgus's [Spring 2021 page for the course](https://faculty.curgus.wwu.edu/Courses/226_202120/226.html)
+  has its course materials.
 - [MATH 312, Proofs in Elementary Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164351)
   at Western Washington University
   covers open and closed [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) in the line and plane,
@@ -80,6 +82,8 @@ goes on to the page that now holds it.
   that is [bounded above](algebra-convexity.qmd#def-bounded-above) has a [least upper bound](algebra-convexity.qmd#def-supremum),
   and [continuous functions](calculus-integration.qmd#def-continuous),
   with an emphasis on writing proofs.
+  Branko Curgus's [Fall 2025 page for the course](https://faculty.curgus.wwu.edu/Courses/312_202540/312.html)
+  has its course materials.
 
 # References {.unnumbered}
 
