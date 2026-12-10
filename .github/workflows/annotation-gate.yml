@@ -51,6 +51,10 @@ jobs:
       # (Morrison-Lab/macros), is public, so the review workflow's
       # anonymous-clone notice is harmless.
       # Remove this if a private submodule is ever added.
+      # Tracked exception (mds#1017): CodeQL warns that it cannot read the
+      # diff of a pull request with more than 300 changed files, which only
+      # pure moves (exempt from the PR size cap) reach. CodeQL still runs.
       allow-patterns: |
         SUBMODULES_TOKEN is empty; cloning submodules anonymously
+        Cannot retrieve the full diff because there are too many \(\d+\) changed files in the pull request
     #   levels: 'warning,failure'              # skip notices
