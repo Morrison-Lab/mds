@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 # 1 Limits and derivatives
 
@@ -99,7 +99,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > $$\frac{f(c + h) - f(c)}{h},$$
 >
-> the [slope](algebra-polynomials.llms.md#def-slope) of the line through the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
+> the [slope](algebra-polynomials.llms.md#def-slope) of the line through the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
 
 > **NOTE:**
 >
@@ -242,7 +242,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Smooth function (infinitely differentiable function))** A [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) $f$ of one variable is **smooth** on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) $I$, also called **infinitely differentiable** on $I$, if it has a [derivative](#def-derivative) of every order at every [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) of $I$: the first derivative $f'$ [exists](#def-limit) on $I$, so does the [second derivative](#def-second-derivative) $f''$, and so on, each derivative being [differentiable at](#def-differentiable) every point of $I$ [\[9\]](#ref-wikipedia_smoothness).
+> **Definition 14 (Smooth function (infinitely differentiable function))** A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) $f$ of one variable is **smooth** on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) $I$, also called **infinitely differentiable** on $I$, if it has a [derivative](#def-derivative) of every order at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $I$: the first derivative $f'$ [exists](#def-limit) on $I$, so does the [second derivative](#def-second-derivative) $f''$, and so on, each derivative being [differentiable at](#def-differentiable) every point of $I$ [\[9\]](#ref-wikipedia_smoothness).
 
 > **NOTE:**
 >
@@ -966,7 +966,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > $$x \mapsto f(c) + f'(c)\,(x - c),$$
 >
-> the line through the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(c, f(c))$ with [slope](algebra-polynomials.llms.md#def-slope) $f'(c)$. The slope $f'(c)$ is also called the **tangent slope** of $f$ at $c$.
+> the line through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(c, f(c))$ with [slope](algebra-polynomials.llms.md#def-slope) $f'(c)$. The slope $f'(c)$ is also called the **tangent slope** of $f$ at $c$.
 
 > **NOTE:**
 >

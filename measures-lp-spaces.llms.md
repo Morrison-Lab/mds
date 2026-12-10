@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 > **NOTE:**
 >
@@ -156,13 +156,13 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x78b6746bda90>
-> #> [<matplotlib.lines.Line2D object at 0x78b6746bdbd0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7ce99e79da90>
+> #> [<matplotlib.lines.Line2D object at 0x7ce99e79dbd0>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x78b6746bdd10>
-> #> [<matplotlib.lines.Line2D object at 0x78b6746bde50>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7ce99e79dd10>
+> #> [<matplotlib.lines.Line2D object at 0x7ce99e79de50>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -190,11 +190,11 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (**$L^p$ space ($L^p(S, \mathcal{S}, \mu)$, $L^p(\mu)$)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). Let $p \ge 1$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). For each $f$ in the $\mathcal{L}^p$ space, let $[f]$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in $\mathcal{L}^p(S, \mathcal{S}, \mu)$ that are [equal almost everywhere](#def-equal-almost-everywhere) to $f$. The $L^p$ space $L^p(S, \mathcal{S}, \mu)$ (or simply $L^p(\mu)$) is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all such [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $[f]$, with the [norm](linear-algebra-inner-products.llms.md#def-norm) $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_p \stackrel{\text{def}}{=}\mathopen{}\left\lVert f\right\rVert\mathclose{}_p$ ($L^p$ norm).
+> **Definition 4 (**$L^p$ space ($L^p(S, \mathcal{S}, \mu)$, $L^p(\mu)$)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). Let $p \ge 1$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). For each $f$ in the $\mathcal{L}^p$ space, let $[f]$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in $\mathcal{L}^p(S, \mathcal{S}, \mu)$ that are [equal almost everywhere](#def-equal-almost-everywhere) to $f$. The $L^p$ space $L^p(S, \mathcal{S}, \mu)$ (or simply $L^p(\mu)$) is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all such [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $[f]$, with the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_p \stackrel{\text{def}}{=}\mathopen{}\left\lVert f\right\rVert\mathclose{}_p$ ($L^p$ norm).
 
 > **NOTE:**
 >
-> **Example 4 (The zero element of** $L^p$) Let $f$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 3](#exm-equal-almost-everywhere), which is $1$ at $s = 0$ and $0$ elsewhere. Then $f = 0$ [almost everywhere](measures-measure-spaces.llms.md#def-almost-everywhere), so $[f] = [0]$. Also $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p = 0$ although $f \neq 0$, so $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p = 0$ can hold for a nonzero element of $\mathcal{L}^p$; on $L^p(\mu)$, $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_p = 0$ only for $[f] = [0]$, as a [norm](linear-algebra-inner-products.llms.md#def-norm) requires.
+> **Example 4 (The zero element of** $L^p$) Let $f$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 3](#exm-equal-almost-everywhere), which is $1$ at $s = 0$ and $0$ elsewhere. Then $f = 0$ [almost everywhere](measures-measure-spaces.llms.md#def-almost-everywhere), so $[f] = [0]$. Also $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p = 0$ although $f \neq 0$, so $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p = 0$ can hold for a nonzero element of $\mathcal{L}^p$; on $L^p(\mu)$, $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_p = 0$ only for $[f] = [0]$, as a [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) requires.
 
 > **NOTE:**
 >
@@ -261,7 +261,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (**$L^\infty$ space ($L^\infty(S, \mathcal{S}, \mu)$, $L^\infty(\mu)$)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). For each $f$ in the $\mathcal{L}^\infty$ space, let $[f]$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in $\mathcal{L}^\infty(S, \mathcal{S}, \mu)$ that are [equal almost everywhere](#def-equal-almost-everywhere) to $f$. The $L^\infty$ space $L^\infty(S, \mathcal{S}, \mu)$ (or simply $L^\infty(\mu)$) is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all such [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $[f]$, with the [norm](linear-algebra-inner-products.llms.md#def-norm) $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty \stackrel{\text{def}}{=}\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty$ ([essential supremum norm](#def-essential-supremum-norm)).
+> **Definition 7 (**$L^\infty$ space ($L^\infty(S, \mathcal{S}, \mu)$, $L^\infty(\mu)$)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). For each $f$ in the $\mathcal{L}^\infty$ space, let $[f]$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in $\mathcal{L}^\infty(S, \mathcal{S}, \mu)$ that are [equal almost everywhere](#def-equal-almost-everywhere) to $f$. The $L^\infty$ space $L^\infty(S, \mathcal{S}, \mu)$ (or simply $L^\infty(\mu)$) is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all such [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $[f]$, with the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty \stackrel{\text{def}}{=}\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty$ ([essential supremum norm](#def-essential-supremum-norm)).
 
 > **NOTE:**
 >
@@ -288,7 +288,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > $$\mathopen{}\left\lVert f + g\right\rVert\mathclose{}_p \le \mathopen{}\left\lVert f\right\rVert\mathclose{}_p + \mathopen{}\left\lVert g\right\rVert\mathclose{}_p.$$
 >
-> Together with absolute homogeneity $\mathopen{}\left\lVert c f\right\rVert\mathclose{}_p = \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert f\right\rVert\mathclose{}_p$ and definiteness, Minkowski’s [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) establishes that $L^p(\mu)$ satisfies all axioms of a [normed vector space](linear-algebra-inner-products.llms.md#def-norm).
+> Together with absolute homogeneity $\mathopen{}\left\lVert c f\right\rVert\mathclose{}_p = \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert f\right\rVert\mathclose{}_p$ and definiteness, Minkowski’s [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) establishes that $L^p(\mu)$ satisfies all axioms of a [normed vector space](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm).
 
 > **NOTE:**
 >
@@ -301,7 +301,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >     &= 2
 >     \end{aligned}$$
 >
->     gives the standard vector [Cauchy-Schwarz inequality](linear-algebra-inner-products.llms.md#thm-cauchy-schwarz).
+>     gives the standard vector [Cauchy-Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz).
 >
 > 2.  **Covariance bound for random variables**: On a probability space with measure $\mathbb{P}$ ([Definition 12 in Measures and Probability Measures](measures-measure-spaces.llms.md#def-probability-measure)), taking
 >
@@ -318,7 +318,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > 1.  **Random variables, moments, and inclusion of** $L^p$ spaces: When $\mu= \mathbb{P}$ is a probability measure ([Definition 12 in Measures and Probability Measures](measures-measure-spaces.llms.md#def-probability-measure)) with total measure ${\mathbb{P}\mathopen{}\left(S\right)\mathclose{}} = 1$, an $L^p$ function is a random variable $X$ with finite $p$-th moment: $$\mathopen{}\left\lVert X\right\rVert\mathclose{}_p = \mathopen{}\left({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}^p\right]\mathclose{}}\right)\mathclose{}^{1/p}.$$ By [Jensen’s inequality](algebra-convexity.llms.md#thm-jensen), if $1 \le p \le q \le \infty$, then $\mathopen{}\left\lVert X\right\rVert\mathclose{}_p \le \mathopen{}\left\lVert X\right\rVert\mathclose{}_q$, so $L^q(P) \subseteq L^p(P)$. For instance, every random variable with finite variance ($X \in L^2$) has finite expectation ($X \in L^1$).
 >
-> 2.  **The unique Hilbert space** $L^2$ and conditional expectation: Among all $L^p$ spaces, only $L^2(\mu)$ is an [inner product space](linear-algebra-inner-products.llms.md#def-inner-product-space), equipped with the inner product ${\mathopen{}\left\langle f, g\right\rangle\mathclose{}} \stackrel{\text{def}}{=}\int_S f g \, d\mu$ (all other $L^p$ spaces fail the parallelogram law). The completeness of $L^2$ makes it a Hilbert space. In regression, the conditional expectation ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ is the orthogonal projection of $Y \in L^2$ onto the closed subspace of $L^2$ functions measurable with respect to $X$, minimizing the population mean squared error (pMSE) $\mathopen{}\left\lVert Y - g(X)\right\rVert\mathclose{}_2^2$.
+> 2.  **The unique Hilbert space** $L^2$ and conditional expectation: Among all $L^p$ spaces, only $L^2(\mu)$ is an [inner product space](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product-space), equipped with the inner product ${\mathopen{}\left\langle f, g\right\rangle\mathclose{}} \stackrel{\text{def}}{=}\int_S f g \, d\mu$ (all other $L^p$ spaces fail the parallelogram law). The completeness of $L^2$ makes it a Hilbert space. In regression, the conditional expectation ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ is the orthogonal projection of $Y \in L^2$ onto the closed subspace of $L^2$ functions measurable with respect to $X$, minimizing the population mean squared error (pMSE) $\mathopen{}\left\lVert Y - g(X)\right\rVert\mathclose{}_2^2$.
 >
 > 3.  **Loss functions, estimation, and robustness**: The choice of $p$ in $L^p$ norms defines loss functions for optimization and regression:
 >

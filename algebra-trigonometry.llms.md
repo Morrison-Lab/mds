@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 > **NOTE:**
 >
@@ -56,7 +56,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The circle constant $\tau$). Robert Palais [\[3\]](#ref-palais2001pi) and Michael Hartl [\[4\]](#ref-hartl2010tau) argue that the more natural [circle](linear-algebra-vectors.llms.md#def-circle) constant is $\tau = 2\pi \approx 6.28318$, the [ratio](algebra-sums.llms.md#def-ratio) of a circle’s circumference to its radius rather than to its diameter. Palais first made the case, and Hartl’s *Tau Manifesto* named the constant $\tau$.
+> *Remark 1* (The circle constant $\tau$). Robert Palais [\[3\]](#ref-palais2001pi) and Michael Hartl [\[4\]](#ref-hartl2010tau) argue that the more natural [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) constant is $\tau = 2\pi \approx 6.28318$, the [ratio](algebra-sums.llms.md#def-ratio) of a circle’s circumference to its radius rather than to its diameter. Palais first made the case, and Hartl’s *Tau Manifesto* named the constant $\tau$.
 >
 > Their main argument is that $\tau$ is the [radian](#def-radian) measure of one full turn, so each [fraction](algebra-sums.llms.md#def-fraction) of a turn is the same fraction of $\tau$: a quarter turn is $\tau/4$ radians, whereas with $\pi$ it is $\pi/2$ radians. [Figure 1](#fig-tau-turns) marks several [angles](#def-angle-unit-circle) on the [unit circle](#def-unit-circle) both ways. They also note how often the factor $2\pi$ appears elsewhere, for example in the constant $1/\sqrt{2\pi}$ of the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
 >
@@ -255,7 +255,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 # Further reading
 
-- Palais [\[3\]](#ref-palais2001pi) — the article that first argued for $2\pi$ as the [circle](linear-algebra-vectors.llms.md#def-circle) constant
+- Palais [\[3\]](#ref-palais2001pi) — the article that first argued for $2\pi$ as the [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) constant
 - Hartl [\[4\]](#ref-hartl2010tau) — *The Tau Manifesto*, which names that constant $\tau$
 
 # Definitions on this page

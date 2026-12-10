@@ -257,6 +257,386 @@
  ],
  "nodes": [
   {
+   "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "site": "lads",
+   "page": "linear-algebra-affine-subspaces",
+   "div": "thm-hyperplane-subspace",
+   "kind": "thm",
+   "title": "hyperplane subspace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html#thm-hyperplane-subspace"
+  },
+  {
+   "id": "lads/linear-algebra-bases#def-dimension",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
+   "kind": "def",
+   "title": "dimension",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-cholesky#thm-pd-operations",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "thm-pd-operations",
+   "kind": "thm",
+   "title": "pd operations",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-operations"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvalue",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvalue",
+   "kind": "def",
+   "title": "eigenvalue",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#thm-spectral",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "thm-spectral",
+   "kind": "thm",
+   "title": "spectral",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#thm-spectral"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-condition-number",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-condition-number",
+   "kind": "def",
+   "title": "condition number",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-semidefinite",
+   "kind": "def",
+   "title": "positive semidefinite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-definite-eigenvalues",
+   "kind": "thm",
+   "title": "definite eigenvalues",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-definite-eigenvalues"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-pd-inverse",
+   "kind": "thm",
+   "title": "pd inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#def-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm",
+   "kind": "def",
+   "title": "norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz",
+   "kind": "thm",
+   "title": "cauchy schwarz",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-norm-properties",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-norm-properties",
+   "kind": "thm",
+   "title": "norm properties",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-norm-properties"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-triangle-inequality",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-triangle-inequality",
+   "kind": "thm",
+   "title": "triangle inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-affine-offset",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-offset",
+   "kind": "def",
+   "title": "affine offset",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-hyperplane",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-hyperplane",
+   "kind": "def",
+   "title": "hyperplane",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-hyperplane"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-normal-vector",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-normal-vector",
+   "kind": "def",
+   "title": "normal vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-matrix-mult",
+   "kind": "def",
+   "title": "matrix mult",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-square-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-square-matrix",
+   "kind": "def",
+   "title": "square matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-square-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#thm-transpose-product",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "thm-transpose-product",
+   "kind": "thm",
+   "title": "transpose product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#cor-inverse-symmetric",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "cor-inverse-symmetric",
+   "kind": "cor",
+   "title": "inverse symmetric",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-matrix-inverse",
+   "kind": "def",
+   "title": "matrix inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-matrix-power",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-matrix-power",
+   "kind": "def",
+   "title": "matrix power",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-power"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-orthogonal-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-orthogonal-matrix",
+   "kind": "def",
+   "title": "orthogonal matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-quadratic-form",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "quadratic form",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-symmetric-matrix",
+   "kind": "def",
+   "title": "symmetric matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-orthogonal-norm",
+   "kind": "thm",
+   "title": "orthogonal norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-linearly-independent",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-linearly-independent",
+   "kind": "def",
+   "title": "linearly independent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-dot-product",
+   "kind": "def",
+   "title": "dot product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-euclidean-norm",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-euclidean-norm",
+   "kind": "def",
+   "title": "euclidean norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-real-coordinate-space",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-real-coordinate-space",
+   "kind": "def",
+   "title": "real coordinate space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-real-vector-valued",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-real-vector-valued",
+   "kind": "def",
+   "title": "real vector valued",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-unit-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-unit-vector",
+   "kind": "def",
+   "title": "unit vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-unit-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-vector-valued",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-vector-valued",
+   "kind": "def",
+   "title": "vector valued",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-valued"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-zero-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-zero-vector",
+   "kind": "def",
+   "title": "zero vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector"
+  },
+  {
    "id": "mcs/expressions-algorithms#def-closed-form-expression",
    "site": "mcs",
    "page": "expressions-algorithms",
@@ -8654,6 +9034,10 @@
   ],
   [
    "mds/algebra-convexity#def-bounded",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "mds/algebra-convexity#def-bounded",
    "mcs/functions#def-image"
   ],
   [
@@ -8665,8 +9049,8 @@
    "mds/algebra-convexity#def-bounded-below"
   ],
   [
-   "mds/algebra-convexity#def-bounded",
-   "mds/linear-algebra-vectors#def-real-vector-valued"
+   "mds/algebra-convexity#def-bounded-above",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/algebra-convexity#def-bounded-above",
@@ -8677,8 +9061,8 @@
    "mds/algebra-convexity#def-upper-bound"
   ],
   [
-   "mds/algebra-convexity#def-bounded-above",
-   "mds/linear-algebra-vectors#def-real-vector-valued"
+   "mds/algebra-convexity#def-bounded-below",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/algebra-convexity#def-bounded-below",
@@ -8687,10 +9071,6 @@
   [
    "mds/algebra-convexity#def-bounded-below",
    "mds/algebra-convexity#def-lower-bound"
-  ],
-  [
-   "mds/algebra-convexity#def-bounded-below",
-   "mds/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/algebra-convexity#def-chord",
@@ -9218,11 +9598,11 @@
   ],
   [
    "mds/calculus-derivatives#def-difference-quotient",
-   "mds/algebra-polynomials#def-slope"
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/calculus-derivatives#def-difference-quotient",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
+   "mds/algebra-polynomials#def-slope"
   ],
   [
    "mds/calculus-derivatives#def-differentiable",
@@ -9326,6 +9706,14 @@
   ],
   [
    "mds/calculus-derivatives#def-smooth-function",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/calculus-derivatives#def-smooth-function",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "mds/calculus-derivatives#def-smooth-function",
    "mcs/sets#def-open-interval"
   ],
   [
@@ -9345,12 +9733,8 @@
    "mds/calculus-derivatives#def-second-derivative"
   ],
   [
-   "mds/calculus-derivatives#def-smooth-function",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
-  ],
-  [
-   "mds/calculus-derivatives#def-smooth-function",
-   "mds/linear-algebra-vectors#def-real-vector-valued"
+   "mds/calculus-derivatives#def-tangent-line",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/calculus-derivatives#def-tangent-line",
@@ -9367,10 +9751,6 @@
   [
    "mds/calculus-derivatives#def-tangent-line",
    "mds/calculus-derivatives#def-differentiable"
-  ],
-  [
-   "mds/calculus-derivatives#def-tangent-line",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/calculus-derivatives#thm-chain-rule",
@@ -12582,15 +12962,15 @@
   ],
   [
    "mds/measures-lp-spaces#def-linf-space",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/measures-lp-spaces#def-linf-space",
    "mcs/functions#def-function"
   ],
   [
    "mds/measures-lp-spaces#def-linf-space",
    "mcs/sets#def-set"
-  ],
-  [
-   "mds/measures-lp-spaces#def-linf-space",
-   "mds/linear-algebra-inner-products#def-norm"
   ],
   [
    "mds/measures-lp-spaces#def-linf-space",
@@ -12622,6 +13002,10 @@
   ],
   [
    "mds/measures-lp-spaces#def-lp-space",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/measures-lp-spaces#def-lp-space",
    "mcs/functions#def-function"
   ],
   [
@@ -12631,10 +13015,6 @@
   [
    "mds/measures-lp-spaces#def-lp-space",
    "mcs/sets#def-set"
-  ],
-  [
-   "mds/measures-lp-spaces#def-lp-space",
-   "mds/linear-algebra-inner-products#def-norm"
   ],
   [
    "mds/measures-lp-spaces#def-lp-space",
@@ -12654,11 +13034,11 @@
   ],
   [
    "mds/measures-lp-spaces#thm-minkowski-inequality",
-   "mcs/proof-writing#def-inequality"
+   "lads/linear-algebra-inner-products#def-norm"
   ],
   [
    "mds/measures-lp-spaces#thm-minkowski-inequality",
-   "mds/linear-algebra-inner-products#def-norm"
+   "mcs/proof-writing#def-inequality"
   ],
   [
    "mds/measures-lp-spaces#thm-minkowski-inequality",
@@ -12918,11 +13298,11 @@
   ],
   [
    "mds/optimization-constrained#def-quadratic-program",
-   "mcs/proof-writing#def-inequality"
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/optimization-constrained#def-quadratic-program",
-   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
+   "mcs/proof-writing#def-inequality"
   ],
   [
    "mds/optimization-constrained#def-quadratic-program",
@@ -12954,39 +13334,47 @@
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-cholesky#thm-pd-operations"
+   "lads/linear-algebra-cholesky#thm-pd-operations"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-matrices#def-matrix-column"
+   "lads/linear-algebra-matrices#def-matrix-column"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-matrix-multiplication#thm-transpose-product"
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-special-matrices#cor-inverse-symmetric"
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/optimization-constrained#thm-qp-equality",
-   "mds/linear-algebra-subspaces#def-linearly-independent"
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "mds/optimization-convexity#cor-convex-iff-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/optimization-convexity#cor-convex-iff-hessian",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-convexity#cor-convex-iff-hessian",
@@ -12995,14 +13383,6 @@
   [
    "mds/optimization-convexity#cor-convex-iff-hessian",
    "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "mds/optimization-convexity#cor-convex-iff-hessian",
-   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
-  ],
-  [
-   "mds/optimization-convexity#cor-convex-iff-hessian",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-convexity#cor-convex-iff-hessian",
@@ -13098,11 +13478,15 @@
   ],
   [
    "mds/optimization-convexity#def-half-space-inequality",
-   "mcs/number-systems#def-real-numbers"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "mds/optimization-convexity#def-half-space-inequality",
-   "mds/linear-algebra-vectors#def-zero-vector"
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "mds/optimization-convexity#def-half-space-inequality",
+   "mcs/number-systems#def-real-numbers"
   ],
   [
    "mds/optimization-convexity#def-strictly-concave",
@@ -13118,19 +13502,19 @@
   ],
   [
    "mds/optimization-convexity#thm-concave-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-convexity#thm-concave-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/optimization-convexity#thm-concave-hessian",
    "mcs/proof-writing#def-iff"
   ],
   [
    "mds/optimization-convexity#thm-concave-hessian",
    "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "mds/optimization-convexity#thm-concave-hessian",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/optimization-convexity#thm-concave-hessian",
-   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/optimization-convexity#thm-concave-hessian",
@@ -13166,19 +13550,23 @@
   ],
   [
    "mds/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
    "mcs/proof-writing#def-inequality"
-  ],
-  [
-   "mds/optimization-convexity#thm-convex-at-hessian",
-   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
-  ],
-  [
-   "mds/optimization-convexity#thm-convex-at-hessian",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
-  ],
-  [
-   "mds/optimization-convexity#thm-convex-at-hessian",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-convexity#thm-convex-at-hessian",
@@ -13246,15 +13634,15 @@
   ],
   [
    "mds/optimization-convexity#thm-convex-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-hessian",
    "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "mds/optimization-convexity#thm-convex-hessian",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/optimization-convexity#thm-convex-hessian",
-   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/optimization-convexity#thm-convex-hessian",
@@ -13270,11 +13658,11 @@
   ],
   [
    "mds/optimization-convexity#thm-convex-hessian-converse",
-   "mds/algebra-convexity#def-convex-function"
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
   [
    "mds/optimization-convexity#thm-convex-hessian-converse",
-   "mds/linear-algebra-definite-matrices#def-positive-semidefinite"
+   "mds/algebra-convexity#def-convex-function"
   ],
   [
    "mds/optimization-convexity#thm-convex-hessian-converse",
@@ -13382,11 +13770,11 @@
   ],
   [
    "mds/optimization-convexity#thm-open-ball-convex",
-   "mds/linear-algebra-inner-products#thm-norm-properties"
+   "lads/linear-algebra-inner-products#thm-norm-properties"
   ],
   [
    "mds/optimization-convexity#thm-open-ball-convex",
-   "mds/linear-algebra-inner-products#thm-triangle-inequality"
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
   ],
   [
    "mds/optimization-convexity#thm-open-ball-convex",
@@ -13426,6 +13814,10 @@
   ],
   [
    "mds/optimization-critical-points#thm-first-derivative-test",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-critical-points#thm-first-derivative-test",
    "mcs/functions#def-finite-set"
   ],
   [
@@ -13455,10 +13847,6 @@
   [
    "mds/optimization-critical-points#thm-first-derivative-test",
    "mds/calculus-integration#def-continuous-on-interval"
-  ],
-  [
-   "mds/optimization-critical-points#thm-first-derivative-test",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-critical-points#thm-flat-point-critical",
@@ -13494,6 +13882,10 @@
   ],
   [
    "mds/optimization-critical-points#thm-one-sided-derivative-strict",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
    "mcs/functions#def-function"
   ],
   [
@@ -13511,10 +13903,6 @@
   [
    "mds/optimization-critical-points#thm-one-sided-derivative-strict",
    "mds/calculus-derivatives#def-right-hand-derivative"
-  ],
-  [
-   "mds/optimization-critical-points#thm-one-sided-derivative-strict",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-critical-points#thm-second-derivative-test",
@@ -13638,11 +14026,11 @@
   ],
   [
    "mds/optimization-gradient-descent#def-plateau",
-   "mcs/functions#def-function"
+   "lads/linear-algebra-vectors#def-euclidean-norm"
   ],
   [
    "mds/optimization-gradient-descent#def-plateau",
-   "mds/linear-algebra-vectors#def-euclidean-norm"
+   "mcs/functions#def-function"
   ],
   [
    "mds/optimization-gradient-descent#def-plateau",
@@ -13666,6 +14054,14 @@
   ],
   [
    "mds/optimization-gradient-descent#thm-best-constant-step",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-best-constant-step",
+   "lads/linear-algebra-definite-matrices#def-condition-number"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-best-constant-step",
    "mcs/expressions-algorithms#def-expression"
   ],
   [
@@ -13679,14 +14075,6 @@
   [
    "mds/optimization-gradient-descent#thm-best-constant-step",
    "mds/algebra-basics#def-maximum"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-best-constant-step",
-   "mds/linear-algebra-decompositions#def-eigenvalue"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-best-constant-step",
-   "mds/linear-algebra-definite-matrices#def-condition-number"
   ],
   [
    "mds/optimization-gradient-descent#thm-best-constant-step",
@@ -13714,6 +14102,26 @@
   ],
   [
    "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-special-matrices#def-matrix-power"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
    "mcs/proof-writing#def-inequality"
   ],
   [
@@ -13730,26 +14138,6 @@
   ],
   [
    "mds/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/linear-algebra-decompositions#def-eigenvalue"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/linear-algebra-decompositions#thm-spectral"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/linear-algebra-special-matrices#def-matrix-power"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/linear-algebra-special-matrices#thm-orthogonal-norm"
-  ],
-  [
-   "mds/optimization-gradient-descent#thm-gd-quadratic-error",
    "mds/optimization-gradient-descent#def-gradient-descent"
   ],
   [
@@ -13758,11 +14146,11 @@
   ],
   [
    "mds/optimization-newton#def-gradient-linear-approximation",
-   "mcs/functions#def-graph"
+   "lads/linear-algebra-vectors#def-vector-valued"
   ],
   [
    "mds/optimization-newton#def-gradient-linear-approximation",
-   "mds/linear-algebra-vectors#def-vector-valued"
+   "mcs/functions#def-graph"
   ],
   [
    "mds/optimization-newton#def-gradient-linear-approximation",
@@ -13810,7 +14198,7 @@
   ],
   [
    "mds/optimization-newton#lem-gradient-linear-approximation",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/optimization-newton#lem-gradient-linear-approximation",
@@ -13850,7 +14238,7 @@
   ],
   [
    "mds/optimization-newton#thm-newton-linearized-gradient",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "mds/optimization-newton#thm-newton-linearized-gradient",
@@ -13870,19 +14258,27 @@
   ],
   [
    "mds/optimization-newton#thm-newton-model",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/optimization-newton#thm-newton-model",
-   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
   ],
   [
    "mds/optimization-newton#thm-newton-model",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/optimization-newton#thm-newton-model",
    "mds/optimization-newton#def-quadratic-model"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-quadratic",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "mds/optimization-newton#thm-newton-quadratic",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
   ],
   [
    "mds/optimization-newton#thm-newton-quadratic",
@@ -13891,14 +14287,6 @@
   [
    "mds/optimization-newton#thm-newton-quadratic",
    "mds/algebra-sums#def-term"
-  ],
-  [
-   "mds/optimization-newton#thm-newton-quadratic",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "mds/optimization-newton#thm-newton-quadratic",
-   "mds/linear-algebra-definite-matrices#thm-pd-inverse"
   ],
   [
    "mds/optimization-newton#thm-newton-quadratic",
@@ -13950,39 +14338,43 @@
   ],
   [
    "mds/optimization-optimality#lem-qf-eigen-bound",
-   "mds/linear-algebra-decompositions#def-eigenvalue"
+   "lads/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
    "mds/optimization-optimality#lem-qf-eigen-bound",
-   "mds/linear-algebra-decompositions#thm-spectral"
+   "lads/linear-algebra-decompositions#thm-spectral"
   ],
   [
    "mds/optimization-optimality#lem-qf-eigen-bound",
-   "mds/linear-algebra-matrix-multiplication#def-square-matrix"
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
   ],
   [
    "mds/optimization-optimality#lem-qf-eigen-bound",
-   "mds/linear-algebra-matrix-multiplication#thm-transpose-product"
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
    "mds/optimization-optimality#lem-qf-eigen-bound",
-   "mds/linear-algebra-special-matrices#def-orthogonal-matrix"
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
   ],
   [
    "mds/optimization-optimality#lem-qf-eigen-bound",
-   "mds/linear-algebra-special-matrices#thm-orthogonal-norm"
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
   ],
   [
    "mds/optimization-optimality#lem-qf-entry-bound",
-   "mds/linear-algebra-inner-products#thm-cauchy-schwarz"
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
   ],
   [
    "mds/optimization-optimality#lem-qf-entry-bound",
-   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "mds/optimization-optimality#lem-qf-entry-bound",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "mds/optimization-optimality#thm-fermat",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/optimization-optimality#thm-fermat",
@@ -14005,10 +14397,6 @@
    "mds/calculus-derivatives#def-one-sided-limit"
   ],
   [
-   "mds/optimization-optimality#thm-fermat",
-   "mds/linear-algebra-vectors#def-real-vector-valued"
-  ],
-  [
    "mds/optimization-optimality#thm-first-order-condition",
    "mds/algebra-basics#def-local-minimizer"
   ],
@@ -14026,15 +14414,15 @@
   ],
   [
    "mds/optimization-optimality#thm-second-order-condition",
-   "mds/linear-algebra-decompositions#def-eigenvalue"
+   "lads/linear-algebra-decompositions#def-eigenvalue"
   ],
   [
    "mds/optimization-optimality#thm-second-order-condition",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/optimization-optimality#thm-second-order-condition",
-   "mds/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
   ],
   [
    "mds/optimization-optimality#thm-second-order-condition",
@@ -14066,6 +14454,14 @@
   ],
   [
    "mds/optimization-optimality#thm-taylor-1d",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "mds/optimization-optimality#thm-taylor-1d",
    "mcs/number-systems#def-real-numbers"
   ],
   [
@@ -14081,12 +14477,12 @@
    "mds/calculus-integration#def-continuous-on-interval"
   ],
   [
-   "mds/optimization-optimality#thm-taylor-1d",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
+   "mds/optimization-optimality#thm-taylor-mv",
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
-   "mds/optimization-optimality#thm-taylor-1d",
-   "mds/linear-algebra-vectors#def-real-vector-valued"
+   "mds/optimization-optimality#thm-taylor-mv",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "mds/optimization-optimality#thm-taylor-mv",
@@ -14099,14 +14495,6 @@
   [
    "mds/optimization-optimality#thm-taylor-mv",
    "mcs/functions#def-outer-function"
-  ],
-  [
-   "mds/optimization-optimality#thm-taylor-mv",
-   "mds/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "mds/optimization-optimality#thm-taylor-mv",
-   "mds/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "mds/optimization-optimality#thm-taylor-mv",
@@ -14130,11 +14518,11 @@
   ],
   [
    "mds/optimization-quasi-newton#def-bfgs-update",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/optimization-quasi-newton#def-bfgs-update",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "mds/optimization-quasi-newton#def-bfgs-update",
@@ -14142,7 +14530,7 @@
   ],
   [
    "mds/optimization-quasi-newton#def-lbfgs",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "mds/optimization-quasi-newton#def-lbfgs",
@@ -14154,15 +14542,15 @@
   ],
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
-   "mds/linear-algebra-definite-matrices#def-positive-definite"
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
   ],
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
-   "mds/linear-algebra-special-matrices#def-matrix-inverse"
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
   ],
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/optimization-quasi-newton#def-quasi-newton-method",
@@ -14174,7 +14562,7 @@
   ],
   [
    "mds/optimization-quasi-newton#def-secant-condition",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/optimization-quasi-newton#def-secant-condition",
@@ -14194,7 +14582,7 @@
   ],
   [
    "mds/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "mds/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
@@ -14250,7 +14638,7 @@
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
-   "mds/linear-algebra-matrix-multiplication#thm-transpose-product"
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
@@ -14262,7 +14650,7 @@
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-quadratic-form",
-   "mds/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
   ],
   [
    "mds/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
@@ -14334,23 +14722,23 @@
   ],
   [
    "mds/vector-calculus-gradients#thm-level-sets-linear",
-   "mds/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
   ],
   [
    "mds/vector-calculus-gradients#thm-level-sets-linear",
-   "mds/linear-algebra-bases#def-dimension"
+   "lads/linear-algebra-bases#def-dimension"
   ],
   [
    "mds/vector-calculus-gradients#thm-level-sets-linear",
-   "mds/linear-algebra-linear-maps#def-affine-offset"
+   "lads/linear-algebra-linear-maps#def-affine-offset"
   ],
   [
    "mds/vector-calculus-gradients#thm-level-sets-linear",
-   "mds/linear-algebra-linear-maps#def-hyperplane"
+   "lads/linear-algebra-linear-maps#def-hyperplane"
   ],
   [
    "mds/vector-calculus-gradients#thm-level-sets-linear",
-   "mds/linear-algebra-linear-maps#def-normal-vector"
+   "lads/linear-algebra-linear-maps#def-normal-vector"
   ],
   [
    "mds/vector-calculus-gradients#thm-level-sets-linear",
@@ -14358,27 +14746,27 @@
   ],
   [
    "mds/vector-calculus-gradients#thm-normal-vector-steepest",
-   "mds/linear-algebra-inner-products#thm-cauchy-schwarz"
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
   ],
   [
    "mds/vector-calculus-gradients#thm-normal-vector-steepest",
-   "mds/linear-algebra-vectors#def-unit-vector"
+   "lads/linear-algebra-vectors#def-unit-vector"
   ],
   [
    "mds/vector-calculus-gradients#thm-normal-vector-uphill",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "mds/vector-calculus-hessian#def-ball",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "mds/vector-calculus-hessian#def-ball",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/vector-calculus-hessian#def-ball",
    "mcs/sets#def-set"
-  ],
-  [
-   "mds/vector-calculus-hessian#def-ball",
-   "mds/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "mds/vector-calculus-hessian#def-ball",
-   "mds/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "mds/vector-calculus-hessian#def-closed-ball",
@@ -14438,7 +14826,7 @@
   ],
   [
    "mds/vector-calculus-hessian#thm-hessian-symmetric",
-   "mds/linear-algebra-special-matrices#def-symmetric-matrix"
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "mds/vector-calculus-hessian#thm-hessian-symmetric",

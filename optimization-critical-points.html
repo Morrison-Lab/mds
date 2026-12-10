@@ -102,9 +102,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-f50b23cbd4f49061faf5f7dbc4364508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e3a149f9da6e36bdd9c2c93eb800a859.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
@@ -219,25 +219,15 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -248,36 +238,6 @@ div.callout-proof.callout-style-default .callout-header {
 div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -299,6 +259,16 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -319,15 +289,45 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -1323,7 +1323,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-09 14:42:54 (PST)</p>
+      <p class="date">Last modified: 2026-12-10 00:49:13 (PST)</p>
     </div>
   </div>
   
@@ -2109,7 +2109,7 @@ Figure&nbsp;3: The <a href="./algebra-polynomials.html#def-cubic-polynomial">cub
 <span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"c(x)"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gradient-surface" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gradient-surface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: A cost <span class="math inline">\(c\)</span> of one variable <span class="math inline">\(x\)</span>, with a red <a href="./calculus-derivatives.html#def-tangent-line">tangent line</a> at three <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a>. Where the cost falls, its <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(\frac{d c}{d x}\)</span> is negative; where it rises, the derivative is positive; and at the <a href="./algebra-basics.html#def-local-minimizer">local minimum</a> (black point) it is zero. The derivative is also zero at the <a href="./optimization-optimality.html#def-local-maximizer">local maximum</a> and at the lower <a href="./algebra-basics.html#def-minimum">minimum</a> on the right, <!-- check-term-links: allow: everyday comparative, not a lower bound --> so a zero derivative does not by itself mark the smallest cost.
+Figure&nbsp;4: A cost <span class="math inline">\(c\)</span> of one variable <span class="math inline">\(x\)</span>, with a red <a href="./calculus-derivatives.html#def-tangent-line">tangent line</a> at three <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a>. Where the cost falls, its <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(\frac{d c}{d x}\)</span> is negative; where it rises, the derivative is positive; and at the <a href="./algebra-basics.html#def-local-minimizer">local minimum</a> (black point) it is zero. The derivative is also zero at the <a href="./optimization-optimality.html#def-local-maximizer">local maximum</a> and at the lower <a href="./algebra-basics.html#def-minimum">minimum</a> on the right, <!-- check-term-links: allow: everyday comparative, not a lower bound --> so a zero derivative does not by itself mark the smallest cost.
 </figcaption><div aria-describedby="fig-gradient-surface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
@@ -2489,7 +2489,7 @@ Figure&nbsp;6: The <a href="./calculus-derivatives.html#def-second-derivative">s
 <div id="callout-30" class="callout-30-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-first-derivative-test" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (First derivative test: a function is smallest at a point where it stops falling and starts rising)</strong></span> Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on a closed interval</a> <span class="math inline">\([a, b]\)</span>, let <span class="math inline">\(c\)</span> be a <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> strictly inside that <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a>, <span class="math inline">\(c \in (a, b)\)</span>, and let <span class="math inline">\(f\)</span> be <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> every point of <span class="math inline">\((a, b)\)</span> except at most <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finitely many</a>. If the <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(f'\)</span> is nonpositive to the left of <span class="math inline">\(c\)</span> and nonnegative to the right of <span class="math inline">\(c\)</span>, wherever <span class="math inline">\(f'\)</span> <a href="./calculus-derivatives.html#def-limit">exists</a>, then <span class="math inline">\(f(c)\)</span> is the smallest value of <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 3 (First derivative test: a function is smallest at a point where it stops falling and starts rising)</strong></span> Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on a closed interval</a> <span class="math inline">\([a, b]\)</span>, let <span class="math inline">\(c\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> strictly inside that <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a>, <span class="math inline">\(c \in (a, b)\)</span>, and let <span class="math inline">\(f\)</span> be <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> every point of <span class="math inline">\((a, b)\)</span> except at most <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finitely many</a>. If the <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(f'\)</span> is nonpositive to the left of <span class="math inline">\(c\)</span> and nonnegative to the right of <span class="math inline">\(c\)</span>, wherever <span class="math inline">\(f'\)</span> <a href="./calculus-derivatives.html#def-limit">exists</a>, then <span class="math inline">\(f(c)\)</span> is the smallest value of <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span>:</p>
 <p><span id="eq-first-derivative-test"><span class="math display">\[
 \begin{aligned}
 &amp;\mathopen{}\left(f'(x) \le 0 \text{ for } x \in (a, c) \text{ and } f'(x) \ge 0 \text{ for } x \in (c, b)\right)\mathclose{} \\
@@ -2514,7 +2514,7 @@ Figure&nbsp;6: The <a href="./calculus-derivatives.html#def-second-derivative">s
 <div id="callout-31" class="callout-31-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Take <span class="math inline">\(x\)</span> in <span class="math inline">\((c, b]\)</span>. List the <a href="./linear-algebra-vectors.html#def-real-coordinate-space">points</a> of <span class="math inline">\((c, x)\)</span> where <span class="math inline">\(f\)</span> is not <a href="./calculus-derivatives.html#def-differentiable">differentiable</a>, and add <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span>, to get <span class="math inline">\(c = t_0 &lt; t_1 &lt; \cdots &lt; t_k = x\)</span>. On each piece <span class="math inline">\([t_{i - 1}, t_i]\)</span>, <span class="math inline">\(f\)</span> is <a href="./calculus-integration.html#def-continuous">continuous</a>, and <a href="./calculus-integration.html#def-differentiable-on">differentiable on</a> <span class="math inline">\((t_{i - 1}, t_i)\)</span>, so the mean value <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem">theorem</a> <span class="citation" data-cites="wikipedia_mean_value_theorem"><a href="#ref-wikipedia_mean_value_theorem" role="doc-biblioref">[3]</a></span> gives a point <span class="math inline">\(\xi_i\)</span> in <span class="math inline">\((t_{i - 1}, t_i)\)</span> with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean --></p>
+<p><span class="proof-title"><em>Proof</em>. </span>Take <span class="math inline">\(x\)</span> in <span class="math inline">\((c, b]\)</span>. List the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> of <span class="math inline">\((c, x)\)</span> where <span class="math inline">\(f\)</span> is not <a href="./calculus-derivatives.html#def-differentiable">differentiable</a>, and add <span class="math inline">\(c\)</span> and <span class="math inline">\(x\)</span>, to get <span class="math inline">\(c = t_0 &lt; t_1 &lt; \cdots &lt; t_k = x\)</span>. On each piece <span class="math inline">\([t_{i - 1}, t_i]\)</span>, <span class="math inline">\(f\)</span> is <a href="./calculus-integration.html#def-continuous">continuous</a>, and <a href="./calculus-integration.html#def-differentiable-on">differentiable on</a> <span class="math inline">\((t_{i - 1}, t_i)\)</span>, so the mean value <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem">theorem</a> <span class="citation" data-cites="wikipedia_mean_value_theorem"><a href="#ref-wikipedia_mean_value_theorem" role="doc-biblioref">[3]</a></span> gives a point <span class="math inline">\(\xi_i\)</span> in <span class="math inline">\((t_{i - 1}, t_i)\)</span> with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean --></p>
 <p><span id="eq-first-derivative-test-mvt"><span class="math display">\[
 f(t_i) - f(t_{i - 1}) = f'(\xi_i) \mathopen{}\left(t_i - t_{i - 1}\right)\mathclose{}.
 \tag{2}\]</span></span></p>
@@ -2548,7 +2548,7 @@ f(x) - f(c) &amp;= \sum_{i = 1}^{k} \mathopen{}\left(f(t_i) - f(t_{i - 1})\right
 <li>
 <span class="math inline">\(f(x) = x^4\)</span> has the <a href="./calculus-derivatives.html#def-second-derivative">second derivative</a> <span class="math inline">\(0\)</span> at its <a href="#def-flat-point">flat point</a> <span class="math inline">\(0\)</span>, so the <a href="#thm-second-derivative-test">second derivative test</a> does not decide it (<a href="#exm-second-derivative-test-zero" class="quarto-xref">Example&nbsp;5</a>). Its <a href="./calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(f'(x) = 4x^3\)</span> is negative for <span class="math inline">\(x &lt; 0\)</span> and positive for <span class="math inline">\(x &gt; 0\)</span>, so the <a href="#thm-first-derivative-test">first derivative test</a> says that <span class="math inline">\(f\)</span> is smallest at <span class="math inline">\(0\)</span> on every <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> around <span class="math inline">\(0\)</span>.</li>
 <li>
-<span class="math inline">\(g(w) = \mathopen{}\left|w\right|\mathclose{}\)</span> is not <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> <span class="math inline">\(0\)</span>, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> without a derivative: <span class="math inline">\(g'(w) = -1\)</span> for <span class="math inline">\(w &lt; 0\)</span> and <span class="math inline">\(g'(w) = 1\)</span> for <span class="math inline">\(w &gt; 0\)</span>, so <span class="math inline">\(g\)</span> is smallest at <span class="math inline">\(0\)</span>.</li>
+<span class="math inline">\(g(w) = \mathopen{}\left|w\right|\mathclose{}\)</span> is not <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> <span class="math inline">\(0\)</span>, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> without a derivative: <span class="math inline">\(g'(w) = -1\)</span> for <span class="math inline">\(w &lt; 0\)</span> and <span class="math inline">\(g'(w) = 1\)</span> for <span class="math inline">\(w &gt; 0\)</span>, so <span class="math inline">\(g\)</span> is smallest at <span class="math inline">\(0\)</span>.</li>
 </ul>
 <p><a href="#fig-second-derivative-test-zero" class="quarto-xref">Figure&nbsp;5</a> draws <span class="math inline">\(x^4\)</span>, and <a href="#fig-critical-point" class="quarto-xref">Figure&nbsp;2</a> draws <span class="math inline">\(\mathopen{}\left|w\right|\mathclose{}\)</span>. <!-- no-figure: both functions are already drawn in the two figures named above --></p>
 </div>
@@ -2653,7 +2653,7 @@ f'_-(0) &amp;= -3.
 <div id="callout-37" class="callout-37-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-one-sided-derivative-strict" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (A negative left-hand derivative and a positive right-hand derivative give a strict local minimum)</strong></span> Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined on an <a href="https://morrison-lab.github.io/mcs/sets.html#def-open-interval">open interval</a> containing <span class="math inline">\(c\)</span>, whose <a href="./calculus-derivatives.html#def-one-sided-derivative">one-sided derivatives</a> at <span class="math inline">\(c\)</span> exist. If the <a href="./calculus-derivatives.html#def-left-hand-derivative">left-hand derivative</a> is negative and the <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is positive, then some open interval <span class="math inline">\(I\)</span> around <span class="math inline">\(c\)</span> has <span class="math inline">\(f(x) &gt; f(c)\)</span> at every <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(I\)</span> other than <span class="math inline">\(c\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 5 (A negative left-hand derivative and a positive right-hand derivative give a strict local minimum)</strong></span> Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined on an <a href="https://morrison-lab.github.io/mcs/sets.html#def-open-interval">open interval</a> containing <span class="math inline">\(c\)</span>, whose <a href="./calculus-derivatives.html#def-one-sided-derivative">one-sided derivatives</a> at <span class="math inline">\(c\)</span> exist. If the <a href="./calculus-derivatives.html#def-left-hand-derivative">left-hand derivative</a> is negative and the <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a> is positive, then some open interval <span class="math inline">\(I\)</span> around <span class="math inline">\(c\)</span> has <span class="math inline">\(f(x) &gt; f(c)\)</span> at every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(x\)</span> of <span class="math inline">\(I\)</span> other than <span class="math inline">\(c\)</span>:</p>
 <p><span id="eq-one-sided-derivative-strict"><span class="math display">\[
 \mathopen{}\left(f'_-(c) &lt; 0 \text{ and } f'_+(c) &gt; 0\right)\mathclose{}
 \implies
@@ -2814,7 +2814,7 @@ Figure&nbsp;7
 <p>The <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> of <a href="#exm-one-sided-derivative-necessary" class="quarto-xref">Example&nbsp;8</a>, <a href="#exm-one-sided-derivative-strict" class="quarto-xref">Example&nbsp;9</a> and the <a href="./optimization-convexity.html#exm-one-sided-derivative-convex">convex corner example</a> on a later page, each with a corner at <span class="math inline">\(0\)</span>. The dashed half-lines leave the corner with the <a href="./algebra-polynomials.html#def-slope">slopes</a> of the <a href="./calculus-derivatives.html#def-left-hand-derivative">left-hand derivative</a> and the <a href="./calculus-derivatives.html#def-right-hand-derivative">right-hand derivative</a>.</p>
 <ul>
 <li>
-<strong>Left panel:</strong> the right half-line falls, so <span class="math inline">\(0\)</span> is not the lowest <a href="./linear-algebra-vectors.html#def-real-coordinate-space">point</a> near the corner.</li>
+<strong>Left panel:</strong> the right half-line falls, so <span class="math inline">\(0\)</span> is not the lowest <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> near the corner.</li>
 <li>
 <strong>Middle panel:</strong> the left half-line rises to the left, and the right half-line rises to the right, so <span class="math inline">\(0\)</span> is the lowest point near the corner.</li>
 <li>

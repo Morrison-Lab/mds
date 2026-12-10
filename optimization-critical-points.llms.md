@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 # 1 Critical points and optimization
 
@@ -433,7 +433,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > [![A black curve falls steeply to a black point at a shallow local minimum, rises over a small bump, and then falls to a deeper minimum on the right before rising again. Red tangent lines touch the curve at three points: on the steep fall, labeled dc/dx \< 0; flat at the black point, labeled dc/dx = 0; and on the rise toward the bump, labeled dc/dx \> 0.](optimization-critical-points_files/figure-html/unnamed-chunk-3-1.png)](optimization-critical-points_files/figure-html/unnamed-chunk-3-1.png "Figure 4: A cost c of one variable x, with a red tangent line at three points. Where the cost falls, its derivative \frac{d c}{d x} is negative; where it rises, the derivative is positive; and at the local minimum (black point) it is zero. The derivative is also zero at the local maximum and at the lower minimum on the right,  so a zero derivative does not by itself mark the smallest cost.")
 >
-> Figure 4: A cost $c$ of one variable $x$, with a red [tangent line](calculus-derivatives.llms.md#def-tangent-line) at three [points](linear-algebra-vectors.llms.md#def-real-coordinate-space). Where the cost falls, its [derivative](calculus-derivatives.llms.md#def-derivative) $\frac{d c}{d x}$ is negative; where it rises, the derivative is positive; and at the [local minimum](algebra-basics.llms.md#def-local-minimizer) (black point) it is zero. The derivative is also zero at the [local maximum](optimization-optimality.llms.md#def-local-maximizer) and at the lower [minimum](algebra-basics.llms.md#def-minimum) on the right, so a zero derivative does not by itself mark the smallest cost.
+> Figure 4: A cost $c$ of one variable $x$, with a red [tangent line](calculus-derivatives.llms.md#def-tangent-line) at three [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). Where the cost falls, its [derivative](calculus-derivatives.llms.md#def-derivative) $\frac{d c}{d x}$ is negative; where it rises, the derivative is positive; and at the [local minimum](algebra-basics.llms.md#def-local-minimizer) (black point) it is zero. The derivative is also zero at the [local maximum](optimization-optimality.llms.md#def-local-maximizer) and at the lower [minimum](algebra-basics.llms.md#def-minimum) on the right, so a zero derivative does not by itself mark the smallest cost.
 
 > **NOTE:**
 >
@@ -611,7 +611,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (First derivative test: a function is smallest at a point where it stops falling and starts rising)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[a, b]$, let $c$ be a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$, and let $f$ be [differentiable at](calculus-derivatives.llms.md#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set). If the [derivative](calculus-derivatives.llms.md#def-derivative) $f'$ is nonpositive to the left of $c$ and nonnegative to the right of $c$, wherever $f'$ [exists](calculus-derivatives.llms.md#def-limit), then $f(c)$ is the smallest value of $f$ on $[a, b]$:
+> **Theorem 3 (First derivative test: a function is smallest at a point where it stops falling and starts rising)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[a, b]$, let $c$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$, and let $f$ be [differentiable at](calculus-derivatives.llms.md#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set). If the [derivative](calculus-derivatives.llms.md#def-derivative) $f'$ is nonpositive to the left of $c$ and nonnegative to the right of $c$, wherever $f'$ [exists](calculus-derivatives.llms.md#def-limit), then $f(c)$ is the smallest value of $f$ on $[a, b]$:
 >
 > $$\begin{aligned}
 > &\mathopen{}\left(f'(x) \le 0 \text{ for } x \in (a, c) \text{ and } f'(x) \ge 0 \text{ for } x \in (c, b)\right)\mathclose{} \\
@@ -623,7 +623,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Take $x$ in $(c, b]$. List the [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.llms.md#def-differentiable), and add $c$ and $x$, to get $c = t_0 < t_1 < \cdots < t_k = x$. On each piece $[t_{i - 1}, t_i]$, $f$ is [continuous](calculus-integration.llms.md#def-continuous), and [differentiable on](calculus-integration.llms.md#def-differentiable-on) $(t_{i - 1}, t_i)$, so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [\[3\]](#ref-wikipedia_mean_value_theorem) gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with
+> *Proof*. Take $x$ in $(c, b]$. List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.llms.md#def-differentiable), and add $c$ and $x$, to get $c = t_0 < t_1 < \cdots < t_k = x$. On each piece $[t_{i - 1}, t_i]$, $f$ is [continuous](calculus-integration.llms.md#def-continuous), and [differentiable on](calculus-integration.llms.md#def-differentiable-on) $(t_{i - 1}, t_i)$, so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [\[3\]](#ref-wikipedia_mean_value_theorem) gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with
 >
 > $$f(t_i) - f(t_{i - 1}) = f'(\xi_i) \mathopen{}\left(t_i - t_{i - 1}\right)\mathclose{}.
 > \tag{2}$$
@@ -643,7 +643,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 > **Example 7 (The first derivative test decides where the second derivative test cannot)**  
 >
 > - $f(x) = x^4$ has the [second derivative](calculus-derivatives.llms.md#def-second-derivative) $0$ at its [flat point](#def-flat-point) $0$, so the [second derivative test](#thm-second-derivative-test) does not decide it ([Example 5](#exm-second-derivative-test-zero)). Its [derivative](calculus-derivatives.llms.md#def-derivative) $f'(x) = 4x^3$ is negative for $x < 0$ and positive for $x > 0$, so the [first derivative test](#thm-first-derivative-test) says that $f$ is smallest at $0$ on every [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) around $0$.
-> - $g(w) = \mathopen{}\left|w\right|\mathclose{}$ is not [differentiable at](calculus-derivatives.llms.md#def-differentiable) $0$, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) without a derivative: $g'(w) = -1$ for $w < 0$ and $g'(w) = 1$ for $w > 0$, so $g$ is smallest at $0$.
+> - $g(w) = \mathopen{}\left|w\right|\mathclose{}$ is not [differentiable at](calculus-derivatives.llms.md#def-differentiable) $0$, so neither the flat-point condition nor the second derivative test applies there. The first derivative test allows a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) without a derivative: $g'(w) = -1$ for $w < 0$ and $g'(w) = 1$ for $w > 0$, so $g$ is smallest at $0$.
 >
 > [Figure 5](#fig-second-derivative-test-zero) draws $x^4$, and [Figure 2](#fig-critical-point) draws $\mathopen{}\left|w\right|\mathclose{}$.
 
@@ -679,7 +679,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> **Theorem 5 (A negative left-hand derivative and a positive right-hand derivative give a strict local minimum)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$, whose [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $c$ exist. If the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, then some open interval $I$ around $c$ has $f(x) > f(c)$ at every [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $x$ of $I$ other than $c$:
+> **Theorem 5 (A negative left-hand derivative and a positive right-hand derivative give a strict local minimum)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$, whose [one-sided derivatives](calculus-derivatives.llms.md#def-one-sided-derivative) at $c$ exist. If the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) is negative and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative) is positive, then some open interval $I$ around $c$ has $f(x) > f(c)$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $x$ of $I$ other than $c$:
 >
 > $$\mathopen{}\left(f'_-(c) < 0 \text{ and } f'_+(c) > 0\right)\mathclose{}
 > \implies
@@ -792,7 +792,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-one-sided-derivative-necessary), [Example 9](#exm-one-sided-derivative-strict) and the [convex corner example](optimization-convexity.llms.md#exm-one-sided-derivative-convex) on a later page, each with a corner at $0$. The dashed half-lines leave the corner with the [slopes](algebra-polynomials.llms.md#def-slope) of the [left-hand derivative](calculus-derivatives.llms.md#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.llms.md#def-right-hand-derivative).
 >
-> - **Left panel:** the right half-line falls, so $0$ is not the lowest [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) near the corner.
+> - **Left panel:** the right half-line falls, so $0$ is not the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) near the corner.
 > - **Middle panel:** the left half-line rises to the left, and the right half-line rises to the right, so $0$ is the lowest point near the corner.
 > - **Right panel:** the left half-line is flat, so the strict test does not decide, and convexity shows that $0$ is the lowest point.
 >

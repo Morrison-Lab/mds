@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 Mathematical notation is not standardized. This section states the conventions these notes use, and the alternatives you may encounter in other sources. The general symbols, such as $\forall$, $\cup$, $\sum$, and $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$, are on the [Notation](https://morrison-lab.github.io/mcs/notation.html) page of the Math for Computer Science notes. [Table 1](#tbl-notation-collected) gives the symbols that data science adds.
 
@@ -38,7 +38,7 @@ The third column of [Table 1](#tbl-notation-collected) gives the LaTeX command 
 > The common readings are:
 >
 > - **[Derivative](calculus-derivatives.llms.md#def-lagrange-notation).** For a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$, $f'$ is the derivative of $f$, and $f''$ is its [second derivative](calculus-derivatives.llms.md#def-second-derivative).
-> - **[Transpose](linear-algebra-vectors.llms.md#def-transpose).** For a vector or [matrix](linear-algebra-matrices.llms.md#def-matrix) $\mathbf{X}$, $\mathbf{X}'$ is the transpose of $\mathbf{X}$.
+> - **[Transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose).** For a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) or [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{X}$, $\mathbf{X}'$ is the transpose of $\mathbf{X}$.
 > - **Another value.** For a quantity $x$, $x'$ is a second value of the same kind, as in a threshold $\theta'$ that is compared with a threshold $\theta$.
 >
 > The type of the symbol usually decides. A function has a derivative, a matrix has a transpose, and a number has neither, so a primed number is a second number. When the type does not decide, the surrounding sentence does.
@@ -82,6 +82,6 @@ Back to top
 
 ## Footnotes
 
-[^1]: depending on whether it is applied to a [matrix](linear-algebra-matrices.llms.md#def-matrix) or a [function](https://morrison-lab.github.io/mcs/functions.html#def-function); see [Remark 1](#rem-prime-overloaded) for the other readings
+[^1]: depending on whether it is applied to a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) or a [function](https://morrison-lab.github.io/mcs/functions.html#def-function); see [Remark 1](#rem-prime-overloaded) for the other readings
 
-[^2]: A generalized linear model (GLM) is a regression model in which a chosen function $g$, the link function, of the population mean $\mu$ of the outcome equals the linear predictor $\eta = x^{\top} \beta$, a [linear combination](linear-algebra-vectors.llms.md#def-linear-combination) of the predictor values $x$ with coefficients $\beta$: $g(\mu) = \eta$.
+[^2]: A generalized linear model (GLM) is a regression model in which a chosen function $g$, the link function, of the population mean $\mu$ of the outcome equals the linear predictor $\eta = x^{\top} \beta$, a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the predictor values $x$ with coefficients $\beta$: $g(\mu) = \eta$.

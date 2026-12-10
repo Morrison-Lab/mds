@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 # 1 Polynomials
 
@@ -166,7 +166,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> so $f$ is an [even function](#def-even-function). [Figure 1](#fig-even-function-square) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$, a [parabola](#def-parabola). Each [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height, so reflecting the graph across the vertical axis leaves it unchanged.
+> so $f$ is an [even function](#def-even-function). [Figure 1](#fig-even-function-square) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$, a [parabola](#def-parabola). Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height, so reflecting the graph across the vertical axis leaves it unchanged.
 >
 > > **NOTE:**
 > >
@@ -193,7 +193,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 > >
 > > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 1: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
 > >
-> > Figure 1: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
+> > Figure 1: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
 
 > **NOTE:**
 >
@@ -215,7 +215,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 > \end{aligned}
 > \tag{5}$$
 >
-> so $f$ is an [odd function](#def-odd-function). [Figure 2](#fig-odd-function-cube) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$. Each [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.
+> so $f$ is an [odd function](#def-odd-function). [Figure 2](#fig-odd-function-cube) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$. Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.
 >
 > > **NOTE:**
 > >
@@ -243,7 +243,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 > >
 > > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 2: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
 > >
-> > Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](linear-algebra-vectors.llms.md#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
+> > Figure 2: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
 
 > **NOTE:**
 >
@@ -301,7 +301,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > > **TIP:**
 > >
-> > The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a function contains the [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, y)$ exactly when $y$ is the function’s output at $x$.
+> > The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a function contains the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, y)$ exactly when $y$ is the function’s output at $x$.
 >
 > For which values of $m$ and $b$ does the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ pass through the origin $(0, 0)$?
 
@@ -397,7 +397,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Elementary algebra calls $m x + b$ “linear”). Elementary algebra usually calls $f(x) = m x + b$ a *linear function*, because its graph is a straight line. This site calls that an affine function and keeps “linear” for the case $b = 0$, because that is the sense used in linear algebra, where a [linear map](linear-algebra-linear-maps.llms.md#def-linear-map) must send $0$ to $0$ ([theorem](linear-algebra-linear-maps.llms.md#thm-linear-map-zero)).
+> *Remark 3* (Elementary algebra calls $m x + b$ “linear”). Elementary algebra usually calls $f(x) = m x + b$ a *linear function*, because its graph is a straight line. This site calls that an affine function and keeps “linear” for the case $b = 0$, because that is the sense used in linear algebra, where a [linear map](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map) must send $0$ to $0$ ([theorem](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#thm-linear-map-zero)).
 
 > **NOTE:**
 >
@@ -509,7 +509,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Changing the intercept term moves the graph up or down). By [Theorem 3](#thm-affine-intercept-shift), each [point](linear-algebra-vectors.llms.md#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ has the point $(x, f(x) + \delta)$ of the graph of $g$ in the same column, the vertical line through $x$:
+> *Remark 4* (Changing the intercept term moves the graph up or down). By [Theorem 3](#thm-affine-intercept-shift), each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ has the point $(x, f(x) + \delta)$ of the graph of $g$ in the same column, the vertical line through $x$:
 >
 > - **Above:** $\delta > 0$ puts that point directly above $(x, f(x))$.
 > - **Below:** $\delta < 0$ puts that point directly below $(x, f(x))$.

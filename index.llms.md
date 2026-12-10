@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 # Welcome
 
@@ -31,7 +31,7 @@ The remaining topics build on the foundations and on each other:
 
 - [Measures](measures.llms.md): $\sigma$-algebras, [finite](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) and [countable additivity](measures-additivity.llms.md#def-countable-additivity), measures, and the counting measure
 - [Calculus](calculus.llms.md): [derivative](calculus-derivatives.llms.md#def-derivative) rules, [Taylor series](calculus-taylor-series.llms.md#def-taylor-series), [antiderivatives](calculus-integration.llms.md#def-antiderivative), regularity conditions (the [continuity](calculus-integration.llms.md#def-continuous), [differentiability](calculus-derivatives.llms.md#def-differentiable), and [integrability](calculus-integration.llms.md#def-integrable) that results assume), the Fundamental Theorem of Calculus, and double integrals
-- [Linear Algebra](linear-algebra.llms.md): vectors, matrices and their operations, special matrices, quadratic forms, eigendecompositions, definite matrices, determinants, and the design matrix
+- [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra.html): vectors, matrices and their operations, special matrices, quadratic forms, eigendecompositions, definite matrices, determinants, and the design matrix
 - [Vector Calculus](vector-calculus.llms.md): derivatives with respect to vectors and matrices, quadratic forms, and the vector chain rule
 - [Optimization](optimization.llms.md): optimality conditions, Taylor approximations, convexity in several variables, Lagrange multipliers, Newton’s method, and gradient descent
 
@@ -41,13 +41,13 @@ These resources cover related material.
 
 - [Mathematical Methods in Data Science (MMiDS)](https://mmids-textbook.github.io/index.html) by Sebastien Roch (University of Wisconsin-Madison), is available online and in print from Cambridge University Press. It grew out of MATH 535, a one-semester advanced undergraduate and master’s course at the University of Wisconsin-Madison. It is written as an invitation to data science and AI for math students, and as a mathematical companion to machine learning, AI, and statistics courses. Its chapters treat least squares, optimization (finding where a function is smallest or largest), the singular value decomposition, spectral graph theory, probabilistic models, random walks on graphs, and neural networks, so they overlap with our linear algebra and vector calculus pages.
 
-- [UCLA Biostat 216, Mathematical Methods for Biostatistics](https://github.com/ucla-biostat-216) is a course for first-year biostatistics MS and PhD students at UCLA. As of October 2026, the most recent course site in the organization is the [2024 Fall edition](https://ucla-biostat-216.github.io/2024fall/), taught by Hua Zhou. Its [schedule](https://ucla-biostat-216.github.io/2024fall/schedule/schedule.html) links slides on vectors, matrices, vector spaces, rank, orthogonal projection, matrix inverses, least squares, determinants, eigendecompositions, positive (semi)definite matrices, the SVD, and multivariate calculus and optimization. Those topics overlap with our [linear algebra](linear-algebra.llms.md) and [vector calculus](vector-calculus.llms.md) pages.
+- [UCLA Biostat 216, Mathematical Methods for Biostatistics](https://github.com/ucla-biostat-216) is a course for first-year biostatistics MS and PhD students at UCLA. As of October 2026, the most recent course site in the organization is the [2024 Fall edition](https://ucla-biostat-216.github.io/2024fall/), taught by Hua Zhou. Its [schedule](https://ucla-biostat-216.github.io/2024fall/schedule/schedule.html) links slides on vectors, matrices, vector spaces, rank, orthogonal projection, matrix inverses, least squares, determinants, eigendecompositions, positive (semi)definite matrices, the SVD, and multivariate calculus and optimization. Those topics overlap with our [linear algebra](https://morrison-lab.github.io/lads/linear-algebra.html) and [vector calculus](vector-calculus.llms.md) pages.
 
 - [Calculus for Machine Learning](https://www.youtube.com/playlist?list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx) is a YouTube playlist by Jon Krohn (56 videos as of October 2026), taken from his Machine Learning Foundations series. It includes limits, derivative rules, partial derivatives, and integrals, so it overlaps with our [calculus](calculus.llms.md) and [vector calculus](vector-calculus.llms.md) pages. Those pages link the individual videos in the sections they match.
 
 - [3Blue1Brown playlists](https://www.youtube.com/@3blue1brown/playlists) by Grant Sanderson produce animated visual explanations of core mathematical concepts. Recommended playlists include:
 
-  - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) covers vectors, linear combinations, linear transformations, matrix multiplication, determinants, inverse matrices, dot and cross products, change of basis, and eigenvectors and eigenvalues, overlapping with our [linear algebra](linear-algebra.llms.md) page.
+  - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) covers vectors, linear combinations, linear transformations, matrix multiplication, determinants, inverse matrices, dot and cross products, change of basis, and eigenvectors and eigenvalues, overlapping with our [linear algebra](https://morrison-lab.github.io/lads/linear-algebra.html) page.
   - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) covers limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series, overlapping with our [calculus](calculus.llms.md) page.
   - [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) covers gradient descent and backpropagation calculus, visualizing multivariable optimization in connection with our [vector calculus](vector-calculus.llms.md) and [optimization](optimization.llms.md) pages.
 
@@ -64,11 +64,10 @@ Each page’s content is in one or more fragments, which a host page can include
 | [Algebra](algebra.llms.md) | `mds/_algebra.qmd` |
 | [Measures](measures.llms.md) | `mds/_measures.qmd` |
 | [Calculus](calculus.llms.md) | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` |
-| [Linear Algebra](linear-algebra.llms.md) | `mds/_subfiles/linear-algebra/_sec_linear_algebra.qmd` |
 | [Vector Calculus](vector-calculus.llms.md) | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd` |
 | [Optimization](optimization.llms.md) | `mds/_subfiles/optimization/_sec_optimization.qmd` |
 
-`_notation.qmd`, `_indicator-functions.qmd`, `_algebra.qmd`, `_measures.qmd`, and `_subfiles/linear-algebra/_sec_linear_algebra.qmd` include `latex-macros/macros.qmd` themselves; a host page that includes any of the other fragments must include `latex-macros/macros.qmd` first, as the pages of this site do.
+`_notation.qmd`, `_indicator-functions.qmd`, `_algebra.qmd`, and `_measures.qmd` include `latex-macros/macros.qmd` themselves; a host page that includes any of the other fragments must include `latex-macros/macros.qmd` first, as the pages of this site do.
 
 Quarto resolves `@id` cross-references only within one rendered page, so a host site that links to a result here uses an explicit link, `[text](notation.qmd#id)`.
 

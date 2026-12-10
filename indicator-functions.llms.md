@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 An **indicator function** is a mathematical function that signals whether an element belongs to a specified set, or whether a given logical condition is satisfied. In statistics and epidemiology, indicator functions are ubiquitous. They represent:
 
@@ -244,7 +244,7 @@ Blackboard bold $\mathbb{1}$ is preferred because it avoids all common collision
 >   &= \mathbb{1}_{A}(3.5).
 >   \end{aligned}$$
 >
-> The [idempotent matrices](linear-algebra-special-matrices.llms.md#def-idempotent-matrix) of linear algebra satisfy the same equation with matrix multiplication: $\mathbf{M}^2 = \mathbf{M}$ for a square matrix $\mathbf{M}$.
+> The [idempotent matrices](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-idempotent-matrix) of linear algebra satisfy the same equation with matrix multiplication: $\mathbf{M}^2 = \mathbf{M}$ for a square matrix $\mathbf{M}$.
 
 For subsets $A$ and $B$ of $\Omega$, with [complement](https://morrison-lab.github.io/mcs/sets.html#def-complement) $A^c \stackrel{\text{def}}{=}\Omega\setminus A$, and for every $x \in \Omega$:
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 14:42:54 (PST)
+Last modified: 2026-12-10 00:49:13 (PST)
 
 # 1 Convex functions
 
@@ -163,7 +163,7 @@ Last modified: 2026-12-09 14:42:54 (PST)
 >
 > The weighted average of the points is their ordinary average, $\tfrac{1}{3}(1 + 2 + 6) = 3$, so the left side of [Theorem 2](#thm-jensen) is $f(3) = 9$. The right side is the average of the squares, $\tfrac{1}{3}(1 + 4 + 36) = \tfrac{41}{3}$. The inequality holds: $9 \le \tfrac{41}{3}$.
 >
-> The gap is $\tfrac{41}{3} - 9 = \tfrac{14}{3}$. That is the average squared distance of the points from their average, $\tfrac{1}{3}\mathopen{}\left((1-3)^2 + (2-3)^2 + (6-3)^2\right)\mathclose{} = \tfrac{14}{3}$, which statistics calls the variance of the three points (about their [mean](linear-algebra-vectors.llms.md#def-mean), defined later). For $f(x) = x^2$, Jensen’s inequality says this average squared distance is never negative.
+> The gap is $\tfrac{41}{3} - 9 = \tfrac{14}{3}$. That is the average squared distance of the points from their average, $\tfrac{1}{3}\mathopen{}\left((1-3)^2 + (2-3)^2 + (6-3)^2\right)\mathclose{} = \tfrac{14}{3}$, which statistics calls the variance of the three points (about their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), defined later). For $f(x) = x^2$, Jensen’s inequality says this average squared distance is never negative.
 
 > **NOTE:**
 >
@@ -181,15 +181,15 @@ Last modified: 2026-12-09 14:42:54 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Bounded above)** A set $A \subseteq \mathbb{R}$ is **bounded above** if it has an upper bound ([Definition 4](#def-upper-bound)). A [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) is bounded above if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 6 (Bounded above)** A set $A \subseteq \mathbb{R}$ is **bounded above** if it has an upper bound ([Definition 4](#def-upper-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded above if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Definition 7 (Bounded below)** A set $A \subseteq \mathbb{R}$ is **bounded below** if it has a lower bound ([Definition 5](#def-lower-bound)). A [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) is bounded below if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 7 (Bounded below)** A set $A \subseteq \mathbb{R}$ is **bounded below** if it has a lower bound ([Definition 5](#def-lower-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded below if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Definition 8 (Bounded)** A set $A \subseteq \mathbb{R}$ is **bounded** if it is both bounded above ([Definition 6](#def-bounded-above)) and bounded below ([Definition 7](#def-bounded-below)). A [real-valued function](linear-algebra-vectors.llms.md#def-real-vector-valued) is bounded if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 8 (Bounded)** A set $A \subseteq \mathbb{R}$ is **bounded** if it is both bounded above ([Definition 6](#def-bounded-above)) and bounded below ([Definition 7](#def-bounded-below)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
