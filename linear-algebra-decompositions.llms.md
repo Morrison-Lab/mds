@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 13:02:24 (PST)
+Last modified: 2026-12-10 14:54:46 (PST)
 
 This page moved to [Eigenvalues and Matrix Decompositions](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html) in the Linear Algebra for Data Science notes.
 
