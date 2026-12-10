@@ -77,10 +77,10 @@ The remaining topics build on the foundations and on each other:
   vectors, matrices and their operations, special matrices,
   quadratic forms, eigendecompositions, definite matrices,
   determinants, and the design matrix
-- [Vector Calculus](vector-calculus.qmd):
+- [Vector Calculus](https://morrison-lab.github.io/vcods/vector-calculus.html):
   derivatives with respect to vectors and matrices,
   quadratic forms, and the vector chain rule
-- [Optimization](optimization.qmd):
+- [Optimization](https://morrison-lab.github.io/vcods/optimization.html):
   optimality conditions, Taylor approximations, convexity in several variables,
   Lagrange multipliers, Newton's method, and gradient descent
 
@@ -109,12 +109,12 @@ These resources cover related material.
   matrix inverses, least squares, determinants, eigendecompositions,
   positive (semi)definite matrices, the SVD, and multivariate calculus and optimization.
   Those topics overlap with our [linear algebra](https://morrison-lab.github.io/lads/linear-algebra.html)
-  and [vector calculus](vector-calculus.qmd) pages.
+  and [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) pages.
 - [Calculus for Machine Learning](https://www.youtube.com/playlist?list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
   is a YouTube playlist by Jon Krohn (56 videos as of October 2026),
   taken from his Machine Learning Foundations series.
   It includes limits, derivative rules, partial derivatives, and integrals,
-  so it overlaps with our [calculus](calculus.qmd) and [vector calculus](vector-calculus.qmd) pages.
+  so it overlaps with our [calculus](calculus.qmd) and [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) pages.
   Those pages link the individual videos in the sections they match.
 - [3Blue1Brown playlists](https://www.youtube.com/@3blue1brown/playlists)
   by Grant Sanderson produce animated visual explanations of core mathematical concepts.
@@ -125,7 +125,7 @@ These resources cover related material.
   - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)
     covers limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series, overlapping with our [calculus](calculus.qmd) page.
   - [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
-    covers gradient descent and backpropagation calculus, visualizing multivariable optimization in connection with our [vector calculus](vector-calculus.qmd) and [optimization](optimization.qmd) pages.
+    covers gradient descent and backpropagation calculus, visualizing multivariable optimization in connection with our [vector calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) and [optimization](https://morrison-lab.github.io/vcods/optimization.html) pages. <!-- check-term-links: allow: lists the topics of an external video series, whose terms the linked vcods pages define -->
 
 # Using these notes in another site {.unnumbered}
 
