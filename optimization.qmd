@@ -14,4 +14,4 @@ location.replace("https://morrison-lab.github.io/vcods/optimization.html" + loca
 </script>
 ```
 
-This page moved to [Optimization](https://morrison-lab.github.io/vcods/optimization.html) in the Vector Calculus and Optimization for Data Science notes.
+This page moved to [Optimization](https://morrison-lab.github.io/vcods/optimization.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

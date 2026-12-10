@@ -14,4 +14,4 @@ location.replace("https://morrison-lab.github.io/vcods/vector-calculus-derivativ
 </script>
 ```
 
-This page moved to [Jacobians and Derivative Rules](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html) in the Vector Calculus and Optimization for Data Science notes.
+This page moved to [Jacobians and Derivative Rules](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

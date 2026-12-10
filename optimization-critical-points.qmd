@@ -14,4 +14,4 @@ location.replace("https://morrison-lab.github.io/vcods/optimization-critical-poi
 </script>
 ```
 
-This page moved to [Critical Points and Optimization](https://morrison-lab.github.io/vcods/optimization-critical-points.html) in the Vector Calculus and Optimization for Data Science notes.
+This page moved to [Critical Points and Optimization](https://morrison-lab.github.io/vcods/optimization-critical-points.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

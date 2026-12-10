@@ -14,4 +14,4 @@ location.replace("https://morrison-lab.github.io/vcods/optimization-quasi-newton
 </script>
 ```
 
-This page moved to [Quasi-Newton Methods](https://morrison-lab.github.io/vcods/optimization-quasi-newton.html) in the Vector Calculus and Optimization for Data Science notes.
+This page moved to [Quasi-Newton Methods](https://morrison-lab.github.io/vcods/optimization-quasi-newton.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

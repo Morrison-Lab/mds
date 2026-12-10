@@ -14,4 +14,4 @@ location.replace("https://morrison-lab.github.io/vcods/vector-calculus-hessian.h
 </script>
 ```
 
-This page moved to [Second Partial Derivatives and the Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html) in the Vector Calculus and Optimization for Data Science notes.
+This page moved to [Second Partial Derivatives and the Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->
