@@ -15,10 +15,3 @@ location.replace("https://morrison-lab.github.io/vcods/vector-calculus.html" + l
 ```
 
 This page moved to [Vector Calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) in the Vector Calculus and Optimization for Data Science notes.
-
-<!-- Kept from main in this merge (mds#1013); the next commit removes them, since vcods holds them now.
-  Branko Curgus's [Fall 2025 page for the course](https://faculty.curgus.wwu.edu/Courses/224_202540/224.html)
-  has its course materials.
-  Branko Curgus's [Summer 2019 page for the course](https://faculty.curgus.wwu.edu/Courses/225_201930/225.html)
-  has its course materials.
--->
