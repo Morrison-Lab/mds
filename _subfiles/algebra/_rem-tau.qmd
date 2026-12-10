@@ -2,7 +2,7 @@
 #### The circle constant $\tau$
 
 Robert Palais [-@palais2001pi] and Michael Hartl [-@hartl2010tau] argue
-that the more natural [circle](linear-algebra-vectors.qmd#def-circle) constant is $\tau = 2\pi \approx 6.28318$, <!-- check-term-links: allow: "circle constant" names a number, not a constant function or vector -->
+that the more natural [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) constant is $\tau = 2\pi \approx 6.28318$, <!-- check-term-links: allow: "circle constant" names a number, not a constant function or vector -->
 the [ratio](algebra-sums.qmd#def-ratio) of a circle's circumference to its radius rather than to its diameter.
 Palais first made the case,
 and Hartl's *Tau Manifesto* named the constant $\tau$. <!-- check-term-links: allow: "constant" names a number, not a constant function or vector -->

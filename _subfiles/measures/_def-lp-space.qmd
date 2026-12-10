@@ -8,7 +8,7 @@ let $[f]$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of 
 [equal almost everywhere](#def-equal-almost-everywhere) to $f$.
 The **$L^p$ space** $L^p(S, \salg, \measure)$ (or simply **$L^p(\measure)$**)
 is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all such [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $[f]$,
-with the [norm](linear-algebra-inner-products.qmd#def-norm) $\norm{[f]}_p \eqdef \norm{f}_p$
+with the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\norm{[f]}_p \eqdef \norm{f}_p$
 ([$L^p$ norm](#def-lp-norm)).
 
 :::

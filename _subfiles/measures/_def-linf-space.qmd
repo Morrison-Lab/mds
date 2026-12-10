@@ -7,7 +7,7 @@ let $[f]$ be the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of 
 [equal almost everywhere](#def-equal-almost-everywhere) to $f$.
 The **$L^\infty$ space** $L^\infty(S, \salg, \measure)$ (or simply **$L^\infty(\measure)$**)
 is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all such [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) $[f]$,
-with the [norm](linear-algebra-inner-products.qmd#def-norm) $\norm{[f]}_\infty \eqdef \norm{f}_\infty$
+with the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) $\norm{[f]}_\infty \eqdef \norm{f}_\infty$
 ([essential supremum norm](#def-essential-supremum-norm)).
 
 :::

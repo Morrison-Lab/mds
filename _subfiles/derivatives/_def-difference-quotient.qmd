@@ -9,6 +9,6 @@ $$
 \frac{f(c + h) - f(c)}{h},
 $$
 
-the [slope](algebra-polynomials.qmd#def-slope) of the line through the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
+the [slope](algebra-polynomials.qmd#def-slope) of the line through the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
 
 :::
