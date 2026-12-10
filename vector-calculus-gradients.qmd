@@ -1,15 +1,17 @@
 ---
 title: "Partial Derivatives and Gradients"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: vector-calculus-gradients-slides.html
-  pdf:
-    output-file: vector-calculus-gradients-handout.pdf
-  docx:
-    output-file: vector-calculus-gradients.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/vector-calculus-gradients.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/vector-calculus-gradients.html" + location.search + location.hash);
+</script>
+```
 
-{{< include mds/_subfiles/vector-calc/_sec_vector_calc_gradients.qmd >}}
+This page moved to [Partial Derivatives and Gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html) in the Vector Calculus and Optimization for Data Science notes.

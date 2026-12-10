@@ -1,49 +1,17 @@
 ---
 title: "Gradient Descent"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: optimization-gradient-descent-slides.html
-  pdf:
-    output-file: optimization-gradient-descent-handout.pdf
-  docx:
-    output-file: optimization-gradient-descent.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
-
-```{r}
-#| include: false
-py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
-reticulate::py_require(py_packages)
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/optimization-gradient-descent.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/optimization-gradient-descent.html" + location.search + location.hash);
+</script>
 ```
 
-[]{#sec-gradient-descent}
-
-# Defining gradient descent {#sec-gd-definition}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_definition.qmd >}}
-
-# Following the gradient flow {#sec-gd-gradient-flow}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_flow.qmd >}}
-
-# Stopping the descent {#sec-gd-stopping}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_stopping.qmd >}}
-
-# Recognizing hard cost surfaces {#sec-gd-hard-surfaces}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces.qmd >}}
-
-# Choosing the step length {#sec-gd-step-length}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_step_length.qmd >}}
-
-# Adding momentum and adaptive steps {#sec-gd-momentum-adaptive}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_momentum_adaptive.qmd >}}
-
-# Scheduling the step length {#sec-gd-schedules}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_schedules.qmd >}}
+This page moved to [Gradient Descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html) in the Vector Calculus and Optimization for Data Science notes.

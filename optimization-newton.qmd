@@ -1,39 +1,17 @@
 ---
 title: "Newton's Method"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: optimization-newton-slides.html
-  pdf:
-    output-file: optimization-newton-handout.pdf
-  docx:
-    output-file: optimization-newton.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
-
-```{r}
-#| include: false
-py_packages <- c("numpy", "pandas", "matplotlib")
-reticulate::py_require(py_packages)
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/optimization-newton.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/optimization-newton.html" + location.search + location.hash);
+</script>
 ```
 
-[]{#sec-newton-method}
-
-{{< include mds/_subfiles/vector-calc/_prose-descent-attribution.qmd >}}
-
-# Iterative methods {#sec-newton-iterative}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_newton_iterative.qmd >}}
-
-# Newton's method and the quadratic approximation {#sec-newton-quadratic-approximation}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_newton_model.qmd >}}
-
-# The Newton step as a root of the linear approximation of the gradient {#sec-newton-gradient-root}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_newton_root.qmd >}}
-
-# Convergence {#sec-newton-convergence}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_newton_convergence.qmd >}}
+This page moved to [Newton's Method](https://morrison-lab.github.io/vcods/optimization-newton.html) in the Vector Calculus and Optimization for Data Science notes.

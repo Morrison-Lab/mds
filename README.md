@@ -7,9 +7,10 @@
 <!-- badges: end -->
 
 `mds` collects the mathematics that data science courses assume:
-notation, algebra, calculus, vector calculus, optimization, and proof writing,
+notation, algebra, calculus, and proof writing,
 as [Quarto](https://quarto.org/) fragments.
-Linear algebra is in [lads](https://github.com/Morrison-Lab/lads).
+Linear algebra is in [lads](https://github.com/Morrison-Lab/lads),
+and vector calculus and optimization are in [vcods](https://github.com/Morrison-Lab/vcods).
 It renders on its own as a website,
 and course sites link to its pages by URL.
 
@@ -25,8 +26,6 @@ or more fragments, which are what a host site includes:
 | [Algebra](algebra.qmd)                                   | `mds/_algebra.qmd`                                                                                                     |
 | [Measures](measures.qmd)                                 | `mds/_measures.qmd`                                                                                                    |
 | [Calculus](calculus.qmd)                                 | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` | <!-- check-title-references: allow -->
-| [Vector Calculus](vector-calculus.qmd)                   | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd`                                                                                   | <!-- check-title-references: allow -->
-| [Optimization](optimization.qmd)                         | `mds/_subfiles/optimization/_sec_optimization.qmd`                                                                                  | <!-- check-title-references: allow -->
 
 The sets, functions, and expressions and algorithms fragments of the old
 Sets and Functions page moved to the
