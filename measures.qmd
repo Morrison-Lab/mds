@@ -53,6 +53,8 @@ goes on to the page that now holds it.
   covers [vector spaces](linear-algebra-subspaces.qmd#def-vector-space) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function),
   such as the [$L^p$ spaces](measures-lp-spaces.qmd#def-lp-space),
   and linear functionals on them.
+  Branko Curgus's [Spring 2016 page for the course](https://faculty.curgus.wwu.edu/Courses/528_201620/528.html)
+  has its course materials.
 
 # References {.unnumbered}
 
