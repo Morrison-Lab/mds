@@ -1,23 +1,17 @@
 ---
 title: "Convexity in Several Variables"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: optimization-convexity-slides.html
-  pdf:
-    output-file: optimization-convexity-handout.pdf
-  docx:
-    output-file: optimization-convexity.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
-
-```{r}
-#| include: false
-py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
-reticulate::py_require(py_packages)
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/vcods/optimization-convexity.html">
+<script>
+// This page moved to the Vector Calculus and Optimization for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/vcods/optimization-convexity.html" + location.search + location.hash);
+</script>
 ```
 
-[]{#sec-convexity-vector}
-
-{{< include mds/_subfiles/optimization/_sec_optimization_convexity.qmd >}}
+This page moved to [Convexity in Several Variables](https://morrison-lab.github.io/vcods/optimization-convexity.html) in the Vector Calculus and Optimization for Data Science notes. <!-- check-term-links: allow: names the vcods site, not the vector term -->

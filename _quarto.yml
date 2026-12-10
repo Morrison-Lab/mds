@@ -59,48 +59,17 @@ page-xrefs:
       - calculus-integration.qmd
       - calculus-ftc.qmd
       - calculus-double-integrals.qmd
-  # vector-calculus.qmd was split (mds#156), so @id references resolve
-  # across its pages, and links to it from before that split (index#id)
-  # go on to the page now holding #id.
-  - index: vector-calculus.qmd
-    pages:
-      - vector-calculus-gradients.qmd
-      - vector-calculus-derivative-rules.qmd
-      - vector-calculus-hessian.qmd
-  # The critical points section moved from calculus-derivatives.qmd to
-  # optimization.qmd, so links to its ids on the calculus pages go on there.
   # The Taylor series section moved from calculus-derivatives.qmd to
   # calculus-taylor-series.qmd, so links to its ids go on there.
   - index: calculus-derivatives.qmd
     pages:
       - calculus-taylor-series.qmd
-      - optimization-critical-points.qmd
-      - optimization-optimality.qmd
-  - index: calculus.qmd
-    pages:
-      - optimization-critical-points.qmd
-      - optimization-optimality.qmd
   # The Fundamental Theorem of Calculus and the gamma function moved off
   # calculus-integration.qmd (mds#156), so links to it from before that
   # move (index#id) go on to the page now holding #id.
   - index: calculus-integration.qmd
     pages:
       - calculus-ftc.qmd
-  # optimization.qmd was split into the pages below.
-  - index: optimization.qmd
-    pages:
-      - optimization-critical-points.qmd
-      - optimization-optimality.qmd
-      - optimization-convexity.qmd
-      - optimization-constrained.qmd
-      - optimization-newton.qmd
-      - optimization-gradient-descent.qmd
-      - optimization-quasi-newton.qmd
-  # optimization-critical-points.qmd was split (mds#156), so links to it
-  # from before that split (index#id) go on to the page now holding #id.
-  - index: optimization-critical-points.qmd
-    pages:
-      - optimization-optimality.qmd
   # algebra-sums.qmd was split (mds#156), so links to it from
   # before that split (index#id) go on to the page now holding #id.
   - index: algebra-sums.qmd
