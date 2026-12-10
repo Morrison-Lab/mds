@@ -53,6 +53,8 @@ goes on to the page that now holds it.
   at Western Washington University
   covers differentiation and [integration](calculus-integration.qmd#def-riemann-integral)
   of functions whose values are [complex numbers](algebra-complex.qmd#def-complex-number).
+  Branko Curgus's [Winter 2010 page for the course](https://faculty.curgus.wwu.edu/Courses/438_201010/438.html)
+  has its course materials.
 
 # References {.unnumbered}
 
