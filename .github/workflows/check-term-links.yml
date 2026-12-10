@@ -20,6 +20,9 @@ jobs:
       paths-ignore: '_extensions/**'
       # Ordinary English words that the corpus also defines as logical connectives.
       allow-file: .github/term-links-allow.txt
+      # Linear Algebra moved to lads (mds#1008), and mds's remaining pages
+      # still use its terms, so load lads's definitions to keep those uses linked.
+      terms-from: Morrison-Lab/lads
       # A manual run has no PR to diff against, and would otherwise skip
       # having examined nothing; make it report the whole tree instead.
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
