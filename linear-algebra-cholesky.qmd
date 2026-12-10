@@ -1,15 +1,17 @@
 ---
 title: "Schur Complements and the Cholesky Factorization"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-cholesky-slides.html
-  pdf:
-    output-file: linear-algebra-cholesky-handout.pdf
-  docx:
-    output-file: linear-algebra-cholesky.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-cholesky.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-cholesky.html" + location.search + location.hash);
+</script>
+```
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_cholesky.qmd >}}
+This page moved to [Schur Complements and the Cholesky Factorization](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html) in the Linear Algebra for Data Science notes.

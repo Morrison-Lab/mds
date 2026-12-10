@@ -1,6 +1,0 @@
-:::{#def-unit-lower-triangular-matrix}
-#### Unit lower triangular matrix
-
-A lower triangular matrix (@def-lower-triangular-matrix) whose diagonal entries are all $1$ is **unit lower triangular**.
-
-:::

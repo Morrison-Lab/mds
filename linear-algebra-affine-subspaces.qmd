@@ -1,17 +1,17 @@
 ---
 title: "Affine Subspaces and Half-Spaces"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-affine-subspaces-slides.html
-  pdf:
-    output-file: linear-algebra-affine-subspaces-handout.pdf
-  docx:
-    output-file: linear-algebra-affine-subspaces.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html" + location.search + location.hash);
+</script>
+```
 
-# Affine subspaces and half-spaces {#sec-affine-subspaces}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_affine_subspaces.qmd >}}
+This page moved to [Affine Subspaces and Half-Spaces](https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html) in the Linear Algebra for Data Science notes.

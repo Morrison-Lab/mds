@@ -1,29 +1,17 @@
 ---
 title: "Angles and Cosine Similarity"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-angles-slides.html
-  pdf:
-    output-file: linear-algebra-angles-handout.pdf
-  docx:
-    output-file: linear-algebra-angles.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-angles.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-angles.html" + location.search + location.hash);
+</script>
+```
 
-# Angles and cosine similarity {#sec-angles}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_angles.qmd >}}
-
-# The sign of an inner product {#sec-inner-product-sign}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_inner_product_sign.qmd >}}
-
-# Cosine similarity in inner product spaces {#sec-cosine-similarity-inner-product-space}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_cosine_similarity_inner_product_space.qmd >}}
-
-# Correlation as cosine similarity {#sec-pearson-cosine}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_pearson_cosine.qmd >}}
+This page moved to [Angles and Cosine Similarity](https://morrison-lab.github.io/lads/linear-algebra-angles.html) in the Linear Algebra for Data Science notes.

@@ -1,8 +1,0 @@
-:::{#def-oblique-projection}
-#### Oblique projection
-
-A square matrix is an **oblique projection**
-if it is idempotent (@def-idempotent-matrix)
-but not symmetric (@def-symmetric-matrix).
-
-:::

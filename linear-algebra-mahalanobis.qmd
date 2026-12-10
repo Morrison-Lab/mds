@@ -1,33 +1,17 @@
 ---
 title: "Matrix-Induced Inner Products and Mahalanobis Distance"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-mahalanobis-slides.html
-  pdf:
-    output-file: linear-algebra-mahalanobis-handout.pdf
-  docx:
-    output-file: linear-algebra-mahalanobis.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html" + location.search + location.hash);
+</script>
+```
 
-# Matrix-induced inner products {#sec-mahalanobis}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis.qmd >}}
-
-# Matrix-induced norms {#sec-matrix-induced-norm}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrix_induced_norm.qmd >}}
-
-# Mahalanobis distance {#sec-mahalanobis-distance}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis_distance.qmd >}}
-
-# Eigendecomposition and whitening {#sec-mahalanobis-whitening}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_mahalanobis_whitening.qmd >}}
-
-# $\matr{A}$-orthogonal vectors {#sec-a-orthogonal}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_a_orthogonal.qmd >}}
+This page moved to [Matrix-Induced Inner Products and Mahalanobis Distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html) in the Linear Algebra for Data Science notes.

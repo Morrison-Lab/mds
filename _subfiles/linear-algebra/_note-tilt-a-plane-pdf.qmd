@@ -1,3 +1,0 @@
-::: {.content-visible when-format="pdf"}
-The course website's version of this page has an interactive plot here.
-:::

@@ -1,17 +1,17 @@
 ---
 title: "Column Space and Null Space"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-column-null-space-slides.html
-  pdf:
-    output-file: linear-algebra-column-null-space-handout.pdf
-  docx:
-    output-file: linear-algebra-column-null-space.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html" + location.search + location.hash);
+</script>
+```
 
-# Column space and null space {#sec-column-null-space}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_rank_nullity_spaces.qmd >}}
+This page moved to [Column Space and Null Space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html) in the Linear Algebra for Data Science notes.

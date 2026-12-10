@@ -1,9 +1,0 @@
-{{< include /mds/_subfiles/linear-algebra/_thm-pearson-cosine-centered.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/linear-algebra/_cor-pearson-angle.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/linear-algebra/_exm-pearson-angle.qmd >}}
