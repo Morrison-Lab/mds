@@ -452,6 +452,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
    "id": "lads/linear-algebra-vectors#def-dot-product",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -7001,6 +7011,10 @@
   ],
   [
    "mds/optimization-convexity#def-half-space-inequality",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "mds/optimization-convexity#def-half-space-inequality",
    "lads/linear-algebra-vectors#def-zero-vector"
   ],
   [
@@ -7074,6 +7088,10 @@
   [
    "mds/optimization-convexity#thm-convex-at-hessian",
    "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "mds/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "mds/optimization-convexity#thm-convex-at-hessian",
