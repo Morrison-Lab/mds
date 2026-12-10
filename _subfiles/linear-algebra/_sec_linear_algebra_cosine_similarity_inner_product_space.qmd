@@ -1,5 +1,0 @@
-{{< include /mds/_subfiles/linear-algebra/_def-cosine-similarity-inner-product-space.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/linear-algebra/_cor-cosine-similarity-unit-vectors.qmd >}}

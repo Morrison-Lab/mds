@@ -1,23 +1,17 @@
 ---
 title: "Linear and Affine Maps"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-linear-maps-slides.html
-  pdf:
-    output-file: linear-algebra-linear-maps-handout.pdf
-  docx:
-    output-file: linear-algebra-linear-maps.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
-
-```{r}
-#| include: false
-py_packages <- "matplotlib"
-reticulate::py_require(py_packages)
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html" + location.search + location.hash);
+</script>
 ```
 
-# Linear and affine maps
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_linear_affine_maps.qmd >}}
+This page moved to [Linear and Affine Maps](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html) in the Linear Algebra for Data Science notes.

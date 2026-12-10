@@ -1,8 +1,0 @@
-:::{#def-affine-offset}
-#### Offset of an affine map, intercept, bias
-
-In @def-affine-map, the vector $\vec{b}$ is called the **offset** of $f$,
-also called the **intercept** in statistics,
-or the **bias** in machine learning.
-
-:::

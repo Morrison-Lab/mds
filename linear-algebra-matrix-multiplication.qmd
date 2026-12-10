@@ -1,31 +1,17 @@
 ---
 title: "Matrix Multiplication"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-matrix-multiplication-slides.html
-  pdf:
-    output-file: linear-algebra-matrix-multiplication-handout.pdf
-  docx:
-    output-file: linear-algebra-matrix-multiplication.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html" + location.search + location.hash);
+</script>
+```
 
-# Matrix multiplication
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_mult.qmd >}}
-
-# Square and identity matrices
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_square_identity.qmd >}}
-
-# Matrix-vector multiplication
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_matvec.qmd >}}
-
-# Transposes of sums and products
-
-<!-- heading shares the slide; do not re-flag -->
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transposes_sums_products.qmd >}}
+This page moved to [Matrix Multiplication](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html) in the Linear Algebra for Data Science notes.

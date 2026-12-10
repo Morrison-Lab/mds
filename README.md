@@ -7,10 +7,11 @@
 <!-- badges: end -->
 
 `mds` collects the mathematics that data science courses assume:
-notation, algebra, calculus, linear algebra, vector calculus,
-optimization, and proof writing, as [Quarto](https://quarto.org/)
-fragments. It renders on its own as a website, and course sites link to
-its pages by URL.
+notation, algebra, calculus, vector calculus, optimization, and proof writing,
+as [Quarto](https://quarto.org/) fragments.
+Linear algebra is in [lads](https://github.com/Morrison-Lab/lads).
+It renders on its own as a website,
+and course sites link to its pages by URL.
 
 ## Pages
 
@@ -24,7 +25,6 @@ or more fragments, which are what a host site includes:
 | [Algebra](algebra.qmd)                                   | `mds/_algebra.qmd`                                                                                                     |
 | [Measures](measures.qmd)                                 | `mds/_measures.qmd`                                                                                                    |
 | [Calculus](calculus.qmd)                                 | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` | <!-- check-title-references: allow -->
-| [Linear Algebra](linear-algebra.qmd)                     | `mds/_subfiles/linear-algebra/_sec_linear_algebra.qmd`                                                                                | <!-- check-title-references: allow -->
 | [Vector Calculus](vector-calculus.qmd)                   | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd`                                                                                   | <!-- check-title-references: allow -->
 | [Optimization](optimization.qmd)                         | `mds/_subfiles/optimization/_sec_optimization.qmd`                                                                                  | <!-- check-title-references: allow -->
 

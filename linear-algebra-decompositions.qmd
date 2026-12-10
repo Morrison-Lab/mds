@@ -1,17 +1,17 @@
 ---
 title: "Eigenvalues and Matrix Decompositions"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-decompositions-slides.html
-  pdf:
-    output-file: linear-algebra-decompositions-handout.pdf
-  docx:
-    output-file: linear-algebra-decompositions.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-decompositions.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-decompositions.html" + location.search + location.hash);
+</script>
+```
 
-# Matrix Decompositions {#sec-matrix-decompositions}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_decompositions.qmd >}}
+This page moved to [Eigenvalues and Matrix Decompositions](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html) in the Linear Algebra for Data Science notes.

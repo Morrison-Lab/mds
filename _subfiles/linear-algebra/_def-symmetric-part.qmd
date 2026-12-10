@@ -1,8 +1,0 @@
-:::{#def-symmetric-part}
-#### Symmetric part of a square matrix
-
-The **symmetric part** of a $p \times p$ [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{S}$ is
-
-$$\frac{1}{2}\paren{\matr{S} + \tp{\matr{S}}}$$
-
-:::

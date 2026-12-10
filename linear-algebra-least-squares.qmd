@@ -1,17 +1,17 @@
 ---
 title: "Solving Linear Systems and Least Squares"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-least-squares-slides.html
-  pdf:
-    output-file: linear-algebra-least-squares-handout.pdf
-  docx:
-    output-file: linear-algebra-least-squares.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-least-squares.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-least-squares.html" + location.search + location.hash);
+</script>
+```
 
-# Solving linear systems and least squares {#sec-solving-linear-systems}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_least_squares.qmd >}}
+This page moved to [Solving Linear Systems and Least Squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html) in the Linear Algebra for Data Science notes.

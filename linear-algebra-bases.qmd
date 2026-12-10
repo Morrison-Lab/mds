@@ -1,17 +1,17 @@
 ---
 title: "Bases and Dimension"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-bases-slides.html
-  pdf:
-    output-file: linear-algebra-bases-handout.pdf
-  docx:
-    output-file: linear-algebra-bases.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-bases.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-bases.html" + location.search + location.hash);
+</script>
+```
 
-# Bases and dimension {#sec-bases-dimension}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_bases.qmd >}}
+This page moved to [Bases and Dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html) in the Linear Algebra for Data Science notes.

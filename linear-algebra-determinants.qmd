@@ -1,55 +1,17 @@
 ---
 title: "Determinants"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-determinants-slides.html
-  pdf:
-    output-file: linear-algebra-determinants-handout.pdf
-  docx:
-    output-file: linear-algebra-determinants.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-determinants.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-determinants.html" + location.search + location.hash);
+</script>
+```
 
-# Definition {#sec-determinants}
-
-{{< include mds/_subfiles/linear-algebra/_def-determinant.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exm-determinant.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_rem-determinant-cofactor-expansion.qmd >}}
-
-{{< include mds/_subfiles/linear-algebra/_notes-determinant.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_note-video-determinant.qmd >}}
-
-# Diagonal matrices {#sec-det-diagonal}
-
-{{< include mds/_subfiles/linear-algebra/_thm-det-diagonal.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exm-det-diagonal.qmd >}}
-
-# Matrix products {#sec-det-product}
-
-{{< include mds/_subfiles/linear-algebra/_thm-det-product.qmd >}}
-
-# Scalar multiples {#sec-det-scalar-multiple}
-
-{{< include mds/_subfiles/linear-algebra/_thm-det-scalar-multiple.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/linear-algebra/_exm-det-scalar-multiple.qmd >}}
-
-# Eigenvalues {#sec-det-eigenvalues}
-
-{{< include mds/_subfiles/linear-algebra/_thm-det-eigenvalues.qmd >}}
+This page moved to [Determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html) in the Linear Algebra for Data Science notes.

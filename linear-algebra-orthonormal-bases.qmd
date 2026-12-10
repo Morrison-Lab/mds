@@ -1,15 +1,17 @@
 ---
 title: "Orthonormal Bases, Outer Products and Hilbert Spaces"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-orthonormal-bases-slides.html
-  pdf:
-    output-file: linear-algebra-orthonormal-bases-handout.pdf
-  docx:
-    output-file: linear-algebra-orthonormal-bases.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html" + location.search + location.hash);
+</script>
+```
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_orthonormal_bases.qmd >}}
+This page moved to [Orthonormal Bases, Outer Products and Hilbert Spaces](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html) in the Linear Algebra for Data Science notes.

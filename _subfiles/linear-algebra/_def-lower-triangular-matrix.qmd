@@ -1,7 +1,0 @@
-:::{#def-lower-triangular-matrix}
-#### Lower triangular matrix
-
-A [square matrix](linear-algebra-matrix-multiplication.qmd#def-square-matrix) $\matr{L}$ is **lower triangular** if every entry above the diagonal is $0$:
-$\ell_{ij} = 0$ whenever $i < j$.
-
-:::

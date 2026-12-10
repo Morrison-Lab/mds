@@ -1,15 +1,17 @@
 ---
 title: "Similarity and Diagonalization"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-diagonalization-slides.html
-  pdf:
-    output-file: linear-algebra-diagonalization-handout.pdf
-  docx:
-    output-file: linear-algebra-diagonalization.docx
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html" + location.search + location.hash);
+</script>
+```
 
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_diagonalization.qmd >}}
+This page moved to [Similarity and Diagonalization](https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html) in the Linear Algebra for Data Science notes.

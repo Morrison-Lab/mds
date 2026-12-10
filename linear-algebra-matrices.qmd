@@ -1,31 +1,17 @@
 ---
 title: "Matrices"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: linear-algebra-matrices-slides.html
-  pdf:
-    output-file: linear-algebra-matrices-handout.pdf
-  docx:
-    output-file: linear-algebra-matrices.docx
-filters:
-  - split-page-headings.lua
 ---
 
-{{< include latex-macros/macros.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lads/linear-algebra-matrices.html">
+<script>
+// This page moved to the Linear Algebra for Data Science notes (https://github.com/Morrison-Lab/mds/issues/1008).
+// Send the reader, with any #id, to the same page there; the ids did not change.
+location.replace("https://morrison-lab.github.io/lads/linear-algebra-matrices.html" + location.search + location.hash);
+</script>
+```
 
-# Matrices
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_intro.qmd >}}
-
-## Matrix transpose {#sec-matrix-transpose}
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_transpose.qmd >}}
-
-## Matrix addition
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_addition.qmd >}}
-
-## Scalar multiplication
-
-{{< include mds/_subfiles/linear-algebra/_sec_linear_algebra_matrices_scalar_mult.qmd >}}
+This page moved to [Matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html) in the Linear Algebra for Data Science notes.
