@@ -14,7 +14,7 @@ $$ {#eq-exm-odd-function-cube}
 
 so $f$ is an [odd function](#def-odd-function).
 @fig-odd-function-cube shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$.
-Each [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$,
+Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$,
 on the other side of the origin and at the same distance from it,
 so rotating the graph half a turn about the origin leaves it unchanged.
 
@@ -48,7 +48,7 @@ curve |>
 ```
 
 The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$.
-The [points](linear-algebra-vectors.qmd#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$,
+The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$,
 and the dashed segment between them passes through the origin (open dot) at its midpoint.
 :::
 

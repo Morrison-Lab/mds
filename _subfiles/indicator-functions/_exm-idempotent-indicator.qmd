@@ -15,7 +15,7 @@
   \end{aligned}
   $$
 
-The [idempotent matrices](linear-algebra-special-matrices.qmd#def-idempotent-matrix)
+The [idempotent matrices](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-idempotent-matrix)
 of linear algebra satisfy the same equation with matrix multiplication:
 $\matr{M}^2 = \matr{M}$ for a square matrix $\matr{M}$.
 

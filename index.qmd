@@ -73,7 +73,7 @@ The remaining topics build on the foundations and on each other:
   [differentiability](calculus-derivatives.qmd#def-differentiable),
   and [integrability](calculus-integration.qmd#def-integrable) that results assume),
   the Fundamental Theorem of Calculus, and double integrals
-- [Linear Algebra](linear-algebra.qmd):
+- [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra.html):
   vectors, matrices and their operations, special matrices,
   quadratic forms, eigendecompositions, definite matrices,
   determinants, and the design matrix
@@ -108,7 +108,7 @@ These resources cover related material.
   links slides on vectors, matrices, vector spaces, rank, orthogonal projection,
   matrix inverses, least squares, determinants, eigendecompositions,
   positive (semi)definite matrices, the SVD, and multivariate calculus and optimization.
-  Those topics overlap with our [linear algebra](linear-algebra.qmd)
+  Those topics overlap with our [linear algebra](https://morrison-lab.github.io/lads/linear-algebra.html)
   and [vector calculus](vector-calculus.qmd) pages.
 - [Calculus for Machine Learning](https://www.youtube.com/playlist?list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
   is a YouTube playlist by Jon Krohn (56 videos as of October 2026),
@@ -121,7 +121,7 @@ These resources cover related material.
   Recommended playlists include:
 
   - [Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
-    covers vectors, linear combinations, linear transformations, matrix multiplication, determinants, inverse matrices, dot and cross products, change of basis, and eigenvectors and eigenvalues, overlapping with our [linear algebra](linear-algebra.qmd) page.
+    covers vectors, linear combinations, linear transformations, matrix multiplication, determinants, inverse matrices, dot and cross products, change of basis, and eigenvectors and eigenvalues, overlapping with our [linear algebra](https://morrison-lab.github.io/lads/linear-algebra.html) page. <!-- check-term-links: allow: lists the topics of an external video series, whose terms the linked lads page defines -->
   - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr)
     covers limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series, overlapping with our [calculus](calculus.qmd) page.
   - [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
@@ -147,11 +147,10 @@ even where this site's own page only lists its sub-pages:
 | [Algebra](algebra.qmd) | `mds/_algebra.qmd` |
 | [Measures](measures.qmd) | `mds/_measures.qmd` |
 | [Calculus](calculus.qmd) | `mds/_subfiles/derivatives/_sec-*.qmd`, `mds/_subfiles/derivatives/_sec-taylor-*.qmd`, `mds/_calc-integrals.qmd`, and the double-integral subfiles `mds/_subfiles/calculus/_*fubini*.qmd` | <!-- check-term-links: allow: this row lists fragment file paths, not uses of defined terms --> <!-- check-title-references: allow -->
-| [Linear Algebra](linear-algebra.qmd) | `mds/_subfiles/linear-algebra/_sec_linear_algebra.qmd` | <!-- check-title-references: allow -->
 | [Vector Calculus](vector-calculus.qmd) | `mds/_subfiles/vector-calc/_sec_vector_calc.qmd` | <!-- check-title-references: allow -->
 | [Optimization](optimization.qmd) | `mds/_subfiles/optimization/_sec_optimization.qmd` | <!-- check-title-references: allow -->
 
-`_notation.qmd`, `_indicator-functions.qmd`, `_algebra.qmd`, `_measures.qmd`, and `_subfiles/linear-algebra/_sec_linear_algebra.qmd` include `latex-macros/macros.qmd` themselves;
+`_notation.qmd`, `_indicator-functions.qmd`, `_algebra.qmd`, and `_measures.qmd` include `latex-macros/macros.qmd` themselves;
 a host page that includes any of the other fragments
 must include `latex-macros/macros.qmd` first,
 as the pages of this site do.

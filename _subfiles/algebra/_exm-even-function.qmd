@@ -15,7 +15,7 @@ $$ {#eq-exm-even-function-square}
 so $f$ is an [even function](#def-even-function).
 @fig-even-function-square shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$,
 a [parabola](#def-parabola).
-Each [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height,
+Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height,
 so reflecting the graph across the vertical axis leaves it unchanged.
 
 :::{#fig-even-function-square}
@@ -48,7 +48,7 @@ curve |>
 ```
 
 The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$.
-The [points](linear-algebra-vectors.qmd#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$,
+The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$,
 so the vertical axis (dotted) is a mirror line of the graph.
 :::
 

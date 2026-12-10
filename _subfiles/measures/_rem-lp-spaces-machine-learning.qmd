@@ -14,7 +14,7 @@ In probability, statistics, and machine learning, $L^p$ spaces structure the geo
    For instance, every random variable with finite variance ($X \in L^2$) has finite expectation ($X \in L^1$).
 
 2. **The unique Hilbert space $L^2$ and conditional expectation**:
-   Among all $L^p$ spaces, only $L^2(\measure)$ is an [inner product space](linear-algebra-inner-products.qmd#def-inner-product-space),
+   Among all $L^p$ spaces, only $L^2(\measure)$ is an [inner product space](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product-space),
    equipped with the inner product $\iprod{f}{g} \eqdef \int_S f g \, d\measure$
    (all other $L^p$ spaces fail the parallelogram law).
    The completeness of $L^2$ makes it a Hilbert space.

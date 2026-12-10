@@ -1,7 +1,7 @@
 :::{#rem-affine-intercept-shift-graph}
 #### Changing the intercept term moves the graph up or down
 
-By @thm-affine-intercept-shift, each [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$
+By @thm-affine-intercept-shift, each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ of the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$
 has the point $(x, f(x) + \delta)$ of the graph of $g$ in the same column, <!-- check-term-links: allow: column here is a vertical line in the plane, not a matrix column -->
 the vertical line through $x$:
 

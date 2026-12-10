@@ -50,7 +50,7 @@ goes on to the page that now holds it.
   and [integration](measures-integrals.qmd#def-integral).
 - [MATH 528, Functional Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164392)
   at Western Washington University
-  covers [vector spaces](linear-algebra-subspaces.qmd#def-vector-space) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function),
+  covers [vector spaces](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-vector-space) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function),
   such as the [$L^p$ spaces](measures-lp-spaces.qmd#def-lp-space),
   and linear functionals on them.
 
