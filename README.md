@@ -7,10 +7,11 @@
 <!-- badges: end -->
 
 `mds` collects the mathematics that data science courses assume:
-notation, algebra, calculus, vector calculus, optimization, and proof
-writing, as [Quarto](https://quarto.org/) fragments. Linear algebra is
-in [lads](https://github.com/Morrison-Lab/lads). It renders on its own as a website, and course sites link to
-its pages by URL.
+notation, algebra, calculus, vector calculus, optimization, and proof writing,
+as [Quarto](https://quarto.org/) fragments.
+Linear algebra is in [lads](https://github.com/Morrison-Lab/lads).
+It renders on its own as a website,
+and course sites link to its pages by URL.
 
 ## Pages
 
