@@ -3,7 +3,7 @@
 
 The **doubling time** of a quantity $f(t)$ with [exponential growth](calculus-derivatives.qmd#def-exponential-growth)
 [@wikipedia_doubling_time]
-is the length of time $T > 0$ it takes $f$ to double from any starting time:
+is the length of time $T > 0$ it takes $f$ to double from any starting time: <!-- check-term-links: allow: the length of a time span, not the lads Euclidean norm -->
 for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
 
 $$

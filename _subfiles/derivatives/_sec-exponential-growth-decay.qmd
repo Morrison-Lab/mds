@@ -1,6 +1,6 @@
 A quantity that grows or shrinks at a [rate](algebra-sums.qmd#def-rate) [proportional](algebra-sums.qmd#def-proportional) to its own size
 follows an exponential curve,
-and its [rate of change](calculus-derivatives.qmd#def-derivative) is a constant multiple of the quantity itself.
+and its [rate of change](calculus-derivatives.qmd#def-derivative) is a constant multiple of the quantity itself. <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector -->
 
 {{< slidebreak >}}
 

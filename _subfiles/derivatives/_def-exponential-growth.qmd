@@ -3,7 +3,8 @@
 
 A quantity $f(t)$ that depends on time $t$ shows **exponential growth**
 [@wikipedia_exponential_growth]
-when there are constants $A > 0$ and $k > 0$ such that, for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+when there are constants $A > 0$ and $k > 0$ <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector -->
+such that, for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
 
 $$
 f(t) = A \expf{k t},
