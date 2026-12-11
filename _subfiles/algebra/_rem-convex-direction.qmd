@@ -1,0 +1,11 @@
+:::{#rem-convex-direction}
+#### Which way a convex function bends
+
+Every [chord](#def-chord) lies on or above the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [convex function](#def-convex-function),
+so the graph opens upward, like the graph of $x^2$ in @rem-convex-chord-above-graph.
+Calculus courses call such a function "concave up", <!-- check-term-links: allow: a quoted name from other texts, not a use of the term -->
+and call a [concave function](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave) "concave down" [@wikipedia_convex_function]. <!-- check-term-links: allow: a quoted name from other texts, and the term is linked on this line -->
+Some other texts call a convex function "convex down" and a concave function "convex up" [@wikipedia_convex_function]. <!-- check-term-links: allow: quoted names from other texts, and both terms are linked above -->
+So in those texts "convex up" describes a graph that opens downward, like the graph of $-x^2$. <!-- check-term-links: allow: a quoted name from other texts, not a use of the term -->
+
+:::
