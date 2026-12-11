@@ -1,7 +1,7 @@
 :::{#thm-log-change-of-base}
 #### Change of base: a base-$b$ logarithm equals the base-$a$ logarithm divided by $\log_a b$
 
-For positive numbers $a$ and $b$, neither equal to $1$,
+For positive numbers $a$ and $b$, neither equal to $1$, <!-- check-term-links: allow: equal compares numbers here, not matrices as in lads's matrix equality -->
 and each positive number $x$,
 the [logarithm](#def-logarithm) of $x$ to [base](#def-logarithm) $b$ is
 
