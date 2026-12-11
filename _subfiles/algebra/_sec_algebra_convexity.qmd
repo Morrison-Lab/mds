@@ -32,7 +32,27 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_def-strictly-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-strictly-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-strictly-convex.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_rem-convex-direction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_rem-concave-direction.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,8 @@
+:::{#def-strictly-convex}
+#### Strictly convex function
+
+A function $f : \reals^p \to \reals$ is **strictly convex** if
+$f(t \vx + (1 - t) \vy) < t f(\vx) + (1 - t) f(\vy)$
+for all $\vx \ne \vy$ in $\reals^p$ and all $t \in (0, 1)$.
+
+:::

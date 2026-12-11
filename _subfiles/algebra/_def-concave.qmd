@@ -1,0 +1,6 @@
+:::{#def-concave}
+#### Concave function
+
+A function $f : \reals^p \to \reals$ is **concave** if $-f$ is [convex](#def-convex-function).
+
+:::
