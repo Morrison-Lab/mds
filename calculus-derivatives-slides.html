@@ -358,7 +358,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 21:26:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 00:16:27 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-limits-derivatives" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Limits and derivatives</h2>
 </section><section class="slide level2"><div id="def-limit" class="theorem definition">
@@ -442,7 +442,7 @@
 </div>
 </div>
 </section><section class="slide level2"><div id="def-difference-quotient" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Difference quotient)</strong></span> Let <span class="math inline">\(f\)</span> be a real-valued function of one variable, defined at <span class="math inline">\(c\)</span> and at <span class="math inline">\(c + h\)</span>, with <span class="math inline">\(h \ne 0\)</span>. The <strong>difference quotient</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> with increment <span class="math inline">\(h\)</span> is <span class="citation" data-cites="wikipedia_difference_quotient"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span></p>
+<p><span class="theorem-title"><strong>Definition 5 (Difference quotient (average rate of change))</strong></span> Let <span class="math inline">\(f\)</span> be a real-valued function of one variable, defined at <span class="math inline">\(c\)</span> and at <span class="math inline">\(c + h\)</span>, with <span class="math inline">\(h \ne 0\)</span>. The <strong>difference quotient</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> with increment <span class="math inline">\(h\)</span>, also called the <strong>average rate of change</strong> of <span class="math inline">\(f\)</span> between <span class="math inline">\(c\)</span> and <span class="math inline">\(c + h\)</span>, is <span class="citation" data-cites="wikipedia_difference_quotient"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span></p>
 <p><span id="eqn-a1caefd5" class="equation-anchor-auto"><span class="math display">\[
 \frac{f(c + h) - f(c)}{h},
 \]</span></span></p>
@@ -516,13 +516,13 @@
 </ul>
 </div>
 </section><section class="slide level2"><div id="def-derivative" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Derivative)</strong></span> If <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(c\)</span> (<a href="#/def-differentiable" class="quarto-xref">Definition&nbsp;6</a>), the number <span class="math inline">\(f'(c)\)</span> is the <strong>derivative</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_derivative"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. The <strong>derivative</strong> of <span class="math inline">\(f\)</span> is the function <span class="math inline">\(f'\)</span> whose value at each <span class="math inline">\(x\)</span> where <span class="math inline">\(f\)</span> is differentiable is <span class="math inline">\(f'(x)\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Derivative (rate of change))</strong></span> If <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(c\)</span> (<a href="#/def-differentiable" class="quarto-xref">Definition&nbsp;6</a>), the number <span class="math inline">\(f'(c)\)</span> is the <strong>derivative</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_derivative"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. It is also called the <strong>rate of change</strong>, or the <strong>instantaneous rate of change</strong>, of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span>, since it is the <a href="#/def-limit">limit</a> of the <a href="#/def-difference-quotient">average rates of change</a> of <span class="math inline">\(f\)</span> over ever shorter <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">intervals</a> with one <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">endpoint</a> at <span class="math inline">\(c\)</span>. The <strong>derivative</strong> of <span class="math inline">\(f\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(f'\)</span> whose value at each <span class="math inline">\(x\)</span> where <span class="math inline">\(f\)</span> is <a href="#/def-differentiable">differentiable</a> is <span class="math inline">\(f'(x)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-lagrange-notation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Lagrange’s notation)</strong></span> Writing the derivative (<a href="#/def-derivative" class="quarto-xref">Definition&nbsp;7</a>) with a prime, as <span class="math inline">\(f'\)</span> or <span class="math inline">\(f'(x)\)</span>, is <strong>Lagrange’s notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Lagrange’s notation)</strong></span> Writing the <a href="#/def-derivative">derivative</a> with a prime, as <span class="math inline">\(f'\)</span> or <span class="math inline">\(f'(x)\)</span>, is <strong>Lagrange’s notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-leibniz-notation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Leibniz notation)</strong></span> The derivative of <span class="math inline">\(f\)</span> (<a href="#/def-derivative" class="quarto-xref">Definition&nbsp;7</a>) is also written <span class="math inline">\(\frac{d f}{d x}\)</span> or <span class="math inline">\(\frac{d }{d x} f(x)\)</span>, which is <strong>Leibniz notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Leibniz notation)</strong></span> Writing the <a href="#/def-derivative">derivative</a> of <span class="math inline">\(f\)</span> as <span class="math inline">\(\frac{d f}{d x}\)</span> or <span class="math inline">\(\frac{d }{d x} f(x)\)</span> is <strong>Leibniz notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-derivative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The derivative of <span class="math inline">\(x^2\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span>, the computation in <a href="#/exm-differentiable" class="quarto-xref">Example&nbsp;4</a>, with <span class="math inline">\(3\)</span> replaced by any real number <span class="math inline">\(c\)</span>, gives <span class="math inline">\(\frac{f(c + h) - f(c)}{h} = 2c + h\)</span>, which tends to <span class="math inline">\(2c\)</span> as <span class="math inline">\(h \to 0\)</span>. So the derivative of <span class="math inline">\(f\)</span> is <span class="math inline">\(f'(x) = 2x\)</span>. For example, <span class="math inline">\(f'(3) = 6\)</span> and <span class="math inline">\(f'(-1) = -2\)</span>.</p>
@@ -1438,10 +1438,209 @@ f'(\pi/4) &amp;= 4 - \sqrt{2}{\sin\mathopen{}\left(\frac{\pi}{4}\right)\mathclos
 </section><section class="slide level2"><div id="exr-miller-deriv-tangent-line-approx-compare" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16 (Check the approximation)</strong></span> Compare the approximation in <a href="#/exr-miller-deriv-tangent-line-approx-approx" class="quarto-xref">Exercise&nbsp;15</a> with the exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> of <span class="math inline">\(f(\pi/4 + 0.01)\)</span>.</p>
 </div>
-</section><section class="slide level2 smaller scrollable" id="references"><div id="sol-miller-deriv-tangent-line-approx-compare" class="proof solution">
+</section><section class="slide level2"><div id="sol-miller-deriv-tangent-line-approx-compare" class="proof solution">
 <p><span class="proof-title"><em>Solution 16</em>. </span>The exact <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> is:</p>
 <p><span id="eqn-f82621e6" class="equation-anchor-auto"><span class="math display">\[f(\pi/4 + 0.01) = 4\mathopen{}\left(\frac{\pi}{4} + 0.01\right)\mathclose{} + \sqrt{2}{\cos\mathopen{}\left(\frac{\pi}{4} + 0.01\right)\mathclose{}} \approx 4.171543\]</span></span></p>
 <p>The approximation error is <span class="math inline">\(|4.171593 - 4.171543| \approx 0.00005\)</span>, on the order of <span class="math inline">\((0.01)^2 = 10^{-4}\)</span>.</p>
+</div>
+</section><section id="sec-exponential-growth-decay" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Exponential growth and decay</h2>
+</section><section class="slide level2"><p>A quantity that grows or shrinks at a <a href="./algebra-sums.html#def-rate">rate</a> <a href="./algebra-sums.html#def-proportional">proportional</a> to its own size follows an exponential curve, and its <a href="#/def-derivative">rate of change</a> is a constant multiple of the quantity itself. <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --></p>
+</section><section class="slide level2"><div id="def-exponential-growth" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 19 (Exponential growth)</strong></span> A quantity <span class="math inline">\(f(t)\)</span> that depends on time <span class="math inline">\(t\)</span> shows <strong>exponential growth</strong> <span class="citation" data-cites="wikipedia_exponential_growth"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span> when there are constants <span class="math inline">\(A &gt; 0\)</span> and <span class="math inline">\(k &gt; 0\)</span> <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> such that, for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-exponential-growth"><span class="math display">\[
+f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}},
+\tag{2}\]</span></span></p>
+<p>where <span class="math inline">\(\operatorname{exp}\)</span> is the <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a>. Here <span class="math inline">\(A = f(0)\)</span> is the starting amount, and a larger <span class="math inline">\(k\)</span> makes <span class="math inline">\(f\)</span> grow faster. <a href="#/fig-exponential-growth" class="quarto-xref">Figure&nbsp;4</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graphs</a> one such quantity.</p>
+<!-- no-graph: the figure in this definition graphs a specific instance -->
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>growth_time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">121</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>growth_value <span class="ot">&lt;-</span> <span class="fu">exp</span>(growth_time <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a>growth_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> growth_time, <span class="at">value =</span> growth_value) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">time =</span> <span class="st">"Time, t"</span>, <span class="at">value =</span> <span class="st">"f(t)"</span>)</span>
+<span id="cb9-5"><a aria-label="5"></a>growth_curve <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-exponential-growth" class="quarto-float quarto-figure quarto-figure-center" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, rises slowly at first and then ever more steeply, reaching about 20 at t = 6.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exponential-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Exponential growth with <span class="math inline">\(A = 1\)</span> and <span class="math inline">\(k = 1/2\)</span>
+</figcaption><div aria-describedby="fig-exponential-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-derivatives_files/figure-revealjs/fig-exponential-growth-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Exponential growth with A = 1 and k = 1/2"><img data-src="calculus-derivatives_files/figure-revealjs/fig-exponential-growth-1.png" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, rises slowly at first and then ever more steeply, reaching about 20 at t = 6." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-exponential-decay" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20 (Exponential decay)</strong></span> A quantity <span class="math inline">\(f(t)\)</span> that depends on time <span class="math inline">\(t\)</span> shows <strong>exponential decay</strong> <span class="citation" data-cites="wikipedia_exponential_decay"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> when there are constants <span class="math inline">\(A &gt; 0\)</span> and <span class="math inline">\(k &lt; 0\)</span> <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> such that, for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-exponential-decay"><span class="math display">\[
+f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}.
+\tag{3}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression">formula</a> in <a href="#/eq-exponential-decay" class="quarto-xref">Equation&nbsp;3</a> is that of <a href="#/def-exponential-growth">exponential growth</a> with a negative <span class="math inline">\(k\)</span>, so <span class="math inline">\(f\)</span> shrinks toward 0 instead of growing. <a href="#/fig-exponential-decay" class="quarto-xref">Figure&nbsp;5</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graphs</a> one such quantity.</p>
+<!-- no-graph: the figure in this definition graphs a specific instance -->
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>decay_time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">121</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a>decay_value <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>decay_time <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb10-3"><a aria-label="3"></a>decay_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> decay_time, <span class="at">value =</span> decay_value) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a aria-label="4"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">time =</span> <span class="st">"Time, t"</span>, <span class="at">value =</span> <span class="st">"f(t)"</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a>decay_curve <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb10-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-exponential-decay" class="quarto-float quarto-figure quarto-figure-center" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, falls steeply at first and then ever more slowly, reaching about 0.05 at t = 6.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exponential-decay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Exponential decay with <span class="math inline">\(A = 1\)</span> and <span class="math inline">\(k = -1/2\)</span>
+</figcaption><div aria-describedby="fig-exponential-decay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-derivatives_files/figure-revealjs/fig-exponential-decay-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Exponential decay with A = 1 and k = -1/2"><img data-src="calculus-derivatives_files/figure-revealjs/fig-exponential-decay-1.png" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, falls steeply at first and then ever more slowly, reaching about 0.05 at t = 6." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-exponential-rate" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13 (The derivative of <span class="math inline">\(A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> is <span class="math inline">\(k\)</span> times <span class="math inline">\(A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span>)</strong></span> If <span class="math inline">\(A\)</span> and <span class="math inline">\(k\)</span> are constants, <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, as in <a href="#/def-exponential-growth">exponential growth</a> and <a href="#/def-exponential-decay">exponential decay</a>, then the <a href="#/def-derivative">derivative</a> of <span class="math inline">\(f\)</span> is <span class="math inline">\(k\)</span> times <span class="math inline">\(f\)</span>:</p>
+<p><span id="eq-exponential-rate"><span class="math display">\[
+f'(t) = k f(t).
+\tag{4}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{g(t)\right\}\mathclose{}}\)</span> with <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inner-function">inner function</a> <span class="math inline">\(g(t) = k t\)</span>, whose <a href="#/def-derivative">derivative</a> is <span class="math inline">\(g'(t) = k\)</span>. Then</p>
+<p><span id="eq-exponential-rate-proof"><span class="math display">\[
+\begin{aligned}
+f'(t)
+&amp;= A \cdot\mathopen{}\left({\operatorname{exp}\mathopen{}\left\{g(t)\right\}\mathclose{}}\right)\mathclose{}'
+&amp;&amp; \text{(}\href{#thm-deriv-const-factor}{\text{Theorem~2}}\text{)}
+\\
+&amp;= A \cdot g'(t) {\operatorname{exp}\mathopen{}\left\{g(t)\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-chain-rule}{\text{Theorem~10}}\text{ and }\href{#thm-deriv-exp}{\text{Theorem~5}}\text{)}
+\\
+&amp;= A \cdot k {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}
+&amp;&amp; \text{(substitute } g(t) = k t \text{ and } g'(t) = k \text{)}
+\\
+&amp;= k \cdot A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}
+&amp;&amp; \text{(reorder the factors)}
+\\
+&amp;= k f(t).
+&amp;&amp; \text{(definition of } f \text{)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="cor-exponential-relative-rate" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (Exponential growth and decay have a constant relative rate of change)</strong></span> If <span class="math inline">\(A\)</span> is a positive constant (<span class="math inline">\(A &gt; 0\)</span>) and <span class="math inline">\(k\)</span> is a constant, <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, then the <a href="#/def-logarithmic-derivative">logarithmic derivative</a> of <span class="math inline">\(f\)</span> is the constant <span class="math inline">\(k\)</span>: <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --></p>
+<p><span id="eq-exponential-relative-rate"><span class="math display">\[
+\frac{f'(t)}{f(t)} = k.
+\tag{6}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-exponential-rate" class="quarto-xref">Theorem&nbsp;13</a>, <span class="math inline">\(f'(t) = k f(t)\)</span>. The <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a> is positive, so <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}} &gt; 0\)</span>; with <span class="math inline">\(A &gt; 0\)</span>, the product <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> is positive too. <!-- check-term-links: allow: a product of two real numbers, not the lads matrix product --> Dividing both sides of <span class="math inline">\(f'(t) = k f(t)\)</span> by <span class="math inline">\(f(t)\)</span> gives <span class="math inline">\(\frac{f'(t)}{f(t)} = k\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-doubling-time" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 21 (Doubling time)</strong></span> The <strong>doubling time</strong> of a quantity <span class="math inline">\(f(t)\)</span> with <a href="#/def-exponential-growth">exponential growth</a> <span class="citation" data-cites="wikipedia_doubling_time"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> is the length of time <span class="math inline">\(T &gt; 0\)</span> it takes <span class="math inline">\(f\)</span> to double from any starting time: <!-- check-term-links: allow: the length of a time span, not the lads Euclidean norm --> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-doubling-time"><span class="math display">\[
+f(t + T) = 2 f(t).
+\tag{7}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-doubling-time" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 14 (Exponential growth doubles every <span class="math inline">\({\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} / k\)</span> time units)</strong></span> If <span class="math inline">\(A\)</span> is a positive constant (<span class="math inline">\(A &gt; 0\)</span>) and <span class="math inline">\(k\)</span> is a positive constant (<span class="math inline">\(k &gt; 0\)</span>), <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, so that <span class="math inline">\(f\)</span> shows <a href="#/def-exponential-growth">exponential growth</a>, then the <a href="#/def-doubling-time">doubling time</a> of <span class="math inline">\(f\)</span> is</p>
+<p><span id="eq-doubling-time-formula"><span class="math display">\[
+T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{k}.
+\tag{8}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span> and every <span class="math inline">\(T\)</span>,</p>
+<p><span id="eq-doubling-time-proof"><span class="math display">\[
+\begin{aligned}
+f(t + T)
+&amp;= A {\operatorname{exp}\mathopen{}\left\{k t + k T\right\}\mathclose{}}
+&amp;&amp; \text{(definition of } f \text{)}
+\\
+&amp;= A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}}
+&amp;&amp; \text{(the exponential of a sum is the product of the exponentials)}
+\\
+&amp;= f(t) \cdot{\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}}.
+&amp;&amp; \text{(definition of } f \text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>The middle step is <a href="./algebra-exponentials.html#thm-exp-sum">the exponential of a sum</a>. So <span class="math inline">\(f(t + T) = 2 f(t)\)</span> for every <span class="math inline">\(t\)</span> exactly when <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}} = 2\)</span>, since <span class="math inline">\(f(t) &gt; 0\)</span>. Taking the <a href="./algebra-exponentials.html#def-natural-log">natural logarithm</a> of both sides gives <span class="math inline">\(k T = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, since <a href="./algebra-exponentials.html#thm-exp-log-inverse">the natural logarithm undoes the exponential</a>. Dividing by <span class="math inline">\(k &gt; 0\)</span> gives <span class="math inline">\(T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{k}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-half-life" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22 (Half-life)</strong></span> The <strong>half-life</strong> of a quantity <span class="math inline">\(f(t)\)</span> with <a href="#/def-exponential-decay">exponential decay</a> <span class="citation" data-cites="wikipedia_half_life"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span> is the length of time <span class="math inline">\(T &gt; 0\)</span> it takes <span class="math inline">\(f\)</span> to fall to half its value from any starting time: <!-- check-term-links: allow: the length of a time span, not the lads Euclidean norm --> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-half-life"><span class="math display">\[
+f(t + T) = \frac{1}{2} f(t).
+\tag{10}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-half-life" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 15 (Exponential decay with rate constant <span class="math inline">\(k\)</span> has half-life <span class="math inline">\({\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} / (-k)\)</span>)</strong></span> If <span class="math inline">\(A\)</span> is a positive constant (<span class="math inline">\(A &gt; 0\)</span>) and <span class="math inline">\(k\)</span> is a negative constant (<span class="math inline">\(k &lt; 0\)</span>), <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, so that <span class="math inline">\(f\)</span> shows <a href="#/def-exponential-decay">exponential decay</a>, then the <a href="#/def-half-life">half-life</a> of <span class="math inline">\(f\)</span> is</p>
+<p><span id="eq-half-life-formula"><span class="math display">\[
+T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{-k}.
+\tag{11}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>As in the proof of <a href="#/thm-doubling-time" class="quarto-xref">Theorem&nbsp;14</a>, <span class="math inline">\(f(t + T) = f(t) \cdot{\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span> and every <span class="math inline">\(T\)</span>. So <span class="math inline">\(f(t + T) = \frac{1}{2} f(t)\)</span> for every <span class="math inline">\(t\)</span> exactly when <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}} = \frac{1}{2}\)</span>, since <span class="math inline">\(f(t) &gt; 0\)</span>. Taking the <a href="./algebra-exponentials.html#def-natural-log">natural logarithm</a> of both sides gives <span class="math inline">\(k T = {\operatorname{log}\mathopen{}\left\{\frac{1}{2}\right\}\mathclose{}}\)</span>, since <a href="./algebra-exponentials.html#thm-exp-log-inverse">the natural logarithm undoes the exponential</a>, and <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\frac{1}{2}\right\}\mathclose{}} = -{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, because <a href="./algebra-exponentials.html#cor-log-recip">the logarithm of a reciprocal is the negative of the logarithm</a>. Dividing <span class="math inline">\(k T = -{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span> by <span class="math inline">\(k &lt; 0\)</span> gives <span class="math inline">\(T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{-k}\)</span>.</p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-carbon-14" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The decay of carbon-14)</strong></span> Carbon-14 has a <a href="#/def-half-life">half-life</a> of about 5700 years <span class="citation" data-cites="wikipedia_carbon_14"><a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>. Let <span class="math inline">\(f(t)\)</span> be the <a href="./algebra-sums.html#def-fraction">fraction</a> of the carbon-14 in a sample that is left after <span class="math inline">\(t\)</span> years, so that <span class="math inline">\(f(0) = 1\)</span>. Carbon-14 shows <a href="#/def-exponential-decay">exponential decay</a>, so <span class="math inline">\(f(t) = {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for some <span class="math inline">\(k &lt; 0\)</span>, and by <a href="#/thm-half-life" class="quarto-xref">Theorem&nbsp;15</a></p>
+<p><span id="eq-carbon-14-rate"><span class="math display">\[
+\begin{aligned}
+5700
+&amp;= \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{-k}
+&amp;&amp; \text{(}\href{#thm-half-life}{\text{Theorem~15}}\text{)}
+\\
+k
+&amp;= -\frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{5700}
+&amp;&amp; \text{(solve for } k \text{)}
+\\
+&amp;\approx -0.0001216
+&amp;&amp; \text{(per year)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>After 10000 years, the fraction left is</p>
+<p><span id="eq-carbon-14-10000"><span class="math display">\[
+\begin{aligned}
+f(10000)
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{5700} \cdot 10000\right\}\mathclose{}}
+&amp;&amp; \text{(substitute } k \text{ and } t \text{)}
+\\
+&amp;\approx {\operatorname{exp}\mathopen{}\left\{-1.216\right\}\mathclose{}}
+&amp;&amp; \text{(multiply out the exponent)}
+\\
+&amp;\approx 0.296,
+&amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>so a bit less than a third of the carbon-14 is left. By <a href="#/thm-exponential-rate" class="quarto-xref">Theorem&nbsp;13</a>, the sample loses its carbon-14 at a <a href="./algebra-sums.html#def-rate">rate</a> of <span class="math inline">\(-k f(t)\)</span>, about 0.012% of what is left each year. <a href="#/fig-carbon-14" class="quarto-xref">Figure&nbsp;6</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graphs</a> <span class="math inline">\(f\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>c14_rate <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5700</span></span>
+<span id="cb11-2"><a aria-label="2"></a>c14_time <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">30000</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
+<span id="cb11-3"><a aria-label="3"></a>c14_value <span class="ot">&lt;-</span> <span class="fu">exp</span>(c14_rate <span class="sc">*</span> c14_time)</span>
+<span id="cb11-4"><a aria-label="4"></a>c14_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> c14_time, <span class="at">value =</span> c14_value) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a aria-label="5"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb11-6"><a aria-label="6"></a>    <span class="at">time =</span> <span class="st">"Years, t"</span>,</span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="at">value =</span> <span class="st">"Fraction left, f(t)"</span></span>
+<span id="cb11-8"><a aria-label="8"></a>  )</span>
+<span id="cb11-9"><a aria-label="9"></a>c14_mark_value <span class="ot">&lt;-</span> <span class="fu">exp</span>(c14_rate <span class="sc">*</span> <span class="dv">10000</span>)</span>
+<span id="cb11-10"><a aria-label="10"></a>c14_mark <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> <span class="dv">10000</span>, <span class="at">value =</span> c14_mark_value)</span>
+<span id="cb11-11"><a aria-label="11"></a>c14_curve <span class="sc">|&gt;</span></span>
+<span id="cb11-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb11-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> c14_mark)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-carbon-14" class="quarto-float quarto-figure quarto-figure-center" alt="A decreasing curve over t from 0 to 30000 years that starts at 1, passes 0.5 at 5700 years, about 0.3 at 10000 years, and about 0.026 at 30000 years. A point marks the value at 10000 years.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-carbon-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Fraction of carbon-14 left after <span class="math inline">\(t\)</span> years, with a half-life of 5700 years
+</figcaption><div aria-describedby="fig-carbon-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-derivatives_files/figure-revealjs/fig-carbon-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Fraction of carbon-14 left after t years, with a half-life of 5700 years"><img data-src="calculus-derivatives_files/figure-revealjs/fig-carbon-14-1.png" alt="A decreasing curve over t from 0 to 30000 years that starts at 1, passes 0.5 at 5700 years, about 0.3 at 10000 years, and about 0.026 at 30000 years. A point marks the value at 10000 years." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 
 
@@ -1911,6 +2110,31 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-boyd2018vmls" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">S. Boyd and L. Vandenberghe, <em>Introduction to applied linear algebra: Vectors, matrices, and least squares</em>. Cambridge University Press, 2018. doi: <a href="https://doi.org/10.1017/9781108583664">10.1017/9781108583664</a>.</div>
+</div>
+<div id="ref-wikipedia_exponential_growth" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Exponential growth — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Exponential_growth">https://en.wikipedia.org/wiki/Exponential_growth</a>
+</div>
+</div>
+<div id="ref-wikipedia_exponential_decay" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Exponential decay — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Exponential_decay">https://en.wikipedia.org/wiki/Exponential_decay</a>
+</div>
+</div>
+<div id="ref-wikipedia_doubling_time" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Doubling time — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Doubling_time">https://en.wikipedia.org/wiki/Doubling_time</a>
+</div>
+</div>
+<div id="ref-wikipedia_half_life" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Half-life — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Half-life">https://en.wikipedia.org/wiki/Half-life</a>
+</div>
+</div>
+<div id="ref-wikipedia_carbon_14" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Carbon-14 — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Carbon-14">https://en.wikipedia.org/wiki/Carbon-14</a>
+</div>
 </div>
 </div>
 </section>

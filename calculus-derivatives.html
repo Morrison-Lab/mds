@@ -220,25 +220,45 @@ cookieconsent.run({
 </script><script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script><link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -250,25 +270,15 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -290,6 +300,36 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -299,46 +339,6 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -896,6 +896,7 @@ window.Quarto = {
   <li><a href="#sec-function-profile" id="toc-sec-function-profile" class="nav-link" data-scroll-target="#sec-function-profile"><span class="header-section-number">3</span> Studying a new function</a></li>
   <li><a href="#sec-tangent-lines" id="toc-sec-tangent-lines" class="nav-link" data-scroll-target="#sec-tangent-lines"><span class="header-section-number">4</span> Tangent lines</a></li>
   <li><a href="#sec-linear-approximation" id="toc-sec-linear-approximation" class="nav-link" data-scroll-target="#sec-linear-approximation"><span class="header-section-number">5</span> Linear approximation</a></li>
+  <li><a href="#sec-exponential-growth-decay" id="toc-sec-exponential-growth-decay" class="nav-link" data-scroll-target="#sec-exponential-growth-decay"><span class="header-section-number">6</span> Exponential growth and decay</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/calculus-derivatives.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/calculus-derivatives.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="calculus-derivatives-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="calculus-derivatives-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="calculus-derivatives.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
@@ -912,7 +913,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-10 21:26:22 (PST)</p>
+      <p class="date">Last modified: 2026-12-11 00:16:24 (PST)</p>
     </div>
   </div>
   
@@ -1114,14 +1115,14 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-difference-quotient" class="quarto-xref">Definition&nbsp;5</a> (Difference quotient)
+<span class="screen-reader-only">Def</span><a href="#def-difference-quotient" class="quarto-xref">Definition&nbsp;5</a> (Difference quotient (average rate of change))
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-difference-quotient" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Difference quotient)</strong></span> Let <span class="math inline">\(f\)</span> be a real-valued function of one variable, defined at <span class="math inline">\(c\)</span> and at <span class="math inline">\(c + h\)</span>, with <span class="math inline">\(h \ne 0\)</span>. The <strong>difference quotient</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> with increment <span class="math inline">\(h\)</span> is <span class="citation" data-cites="wikipedia_difference_quotient"><a href="#ref-wikipedia_difference_quotient" role="doc-biblioref">[3]</a></span></p>
+<p><span class="theorem-title"><strong>Definition 5 (Difference quotient (average rate of change))</strong></span> Let <span class="math inline">\(f\)</span> be a real-valued function of one variable, defined at <span class="math inline">\(c\)</span> and at <span class="math inline">\(c + h\)</span>, with <span class="math inline">\(h \ne 0\)</span>. The <strong>difference quotient</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> with increment <span class="math inline">\(h\)</span>, also called the <strong>average rate of change</strong> of <span class="math inline">\(f\)</span> between <span class="math inline">\(c\)</span> and <span class="math inline">\(c + h\)</span>, is <span class="citation" data-cites="wikipedia_difference_quotient"><a href="#ref-wikipedia_difference_quotient" role="doc-biblioref">[3]</a></span></p>
 <p><span id="eqn-a1caefd5" class="equation-anchor-auto"><span class="math display">\[
 \frac{f(c + h) - f(c)}{h},
 \]</span></span></p>
@@ -1248,14 +1249,14 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-derivative" class="quarto-xref">Definition&nbsp;7</a> (Derivative)
+<span class="screen-reader-only">Def</span><a href="#def-derivative" class="quarto-xref">Definition&nbsp;7</a> (Derivative (rate of change))
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-derivative" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Derivative)</strong></span> If <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(c\)</span> (<a href="#def-differentiable" class="quarto-xref">Definition&nbsp;6</a>), the number <span class="math inline">\(f'(c)\)</span> is the <strong>derivative</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_derivative"><a href="#ref-wikipedia_derivative" role="doc-biblioref">[6]</a></span>. The <strong>derivative</strong> of <span class="math inline">\(f\)</span> is the function <span class="math inline">\(f'\)</span> whose value at each <span class="math inline">\(x\)</span> where <span class="math inline">\(f\)</span> is differentiable is <span class="math inline">\(f'(x)\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Derivative (rate of change))</strong></span> If <span class="math inline">\(f\)</span> is differentiable at <span class="math inline">\(c\)</span> (<a href="#def-differentiable" class="quarto-xref">Definition&nbsp;6</a>), the number <span class="math inline">\(f'(c)\)</span> is the <strong>derivative</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span> <span class="citation" data-cites="wikipedia_derivative"><a href="#ref-wikipedia_derivative" role="doc-biblioref">[6]</a></span>. It is also called the <strong>rate of change</strong>, or the <strong>instantaneous rate of change</strong>, of <span class="math inline">\(f\)</span> at <span class="math inline">\(c\)</span>, since it is the <a href="#def-limit">limit</a> of the <a href="#def-difference-quotient">average rates of change</a> of <span class="math inline">\(f\)</span> over ever shorter <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">intervals</a> with one <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval">endpoint</a> at <span class="math inline">\(c\)</span>. The <strong>derivative</strong> of <span class="math inline">\(f\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> <span class="math inline">\(f'\)</span> whose value at each <span class="math inline">\(x\)</span> where <span class="math inline">\(f\)</span> is <a href="#def-differentiable">differentiable</a> is <span class="math inline">\(f'(x)\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1273,7 +1274,7 @@ window.Quarto = {
 <div id="callout-14" class="callout-14-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-lagrange-notation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Lagrange’s notation)</strong></span> Writing the derivative (<a href="#def-derivative" class="quarto-xref">Definition&nbsp;7</a>) with a prime, as <span class="math inline">\(f'\)</span> or <span class="math inline">\(f'(x)\)</span>, is <strong>Lagrange’s notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#ref-wikipedia_notation_for_differentiation" role="doc-biblioref">[7]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Lagrange’s notation)</strong></span> Writing the <a href="#def-derivative">derivative</a> with a prime, as <span class="math inline">\(f'\)</span> or <span class="math inline">\(f'(x)\)</span>, is <strong>Lagrange’s notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#ref-wikipedia_notation_for_differentiation" role="doc-biblioref">[7]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1291,7 +1292,7 @@ window.Quarto = {
 <div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-leibniz-notation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Leibniz notation)</strong></span> The derivative of <span class="math inline">\(f\)</span> (<a href="#def-derivative" class="quarto-xref">Definition&nbsp;7</a>) is also written <span class="math inline">\(\frac{d f}{d x}\)</span> or <span class="math inline">\(\frac{d }{d x} f(x)\)</span>, which is <strong>Leibniz notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#ref-wikipedia_notation_for_differentiation" role="doc-biblioref">[7]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Leibniz notation)</strong></span> Writing the <a href="#def-derivative">derivative</a> of <span class="math inline">\(f\)</span> as <span class="math inline">\(\frac{d f}{d x}\)</span> or <span class="math inline">\(\frac{d }{d x} f(x)\)</span> is <strong>Leibniz notation</strong> <span class="citation" data-cites="wikipedia_notation_for_differentiation"><a href="#ref-wikipedia_notation_for_differentiation" role="doc-biblioref">[7]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -3233,6 +3234,427 @@ f'(\pi/4) &amp;= 4 - \sqrt{2}{\sin\mathopen{}\left(\frac{\pi}{4}\right)\mathclos
 </div>
 </div>
 </div>
+</section><section id="sec-exponential-growth-decay" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> Exponential growth and decay</h1>
+<p>A quantity that grows or shrinks at a <a href="./algebra-sums.html#def-rate">rate</a> <a href="./algebra-sums.html#def-proportional">proportional</a> to its own size follows an exponential curve, and its <a href="#def-derivative">rate of change</a> is a constant multiple of the quantity itself. <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --></p>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-exponential-growth" class="quarto-xref">Definition&nbsp;19</a> (Exponential growth)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-88" class="callout-88-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-exponential-growth" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 19 (Exponential growth)</strong></span> A quantity <span class="math inline">\(f(t)\)</span> that depends on time <span class="math inline">\(t\)</span> shows <strong>exponential growth</strong> <span class="citation" data-cites="wikipedia_exponential_growth"><a href="#ref-wikipedia_exponential_growth" role="doc-biblioref">[17]</a></span> when there are constants <span class="math inline">\(A &gt; 0\)</span> and <span class="math inline">\(k &gt; 0\)</span> <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> such that, for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-exponential-growth"><span class="math display">\[
+f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}},
+\tag{2}\]</span></span></p>
+<p>where <span class="math inline">\(\operatorname{exp}\)</span> is the <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a>. Here <span class="math inline">\(A = f(0)\)</span> is the starting amount, and a larger <span class="math inline">\(k\)</span> makes <span class="math inline">\(f\)</span> grow faster. <a href="#fig-exponential-growth" class="quarto-xref">Figure&nbsp;4</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graphs</a> one such quantity.</p>
+<!-- no-graph: the figure in this definition graphs a specific instance -->
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">growth_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, length.out <span class="op">=</span> <span class="fl">121</span><span class="op">)</span></span>
+<span><span class="va">growth_value</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">growth_time</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">growth_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">growth_time</span>, value <span class="op">=</span> <span class="va">growth_value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span>time <span class="op">=</span> <span class="st">"Time, t"</span>, value <span class="op">=</span> <span class="st">"f(t)"</span><span class="op">)</span></span>
+<span><span class="va">growth_curve</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">value</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-exponential-growth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, rises slowly at first and then ever more steeply, reaching about 20 at t = 6.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exponential-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Exponential growth with <span class="math inline">\(A = 1\)</span> and <span class="math inline">\(k = 1/2\)</span>
+</figcaption><div aria-describedby="fig-exponential-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-derivatives_files/figure-html/fig-exponential-growth-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Exponential growth with A = 1 and k = 1/2"><img src="calculus-derivatives_files/figure-html/fig-exponential-growth-1.png" class="img-fluid figure-img" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, rises slowly at first and then ever more steeply, reaching about 20 at t = 6." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-89-contents" aria-controls="callout-89" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-exponential-decay" class="quarto-xref">Definition&nbsp;20</a> (Exponential decay)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-89" class="callout-89-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-exponential-decay" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 20 (Exponential decay)</strong></span> A quantity <span class="math inline">\(f(t)\)</span> that depends on time <span class="math inline">\(t\)</span> shows <strong>exponential decay</strong> <span class="citation" data-cites="wikipedia_exponential_decay"><a href="#ref-wikipedia_exponential_decay" role="doc-biblioref">[18]</a></span> when there are constants <span class="math inline">\(A &gt; 0\)</span> and <span class="math inline">\(k &lt; 0\)</span> <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> such that, for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-exponential-decay"><span class="math display">\[
+f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}.
+\tag{3}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression">formula</a> in <a href="#eq-exponential-decay" class="quarto-xref">Equation&nbsp;3</a> is that of <a href="#def-exponential-growth">exponential growth</a> with a negative <span class="math inline">\(k\)</span>, so <span class="math inline">\(f\)</span> shrinks toward 0 instead of growing. <a href="#fig-exponential-decay" class="quarto-xref">Figure&nbsp;5</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graphs</a> one such quantity.</p>
+<!-- no-graph: the figure in this definition graphs a specific instance -->
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">decay_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">6</span>, length.out <span class="op">=</span> <span class="fl">121</span><span class="op">)</span></span>
+<span><span class="va">decay_value</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="va">decay_time</span> <span class="op">/</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">decay_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">decay_time</span>, value <span class="op">=</span> <span class="va">decay_value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span>time <span class="op">=</span> <span class="st">"Time, t"</span>, value <span class="op">=</span> <span class="st">"f(t)"</span><span class="op">)</span></span>
+<span><span class="va">decay_curve</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">value</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-exponential-decay" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, falls steeply at first and then ever more slowly, reaching about 0.05 at t = 6.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exponential-decay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Exponential decay with <span class="math inline">\(A = 1\)</span> and <span class="math inline">\(k = -1/2\)</span>
+</figcaption><div aria-describedby="fig-exponential-decay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-derivatives_files/figure-html/fig-exponential-decay-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Exponential decay with A = 1 and k = -1/2"><img src="calculus-derivatives_files/figure-html/fig-exponential-decay-1.png" class="img-fluid figure-img" alt="A curve over t from 0 to 6 that starts at height 1 at t = 0, falls steeply at first and then ever more slowly, reaching about 0.05 at t = 6." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-90-contents" aria-controls="callout-90" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-exponential-rate" class="quarto-xref">Theorem&nbsp;13</a> (The derivative of <span class="math inline">\(A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> is <span class="math inline">\(k\)</span> times <span class="math inline">\(A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span>)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-90" class="callout-90-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-exponential-rate" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 13 (The derivative of <span class="math inline">\(A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> is <span class="math inline">\(k\)</span> times <span class="math inline">\(A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span>)</strong></span> If <span class="math inline">\(A\)</span> and <span class="math inline">\(k\)</span> are constants, <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, as in <a href="#def-exponential-growth">exponential growth</a> and <a href="#def-exponential-decay">exponential decay</a>, then the <a href="#def-derivative">derivative</a> of <span class="math inline">\(f\)</span> is <span class="math inline">\(k\)</span> times <span class="math inline">\(f\)</span>:</p>
+<p><span id="eq-exponential-rate"><span class="math display">\[
+f'(t) = k f(t).
+\tag{4}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-91-contents" aria-controls="callout-91" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-91" class="callout-91-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{g(t)\right\}\mathclose{}}\)</span> with <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inner-function">inner function</a> <span class="math inline">\(g(t) = k t\)</span>, whose <a href="#def-derivative">derivative</a> is <span class="math inline">\(g'(t) = k\)</span>. Then</p>
+<p><span id="eq-exponential-rate-proof"><span class="math display">\[
+\begin{aligned}
+f'(t)
+&amp;= A \cdot\mathopen{}\left({\operatorname{exp}\mathopen{}\left\{g(t)\right\}\mathclose{}}\right)\mathclose{}'
+&amp;&amp; \text{(}\href{#thm-deriv-const-factor}{\text{Theorem~2}}\text{)}
+\\
+&amp;= A \cdot g'(t) {\operatorname{exp}\mathopen{}\left\{g(t)\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-chain-rule}{\text{Theorem~10}}\text{ and }\href{#thm-deriv-exp}{\text{Theorem~5}}\text{)}
+\\
+&amp;= A \cdot k {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}
+&amp;&amp; \text{(substitute } g(t) = k t \text{ and } g'(t) = k \text{)}
+\\
+&amp;= k \cdot A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}
+&amp;&amp; \text{(reorder the factors)}
+\\
+&amp;= k f(t).
+&amp;&amp; \text{(definition of } f \text{)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-92-contents" aria-controls="callout-92" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Cor</span><a href="#cor-exponential-relative-rate" class="quarto-xref">Corollary&nbsp;2</a> (Exponential growth and decay have a constant relative rate of change)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-92" class="callout-92-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="cor-exponential-relative-rate" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (Exponential growth and decay have a constant relative rate of change)</strong></span> If <span class="math inline">\(A\)</span> is a positive constant (<span class="math inline">\(A &gt; 0\)</span>) and <span class="math inline">\(k\)</span> is a constant, <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, then the <a href="#def-logarithmic-derivative">logarithmic derivative</a> of <span class="math inline">\(f\)</span> is the constant <span class="math inline">\(k\)</span>: <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --></p>
+<p><span id="eq-exponential-relative-rate"><span class="math display">\[
+\frac{f'(t)}{f(t)} = k.
+\tag{6}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-93-contents" aria-controls="callout-93" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-93" class="callout-93-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-exponential-rate" class="quarto-xref">Theorem&nbsp;13</a>, <span class="math inline">\(f'(t) = k f(t)\)</span>. The <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a> is positive, so <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}} &gt; 0\)</span>; with <span class="math inline">\(A &gt; 0\)</span>, the product <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> is positive too. <!-- check-term-links: allow: a product of two real numbers, not the lads matrix product --> Dividing both sides of <span class="math inline">\(f'(t) = k f(t)\)</span> by <span class="math inline">\(f(t)\)</span> gives <span class="math inline">\(\frac{f'(t)}{f(t)} = k\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-94-contents" aria-controls="callout-94" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-doubling-time" class="quarto-xref">Definition&nbsp;21</a> (Doubling time)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-94" class="callout-94-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-doubling-time" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 21 (Doubling time)</strong></span> The <strong>doubling time</strong> of a quantity <span class="math inline">\(f(t)\)</span> with <a href="#def-exponential-growth">exponential growth</a> <span class="citation" data-cites="wikipedia_doubling_time"><a href="#ref-wikipedia_doubling_time" role="doc-biblioref">[19]</a></span> is the length of time <span class="math inline">\(T &gt; 0\)</span> it takes <span class="math inline">\(f\)</span> to double from any starting time: <!-- check-term-links: allow: the length of a time span, not the lads Euclidean norm --> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-doubling-time"><span class="math display">\[
+f(t + T) = 2 f(t).
+\tag{7}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-95-contents" aria-controls="callout-95" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-doubling-time" class="quarto-xref">Theorem&nbsp;14</a> (Exponential growth doubles every <span class="math inline">\({\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} / k\)</span> time units)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-95" class="callout-95-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-doubling-time" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 14 (Exponential growth doubles every <span class="math inline">\({\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} / k\)</span> time units)</strong></span> If <span class="math inline">\(A\)</span> is a positive constant (<span class="math inline">\(A &gt; 0\)</span>) and <span class="math inline">\(k\)</span> is a positive constant (<span class="math inline">\(k &gt; 0\)</span>), <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, so that <span class="math inline">\(f\)</span> shows <a href="#def-exponential-growth">exponential growth</a>, then the <a href="#def-doubling-time">doubling time</a> of <span class="math inline">\(f\)</span> is</p>
+<p><span id="eq-doubling-time-formula"><span class="math display">\[
+T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{k}.
+\tag{8}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-96-contents" aria-controls="callout-96" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-96" class="callout-96-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span> and every <span class="math inline">\(T\)</span>,</p>
+<p><span id="eq-doubling-time-proof"><span class="math display">\[
+\begin{aligned}
+f(t + T)
+&amp;= A {\operatorname{exp}\mathopen{}\left\{k t + k T\right\}\mathclose{}}
+&amp;&amp; \text{(definition of } f \text{)}
+\\
+&amp;= A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}}
+&amp;&amp; \text{(the exponential of a sum is the product of the exponentials)}
+\\
+&amp;= f(t) \cdot{\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}}.
+&amp;&amp; \text{(definition of } f \text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>The middle step is <a href="./algebra-exponentials.html#thm-exp-sum">the exponential of a sum</a>. So <span class="math inline">\(f(t + T) = 2 f(t)\)</span> for every <span class="math inline">\(t\)</span> exactly when <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}} = 2\)</span>, since <span class="math inline">\(f(t) &gt; 0\)</span>. Taking the <a href="./algebra-exponentials.html#def-natural-log">natural logarithm</a> of both sides gives <span class="math inline">\(k T = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, since <a href="./algebra-exponentials.html#thm-exp-log-inverse">the natural logarithm undoes the exponential</a>. Dividing by <span class="math inline">\(k &gt; 0\)</span> gives <span class="math inline">\(T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{k}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-97-contents" aria-controls="callout-97" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-half-life" class="quarto-xref">Definition&nbsp;22</a> (Half-life)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-97" class="callout-97-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-half-life" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22 (Half-life)</strong></span> The <strong>half-life</strong> of a quantity <span class="math inline">\(f(t)\)</span> with <a href="#def-exponential-decay">exponential decay</a> <span class="citation" data-cites="wikipedia_half_life"><a href="#ref-wikipedia_half_life" role="doc-biblioref">[20]</a></span> is the length of time <span class="math inline">\(T &gt; 0\)</span> it takes <span class="math inline">\(f\)</span> to fall to half its value from any starting time: <!-- check-term-links: allow: the length of a time span, not the lads Euclidean norm --> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-half-life"><span class="math display">\[
+f(t + T) = \frac{1}{2} f(t).
+\tag{10}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-98-contents" aria-controls="callout-98" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-half-life" class="quarto-xref">Theorem&nbsp;15</a> (Exponential decay with rate constant <span class="math inline">\(k\)</span> has half-life <span class="math inline">\({\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} / (-k)\)</span>)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-98" class="callout-98-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-half-life" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 15 (Exponential decay with rate constant <span class="math inline">\(k\)</span> has half-life <span class="math inline">\({\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} / (-k)\)</span>)</strong></span> If <span class="math inline">\(A\)</span> is a positive constant (<span class="math inline">\(A &gt; 0\)</span>) and <span class="math inline">\(k\)</span> is a negative constant (<span class="math inline">\(k &lt; 0\)</span>), <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector --> and <span class="math inline">\(f(t) = A {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span>, so that <span class="math inline">\(f\)</span> shows <a href="#def-exponential-decay">exponential decay</a>, then the <a href="#def-half-life">half-life</a> of <span class="math inline">\(f\)</span> is</p>
+<p><span id="eq-half-life-formula"><span class="math display">\[
+T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{-k}.
+\tag{11}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-99-contents" aria-controls="callout-99" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-99" class="callout-99-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>As in the proof of <a href="#thm-doubling-time" class="quarto-xref">Theorem&nbsp;14</a>, <span class="math inline">\(f(t + T) = f(t) \cdot{\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}}\)</span> for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real</a> <span class="math inline">\(t\)</span> and every <span class="math inline">\(T\)</span>. So <span class="math inline">\(f(t + T) = \frac{1}{2} f(t)\)</span> for every <span class="math inline">\(t\)</span> exactly when <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{k T\right\}\mathclose{}} = \frac{1}{2}\)</span>, since <span class="math inline">\(f(t) &gt; 0\)</span>. Taking the <a href="./algebra-exponentials.html#def-natural-log">natural logarithm</a> of both sides gives <span class="math inline">\(k T = {\operatorname{log}\mathopen{}\left\{\frac{1}{2}\right\}\mathclose{}}\)</span>, since <a href="./algebra-exponentials.html#thm-exp-log-inverse">the natural logarithm undoes the exponential</a>, and <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\frac{1}{2}\right\}\mathclose{}} = -{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span>, because <a href="./algebra-exponentials.html#cor-log-recip">the logarithm of a reciprocal is the negative of the logarithm</a>. Dividing <span class="math inline">\(k T = -{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\)</span> by <span class="math inline">\(k &lt; 0\)</span> gives <span class="math inline">\(T = \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{-k}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-100-contents" aria-controls="callout-100" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-carbon-14" class="quarto-xref">Example&nbsp;11</a> (The decay of carbon-14)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-100" class="callout-100-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-carbon-14" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The decay of carbon-14)</strong></span> Carbon-14 has a <a href="#def-half-life">half-life</a> of about 5700 years <span class="citation" data-cites="wikipedia_carbon_14"><a href="#ref-wikipedia_carbon_14" role="doc-biblioref">[21]</a></span>. Let <span class="math inline">\(f(t)\)</span> be the <a href="./algebra-sums.html#def-fraction">fraction</a> of the carbon-14 in a sample that is left after <span class="math inline">\(t\)</span> years, so that <span class="math inline">\(f(0) = 1\)</span>. Carbon-14 shows <a href="#def-exponential-decay">exponential decay</a>, so <span class="math inline">\(f(t) = {\operatorname{exp}\mathopen{}\left\{k t\right\}\mathclose{}}\)</span> for some <span class="math inline">\(k &lt; 0\)</span>, and by <a href="#thm-half-life" class="quarto-xref">Theorem&nbsp;15</a></p>
+<p><span id="eq-carbon-14-rate"><span class="math display">\[
+\begin{aligned}
+5700
+&amp;= \frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{-k}
+&amp;&amp; \text{(}\href{#thm-half-life}{\text{Theorem~15}}\text{)}
+\\
+k
+&amp;= -\frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{5700}
+&amp;&amp; \text{(solve for } k \text{)}
+\\
+&amp;\approx -0.0001216
+&amp;&amp; \text{(per year)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>After 10000 years, the fraction left is</p>
+<p><span id="eq-carbon-14-10000"><span class="math display">\[
+\begin{aligned}
+f(10000)
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}}{5700} \cdot 10000\right\}\mathclose{}}
+&amp;&amp; \text{(substitute } k \text{ and } t \text{)}
+\\
+&amp;\approx {\operatorname{exp}\mathopen{}\left\{-1.216\right\}\mathclose{}}
+&amp;&amp; \text{(multiply out the exponent)}
+\\
+&amp;\approx 0.296,
+&amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>so a bit less than a third of the carbon-14 is left. By <a href="#thm-exponential-rate" class="quarto-xref">Theorem&nbsp;13</a>, the sample loses its carbon-14 at a <a href="./algebra-sums.html#def-rate">rate</a> of <span class="math inline">\(-k f(t)\)</span>, about 0.012% of what is left each year. <a href="#fig-carbon-14" class="quarto-xref">Figure&nbsp;6</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph">graphs</a> <span class="math inline">\(f\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">c14_rate</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fl">5700</span></span>
+<span><span class="va">c14_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">30000</span>, length.out <span class="op">=</span> <span class="fl">301</span><span class="op">)</span></span>
+<span><span class="va">c14_value</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">c14_rate</span> <span class="op">*</span> <span class="va">c14_time</span><span class="op">)</span></span>
+<span><span class="va">c14_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>time <span class="op">=</span> <span class="va">c14_time</span>, value <span class="op">=</span> <span class="va">c14_value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    time <span class="op">=</span> <span class="st">"Years, t"</span>,</span>
+<span>    value <span class="op">=</span> <span class="st">"Fraction left, f(t)"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">c14_mark_value</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">c14_rate</span> <span class="op">*</span> <span class="fl">10000</span><span class="op">)</span></span>
+<span><span class="va">c14_mark</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>time <span class="op">=</span> <span class="fl">10000</span>, value <span class="op">=</span> <span class="va">c14_mark_value</span><span class="op">)</span></span>
+<span><span class="va">c14_curve</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">value</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">c14_mark</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-carbon-14" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A decreasing curve over t from 0 to 30000 years that starts at 1, passes 0.5 at 5700 years, about 0.3 at 10000 years, and about 0.026 at 30000 years. A point marks the value at 10000 years.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-carbon-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Fraction of carbon-14 left after <span class="math inline">\(t\)</span> years, with a half-life of 5700 years
+</figcaption><div aria-describedby="fig-carbon-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="calculus-derivatives_files/figure-html/fig-carbon-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Fraction of carbon-14 left after t years, with a half-life of 5700 years"><img src="calculus-derivatives_files/figure-html/fig-carbon-14-1.png" class="img-fluid figure-img" alt="A decreasing curve over t from 0 to 30000 years that starts at 1, passes 0.5 at 5700 years, about 0.3 at 10000 years, and about 0.026 at 30000 years. A point marks the value at 10000 years." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
 <!-- -->
@@ -3704,9 +4126,9 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <li><a href="#def-right-hand-limit"><span class="quarto-xref">Definition&nbsp;2</span> (Right-hand limit)</a></li>
 <li><a href="#def-left-hand-limit"><span class="quarto-xref">Definition&nbsp;3</span> (Left-hand limit)</a></li>
 <li><a href="#def-one-sided-limit"><span class="quarto-xref">Definition&nbsp;4</span> (One-sided limits)</a></li>
-<li><a href="#def-difference-quotient"><span class="quarto-xref">Definition&nbsp;5</span> (Difference quotient)</a></li>
+<li><a href="#def-difference-quotient"><span class="quarto-xref">Definition&nbsp;5</span> (Difference quotient (average rate of change))</a></li>
 <li><a href="#def-differentiable"><span class="quarto-xref">Definition&nbsp;6</span> (Differentiable function)</a></li>
-<li><a href="#def-derivative"><span class="quarto-xref">Definition&nbsp;7</span> (Derivative)</a></li>
+<li><a href="#def-derivative"><span class="quarto-xref">Definition&nbsp;7</span> (Derivative (rate of change))</a></li>
 <li><a href="#def-lagrange-notation"><span class="quarto-xref">Definition&nbsp;8</span> (Lagrange’s notation)</a></li>
 <li><a href="#def-leibniz-notation"><span class="quarto-xref">Definition&nbsp;9</span> (Leibniz notation)</a></li>
 <li><a href="#def-right-hand-derivative"><span class="quarto-xref">Definition&nbsp;10</span> (Right-hand derivative)</a></li>
@@ -3718,6 +4140,10 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <li><a href="#def-function-profile"><span class="quarto-xref">Definition&nbsp;16</span> (Profile of a function)</a></li>
 <li><a href="#def-tangent-line"><span class="quarto-xref">Definition&nbsp;17</span> (Tangent line)</a></li>
 <li><a href="#def-linear-approximation"><span class="quarto-xref">Definition&nbsp;18</span> (Linear approximation (first-order Taylor approximation, first-order Taylor expansion))</a></li>
+<li><a href="#def-exponential-growth"><span class="quarto-xref">Definition&nbsp;19</span> (Exponential growth)</a></li>
+<li><a href="#def-exponential-decay"><span class="quarto-xref">Definition&nbsp;20</span> (Exponential decay)</a></li>
+<li><a href="#def-doubling-time"><span class="quarto-xref">Definition&nbsp;21</span> (Doubling time)</a></li>
+<li><a href="#def-half-life"><span class="quarto-xref">Definition&nbsp;22</span> (Half-life)</a></li>
 </ul>
 
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -3799,6 +4225,31 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-boyd2018vmls" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">S. Boyd and L. Vandenberghe, <em>Introduction to applied linear algebra: Vectors, matrices, and least squares</em>. Cambridge University Press, 2018. doi: <a href="https://doi.org/10.1017/9781108583664">10.1017/9781108583664</a>.</div>
+</div>
+<div id="ref-wikipedia_exponential_growth" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Exponential growth — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Exponential_growth">https://en.wikipedia.org/wiki/Exponential_growth</a>
+</div>
+</div>
+<div id="ref-wikipedia_exponential_decay" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Exponential decay — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Exponential_decay">https://en.wikipedia.org/wiki/Exponential_decay</a>
+</div>
+</div>
+<div id="ref-wikipedia_doubling_time" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Doubling time — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Doubling_time">https://en.wikipedia.org/wiki/Doubling_time</a>
+</div>
+</div>
+<div id="ref-wikipedia_half_life" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Half-life — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Half-life">https://en.wikipedia.org/wiki/Half-life</a>
+</div>
+</div>
+<div id="ref-wikipedia_carbon_14" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Carbon-14 — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Carbon-14">https://en.wikipedia.org/wiki/Carbon-14</a>
+</div>
 </div>
 </div></section></div></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
@@ -4903,45 +5354,49 @@ window._ojs.runtime.interpretFromScriptTags();
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Derivatives"</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: calculus-derivatives-slides.html</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: calculus-derivatives-handout.pdf</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: calculus-derivatives.docx</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>py_packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"numpy"</span>, <span class="st">"matplotlib"</span>)</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>reticulate<span class="sc">::</span><span class="fu">py_require</span>(py_packages)</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="fu"># Limits and derivatives {#sec-limits-derivatives}</span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-limits-derivatives.qmd &gt;}}</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="fu"># Derivative rules {#sec-derivative-rules}</span></span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-derivative-rules.qmd &gt;}}</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Studying a new function {#sec-function-profile}</span></span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-function-profile.qmd &gt;}}</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tangent lines {#sec-tangent-lines}</span></span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-tangent-lines.qmd &gt;}}</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># Linear approximation {#sec-linear-approximation}</span></span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-linear-approximation.qmd &gt;}}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Derivatives"</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: calculus-derivatives-slides.html</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: calculus-derivatives-handout.pdf</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: calculus-derivatives.docx</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>py_packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"numpy"</span>, <span class="st">"matplotlib"</span>)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>reticulate<span class="sc">::</span><span class="fu">py_require</span>(py_packages)</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="fu"># Limits and derivatives {#sec-limits-derivatives}</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-limits-derivatives.qmd &gt;}}</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="fu"># Derivative rules {#sec-derivative-rules}</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-derivative-rules.qmd &gt;}}</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Studying a new function {#sec-function-profile}</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-function-profile.qmd &gt;}}</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tangent lines {#sec-tangent-lines}</span></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-tangent-lines.qmd &gt;}}</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># Linear approximation {#sec-linear-approximation}</span></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-linear-approximation.qmd &gt;}}</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exponential growth and decay {#sec-exponential-growth-decay}</span></span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/derivatives/_sec-exponential-growth-decay.qmd &gt;}}</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

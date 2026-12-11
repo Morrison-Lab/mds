@@ -2052,12 +2052,22 @@
    "position": 26
   },
   {
+   "id": "mds/calculus-derivatives#cor-exponential-relative-rate",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "cor-exponential-relative-rate",
+   "kind": "cor",
+   "title": "Exponential growth and decay have a constant relative rate of change",
+   "external": false,
+   "position": 34
+  },
+  {
    "id": "mds/calculus-derivatives#def-derivative",
    "site": "mds",
    "page": "calculus-derivatives",
    "div": "def-derivative",
    "kind": "def",
-   "title": "Derivative",
+   "title": "Derivative (rate of change)",
    "external": false,
    "position": 6
   },
@@ -2067,7 +2077,7 @@
    "page": "calculus-derivatives",
    "div": "def-difference-quotient",
    "kind": "def",
-   "title": "Difference quotient",
+   "title": "Difference quotient (average rate of change)",
    "external": false,
    "position": 4
   },
@@ -2082,6 +2092,36 @@
    "position": 5
   },
   {
+   "id": "mds/calculus-derivatives#def-doubling-time",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-doubling-time",
+   "kind": "def",
+   "title": "Doubling time",
+   "external": false,
+   "position": 35
+  },
+  {
+   "id": "mds/calculus-derivatives#def-exponential-decay",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-exponential-decay",
+   "kind": "def",
+   "title": "Exponential decay",
+   "external": false,
+   "position": 32
+  },
+  {
+   "id": "mds/calculus-derivatives#def-exponential-growth",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-exponential-growth",
+   "kind": "def",
+   "title": "Exponential growth",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "mds/calculus-derivatives#def-function-profile",
    "site": "mds",
    "page": "calculus-derivatives",
@@ -2090,6 +2130,16 @@
    "title": "Profile of a function",
    "external": false,
    "position": 28
+  },
+  {
+   "id": "mds/calculus-derivatives#def-half-life",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-half-life",
+   "kind": "def",
+   "title": "Half-life",
+   "external": false,
+   "position": 37
   },
   {
    "id": "mds/calculus-derivatives#def-lagrange-notation",
@@ -2330,6 +2380,36 @@
    "title": "Derivative of sine",
    "external": false,
    "position": 19
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-doubling-time",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-doubling-time",
+   "kind": "thm",
+   "title": "Exponential growth doubles every $\\logf{2} / k$ time units",
+   "external": false,
+   "position": 36
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-exponential-rate",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-exponential-rate",
+   "kind": "thm",
+   "title": "The derivative of $A \\expf{k t}$ is $k$ times $A \\expf{k t}$",
+   "external": false,
+   "position": 33
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-half-life",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-half-life",
+   "kind": "thm",
+   "title": "Exponential decay with rate constant $k$ has half-life $\\logf{2} / (-k)$",
+   "external": false,
+   "position": 38
   },
   {
    "id": "mds/calculus-derivatives#thm-product-rule",
@@ -4010,8 +4090,28 @@
    "mds/calculus-derivatives#thm-deriv-log"
   ],
   [
+   "mds/calculus-derivatives#cor-exponential-relative-rate",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "mds/calculus-derivatives#cor-exponential-relative-rate",
+   "mds/calculus-derivatives#def-logarithmic-derivative"
+  ],
+  [
+   "mds/calculus-derivatives#cor-exponential-relative-rate",
+   "mds/calculus-derivatives#thm-exponential-rate"
+  ],
+  [
+   "mds/calculus-derivatives#def-derivative",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
    "mds/calculus-derivatives#def-derivative",
    "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-derivatives#def-derivative",
+   "mds/calculus-derivatives#def-limit"
   ],
   [
    "mds/calculus-derivatives#def-difference-quotient",
@@ -4030,6 +4130,18 @@
    "mds/calculus-derivatives#def-limit"
   ],
   [
+   "mds/calculus-derivatives#def-doubling-time",
+   "mds/calculus-derivatives#def-exponential-growth"
+  ],
+  [
+   "mds/calculus-derivatives#def-exponential-decay",
+   "mds/calculus-derivatives#def-exponential-growth"
+  ],
+  [
+   "mds/calculus-derivatives#def-exponential-growth",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
    "mds/calculus-derivatives#def-function-profile",
    "mcs/functions#def-image"
   ],
@@ -4040,6 +4152,10 @@
   [
    "mds/calculus-derivatives#def-function-profile",
    "mds/calculus-derivatives#def-logarithmic-derivative"
+  ],
+  [
+   "mds/calculus-derivatives#def-half-life",
+   "mds/calculus-derivatives#def-exponential-decay"
   ],
   [
    "mds/calculus-derivatives#def-lagrange-notation",
@@ -4272,6 +4388,74 @@
   [
    "mds/calculus-derivatives#thm-deriv-sin",
    "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-derivatives#thm-doubling-time",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "mds/calculus-derivatives#thm-doubling-time",
+   "mds/algebra-exponentials#thm-exp-log-inverse"
+  ],
+  [
+   "mds/calculus-derivatives#thm-doubling-time",
+   "mds/algebra-exponentials#thm-exp-sum"
+  ],
+  [
+   "mds/calculus-derivatives#thm-doubling-time",
+   "mds/calculus-derivatives#def-doubling-time"
+  ],
+  [
+   "mds/calculus-derivatives#thm-doubling-time",
+   "mds/calculus-derivatives#def-exponential-growth"
+  ],
+  [
+   "mds/calculus-derivatives#thm-exponential-rate",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-derivatives#thm-exponential-rate",
+   "mds/calculus-derivatives#def-exponential-decay"
+  ],
+  [
+   "mds/calculus-derivatives#thm-exponential-rate",
+   "mds/calculus-derivatives#def-exponential-growth"
+  ],
+  [
+   "mds/calculus-derivatives#thm-exponential-rate",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "mds/calculus-derivatives#thm-exponential-rate",
+   "mds/calculus-derivatives#thm-deriv-const-factor"
+  ],
+  [
+   "mds/calculus-derivatives#thm-exponential-rate",
+   "mds/calculus-derivatives#thm-deriv-exp"
+  ],
+  [
+   "mds/calculus-derivatives#thm-half-life",
+   "mds/algebra-exponentials#cor-log-recip"
+  ],
+  [
+   "mds/calculus-derivatives#thm-half-life",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "mds/calculus-derivatives#thm-half-life",
+   "mds/algebra-exponentials#thm-exp-log-inverse"
+  ],
+  [
+   "mds/calculus-derivatives#thm-half-life",
+   "mds/calculus-derivatives#def-exponential-decay"
+  ],
+  [
+   "mds/calculus-derivatives#thm-half-life",
+   "mds/calculus-derivatives#def-half-life"
+  ],
+  [
+   "mds/calculus-derivatives#thm-half-life",
+   "mds/calculus-derivatives#thm-doubling-time"
   ],
   [
    "mds/calculus-derivatives#thm-product-rule",
