@@ -3,7 +3,7 @@
 
 <!-- no-figure: an algebraic check of the chord inequality for two functions; @rem-convex-chord-above-graph already draws a convex graph with a chord -->
 
-- $f(x) = x^2$ is strictly convex:
+- $f(x) = x^2$ is [strictly convex](#def-strictly-convex):
 
   $$
   \ba
