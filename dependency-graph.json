@@ -889,7 +889,7 @@
    "kind": "def",
    "title": "Bounded",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "mds/algebra-convexity#def-bounded-above",
@@ -899,7 +899,7 @@
    "kind": "def",
    "title": "Bounded above",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "mds/algebra-convexity#def-bounded-below",
@@ -909,7 +909,7 @@
    "kind": "def",
    "title": "Bounded below",
    "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "mds/algebra-convexity#def-chord",
@@ -920,6 +920,16 @@
    "title": "Chord",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "mds/algebra-convexity#def-concave",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-concave",
+   "kind": "def",
+   "title": "Concave function",
+   "external": false,
+   "position": 4
   },
   {
    "id": "mds/algebra-convexity#def-convex-function",
@@ -939,7 +949,7 @@
    "kind": "def",
    "title": "Infimum, greatest lower bound",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "mds/algebra-convexity#def-line-segment",
@@ -959,7 +969,27 @@
    "kind": "def",
    "title": "Lower bound",
    "external": false,
-   "position": 6
+   "position": 9
+  },
+  {
+   "id": "mds/algebra-convexity#def-strictly-concave",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-strictly-concave",
+   "kind": "def",
+   "title": "Strictly concave function",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mds/algebra-convexity#def-strictly-convex",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-strictly-convex",
+   "kind": "def",
+   "title": "Strictly convex function",
+   "external": false,
+   "position": 3
   },
   {
    "id": "mds/algebra-convexity#def-supremum",
@@ -969,7 +999,7 @@
    "kind": "def",
    "title": "Supremum, least upper bound",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "mds/algebra-convexity#def-upper-bound",
@@ -979,7 +1009,7 @@
    "kind": "def",
    "title": "Upper bound",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "mds/algebra-convexity#thm-completeness",
@@ -989,7 +1019,7 @@
    "kind": "thm",
    "title": "Completeness of the real numbers",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "mds/algebra-convexity#thm-convex-local-global",
@@ -999,7 +1029,7 @@
    "kind": "thm",
    "title": "Local minimizers of convex functions are global",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "mds/algebra-convexity#thm-jensen",
@@ -1009,7 +1039,7 @@
    "kind": "thm",
    "title": "Jensen's inequality for a weighted average",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "mds/algebra-exponentials#cor-exp-ab",
@@ -3460,12 +3490,24 @@
    "mds/algebra-convexity#def-line-segment"
   ],
   [
+   "mds/algebra-convexity#def-concave",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
    "mds/algebra-convexity#def-convex-function",
    "mcs/functions#def-function"
   ],
   [
    "mds/algebra-convexity#def-infimum",
    "mds/algebra-convexity#def-bounded-below"
+  ],
+  [
+   "mds/algebra-convexity#def-strictly-concave",
+   "mds/algebra-convexity#def-strictly-convex"
+  ],
+  [
+   "mds/algebra-convexity#def-strictly-convex",
+   "mcs/proof-writing#def-universal-quantifier"
   ],
   [
    "mds/algebra-convexity#def-supremum",

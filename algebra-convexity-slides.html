@@ -296,7 +296,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 16:45:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 19:08:37 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -412,14 +412,70 @@ f(t x + (1 - t) y) \le t f(x) + (1 - t) f(y)
 </section>
 <section class="slide level2">
 
+<div id="def-strictly-convex" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Strictly convex function)</strong></span> A function <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> is <strong>strictly convex</strong> if <span class="math inline">\(f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &lt; t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> in <span class="math inline">\(\mathbb{R}^p\)</span> and all <span class="math inline">\(t \in (0, 1)\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="def-concave" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Concave function)</strong></span> A function <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> is <strong>concave</strong> if <span class="math inline">\(-f\)</span> is <a href="#/def-convex-function">convex</a>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="def-strictly-concave" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Strictly concave function)</strong></span> A function <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> is <strong>strictly concave</strong> if <span class="math inline">\(-f\)</span> is <a href="#/def-strictly-convex">strictly convex</a>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="exm-strictly-convex" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Strictly convex, and convex but not strictly)</strong></span> &nbsp;</p>
+<!-- no-figure: an algebraic check of the chord inequality for two functions; @rem-convex-chord-above-graph already draws a convex graph with a chord -->
+<ul>
+<li><p><span class="math inline">\(f(x) = x^2\)</span> is <a href="#/def-strictly-convex">strictly convex</a>:</p>
+<p><span id="eq-strictly-convex-square"><span class="math display">\[
+\begin{aligned}
+t x^2 + (1 - t) y^2 - (t x + (1 - t) y)^2
+&amp;= t x^2 + (1 - t) y^2 - t^2 x^2 - 2 t (1 - t) x y - (1 - t)^2 y^2
+&amp;&amp; \text{(expand the square)}
+\\
+&amp;= t (1 - t) x^2 - 2 t (1 - t) x y + t (1 - t) y^2
+&amp;&amp; \text{(} t - t^2 = t (1 - t) \text{, } (1 - t) - (1 - t)^2 = t (1 - t) \text{)}
+\\
+&amp;= t (1 - t) (x - y)^2,
+&amp;&amp; \text{(factor)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>which is positive when <span class="math inline">\(x \ne y\)</span> and <span class="math inline">\(t \in (0, 1)\)</span>. At <span class="math inline">\(t \in \mathopen{}\left\{0, 1\right\}\mathclose{}\)</span> or <span class="math inline">\(x = y\)</span> it is <span class="math inline">\(0\)</span>, so <span class="math inline">\(x^2\)</span> is also <a href="#/def-convex-function">convex</a>.</p></li>
+<li><p><span class="math inline">\(f(x) = 2x + 1\)</span> is convex but not strictly convex:</p>
+<p><span id="eq-affine-not-strictly-convex"><span class="math display">\[
+\begin{aligned}
+f(t x + (1 - t) y) &amp;= 2 t x + 2 (1 - t) y + 1 \\
+&amp;= t f(x) + (1 - t) f(y)
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>for every <span class="math inline">\(x, y, t\)</span>, so the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds, but never strictly. It is also <a href="#/def-concave">concave</a>.</p></li>
+</ul>
+</div>
+</section>
+<section class="slide level2">
+
 <div id="rem-convex-direction" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Which way a convex function bends). </span>Every <a href="#/def-chord">chord</a> lies on or above the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of a <a href="#/def-convex-function">convex function</a>, so the graph opens upward, like the graph of <span class="math inline">\(x^2\)</span> in <a href="#/rem-convex-chord-above-graph" class="quarto-xref">Remark&nbsp;1</a>. Calculus courses call such a function “concave up”, <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --> and call a <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave">concave function</a> “concave down” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: a quoted name from other texts, and the term is linked on this line --> Some other texts call a convex function “convex down” and a concave function “convex up” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: quoted names from other texts, and both terms are linked above --> So in those texts “convex up” describes a graph that opens downward, like the graph of <span class="math inline">\(-x^2\)</span>. <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --></p>
+<p><span class="proof-title"><em>Remark 2</em> (Which way a convex function bends). </span>Every <a href="#/def-chord">chord</a> lies on or above the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of a <a href="#/def-convex-function">convex function</a>, so the graph opens upward, like the graph of <span class="math inline">\(x^2\)</span> in <a href="#/rem-convex-chord-above-graph" class="quarto-xref">Remark&nbsp;1</a>. Calculus courses call such a function “concave up”, <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --> and call a <a href="#/def-concave">concave function</a> “concave down” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: a quoted name from other texts, and the term is linked on this line --> Some other texts call a convex function “convex down” and a concave function “convex up” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: quoted names from other texts, and both terms are linked above --> So in those texts “convex up” describes a graph that opens downward, like the graph of <span class="math inline">\(-x^2\)</span>. <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --></p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-concave-direction" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Which way a concave function bends). </span>The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of a <a href="#/def-concave">concave function</a> opens downward, like the graph of <span class="math inline">\(-x^2\)</span>, because the graph of a <a href="#/def-convex-function">convex function</a> opens upward. Calculus courses call a concave function “concave down” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, <!-- check-term-links: allow: a quoted name from other texts, and the term is linked above --> and some other texts call it “convex up” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --></p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-cubic-not-convex" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A function that is not convex)</strong></span> The function in <a href="./algebra-basics.html#exr-local-vs-global-min">Exercise&nbsp;4 in Equalities, Inequalities and Minimizers</a>, <span class="math inline">\(f(x) = x^3 - 3x\)</span>, is not convex. Take <span class="math inline">\(x = -2\)</span>, <span class="math inline">\(y = 0\)</span>, <span class="math inline">\(t = \tfrac{1}{2}\)</span>. The point is <span class="math inline">\(\tfrac{1}{2} \cdot (-2) + \tfrac{1}{2} \cdot 0 = -1\)</span>, where the graph has height</p>
+<p><span class="theorem-title"><strong>Example 4 (A function that is not convex)</strong></span> The function in <a href="./algebra-basics.html#exr-local-vs-global-min">Exercise&nbsp;4 in Equalities, Inequalities and Minimizers</a>, <span class="math inline">\(f(x) = x^3 - 3x\)</span>, is not convex. Take <span class="math inline">\(x = -2\)</span>, <span class="math inline">\(y = 0\)</span>, <span class="math inline">\(t = \tfrac{1}{2}\)</span>. The point is <span class="math inline">\(\tfrac{1}{2} \cdot (-2) + \tfrac{1}{2} \cdot 0 = -1\)</span>, where the graph has height</p>
 <p><span id="eqn-01905579" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(-1) &amp;= -1 + 3 \\
@@ -439,7 +495,7 @@ f(-1) &amp;= -1 + 3 \\
 <section class="slide level2">
 
 <div id="exm-convex-local-global" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (A convex and a non-convex function)</strong></span> <span class="math inline">\(f(x) = (x - 2)^2\)</span> is convex (<a href="#/def-convex-function" class="quarto-xref">Definition&nbsp;3</a>): by expanding the square, <span class="math inline">\(f(t x + (1 - t) y) - t f(x) - (1 - t) f(y) = -t (1 - t) (x - y)^2 \le 0\)</span>. Its local minimizer <span class="math inline">\(x^* = 2\)</span> is also a global minimizer, since</p>
+<p><span class="theorem-title"><strong>Example 5 (A convex and a non-convex function)</strong></span> <span class="math inline">\(f(x) = (x - 2)^2\)</span> is convex (<a href="#/def-convex-function" class="quarto-xref">Definition&nbsp;3</a>): by expanding the square, <span class="math inline">\(f(t x + (1 - t) y) - t f(x) - (1 - t) f(y) = -t (1 - t) (x - y)^2 \le 0\)</span>. Its local minimizer <span class="math inline">\(x^* = 2\)</span> is also a global minimizer, since</p>
 <p><span id="eqn-b4de0fe0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(x) &amp;= (x - 2)^2 \\
@@ -448,7 +504,7 @@ f(x) &amp;= (x - 2)^2 \\
 \end{aligned}
 \]</span></span></p>
 <p>for every <span class="math inline">\(x\)</span>.</p>
-<p>Without convexity, a local minimizer need not be global: <span class="math inline">\(f(x) = x^3 - 3x\)</span> is not convex (<a href="#/exm-cubic-not-convex" class="quarto-xref">Example&nbsp;3</a>), and it has a local minimizer at <span class="math inline">\(x^* = 1\)</span> that is not global (<a href="./algebra-basics.html#exr-local-vs-global-min">Exercise&nbsp;4 in Equalities, Inequalities and Minimizers</a>).</p>
+<p>Without convexity, a local minimizer need not be global: <span class="math inline">\(f(x) = x^3 - 3x\)</span> is not convex (<a href="#/exm-cubic-not-convex" class="quarto-xref">Example&nbsp;4</a>), and it has a local minimizer at <span class="math inline">\(x^* = 1\)</span> that is not global (<a href="./algebra-basics.html#exr-local-vs-global-min">Exercise&nbsp;4 in Equalities, Inequalities and Minimizers</a>).</p>
 </div>
 </section>
 <section class="slide level2">
@@ -522,7 +578,7 @@ s f(y) + (1 - s) f(x_n)
 <section class="slide level2">
 
 <div id="exm-jensen" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The average of the squares is at least the square of the average)</strong></span> Take <span class="math inline">\(f(x) = x^2\)</span>. It is convex by <a href="#/def-convex-function" class="quarto-xref">Definition&nbsp;3</a>: for <span class="math inline">\(t \in [0, 1]\)</span>, <span id="eqn-c0997bf9" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 6 (The average of the squares is at least the square of the average)</strong></span> Take <span class="math inline">\(f(x) = x^2\)</span>. It is convex by <a href="#/def-convex-function" class="quarto-xref">Definition&nbsp;3</a>: for <span class="math inline">\(t \in [0, 1]\)</span>, <span id="eqn-c0997bf9" class="equation-anchor-auto"><span class="math display">\[
 t x^2 + (1 - t) y^2 - \mathopen{}\left(t x + (1 - t) y\right)\mathclose{}^2 = t (1 - t) (x - y)^2 \ge 0.
 \]</span></span> Take the three points <span class="math inline">\(x_1 = 1\)</span>, <span class="math inline">\(x_2 = 2\)</span>, <span class="math inline">\(x_3 = 6\)</span>, and the equal weights</p>
 <p><span id="eqn-d5fc0ee3" class="equation-anchor-auto"><span class="math display">\[
@@ -539,7 +595,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="rem-jensen-concave" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (The inequality reverses for concave functions). </span>If <span class="math inline">\(f\)</span> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave">concave</a>, then <span class="math inline">\(-f\)</span> is convex, and applying <a href="#/thm-jensen" class="quarto-xref">Theorem&nbsp;2</a> to <span class="math inline">\(-f\)</span> reverses the inequality: <span class="math inline">\(f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)\)</span>. For <span class="math inline">\(f(x) = -x^2\)</span> and the points in <a href="#/exm-jensen" class="quarto-xref">Example&nbsp;5</a>, <span class="math inline">\(f(3) = -9 \ge -\tfrac{41}{3}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (The inequality reverses for concave functions). </span>If <span class="math inline">\(f\)</span> is <a href="#/def-concave">concave</a>, then <span class="math inline">\(-f\)</span> is convex, and applying <a href="#/thm-jensen" class="quarto-xref">Theorem&nbsp;2</a> to <span class="math inline">\(-f\)</span> reverses the inequality: <span class="math inline">\(f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)\)</span>. For <span class="math inline">\(f(x) = -x^2\)</span> and the points in <a href="#/exm-jensen" class="quarto-xref">Example&nbsp;6</a>, <span class="math inline">\(f(3) = -9 \ge -\tfrac{41}{3}\)</span>.</p>
 </div>
 </section>
 <section id="infimum-and-supremum" class="slide level2" data-number="2">
@@ -548,37 +604,37 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="def-upper-bound" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Upper bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span>. A real number <span class="math inline">\(u\)</span> is an <strong>upper bound</strong> for <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_upper_and_lower_bounds"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> if <span class="math inline">\(a \le u\)</span> for all <span class="math inline">\(a \in A\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Upper bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span>. A real number <span class="math inline">\(u\)</span> is an <strong>upper bound</strong> for <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_upper_and_lower_bounds"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> if <span class="math inline">\(a \le u\)</span> for all <span class="math inline">\(a \in A\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-lower-bound" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Lower bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span>. A real number <span class="math inline">\(\ell\)</span> is a <strong>lower bound</strong> for <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_upper_and_lower_bounds"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> if <span class="math inline">\(\ell\le a\)</span> for all <span class="math inline">\(a \in A\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Lower bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span>. A real number <span class="math inline">\(\ell\)</span> is a <strong>lower bound</strong> for <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_upper_and_lower_bounds"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> if <span class="math inline">\(\ell\le a\)</span> for all <span class="math inline">\(a \in A\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-bounded-above" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Bounded above)</strong></span> A set <span class="math inline">\(A \subseteq \mathbb{R}\)</span> is <strong>bounded above</strong> if it has an upper bound (<a href="#/def-upper-bound" class="quarto-xref">Definition&nbsp;4</a>). A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded above if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Bounded above)</strong></span> A set <span class="math inline">\(A \subseteq \mathbb{R}\)</span> is <strong>bounded above</strong> if it has an upper bound (<a href="#/def-upper-bound" class="quarto-xref">Definition&nbsp;7</a>). A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded above if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-bounded-below" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Bounded below)</strong></span> A set <span class="math inline">\(A \subseteq \mathbb{R}\)</span> is <strong>bounded below</strong> if it has a lower bound (<a href="#/def-lower-bound" class="quarto-xref">Definition&nbsp;5</a>). A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded below if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
+<p><span class="theorem-title"><strong>Definition 10 (Bounded below)</strong></span> A set <span class="math inline">\(A \subseteq \mathbb{R}\)</span> is <strong>bounded below</strong> if it has a lower bound (<a href="#/def-lower-bound" class="quarto-xref">Definition&nbsp;8</a>). A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded below if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-bounded" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Bounded)</strong></span> A set <span class="math inline">\(A \subseteq \mathbb{R}\)</span> is <strong>bounded</strong> if it is both bounded above (<a href="#/def-bounded-above" class="quarto-xref">Definition&nbsp;6</a>) and bounded below (<a href="#/def-bounded-below" class="quarto-xref">Definition&nbsp;7</a>). A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
+<p><span class="theorem-title"><strong>Definition 11 (Bounded)</strong></span> A set <span class="math inline">\(A \subseteq \mathbb{R}\)</span> is <strong>bounded</strong> if it is both bounded above (<a href="#/def-bounded-above" class="quarto-xref">Definition&nbsp;9</a>) and bounded below (<a href="#/def-bounded-below" class="quarto-xref">Definition&nbsp;10</a>). A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="exm-bounded" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Bounded and unbounded sets)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Bounded and unbounded sets)</strong></span> &nbsp;</p>
 <ul>
 <li>For <span class="math inline">\(A = (0, 1]\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(100\)</span> are upper bounds, and <span class="math inline">\(0\)</span> and <span class="math inline">\(-5\)</span> are lower bounds, so <span class="math inline">\(A\)</span> is bounded. <span class="math inline">\(0.5\)</span> is not an upper bound, because <span class="math inline">\(0.6 \in A\)</span> and <span class="math inline">\(0.6 &gt; 0.5\)</span>.</li>
 <li>The natural numbers <span class="math inline">\(\mathbb{N}= \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}\)</span> are bounded below, by <span class="math inline">\(1\)</span>, but not bounded above: for any real number <span class="math inline">\(u\)</span>, some natural number <span class="math inline">\(n\)</span> satisfies <span class="math inline">\(n &gt; u\)</span>.</li>
@@ -601,13 +657,13 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="exm-completeness" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Completeness for an interval)</strong></span> For <span class="math inline">\(A = (1, 2]\)</span>, the lower bounds of <span class="math inline">\(A\)</span> are the numbers <span class="math inline">\(\ell\le 1\)</span>, and the largest of them is <span class="math inline">\(1\)</span>. The upper bounds of <span class="math inline">\(A\)</span> are the numbers <span class="math inline">\(u\ge 2\)</span>, and the smallest of them is <span class="math inline">\(2\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (Completeness for an interval)</strong></span> For <span class="math inline">\(A = (1, 2]\)</span>, the lower bounds of <span class="math inline">\(A\)</span> are the numbers <span class="math inline">\(\ell\le 1\)</span>, and the largest of them is <span class="math inline">\(1\)</span>. The upper bounds of <span class="math inline">\(A\)</span> are the numbers <span class="math inline">\(u\ge 2\)</span>, and the smallest of them is <span class="math inline">\(2\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-infimum" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Infimum, greatest lower bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded below (<a href="#/def-bounded-below" class="quarto-xref">Definition&nbsp;7</a>). The <strong>infimum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, written <span class="math inline">\(\inf A\)</span>, is the greatest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 12 (Infimum, greatest lower bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded below (<a href="#/def-bounded-below" class="quarto-xref">Definition&nbsp;10</a>). The <strong>infimum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, written <span class="math inline">\(\inf A\)</span>, is the greatest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
 <p><span id="eqn-3d4ad0d8" class="equation-anchor-auto"><span class="math display">\[\inf A \stackrel{\text{def}}{=}\max\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ t \le a\right\}\mathclose{}\]</span></span></p>
 <p>If <span class="math inline">\(A\)</span> is nonempty but not bounded below, we write <span class="math inline">\(\inf A = -\infty\)</span> by convention.</p>
 </div>
@@ -615,7 +671,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="rem-infimum-exists" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Existence of the infimum, and when it is a minimum). </span>The maximum in <a href="#/def-infimum" class="quarto-xref">Definition&nbsp;9</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = (1, 2]\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \le 1\)</span>, and the largest of them is <span class="math inline">\(1\)</span>, so <span class="math inline">\(\inf A = 1\)</span>.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Existence of the infimum, and when it is a minimum). </span>The maximum in <a href="#/def-infimum" class="quarto-xref">Definition&nbsp;12</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = (1, 2]\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \le 1\)</span>, and the largest of them is <span class="math inline">\(1\)</span>, so <span class="math inline">\(\inf A = 1\)</span>.</p>
 <p>If the infimum belongs to <span class="math inline">\(A\)</span>, it equals the minimum: <span class="math inline">\(\inf A = \min A\)</span>. For example,</p>
 <p><span id="eqn-9ef36b31" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -629,7 +685,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="exm-infimum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Numerical examples of infimum)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Numerical examples of infimum)</strong></span> &nbsp;</p>
 <ul>
 <li><p><span class="math inline">\(\inf\{1, 2, 3\} = 1\)</span>, since <span class="math inline">\(1\)</span> is the smallest element.</p></li>
 <li><p><span id="eqn-9e4ed1bb" class="equation-anchor-auto"><span class="math display">\[
@@ -654,7 +710,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="def-supremum" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Supremum, least upper bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded above (<a href="#/def-bounded-above" class="quarto-xref">Definition&nbsp;6</a>). The <strong>supremum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, written <span class="math inline">\(\sup A\)</span>, is the smallest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 13 (Supremum, least upper bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded above (<a href="#/def-bounded-above" class="quarto-xref">Definition&nbsp;9</a>). The <strong>supremum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, written <span class="math inline">\(\sup A\)</span>, is the smallest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
 <p><span id="eqn-d92803c2" class="equation-anchor-auto"><span class="math display">\[\sup A \stackrel{\text{def}}{=}\min\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ a \le t\right\}\mathclose{}\]</span></span></p>
 <p>If <span class="math inline">\(A\)</span> is nonempty but not bounded above, we write <span class="math inline">\(\sup A = +\infty\)</span> by convention.</p>
 </div>
@@ -662,7 +718,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="rem-supremum-exists" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Existence of the supremum, and when it is a maximum). </span>The minimum in <a href="#/def-supremum" class="quarto-xref">Definition&nbsp;10</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = [1, 2)\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \ge 2\)</span>, and the smallest of them is <span class="math inline">\(2\)</span>, so <span class="math inline">\(\sup A = 2\)</span>.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Existence of the supremum, and when it is a maximum). </span>The minimum in <a href="#/def-supremum" class="quarto-xref">Definition&nbsp;13</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = [1, 2)\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \ge 2\)</span>, and the smallest of them is <span class="math inline">\(2\)</span>, so <span class="math inline">\(\sup A = 2\)</span>.</p>
 <p>If the supremum belongs to <span class="math inline">\(A\)</span>, it equals the maximum: <span class="math inline">\(\sup A = \max A\)</span>. For example,</p>
 <p><span id="eqn-22aed849" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -676,7 +732,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2 smaller scrollable" id="references">
 
 <div id="exm-supremum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Numerical examples of supremum)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Numerical examples of supremum)</strong></span> &nbsp;</p>
 <ul>
 <li><span class="math inline">\(\sup\{1, 2, 3\} = 3\)</span>, since <span class="math inline">\(3\)</span> is the largest element.</li>
 <li><span class="math inline">\(\sup\{t \ge 0 : t &lt; 0.5\} = 0.5\)</span>, even though <span class="math inline">\(0.5\)</span> itself is not in the set.</li>

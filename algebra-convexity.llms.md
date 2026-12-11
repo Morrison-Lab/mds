@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 16:45:41 (PST)
+Last modified: 2026-12-10 19:08:38 (PST)
 
 # 1 Convex functions
 
@@ -85,11 +85,58 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Which way a convex function bends). Every [chord](#def-chord) lies on or above the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [convex function](#def-convex-function), so the graph opens upward, like the graph of $x^2$ in [Remark 1](#rem-convex-chord-above-graph). Calculus courses call such a function “concave up”, and call a [concave function](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave) “concave down” [\[3\]](#ref-wikipedia_convex_function). Some other texts call a convex function “convex down” and a concave function “convex up” [\[3\]](#ref-wikipedia_convex_function). So in those texts “convex up” describes a graph that opens downward, like the graph of $-x^2$.
+> **Definition 4 (Strictly convex function)** A function $f : \mathbb{R}^p \to \mathbb{R}$ is **strictly convex** if $f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) < t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in $\mathbb{R}^p$ and all $t \in (0, 1)$.
 
 > **NOTE:**
 >
-> **Example 3 (A function that is not convex)** The function in [Exercise 4 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min), $f(x) = x^3 - 3x$, is not convex. Take $x = -2$, $y = 0$, $t = \tfrac{1}{2}$. The point is $\tfrac{1}{2} \cdot (-2) + \tfrac{1}{2} \cdot 0 = -1$, where the graph has height
+> **Definition 5 (Concave function)** A function $f : \mathbb{R}^p \to \mathbb{R}$ is **concave** if $-f$ is [convex](#def-convex-function).
+
+> **NOTE:**
+>
+> **Definition 6 (Strictly concave function)** A function $f : \mathbb{R}^p \to \mathbb{R}$ is **strictly concave** if $-f$ is [strictly convex](#def-strictly-convex).
+
+> **NOTE:**
+>
+> **Example 3 (Strictly convex, and convex but not strictly)**  
+>
+> - $f(x) = x^2$ is [strictly convex](#def-strictly-convex):
+>
+>   $$\begin{aligned}
+>   t x^2 + (1 - t) y^2 - (t x + (1 - t) y)^2
+>   &= t x^2 + (1 - t) y^2 - t^2 x^2 - 2 t (1 - t) x y - (1 - t)^2 y^2
+>   && \text{(expand the square)}
+>   \\
+>   &= t (1 - t) x^2 - 2 t (1 - t) x y + t (1 - t) y^2
+>   && \text{(} t - t^2 = t (1 - t) \text{, } (1 - t) - (1 - t)^2 = t (1 - t) \text{)}
+>   \\
+>   &= t (1 - t) (x - y)^2,
+>   && \text{(factor)}
+>   \end{aligned}
+>   \tag{1}$$
+>
+>   which is positive when $x \ne y$ and $t \in (0, 1)$. At $t \in \mathopen{}\left\{0, 1\right\}\mathclose{}$ or $x = y$ it is $0$, so $x^2$ is also [convex](#def-convex-function).
+>
+> - $f(x) = 2x + 1$ is convex but not strictly convex:
+>
+>   $$\begin{aligned}
+>   f(t x + (1 - t) y) &= 2 t x + 2 (1 - t) y + 1 \\
+>   &= t f(x) + (1 - t) f(y)
+>   \end{aligned}
+>   \tag{2}$$
+>
+>   for every $x, y, t$, so the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds, but never strictly. It is also [concave](#def-concave).
+
+> **NOTE:**
+>
+> *Remark 2* (Which way a convex function bends). Every [chord](#def-chord) lies on or above the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [convex function](#def-convex-function), so the graph opens upward, like the graph of $x^2$ in [Remark 1](#rem-convex-chord-above-graph). Calculus courses call such a function “concave up”, and call a [concave function](#def-concave) “concave down” [\[3\]](#ref-wikipedia_convex_function). Some other texts call a convex function “convex down” and a concave function “convex up” [\[3\]](#ref-wikipedia_convex_function). So in those texts “convex up” describes a graph that opens downward, like the graph of $-x^2$.
+
+> **NOTE:**
+>
+> *Remark 3* (Which way a concave function bends). The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [concave function](#def-concave) opens downward, like the graph of $-x^2$, because the graph of a [convex function](#def-convex-function) opens upward. Calculus courses call a concave function “concave down” [\[3\]](#ref-wikipedia_convex_function), and some other texts call it “convex up” [\[3\]](#ref-wikipedia_convex_function).
+
+> **NOTE:**
+>
+> **Example 4 (A function that is not convex)** The function in [Exercise 4 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min), $f(x) = x^3 - 3x$, is not convex. Take $x = -2$, $y = 0$, $t = \tfrac{1}{2}$. The point is $\tfrac{1}{2} \cdot (-2) + \tfrac{1}{2} \cdot 0 = -1$, where the graph has height
 >
 > $$\begin{aligned}
 > f(-1) &= -1 + 3 \\
@@ -107,7 +154,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (A convex and a non-convex function)** $f(x) = (x - 2)^2$ is convex ([Definition 3](#def-convex-function)): by expanding the square, $f(t x + (1 - t) y) - t f(x) - (1 - t) f(y) = -t (1 - t) (x - y)^2 \le 0$. Its local minimizer $x^* = 2$ is also a global minimizer, since
+> **Example 5 (A convex and a non-convex function)** $f(x) = (x - 2)^2$ is convex ([Definition 3](#def-convex-function)): by expanding the square, $f(t x + (1 - t) y) - t f(x) - (1 - t) f(y) = -t (1 - t) (x - y)^2 \le 0$. Its local minimizer $x^* = 2$ is also a global minimizer, since
 >
 > $$\begin{aligned}
 > f(x) &= (x - 2)^2 \\
@@ -117,7 +164,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 >
 > for every $x$.
 >
-> Without convexity, a local minimizer need not be global: $f(x) = x^3 - 3x$ is not convex ([Example 3](#exm-cubic-not-convex)), and it has a local minimizer at $x^* = 1$ that is not global ([Exercise 4 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min)).
+> Without convexity, a local minimizer need not be global: $f(x) = x^3 - 3x$ is not convex ([Example 4](#exm-cubic-not-convex)), and it has a local minimizer at $x^* = 1$ that is not global ([Exercise 4 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min)).
 
 > **NOTE:**
 >
@@ -157,7 +204,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The average of the squares is at least the square of the average)** Take $f(x) = x^2$. It is convex by [Definition 3](#def-convex-function): for $t \in [0, 1]$, $$t x^2 + (1 - t) y^2 - \mathopen{}\left(t x + (1 - t) y\right)\mathclose{}^2 = t (1 - t) (x - y)^2 \ge 0.$$ Take the three points $x_1 = 1$, $x_2 = 2$, $x_3 = 6$, and the equal weights
+> **Example 6 (The average of the squares is at least the square of the average)** Take $f(x) = x^2$. It is convex by [Definition 3](#def-convex-function): for $t \in [0, 1]$, $$t x^2 + (1 - t) y^2 - \mathopen{}\left(t x + (1 - t) y\right)\mathclose{}^2 = t (1 - t) (x - y)^2 \ge 0.$$ Take the three points $x_1 = 1$, $x_2 = 2$, $x_3 = 6$, and the equal weights
 >
 > $$\begin{aligned}
 > w_1 &= w_2 \\
@@ -171,33 +218,33 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (The inequality reverses for concave functions). If $f$ is [concave](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave), then $-f$ is convex, and applying [Theorem 2](#thm-jensen) to $-f$ reverses the inequality: $f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)$. For $f(x) = -x^2$ and the points in [Example 5](#exm-jensen), $f(3) = -9 \ge -\tfrac{41}{3}$.
+> *Remark 4* (The inequality reverses for concave functions). If $f$ is [concave](#def-concave), then $-f$ is convex, and applying [Theorem 2](#thm-jensen) to $-f$ reverses the inequality: $f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)$. For $f(x) = -x^2$ and the points in [Example 6](#exm-jensen), $f(3) = -9 \ge -\tfrac{41}{3}$.
 
 # 2 Infimum and supremum
 
 > **NOTE:**
 >
-> **Definition 4 (Upper bound)** Let $A \subseteq \mathbb{R}$. A real number $u$ is an **upper bound** for $A$ [\[5\]](#ref-wikipedia_upper_and_lower_bounds) if $a \le u$ for all $a \in A$.
+> **Definition 7 (Upper bound)** Let $A \subseteq \mathbb{R}$. A real number $u$ is an **upper bound** for $A$ [\[5\]](#ref-wikipedia_upper_and_lower_bounds) if $a \le u$ for all $a \in A$.
 
 > **NOTE:**
 >
-> **Definition 5 (Lower bound)** Let $A \subseteq \mathbb{R}$. A real number $\ell$ is a **lower bound** for $A$ [\[5\]](#ref-wikipedia_upper_and_lower_bounds) if $\ell\le a$ for all $a \in A$.
+> **Definition 8 (Lower bound)** Let $A \subseteq \mathbb{R}$. A real number $\ell$ is a **lower bound** for $A$ [\[5\]](#ref-wikipedia_upper_and_lower_bounds) if $\ell\le a$ for all $a \in A$.
 
 > **NOTE:**
 >
-> **Definition 6 (Bounded above)** A set $A \subseteq \mathbb{R}$ is **bounded above** if it has an upper bound ([Definition 4](#def-upper-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded above if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 9 (Bounded above)** A set $A \subseteq \mathbb{R}$ is **bounded above** if it has an upper bound ([Definition 7](#def-upper-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded above if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Definition 7 (Bounded below)** A set $A \subseteq \mathbb{R}$ is **bounded below** if it has a lower bound ([Definition 5](#def-lower-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded below if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 10 (Bounded below)** A set $A \subseteq \mathbb{R}$ is **bounded below** if it has a lower bound ([Definition 8](#def-lower-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded below if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Definition 8 (Bounded)** A set $A \subseteq \mathbb{R}$ is **bounded** if it is both bounded above ([Definition 6](#def-bounded-above)) and bounded below ([Definition 7](#def-bounded-below)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 11 (Bounded)** A set $A \subseteq \mathbb{R}$ is **bounded** if it is both bounded above ([Definition 9](#def-bounded-above)) and bounded below ([Definition 10](#def-bounded-below)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Example 6 (Bounded and unbounded sets)**  
+> **Example 7 (Bounded and unbounded sets)**  
 >
 > - For $A = (0, 1]$, $1$, $2$, and $100$ are upper bounds, and $0$ and $-5$ are lower bounds, so $A$ is bounded. $0.5$ is not an upper bound, because $0.6 \in A$ and $0.6 > 0.5$.
 > - The natural numbers $\mathbb{N}= \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$ are bounded below, by $1$, but not bounded above: for any real number $u$, some natural number $n$ satisfies $n > u$.
@@ -215,11 +262,11 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Completeness for an interval)** For $A = (1, 2]$, the lower bounds of $A$ are the numbers $\ell\le 1$, and the largest of them is $1$. The upper bounds of $A$ are the numbers $u\ge 2$, and the smallest of them is $2$.
+> **Example 8 (Completeness for an interval)** For $A = (1, 2]$, the lower bounds of $A$ are the numbers $\ell\le 1$, and the largest of them is $1$. The upper bounds of $A$ are the numbers $u\ge 2$, and the smallest of them is $2$.
 
 > **NOTE:**
 >
-> **Definition 9 (Infimum, greatest lower bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded below ([Definition 7](#def-bounded-below)). The **infimum** of $A$ [\[8\]](#ref-wikipedia_infimum_and_supremum), written $\inf A$, is the greatest real number $t$ satisfying $t \le a$ for all $a \in A$:
+> **Definition 12 (Infimum, greatest lower bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded below ([Definition 10](#def-bounded-below)). The **infimum** of $A$ [\[8\]](#ref-wikipedia_infimum_and_supremum), written $\inf A$, is the greatest real number $t$ satisfying $t \le a$ for all $a \in A$:
 >
 > $$\inf A \stackrel{\text{def}}{=}\max\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ t \le a\right\}\mathclose{}$$
 >
@@ -227,7 +274,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Existence of the infimum, and when it is a minimum). The maximum in [Definition 9](#def-infimum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = (1, 2]$, the numbers $t$ with $t \le a$ for all $a \in A$ are those with $t \le 1$, and the largest of them is $1$, so $\inf A = 1$.
+> *Remark 5* (Existence of the infimum, and when it is a minimum). The maximum in [Definition 12](#def-infimum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = (1, 2]$, the numbers $t$ with $t \le a$ for all $a \in A$ are those with $t \le 1$, and the largest of them is $1$, so $\inf A = 1$.
 >
 > If the infimum belongs to $A$, it equals the minimum: $\inf A = \min A$. For example,
 >
@@ -240,7 +287,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Numerical examples of infimum)**  
+> **Example 9 (Numerical examples of infimum)**  
 >
 > - $\inf\{1, 2, 3\} = 1$, since $1$ is the smallest element.
 >
@@ -264,7 +311,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Supremum, least upper bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded above ([Definition 6](#def-bounded-above)). The **supremum** of $A$ [\[8\]](#ref-wikipedia_infimum_and_supremum), written $\sup A$, is the smallest real number $t$ satisfying $a \le t$ for all $a \in A$:
+> **Definition 13 (Supremum, least upper bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded above ([Definition 9](#def-bounded-above)). The **supremum** of $A$ [\[8\]](#ref-wikipedia_infimum_and_supremum), written $\sup A$, is the smallest real number $t$ satisfying $a \le t$ for all $a \in A$:
 >
 > $$\sup A \stackrel{\text{def}}{=}\min\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ a \le t\right\}\mathclose{}$$
 >
@@ -272,7 +319,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (Existence of the supremum, and when it is a maximum). The minimum in [Definition 10](#def-supremum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = [1, 2)$, the numbers $t$ with $a \le t$ for all $a \in A$ are those with $t \ge 2$, and the smallest of them is $2$, so $\sup A = 2$.
+> *Remark 6* (Existence of the supremum, and when it is a maximum). The minimum in [Definition 13](#def-supremum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = [1, 2)$, the numbers $t$ with $a \le t$ for all $a \in A$ are those with $t \ge 2$, and the smallest of them is $2$, so $\sup A = 2$.
 >
 > If the supremum belongs to $A$, it equals the maximum: $\sup A = \max A$. For example,
 >
@@ -285,7 +332,7 @@ Last modified: 2026-12-10 16:45:41 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Numerical examples of supremum)**  
+> **Example 10 (Numerical examples of supremum)**  
 >
 > - $\sup\{1, 2, 3\} = 3$, since $3$ is the largest element.
 > - $\sup\{t \ge 0 : t < 0.5\} = 0.5$, even though $0.5$ itself is not in the set.
@@ -296,13 +343,16 @@ Last modified: 2026-12-10 16:45:41 (PST)
 - [Definition 1 (Line segment)](#def-line-segment)
 - [Definition 2 (Chord)](#def-chord)
 - [Definition 3 (Convex function)](#def-convex-function)
-- [Definition 4 (Upper bound)](#def-upper-bound)
-- [Definition 5 (Lower bound)](#def-lower-bound)
-- [Definition 6 (Bounded above)](#def-bounded-above)
-- [Definition 7 (Bounded below)](#def-bounded-below)
-- [Definition 8 (Bounded)](#def-bounded)
-- [Definition 9 (Infimum, greatest lower bound)](#def-infimum)
-- [Definition 10 (Supremum, least upper bound)](#def-supremum)
+- [Definition 4 (Strictly convex function)](#def-strictly-convex)
+- [Definition 5 (Concave function)](#def-concave)
+- [Definition 6 (Strictly concave function)](#def-strictly-concave)
+- [Definition 7 (Upper bound)](#def-upper-bound)
+- [Definition 8 (Lower bound)](#def-lower-bound)
+- [Definition 9 (Bounded above)](#def-bounded-above)
+- [Definition 10 (Bounded below)](#def-bounded-below)
+- [Definition 11 (Bounded)](#def-bounded)
+- [Definition 12 (Infimum, greatest lower bound)](#def-infimum)
+- [Definition 13 (Supremum, least upper bound)](#def-supremum)
 
 Back to top
 
