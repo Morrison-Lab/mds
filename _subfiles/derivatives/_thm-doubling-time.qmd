@@ -1,0 +1,39 @@
+:::{#thm-doubling-time}
+#### Exponential growth doubles every $\logf{2} / k$ time units
+
+If $A$ is a positive constant ($A > 0$) and $k$ is a positive constant ($k > 0$), <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector -->
+and $f(t) = A \expf{k t}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+so that $f$ shows [exponential growth](calculus-derivatives.qmd#def-exponential-growth),
+then the [doubling time](calculus-derivatives.qmd#def-doubling-time) of $f$ is
+
+$$
+T = \frac{\logf{2}}{k}.
+$$ {#eq-doubling-time-formula}
+
+:::
+
+::: proof
+For every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$ and every $T$,
+
+$$
+\ba
+f(t + T)
+&= A \expf{k t + k T}
+&& \text{(definition of } f \text{)}
+\\
+&= A \expf{k t} \cd \expf{k T}
+&& \text{(the exponential of a sum is the product of the exponentials)}
+\\
+&= f(t) \cd \expf{k T}.
+&& \text{(definition of } f \text{)}
+\ea
+$$ {#eq-doubling-time-proof}
+
+The middle step is [the exponential of a sum](algebra-exponentials.qmd#thm-exp-sum).
+So $f(t + T) = 2 f(t)$ for every $t$ exactly when $\expf{k T} = 2$,
+since $f(t) > 0$.
+Taking the [natural logarithm](algebra-exponentials.qmd#def-natural-log) of both sides
+gives $k T = \logf{2}$,
+since [the natural logarithm undoes the exponential](algebra-exponentials.qmd#thm-exp-log-inverse).
+Dividing by $k > 0$ gives $T = \frac{\logf{2}}{k}$.
+:::

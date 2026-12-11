@@ -1,8 +1,9 @@
 :::{#def-difference-quotient}
-#### Difference quotient
+#### Difference quotient (average rate of change)
 
 Let $f$ be a real-valued function of one variable, defined at $c$ and at $c + h$, with $h \ne 0$.
-The **difference quotient** of $f$ at $c$ with increment $h$ is
+The **difference quotient** of $f$ at $c$ with increment $h$,
+also called the **average rate of change** of $f$ between $c$ and $c + h$, is
 [@wikipedia_difference_quotient]
 
 $$

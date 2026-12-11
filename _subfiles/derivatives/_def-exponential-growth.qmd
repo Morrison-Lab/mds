@@ -1,0 +1,37 @@
+:::{#def-exponential-growth}
+#### Exponential growth
+
+A quantity $f(t)$ that depends on time $t$ shows **exponential growth**
+[@wikipedia_exponential_growth]
+when there are constants $A > 0$ and $k > 0$ <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector -->
+such that, for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+
+$$
+f(t) = A \expf{k t},
+$$ {#eq-exponential-growth}
+
+where $\expt$ is the [exponential function](algebra-exponentials.qmd#def-exponential-function).
+Here $A = f(0)$ is the starting amount,
+and a larger $k$ makes $f$ grow faster.
+@fig-exponential-growth [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) one such quantity.
+
+<!-- no-graph: the figure in this definition graphs a specific instance -->
+
+```{r}
+#| label: fig-exponential-growth
+#| fig-cap: "Exponential growth with $A = 1$ and $k = 1/2$"
+#| fig-alt: >-
+#|   A curve over t from 0 to 6 that starts at height 1 at t = 0,
+#|   rises slowly at first and then ever more steeply,
+#|   reaching about 20 at t = 6.
+growth_time <- seq(0, 6, length.out = 121)
+growth_value <- exp(growth_time / 2)
+growth_curve <- tibble::tibble(time = growth_time, value = growth_value) |>
+  labelled::set_variable_labels(time = "Time, t", value = "f(t)")
+growth_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = time, y = value) +
+  ggplot2::geom_line()
+```
+
+:::

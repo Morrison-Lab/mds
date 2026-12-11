@@ -1,30 +1,11 @@
 :::{#def-derivative}
-#### Derivative
+#### Derivative (rate of change)
 
 If $f$ is differentiable at $c$ (@def-differentiable),
 the number $f'(c)$ is the **derivative** of $f$ at $c$
 [@wikipedia_derivative].
-The **derivative** of $f$ is the function $f'$
-whose value at each $x$ where $f$ is differentiable is $f'(x)$.
-:::
-
-{{< slidebreak >}}
-
-:::{#def-lagrange-notation}
-#### Lagrange's notation
-
-Writing the derivative (@def-derivative) with a prime, as $f'$ or $f'(x)$, is **Lagrange's notation**
-[@wikipedia_notation_for_differentiation].
-
-:::
-
-{{< slidebreak >}}
-
-:::{#def-leibniz-notation}
-#### Leibniz notation
-
-The derivative of $f$ (@def-derivative) is also written $\dif{f}{x}$ or $\dif{}{x} f(x)$,
-which is **Leibniz notation**
-[@wikipedia_notation_for_differentiation].
-
+It is also called the **rate of change**, or the **instantaneous rate of change**, of $f$ at $c$,
+since it is the [limit](calculus-derivatives.qmd#def-limit) of the [average rates of change](calculus-derivatives.qmd#def-difference-quotient) of $f$ over ever shorter [intervals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval) with one [endpoint](https://morrison-lab.github.io/mcs/chapters/sets.html#def-interval) at $c$.
+The **derivative** of $f$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $f'$
+whose value at each $x$ where $f$ is [differentiable](calculus-derivatives.qmd#def-differentiable) is $f'(x)$.
 :::
