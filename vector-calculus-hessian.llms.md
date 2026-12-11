@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 19:08:38 (PST)
+Last modified: 2026-12-10 21:26:22 (PST)
 
 This page moved to [Second Partial Derivatives and the Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html) in the Vector Calculus and Optimization for Data Science notes.
 
