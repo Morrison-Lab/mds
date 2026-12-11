@@ -1,6 +1,8 @@
 :::{#exm-strictly-convex}
 #### Strictly convex, and convex but not strictly
 
+<!-- no-figure: an algebraic check of the chord inequality for two functions; @rem-convex-chord-above-graph already draws a convex graph with a chord -->
+
 - $f(x) = x^2$ is strictly convex:
 
   $$
@@ -15,10 +17,10 @@
   &= t (1 - t) (x - y)^2,
   && \text{(factor)}
   \ea
-  $$
+  $$ {#eq-strictly-convex-square}
 
   which is positive when $x \ne y$ and $t \in (0, 1)$.
-  At $t \in \cb{0, 1}$ or $x = y$ it is $0$, so $x^2$ is also convex.
+  At $t \in \cb{0, 1}$ or $x = y$ it is $0$, so $x^2$ is also [convex](#def-convex-function).
 - $f(x) = 2x + 1$ is convex but not strictly convex:
 
   $$
@@ -26,10 +28,10 @@
   f(t x + (1 - t) y) &= 2 t x + 2 (1 - t) y + 1 \\
   &= t f(x) + (1 - t) f(y)
   \end{aligned}
-  $$
+  $$ {#eq-affine-not-strictly-convex}
 
   for every $x, y, t$,
-  so the inequality holds, but never strictly.
-  It is also concave.
+  so the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds, but never strictly.
+  It is also [concave](#def-concave).
 
 :::

@@ -1,6 +1,6 @@
 :::{#def-strictly-concave}
 #### Strictly concave function
 
-A function $f : \reals^p \to \reals$ is **strictly concave** if $-f$ is strictly convex (@def-strictly-convex).
+A function $f : \reals^p \to \reals$ is **strictly concave** if $-f$ is [strictly convex](#def-strictly-convex).
 
 :::
