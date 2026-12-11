@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:42:08 (PST)
+Last modified: 2026-12-10 16:45:41 (PST)
 
 # 1 Convex functions
 
@@ -82,6 +82,10 @@ Last modified: 2026-12-10 15:42:08 (PST)
 > \end{aligned}$$
 >
 > The chord is above the graph: $1 \le 5$.
+
+> **NOTE:**
+>
+> *Remark 2* (Which way a convex function bends). Every [chord](#def-chord) lies on or above the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [convex function](#def-convex-function), so the graph opens upward, like the graph of $x^2$ in [Remark 1](#rem-convex-chord-above-graph). Calculus courses call such a function “concave up”, and call a [concave function](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave) “concave down” [\[3\]](#ref-wikipedia_convex_function). Some other texts call a convex function “convex down” and a concave function “convex up” [\[3\]](#ref-wikipedia_convex_function). So in those texts “convex up” describes a graph that opens downward, like the graph of $-x^2$.
 
 > **NOTE:**
 >
@@ -167,7 +171,7 @@ Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (The inequality reverses for concave functions). If $f$ is [concave](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave), then $-f$ is convex, and applying [Theorem 2](#thm-jensen) to $-f$ reverses the inequality: $f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)$. For $f(x) = -x^2$ and the points in [Example 5](#exm-jensen), $f(3) = -9 \ge -\tfrac{41}{3}$.
+> *Remark 3* (The inequality reverses for concave functions). If $f$ is [concave](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave), then $-f$ is convex, and applying [Theorem 2](#thm-jensen) to $-f$ reverses the inequality: $f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)$. For $f(x) = -x^2$ and the points in [Example 5](#exm-jensen), $f(3) = -9 \ge -\tfrac{41}{3}$.
 
 # 2 Infimum and supremum
 
@@ -223,7 +227,7 @@ Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Existence of the infimum, and when it is a minimum). The maximum in [Definition 9](#def-infimum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = (1, 2]$, the numbers $t$ with $t \le a$ for all $a \in A$ are those with $t \le 1$, and the largest of them is $1$, so $\inf A = 1$.
+> *Remark 4* (Existence of the infimum, and when it is a minimum). The maximum in [Definition 9](#def-infimum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = (1, 2]$, the numbers $t$ with $t \le a$ for all $a \in A$ are those with $t \le 1$, and the largest of them is $1$, so $\inf A = 1$.
 >
 > If the infimum belongs to $A$, it equals the minimum: $\inf A = \min A$. For example,
 >
@@ -268,7 +272,7 @@ Last modified: 2026-12-10 15:42:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Existence of the supremum, and when it is a maximum). The minimum in [Definition 10](#def-supremum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = [1, 2)$, the numbers $t$ with $a \le t$ for all $a \in A$ are those with $t \ge 2$, and the smallest of them is $2$, so $\sup A = 2$.
+> *Remark 5* (Existence of the supremum, and when it is a maximum). The minimum in [Definition 10](#def-supremum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = [1, 2)$, the numbers $t$ with $a \le t$ for all $a \in A$ are those with $t \ge 2$, and the smallest of them is $2$, so $\sup A = 2$.
 >
 > If the supremum belongs to $A$, it equals the maximum: $\sup A = \max A$. For example,
 >

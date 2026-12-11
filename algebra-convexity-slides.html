@@ -296,7 +296,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 15:42:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 16:45:40 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -408,6 +408,12 @@ f(t x + (1 - t) y) \le t f(x) + (1 - t) f(y)
 \end{aligned}
 \]</span></span></p>
 <p>The chord is above the graph: <span class="math inline">\(1 \le 5\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div id="rem-convex-direction" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Which way a convex function bends). </span>Every <a href="#/def-chord">chord</a> lies on or above the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of a <a href="#/def-convex-function">convex function</a>, so the graph opens upward, like the graph of <span class="math inline">\(x^2\)</span> in <a href="#/rem-convex-chord-above-graph" class="quarto-xref">Remark&nbsp;1</a>. Calculus courses call such a function “concave up”, <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --> and call a <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave">concave function</a> “concave down” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: a quoted name from other texts, and the term is linked on this line --> Some other texts call a convex function “convex down” and a concave function “convex up” <span class="citation" data-cites="wikipedia_convex_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-term-links: allow: quoted names from other texts, and both terms are linked above --> So in those texts “convex up” describes a graph that opens downward, like the graph of <span class="math inline">\(-x^2\)</span>. <!-- check-term-links: allow: a quoted name from other texts, not a use of the term --></p>
 </div>
 </section>
 <section class="slide level2">
@@ -533,7 +539,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="rem-jensen-concave" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The inequality reverses for concave functions). </span>If <span class="math inline">\(f\)</span> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave">concave</a>, then <span class="math inline">\(-f\)</span> is convex, and applying <a href="#/thm-jensen" class="quarto-xref">Theorem&nbsp;2</a> to <span class="math inline">\(-f\)</span> reverses the inequality: <span class="math inline">\(f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)\)</span>. For <span class="math inline">\(f(x) = -x^2\)</span> and the points in <a href="#/exm-jensen" class="quarto-xref">Example&nbsp;5</a>, <span class="math inline">\(f(3) = -9 \ge -\tfrac{41}{3}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (The inequality reverses for concave functions). </span>If <span class="math inline">\(f\)</span> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-concave">concave</a>, then <span class="math inline">\(-f\)</span> is convex, and applying <a href="#/thm-jensen" class="quarto-xref">Theorem&nbsp;2</a> to <span class="math inline">\(-f\)</span> reverses the inequality: <span class="math inline">\(f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)\)</span>. For <span class="math inline">\(f(x) = -x^2\)</span> and the points in <a href="#/exm-jensen" class="quarto-xref">Example&nbsp;5</a>, <span class="math inline">\(f(3) = -9 \ge -\tfrac{41}{3}\)</span>.</p>
 </div>
 </section>
 <section id="infimum-and-supremum" class="slide level2" data-number="2">
@@ -609,7 +615,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="rem-infimum-exists" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Existence of the infimum, and when it is a minimum). </span>The maximum in <a href="#/def-infimum" class="quarto-xref">Definition&nbsp;9</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = (1, 2]\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \le 1\)</span>, and the largest of them is <span class="math inline">\(1\)</span>, so <span class="math inline">\(\inf A = 1\)</span>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Existence of the infimum, and when it is a minimum). </span>The maximum in <a href="#/def-infimum" class="quarto-xref">Definition&nbsp;9</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = (1, 2]\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \le 1\)</span>, and the largest of them is <span class="math inline">\(1\)</span>, so <span class="math inline">\(\inf A = 1\)</span>.</p>
 <p>If the infimum belongs to <span class="math inline">\(A\)</span>, it equals the minimum: <span class="math inline">\(\inf A = \min A\)</span>. For example,</p>
 <p><span id="eqn-9ef36b31" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -656,7 +662,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="rem-supremum-exists" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Existence of the supremum, and when it is a maximum). </span>The minimum in <a href="#/def-supremum" class="quarto-xref">Definition&nbsp;10</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = [1, 2)\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \ge 2\)</span>, and the smallest of them is <span class="math inline">\(2\)</span>, so <span class="math inline">\(\sup A = 2\)</span>.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Existence of the supremum, and when it is a maximum). </span>The minimum in <a href="#/def-supremum" class="quarto-xref">Definition&nbsp;10</a> always exists, by the completeness of the real numbers (<a href="#/thm-completeness" class="quarto-xref">Theorem&nbsp;3</a>). For example, for <span class="math inline">\(A = [1, 2)\)</span>, the numbers <span class="math inline">\(t\)</span> with <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span> are those with <span class="math inline">\(t \ge 2\)</span>, and the smallest of them is <span class="math inline">\(2\)</span>, so <span class="math inline">\(\sup A = 2\)</span>.</p>
 <p>If the supremum belongs to <span class="math inline">\(A\)</span>, it equals the maximum: <span class="math inline">\(\sup A = \max A\)</span>. For example,</p>
 <p><span id="eqn-22aed849" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
