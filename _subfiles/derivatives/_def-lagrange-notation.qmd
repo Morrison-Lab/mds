@@ -1,0 +1,7 @@
+:::{#def-lagrange-notation}
+#### Lagrange's notation
+
+Writing the [derivative](calculus-derivatives.qmd#def-derivative) with a prime, as $f'$ or $f'(x)$, is **Lagrange's notation**
+[@wikipedia_notation_for_differentiation].
+
+:::

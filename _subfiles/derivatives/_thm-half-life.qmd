@@ -1,0 +1,23 @@
+:::{#thm-half-life}
+#### Exponential decay with rate constant $k$ has half-life $\logf{2} / (-k)$
+
+If $A$ is a positive constant ($A > 0$), $k$ is a negative constant ($k < 0$),
+and $f(t) = A \expf{k t}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+so that $f$ shows [exponential decay](calculus-derivatives.qmd#def-exponential-decay),
+then the [half-life](calculus-derivatives.qmd#def-half-life) of $f$ is
+
+$$
+T = \frac{\logf{2}}{-k}.
+$$ {#eq-half-life-formula}
+
+:::
+
+::: proof
+As in the proof of @thm-doubling-time,
+$f(t + T) = f(t) \cd \expf{k T}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$ and every $T$.
+So $f(t + T) = \frac{1}{2} f(t)$ for every $t$ exactly when $\expf{k T} = \frac{1}{2}$, since $f(t) > 0$.
+Taking the [natural logarithm](algebra-exponentials.qmd#def-natural-log) of both sides
+gives $k T = \logf{\frac{1}{2}}$, since [the natural logarithm undoes the exponential](algebra-exponentials.qmd#thm-exp-log-inverse),
+and $\logf{\frac{1}{2}} = -\logf{2}$ because [the logarithm of a reciprocal is the negative of the logarithm](algebra-exponentials.qmd#cor-log-recip).
+Dividing $k T = -\logf{2}$ by $k < 0$ gives $T = \frac{\logf{2}}{-k}$.
+:::

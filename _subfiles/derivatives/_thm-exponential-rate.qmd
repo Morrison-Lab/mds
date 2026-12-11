@@ -1,0 +1,41 @@
+:::{#thm-exponential-rate}
+#### The derivative of $A \expf{k t}$ is $k$ times $A \expf{k t}$
+
+If $A$ is a constant, $k$ is a constant,
+and $f(t) = A \expf{k t}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+as in [exponential growth](calculus-derivatives.qmd#def-exponential-growth)
+and [exponential decay](calculus-derivatives.qmd#def-exponential-decay),
+then the [derivative](calculus-derivatives.qmd#def-derivative) of $f$ is $k$ times $f$:
+
+$$
+f'(t) = k f(t).
+$$ {#eq-exponential-rate}
+
+:::
+
+::: proof
+Write $f(t) = A \expf{g(t)}$ with [inner function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inner-function) $g(t) = k t$,
+whose [derivative](calculus-derivatives.qmd#def-derivative) is $g'(t) = k$.
+Then
+
+$$
+\ba
+f'(t)
+&= A \cd \paren{\expf{g(t)}}'
+&& \text{(@thm-deriv-const-factor)}
+\\
+&= A \cd g'(t) \expf{g(t)}
+&& \text{(@thm-chain-rule and @thm-deriv-exp)}
+\\
+&= A \cd k \expf{k t}
+&& \text{(substitute } g(t) = k t \text{ and } g'(t) = k \text{)}
+\\
+&= k \cd A \expf{k t}
+&& \text{(reorder the product)}
+\\
+&= k f(t).
+&& \text{(definition of } f \text{)}
+\ea
+$$ {#eq-exponential-rate-proof}
+
+:::

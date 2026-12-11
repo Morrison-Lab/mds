@@ -1,0 +1,19 @@
+:::{#cor-exponential-relative-rate}
+#### Exponential growth and decay have a constant relative rate of change
+
+If $A$ is a positive constant ($A > 0$), $k$ is a constant,
+and $f(t) = A \expf{k t}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+then the [logarithmic derivative](calculus-derivatives.qmd#def-logarithmic-derivative) of $f$ is the constant $k$:
+
+$$
+\frac{f'(t)}{f(t)} = k.
+$$ {#eq-exponential-relative-rate}
+
+:::
+
+::: proof
+By @thm-exponential-rate, $f'(t) = k f(t)$.
+The [exponential function](algebra-exponentials.qmd#def-exponential-function) is positive, so $\expf{k t} > 0$;
+with $A > 0$, the product $f(t) = A \expf{k t}$ is positive too.
+Dividing both sides of $f'(t) = k f(t)$ by $f(t)$ gives $\frac{f'(t)}{f(t)} = k$.
+:::

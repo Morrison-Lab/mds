@@ -37,3 +37,7 @@ reticulate::py_require(py_packages)
 # Linear approximation {#sec-linear-approximation}
 
 {{< include mds/_subfiles/derivatives/_sec-linear-approximation.qmd >}}
+
+# Exponential growth and decay {#sec-exponential-growth-decay}
+
+{{< include mds/_subfiles/derivatives/_sec-exponential-growth-decay.qmd >}}

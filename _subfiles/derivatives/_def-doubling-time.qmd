@@ -1,0 +1,13 @@
+:::{#def-doubling-time}
+#### Doubling time
+
+The **doubling time** of a quantity $f(t)$ with [exponential growth](calculus-derivatives.qmd#def-exponential-growth)
+[@wikipedia_doubling_time]
+is the length of time $T > 0$ it takes $f$ to double from any starting time:
+for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+
+$$
+f(t + T) = 2 f(t).
+$$ {#eq-doubling-time}
+
+:::

@@ -1,0 +1,13 @@
+:::{#def-half-life}
+#### Half-life
+
+The **half-life** of a quantity $f(t)$ with [exponential decay](calculus-derivatives.qmd#def-exponential-decay)
+[@wikipedia_half_life]
+is the length of time $T > 0$ it takes $f$ to fall to half its value from any starting time:
+for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+
+$$
+f(t + T) = \frac{1}{2} f(t).
+$$ {#eq-half-life}
+
+:::

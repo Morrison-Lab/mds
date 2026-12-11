@@ -42,6 +42,14 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_def-lagrange-notation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/derivatives/_def-leibniz-notation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_exm-derivative.qmd >}}
 
 {{< slidebreak >}}

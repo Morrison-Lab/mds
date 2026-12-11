@@ -1,0 +1,8 @@
+:::{#def-leibniz-notation}
+#### Leibniz notation
+
+Writing the [derivative](calculus-derivatives.qmd#def-derivative) of $f$ as $\dif{f}{x}$ or $\dif{}{x} f(x)$
+is **Leibniz notation**
+[@wikipedia_notation_for_differentiation].
+
+:::
