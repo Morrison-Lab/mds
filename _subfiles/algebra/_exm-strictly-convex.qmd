@@ -1,0 +1,37 @@
+:::{#exm-strictly-convex}
+#### Strictly convex, and convex but not strictly
+
+<!-- no-figure: an algebraic check of the chord inequality for two functions; @rem-convex-chord-above-graph already draws a convex graph with a chord -->
+
+- $f(x) = x^2$ is [strictly convex](#def-strictly-convex):
+
+  $$
+  \ba
+  t x^2 + (1 - t) y^2 - (t x + (1 - t) y)^2
+  &= t x^2 + (1 - t) y^2 - t^2 x^2 - 2 t (1 - t) x y - (1 - t)^2 y^2
+  && \text{(expand the square)}
+  \\
+  &= t (1 - t) x^2 - 2 t (1 - t) x y + t (1 - t) y^2
+  && \text{(} t - t^2 = t (1 - t) \text{, } (1 - t) - (1 - t)^2 = t (1 - t) \text{)}
+  \\
+  &= t (1 - t) (x - y)^2,
+  && \text{(factor)}
+  \ea
+  $$ {#eq-strictly-convex-square}
+
+  which is positive when $x \ne y$ and $t \in (0, 1)$.
+  At $t \in \cb{0, 1}$ or $x = y$ it is $0$, so $x^2$ is also [convex](#def-convex-function).
+- $f(x) = 2x + 1$ is convex but not strictly convex:
+
+  $$
+  \begin{aligned}
+  f(t x + (1 - t) y) &= 2 t x + 2 (1 - t) y + 1 \\
+  &= t f(x) + (1 - t) f(y)
+  \end{aligned}
+  $$ {#eq-affine-not-strictly-convex}
+
+  for every $x, y, t$,
+  so the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds, but never strictly.
+  It is also [concave](#def-concave).
+
+:::
