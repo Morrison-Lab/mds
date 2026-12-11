@@ -47,7 +47,9 @@ about 0.012% of what is left each year.
 
 ```{r}
 #| label: fig-carbon-14
-#| fig-cap: "Fraction of carbon-14 left after $t$ years, with a half-life of 5700 years"
+#| fig-cap: >-
+#|   Fraction of carbon-14 left after $t$ years,
+#|   with a half-life of 5700 years
 #| fig-alt: >-
 #|   A decreasing curve over t from 0 to 30000 years that starts at 1,
 #|   passes 0.5 at 5700 years, about 0.3 at 10000 years,
@@ -56,13 +58,18 @@ about 0.012% of what is left each year.
 c14_rate <- -log(2) / 5700
 c14_time <- seq(0, 30000, length.out = 301)
 c14_value <- exp(c14_rate * c14_time)
-c14_curve <- data.frame(time = c14_time, value = c14_value)
-c14_mark <- data.frame(time = 10000, value = exp(c14_rate * 10000))
-ggplot2::ggplot(c14_curve) +
+c14_curve <- tibble::tibble(time = c14_time, value = c14_value) |>
+  labelled::set_variable_labels(
+    time = "Years, t",
+    value = "Fraction left, f(t)"
+  )
+c14_mark_value <- exp(c14_rate * 10000)
+c14_mark <- tibble::tibble(time = 10000, value = c14_mark_value)
+c14_curve |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = time, y = value) +
   ggplot2::geom_line() +
-  ggplot2::geom_point(data = c14_mark) +
-  ggplot2::labs(x = "Years, t", y = "Fraction left, f(t)")
+  ggplot2::geom_point(data = c14_mark)
 ```
 
 :::

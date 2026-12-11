@@ -25,11 +25,12 @@ so $f$ shrinks toward 0 instead of growing.
 #|   reaching about 0.05 at t = 6.
 decay_time <- seq(0, 6, length.out = 121)
 decay_value <- exp(-decay_time / 2)
-decay_curve <- data.frame(time = decay_time, value = decay_value)
-ggplot2::ggplot(decay_curve) +
+decay_curve <- tibble::tibble(time = decay_time, value = decay_value) |>
+  labelled::set_variable_labels(time = "Time, t", value = "f(t)")
+decay_curve |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = time, y = value) +
-  ggplot2::geom_line() +
-  ggplot2::labs(x = "Time, t", y = "f(t)")
+  ggplot2::geom_line()
 ```
 
 :::

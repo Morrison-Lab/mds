@@ -26,11 +26,12 @@ and a larger $k$ makes $f$ grow faster.
 #|   reaching about 20 at t = 6.
 growth_time <- seq(0, 6, length.out = 121)
 growth_value <- exp(growth_time / 2)
-growth_curve <- data.frame(time = growth_time, value = growth_value)
-ggplot2::ggplot(growth_curve) +
+growth_curve <- tibble::tibble(time = growth_time, value = growth_value) |>
+  labelled::set_variable_labels(time = "Time, t", value = "f(t)")
+growth_curve |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = time, y = value) +
-  ggplot2::geom_line() +
-  ggplot2::labs(x = "Time, t", y = "f(t)")
+  ggplot2::geom_line()
 ```
 
 :::
