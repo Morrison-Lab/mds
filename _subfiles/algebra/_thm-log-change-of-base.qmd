@@ -7,8 +7,8 @@ $$
 \log_b x = \frac{\log_a x}{\log_a b}.
 $$
 
-So changing the base of a logarithm from $a$ to $b$
-multiplies it by the constant $\frac{1}{\log_a b}$.
+So changing the [base](#def-logarithm) of a [logarithm](#def-logarithm) from $a$ to $b$
+multiplies it by the constant $\frac{1}{\log_a b}$. <!-- check-term-links: allow: constant here is a fixed real number, not a constant function -->
 
 :::
 
