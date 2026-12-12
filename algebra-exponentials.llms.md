@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 00:16:24 (PST)
+Last modified: 2026-12-11 23:58:17 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -190,7 +190,87 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Logarithm of a product)** If $a > 0$ and $b > 0$, then
+> **Theorem 2 (Change of base: a base-**$b$ logarithm equals the base-$a$ logarithm divided by $\log_a b$) For positive numbers $a$ and $b$, neither equal to $1$, and each positive number $x$, the [logarithm](#def-logarithm) of $x$ to [base](#def-logarithm) $b$ is
+>
+> $$\log_b x = \frac{\log_a x}{\log_a b}.
+> \tag{1}$$
+
+> **NOTE:**
+>
+> *Proof*. Apply the [formula for the logarithm to base](#rem-logarithm-formula) $b$ to each of $\log_a x$, $\log_a b$ and $\log_b x$:
+>
+> $$\begin{aligned}
+> \frac{\log_a x}{\log_a b}
+> &= \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} / {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} / {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}}
+> && \text{(formula for } \log_a \text{, twice)}
+> \\
+> &= \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}}
+> && \text{(cancel } {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} \text{)}
+> \\
+> &= \log_b x
+> && \text{(formula for } \log_b \text{)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The cancellation is allowed because $a \ne 1$, so ${\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} \ne 0$.
+
+> **NOTE:**
+>
+> **Example 7 (From base 10 to base 2)** To find $\log_2 1000$ from base-10 [logarithms](#def-logarithm), apply the [change of base](#thm-log-change-of-base) with $a = 10$ and $b = 2$:
+>
+> $$\begin{aligned}
+> \log_2 1000
+> &= \frac{\log_{10} 1000}{\log_{10} 2}
+> && \text{(change of base)}
+> \\
+> &= \frac{3}{\log_{10} 2}
+> && \text{(} 10^3 = 1000 \text{)}
+> \\
+> &\approx \frac{3}{0.301}
+> && \text{(} \log_{10} 2 \approx 0.301 \text{)}
+> \\
+> &\approx 9.966
+> \end{aligned}
+> \tag{3}$$
+>
+> As a check, $2^{10} = 1024$ is a little more than $1000$, so $\log_2 1000$ should be a little less than $10$.
+>
+> For every $x > 0$, the same rule gives $\log_2 x = \frac{\log_{10} x}{\log_{10} 2} \approx 3.322 \cdot\log_{10} x$, so changing the base from $10$ to $2$ multiplies every logarithm by the same number. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\log_2 x$ is therefore the graph of $\log_{10} x$ stretched vertically by the factor $\frac{1}{\log_{10} 2}$. Both graphs cross the horizontal axis at $x = 1$. The dots mark $(1000, 3)$ on the graph of $\log_{10} x$ and $(1000, \log_2 1000)$ on the graph of $\log_2 x$.
+>
+> Show code
+>
+> ``` downlit
+> x <- seq(1, 1200, length.out = 400)
+> log2_x <- log2(x)
+> log10_x <- log10(x)
+> base2_curve <- tibble::tibble(x = x, y = log2_x, curve = "log2(x)")
+> base10_curve <- tibble::tibble(x = x, y = log10_x, curve = "log10(x)")
+> curves <- dplyr::bind_rows(base2_curve, base10_curve) |>
+>   labelled::set_variable_labels(x = "x", y = "Logarithm of x")
+>
+> log2_mark <- log2(1000)
+> log10_mark <- log10(1000)
+> marked_y <- c(log2_mark, log10_mark)
+> marked_curve <- c("log2(x)", "log10(x)")
+> marked <- tibble::tibble(x = 1000, y = marked_y, curve = marked_curve)
+> line_types <- c("log2(x)" = "solid", "log10(x)" = "dashed")
+>
+> base_plot <- curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = y, linetype = curve) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(data = marked, colour = "firebrick", size = 2) +
+>   ggplot2::scale_linetype_manual(values = line_types) +
+>   ggplot2::labs(linetype = NULL)
+>
+> base_plot
+> ```
+>
+> [![Two increasing curves for x from 1 to 1200. The solid curve, the logarithm of x to base 2, rises from 0 at x = 1 to a dot at about (1000, 9.97). The dashed curve, the logarithm of x to base 10, rises from 0 at x = 1 to a dot at (1000, 3). At every x the solid curve is about 3.32 times as high as the dashed one.](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)
+
+> **NOTE:**
+>
+> **Theorem 3 (Logarithm of a product)** If $a > 0$ and $b > 0$, then
 >
 > $${\operatorname{log}\mathopen{}\left\{a \cdot b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}$$
 
@@ -202,7 +282,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Since $a > 0$ and $b > 0$, the quotient $\frac{a}{b}$ is positive, so [Theorem 2](#thm-log-prod) applies to the product $\frac{a}{b} \cdot b$:
+> *Proof*. Since $a > 0$ and $b > 0$, the quotient $\frac{a}{b}$ is positive, so [Theorem 3](#thm-log-prod) applies to the product $\frac{a}{b} \cdot b$:
 >
 > $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
@@ -213,7 +293,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 > && \text{(logarithm of a product)}
 > \end{aligned}$$
 >
-> The second step applies [Theorem 2](#thm-log-prod). Subtracting ${\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}$ from both sides gives ${\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}}$.
+> The second step applies [Theorem 3](#thm-log-prod). Subtracting ${\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}$ from both sides gives ${\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -241,7 +321,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The logarithm of** $\frac{1}{\text{e}}$) $$\begin{aligned}
+> **Example 8 (The logarithm of** $\frac{1}{\text{e}}$) $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\frac{1}{\text{e}}\right\}\mathclose{}}
 > &= -{\operatorname{log}\mathopen{}\left\{\text{e}\right\}\mathclose{}}
 > && \text{(logarithm of a reciprocal)}
@@ -285,23 +365,23 @@ Last modified: 2026-12-11 00:16:24 (PST)
 > recip_plot
 > ```
 >
-> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-2-1.png)
+> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-3-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-3-1.png)
 
 > **NOTE:**
 >
-> **Theorem 3 (Logarithm of a power)** If $a > 0$ and $b \in \mathbb{R}$, then
+> **Theorem 4 (Logarithm of a power)** If $a > 0$ and $b \in \mathbb{R}$, then
 >
 > $${\operatorname{log}\mathopen{}\left\{a^b\right\}\mathclose{}} = b \cdot{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Theorem 4 (Exponential of a sum)** The exponential of a sum is equal to the product of the exponentials of its [terms](algebra-sums.llms.md#def-term):
+> **Theorem 5 (Exponential of a sum)** The exponential of a sum is equal to the product of the exponentials of its [terms](algebra-sums.llms.md#def-term):
 >
 > $${\operatorname{exp}\mathopen{}\left\{a+b\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{b\right\}\mathclose{}}$$
 
 > **NOTE:**
 >
-> **Example 8 (Exponential of a sum)** With $a = 2$ and $b = 3$, ${\operatorname{exp}\mathopen{}\left\{2 + 3\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}} \approx 148.41$, and ${\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 7.3891 \cdot 20.0855 \approx 148.41$.
+> **Example 9 (Exponential of a sum)** With $a = 2$ and $b = 3$, ${\operatorname{exp}\mathopen{}\left\{2 + 3\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}} \approx 148.41$, and ${\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 7.3891 \cdot 20.0855 \approx 148.41$.
 
 > **NOTE:**
 >
@@ -311,11 +391,11 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Exponential of a difference)** With $a = 5$ and $b = 2$, ${\operatorname{exp}\mathopen{}\left\{5 - 2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 20.09$, and $\frac{{\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}}} \approx \frac{148.4132}{7.3891} \approx 20.09$.
+> **Example 10 (Exponential of a difference)** With $a = 5$ and $b = 2$, ${\operatorname{exp}\mathopen{}\left\{5 - 2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 20.09$, and $\frac{{\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}}} \approx \frac{148.4132}{7.3891} \approx 20.09$.
 
 > **NOTE:**
 >
-> **Theorem 5 (Powers of 1 and first powers)** For every $b \in \mathbb{R}$,
+> **Theorem 6 (Powers of 1 and first powers)** For every $b \in \mathbb{R}$,
 >
 > $$1^b = 1,$$
 >
@@ -325,13 +405,13 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 6 (Power of a sum)** If $a > 0$ and $b, c \in \mathbb{R}$, then
+> **Theorem 7 (Power of a sum)** If $a > 0$ and $b, c \in \mathbb{R}$, then
 >
 > $$a^{b+c} = a^b \cdot a^c$$
 
 > **NOTE:**
 >
-> **Example 10 (Power of a sum)** With $a = 2$, $b = 3$, and $c = 4$,
+> **Example 11 (Power of a sum)** With $a = 2$, $b = 3$, and $c = 4$,
 >
 > $$\begin{aligned}
 > 2^{3+4} &= 2^7 \\
@@ -347,7 +427,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 7 (Power of a product)** If $a, b > 0$ and $c \in \mathbb{R}$, then
+> **Theorem 8 (Power of a product)** If $a, b > 0$ and $c \in \mathbb{R}$, then
 >
 > $$(ab)^c = a^c \cdot b^c$$
 >
@@ -355,7 +435,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Power of a product)** With $a = 2$, $b = 3$, and $c = 2$,
+> **Example 12 (Power of a product)** With $a = 2$, $b = 3$, and $c = 2$,
 >
 > $$\begin{aligned}
 > (2 \cdot 3)^2 &= 6^2 \\
@@ -371,7 +451,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (Power of a power)** If $a > 0$ and $b, c \in \mathbb{R}$, then
+> **Theorem 9 (Power of a power)** If $a > 0$ and $b, c \in \mathbb{R}$, then
 >
 > $$\begin{aligned}
 > a^{bc}
@@ -381,7 +461,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A negative base)** With $a = -1$, $b = 2$, and $c = \frac{1}{2}$:
+> **Example 13 (A negative base)** With $a = -1$, $b = 2$, and $c = \frac{1}{2}$:
 >
 > $$\begin{aligned}
 > a^{bc}
@@ -403,7 +483,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 > &= 1
 > \end{aligned}$$
 >
-> So $a^{bc} \neq \mathopen{}\left(a^b\right)\mathclose{}^c$ here, which is why [Theorem 8](#thm-double-exp) requires $a > 0$. The third expression, $\mathopen{}\left(a^c\right)\mathclose{}^b = \mathopen{}\left((-1)^{\frac{1}{2}}\right)\mathclose{}^2$, is not even a real number.
+> So $a^{bc} \neq \mathopen{}\left(a^b\right)\mathclose{}^c$ here, which is why [Theorem 9](#thm-double-exp) requires $a > 0$. The third expression, $\mathopen{}\left(a^c\right)\mathclose{}^b = \mathopen{}\left((-1)^{\frac{1}{2}}\right)\mathclose{}^2$, is not even a real number.
 
 > **NOTE:**
 >
@@ -419,7 +499,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 >
 > - sums are symmetric and associative ([Theorem 2 in Sums, Products and Quotients](algebra-sums.llms.md#thm-sum-symmetric), [Theorem 3 in Sums, Products and Quotients](algebra-sums.llms.md#thm-sum-assoc));
 > - multiplying by 1 changes nothing, products are symmetric and associative, and multiplication is distributive ([Theorem 4 in Sums, Products and Quotients](algebra-sums.llms.md#thm-mult-one), [Theorem 5 in Sums, Products and Quotients](algebra-sums.llms.md#thm-prod-symmetric), [Theorem 6 in Sums, Products and Quotients](algebra-sums.llms.md#thm-prod-assoc), [Theorem 8 in Sums, Products and Quotients](algebra-sums.llms.md#thm-mult-distr));
-> - $1^b = 1$, $a^1 = a$, and the power of a sum, of a product, and of a power ([Theorem 5](#thm-power-one), [Theorem 6](#thm-power-sum), [Theorem 7](#thm-power-product), [Theorem 8](#thm-double-exp)).
+> - $1^b = 1$, $a^1 = a$, and the power of a sum, of a product, and of a power ([Theorem 6](#thm-power-one), [Theorem 7](#thm-power-sum), [Theorem 8](#thm-power-product), [Theorem 9](#thm-double-exp)).
 
 > **NOTE:**
 >
@@ -433,7 +513,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Contour lines of a bowl)** For $g(b, c) = b^2 + c^2$, the contour line at height $k = 4$ is $\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}$, the circle of radius $2$ around $(0, 0)$: for example,
+> **Example 14 (Contour lines of a bowl)** For $g(b, c) = b^2 + c^2$, the contour line at height $k = 4$ is $\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}$, the circle of radius $2$ around $(0, 0)$: for example,
 >
 > $$\begin{aligned}
 > g(2, 0) &= 4 + 0 \\
@@ -625,7 +705,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 >
 > ## Python
 >
-> Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 2](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 13](#exm-contour-line) on the one at height $4$.
+> Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 2](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 14](#exm-contour-line) on the one at height $4$.
 
 > **NOTE:**
 >
@@ -802,7 +882,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 9 (When exponentiation equals multiplication)** Let $b, c \in \mathbb{R}$, where $b^c$ is defined (for $b < 0$, only integer $c$ is allowed; [Definition 6](#def-power-nonpositive-base)). Then $b^c = bc$ if and only if one of the following holds:
+> **Theorem 10 (When exponentiation equals multiplication)** Let $b, c \in \mathbb{R}$, where $b^c$ is defined (for $b < 0$, only integer $c$ is allowed; [Definition 6](#def-power-nonpositive-base)). Then $b^c = bc$ if and only if one of the following holds:
 >
 > 1.  $c = 1$;
 > 2.  $b = 0$ and $c > 0$;
@@ -826,7 +906,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 >
 > Split on whether $a > 0$ or $a = 0$, because the logarithm we use for $a > 0$ is undefined at $a = 0$.
 >
-> **Case** $a > 0$. By [Theorem 8](#thm-double-exp), $(a^b)^c = a^{bc}$, so the question becomes when $a^{bc} = a^{(b^c)}$ (for pairs $(b, c)$ where $b^c$ is defined). Because $a > 0$, both sides are positive, and we can take logarithms ([Theorem 3](#thm-log-exp)):
+> **Case** $a > 0$. By [Theorem 9](#thm-double-exp), $(a^b)^c = a^{bc}$, so the question becomes when $a^{bc} = a^{(b^c)}$ (for pairs $(b, c)$ where $b^c$ is defined). Because $a > 0$, both sides are positive, and we can take logarithms ([Theorem 4](#thm-log-exp)):
 >
 > $$\begin{aligned}
 > a^{bc} &= a^{(b^c)}
@@ -837,12 +917,12 @@ Last modified: 2026-12-11 00:16:24 (PST)
 > bc \cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} &= b^c\cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
 > && \text{(logarithm of a power)}
 > \end{aligned}
-> \tag{1}$$
+> \tag{4}$$
 >
-> The last line of [Equation 1](#eq-double-exp-log-scale) holds exactly when
+> The last line of [Equation 4](#eq-double-exp-log-scale) holds exactly when
 >
 > 1.  $a = 1$ (so that ${\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} = 0$), or
-> 2.  $bc = b^c$ (see [Theorem 9](#thm-exp-vs-mult)).
+> 2.  $bc = b^c$ (see [Theorem 10](#thm-exp-vs-mult)).
 >
 > **Case** $a = 0$. Here we cannot take logarithms, so we work from the values of powers of $0$: $0^s = 0$ for $s > 0$ ([Definition 6](#def-power-nonpositive-base)), $0^0 = 1$, and $0^s$ is undefined for $s < 0$.
 >
@@ -888,7 +968,7 @@ Last modified: 2026-12-11 00:16:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (When repeated exponentiation is not reordered)** Let $a \ge 0$ and $b, c \in \mathbb{R}$, where $b^c$ is defined. Then $(a^b)^c = a^{(b^c)}$, with both sides defined, if and only if
+> **Theorem 11 (When repeated exponentiation is not reordered)** Let $a \ge 0$ and $b, c \in \mathbb{R}$, where $b^c$ is defined. Then $(a^b)^c = a^{(b^c)}$, with both sides defined, if and only if
 >
 > - $a > 0$ and either $a = 1$ or $bc = b^c$; or
 > - $a = 0$, $b \ge 0$, and $c > 0$.
