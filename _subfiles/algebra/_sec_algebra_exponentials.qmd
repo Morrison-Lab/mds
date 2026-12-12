@@ -60,6 +60,14 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_thm-log-change-of-base.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-log-change-of-base.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_thm-log-prod.qmd >}}
 
 {{< slidebreak >}}

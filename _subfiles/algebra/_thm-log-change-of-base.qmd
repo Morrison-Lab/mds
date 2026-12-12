@@ -1,0 +1,33 @@
+:::{#thm-log-change-of-base}
+#### Change of base: a base-$b$ logarithm equals the base-$a$ logarithm divided by $\log_a b$
+
+For positive numbers $a$ and $b$, neither equal to $1$, <!-- check-term-links: allow: equal compares numbers here, not matrices as in lads's matrix equality -->
+and each positive number $x$,
+the [logarithm](#def-logarithm) of $x$ to [base](#def-logarithm) $b$ is
+
+$$
+\log_b x = \frac{\log_a x}{\log_a b}.
+$$ {#eq-log-change-of-base}
+
+:::
+
+::: proof
+Apply the [formula for the logarithm to base $b$](#rem-logarithm-formula)
+to each of $\log_a x$, $\log_a b$ and $\log_b x$:
+
+$$
+\ba
+\frac{\log_a x}{\log_a b}
+&= \frac{\logf{x} / \logf{a}}{\logf{b} / \logf{a}}
+&& \text{(formula for } \log_a \text{, twice)}
+\\
+&= \frac{\logf{x}}{\logf{b}}
+&& \text{(cancel } \logf{a} \text{)}
+\\
+&= \log_b x
+&& \text{(formula for } \log_b \text{)}
+\ea
+$$ {#eq-log-change-of-base-proof}
+
+The cancellation is allowed because $a \ne 1$, so $\logf{a} \ne 0$.
+:::

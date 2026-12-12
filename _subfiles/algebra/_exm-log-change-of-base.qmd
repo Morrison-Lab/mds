@@ -1,0 +1,73 @@
+:::{#exm-log-change-of-base}
+#### From base 10 to base 2
+
+To find $\log_2 1000$ from base-10 [logarithms](#def-logarithm),
+apply the [change of base](#thm-log-change-of-base) with $a = 10$ and $b = 2$:
+
+$$
+\ba
+\log_2 1000
+&= \frac{\log_{10} 1000}{\log_{10} 2}
+&& \text{(change of base)}
+\\
+&= \frac{3}{\log_{10} 2}
+&& \text{(} 10^3 = 1000 \text{)}
+\\
+&\approx \frac{3}{`r round(log10(2), 4)`}
+&& \text{(} \log_{10} 2 \approx `r round(log10(2), 4)` \text{)}
+\\
+&\approx `r round(3 / log10(2), 3)`
+\ea
+$$ {#eq-log2-1000}
+
+As a check, $2^{10} = 1024$ is a little more than $1000$,
+so $\log_2 1000$ should be a little less than $10$.
+
+For every $x > 0$, the same rule gives
+$\log_2 x = \frac{\log_{10} x}{\log_{10} 2} \approx `r round(1 / log10(2), 3)` \cd \log_{10} x$,
+so changing the base from $10$ to $2$ multiplies every logarithm by the same number.
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\log_2 x$ is therefore the graph of $\log_{10} x$
+stretched vertically by the factor $\frac{1}{\log_{10} 2}$.
+Both graphs cross the horizontal axis at $x = 1$.
+The dots mark $(1000, 3)$ on the graph of $\log_{10} x$
+and $(1000, \log_2 1000)$ on the graph of $\log_2 x$.
+
+```{r}
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Two increasing curves for x from 1 to 1200. The solid curve, the
+#|   logarithm of x to base 2, rises from 0 at x = 1 to a dot at about
+#|   (1000, 9.97). The dashed curve, the logarithm of x to base 10, rises
+#|   from 0 at x = 1 to a dot at (1000, 3). At every x the solid curve is
+#|   about 3.32 times as high as the dashed one.
+
+x <- seq(1, 1200, length.out = 400)
+log2_x <- log2(x)
+log10_x <- log10(x)
+base2_curve <- tibble::tibble(x = x, y = log2_x, curve = "log2(x)")
+base10_curve <- tibble::tibble(x = x, y = log10_x, curve = "log10(x)")
+curves <- dplyr::bind_rows(base2_curve, base10_curve) |>
+  labelled::set_variable_labels(x = "x", y = "Logarithm of x")
+
+log2_mark <- log2(1000)
+log10_mark <- log10(1000)
+marked_y <- c(log2_mark, log10_mark)
+marked_curve <- c("log2(x)", "log10(x)")
+marked <- tibble::tibble(x = 1000, y = marked_y, curve = marked_curve)
+line_types <- c("log2(x)" = "solid", "log10(x)" = "dashed")
+
+base_plot <- curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y, linetype = curve) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = marked, colour = "firebrick", size = 2) +
+  ggplot2::scale_linetype_manual(values = line_types) +
+  ggplot2::labs(linetype = NULL)
+
+base_plot
+```
+
+:::
