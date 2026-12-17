@@ -84,11 +84,7 @@
 
 # Infimum and supremum
 
-{{< include /mds/_subfiles/algebra/_def-upper-bound.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/algebra/_def-lower-bound.qmd >}}
+{{< include /mds/_subfiles/algebra/_bounds-link.qmd >}}
 
 {{< slidebreak >}}
 

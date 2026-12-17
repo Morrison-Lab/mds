@@ -1,5 +1,7 @@
-:::{#def-lower-bound}
+:::{#def-lower-bound-mds-copy}
 #### Lower bound
+<!-- wiktionary-link: allow: an outtake kept for reuse, not rendered on any page -->
+<!-- check-informal-definitions: ignore-file -->
 
 Let $A \subseteq \reals$.
 A real number $\lbound$ is a **lower bound** for $A$
