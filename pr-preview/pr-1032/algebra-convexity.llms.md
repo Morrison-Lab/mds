@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 02:11:24 (PST)
+Last modified: 2026-12-17 02:44:50 (PST)
 
 # 1 Convex functions
 
@@ -222,25 +222,19 @@ Last modified: 2026-12-17 02:11:24 (PST)
 
 # 2 Infimum and supremum
 
-> **NOTE:**
->
-> **Definition 7 (Upper bound)** Let $A \subseteq \mathbb{R}$. A real number $u$ is an **upper bound** for $A$ [\[5\]](#ref-wikipedia_upper_and_lower_bounds) if $a \le u$ for all $a \in A$.
+mcs defines an [upper bound and a lower bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). On this page, we denote an upper bound by $u$ and a lower bound by $\ell$.
 
 > **NOTE:**
 >
-> **Definition 8 (Lower bound)** Let $A \subseteq \mathbb{R}$. A real number $\ell$ is a **lower bound** for $A$ [\[5\]](#ref-wikipedia_upper_and_lower_bounds) if $\ell\le a$ for all $a \in A$.
+> **Definition 7 (Bounded above)** A [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is **bounded above** if it has an [upper bound](#def-upper-bound) [\[5\]](#ref-wiktionary_bounded), [\[6\]](#ref-wiktionary_above). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded above if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Definition 9 (Bounded above)** A set $A \subseteq \mathbb{R}$ is **bounded above** if it has an upper bound ([Definition 7](#def-upper-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded above if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 8 (Bounded below)** A [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is **bounded below** if it has a [lower bound](#def-lower-bound) [\[5\]](#ref-wiktionary_bounded), [\[7\]](#ref-wiktionary_below). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded below if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
-> **Definition 10 (Bounded below)** A set $A \subseteq \mathbb{R}$ is **bounded below** if it has a lower bound ([Definition 8](#def-lower-bound)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded below if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
-
-> **NOTE:**
->
-> **Definition 11 (Bounded)** A set $A \subseteq \mathbb{R}$ is **bounded** if it is both bounded above ([Definition 9](#def-bounded-above)) and bounded below ([Definition 10](#def-bounded-below)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
+> **Definition 9 (Bounded)** A set $A \subseteq \mathbb{R}$ is **bounded** if it is both bounded above ([Definition 7](#def-bounded-above)) and bounded below ([Definition 8](#def-bounded-below)). A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is bounded if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
 
 > **NOTE:**
 >
@@ -251,14 +245,14 @@ Last modified: 2026-12-17 02:11:24 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Completeness of the real numbers)** Let $A \subseteq \mathbb{R}$ be nonempty [\[6\]](#ref-wikipedia_least_upper_bound_property).
+> **Theorem 3 (Completeness of the real numbers)** Let $A \subseteq \mathbb{R}$ be nonempty [\[8\]](#ref-wikipedia_least_upper_bound_property).
 >
 > - If $A$ is [bounded above](#def-bounded-above), the set of upper bounds of $A$ has a [minimum](algebra-basics.llms.md#def-minimum).
 > - If $A$ is bounded below, the set of lower bounds of $A$ has a [maximum](algebra-basics.llms.md#def-maximum).
 
 > **NOTE:**
 >
-> *Proof*. The first statement is the least-upper-bound property of $\mathbb{R}$ [\[7\]](#ref-rudin1976principles), Definition 1.8, p. 4, and Theorem 1.19, p. 8. For the second, let $-A = \mathopen{}\left\{-a : a \in A\right\}\mathclose{}$. Negating both sides of an inequality reverses it ([Theorem 6 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#thm-neg-ineq)), so $\ell$ is a lower bound of $A$ exactly when $-\ell$ is an upper bound of $-A$. The set $-A$ is nonempty and bounded above, so by the first statement its upper bounds have a minimum $u$, and then $-u$ is the largest lower bound of $A$.
+> *Proof*. The first statement is the least-upper-bound property of $\mathbb{R}$ [\[9\]](#ref-rudin1976principles), Definition 1.8, p. 4, and Theorem 1.19, p. 8. For the second, let $-A = \mathopen{}\left\{-a : a \in A\right\}\mathclose{}$. Negating both sides of an inequality reverses it ([Theorem 6 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#thm-neg-ineq)), so $\ell$ is a lower bound of $A$ exactly when $-\ell$ is an upper bound of $-A$. The set $-A$ is nonempty and bounded above, so by the first statement its upper bounds have a minimum $u$, and then $-u$ is the largest lower bound of $A$.
 
 > **NOTE:**
 >
@@ -266,7 +260,7 @@ Last modified: 2026-12-17 02:11:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 12 (Infimum, greatest lower bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded below ([Definition 10](#def-bounded-below)). The **infimum** of $A$ [\[8\]](#ref-wikipedia_infimum_and_supremum), written $\inf A$, is the greatest real number $t$ satisfying $t \le a$ for all $a \in A$:
+> **Definition 10 (Infimum, greatest lower bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded below ([Definition 8](#def-bounded-below)). The **infimum** of $A$ [\[10\]](#ref-wikipedia_infimum_and_supremum), written $\inf A$, is the greatest real number $t$ satisfying $t \le a$ for all $a \in A$:
 >
 > $$\inf A \stackrel{\text{def}}{=}\max\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ t \le a\right\}\mathclose{}$$
 >
@@ -274,7 +268,7 @@ Last modified: 2026-12-17 02:11:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (Existence of the infimum, and when it is a minimum). The maximum in [Definition 12](#def-infimum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = (1, 2]$, the numbers $t$ with $t \le a$ for all $a \in A$ are those with $t \le 1$, and the largest of them is $1$, so $\inf A = 1$.
+> *Remark 5* (Existence of the infimum, and when it is a minimum). The maximum in [Definition 10](#def-infimum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = (1, 2]$, the numbers $t$ with $t \le a$ for all $a \in A$ are those with $t \le 1$, and the largest of them is $1$, so $\inf A = 1$.
 >
 > If the infimum belongs to $A$, it equals the minimum: $\inf A = \min A$. For example,
 >
@@ -311,7 +305,7 @@ Last modified: 2026-12-17 02:11:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Supremum, least upper bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded above ([Definition 9](#def-bounded-above)). The **supremum** of $A$ [\[8\]](#ref-wikipedia_infimum_and_supremum), written $\sup A$, is the smallest real number $t$ satisfying $a \le t$ for all $a \in A$:
+> **Definition 11 (Supremum, least upper bound)** Let $A \subseteq \mathbb{R}$ be nonempty and bounded above ([Definition 7](#def-bounded-above)). The **supremum** of $A$ [\[10\]](#ref-wikipedia_infimum_and_supremum), written $\sup A$, is the smallest real number $t$ satisfying $a \le t$ for all $a \in A$:
 >
 > $$\sup A \stackrel{\text{def}}{=}\min\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ a \le t\right\}\mathclose{}$$
 >
@@ -319,7 +313,7 @@ Last modified: 2026-12-17 02:11:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (Existence of the supremum, and when it is a maximum). The minimum in [Definition 13](#def-supremum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = [1, 2)$, the numbers $t$ with $a \le t$ for all $a \in A$ are those with $t \ge 2$, and the smallest of them is $2$, so $\sup A = 2$.
+> *Remark 6* (Existence of the supremum, and when it is a maximum). The minimum in [Definition 11](#def-supremum) always exists, by the completeness of the real numbers ([Theorem 3](#thm-completeness)). For example, for $A = [1, 2)$, the numbers $t$ with $a \le t$ for all $a \in A$ are those with $t \ge 2$, and the smallest of them is $2$, so $\sup A = 2$.
 >
 > If the supremum belongs to $A$, it equals the maximum: $\sup A = \max A$. For example,
 >
@@ -346,13 +340,11 @@ Last modified: 2026-12-17 02:11:24 (PST)
 - [Definition 4 (Strictly convex function)](#def-strictly-convex)
 - [Definition 5 (Concave function)](#def-concave)
 - [Definition 6 (Strictly concave function)](#def-strictly-concave)
-- [Definition 7 (Upper bound)](#def-upper-bound)
-- [Definition 8 (Lower bound)](#def-lower-bound)
-- [Definition 9 (Bounded above)](#def-bounded-above)
-- [Definition 10 (Bounded below)](#def-bounded-below)
-- [Definition 11 (Bounded)](#def-bounded)
-- [Definition 12 (Infimum, greatest lower bound)](#def-infimum)
-- [Definition 13 (Supremum, least upper bound)](#def-supremum)
+- [Definition 7 (Bounded above)](#def-bounded-above)
+- [Definition 8 (Bounded below)](#def-bounded-below)
+- [Definition 9 (Bounded)](#def-bounded)
+- [Definition 10 (Infimum, greatest lower bound)](#def-infimum)
+- [Definition 11 (Supremum, least upper bound)](#def-supremum)
 
 Back to top
 
@@ -376,16 +368,24 @@ Wikipedia contributors, “Jensen’s inequality — Wikipedia, the free encyclo
 
 \[5\]
 
-Wikipedia contributors, “Upper and lower bounds — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Upper_and_lower_bounds>
+Wiktionary contributors, “Bounded — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/bounded>
 
 \[6\]
 
-Wikipedia contributors, “Least-upper-bound property — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Least-upper-bound_property>
+Wiktionary contributors, “Above — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/above>
 
 \[7\]
 
-W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
+Wiktionary contributors, “Below — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/below>
 
 \[8\]
+
+Wikipedia contributors, “Least-upper-bound property — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Least-upper-bound_property>
+
+\[9\]
+
+W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
+
+\[10\]
 
 Wikipedia contributors, “Infimum and supremum — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Infimum_and_supremum>

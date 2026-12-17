@@ -889,7 +889,7 @@
    "kind": "def",
    "title": "Bounded",
    "external": false,
-   "position": 12
+   "position": 10
   },
   {
    "id": "mds/algebra-convexity#def-bounded-above",
@@ -899,7 +899,7 @@
    "kind": "def",
    "title": "Bounded above",
    "external": false,
-   "position": 10
+   "position": 8
   },
   {
    "id": "mds/algebra-convexity#def-bounded-below",
@@ -909,7 +909,7 @@
    "kind": "def",
    "title": "Bounded below",
    "external": false,
-   "position": 11
+   "position": 9
   },
   {
    "id": "mds/algebra-convexity#def-chord",
@@ -949,7 +949,7 @@
    "kind": "def",
    "title": "Infimum, greatest lower bound",
    "external": false,
-   "position": 14
+   "position": 12
   },
   {
    "id": "mds/algebra-convexity#def-line-segment",
@@ -960,16 +960,6 @@
    "title": "Line segment",
    "external": false,
    "position": 0
-  },
-  {
-   "id": "mds/algebra-convexity#def-lower-bound",
-   "site": "mds",
-   "page": "algebra-convexity",
-   "div": "def-lower-bound",
-   "kind": "def",
-   "title": "Lower bound",
-   "external": false,
-   "position": 9
   },
   {
    "id": "mds/algebra-convexity#def-strictly-concave",
@@ -999,17 +989,7 @@
    "kind": "def",
    "title": "Supremum, least upper bound",
    "external": false,
-   "position": 15
-  },
-  {
-   "id": "mds/algebra-convexity#def-upper-bound",
-   "site": "mds",
-   "page": "algebra-convexity",
-   "div": "def-upper-bound",
-   "kind": "def",
-   "title": "Upper bound",
-   "external": false,
-   "position": 8
+   "position": 13
   },
   {
    "id": "mds/algebra-convexity#thm-completeness",
@@ -1019,7 +999,7 @@
    "kind": "thm",
    "title": "Completeness of the real numbers",
    "external": false,
-   "position": 13
+   "position": 11
   },
   {
    "id": "mds/algebra-convexity#thm-convex-local-global",
@@ -3552,20 +3532,12 @@
    "mcs/functions#def-image"
   ],
   [
-   "mds/algebra-convexity#def-bounded-above",
-   "mds/algebra-convexity#def-upper-bound"
-  ],
-  [
    "mds/algebra-convexity#def-bounded-below",
    "lads/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/algebra-convexity#def-bounded-below",
    "mcs/functions#def-image"
-  ],
-  [
-   "mds/algebra-convexity#def-bounded-below",
-   "mds/algebra-convexity#def-lower-bound"
   ],
   [
    "mds/algebra-convexity#def-chord",
