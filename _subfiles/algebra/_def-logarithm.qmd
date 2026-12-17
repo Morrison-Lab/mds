@@ -7,6 +7,6 @@ For every real number $x > 0$,
 the **logarithm** of $x$ to the [base](#def-power-base) $b$ [@wikipedia_logarithm],
 written $\log_b x$,
 is the real number $y$ for which the [real power](#def-real-power) $b^y$ is $x$.
-This definition extends the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) that mcs defines for bases greater than 1.
+This definition extends the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) that mcs defines for [base](#def-power-base)s greater than 1.
 
 :::
