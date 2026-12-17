@@ -1,0 +1,5 @@
+mcs defines an [upper bound and a lower bound](@mcs:def-bound) of a [set](@mcs:def-set) of [real numbers](@mcs:def-real-numbers).
+On this page, we denote an [upper bound]{#def-upper-bound} by $\ubound$
+and a [lower bound]{#def-lower-bound} by $\lbound$.
+
+<!-- The mds copies of the definitions: {{</* include /mds/_subfiles/outtakes/_algebra-def-upper-bound-mds-copy.qmd */>}} {{</* include /mds/_subfiles/outtakes/_algebra-def-lower-bound-mds-copy.qmd */>}} -->

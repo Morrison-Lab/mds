@@ -1,5 +1,7 @@
-:::{#def-upper-bound}
+:::{#def-upper-bound-mds-copy}
 #### Upper bound
+<!-- wiktionary-link: allow: an outtake kept for reuse, not rendered on any page -->
+<!-- check-informal-definitions: ignore-file -->
 
 Let $A \subseteq \reals$.
 A real number $\ubound$ is an **upper bound** for $A$
