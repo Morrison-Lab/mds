@@ -1,5 +1,5 @@
 mcs defines an [upper bound and a lower bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
-On this page, $\ubound$ stands for an [upper bound]{#def-upper-bound}
-and $\lbound$ stands for a [lower bound]{#def-lower-bound}.
+On this page, we denote an [upper bound]{#def-upper-bound} by $\ubound$ <!-- check-term-links: allow: notation sense, not mcs's expression-denotes-function sense -->
+and a [lower bound]{#def-lower-bound} by $\lbound$.
 
 <!-- The mds copies of the definitions: {{</* include /mds/_subfiles/outtakes/_algebra-def-upper-bound-mds-copy.qmd */>}} {{</* include /mds/_subfiles/outtakes/_algebra-def-lower-bound-mds-copy.qmd */>}} -->
