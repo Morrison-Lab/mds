@@ -3605,6 +3605,10 @@
   ],
   [
    "mds/algebra-exponentials#def-logarithm",
+   "mds/algebra-basics#def-power-base"
+  ],
+  [
+   "mds/algebra-exponentials#def-logarithm",
    "mds/algebra-exponentials#def-real-power"
   ],
   [
