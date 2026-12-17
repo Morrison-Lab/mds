@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 01:14:27 (PST)
+Last modified: 2026-12-17 01:52:32 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -133,7 +133,7 @@ Last modified: 2026-12-17 01:14:27 (PST)
 >
 > **Definition 5 (Logarithm)**  
 >
-> Let $b$ be a positive [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) with $b \ne 1$. For every real number $x > 0$, the **logarithm** of $x$ to the [base](algebra-basics.llms.md#def-power-base) $b$ [\[4\]](#ref-wikipedia_logarithm), written $\log_b x$, is the real number $y$ for which the [real power](#def-real-power) $b^y$ is $x$. This definition extends the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) that mcs defines for [base](algebra-basics.llms.md#def-power-base)s greater than 1.
+> Let $b$ be a positive [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) with $b \ne 1$. For every real number $x > 0$, the **logarithm** of $x$ to the [base](algebra-basics.llms.md#def-power-base) $b$ [\[4\]](#ref-wikipedia_logarithm), [\[5\]](#ref-wiktionary_logarithm), written $\log_b x$, is the real number $y$ for which the [real power](#def-real-power) $b^y$ is $x$. This definition extends the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) that mcs defines for [base](algebra-basics.llms.md#def-power-base)s greater than 1.
 
 > **NOTE:**
 >
@@ -497,7 +497,7 @@ Last modified: 2026-12-17 01:14:27 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Tarski’s high school identities). Restricted to positive integers, the following results are Tarski’s eleven “high school” identities [\[5\]](#ref-wikipedia_tarskis_high_school_algebra_problem):
+> *Remark 3* (Tarski’s high school identities). Restricted to positive integers, the following results are Tarski’s eleven “high school” identities [\[6\]](#ref-wikipedia_tarskis_high_school_algebra_problem):
 >
 > - sums are symmetric and associative ([Theorem 2 in Sums, Products and Quotients](algebra-sums.llms.md#thm-sum-symmetric), [Theorem 3 in Sums, Products and Quotients](algebra-sums.llms.md#thm-sum-assoc));
 > - multiplying by 1 changes nothing, products are symmetric and associative, and multiplication is distributive ([Theorem 4 in Sums, Products and Quotients](algebra-sums.llms.md#thm-mult-one), [Theorem 5 in Sums, Products and Quotients](algebra-sums.llms.md#thm-prod-symmetric), [Theorem 6 in Sums, Products and Quotients](algebra-sums.llms.md#thm-prod-assoc), [Theorem 8 in Sums, Products and Quotients](algebra-sums.llms.md#thm-mult-distr));
@@ -509,7 +509,7 @@ Last modified: 2026-12-17 01:14:27 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Contour line)** For a function $g$ of two real variables $b$ and $c$ and a number $k$, the **contour line** [\[6\]](#ref-wikipedia_contour_line) of $g$ at height $k$ is the set of points where $g$ equals $k$:
+> **Definition 7 (Contour line)** For a function $g$ of two real variables $b$ and $c$ and a number $k$, the **contour line** [\[7\]](#ref-wikipedia_contour_line) of $g$ at height $k$ is the set of points where $g$ equals $k$:
 >
 > $$\mathopen{}\left\{(b, c) : g(b, c) = k\right\}\mathclose{}$$
 
@@ -1011,8 +1011,12 @@ Wikipedia contributors, “Logarithm — Wikipedia, the free encyclopedia.” 20
 
 \[5\]
 
-Wikipedia contributors, “Tarski’s high school algebra problem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tarski%27s_high_school_algebra_problem>
+Wiktionary contributors, “Logarithm — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logarithm>
 
 \[6\]
+
+Wikipedia contributors, “Tarski’s high school algebra problem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tarski%27s_high_school_algebra_problem>
+
+\[7\]
 
 Wikipedia contributors, “Contour line — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contour_line>
