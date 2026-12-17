@@ -2,7 +2,7 @@
 #### Bounded below
 
 A [set](@mcs:def-set) of [real numbers](@mcs:def-real-numbers) is **bounded below**
-if it has a [lower bound](#def-lower-bound).
+if it has a [lower bound](#def-lower-bound) [@wiktionary_bounded; @wiktionary_below].
 A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is
 bounded below
 if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
