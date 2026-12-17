@@ -296,7 +296,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 01:14:24 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 01:47:49 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -609,13 +609,13 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="def-bounded-above" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Bounded above)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> is <strong>bounded above</strong> if it has an <a href="#/def-upper-bound">upper bound</a>. A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded above if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Bounded above)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> is <strong>bounded above</strong> if it has an <a href="#/def-upper-bound">upper bound</a> <span class="citation" data-cites="wiktionary_bounded wiktionary_above"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded above if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-bounded-below" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Bounded below)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> is <strong>bounded below</strong> if it has a <a href="#/def-lower-bound">lower bound</a>. A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded below if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Bounded below)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> is <strong>bounded below</strong> if it has a <a href="#/def-lower-bound">lower bound</a> <span class="citation" data-cites="wiktionary_bounded wiktionary_below"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. A <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued">real-valued function</a> is bounded below if its <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> is.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -637,14 +637,14 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="thm-completeness" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Completeness of the real numbers)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty <span class="citation" data-cites="wikipedia_least_upper_bound_property"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3 (Completeness of the real numbers)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty <span class="citation" data-cites="wikipedia_least_upper_bound_property"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 <ul>
 <li>If <span class="math inline">\(A\)</span> is <a href="#/def-bounded-above">bounded above</a>, the set of upper bounds of <span class="math inline">\(A\)</span> has a <a href="./algebra-basics.html#def-minimum">minimum</a>.</li>
 <li>If <span class="math inline">\(A\)</span> is bounded below, the set of lower bounds of <span class="math inline">\(A\)</span> has a <a href="./algebra-basics.html#def-maximum">maximum</a>.</li>
 </ul>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The first statement is the least-upper-bound property of <span class="math inline">\(\mathbb{R}\)</span> <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, Definition 1.8, p.&nbsp;4, and Theorem 1.19, p.&nbsp;8</span>. For the second, let <span class="math inline">\(-A = \mathopen{}\left\{-a : a \in A\right\}\mathclose{}\)</span>. Negating both sides of an inequality reverses it (<a href="./algebra-basics.html#thm-neg-ineq">Theorem&nbsp;6 in Equalities, Inequalities and Minimizers</a>), so <span class="math inline">\(\ell\)</span> is a lower bound of <span class="math inline">\(A\)</span> exactly when <span class="math inline">\(-\ell\)</span> is an upper bound of <span class="math inline">\(-A\)</span>. The set <span class="math inline">\(-A\)</span> is nonempty and bounded above, so by the first statement its upper bounds have a minimum <span class="math inline">\(u\)</span>, and then <span class="math inline">\(-u\)</span> is the largest lower bound of <span class="math inline">\(A\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The first statement is the least-upper-bound property of <span class="math inline">\(\mathbb{R}\)</span> <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a>, Definition 1.8, p.&nbsp;4, and Theorem 1.19, p.&nbsp;8</span>. For the second, let <span class="math inline">\(-A = \mathopen{}\left\{-a : a \in A\right\}\mathclose{}\)</span>. Negating both sides of an inequality reverses it (<a href="./algebra-basics.html#thm-neg-ineq">Theorem&nbsp;6 in Equalities, Inequalities and Minimizers</a>), so <span class="math inline">\(\ell\)</span> is a lower bound of <span class="math inline">\(A\)</span> exactly when <span class="math inline">\(-\ell\)</span> is an upper bound of <span class="math inline">\(-A\)</span>. The set <span class="math inline">\(-A\)</span> is nonempty and bounded above, so by the first statement its upper bounds have a minimum <span class="math inline">\(u\)</span>, and then <span class="math inline">\(-u\)</span> is the largest lower bound of <span class="math inline">\(A\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -656,7 +656,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="def-infimum" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Infimum, greatest lower bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded below (<a href="#/def-bounded-below" class="quarto-xref">Definition&nbsp;8</a>). The <strong>infimum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, written <span class="math inline">\(\inf A\)</span>, is the greatest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 10 (Infimum, greatest lower bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded below (<a href="#/def-bounded-below" class="quarto-xref">Definition&nbsp;8</a>). The <strong>infimum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, written <span class="math inline">\(\inf A\)</span>, is the greatest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(t \le a\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
 <p><span id="eqn-3d4ad0d8" class="equation-anchor-auto"><span class="math display">\[\inf A \stackrel{\text{def}}{=}\max\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ t \le a\right\}\mathclose{}\]</span></span></p>
 <p>If <span class="math inline">\(A\)</span> is nonempty but not bounded below, we write <span class="math inline">\(\inf A = -\infty\)</span> by convention.</p>
 </div>
@@ -703,7 +703,7 @@ w_1 &amp;= w_2 \\
 <section class="slide level2">
 
 <div id="def-supremum" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Supremum, least upper bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded above (<a href="#/def-bounded-above" class="quarto-xref">Definition&nbsp;7</a>). The <strong>supremum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, written <span class="math inline">\(\sup A\)</span>, is the smallest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 11 (Supremum, least upper bound)</strong></span> Let <span class="math inline">\(A \subseteq \mathbb{R}\)</span> be nonempty and bounded above (<a href="#/def-bounded-above" class="quarto-xref">Definition&nbsp;7</a>). The <strong>supremum</strong> of <span class="math inline">\(A\)</span> <span class="citation" data-cites="wikipedia_infimum_and_supremum"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, written <span class="math inline">\(\sup A\)</span>, is the smallest real number <span class="math inline">\(t\)</span> satisfying <span class="math inline">\(a \le t\)</span> for all <span class="math inline">\(a \in A\)</span>:</p>
 <p><span id="eqn-d92803c2" class="equation-anchor-auto"><span class="math display">\[\sup A \stackrel{\text{def}}{=}\min\mathopen{}\left\{t \in \mathbb{R}: \forall a \in A,\ a \le t\right\}\mathclose{}\]</span></span></p>
 <p>If <span class="math inline">\(A\)</span> is nonempty but not bounded above, we write <span class="math inline">\(\sup A = +\infty\)</span> by convention.</p>
 </div>
@@ -1138,14 +1138,23 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-wikipedia_jensens_inequality" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Jensen’s inequality — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Jensen%27s_inequality">https://en.wikipedia.org/wiki/Jensen%27s_inequality</a></div>
 </div>
+<div id="ref-wiktionary_bounded" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wiktionary contributors, <span>“Bounded — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/bounded">https://en.wiktionary.org/wiki/bounded</a></div>
+</div>
+<div id="ref-wiktionary_above" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Wiktionary contributors, <span>“Above — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/above">https://en.wiktionary.org/wiki/above</a></div>
+</div>
+<div id="ref-wiktionary_below" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Wiktionary contributors, <span>“Below — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/below">https://en.wiktionary.org/wiki/below</a></div>
+</div>
 <div id="ref-wikipedia_least_upper_bound_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Least-upper-bound property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Least-upper-bound_property">https://en.wikipedia.org/wiki/Least-upper-bound_property</a></div>
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Least-upper-bound property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Least-upper-bound_property">https://en.wikipedia.org/wiki/Least-upper-bound_property</a></div>
 </div>
 <div id="ref-rudin1976principles" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">W. Rudin, <em>Principles of mathematical analysis</em>, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.</div>
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">W. Rudin, <em>Principles of mathematical analysis</em>, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.</div>
 </div>
 <div id="ref-wikipedia_infimum_and_supremum" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Infimum and supremum — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Infimum_and_supremum">https://en.wikipedia.org/wiki/Infimum_and_supremum</a></div>
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Infimum and supremum — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Infimum_and_supremum">https://en.wikipedia.org/wiki/Infimum_and_supremum</a></div>
 </div>
 </div>
 </section>
