@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 01:52:32 (PST)
+Last modified: 2026-12-17 02:11:24 (PST)
 
 This page moved to [Critical Points and Optimization](https://morrison-lab.github.io/vcods/optimization-critical-points.html) in the Vector Calculus and Optimization for Data Science notes.
 

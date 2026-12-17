@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 01:52:32 (PST)
+Last modified: 2026-12-17 02:11:24 (PST)
 
 This page moved to [Solving Linear Systems and Least Squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html) in the Linear Algebra for Data Science notes.
 
