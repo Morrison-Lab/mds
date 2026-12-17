@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 14:26:36 (PST)
+Last modified: 2026-12-17 02:44:06 (PST)
 
 This page moved to [Column Space and Null Space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html) in the Linear Algebra for Data Science notes.
 

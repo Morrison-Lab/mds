@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 14:26:36 (PST)
+Last modified: 2026-12-17 02:44:06 (PST)
 
 > **NOTE:**
 >
@@ -156,13 +156,13 @@ Last modified: 2026-12-15 14:26:36 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x759f57d9da90>
-> #> [<matplotlib.lines.Line2D object at 0x759f57d9dbd0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fee28ba9450>
+> #> [<matplotlib.lines.Line2D object at 0x7fee28ba9590>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x759f57d9dd10>
-> #> [<matplotlib.lines.Line2D object at 0x759f57d9de50>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fee28ba96d0>
+> #> [<matplotlib.lines.Line2D object at 0x7fee28ba9810>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
