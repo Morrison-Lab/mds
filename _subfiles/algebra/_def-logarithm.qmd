@@ -4,7 +4,7 @@
 
 Let $b$ be a positive [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) with $b \ne 1$.
 For every real number $x > 0$,
-the **logarithm** of $x$ to the [base](algebra-basics.qmd#def-power-base) $b$ [@wikipedia_logarithm],
+the **logarithm** of $x$ to the [base](algebra-basics.qmd#def-power-base) $b$ [@wiktionary_logarithm; @wikipedia_logarithm],
 written $\log_b x$,
 is the real number $y$ for which the [real power](#def-real-power) $b^y$ is $x$.
 This definition extends the [logarithm](@mcs:def-logarithm) that mcs defines for [base](algebra-basics.qmd#def-power-base)s greater than 1.
