@@ -1,7 +1,7 @@
 :::{#def-bounded-below}
 #### Bounded below
 
-A set $A \subseteq \reals$ is **bounded below** if it has a [lower bound](#def-lower-bound).
+A [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is **bounded below** if it has a [lower bound](#def-lower-bound).
 A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) is
 bounded below
 if its [image](https://morrison-lab.github.io/mcs/functions.html#def-image) is.
