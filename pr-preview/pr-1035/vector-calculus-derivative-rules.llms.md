@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 00:51:59 (PST)
+Last modified: 2026-12-19 01:16:12 (PST)
 
 This page moved to [Jacobians and Derivative Rules](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html) in the Vector Calculus and Optimization for Data Science notes.
 
