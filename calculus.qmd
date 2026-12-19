@@ -59,11 +59,11 @@ goes on to the page that now holds it.
   and [Calculus II](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxc4ySKTIW19TLrT91Ik9M4n)
   are full-course YouTube playlists by Trefor Bazett.
   Calculus I covers [limits](calculus-derivatives.qmd#def-limit),
-  [derivatives](calculus-derivatives.qmd#def-derivative)
+  [derivatives](calculus-derivatives.qmd#def-derivative),
   and [integrals](calculus-integration.qmd#def-riemann-integral).
   Calculus II covers techniques of integration,
-  [series](algebra-polynomials.qmd#def-infinite-sum)
-  and Taylor series,
+  [series](algebra-polynomials.qmd#def-infinite-sum),
+  Taylor series,
   and parametric and polar curves.
 - [MATH 124, Calculus and Analytic Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164334)
   at Western Washington University
