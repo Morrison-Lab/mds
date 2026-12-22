@@ -1,7 +1,7 @@
 :::{#def-polynomial-root}
 #### Root of a polynomial
 
-A **root** of a [complex polynomial](#def-complex-polynomial) is a [complex number](#def-complex-number) at which that [polynomial](algebra-polynomials.qmd#def-polynomial) equals $0$
+A **root** of a [complex polynomial](#def-complex-polynomial) is a [complex number](#def-complex-number) at which that [polynomial](algebra-polynomials.qmd#def-polynomial) [equals](#def-complex-equality) $0$
 [@axler2024linear, Definition 4.5, p. 122; @wiktionary_root].
 In symbols, $\polyroot$ is a root of $\genfn$ when
 
