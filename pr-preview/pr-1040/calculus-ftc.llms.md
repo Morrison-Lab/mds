@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 04:18:31 (PST)
+Last modified: 2026-12-22 04:52:22 (PST)
 
 # 1 The Fundamental Theorem of Calculus
 
@@ -60,13 +60,13 @@ Last modified: 2026-12-22 04:18:31 (PST)
 >
 > > **NOTE:**
 > >
-> > Continuity on all of $[a, b]$ is a sufficient condition. More generally, Part 1 holds at any individual point $x$ where $f$ is integrable on $[a, b]$ (see [Definition 13 in Antiderivatives and Integrability](calculus-integration.llms.md#def-integrable)) and continuous at $x$ (see [Definition 4 in Antiderivatives and Integrability](calculus-integration.llms.md#def-continuous)), even if $f$ has jump discontinuities ([Definition 6 in Antiderivatives and Integrability](calculus-integration.llms.md#def-jump-discontinuity)) elsewhere [\[1\]](#ref-rudin1976principles), Theorem 6.20, p. 133. This result is the first part of the fundamental theorem of calculus. Larson and Edwards [\[2, p. 288\]](#ref-larsonCalc11e) calls it the Second Fundamental Theorem of Calculus.
+> > Continuity on all of $[a, b]$ is a sufficient condition. More generally, Part 1 holds at any individual point $x$ where $f$ is integrable on $[a, b]$ (see [Definition 13 in Antiderivatives and Integrability](calculus-integration.llms.md#def-integrable)) and continuous at $x$ (see [Definition 4 in Antiderivatives and Integrability](calculus-integration.llms.md#def-continuous)), even if $f$ has jump discontinuities ([Definition 6 in Antiderivatives and Integrability](calculus-integration.llms.md#def-jump-discontinuity)) elsewhere [\[1\]](#ref-rudin1976principles), Theorem 6.20, p. 133.
 >
 > [\[2\]](#ref-larsonCalc11e), Theorem 4.11, p. 288
 
 > **NOTE:**
 >
-> **Theorem 2 (Fundamental Theorem of Calculus, Part 2 (evaluation theorem))** Let $f$ be a continuous function on a closed interval $[a, b]$. The $F$ here may be *any* [antiderivative](calculus-integration.llms.md#def-antiderivative) of $f$ — not just the accumulation function from [Theorem 1](#thm-ftc-part1). If $F$ is an antiderivative of $f$ on $[a, b]$ (i.e., $\frac{\partial}{\partial x} F(x) = f(x)$ for all $x \in [a, b]$), then:
+> **Theorem 2 (Fundamental Theorem of Calculus, Part 2 (evaluation theorem))** Let $f$ be a continuous function on a closed interval $[a, b]$. The $F$ here may be *any* antiderivative of $f$ — not just the accumulation function from [Theorem 1](#thm-ftc-part1). If $F$ is an antiderivative of $f$ on $[a, b]$ (i.e., $\frac{\partial}{\partial x} F(x) = f(x)$ for all $x \in [a, b]$), then:
 >
 > $$\int_a^b f(x)\,dx = F(b) - F(a) \tag{2}$$
 >
@@ -79,6 +79,10 @@ Last modified: 2026-12-22 04:18:31 (PST)
 > $$\int_a^x \frac{d F}{d t}\,dt = F(x) - F(a)$$
 >
 > [\[3, Ch. 18\]](#ref-calclifesaver), [\[2\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
+
+> **NOTE:**
+>
+> *Remark 2* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](#thm-ftc-part1). So the first part here comes second in that book.
 
 The two parts of the FTC together express that **differentiation and integration are inverse operations**:
 
@@ -116,7 +120,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> *Remark 2* (The evaluation bracket and the Fundamental Theorem of Calculus). With FTC Part 2 ([Theorem 2](#thm-ftc-part2)), $\int_a^b f(t)\,dt = \mathopen{}\left[F(t)\right]\mathclose{}_{t=a}^{t=b}$ for any antiderivative $F$ of a continuous $f$.
+> *Remark 3* (The evaluation bracket and the Fundamental Theorem of Calculus). With FTC Part 2 ([Theorem 2](#thm-ftc-part2)), $\int_a^b f(t)\,dt = \mathopen{}\left[F(t)\right]\mathclose{}_{t=a}^{t=b}$ for any antiderivative $F$ of a continuous $f$.
 
 > **NOTE:**
 >

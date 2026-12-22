@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 04:18:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 04:52:22 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
 </section><section class="slide level2"><div id="def-imaginary-unit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Imaginary unit)</strong></span> The <strong>imaginary unit</strong> <span class="math inline">\(i\)</span> is a number whose square is <span class="math inline">\(-1\)</span> <span class="citation" data-cites="wikipedia_imaginary_unit"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
@@ -783,7 +783,7 @@ z\,\overline{z}
 <p><span id="eq-exm-complex-polynomial"><span class="math display">\[
 {g\mathopen{}\left(z\right)\mathclose{}} = \mathopen{}\left(2 + i\right)\mathclose{} z^2 + 3 z- i.
 \tag{2}\]</span></span></p>
-<p>This <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> is a <a href="#/def-complex-polynomial">complex polynomial</a> with <span class="math inline">\(d= 2\)</span>. The <a href="#/def-complex-number">complex numbers</a> in <a href="#/eq-complex-polynomial" class="quarto-xref">Equation&nbsp;1</a> are:</p>
+<p>This <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> is a <a href="#/def-complex-polynomial">complex polynomial</a> with <span class="math inline">\(d= 2\)</span>. In the notation of <a href="#/eq-complex-polynomial" class="quarto-xref">Equation&nbsp;1</a>, the <a href="#/def-complex-number">complex numbers</a> in <a href="#/eq-exm-complex-polynomial" class="quarto-xref">Equation&nbsp;2</a> are:</p>
 <ul>
 <li>
 <span class="math inline">\({a_{2}} = 2 + i\)</span>, which multiplies <span class="math inline">\(z^2\)</span>;</li>
@@ -877,6 +877,32 @@ Figure&nbsp;1: Modulus of the polynomial along the real numbers and along the mu
 {g\mathopen{}\left(r\right)\mathclose{}} = 0 \text{ for some } r\in \mathbb{C}.
 \tag{6}\]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="exm-fundamental-algebra" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A root among the complex numbers)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^2 - 2 z+ 2\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(2\)</span>. By <a href="#/thm-fundamental-algebra" class="quarto-xref">Theorem&nbsp;5</a>, it has a <a href="#/def-polynomial-root">root</a> among the <a href="#/def-complex-number">complex numbers</a>. One root is <span class="math inline">\(1 + i\)</span>:</p>
+<p><span id="eq-exm-fundamental-algebra"><span class="math display">\[
+\begin{aligned}
+{g\mathopen{}\left(1 + i\right)\mathclose{}}
+&amp;= {\mathopen{}\left(1 + i\right)\mathclose{}}^{2} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(substitute } z= 1 + i\text{)}
+\\
+&amp;= \mathopen{}\left(1 + 2 i+ i^2\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(square of a sum)}
+\\
+&amp;= \mathopen{}\left(1 + 2 i- 1\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(} i^2 = -1 \text{)}
+\\
+&amp;= 2 i- 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(add inside the parentheses)}
+\\
+&amp;= 2 i- 2 - 2 i+ 2
+&amp;&amp; \text{(distribute)}
+\\
+&amp;= 0
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<!-- no-figure: substituting one number into a formula leaves nothing to plot -->
+</div>
 </section><section class="slide level2"><div id="rem-fundamental-algebra-proof" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (These notes do not prove the fundamental theorem of algebra). </span><span class="citation" data-cites="axler2024linear">Axler <a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Result 4.12, p.&nbsp;125</span> proves the <a href="#/thm-fundamental-algebra">fundamental theorem of algebra</a>, and says that every proof of it needs some analysis. The proof shows that there is a <a href="#/def-polynomial-root">root</a>, but it does not give a way to find one.</p>
 </div>
@@ -885,28 +911,51 @@ Figure&nbsp;1: Modulus of the polynomial along the real numbers and along the mu
 <p><span id="eq-complex-factorization"><span class="math display">\[
 {g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} {\mathopen{}\left(z - r_1\right)\mathclose{}} {\mathopen{}\left(z - r_2\right)\mathclose{}} \cdots {\mathopen{}\left(z - r_{d}\right)\mathclose{}}
 \quad \text{for every } z\in \mathbb{C}.
-\tag{7}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>The list <span class="math inline">\(r_1, \ldots, r_{d}\)</span> is unique except for its order <span class="citation" data-cites="axler2024linear"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Result 4.13, p.&nbsp;126</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-complex-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Factoring a polynomial whose leading coefficient is two)</strong></span> The <a href="#/def-complex-polynomial">complex polynomial</a> <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = 2 z^2 + 2\)</span> has <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d= 2\)</span> and <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\({a_{2}} = 2\)</span>. It is <span class="math inline">\(2\)</span> times two <a href="./algebra-polynomials.html#def-polynomial">polynomials</a> of degree one, with <span class="math inline">\(r_1 = i\)</span> and <span class="math inline">\(r_2 = -i\)</span>:</p>
+<p><span id="eq-exm-complex-factorization"><span class="math display">\[
+\begin{aligned}
+2 {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - \mathopen{}\left(-i\right)\mathclose{}\right)\mathclose{}}
+&amp;= 2 {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}
+&amp;&amp; \text{(} -\mathopen{}\left(-i\right)\mathclose{} = i\text{)}
+\\
+&amp;= \mathopen{}\left(2 z- 2 i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
+&amp;&amp; \text{(distribute the } 2 \text{)}
+\\
+&amp;= 2 z^2 + 2 zi- 2 iz- 2 i^2
+&amp;&amp; \text{(multiply out)}
+\\
+&amp;= 2 z^2 - 2 i^2
+&amp;&amp; \text{(the two middle terms add up to } 0 \text{)}
+\\
+&amp;= 2 z^2 + 2
+&amp;&amp; \text{(} i^2 = -1 \text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<!-- no-figure: a symbolic factorization leaves nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="def-root-multiplicity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Multiplicity of a root)</strong></span> The <strong>multiplicity</strong> of a <a href="#/def-polynomial-root">root</a> <span class="math inline">\(r\)</span> of a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d\)</span> is the number of times that <span class="math inline">\(r\)</span> appears in the list <span class="math inline">\(r_1, \ldots, r_{d}\)</span> that <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> gives <span class="citation" data-cites="wikipedia_multiplicity wiktionary_multiplicity"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-root-multiplicity" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A root of multiplicity two and a root of multiplicity one)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = 5 {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}}\)</span>. The list that <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> gives is <span class="math inline">\(3, 3, i\)</span>. The <a href="#/def-polynomial-root">root</a> <span class="math inline">\(3\)</span> appears in the list twice, so its <a href="#/def-root-multiplicity">multiplicity</a> is <span class="math inline">\(2\)</span>. The root <span class="math inline">\(i\)</span> appears once, so its multiplicity is <span class="math inline">\(1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 14 (A root of multiplicity two and a root of multiplicity one)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = 5 {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}}\)</span>. This <a href="#/thm-complex-arithmetic">product</a> has the form in <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(d= 3\)</span> and <span class="math inline">\({a_{3}} = 5\)</span>, so the list there is <span class="math inline">\(3, 3, i\)</span>. The <a href="#/def-polynomial-root">root</a> <span class="math inline">\(3\)</span> appears in the list twice, so its <a href="#/def-root-multiplicity">multiplicity</a> is <span class="math inline">\(2\)</span>. The root <span class="math inline">\(i\)</span> appears once, so its multiplicity is <span class="math inline">\(1\)</span>.</p>
 <!-- no-figure: counting how often a number appears in a list leaves nothing to plot -->
 </div>
 </section><section class="slide level2"><div id="cor-count-roots" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (The multiplicities of the roots of a complex polynomial add up to its degree)</strong></span> If a <a href="#/def-complex-polynomial">complex polynomial</a> has <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> at least one, then by <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> the <a href="#/def-root-multiplicity">multiplicities</a> of its different <a href="#/def-polynomial-root">roots</a> add up to its degree. In symbols, if <span class="math inline">\(g\)</span> has degree <span class="math inline">\(d\ge 1\)</span>, then</p>
 <p><span id="eq-count-roots"><span class="math display">\[
 \sum_{r\in \mathbb{C}: \, {g\mathopen{}\left(r\right)\mathclose{}} = 0} \mathopen{}\left(\text{multiplicity of } r\right)\mathclose{} = d.
-\tag{8}\]</span></span></p>
+\tag{10}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/eq-complex-factorization" class="quarto-xref">Equation&nbsp;7</a>, <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}}\)</span> is a <a href="#/thm-complex-arithmetic">product</a> of <span class="math inline">\({a_{d}}\)</span> and the <span class="math inline">\(d\)</span> factors <span class="math inline">\(z- r_1, \ldots, z- r_{d}\)</span>. A product of <a href="#/def-complex-number">complex numbers</a> is zero exactly when one of its factors is zero. The <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\({a_{d}}\)</span> is not zero. So <span class="math inline">\(z\)</span> is a <a href="#/def-polynomial-root">root</a> of <span class="math inline">\(g\)</span> exactly when <span class="math inline">\(z\)</span> is in the list <span class="math inline">\(r_1, \ldots, r_{d}\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/eq-complex-factorization" class="quarto-xref">Equation&nbsp;8</a>, <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}}\)</span> is a <a href="#/thm-complex-arithmetic">product</a> of <span class="math inline">\({a_{d}}\)</span> and the <span class="math inline">\(d\)</span> factors <span class="math inline">\(z- r_1, \ldots, z- r_{d}\)</span>. A product of <a href="#/def-complex-number">complex numbers</a> is zero exactly when one of its factors is zero. The <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\({a_{d}}\)</span> is not zero. So <span class="math inline">\(z\)</span> is a <a href="#/def-polynomial-root">root</a> of <span class="math inline">\(g\)</span> exactly when <span class="math inline">\(z\)</span> is in the list <span class="math inline">\(r_1, \ldots, r_{d}\)</span>.</p>
 <p>The <a href="#/def-root-multiplicity">multiplicity of a root</a> counts the places that the root takes in this list. Each of the <span class="math inline">\(d\)</span> places holds exactly one root, so the <a href="#/def-root-multiplicity">multiplicities</a> add up to <span class="math inline">\(d\)</span>.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-count-roots" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Four roots, two of them different)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(4\)</span>. It factors as</p>
+<p><span class="theorem-title"><strong>Example 15 (Four roots, two of them different)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(4\)</span>. It factors as</p>
 <p><span id="eq-count-roots-example"><span class="math display">\[
 \begin{aligned}
 z^4 + 2 z^2 + 1
@@ -922,7 +971,7 @@ z^4 + 2 z^2 + 1
 &amp;= {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
 &amp;&amp; \text{(reorder the factors)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>The list of <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> is therefore <span class="math inline">\(i, i, -i, -i\)</span>. The two different <a href="#/def-polynomial-root">roots</a> are <span class="math inline">\(i\)</span> and <span class="math inline">\(-i\)</span>. Each root has <a href="#/def-root-multiplicity">multiplicity</a> <span class="math inline">\(2\)</span>. The multiplicities add up to the degree, <span class="math inline">\(2 + 2 = 4\)</span>. <a href="#/fig-count-roots" class="quarto-xref">Figure&nbsp;2</a> places the two roots by their <a href="#/def-real-part">real part</a> and <a href="#/def-imaginary-part">imaginary part</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>imaginary_part <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>)</span>

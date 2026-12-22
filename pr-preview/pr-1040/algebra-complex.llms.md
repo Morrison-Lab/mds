@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 04:18:31 (PST)
+Last modified: 2026-12-22 04:52:22 (PST)
 
 > **NOTE:**
 >
@@ -402,7 +402,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > $${g\mathopen{}\left(z\right)\mathclose{}} = \mathopen{}\left(2 + i\right)\mathclose{} z^2 + 3 z- i.
 > \tag{2}$$
 >
-> This [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is a [complex polynomial](#def-complex-polynomial) with $d= 2$. The [complex numbers](#def-complex-number) in [Equation 1](#eq-complex-polynomial) are:
+> This [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is a [complex polynomial](#def-complex-polynomial) with $d= 2$. In the notation of [Equation 1](#eq-complex-polynomial), the [complex numbers](#def-complex-number) in [Equation 2](#eq-exm-complex-polynomial) are:
 >
 > - ${a_{2}} = 2 + i$, which multiplies $z^2$;
 > - ${a_{1}} = 3$, which multiplies $z$;
@@ -498,6 +498,32 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
+> **Example 12 (A root among the complex numbers)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = z^2 - 2 z+ 2$, a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $2$. By [Theorem 5](#thm-fundamental-algebra), it has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number). One root is $1 + i$:
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(1 + i\right)\mathclose{}}
+> &= {\mathopen{}\left(1 + i\right)\mathclose{}}^{2} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(substitute } z= 1 + i\text{)}
+> \\
+> &= \mathopen{}\left(1 + 2 i+ i^2\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(square of a sum)}
+> \\
+> &= \mathopen{}\left(1 + 2 i- 1\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(} i^2 = -1 \text{)}
+> \\
+> &= 2 i- 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(add inside the parentheses)}
+> \\
+> &= 2 i- 2 - 2 i+ 2
+> && \text{(distribute)}
+> \\
+> &= 0
+> && \text{(add)}
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
 > *Remark 3* (These notes do not prove the fundamental theorem of algebra). Axler [\[2\]](#ref-axler2024linear), Result 4.12, p. 125 proves the [fundamental theorem of algebra](#thm-fundamental-algebra), and says that every proof of it needs some analysis. The proof shows that there is a [root](#def-polynomial-root), but it does not give a way to find one.
 
 > **NOTE:**
@@ -506,9 +532,32 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 >
 > $${g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} {\mathopen{}\left(z - r_1\right)\mathclose{}} {\mathopen{}\left(z - r_2\right)\mathclose{}} \cdots {\mathopen{}\left(z - r_{d}\right)\mathclose{}}
 > \quad \text{for every } z\in \mathbb{C}.
-> \tag{7}$$
+> \tag{8}$$
 >
 > The list $r_1, \ldots, r_{d}$ is unique except for its order [\[2\]](#ref-axler2024linear), Result 4.13, p. 126.
+
+> **NOTE:**
+>
+> **Example 13 (Factoring a polynomial whose leading coefficient is two)** The [complex polynomial](#def-complex-polynomial) ${g\mathopen{}\left(z\right)\mathclose{}} = 2 z^2 + 2$ has [degree](algebra-polynomials.llms.md#def-polynomial-degree) $d= 2$ and [leading coefficient](algebra-polynomials.llms.md#def-polynomial-leading-coefficient) ${a_{2}} = 2$. It is $2$ times two [polynomials](algebra-polynomials.llms.md#def-polynomial) of degree one, with $r_1 = i$ and $r_2 = -i$:
+>
+> $$\begin{aligned}
+> 2 {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - \mathopen{}\left(-i\right)\mathclose{}\right)\mathclose{}}
+> &= 2 {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}
+> && \text{(} -\mathopen{}\left(-i\right)\mathclose{} = i\text{)}
+> \\
+> &= \mathopen{}\left(2 z- 2 i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
+> && \text{(distribute the } 2 \text{)}
+> \\
+> &= 2 z^2 + 2 zi- 2 iz- 2 i^2
+> && \text{(multiply out)}
+> \\
+> &= 2 z^2 - 2 i^2
+> && \text{(the two middle terms add up to } 0 \text{)}
+> \\
+> &= 2 z^2 + 2
+> && \text{(} i^2 = -1 \text{)}
+> \end{aligned}
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -516,24 +565,24 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> **Example 12 (A root of multiplicity two and a root of multiplicity one)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = 5 {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}}$. The list that [Theorem 6](#thm-complex-factorization) gives is $3, 3, i$. The [root](#def-polynomial-root) $3$ appears in the list twice, so its [multiplicity](#def-root-multiplicity) is $2$. The root $i$ appears once, so its multiplicity is $1$.
+> **Example 14 (A root of multiplicity two and a root of multiplicity one)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = 5 {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}}$. This [product](#thm-complex-arithmetic) has the form in [Theorem 6](#thm-complex-factorization) with $d= 3$ and ${a_{3}} = 5$, so the list there is $3, 3, i$. The [root](#def-polynomial-root) $3$ appears in the list twice, so its [multiplicity](#def-root-multiplicity) is $2$. The root $i$ appears once, so its multiplicity is $1$.
 
 > **NOTE:**
 >
 > **Corollary 1 (The multiplicities of the roots of a complex polynomial add up to its degree)** If a [complex polynomial](#def-complex-polynomial) has [degree](algebra-polynomials.llms.md#def-polynomial-degree) at least one, then by [Theorem 6](#thm-complex-factorization) the [multiplicities](#def-root-multiplicity) of its different [roots](#def-polynomial-root) add up to its degree. In symbols, if $g$ has degree $d\ge 1$, then
 >
 > $$\sum_{r\in \mathbb{C}: \, {g\mathopen{}\left(r\right)\mathclose{}} = 0} \mathopen{}\left(\text{multiplicity of } r\right)\mathclose{} = d.
-> \tag{8}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 7](#eq-complex-factorization), ${g\mathopen{}\left(z\right)\mathclose{}}$ is a [product](#thm-complex-arithmetic) of ${a_{d}}$ and the $d$ factors $z- r_1, \ldots, z- r_{d}$. A product of [complex numbers](#def-complex-number) is zero exactly when one of its factors is zero. The [leading coefficient](algebra-polynomials.llms.md#def-polynomial-leading-coefficient) ${a_{d}}$ is not zero. So $z$ is a [root](#def-polynomial-root) of $g$ exactly when $z$ is in the list $r_1, \ldots, r_{d}$.
+> *Proof*. By [Equation 8](#eq-complex-factorization), ${g\mathopen{}\left(z\right)\mathclose{}}$ is a [product](#thm-complex-arithmetic) of ${a_{d}}$ and the $d$ factors $z- r_1, \ldots, z- r_{d}$. A product of [complex numbers](#def-complex-number) is zero exactly when one of its factors is zero. The [leading coefficient](algebra-polynomials.llms.md#def-polynomial-leading-coefficient) ${a_{d}}$ is not zero. So $z$ is a [root](#def-polynomial-root) of $g$ exactly when $z$ is in the list $r_1, \ldots, r_{d}$.
 >
 > The [multiplicity of a root](#def-root-multiplicity) counts the places that the root takes in this list. Each of the $d$ places holds exactly one root, so the [multiplicities](#def-root-multiplicity) add up to $d$.
 
 > **NOTE:**
 >
-> **Example 13 (Four roots, two of them different)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1$, a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $4$. It factors as
+> **Example 15 (Four roots, two of them different)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1$, a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $4$. It factors as
 >
 > $$\begin{aligned}
 > z^4 + 2 z^2 + 1
@@ -549,7 +598,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > &= {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
 > && \text{(reorder the factors)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 >
 > The list of [Theorem 6](#thm-complex-factorization) is therefore $i, i, -i, -i$. The two different [roots](#def-polynomial-root) are $i$ and $-i$. Each root has [multiplicity](#def-root-multiplicity) $2$. The multiplicities add up to the degree, $2 + 2 = 4$. [Figure 2](#fig-count-roots) places the two roots by their [real part](#def-real-part) and [imaginary part](#def-imaginary-part).
 >

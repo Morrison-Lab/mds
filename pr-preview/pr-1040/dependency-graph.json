@@ -4712,10 +4712,6 @@
    "mds/calculus-ftc#thm-ftc-part1"
   ],
   [
-   "mds/calculus-ftc#thm-ftc-part2",
-   "mds/calculus-integration#def-antiderivative"
-  ],
-  [
    "mds/calculus-ftc#thm-integral-even-function",
    "mcs/functions#def-inner-function"
   ],
