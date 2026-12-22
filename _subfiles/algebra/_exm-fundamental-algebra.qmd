@@ -29,6 +29,6 @@ $$
 \ea
 $$ {#eq-exm-fundamental-algebra}
 
-<!-- no-figure: a symbolic check of one root; fig-polynomial-root graphs the modulus of a polynomial with no real root -->
+<!-- no-figure: substituting one number into a formula leaves nothing to plot -->
 
 :::

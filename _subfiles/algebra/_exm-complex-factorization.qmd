@@ -7,18 +7,21 @@ with $\polyroot_1 = \imagunit$ and $\polyroot_2 = -\imagunit$:
 
 $$
 \ba
-2 \cplxvar^2 + 2
-&= 2 \paren{\cplxvar^2 + 1}
-&& \text{(factor out } 2 \text{)}
-\\
-&= 2 \paren{\cplxvar^2 - \imagunit^2}
-&& \text{(} \imagunit^2 = -1 \text{)}
-\\
+2 \devof{\cplxvar}{\imagunit} \devof{\cplxvar}{\paren{-\imagunit}}
 &= 2 \devof{\cplxvar}{\imagunit} \paren{\cplxvar + \imagunit}
-&& \text{(difference of two squares)}
+&& \text{(} -\paren{-\imagunit} = \imagunit \text{)}
 \\
-&= 2 \devof{\cplxvar}{\imagunit} \devof{\cplxvar}{\paren{-\imagunit}}
-&& \text{(} \imagunit = -\paren{-\imagunit} \text{)}
+&= \paren{2 \cplxvar - 2 \imagunit} \paren{\cplxvar + \imagunit}
+&& \text{(distribute the } 2 \text{)}
+\\
+&= 2 \cplxvar^2 + 2 \cplxvar \imagunit - 2 \imagunit \cplxvar - 2 \imagunit^2
+&& \text{(multiply out)}
+\\
+&= 2 \cplxvar^2 - 2 \imagunit^2
+&& \text{(the two middle terms add up to } 0 \text{)}
+\\
+&= 2 \cplxvar^2 + 2
+&& \text{(} \imagunit^2 = -1 \text{)}
 \ea
 $$ {#eq-exm-complex-factorization}
 
