@@ -69,3 +69,59 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/algebra/_exm-conj-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-complex-polynomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-complex-polynomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_rem-complex-polynomial-words.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-polynomial-root.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-polynomial-root.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-fundamental-algebra.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-fundamental-algebra.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_rem-fundamental-algebra-proof.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-complex-factorization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-complex-factorization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-root-multiplicity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-root-multiplicity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_cor-count-roots.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-count-roots.qmd >}}

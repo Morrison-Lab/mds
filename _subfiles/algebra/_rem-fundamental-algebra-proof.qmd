@@ -1,0 +1,9 @@
+:::{#rem-fundamental-algebra-proof}
+#### These notes do not prove the fundamental theorem of algebra
+
+@axler2024linear [Result 4.12, p. 125] proves the [fundamental theorem of algebra](#thm-fundamental-algebra),
+and says that every proof of it needs some analysis.
+The proof shows that there is a [root](#def-polynomial-root),
+but it does not give a way to find one.
+
+:::

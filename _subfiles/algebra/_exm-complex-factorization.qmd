@@ -1,0 +1,30 @@
+:::{#exm-complex-factorization}
+#### Factoring a polynomial whose leading coefficient is two
+
+The [complex polynomial](#def-complex-polynomial) $\genfnf{\cplxvar} = 2 \cplxvar^2 + 2$ has [degree](algebra-polynomials.qmd#def-polynomial-degree) $\polydeg = 2$ and [leading coefficient](algebra-polynomials.qmd#def-polynomial-leading-coefficient) $\polycoef{2} = 2$.
+It is $2$ times two [polynomials](algebra-polynomials.qmd#def-polynomial) of degree one,
+with $\polyroot_1 = \imagunit$ and $\polyroot_2 = -\imagunit$:
+
+$$
+\ba
+2 \devof{\cplxvar}{\imagunit} \devof{\cplxvar}{\paren{-\imagunit}}
+&= 2 \devof{\cplxvar}{\imagunit} \paren{\cplxvar + \imagunit}
+&& \text{(} -\paren{-\imagunit} = \imagunit \text{)}
+\\
+&= \paren{2 \cplxvar - 2 \imagunit} \paren{\cplxvar + \imagunit}
+&& \text{(distribute the } 2 \text{)}
+\\
+&= 2 \cplxvar^2 + 2 \cplxvar \imagunit - 2 \imagunit \cplxvar - 2 \imagunit^2
+&& \text{(multiply out)}
+\\
+&= 2 \cplxvar^2 - 2 \imagunit^2
+&& \text{(the two middle terms add up to } 0 \text{)}
+\\
+&= 2 \cplxvar^2 + 2
+&& \text{(} \imagunit^2 = -1 \text{)}
+\ea
+$$ {#eq-exm-complex-factorization}
+
+<!-- no-figure: a symbolic factorization leaves nothing to plot -->
+
+:::

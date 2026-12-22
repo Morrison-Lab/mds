@@ -1,0 +1,8 @@
+:::{#rem-ftc-names}
+#### Books number the two parts differently
+
+In @larsonCalc11e [p. 282], the Fundamental Theorem of Calculus is [the evaluation theorem](#thm-ftc-part2), <!-- check-term-links: allow: the name the book gives this result -->
+and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](#thm-ftc-part1).
+So the first part here comes second in that book.
+
+:::

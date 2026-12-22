@@ -1,0 +1,17 @@
+:::{#thm-complex-factorization}
+#### Every complex polynomial of degree at least one is a product of polynomials of degree one
+
+Every [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.qmd#def-polynomial-degree) at least one is its [leading coefficient](algebra-polynomials.qmd#def-polynomial-leading-coefficient) times [polynomials](algebra-polynomials.qmd#def-polynomial) of degree one,
+as many of them as its degree.
+In symbols, if $\genfn$ has degree $\polydeg \ge 1$ and leading coefficient $\polycoef{\polydeg}$,
+then there are [complex numbers](#def-complex-number) $\polyroot_1, \ldots, \polyroot_{\polydeg}$ with
+
+$$
+\genfnf{\cplxvar} = \polycoef{\polydeg} \devof{\cplxvar}{\polyroot_1} \devof{\cplxvar}{\polyroot_2} \cdots \devof{\cplxvar}{\polyroot_{\polydeg}}
+\quad \text{for every } \cplxvar \in \bbC.
+$$ {#eq-complex-factorization}
+
+The list $\polyroot_1, \ldots, \polyroot_{\polydeg}$ is unique except for its order
+[@axler2024linear, Result 4.13, p. 126].
+
+:::

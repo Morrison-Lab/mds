@@ -1,0 +1,90 @@
+:::{#exm-polynomial-root}
+#### A polynomial with no real roots
+
+Let $\genfnf{\cplxvar} = \cplxvar^2 + 1$,
+a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.qmd#def-polynomial-degree) $2$ whose [coefficients](algebra-polynomials.qmd#def-polynomial-coefficient) are all [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+The [square](algebra-basics.qmd#def-square) of a real number [is never negative](#exm-no-real-imaginary-unit),
+so no real number is a [root](#def-polynomial-root) of $\genfn$.
+The [imaginary unit](#def-imaginary-unit) $\imagunit$ is a root:
+
+$$
+\ba
+\genfnf{\imagunit}
+&= \imagunit^2 + 1
+&& \text{(substitute } \cplxvar = \imagunit \text{)}
+\\
+&= -1 + 1
+&& \text{(} \imagunit^2 = -1 \text{)}
+\\
+&= 0
+&& \text{(add)}
+\ea
+$$ {#eq-root-i}
+
+[The square of $-\imagunit$ is $-1$ too](#thm-negative-imaginary-unit),
+so $-\imagunit$ is a root too:
+
+$$
+\ba
+\genfnf{-\imagunit}
+&= \sqf{-\imagunit} + 1
+&& \text{(substitute } \cplxvar = -\imagunit \text{)}
+\\
+&= -1 + 1
+&& \text{(} \sqf{-\imagunit} = -1 \text{)}
+\\
+&= 0
+&& \text{(add)}
+\ea
+$$ {#eq-root-minus-i}
+
+@fig-polynomial-root shows the [modulus](#def-complex-modulus) $\abs{\genfnf{\cplxvar}}$ along two lines of [complex numbers](#def-complex-number).
+On the real numbers, $\cplxvar = \lineparam$, the modulus is $\lineparam^2 + 1$,
+which is never less than $1$.
+On the multiples of the imaginary unit, $\cplxvar = \lineparam \imagunit$, the modulus is $\abs{1 - \lineparam^2}$,
+which is $0$ at $\lineparam = 1$ and at $\lineparam = -1$.
+
+```{r}
+#| label: fig-polynomial-root
+#| fig-cap: >-
+#|   Modulus of the polynomial along the real numbers
+#|   and along the multiples of the imaginary unit
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Two curves for t from -2 to 2. The dashed curve, for real numbers z = t,
+#|   is a parabola with its lowest point at height 1, so it never touches the
+#|   horizontal axis. The solid curve, for z = t i, has a peak of height 1 at
+#|   t = 0 and touches the horizontal axis at two marked points, t = -1 and
+#|   t = 1.
+
+t_values <- seq(-2, 2, length.out = 401)
+line_names <- c("z = t", "z = t i")
+line_types <- c("z = t" = "dashed", "z = t i" = "solid")
+
+modulus_curves <- tidyr::expand_grid(line = line_names, t = t_values) |>
+  dplyr::mutate(
+    z = dplyr::if_else(line == "z = t", t + 0i, t * 1i),
+    modulus = Mod(z^2 + 1)
+  ) |>
+  labelled::set_variable_labels(
+    t = "Multiplier, t",
+    modulus = "Modulus of the polynomial, |g(z)|"
+  )
+root_t <- c(-1, 1)
+roots <- tibble::tibble(t = root_t, modulus = 0)
+
+modulus_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = t, y = modulus) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_line(ggplot2::aes(linetype = line)) +
+  ggplot2::geom_point(data = roots, colour = "firebrick", size = 2) +
+  ggplot2::scale_linetype_manual(values = line_types) +
+  ggplot2::labs(linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

@@ -1,0 +1,12 @@
+:::{#rem-complex-polynomial-words}
+#### The words for real polynomials carry over
+
+A [polynomial](algebra-polynomials.qmd#def-polynomial) takes [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) to real numbers,
+and a [complex polynomial](#def-complex-polynomial) takes [complex numbers](#def-complex-number) to complex numbers.
+The same words describe both:
+the numbers $\polycoef{0}, \ldots, \polycoef{\polydeg}$ are the [coefficients](algebra-polynomials.qmd#def-polynomial-coefficient) of $\genfn$,
+and $\polydeg$ is the [degree](algebra-polynomials.qmd#def-polynomial-degree) of $\genfn$.
+The real numbers [are among the complex numbers](#thm-reals-in-complex),
+so the coefficients of a complex polynomial can all be real numbers.
+
+:::
