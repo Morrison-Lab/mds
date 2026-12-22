@@ -75,7 +75,7 @@ plt.show()
 :::
 
 The number $3 + 4\,\imagunit$ (tip of the arrow) in [polar form](#def-polar-form).
-The arrow's length is the [absolute value](#def-complex-modulus) $5$,
+The arrow is as long as the [absolute value](#def-complex-modulus), $5$,
 the black arc marks the [angle](algebra-trigonometry.qmd#def-angle-unit-circle) $\angpar \approx 0.927$,
 and the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) where the arrow crosses the [unit circle](algebra-trigonometry.qmd#def-unit-circle) is $\e{\imagunit\angpar} = 0.6 + 0.8\,\imagunit$.
 

@@ -13,7 +13,7 @@ $$
 3 + 4\,\imagunit \approx 5 \, \e{0.927\,\imagunit}
 $$ {#eq-polar-three-four}
 
-@fig-polar-form shows both factors: the length of the arrow,
+@fig-polar-form shows both factors: how long the arrow is,
 and the place where it crosses the unit circle.
 
 Adding a full turn, $2\pi$, to the angle gives another [polar form](#def-polar-form) of the same number.
