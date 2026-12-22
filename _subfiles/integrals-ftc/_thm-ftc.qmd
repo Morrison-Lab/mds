@@ -16,10 +16,34 @@ More generally, Part 1 holds at any individual point $x$ where $f$ is
 integrable on $[a, b]$ (see @def-integrable) and continuous at $x$
 (see @def-continuous), even if $f$ has jump discontinuities (@def-jump-discontinuity) elsewhere
 [@rudin1976principles, Theorem 6.20, p. 133].
-This result is the first part of the fundamental theorem of calculus. <!-- check-term-links: allow: part of the name of this result -->
-@larsonCalc11e [p. 288] calls it the Second Fundamental Theorem of Calculus. <!-- check-term-links: allow: the name Larson and Edwards give this result -->
 :::
 
 [@larsonCalc11e, Theorem 4.11, p. 288]
+
+:::
+
+{{< slidebreak >}}
+
+:::{#thm-ftc-part2}
+#### Fundamental Theorem of Calculus, Part 2 (evaluation theorem)
+
+Let $f$ be a continuous function on a closed interval $[a, b]$.
+The $F$ here may be *any* antiderivative of $f$ --- not just the
+accumulation function from @thm-ftc-part1.
+If $F$ is an antiderivative of $f$ on $[a, b]$
+(i.e., $\deriv{x} F(x) = f(x)$ for all $x \in [a, b]$), then:
+
+$$\int_a^b f(x)\,dx = F(b) - F(a)$$ {#eq-ftc-part2}
+
+Equivalently, with $b$ replaced by a variable upper limit $x$,
+integrating the derivative of $F$ recovers the net change in $F$:
+
+$$\int_a^x F'(t)\,dt = F(x) - F(a)$$ {#eq-ftc-integral-of-deriv}
+
+or equivalently in Leibniz notation:
+
+$$\int_a^x \dif{F}{t}\,dt = F(x) - F(a)$$
+
+[@calclifesaver, Chapter 18; @larsonCalc11e, Theorem 4.9, p. 282]
 
 :::

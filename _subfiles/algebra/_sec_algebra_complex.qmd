@@ -96,11 +96,19 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_exm-fundamental-algebra.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_rem-fundamental-algebra-proof.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/algebra/_thm-complex-factorization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-complex-factorization.qmd >}}
 
 {{< slidebreak >}}
 

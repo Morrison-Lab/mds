@@ -1,0 +1,34 @@
+:::{#exm-fundamental-algebra}
+#### A root among the complex numbers
+
+Let $\genfnf{\cplxvar} = \cplxvar^2 - 2 \cplxvar + 2$,
+a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.qmd#def-polynomial-degree) $2$.
+By @thm-fundamental-algebra, it has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number).
+One root is $1 + \imagunit$:
+
+$$
+\ba
+\genfnf{1 + \imagunit}
+&= \powf{1 + \imagunit}{2} - 2 \paren{1 + \imagunit} + 2
+&& \text{(substitute } \cplxvar = 1 + \imagunit \text{)}
+\\
+&= \paren{1 + 2 \imagunit + \imagunit^2} - 2 \paren{1 + \imagunit} + 2
+&& \text{(square of a sum)}
+\\
+&= \paren{1 + 2 \imagunit - 1} - 2 \paren{1 + \imagunit} + 2
+&& \text{(} \imagunit^2 = -1 \text{)}
+\\
+&= 2 \imagunit - 2 \paren{1 + \imagunit} + 2
+&& \text{(add inside the parentheses)}
+\\
+&= 2 \imagunit - 2 - 2 \imagunit + 2
+&& \text{(distribute)}
+\\
+&= 0
+&& \text{(add)}
+\ea
+$$ {#eq-exm-fundamental-algebra}
+
+<!-- no-figure: a symbolic check of one root; fig-polynomial-root graphs the modulus of a polynomial with no real root -->
+
+:::
