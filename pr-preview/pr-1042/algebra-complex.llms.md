@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 15:04:53 (PST)
+Last modified: 2026-12-22 15:28:52 (PST)
 
 > **NOTE:**
 >
@@ -748,12 +748,14 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> **Definition 12 (Exponential of an imaginary number)** For a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\theta$, the **exponential** of the imaginary number $i\theta$ is the [limit](#def-complex-limit) of the [partial sums](algebra-polynomials.llms.md#def-partial-sum) of the terms $\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!$ [\[10\]](#ref-wikipedia_eulers_formula):
+> *Remark 4* (Powers and partial sums of complex numbers). [Powers](algebra-basics.llms.md#def-power) and [partial sums](algebra-polynomials.llms.md#def-partial-sum) of [complex numbers](#def-complex-number) are defined as they are for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). A power multiplies copies of one number, and a partial sum adds the first terms of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence).
+
+> **NOTE:**
+>
+> **Definition 12 (Exponential of an imaginary number)** For a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\theta$, the **exponential** of the imaginary number $i\theta$ is the [limit](#def-complex-limit) of the [partial sums](#rem-complex-partial-sums) of the terms $\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!$ [\[10\]](#ref-wikipedia_eulers_formula):
 >
 > $$\text{e}^{i\theta} \stackrel{\text{def}}{=}\lim_{n\to \infty} \sum_{k=0}^{n} \frac{\mathopen{}\left(i\theta\right)\mathclose{}^{k}}{k!}
 > \tag{16}$$
->
-> Partial sums and [powers](algebra-basics.llms.md#def-power) of [complex numbers](#def-complex-number) are defined as they are for real numbers: a partial sum adds the first terms of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence), and a power multiplies copies of one number.
 
 > **NOTE:**
 >
@@ -781,6 +783,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > > circle_ie <- dplyr::mutate(circle_ie, re = cos(turn), im = sin(turn))
 > > limit_ie <- tibble::tibble(turn = 2)
 > > limit_ie <- dplyr::mutate(limit_ie, re = cos(turn), im = sin(turn))
+> > # ggplot2 takes the axis titles from the first curve drawn, the circle
 > > circle_ie <- labelled::set_variable_labels(
 > >   circle_ie,
 > >   re = "real part", im = "imaginary part"
@@ -855,7 +858,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 >
 > As $m$ grows, the [real part](#def-real-part) approaches ${\cos\mathopen{}\left(\theta\right)\mathclose{}}$, because it is a partial sum of the [Taylor series of the cosine](calculus-taylor-series.llms.md#exm-taylor-polynomial-cosine). The [imaginary part](#def-imaginary-part) approaches ${\sin\mathopen{}\left(\theta\right)\mathclose{}}$, because it is a partial sum of the [Taylor series of the sine](calculus-taylor-series.llms.md#exm-taylor-polynomial-sine).
 >
-> The partial sum that ends at $k= 2m$ lacks only the last term of this one, whose [absolute value](#def-complex-modulus) $\mathopen{}\left|\theta\right|\mathclose{}^{2m+1} / \mathopen{}\left(2m+1\right)\mathclose{}!$ approaches $0$. So the partial sums that end at an even $k$ have the same [limit](#def-complex-limit), and [Equation 18](#eq-euler-formula) follows from [Definition 12](#def-imaginary-exponential).
+> The partial sum that ends at $k= 2m$ lacks only the last term of this one, whose [absolute value](#def-complex-modulus) $\mathopen{}\left|\theta\right|\mathclose{}^{2m+1} / \mathopen{}\left(2m+1\right)\mathclose{}!$ approaches $0$. So the partial sums that end at an even $k$ and those that end at an odd $k$ have the same [limit](#def-complex-limit), ${\cos\mathopen{}\left(\theta\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\theta\right)\mathclose{}}$. Every partial sum is of one of these two kinds, so this limit is the limit of all of them, and [Equation 18](#eq-euler-formula) follows from [Definition 12](#def-imaginary-exponential).
 
 > **NOTE:**
 >
@@ -886,6 +889,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > > turn_ef <- seq(0, 2 * pi, length.out = 201)
 > > circle_ef <- tibble::tibble(turn = turn_ef)
 > > circle_ef <- dplyr::mutate(circle_ef, re = cos(turn), im = sin(turn))
+> > # ggplot2 takes the axis titles from the first curve drawn, the circle
 > > circle_ef <- labelled::set_variable_labels(
 > >   circle_ef,
 > >   re = "real part", im = "imaginary part"
@@ -1025,6 +1029,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > > arc_pf <- dplyr::mutate(arc_pf, re = 2 * cos(turn), im = 2 * sin(turn))
 > > arrow_pf <- tibble::tribble(~re, ~im, 0, 0, 3, 4)
 > > unit_pf <- tibble::tibble(re = 0.6, im = 0.8)
+> > # ggplot2 takes the axis titles from the first curve drawn, the circle
 > > circle_pf <- labelled::set_variable_labels(
 > >   circle_pf,
 > >   re = "real part", im = "imaginary part"
@@ -1120,7 +1125,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> **Example 20 (Polar form of a negative number)** Take $z= -2$. Its [absolute value](#def-complex-modulus) is $2$, and its [polar form](#def-polar-form) uses the half turn of [Exercise 3](#exr-euler-identity):
+> **Example 20 (Polar form of a negative number)** Take $z= -2$. Its [absolute value](#def-complex-modulus) is $2$, and its [polar form](#def-polar-form) uses [Corollary 2](#cor-euler-identity):
 >
 > $$\begin{aligned}
 > -2
@@ -1128,7 +1133,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > && \text{(factor out } 2 \text{)}
 > \\
 > &= 2 \, \text{e}^{i\pi}
-> && \text{(}\href{#eq-euler-half-turn}{\text{Equation~21}}\text{)}
+> && \text{(}\href{#cor-euler-identity}{\text{Corollary~2}}\text{)}
 > \end{aligned}
 > \tag{29}$$
 

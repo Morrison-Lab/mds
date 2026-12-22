@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 15:04:53 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 15:28:52 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
 </section><section class="slide level2"><div id="def-imaginary-unit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Imaginary unit)</strong></span> The <strong>imaginary unit</strong> <span class="math inline">\(i\)</span> is a number whose square is <span class="math inline">\(-1\)</span> <span class="citation" data-cites="wikipedia_imaginary_unit"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
@@ -1121,12 +1121,14 @@ Figure&nbsp;3: The first twelve terms of <span class="math inline">\(i^{n} / n\)
 \tag{15}\]</span></span></p>
 <p>For comparison, <span class="math inline">\({\cos\mathopen{}\left(1\right)\mathclose{}} \approx 0.540\)</span> and <span class="math inline">\({\sin\mathopen{}\left(1\right)\mathclose{}} \approx 0.841\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="rem-complex-partial-sums" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Powers and partial sums of complex numbers). </span><a href="./algebra-basics.html#def-power">Powers</a> and <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of <a href="#/def-complex-number">complex numbers</a> are defined as they are for <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>. A power multiplies copies of one number, and a partial sum adds the first terms of a <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a>.</p>
+</div>
 </section><section class="slide level2"><div id="def-imaginary-exponential" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Exponential of an imaginary number)</strong></span> For a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <strong>exponential</strong> of the imaginary number <span class="math inline">\(i\theta\)</span> is the <a href="#/def-complex-limit">limit</a> of the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of the terms <span class="math inline">\(\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!\)</span> <span class="citation" data-cites="wikipedia_eulers_formula"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 12 (Exponential of an imaginary number)</strong></span> For a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <strong>exponential</strong> of the imaginary number <span class="math inline">\(i\theta\)</span> is the <a href="#/def-complex-limit">limit</a> of the <a href="#/rem-complex-partial-sums">partial sums</a> of the terms <span class="math inline">\(\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!\)</span> <span class="citation" data-cites="wikipedia_eulers_formula"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
 <p><span id="eq-imaginary-exponential"><span class="math display">\[
 \text{e}^{i\theta} \stackrel{\text{def}}{=}\lim_{n\to \infty} \sum_{k=0}^{n} \frac{\mathopen{}\left(i\theta\right)\mathclose{}^{k}}{k!}
 \tag{16}\]</span></span></p>
-<p>Partial sums and <a href="./algebra-basics.html#def-power">powers</a> of <a href="#/def-complex-number">complex numbers</a> are defined as they are for real numbers: a partial sum adds the first terms of a <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a>, and a power multiplies copies of one number.</p>
 </div>
 </section><section class="slide level2"><div id="exm-imaginary-exponential" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Partial sums of the exponential series at <span class="math inline">\(2\,i\)</span>)</strong></span> For <span class="math inline">\(\theta= 2\)</span>, the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> in <a href="#/eq-imaginary-exponential" class="quarto-xref">Equation&nbsp;16</a> start with</p>
@@ -1146,20 +1148,21 @@ Figure&nbsp;3: The first twelve terms of <span class="math inline">\(i^{n} / n\)
 <span id="cb7-10"><a aria-label="10"></a>circle_ie <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(circle_ie, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
 <span id="cb7-11"><a aria-label="11"></a>limit_ie <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> <span class="dv">2</span>)</span>
 <span id="cb7-12"><a aria-label="12"></a>limit_ie <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(limit_ie, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
-<span id="cb7-13"><a aria-label="13"></a>circle_ie <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb7-14"><a aria-label="14"></a>  circle_ie,</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
-<span id="cb7-16"><a aria-label="16"></a>)</span>
-<span id="cb7-17"><a aria-label="17"></a>path_ie <span class="sc">|&gt;</span></span>
-<span id="cb7-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
-<span id="cb7-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ie, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb7-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb7-24"><a aria-label="24"></a>    <span class="at">data =</span> limit_ie, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">shape =</span> <span class="dv">17</span>, <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb7-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-13"><a aria-label="13"></a><span class="co"># ggplot2 takes the axis titles from the first curve drawn, the circle</span></span>
+<span id="cb7-14"><a aria-label="14"></a>circle_ie <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb7-15"><a aria-label="15"></a>  circle_ie,</span>
+<span id="cb7-16"><a aria-label="16"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb7-17"><a aria-label="17"></a>)</span>
+<span id="cb7-18"><a aria-label="18"></a>path_ie <span class="sc">|&gt;</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb7-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ie, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb7-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="at">data =</span> limit_ie, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">shape =</span> <span class="dv">17</span>, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> math</span>
 <span id="cb8-2"><a aria-label="2"></a></span>
 <span id="cb8-3"><a aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -1235,7 +1238,7 @@ Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial 
 \end{aligned}
 \tag{19}\]</span></span></p>
 <p>As <span class="math inline">\(m\)</span> grows, the <a href="#/def-real-part">real part</a> approaches <span class="math inline">\({\cos\mathopen{}\left(\theta\right)\mathclose{}}\)</span>, because it is a partial sum of the <a href="./calculus-taylor-series.html#exm-taylor-polynomial-cosine">Taylor series of the cosine</a>. <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it --> The <a href="#/def-imaginary-part">imaginary part</a> approaches <span class="math inline">\({\sin\mathopen{}\left(\theta\right)\mathclose{}}\)</span>, because it is a partial sum of the <a href="./calculus-taylor-series.html#exm-taylor-polynomial-sine">Taylor series of the sine</a>. <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it --></p>
-<p>The partial sum that ends at <span class="math inline">\(k= 2m\)</span> lacks only the last term of this one, whose <a href="#/def-complex-modulus">absolute value</a> <span class="math inline">\(\mathopen{}\left|\theta\right|\mathclose{}^{2m+1} / \mathopen{}\left(2m+1\right)\mathclose{}!\)</span> approaches <span class="math inline">\(0\)</span>. So the partial sums that end at an even <span class="math inline">\(k\)</span> have the same <a href="#/def-complex-limit">limit</a>, and <a href="#/eq-euler-formula" class="quarto-xref">Equation&nbsp;18</a> follows from <a href="#/def-imaginary-exponential" class="quarto-xref">Definition&nbsp;12</a>.</p>
+<p>The partial sum that ends at <span class="math inline">\(k= 2m\)</span> lacks only the last term of this one, whose <a href="#/def-complex-modulus">absolute value</a> <span class="math inline">\(\mathopen{}\left|\theta\right|\mathclose{}^{2m+1} / \mathopen{}\left(2m+1\right)\mathclose{}!\)</span> approaches <span class="math inline">\(0\)</span>. So the partial sums that end at an even <span class="math inline">\(k\)</span> and those that end at an odd <span class="math inline">\(k\)</span> have the same <a href="#/def-complex-limit">limit</a>, <span class="math inline">\({\cos\mathopen{}\left(\theta\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\theta\right)\mathclose{}}\)</span>. Every partial sum is of one of these two kinds, so this limit is the limit of all of them, and <a href="#/eq-euler-formula" class="quarto-xref">Equation&nbsp;18</a> follows from <a href="#/def-imaginary-exponential" class="quarto-xref">Definition&nbsp;12</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-euler-formula" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (A quarter turn and an eighth of a turn)</strong></span> <span id="eq-euler-quarter-turn"><span class="math display">\[
@@ -1259,18 +1262,19 @@ Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial 
 <span id="cb9-5"><a aria-label="5"></a>turn_ef <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
 <span id="cb9-6"><a aria-label="6"></a>circle_ef <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> turn_ef)</span>
 <span id="cb9-7"><a aria-label="7"></a>circle_ef <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(circle_ef, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
-<span id="cb9-8"><a aria-label="8"></a>circle_ef <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb9-9"><a aria-label="9"></a>  circle_ef,</span>
-<span id="cb9-10"><a aria-label="10"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
-<span id="cb9-11"><a aria-label="11"></a>)</span>
-<span id="cb9-12"><a aria-label="12"></a>label_ef <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">1.2</span> <span class="sc">*</span> re, <span class="at">y =</span> <span class="fl">1.2</span> <span class="sc">*</span> im, <span class="at">label =</span> label)</span>
-<span id="cb9-13"><a aria-label="13"></a>points_ef <span class="sc">|&gt;</span></span>
-<span id="cb9-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
-<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ef, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(label_ef) <span class="sc">+</span></span>
-<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-8"><a aria-label="8"></a><span class="co"># ggplot2 takes the axis titles from the first curve drawn, the circle</span></span>
+<span id="cb9-9"><a aria-label="9"></a>circle_ef <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb9-10"><a aria-label="10"></a>  circle_ef,</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb9-12"><a aria-label="12"></a>)</span>
+<span id="cb9-13"><a aria-label="13"></a>label_ef <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">1.2</span> <span class="sc">*</span> re, <span class="at">y =</span> <span class="fl">1.2</span> <span class="sc">*</span> im, <span class="at">label =</span> label)</span>
+<span id="cb9-14"><a aria-label="14"></a>points_ef <span class="sc">|&gt;</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ef, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(label_ef) <span class="sc">+</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb10-3"><a aria-label="3"></a></span>
@@ -1401,22 +1405,23 @@ z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 <span id="cb11-7"><a aria-label="7"></a>arc_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(arc_pf, <span class="at">re =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sin</span>(turn))</span>
 <span id="cb11-8"><a aria-label="8"></a>arrow_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(<span class="sc">~</span>re, <span class="sc">~</span>im, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">4</span>)</span>
 <span id="cb11-9"><a aria-label="9"></a>unit_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">re =</span> <span class="fl">0.6</span>, <span class="at">im =</span> <span class="fl">0.8</span>)</span>
-<span id="cb11-10"><a aria-label="10"></a>circle_pf <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb11-11"><a aria-label="11"></a>  circle_pf,</span>
-<span id="cb11-12"><a aria-label="12"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
-<span id="cb11-13"><a aria-label="13"></a>)</span>
-<span id="cb11-14"><a aria-label="14"></a>head_length_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.3</span>, <span class="st">"cm"</span>)</span>
-<span id="cb11-15"><a aria-label="15"></a>head_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> head_length_pf)</span>
-<span id="cb11-16"><a aria-label="16"></a>arrow_pf <span class="sc">|&gt;</span></span>
-<span id="cb11-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
-<span id="cb11-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
-<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
-<span id="cb11-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_pf, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> arc_pf, <span class="at">colour =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
-<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">arrow =</span> head_pf, <span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb11-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> unit_pf, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb11-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-10"><a aria-label="10"></a><span class="co"># ggplot2 takes the axis titles from the first curve drawn, the circle</span></span>
+<span id="cb11-11"><a aria-label="11"></a>circle_pf <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb11-12"><a aria-label="12"></a>  circle_pf,</span>
+<span id="cb11-13"><a aria-label="13"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb11-14"><a aria-label="14"></a>)</span>
+<span id="cb11-15"><a aria-label="15"></a>head_length_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.3</span>, <span class="st">"cm"</span>)</span>
+<span id="cb11-16"><a aria-label="16"></a>head_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> head_length_pf)</span>
+<span id="cb11-17"><a aria-label="17"></a>arrow_pf <span class="sc">|&gt;</span></span>
+<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
+<span id="cb11-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
+<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_pf, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> arc_pf, <span class="at">colour =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb11-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">arrow =</span> head_pf, <span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb11-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> unit_pf, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb12-3"><a aria-label="3"></a></span>
@@ -1512,7 +1517,7 @@ z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 <!-- no-figure: @exm-polar-form, just before this theorem, draws this circle and point for one number -->
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-polar-form-negative" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (Polar form of a negative number)</strong></span> Take <span class="math inline">\(z= -2\)</span>. Its <a href="#/def-complex-modulus">absolute value</a> is <span class="math inline">\(2\)</span>, and its <a href="#/def-polar-form">polar form</a> uses the half turn of <a href="#/exr-euler-identity" class="quarto-xref">Exercise&nbsp;3</a>:</p>
+<p><span class="theorem-title"><strong>Example 20 (Polar form of a negative number)</strong></span> Take <span class="math inline">\(z= -2\)</span>. Its <a href="#/def-complex-modulus">absolute value</a> is <span class="math inline">\(2\)</span>, and its <a href="#/def-polar-form">polar form</a> uses <a href="#/cor-euler-identity" class="quarto-xref">Corollary&nbsp;2</a>:</p>
 <p><span id="eq-polar-negative"><span class="math display">\[
 \begin{aligned}
 -2
@@ -1520,7 +1525,7 @@ z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 &amp;&amp; \text{(factor out } 2 \text{)}
 \\
 &amp;= 2 \, \text{e}^{i\pi}
-&amp;&amp; \text{(}\href{#eq-euler-half-turn}{\text{Equation~21}}\text{)}
+&amp;&amp; \text{(}\href{#cor-euler-identity}{\text{Corollary~2}}\text{)}
 \end{aligned}
 \tag{29}\]</span></span></p>
 <!-- no-figure: the number is one point on the horizontal axis -->

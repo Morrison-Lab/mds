@@ -3693,27 +3693,11 @@
   ],
   [
    "mds/algebra-complex#def-imaginary-exponential",
-   "mcs/functions#def-sequence"
-  ],
-  [
-   "mds/algebra-complex#def-imaginary-exponential",
    "mcs/number-systems#def-real-numbers"
   ],
   [
    "mds/algebra-complex#def-imaginary-exponential",
-   "mds/algebra-basics#def-power"
-  ],
-  [
-   "mds/algebra-complex#def-imaginary-exponential",
    "mds/algebra-complex#def-complex-limit"
-  ],
-  [
-   "mds/algebra-complex#def-imaginary-exponential",
-   "mds/algebra-complex#def-complex-number"
-  ],
-  [
-   "mds/algebra-complex#def-imaginary-exponential",
-   "mds/algebra-polynomials#def-partial-sum"
   ],
   [
    "mds/algebra-complex#def-imaginary-part",
