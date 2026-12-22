@@ -4,7 +4,7 @@
 
 Take $\cplxvar = -2$.
 Its [absolute value](#def-complex-modulus) is $2$,
-and its [polar form](#def-polar-form) uses the half turn of @exr-euler-identity:
+and its [polar form](#def-polar-form) uses @cor-euler-identity:
 
 $$
 \ba
@@ -13,7 +13,7 @@ $$
 && \text{(factor out } 2 \text{)}
 \\
 &= 2 \, \e{\imagunit\circconst}
-&& \text{(@eq-euler-half-turn)}
+&& \text{(@cor-euler-identity)}
 \ea
 $$ {#eq-polar-negative}
 

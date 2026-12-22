@@ -1,0 +1,10 @@
+::: {#rem-complex-partial-sums}
+
+#### Powers and partial sums of complex numbers
+
+[Powers](algebra-basics.qmd#def-power) and [partial sums](algebra-polynomials.qmd#def-partial-sum) of [complex numbers](#def-complex-number)
+are defined as they are for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+A power multiplies copies of one number,
+and a partial sum adds the first terms of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence).
+
+:::

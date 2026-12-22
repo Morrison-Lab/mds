@@ -26,6 +26,7 @@ circle_ie <- tibble::tibble(turn = turn_ie)
 circle_ie <- dplyr::mutate(circle_ie, re = cos(turn), im = sin(turn))
 limit_ie <- tibble::tibble(turn = 2)
 limit_ie <- dplyr::mutate(limit_ie, re = cos(turn), im = sin(turn))
+# ggplot2 takes the axis titles from the first curve drawn, the circle
 circle_ie <- labelled::set_variable_labels(
   circle_ie,
   re = "real part", im = "imaginary part"

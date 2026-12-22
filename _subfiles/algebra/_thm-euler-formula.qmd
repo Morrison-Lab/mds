@@ -40,7 +40,10 @@ because it is a partial sum of the [Taylor series of the sine](calculus-taylor-s
 
 The partial sum that ends at $\sumidx = 2\sumlast$ lacks only the last term of this one,
 whose [absolute value](#def-complex-modulus) $\abs{\angpar}^{2\sumlast+1} / \paren{2\sumlast+1}!$ approaches $0$.
-So the partial sums that end at an even $\sumidx$ have the same [limit](#def-complex-limit),
+So the partial sums that end at an even $\sumidx$ and those that end at an odd $\sumidx$
+have the same [limit](#def-complex-limit), $\cosf{\angpar} + \imagunit \, \sinf{\angpar}$.
+Every partial sum is of one of these two kinds,
+so this limit is the limit of all of them,
 and @eq-euler-formula follows from @def-imaginary-exponential.
 
 :::

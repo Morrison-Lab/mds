@@ -19,6 +19,7 @@ points_ef <- dplyr::mutate(points_ef, re = cos(turn), im = sin(turn))
 turn_ef <- seq(0, 2 * pi, length.out = 201)
 circle_ef <- tibble::tibble(turn = turn_ef)
 circle_ef <- dplyr::mutate(circle_ef, re = cos(turn), im = sin(turn))
+# ggplot2 takes the axis titles from the first curve drawn, the circle
 circle_ef <- labelled::set_variable_labels(
   circle_ef,
   re = "real part", im = "imaginary part"

@@ -152,6 +152,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_rem-complex-partial-sums.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_def-imaginary-exponential.qmd >}}
 
 {{< slidebreak >}}

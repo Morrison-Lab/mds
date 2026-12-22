@@ -22,6 +22,7 @@ arc_pf <- tibble::tibble(turn = sweep_pf)
 arc_pf <- dplyr::mutate(arc_pf, re = 2 * cos(turn), im = 2 * sin(turn))
 arrow_pf <- tibble::tribble(~re, ~im, 0, 0, 3, 4)
 unit_pf <- tibble::tibble(re = 0.6, im = 0.8)
+# ggplot2 takes the axis titles from the first curve drawn, the circle
 circle_pf <- labelled::set_variable_labels(
   circle_pf,
   re = "real part", im = "imaginary part"
