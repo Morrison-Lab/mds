@@ -8,8 +8,12 @@ $$
 $$ {#eq-exm-complex-polynomial}
 
 This [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is a [complex polynomial](#def-complex-polynomial) with $\polydeg = 2$.
-The [complex numbers](#def-complex-number) in @eq-complex-polynomial are $\polycoef{2} = 2 + \imagunit$, $\polycoef{1} = 3$ and $\polycoef{0} = -\imagunit$.
+The [complex numbers](#def-complex-number) in @eq-complex-polynomial are:
 
-<!-- no-figure: the example only matches numbers to symbols -->
+- $\polycoef{2} = 2 + \imagunit$, which multiplies $\cplxvar^2$;
+- $\polycoef{1} = 3$, which multiplies $\cplxvar$;
+- $\polycoef{0} = -\imagunit$, which stands alone.
+
+<!-- no-figure: the example only matches numbers to symbols, which leaves nothing to plot -->
 
 :::

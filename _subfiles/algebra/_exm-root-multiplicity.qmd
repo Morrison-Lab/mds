@@ -8,6 +8,6 @@ so its [multiplicity](#def-root-multiplicity) is $2$.
 The root $\imagunit$ appears once,
 so its multiplicity is $1$.
 
-<!-- no-figure: the example only counts places in a list; the example after the next corollary draws two roots -->
+<!-- no-figure: counting how often a number appears in a list leaves nothing to plot -->
 
 :::
