@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-20 21:27:19 (PST)
+Last modified: 2026-12-22 06:50:15 (PST)
 
 > **NOTE:**
 >
@@ -376,6 +386,251 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 >
 > which is $\mathopen{}\left|3 + 4\,i\right|\mathclose{}^2 = 5^2$ from [Example 8](#exm-complex-modulus), as [Theorem 4](#thm-conj-product) says.
 
+> **NOTE:**
+>
+> **Definition 8 (Complex polynomial)** A **complex polynomial** is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $g: \mathbb{C}\to \mathbb{C}$ that can be written as
+>
+> $${g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} z^{d} + {a_{d- 1}} z^{d- 1} + \cdots + {a_{1}} z+ {a_{0}}
+> \tag{1}$$
+>
+> for some [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $d\ge 0$ and [complex numbers](#def-complex-number) ${a_{0}}, \ldots, {a_{d}}$ with ${a_{d}} \ne 0$ [\[2, Ch. 4\]](#ref-axler2024linear), p. 122, [\[5\]](#ref-wikipedia_complex_polynomial).
+
+> **NOTE:**
+>
+> **Example 10 (A complex polynomial of degree two)** Let
+>
+> $${g\mathopen{}\left(z\right)\mathclose{}} = \mathopen{}\left(2 + i\right)\mathclose{} z^2 + 3 z- i.
+> \tag{2}$$
+>
+> This [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is a [complex polynomial](#def-complex-polynomial) with $d= 2$. In the notation of [Equation 1](#eq-complex-polynomial), the [complex numbers](#def-complex-number) in [Equation 2](#eq-exm-complex-polynomial) are:
+>
+> - ${a_{2}} = 2 + i$, which multiplies $z^2$;
+> - ${a_{1}} = 3$, which multiplies $z$;
+> - ${a_{0}} = -i$, which stands alone.
+
+> **NOTE:**
+>
+> *Remark 2* (The words for real polynomials carry over). A [polynomial](algebra-polynomials.llms.md#def-polynomial) takes [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) to real numbers, and a [complex polynomial](#def-complex-polynomial) takes [complex numbers](#def-complex-number) to complex numbers. The same words describe both: the numbers ${a_{0}}, \ldots, {a_{d}}$ are the [coefficients](algebra-polynomials.llms.md#def-polynomial-coefficient) of $g$, and $d$ is the [degree](algebra-polynomials.llms.md#def-polynomial-degree) of $g$. The real numbers [are among the complex numbers](#thm-reals-in-complex), so the coefficients of a complex polynomial can all be real numbers.
+
+> **NOTE:**
+>
+> **Definition 9 (Root of a polynomial)** A **root** of a [complex polynomial](#def-complex-polynomial) is a [complex number](#def-complex-number) at which that [polynomial](algebra-polynomials.llms.md#def-polynomial) [equals](#def-complex-equality) $0$ [\[2\]](#ref-axler2024linear), Definition 4.5, p. 122, [\[6\]](#ref-wiktionary_root). In symbols, $r$ is a root of $g$ when
+>
+> $${g\mathopen{}\left(r\right)\mathclose{}} = 0.
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 11 (A polynomial with no real roots)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = z^2 + 1$, a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $2$ whose [coefficients](algebra-polynomials.llms.md#def-polynomial-coefficient) are all [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The [square](algebra-basics.llms.md#def-square) of a real number [is never negative](#exm-no-real-imaginary-unit), so no real number is a [root](#def-polynomial-root) of $g$. The [imaginary unit](#def-imaginary-unit) $i$ is a root:
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(i\right)\mathclose{}}
+> &= i^2 + 1
+> && \text{(substitute } z= i\text{)}
+> \\
+> &= -1 + 1
+> && \text{(} i^2 = -1 \text{)}
+> \\
+> &= 0
+> && \text{(add)}
+> \end{aligned}
+> \tag{4}$$
+>
+> [The square of](#thm-negative-imaginary-unit) $-i$ is $-1$ too, so $-i$ is a root too:
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(-i\right)\mathclose{}}
+> &= {\mathopen{}\left(-i\right)\mathclose{}}^{2} + 1
+> && \text{(substitute } z= -i\text{)}
+> \\
+> &= -1 + 1
+> && \text{(} {\mathopen{}\left(-i\right)\mathclose{}}^{2} = -1 \text{)}
+> \\
+> &= 0
+> && \text{(add)}
+> \end{aligned}
+> \tag{5}$$
+>
+> [Figure 1](#fig-polynomial-root) shows the [modulus](#def-complex-modulus) $\mathopen{}\left|{g\mathopen{}\left(z\right)\mathclose{}}\right|\mathclose{}$ along two lines of [complex numbers](#def-complex-number). On the real numbers, $z= t$, the modulus is $t^2 + 1$, which is never less than $1$. On the multiples of the imaginary unit, $z= ti$, the modulus is $\mathopen{}\left|1 - t^2\right|\mathclose{}$, which is $0$ at $t= 1$ and at $t= -1$.
+>
+> Show code
+>
+> ``` downlit
+> t_values <- seq(-2, 2, length.out = 401)
+> line_names <- c("z = t", "z = t i")
+> line_types <- c("z = t" = "dashed", "z = t i" = "solid")
+>
+> modulus_curves <- tidyr::expand_grid(line = line_names, t = t_values) |>
+>   dplyr::mutate(
+>     z = dplyr::if_else(line == "z = t", t + 0i, t * 1i),
+>     modulus = Mod(z^2 + 1)
+>   ) |>
+>   labelled::set_variable_labels(
+>     t = "Multiplier, t",
+>     modulus = "Modulus of the polynomial, |g(z)|"
+>   )
+> root_t <- c(-1, 1)
+> roots <- tibble::tibble(t = root_t, modulus = 0)
+>
+> modulus_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = t, y = modulus) +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+>   ggplot2::geom_line(ggplot2::aes(linetype = line)) +
+>   ggplot2::geom_point(data = roots, colour = "firebrick", size = 2) +
+>   ggplot2::scale_linetype_manual(values = line_types) +
+>   ggplot2::labs(linetype = NULL) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two curves for t from -2 to 2. The dashed curve, for real numbers z = t, is a parabola with its lowest point at height 1, so it never touches the horizontal axis. The solid curve, for z = t i, has a peak of height 1 at t = 0 and touches the horizontal axis at two marked points, t = -1 and t = 1.](algebra-complex_files/figure-html/fig-polynomial-root-1.png)](algebra-complex_files/figure-html/fig-polynomial-root-1.png "Figure 1: Modulus of the polynomial along the real numbers and along the multiples of the imaginary unit")
+> >
+> > Figure 1: Modulus of the polynomial along the real numbers and along the multiples of the imaginary unit
+
+> **NOTE:**
+>
+> **Theorem 5 (Fundamental theorem of algebra: every complex polynomial of degree at least one has a root)** Every [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) at least one has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number) [\[2\]](#ref-axler2024linear), Result 4.12, p. 125. In symbols, if $g$ is a complex polynomial of degree $d\ge 1$, then
+>
+> $${g\mathopen{}\left(r\right)\mathclose{}} = 0 \text{ for some } r\in \mathbb{C}.
+> \tag{6}$$
+
+> **NOTE:**
+>
+> **Example 12 (A root among the complex numbers)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = z^2 - 2 z+ 2$, a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $2$. By [Theorem 5](#thm-fundamental-algebra), it has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number). One root is $1 + i$:
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(1 + i\right)\mathclose{}}
+> &= {\mathopen{}\left(1 + i\right)\mathclose{}}^{2} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(substitute } z= 1 + i\text{)}
+> \\
+> &= \mathopen{}\left(1 + 2 i+ i^2\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(square of a sum)}
+> \\
+> &= \mathopen{}\left(1 + 2 i- 1\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(} i^2 = -1 \text{)}
+> \\
+> &= 2 i- 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+> && \text{(add inside the parentheses)}
+> \\
+> &= 2 i- 2 - 2 i+ 2
+> && \text{(distribute)}
+> \\
+> &= 0
+> && \text{(add)}
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> *Remark 3* (These notes do not prove the fundamental theorem of algebra). Axler [\[2\]](#ref-axler2024linear), Result 4.12, p. 125 proves the [fundamental theorem of algebra](#thm-fundamental-algebra), and says that every proof of it needs some analysis. The proof shows that there is a [root](#def-polynomial-root), but it does not give a way to find one.
+
+> **NOTE:**
+>
+> **Theorem 6 (Every complex polynomial of degree at least one is a product of polynomials of degree one)** Every [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) at least one is its [leading coefficient](algebra-polynomials.llms.md#def-polynomial-leading-coefficient) times [polynomials](algebra-polynomials.llms.md#def-polynomial) of degree one, as many of them as its degree. In symbols, if $g$ has degree $d\ge 1$ and leading coefficient ${a_{d}}$, then there are [complex numbers](#def-complex-number) $r_1, \ldots, r_{d}$ with
+>
+> $${g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} {\mathopen{}\left(z - r_1\right)\mathclose{}} {\mathopen{}\left(z - r_2\right)\mathclose{}} \cdots {\mathopen{}\left(z - r_{d}\right)\mathclose{}}
+> \quad \text{for every } z\in \mathbb{C}.
+> \tag{8}$$
+>
+> The list $r_1, \ldots, r_{d}$ is unique except for its order [\[2\]](#ref-axler2024linear), Result 4.13, p. 126.
+
+> **NOTE:**
+>
+> **Example 13 (Factoring a polynomial whose leading coefficient is two)** The [complex polynomial](#def-complex-polynomial) ${g\mathopen{}\left(z\right)\mathclose{}} = 2 z^2 + 2$ has [degree](algebra-polynomials.llms.md#def-polynomial-degree) $d= 2$ and [leading coefficient](algebra-polynomials.llms.md#def-polynomial-leading-coefficient) ${a_{2}} = 2$. It is $2$ times two [polynomials](algebra-polynomials.llms.md#def-polynomial) of degree one, with $r_1 = i$ and $r_2 = -i$:
+>
+> $$\begin{aligned}
+> 2 {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - \mathopen{}\left(-i\right)\mathclose{}\right)\mathclose{}}
+> &= 2 {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}
+> && \text{(} -\mathopen{}\left(-i\right)\mathclose{} = i\text{)}
+> \\
+> &= \mathopen{}\left(2 z- 2 i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
+> && \text{(distribute the } 2 \text{)}
+> \\
+> &= 2 z^2 + 2 zi- 2 iz- 2 i^2
+> && \text{(multiply out)}
+> \\
+> &= 2 z^2 - 2 i^2
+> && \text{(the two middle terms add up to } 0 \text{)}
+> \\
+> &= 2 z^2 + 2
+> && \text{(} i^2 = -1 \text{)}
+> \end{aligned}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> **Definition 10 (Multiplicity of a root)** The **multiplicity** of a [root](#def-polynomial-root) $r$ of a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $d$ is the number of times that $r$ appears in the list $r_1, \ldots, r_{d}$ that [Theorem 6](#thm-complex-factorization) gives [\[7\]](#ref-wikipedia_multiplicity), [\[8\]](#ref-wiktionary_multiplicity).
+
+> **NOTE:**
+>
+> **Example 14 (A root of multiplicity two and a root of multiplicity one)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = 5 {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}}$. This [product](#thm-complex-arithmetic) has the form in [Theorem 6](#thm-complex-factorization) with $d= 3$ and ${a_{3}} = 5$, so the list there is $3, 3, i$. The [root](#def-polynomial-root) $3$ appears in the list twice, so its [multiplicity](#def-root-multiplicity) is $2$. The root $i$ appears once, so its multiplicity is $1$.
+
+> **NOTE:**
+>
+> **Corollary 1 (The multiplicities of the roots of a complex polynomial add up to its degree)** If a [complex polynomial](#def-complex-polynomial) has [degree](algebra-polynomials.llms.md#def-polynomial-degree) at least one, then by [Theorem 6](#thm-complex-factorization) the [multiplicities](#def-root-multiplicity) of its different [roots](#def-polynomial-root) add up to its degree. In symbols, if $g$ has degree $d\ge 1$, then
+>
+> $$\sum_{r\in \mathbb{C}: \, {g\mathopen{}\left(r\right)\mathclose{}} = 0} \mathopen{}\left(\text{multiplicity of } r\right)\mathclose{} = d.
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Equation 8](#eq-complex-factorization), ${g\mathopen{}\left(z\right)\mathclose{}}$ is a [product](#thm-complex-arithmetic) of ${a_{d}}$ and the $d$ factors $z- r_1, \ldots, z- r_{d}$. A product of [complex numbers](#def-complex-number) is zero exactly when one of its factors is zero. The [leading coefficient](algebra-polynomials.llms.md#def-polynomial-leading-coefficient) ${a_{d}}$ is not zero. So $z$ is a [root](#def-polynomial-root) of $g$ exactly when $z$ is in the list $r_1, \ldots, r_{d}$.
+>
+> The [multiplicity of a root](#def-root-multiplicity) counts the places that the root takes in this list. Each of the $d$ places holds exactly one root, so the [multiplicities](#def-root-multiplicity) add up to $d$.
+
+> **NOTE:**
+>
+> **Example 15 (Four roots, two of them different)** Let ${g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1$, a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) $4$. It factors as
+>
+> $$\begin{aligned}
+> z^4 + 2 z^2 + 1
+> &= {\mathopen{}\left(z^2 + 1\right)\mathclose{}}^{2}
+> && \text{(square of a sum)}
+> \\
+> &= {\mathopen{}\left(z^2 - i^2\right)\mathclose{}}^{2}
+> && \text{(} i^2 = -1 \text{)}
+> \\
+> &= {\mathopen{}\left({\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}\right)\mathclose{}}^{2}
+> && \text{(difference of two squares)}
+> \\
+> &= {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
+> && \text{(reorder the factors)}
+> \end{aligned}
+> \tag{11}$$
+>
+> The list of [Theorem 6](#thm-complex-factorization) is therefore $i, i, -i, -i$. The two different [roots](#def-polynomial-root) are $i$ and $-i$. Each root has [multiplicity](#def-root-multiplicity) $2$. The multiplicities add up to the degree, $2 + 2 = 4$. [Figure 2](#fig-count-roots) places the two roots by their [real part](#def-real-part) and [imaginary part](#def-imaginary-part).
+>
+> Show code
+>
+> ``` downlit
+> imaginary_part <- c(1, -1)
+> root_label <- c("i: multiplicity 2", "-i: multiplicity 2")
+> two_roots <- tibble::tibble(
+>   real_part = 0, imaginary_part = imaginary_part, label = root_label
+> ) |>
+>   labelled::set_variable_labels(
+>     real_part = "Real part", imaginary_part = "Imaginary part"
+>   )
+> axis_limits <- c(-2, 2)
+>
+> two_roots |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = real_part, y = imaginary_part, label = label) +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+>   ggplot2::geom_vline(xintercept = 0, colour = "grey60") +
+>   ggplot2::geom_point(colour = "firebrick", size = 3) +
+>   ggplot2::geom_text(hjust = 0, nudge_x = 0.08) +
+>   ggplot2::coord_equal(xlim = axis_limits, ylim = axis_limits)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A plane with the real part on the horizontal axis and the imaginary part on the vertical axis. Two points lie on the vertical axis: the root i at height 1 and the root -i at height -1. Each is labeled "multiplicity 2".](algebra-complex_files/figure-html/fig-count-roots-1.png)](algebra-complex_files/figure-html/fig-count-roots-1.png "Figure 2: The two different roots, each labeled with its multiplicity")
+> >
+> > Figure 2: The two different roots, each labeled with its multiplicity
+
 # Definitions on this page
 
 - [Definition 1 (Imaginary unit)](#def-imaginary-unit)
@@ -385,6 +640,9 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 - [Definition 5 (Equal complex numbers)](#def-complex-equality)
 - [Definition 6 (Complex conjugate)](#def-complex-conjugate)
 - [Definition 7 (Absolute value of a complex number, modulus)](#def-complex-modulus)
+- [Definition 8 (Complex polynomial)](#def-complex-polynomial)
+- [Definition 9 (Root of a polynomial)](#def-polynomial-root)
+- [Definition 10 (Multiplicity of a root)](#def-root-multiplicity)
 
 Back to top
 
@@ -405,3 +663,19 @@ Wikipedia contributors, “Complex number — Wikipedia, the free encyclopedia.�
 \[4\]
 
 Wikipedia contributors, “Complex conjugate — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Complex_conjugate>
+
+\[5\]
+
+Wikipedia contributors, “Polynomial — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Complex_polynomial>
+
+\[6\]
+
+Wiktionary contributors, “Root — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/root>
+
+\[7\]
+
+Wikipedia contributors, “Multiplicity (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Multiplicity_(mathematics)>
+
+\[8\]
+
+Wiktionary contributors, “Multiplicity — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/multiplicity>

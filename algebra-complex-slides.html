@@ -9,7 +9,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Math for Data Science – Complex Numbers</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -354,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 21:27:17 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 06:50:16 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
 </section><section class="slide level2"><div id="def-imaginary-unit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Imaginary unit)</strong></span> The <strong>imaginary unit</strong> <span class="math inline">\(i\)</span> is a number whose square is <span class="math inline">\(-1\)</span> <span class="citation" data-cites="wikipedia_imaginary_unit"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
@@ -747,7 +750,7 @@ z\,\overline{z}
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2 smaller scrollable" id="references"><div id="exm-conj-product" class="theorem example">
+      }</style></aside></section><section class="slide level2"><div id="exm-conj-product" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Multiplying <span class="math inline">\(3 + 4\,i\)</span> by its conjugate)</strong></span> <span id="eqn-d2dadaeb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 &amp;(3 + 4\,i)(3 - 4\,i)
@@ -766,6 +769,240 @@ z\,\overline{z}
 \end{aligned}
 \]</span></span></p>
 <p>which is <span class="math inline">\(\mathopen{}\left|3 + 4\,i\right|\mathclose{}^2 = 5^2\)</span> from <a href="#/exm-complex-modulus" class="quarto-xref">Example&nbsp;8</a>, as <a href="#/thm-conj-product" class="quarto-xref">Theorem&nbsp;4</a> says.</p>
+</div>
+</section><section class="slide level2"><div id="def-complex-polynomial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Complex polynomial)</strong></span> A <strong>complex polynomial</strong> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(g: \mathbb{C}\to \mathbb{C}\)</span> that can be written as</p>
+<p><span id="eq-complex-polynomial"><span class="math display">\[
+{g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} z^{d} + {a_{d- 1}} z^{d- 1} + \cdots + {a_{1}} z+ {a_{0}}
+\tag{1}\]</span></span></p>
+<p>for some <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers">integer</a> <span class="math inline">\(d\ge 0\)</span> <!-- mcs defines the integers on divisibility.html; its number-systems.html holds no def-integers id --> and <a href="#/def-complex-number">complex numbers</a> <span class="math inline">\({a_{0}}, \ldots, {a_{d}}\)</span> with <span class="math inline">\({a_{d}} \ne 0\)</span> <span class="citation" data-cites="axler2024linear wikipedia_complex_polynomial"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 4]</a>, p.&nbsp;122, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<!-- no-graph: a graph of a complex function of a complex number needs four dimensions; the example after the definition of a root graphs a modulus instead -->
+</div>
+</section><section class="slide level2"><div id="exm-complex-polynomial" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (A complex polynomial of degree two)</strong></span> Let</p>
+<p><span id="eq-exm-complex-polynomial"><span class="math display">\[
+{g\mathopen{}\left(z\right)\mathclose{}} = \mathopen{}\left(2 + i\right)\mathclose{} z^2 + 3 z- i.
+\tag{2}\]</span></span></p>
+<p>This <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> is a <a href="#/def-complex-polynomial">complex polynomial</a> with <span class="math inline">\(d= 2\)</span>. In the notation of <a href="#/eq-complex-polynomial" class="quarto-xref">Equation&nbsp;1</a>, the <a href="#/def-complex-number">complex numbers</a> in <a href="#/eq-exm-complex-polynomial" class="quarto-xref">Equation&nbsp;2</a> are:</p>
+<ul>
+<li>
+<span class="math inline">\({a_{2}} = 2 + i\)</span>, which multiplies <span class="math inline">\(z^2\)</span>;</li>
+<li>
+<span class="math inline">\({a_{1}} = 3\)</span>, which multiplies <span class="math inline">\(z\)</span>;</li>
+<li>
+<span class="math inline">\({a_{0}} = -i\)</span>, which stands alone.</li>
+</ul>
+<!-- no-figure: the example only matches numbers to symbols, which leaves nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="rem-complex-polynomial-words" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (The words for real polynomials carry over). </span>A <a href="./algebra-polynomials.html#def-polynomial">polynomial</a> takes <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real numbers</a> to real numbers, and a <a href="#/def-complex-polynomial">complex polynomial</a> takes <a href="#/def-complex-number">complex numbers</a> to complex numbers. The same words describe both: the numbers <span class="math inline">\({a_{0}}, \ldots, {a_{d}}\)</span> are the <a href="./algebra-polynomials.html#def-polynomial-coefficient">coefficients</a> of <span class="math inline">\(g\)</span>, and <span class="math inline">\(d\)</span> is the <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> of <span class="math inline">\(g\)</span>. The real numbers <a href="#/thm-reals-in-complex">are among the complex numbers</a>, so the coefficients of a complex polynomial can all be real numbers.</p>
+</div>
+</section><section class="slide level2"><div id="def-polynomial-root" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Root of a polynomial)</strong></span> A <strong>root</strong> of a <a href="#/def-complex-polynomial">complex polynomial</a> is a <a href="#/def-complex-number">complex number</a> at which that <a href="./algebra-polynomials.html#def-polynomial">polynomial</a> <a href="#/def-complex-equality">equals</a> <span class="math inline">\(0\)</span> <span class="citation" data-cites="axler2024linear wiktionary_root"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Definition 4.5, p.&nbsp;122, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. In symbols, <span class="math inline">\(r\)</span> is a root of <span class="math inline">\(g\)</span> when</p>
+<p><span id="eq-polynomial-root"><span class="math display">\[
+{g\mathopen{}\left(r\right)\mathclose{}} = 0.
+\tag{3}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-polynomial-root" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (A polynomial with no real roots)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^2 + 1\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(2\)</span> whose <a href="./algebra-polynomials.html#def-polynomial-coefficient">coefficients</a> are all <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real numbers</a>. The <a href="./algebra-basics.html#def-square">square</a> of a real number <a href="#/exm-no-real-imaginary-unit">is never negative</a>, so no real number is a <a href="#/def-polynomial-root">root</a> of <span class="math inline">\(g\)</span>. The <a href="#/def-imaginary-unit">imaginary unit</a> <span class="math inline">\(i\)</span> is a root:</p>
+<p><span id="eq-root-i"><span class="math display">\[
+\begin{aligned}
+{g\mathopen{}\left(i\right)\mathclose{}}
+&amp;= i^2 + 1
+&amp;&amp; \text{(substitute } z= i\text{)}
+\\
+&amp;= -1 + 1
+&amp;&amp; \text{(} i^2 = -1 \text{)}
+\\
+&amp;= 0
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p><a href="#/thm-negative-imaginary-unit">The square of <span class="math inline">\(-i\)</span> is <span class="math inline">\(-1\)</span> too</a>, so <span class="math inline">\(-i\)</span> is a root too:</p>
+<p><span id="eq-root-minus-i"><span class="math display">\[
+\begin{aligned}
+{g\mathopen{}\left(-i\right)\mathclose{}}
+&amp;= {\mathopen{}\left(-i\right)\mathclose{}}^{2} + 1
+&amp;&amp; \text{(substitute } z= -i\text{)}
+\\
+&amp;= -1 + 1
+&amp;&amp; \text{(} {\mathopen{}\left(-i\right)\mathclose{}}^{2} = -1 \text{)}
+\\
+&amp;= 0
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p><a href="#/fig-polynomial-root" class="quarto-xref">Figure&nbsp;1</a> shows the <a href="#/def-complex-modulus">modulus</a> <span class="math inline">\(\mathopen{}\left|{g\mathopen{}\left(z\right)\mathclose{}}\right|\mathclose{}\)</span> along two lines of <a href="#/def-complex-number">complex numbers</a>. On the real numbers, <span class="math inline">\(z= t\)</span>, the modulus is <span class="math inline">\(t^2 + 1\)</span>, which is never less than <span class="math inline">\(1\)</span>. On the multiples of the imaginary unit, <span class="math inline">\(z= ti\)</span>, the modulus is <span class="math inline">\(\mathopen{}\left|1 - t^2\right|\mathclose{}\)</span>, which is <span class="math inline">\(0\)</span> at <span class="math inline">\(t= 1\)</span> and at <span class="math inline">\(t= -1\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>t_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>line_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"z = t"</span>, <span class="st">"z = t i"</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>line_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"z = t"</span> <span class="ot">=</span> <span class="st">"dashed"</span>, <span class="st">"z = t i"</span> <span class="ot">=</span> <span class="st">"solid"</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a>modulus_curves <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">line =</span> line_names, <span class="at">t =</span> t_values) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="at">z =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(line <span class="sc">==</span> <span class="st">"z = t"</span>, t <span class="sc">+</span> <span class="dv">0</span>i, t <span class="sc">*</span> <span class="dv">1</span>i),</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">modulus =</span> <span class="fu">Mod</span>(z<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb3-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb3-11"><a aria-label="11"></a>    <span class="at">t =</span> <span class="st">"Multiplier, t"</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>    <span class="at">modulus =</span> <span class="st">"Modulus of the polynomial, |g(z)|"</span></span>
+<span id="cb3-13"><a aria-label="13"></a>  )</span>
+<span id="cb3-14"><a aria-label="14"></a>root_t <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb3-15"><a aria-label="15"></a>roots <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> root_t, <span class="at">modulus =</span> <span class="dv">0</span>)</span>
+<span id="cb3-16"><a aria-label="16"></a></span>
+<span id="cb3-17"><a aria-label="17"></a>modulus_curves <span class="sc">|&gt;</span></span>
+<span id="cb3-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> modulus) <span class="sc">+</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">linetype =</span> line)) <span class="sc">+</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> roots, <span class="at">colour =</span> <span class="st">"firebrick"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb3-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> line_types) <span class="sc">+</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-polynomial-root" class="quarto-float quarto-figure quarto-figure-center" alt="Two curves for t from -2 to 2. The dashed curve, for real numbers z = t, is a parabola with its lowest point at height 1, so it never touches the horizontal axis. The solid curve, for z = t i, has a peak of height 1 at t = 0 and touches the horizontal axis at two marked points, t = -1 and t = 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-polynomial-root-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Modulus of the polynomial along the real numbers and along the multiples of the imaginary unit
+</figcaption><div aria-describedby="fig-polynomial-root-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="algebra-complex_files/figure-revealjs/fig-polynomial-root-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Modulus of the polynomial along the real numbers and along the multiples of the imaginary unit"><img data-src="algebra-complex_files/figure-revealjs/fig-polynomial-root-1.png" alt="Two curves for t from -2 to 2. The dashed curve, for real numbers z = t, is a parabola with its lowest point at height 1, so it never touches the horizontal axis. The solid curve, for z = t i, has a peak of height 1 at t = 0 and touches the horizontal axis at two marked points, t = -1 and t = 1." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-fundamental-algebra" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Fundamental theorem of algebra: every complex polynomial of degree at least one has a root)</strong></span> Every <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> at least one has a <a href="#/def-polynomial-root">root</a> among the <a href="#/def-complex-number">complex numbers</a> <span class="citation" data-cites="axler2024linear"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Result 4.12, p.&nbsp;125</span>. In symbols, if <span class="math inline">\(g\)</span> is a complex polynomial of degree <span class="math inline">\(d\ge 1\)</span>, then</p>
+<p><span id="eq-fundamental-algebra"><span class="math display">\[
+{g\mathopen{}\left(r\right)\mathclose{}} = 0 \text{ for some } r\in \mathbb{C}.
+\tag{6}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-fundamental-algebra" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A root among the complex numbers)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^2 - 2 z+ 2\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(2\)</span>. By <a href="#/thm-fundamental-algebra" class="quarto-xref">Theorem&nbsp;5</a>, it has a <a href="#/def-polynomial-root">root</a> among the <a href="#/def-complex-number">complex numbers</a>. One root is <span class="math inline">\(1 + i\)</span>:</p>
+<p><span id="eq-exm-fundamental-algebra"><span class="math display">\[
+\begin{aligned}
+{g\mathopen{}\left(1 + i\right)\mathclose{}}
+&amp;= {\mathopen{}\left(1 + i\right)\mathclose{}}^{2} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(substitute } z= 1 + i\text{)}
+\\
+&amp;= \mathopen{}\left(1 + 2 i+ i^2\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(square of a sum)}
+\\
+&amp;= \mathopen{}\left(1 + 2 i- 1\right)\mathclose{} - 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(} i^2 = -1 \text{)}
+\\
+&amp;= 2 i- 2 \mathopen{}\left(1 + i\right)\mathclose{} + 2
+&amp;&amp; \text{(add inside the parentheses)}
+\\
+&amp;= 2 i- 2 - 2 i+ 2
+&amp;&amp; \text{(distribute)}
+\\
+&amp;= 0
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<!-- no-figure: substituting one number into a formula leaves nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="rem-fundamental-algebra-proof" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (These notes do not prove the fundamental theorem of algebra). </span><span class="citation" data-cites="axler2024linear">Axler <a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Result 4.12, p.&nbsp;125</span> proves the <a href="#/thm-fundamental-algebra">fundamental theorem of algebra</a>, and says that every proof of it needs some analysis. The proof shows that there is a <a href="#/def-polynomial-root">root</a>, but it does not give a way to find one.</p>
+</div>
+</section><section class="slide level2"><div id="thm-complex-factorization" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Every complex polynomial of degree at least one is a product of polynomials of degree one)</strong></span> Every <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> at least one is its <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> times <a href="./algebra-polynomials.html#def-polynomial">polynomials</a> of degree one, as many of them as its degree. In symbols, if <span class="math inline">\(g\)</span> has degree <span class="math inline">\(d\ge 1\)</span> and leading coefficient <span class="math inline">\({a_{d}}\)</span>, then there are <a href="#/def-complex-number">complex numbers</a> <span class="math inline">\(r_1, \ldots, r_{d}\)</span> with</p>
+<p><span id="eq-complex-factorization"><span class="math display">\[
+{g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} {\mathopen{}\left(z - r_1\right)\mathclose{}} {\mathopen{}\left(z - r_2\right)\mathclose{}} \cdots {\mathopen{}\left(z - r_{d}\right)\mathclose{}}
+\quad \text{for every } z\in \mathbb{C}.
+\tag{8}\]</span></span></p>
+<p>The list <span class="math inline">\(r_1, \ldots, r_{d}\)</span> is unique except for its order <span class="citation" data-cites="axler2024linear"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Result 4.13, p.&nbsp;126</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-complex-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (Factoring a polynomial whose leading coefficient is two)</strong></span> The <a href="#/def-complex-polynomial">complex polynomial</a> <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = 2 z^2 + 2\)</span> has <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d= 2\)</span> and <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\({a_{2}} = 2\)</span>. It is <span class="math inline">\(2\)</span> times two <a href="./algebra-polynomials.html#def-polynomial">polynomials</a> of degree one, with <span class="math inline">\(r_1 = i\)</span> and <span class="math inline">\(r_2 = -i\)</span>:</p>
+<p><span id="eq-exm-complex-factorization"><span class="math display">\[
+\begin{aligned}
+2 {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - \mathopen{}\left(-i\right)\mathclose{}\right)\mathclose{}}
+&amp;= 2 {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}
+&amp;&amp; \text{(} -\mathopen{}\left(-i\right)\mathclose{} = i\text{)}
+\\
+&amp;= \mathopen{}\left(2 z- 2 i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
+&amp;&amp; \text{(distribute the } 2 \text{)}
+\\
+&amp;= 2 z^2 + 2 zi- 2 iz- 2 i^2
+&amp;&amp; \text{(multiply out)}
+\\
+&amp;= 2 z^2 - 2 i^2
+&amp;&amp; \text{(the two middle terms add up to } 0 \text{)}
+\\
+&amp;= 2 z^2 + 2
+&amp;&amp; \text{(} i^2 = -1 \text{)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<!-- no-figure: a symbolic factorization leaves nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="def-root-multiplicity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Multiplicity of a root)</strong></span> The <strong>multiplicity</strong> of a <a href="#/def-polynomial-root">root</a> <span class="math inline">\(r\)</span> of a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d\)</span> is the number of times that <span class="math inline">\(r\)</span> appears in the list <span class="math inline">\(r_1, \ldots, r_{d}\)</span> that <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> gives <span class="citation" data-cites="wikipedia_multiplicity wiktionary_multiplicity"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-root-multiplicity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (A root of multiplicity two and a root of multiplicity one)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = 5 {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - 3\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}}\)</span>. This <a href="#/thm-complex-arithmetic">product</a> has the form in <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(d= 3\)</span> and <span class="math inline">\({a_{3}} = 5\)</span>, so the list there is <span class="math inline">\(3, 3, i\)</span>. The <a href="#/def-polynomial-root">root</a> <span class="math inline">\(3\)</span> appears in the list twice, so its <a href="#/def-root-multiplicity">multiplicity</a> is <span class="math inline">\(2\)</span>. The root <span class="math inline">\(i\)</span> appears once, so its multiplicity is <span class="math inline">\(1\)</span>.</p>
+<!-- no-figure: counting how often a number appears in a list leaves nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="cor-count-roots" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (The multiplicities of the roots of a complex polynomial add up to its degree)</strong></span> If a <a href="#/def-complex-polynomial">complex polynomial</a> has <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> at least one, then by <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> the <a href="#/def-root-multiplicity">multiplicities</a> of its different <a href="#/def-polynomial-root">roots</a> add up to its degree. In symbols, if <span class="math inline">\(g\)</span> has degree <span class="math inline">\(d\ge 1\)</span>, then</p>
+<p><span id="eq-count-roots"><span class="math display">\[
+\sum_{r\in \mathbb{C}: \, {g\mathopen{}\left(r\right)\mathclose{}} = 0} \mathopen{}\left(\text{multiplicity of } r\right)\mathclose{} = d.
+\tag{10}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/eq-complex-factorization" class="quarto-xref">Equation&nbsp;8</a>, <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}}\)</span> is a <a href="#/thm-complex-arithmetic">product</a> of <span class="math inline">\({a_{d}}\)</span> and the <span class="math inline">\(d\)</span> factors <span class="math inline">\(z- r_1, \ldots, z- r_{d}\)</span>. A product of <a href="#/def-complex-number">complex numbers</a> is zero exactly when one of its factors is zero. The <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\({a_{d}}\)</span> is not zero. So <span class="math inline">\(z\)</span> is a <a href="#/def-polynomial-root">root</a> of <span class="math inline">\(g\)</span> exactly when <span class="math inline">\(z\)</span> is in the list <span class="math inline">\(r_1, \ldots, r_{d}\)</span>.</p>
+<p>The <a href="#/def-root-multiplicity">multiplicity of a root</a> counts the places that the root takes in this list. Each of the <span class="math inline">\(d\)</span> places holds exactly one root, so the <a href="#/def-root-multiplicity">multiplicities</a> add up to <span class="math inline">\(d\)</span>.</p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-count-roots" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Four roots, two of them different)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(4\)</span>. It factors as</p>
+<p><span id="eq-count-roots-example"><span class="math display">\[
+\begin{aligned}
+z^4 + 2 z^2 + 1
+&amp;= {\mathopen{}\left(z^2 + 1\right)\mathclose{}}^{2}
+&amp;&amp; \text{(square of a sum)}
+\\
+&amp;= {\mathopen{}\left(z^2 - i^2\right)\mathclose{}}^{2}
+&amp;&amp; \text{(} i^2 = -1 \text{)}
+\\
+&amp;= {\mathopen{}\left({\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(difference of two squares)}
+\\
+&amp;= {\mathopen{}\left(z - i\right)\mathclose{}} {\mathopen{}\left(z - i\right)\mathclose{}} \mathopen{}\left(z+ i\right)\mathclose{} \mathopen{}\left(z+ i\right)\mathclose{}
+&amp;&amp; \text{(reorder the factors)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>The list of <a href="#/thm-complex-factorization" class="quarto-xref">Theorem&nbsp;6</a> is therefore <span class="math inline">\(i, i, -i, -i\)</span>. The two different <a href="#/def-polynomial-root">roots</a> are <span class="math inline">\(i\)</span> and <span class="math inline">\(-i\)</span>. Each root has <a href="#/def-root-multiplicity">multiplicity</a> <span class="math inline">\(2\)</span>. The multiplicities add up to the degree, <span class="math inline">\(2 + 2 = 4\)</span>. <a href="#/fig-count-roots" class="quarto-xref">Figure&nbsp;2</a> places the two roots by their <a href="#/def-real-part">real part</a> and <a href="#/def-imaginary-part">imaginary part</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>imaginary_part <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>root_label <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"i: multiplicity 2"</span>, <span class="st">"-i: multiplicity 2"</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>two_roots <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">real_part =</span> <span class="dv">0</span>, <span class="at">imaginary_part =</span> imaginary_part, <span class="at">label =</span> root_label</span>
+<span id="cb4-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="at">real_part =</span> <span class="st">"Real part"</span>, <span class="at">imaginary_part =</span> <span class="st">"Imaginary part"</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  )</span>
+<span id="cb4-9"><a aria-label="9"></a>axis_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb4-10"><a aria-label="10"></a></span>
+<span id="cb4-11"><a aria-label="11"></a>two_roots <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> real_part, <span class="at">y =</span> imaginary_part, <span class="at">label =</span> label) <span class="sc">+</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb4-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"firebrick"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(<span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">nudge_x =</span> <span class="fl">0.08</span>) <span class="sc">+</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>(<span class="at">xlim =</span> axis_limits, <span class="at">ylim =</span> axis_limits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-count-roots" class="quarto-float quarto-figure quarto-figure-center" alt="A plane with the real part on the horizontal axis and the imaginary part on the vertical axis. Two points lie on the vertical axis: the root i at height 1 and the root -i at height -1. Each is labeled &quot;multiplicity 2&quot;.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-count-roots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The two different roots, each labeled with its multiplicity
+</figcaption><div aria-describedby="fig-count-roots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="algebra-complex_files/figure-revealjs/fig-count-roots-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The two different roots, each labeled with its multiplicity"><img data-src="algebra-complex_files/figure-revealjs/fig-count-roots-1.png" alt="A plane with the real part on the horizontal axis and the imaginary part on the vertical axis. Two points lie on the vertical axis: the root i at height 1 and the root -i at height -1. Each is labeled &quot;multiplicity 2&quot;." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 
 
@@ -1174,6 +1411,26 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-wikipedia_complex_conjugate" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Complex conjugate — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Complex_conjugate">https://en.wikipedia.org/wiki/Complex_conjugate</a>
+</div>
+</div>
+<div id="ref-wikipedia_complex_polynomial" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Polynomial — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Complex_polynomial">https://en.wikipedia.org/wiki/Complex_polynomial</a>
+</div>
+</div>
+<div id="ref-wiktionary_root" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Root — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/root">https://en.wiktionary.org/wiki/root</a>
+</div>
+</div>
+<div id="ref-wikipedia_multiplicity" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Multiplicity (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Multiplicity_(mathematics)">https://en.wikipedia.org/wiki/Multiplicity_(mathematics)</a>
+</div>
+</div>
+<div id="ref-wiktionary_multiplicity" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Multiplicity — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/multiplicity">https://en.wiktionary.org/wiki/multiplicity</a>
 </div>
 </div>
 </div>
@@ -1685,7 +1942,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

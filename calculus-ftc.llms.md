@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 21:27:19 (PST)
+Last modified: 2026-12-22 06:50:15 (PST)
 
 # 1 The Fundamental Theorem of Calculus
 
@@ -60,9 +60,9 @@ Last modified: 2026-12-20 21:27:19 (PST)
 >
 > > **NOTE:**
 > >
-> > Continuity on all of $[a, b]$ is a sufficient condition. More generally, Part 1 holds at any individual point $x$ where $f$ is integrable on $[a, b]$ (see [Definition 13 in Antiderivatives and Integrability](calculus-integration.llms.md#def-integrable)) and continuous at $x$ (see [Definition 4 in Antiderivatives and Integrability](calculus-integration.llms.md#def-continuous)), even if $f$ has jump discontinuities ([Definition 6 in Antiderivatives and Integrability](calculus-integration.llms.md#def-jump-discontinuity)) elsewhere [\[1\]](#ref-rudin1976principles), Theorem 6.20, p. 133. This result is the first part of the fundamental theorem of calculus [\[2\]](#ref-wikipedia_fundamental_theorem_of_calculus).
+> > Continuity on all of $[a, b]$ is a sufficient condition. More generally, Part 1 holds at any individual point $x$ where $f$ is integrable on $[a, b]$ (see [Definition 13 in Antiderivatives and Integrability](calculus-integration.llms.md#def-integrable)) and continuous at $x$ (see [Definition 4 in Antiderivatives and Integrability](calculus-integration.llms.md#def-continuous)), even if $f$ has jump discontinuities ([Definition 6 in Antiderivatives and Integrability](calculus-integration.llms.md#def-jump-discontinuity)) elsewhere [\[1\]](#ref-rudin1976principles), Theorem 6.20, p. 133.
 >
-> [\[3\]](#ref-larsonCalc11e), Theorem 4.11, p. 288
+> [\[2\]](#ref-larsonCalc11e), Theorem 4.11, p. 288
 
 > **NOTE:**
 >
@@ -78,7 +78,11 @@ Last modified: 2026-12-20 21:27:19 (PST)
 >
 > $$\int_a^x \frac{d F}{d t}\,dt = F(x) - F(a)$$
 >
-> [\[4, Ch. 18\]](#ref-calclifesaver), [\[3\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
+> [\[3, Ch. 18\]](#ref-calclifesaver), [\[2\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
+
+> **NOTE:**
+>
+> *Remark 2* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](#thm-ftc-part1). So the first part here comes second in that book.
 
 The two parts of the FTC together express that **differentiation and integration are inverse operations**:
 
@@ -116,11 +120,11 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> *Remark 2* (The evaluation bracket and the Fundamental Theorem of Calculus). With FTC Part 2 ([Theorem 2](#thm-ftc-part2)), $\int_a^b f(t)\,dt = \mathopen{}\left[F(t)\right]\mathclose{}_{t=a}^{t=b}$ for any antiderivative $F$ of a continuous $f$.
+> *Remark 3* (The evaluation bracket and the Fundamental Theorem of Calculus). With FTC Part 2 ([Theorem 2](#thm-ftc-part2)), $\int_a^b f(t)\,dt = \mathopen{}\left[F(t)\right]\mathclose{}_{t=a}^{t=b}$ for any antiderivative $F$ of a continuous $f$.
 
 > **NOTE:**
 >
-> **Exercise 1 (Definite integral of a polynomial)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.31.
+> **Exercise 1 (Definite integral of a polynomial)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.31.
 >
 > Evaluate the integral:
 >
@@ -140,7 +144,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 2 (Integral of a perfect square)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.32.
+> **Exercise 2 (Integral of a perfect square)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.32.
 >
 > Evaluate the integral:
 >
@@ -170,7 +174,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 3 (Integral of a composite power)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.33.
+> **Exercise 3 (Integral of a composite power)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.33.
 >
 > Evaluate the integral:
 >
@@ -205,7 +209,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > $$\int_{-a}^{a} f(x)\,dx = 0.
 > \tag{4}$$
 >
-> [\[6\]](#ref-wikipedia_even_odd_functions)
+> [\[5\]](#ref-wikipedia_even_odd_functions)
 
 > **NOTE:**
 >
@@ -248,7 +252,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > $$\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
 > \tag{8}$$
 >
-> [\[6\]](#ref-wikipedia_even_odd_functions)
+> [\[5\]](#ref-wikipedia_even_odd_functions)
 
 > **NOTE:**
 >
@@ -298,7 +302,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 4 (Integral of odd trigonometric functions)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.34.
+> **Exercise 4 (Integral of odd trigonometric functions)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.34.
 >
 > Evaluate the integral:
 >
@@ -325,7 +329,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 5 (Separating even and odd parts of a polynomial)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.35.
+> **Exercise 5 (Separating even and odd parts of a polynomial)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.35.
 >
 > Evaluate the integral:
 >
@@ -350,7 +354,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 6 (Substitution leading to a natural logarithm)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.36.
+> **Exercise 6 (Substitution leading to a natural logarithm)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.36.
 >
 > Evaluate the integral:
 >
@@ -390,7 +394,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 7 (Substitution with a polynomial power)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.37.
+> **Exercise 7 (Substitution with a polynomial power)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.37.
 >
 > Evaluate the integral:
 >
@@ -431,7 +435,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 8 (Substitution with a trigonometric integrand)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.38.
+> **Exercise 8 (Substitution with a trigonometric integrand)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.38.
 >
 > Evaluate the integral:
 >
@@ -463,7 +467,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 9 (Integration by parts with an exponential factor)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.40.
+> **Exercise 9 (Integration by parts with an exponential factor)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.40.
 >
 > Evaluate the integral:
 >
@@ -589,7 +593,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 >
 > **Example 6 (CDF and PDF of the exponential distribution)** In what follows, $f$ denotes the PDF and $F$ the CDF — the same letters as the antiderivative pair in [Definition 1 in Antiderivatives and Integrability](calculus-integration.llms.md#def-antiderivative), because the FTC will show $F$ is exactly an antiderivative of $f$.
 >
-> Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[7, Sec. II\]](#ref-kleinbaum2012survival), p. 295, “Survival and Hazard Functions for Selected Distributions”:
+> Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[6, Sec. II\]](#ref-kleinbaum2012survival), p. 295, “Survival and Hazard Functions for Selected Distributions”:
 >
 > $$f(t) = {\lambda}\text{e}^{-{\lambda}t}, \quad t \ge 0$$
 >
@@ -712,7 +716,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 10 (Improper Gaussian-kernel integral)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.39.
+> **Exercise 10 (Improper Gaussian-kernel integral)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.39.
 >
 > Evaluate the improper integral:
 >
@@ -741,7 +745,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 
 > **NOTE:**
 >
-> **Exercise 11 (Convolution of two uniform densities)** Adapted from Miller [\[5\]](#ref-problifesavercalc), Question 1.1.41.
+> **Exercise 11 (Convolution of two uniform densities)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.41.
 >
 > Let $f(x) = \mathbb{1}_{[0, 1]}(x)$ be the indicator of the unit interval:
 >
@@ -887,24 +891,20 @@ W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series
 
 \[2\]
 
-Wikipedia contributors, “Fundamental theorem of calculus — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus>
+R. Larson and B. H. Edwards, *Calculus*, 11th ed. Boston, MA: Cengage Learning, 2018. Available: <https://www.cengage.com/c/calculus-11e-larson/>
 
 \[3\]
 
-R. Larson and B. H. Edwards, *Calculus*, 11th ed. Boston, MA: Cengage Learning, 2018. Available: <https://www.cengage.com/c/calculus-11e-larson/>
+A. D. Banner, *The calculus lifesaver : All the tools you need to excel at calculus*. in A princeton lifesaver study guide. Princeton, New Jersey: Princeton University Press, 2007. Available: <https://press.princeton.edu/books/paperback/9780691130880/the-calculus-lifesaver>
 
 \[4\]
 
-A. D. Banner, *The calculus lifesaver : All the tools you need to excel at calculus*. in A princeton lifesaver study guide. Princeton, New Jersey: Princeton University Press, 2007. Available: <https://press.princeton.edu/books/paperback/9780691130880/the-calculus-lifesaver>
+S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
 
 \[5\]
 
-S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
-
-\[6\]
-
 Wikipedia contributors, “Even and odd functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Even_and_odd_functions>
 
-\[7\]
+\[6\]
 
 D. G. Kleinbaum and M. Klein, *Survival analysis: A self-learning text*, 3rd ed. Springer, 2012. doi: [10.1007/978-1-4419-6646-9](https://doi.org/10.1007/978-1-4419-6646-9).

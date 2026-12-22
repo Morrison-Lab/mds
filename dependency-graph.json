@@ -772,6 +772,16 @@
    "position": 6
   },
   {
+   "id": "mds/algebra-complex#cor-count-roots",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "cor-count-roots",
+   "kind": "cor",
+   "title": "The multiplicities of the roots of a complex polynomial add up to its degree",
+   "external": false,
+   "position": 16
+  },
+  {
    "id": "mds/algebra-complex#def-complex-conjugate",
    "site": "mds",
    "page": "algebra-complex",
@@ -812,6 +822,16 @@
    "position": 2
   },
   {
+   "id": "mds/algebra-complex#def-complex-polynomial",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-complex-polynomial",
+   "kind": "def",
+   "title": "Complex polynomial",
+   "external": false,
+   "position": 11
+  },
+  {
    "id": "mds/algebra-complex#def-imaginary-part",
    "site": "mds",
    "page": "algebra-complex",
@@ -832,6 +852,16 @@
    "position": 0
   },
   {
+   "id": "mds/algebra-complex#def-polynomial-root",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-polynomial-root",
+   "kind": "def",
+   "title": "Root of a polynomial",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "mds/algebra-complex#def-real-part",
    "site": "mds",
    "page": "algebra-complex",
@@ -840,6 +870,16 @@
    "title": "Real part",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "mds/algebra-complex#def-root-multiplicity",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-root-multiplicity",
+   "kind": "def",
+   "title": "Multiplicity of a root",
+   "external": false,
+   "position": 15
   },
   {
    "id": "mds/algebra-complex#thm-complex-arithmetic",
@@ -852,6 +892,16 @@
    "position": 7
   },
   {
+   "id": "mds/algebra-complex#thm-complex-factorization",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "thm-complex-factorization",
+   "kind": "thm",
+   "title": "Every complex polynomial of degree at least one is a product of polynomials of degree one",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "mds/algebra-complex#thm-conj-product",
    "site": "mds",
    "page": "algebra-complex",
@@ -860,6 +910,16 @@
    "title": "A complex number times its conjugate",
    "external": false,
    "position": 10
+  },
+  {
+   "id": "mds/algebra-complex#thm-fundamental-algebra",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "thm-fundamental-algebra",
+   "kind": "thm",
+   "title": "Fundamental theorem of algebra: every complex polynomial of degree at least one has a root",
+   "external": false,
+   "position": 13
   },
   {
    "id": "mds/algebra-complex#thm-negative-imaginary-unit",
@@ -3476,6 +3536,38 @@
    "mcs/functions#def-function"
   ],
   [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-complex#def-polynomial-root"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-complex#def-root-multiplicity"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-complex#thm-complex-arithmetic"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-complex#thm-complex-factorization"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "mds/algebra-complex#cor-count-roots",
+   "mds/algebra-polynomials#def-polynomial-leading-coefficient"
+  ],
+  [
    "mds/algebra-complex#def-complex-conjugate",
    "mds/algebra-complex#def-complex-number"
   ],
@@ -3500,12 +3592,88 @@
    "mds/algebra-complex#def-imaginary-unit"
   ],
   [
+   "mds/algebra-complex#def-complex-polynomial",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/algebra-complex#def-complex-polynomial",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
    "mds/algebra-complex#def-imaginary-part",
    "mds/algebra-complex#def-complex-number"
   ],
   [
+   "mds/algebra-complex#def-polynomial-root",
+   "mds/algebra-complex#def-complex-equality"
+  ],
+  [
+   "mds/algebra-complex#def-polynomial-root",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#def-polynomial-root",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "mds/algebra-complex#def-polynomial-root",
+   "mds/algebra-polynomials#def-polynomial"
+  ],
+  [
    "mds/algebra-complex#def-real-part",
    "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#def-root-multiplicity",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "mds/algebra-complex#def-root-multiplicity",
+   "mds/algebra-complex#def-polynomial-root"
+  ],
+  [
+   "mds/algebra-complex#def-root-multiplicity",
+   "mds/algebra-complex#thm-complex-factorization"
+  ],
+  [
+   "mds/algebra-complex#def-root-multiplicity",
+   "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "mds/algebra-complex#thm-complex-factorization",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#thm-complex-factorization",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "mds/algebra-complex#thm-complex-factorization",
+   "mds/algebra-polynomials#def-polynomial"
+  ],
+  [
+   "mds/algebra-complex#thm-complex-factorization",
+   "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "mds/algebra-complex#thm-complex-factorization",
+   "mds/algebra-polynomials#def-polynomial-leading-coefficient"
+  ],
+  [
+   "mds/algebra-complex#thm-fundamental-algebra",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#thm-fundamental-algebra",
+   "mds/algebra-complex#def-complex-polynomial"
+  ],
+  [
+   "mds/algebra-complex#thm-fundamental-algebra",
+   "mds/algebra-complex#def-polynomial-root"
+  ],
+  [
+   "mds/algebra-complex#thm-fundamental-algebra",
+   "mds/algebra-polynomials#def-polynomial-degree"
   ],
   [
    "mds/algebra-convexity#def-bounded",
