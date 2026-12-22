@@ -75,7 +75,7 @@ plt.show()
 
 :::
 
-The [partial sums](algebra-polynomials.qmd#def-partial-sum) of the [exponential](#def-imaginary-exponential) [series](algebra-polynomials.qmd#def-infinite-sum) at $2\,\imagunit$, for $\termidx = 0, \ldots, 7$, joined in order.
+The [partial sums](algebra-polynomials.qmd#def-partial-sum) for the [exponential](#def-imaginary-exponential) of $2\,\imagunit$, with $\termidx = 0, \ldots, 7$, joined in order.
 They approach the triangle at $\cosf{2} + \imagunit \, \sinf{2} \approx -0.416 + 0.909\,\imagunit$,
 which is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle).
 

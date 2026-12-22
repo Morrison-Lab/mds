@@ -4,11 +4,15 @@
 
 For a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$,
 the **exponential** of the imaginary number $\imagunit\angpar$
-is the [limit](#def-complex-limit) of the [partial sums](algebra-polynomials.qmd#def-partial-sum) of the exponential [series](algebra-polynomials.qmd#def-infinite-sum) at $\imagunit\angpar$
+is the [limit](#def-complex-limit) of the [partial sums](algebra-polynomials.qmd#def-partial-sum) of the terms $\paren{\imagunit\angpar}^{\sumidx} / \sumidx!$
 [@wikipedia_eulers_formula]:
 
 $$
 \e{\imagunit\angpar} \eqdef \lim_{\termidx \to \infty} \sum_{\sumidx=0}^{\termidx} \frac{\paren{\imagunit\angpar}^{\sumidx}}{\sumidx!}
 $$ {#eq-imaginary-exponential}
+
+Partial sums and [powers](algebra-basics.qmd#def-power) of [complex numbers](#def-complex-number) are defined as they are for real numbers:
+a partial sum adds the first terms of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence),
+and a power multiplies copies of one number.
 
 :::
