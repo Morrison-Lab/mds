@@ -17,7 +17,7 @@ integrable on $[a, b]$ (see @def-integrable) and continuous at $x$
 (see @def-continuous), even if $f$ has jump discontinuities (@def-jump-discontinuity) elsewhere
 [@rudin1976principles, Theorem 6.20, p. 133].
 This result is the first part of the fundamental theorem of calculus. <!-- check-term-links: allow: part of the name of this result -->
-@larsonCalc11e [p. 288] calls it the second part.
+@larsonCalc11e [p. 288] calls it the Second Fundamental Theorem of Calculus. <!-- check-term-links: allow: the name Larson and Edwards give this result -->
 :::
 
 [@larsonCalc11e, Theorem 4.11, p. 288]
