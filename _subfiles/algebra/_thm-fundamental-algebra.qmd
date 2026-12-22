@@ -2,7 +2,7 @@
 #### Fundamental theorem of algebra: every complex polynomial of degree at least one has a root
 
 Every [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.qmd#def-polynomial-degree) at least one has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number)
-[@axler2024linear, Theorem 4.12, p. 125].
+[@axler2024linear, Result 4.12, p. 125].
 In symbols, if $\genfn$ is a complex polynomial of degree $\polydeg \ge 1$, then
 
 $$

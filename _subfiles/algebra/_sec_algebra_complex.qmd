@@ -76,6 +76,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_exm-complex-polynomial.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_rem-complex-polynomial-words.qmd >}}
 
 {{< slidebreak >}}
@@ -101,6 +105,10 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/algebra/_def-root-multiplicity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-root-multiplicity.qmd >}}
 
 {{< slidebreak >}}
 

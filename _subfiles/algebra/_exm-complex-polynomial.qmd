@@ -1,0 +1,15 @@
+:::{#exm-complex-polynomial}
+#### A complex polynomial of degree two
+
+Let
+
+$$
+\genfnf{\cplxvar} = \paren{2 + \imagunit} \cplxvar^2 + 3 \cplxvar - \imagunit.
+$$ {#eq-exm-complex-polynomial}
+
+This [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is a [complex polynomial](#def-complex-polynomial) with $\polydeg = 2$.
+The [complex numbers](#def-complex-number) in @eq-complex-polynomial are $\polycoef{2} = 2 + \imagunit$, $\polycoef{1} = 3$ and $\polycoef{0} = -\imagunit$.
+
+<!-- no-figure: the example only matches numbers to symbols -->
+
+:::

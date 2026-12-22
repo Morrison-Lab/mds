@@ -12,6 +12,6 @@ $$
 $$ {#eq-complex-factorization}
 
 The list $\polyroot_1, \ldots, \polyroot_{\polydeg}$ is unique except for its order
-[@axler2024linear, Theorem 4.13, p. 126].
+[@axler2024linear, Result 4.13, p. 126].
 
 :::
