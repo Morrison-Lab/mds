@@ -46,7 +46,9 @@ which is $0$ at $\lineparam = 1$ and at $\lineparam = -1$.
 
 ```{r}
 #| label: fig-polynomial-root
-#| fig-cap: "Modulus of the polynomial along the real numbers and along the multiples of the imaginary unit"
+#| fig-cap: >-
+#|   Modulus of the polynomial along the real numbers
+#|   and along the multiples of the imaginary unit
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
@@ -66,6 +68,10 @@ modulus_curves <- tidyr::expand_grid(line = line_names, t = t_values) |>
   dplyr::mutate(
     z = dplyr::if_else(line == "z = t", t + 0i, t * 1i),
     modulus = Mod(z^2 + 1)
+  ) |>
+  labelled::set_variable_labels(
+    t = "Multiplier, t",
+    modulus = "Modulus of the polynomial, |g(z)|"
   )
 root_t <- c(-1, 1)
 roots <- tibble::tibble(t = root_t, modulus = 0)
@@ -77,11 +83,7 @@ modulus_curves |>
   ggplot2::geom_line(ggplot2::aes(linetype = line)) +
   ggplot2::geom_point(data = roots, colour = "firebrick", size = 2) +
   ggplot2::scale_linetype_manual(values = line_types) +
-  ggplot2::labs(
-    x = "Multiplier, t",
-    y = "Modulus of the polynomial, |g(z)|",
-    linetype = NULL
-  ) +
+  ggplot2::labs(linetype = NULL) +
   ggplot2::theme(legend.position = "bottom")
 ```
 

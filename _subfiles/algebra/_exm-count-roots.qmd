@@ -44,7 +44,11 @@ imaginary_part <- c(1, -1)
 root_label <- c("i: multiplicity 2", "-i: multiplicity 2")
 two_roots <- tibble::tibble(
   real_part = 0, imaginary_part = imaginary_part, label = root_label
-)
+) |>
+  labelled::set_variable_labels(
+    real_part = "Real part", imaginary_part = "Imaginary part"
+  )
+axis_limits <- c(-2, 2)
 
 two_roots |>
   ggplot2::ggplot() +
@@ -53,8 +57,7 @@ two_roots |>
   ggplot2::geom_vline(xintercept = 0, colour = "grey60") +
   ggplot2::geom_point(colour = "firebrick", size = 3) +
   ggplot2::geom_text(hjust = 0, nudge_x = 0.08) +
-  ggplot2::coord_equal(xlim = c(-2, 2), ylim = c(-2, 2)) +
-  ggplot2::labs(x = "Real part", y = "Imaginary part")
+  ggplot2::coord_equal(xlim = axis_limits, ylim = axis_limits)
 ```
 
 :::
