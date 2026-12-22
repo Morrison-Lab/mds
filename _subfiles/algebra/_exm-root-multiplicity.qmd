@@ -2,7 +2,7 @@
 #### A root of multiplicity two and a root of multiplicity one
 
 Let $\genfnf{\cplxvar} = 5 \devof{\cplxvar}{3} \devof{\cplxvar}{3} \devof{\cplxvar}{\imagunit}$.
-This product has the form in @thm-complex-factorization with $\polydeg = 3$ and $\polycoef{3} = 5$,
+This [product](#thm-complex-arithmetic) has the form in @thm-complex-factorization with $\polydeg = 3$ and $\polycoef{3} = 5$,
 so the list there is $3, 3, \imagunit$.
 The [root](#def-polynomial-root) $3$ appears in the list twice,
 so its [multiplicity](#def-root-multiplicity) is $2$.
