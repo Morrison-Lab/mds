@@ -1,0 +1,16 @@
+:::{#def-complex-polynomial}
+#### Complex polynomial
+
+A **complex polynomial** is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $\genfn : \bbC \to \bbC$ that can be written as
+
+$$
+\genfnf{\cplxvar} = \polycoef{\polydeg} \cplxvar^{\polydeg} + \polycoef{\polydeg - 1} \cplxvar^{\polydeg - 1} + \cdots + \polycoef{1} \cplxvar + \polycoef{0}
+$$ {#eq-complex-polynomial}
+
+for some [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $\polydeg \ge 0$
+and [complex numbers](#def-complex-number) $\polycoef{0}, \ldots, \polycoef{\polydeg}$ with $\polycoef{\polydeg} \ne 0$
+[@axler2024linear, Chapter 4, p. 122; @wikipedia_complex_polynomial].
+
+<!-- no-graph: a graph of a complex function of a complex number needs four dimensions; the example after the definition of a root graphs a modulus instead -->
+
+:::

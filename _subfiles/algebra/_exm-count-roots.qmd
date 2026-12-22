@@ -1,0 +1,60 @@
+:::{#exm-count-roots}
+#### Four roots, two of them different
+
+Let $\genfnf{\cplxvar} = \cplxvar^4 + 2 \cplxvar^2 + 1$,
+a [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.qmd#def-polynomial-degree) $4$.
+It factors as
+
+$$
+\ba
+\cplxvar^4 + 2 \cplxvar^2 + 1
+&= \powf{\cplxvar^2 + 1}{2}
+&& \text{(square of a sum)}
+\\
+&= \powf{\cplxvar^2 - \imagunit^2}{2}
+&& \text{(} \imagunit^2 = -1 \text{)}
+\\
+&= \powf{\devof{\cplxvar}{\imagunit} \paren{\cplxvar + \imagunit}}{2}
+&& \text{(difference of two squares)}
+\\
+&= \devof{\cplxvar}{\imagunit} \devof{\cplxvar}{\imagunit} \paren{\cplxvar + \imagunit} \paren{\cplxvar + \imagunit}
+&& \text{(reorder the factors)}
+\ea
+$$ {#eq-count-roots-example}
+
+The list of @thm-complex-factorization is therefore $\imagunit, \imagunit, -\imagunit, -\imagunit$.
+The two different [roots](#def-polynomial-root) are $\imagunit$ and $-\imagunit$.
+Each root has [multiplicity](#def-root-multiplicity) $2$.
+The multiplicities add up to the degree, $2 + 2 = 4$.
+@fig-count-roots places the two roots by their [real part](#def-real-part) and [imaginary part](#def-imaginary-part).
+
+```{r}
+#| label: fig-count-roots
+#| fig-cap: "The two different roots, each labeled with its multiplicity"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   A plane with the real part on the horizontal axis and the imaginary part
+#|   on the vertical axis. Two points lie on the vertical axis: the root i at
+#|   height 1 and the root -i at height -1. Each is labeled "multiplicity 2".
+
+imaginary_part <- c(1, -1)
+root_label <- c("i: multiplicity 2", "-i: multiplicity 2")
+two_roots <- tibble::tibble(
+  real_part = 0, imaginary_part = imaginary_part, label = root_label
+)
+
+two_roots |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = real_part, y = imaginary_part, label = label) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_vline(xintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(colour = "firebrick", size = 3) +
+  ggplot2::geom_text(hjust = 0, nudge_x = 0.08) +
+  ggplot2::coord_equal(xlim = c(-2, 2), ylim = c(-2, 2)) +
+  ggplot2::labs(x = "Real part", y = "Imaginary part")
+```
+
+:::

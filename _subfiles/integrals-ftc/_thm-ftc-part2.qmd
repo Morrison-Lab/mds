@@ -1,0 +1,23 @@
+:::{#thm-ftc-part2}
+#### Fundamental Theorem of Calculus, Part 2 (evaluation theorem)
+
+Let $f$ be a continuous function on a closed interval $[a, b]$.
+The $F$ here may be *any* [antiderivative](calculus-integration.qmd#def-antiderivative) of $f$ --- not just the
+accumulation function from @thm-ftc-part1.
+If $F$ is an antiderivative of $f$ on $[a, b]$
+(i.e., $\deriv{x} F(x) = f(x)$ for all $x \in [a, b]$), then:
+
+$$\int_a^b f(x)\,dx = F(b) - F(a)$$ {#eq-ftc-part2}
+
+Equivalently, with $b$ replaced by a variable upper limit $x$,
+integrating the derivative of $F$ recovers the net change in $F$:
+
+$$\int_a^x F'(t)\,dt = F(x) - F(a)$$ {#eq-ftc-integral-of-deriv}
+
+or equivalently in Leibniz notation:
+
+$$\int_a^x \dif{F}{t}\,dt = F(x) - F(a)$$
+
+[@calclifesaver, Chapter 18; @larsonCalc11e, Theorem 4.9, p. 282]
+
+:::

@@ -1,0 +1,26 @@
+:::{#cor-count-roots}
+#### The multiplicities of the roots of a complex polynomial add up to its degree
+
+If a [complex polynomial](#def-complex-polynomial) has [degree](algebra-polynomials.qmd#def-polynomial-degree) at least one,
+then by @thm-complex-factorization the [multiplicities](#def-root-multiplicity) of its different [roots](#def-polynomial-root) add up to its degree.
+In symbols, if $\genfn$ has degree $\polydeg \ge 1$, then
+
+$$
+\sum_{\polyroot \in \bbC : \, \genfnf{\polyroot} = 0} \paren{\text{multiplicity of } \polyroot} = \polydeg.
+$$ {#eq-count-roots}
+
+:::
+
+::: proof
+
+By @eq-complex-factorization,
+$\genfnf{\cplxvar}$ is a product of $\polycoef{\polydeg}$ and the $\polydeg$ factors $\cplxvar - \polyroot_1, \ldots, \cplxvar - \polyroot_{\polydeg}$.
+A product of [complex numbers](#def-complex-number) is zero exactly when one of its factors is zero.
+The [leading coefficient](algebra-polynomials.qmd#def-polynomial-leading-coefficient) $\polycoef{\polydeg}$ is not zero.
+So $\cplxvar$ is a [root](#def-polynomial-root) of $\genfn$ exactly when $\cplxvar$ is in the list $\polyroot_1, \ldots, \polyroot_{\polydeg}$.
+
+The [multiplicity of a root](#def-root-multiplicity) counts the places that the root takes in this list.
+Each of the $\polydeg$ places holds exactly one root,
+so the [multiplicities](#def-root-multiplicity) add up to $\polydeg$.
+
+:::
