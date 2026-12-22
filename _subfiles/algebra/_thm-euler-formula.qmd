@@ -16,31 +16,31 @@ $$ {#eq-euler-formula}
 
 ::: proof
 
-The [powers](algebra-basics.qmd#def-power) of $\imagunit$ are $\imagunit^{2j} = \paren{-1}^j$ and $\imagunit^{2j+1} = \paren{-1}^j \imagunit$ (@exm-imaginary-unit-powers).
-Split the [partial sum](algebra-polynomials.qmd#def-partial-sum) with terms $k = 0, \ldots, 2m + 1$ into even and odd terms:
+The [powers](algebra-basics.qmd#def-power) of $\imagunit$ are $\imagunit^{2\sumidxalt} = \paren{-1}^{\sumidxalt}$ and $\imagunit^{2\sumidxalt+1} = \paren{-1}^{\sumidxalt} \imagunit$ (@exm-imaginary-unit-powers).
+Split the [partial sum](algebra-polynomials.qmd#def-partial-sum) with terms $\sumidx = 0, \ldots, 2\sumlast + 1$ into even and odd terms:
 
 $$
 \ba
-&\sum_{k=0}^{2m+1} \frac{\paren{\imagunit\angpar}^k}{k!}
+&\sum_{\sumidx=0}^{2\sumlast+1} \frac{\paren{\imagunit\angpar}^{\sumidx}}{\sumidx!}
 \\
-&= \sum_{j=0}^m \frac{\imagunit^{2j} \angpar^{2j}}{\paren{2j}!}
-+ \sum_{j=0}^m \frac{\imagunit^{2j+1} \angpar^{2j+1}}{\paren{2j+1}!}
-&& \text{(even and odd } k \text{)}
+&= \sum_{\sumidxalt=0}^{\sumlast} \frac{\imagunit^{2\sumidxalt} \angpar^{2\sumidxalt}}{\paren{2\sumidxalt}!}
++ \sum_{\sumidxalt=0}^{\sumlast} \frac{\imagunit^{2\sumidxalt+1} \angpar^{2\sumidxalt+1}}{\paren{2\sumidxalt+1}!}
+&& \text{(even and odd } \sumidx \text{)}
 \\
-&= \sum_{j=0}^m \frac{\paren{-1}^j \angpar^{2j}}{\paren{2j}!}
-+ \imagunit \sum_{j=0}^m \frac{\paren{-1}^j \angpar^{2j+1}}{\paren{2j+1}!}
+&= \sum_{\sumidxalt=0}^{\sumlast} \frac{\paren{-1}^{\sumidxalt} \angpar^{2\sumidxalt}}{\paren{2\sumidxalt}!}
++ \imagunit \sum_{\sumidxalt=0}^{\sumlast} \frac{\paren{-1}^{\sumidxalt} \angpar^{2\sumidxalt+1}}{\paren{2\sumidxalt+1}!}
 && \text{(powers of } \imagunit \text{)}
 \ea
 $$ {#eq-euler-split}
 
-As $m$ grows, the [real part](#def-real-part) approaches $\cosf{\angpar}$,
-because it is a partial sum of the [Taylor series of the cosine](calculus-taylor-series.qmd#exm-taylor-polynomial-cosine).
+As $\sumlast$ grows, the [real part](#def-real-part) approaches $\cosf{\angpar}$,
+because it is a partial sum of the [Taylor series of the cosine](calculus-taylor-series.qmd#exm-taylor-polynomial-cosine). <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it -->
 The [imaginary part](#def-imaginary-part) approaches $\sinf{\angpar}$,
-because it is a partial sum of the [Taylor series of the sine](calculus-taylor-series.qmd#exm-taylor-polynomial-sine).
+because it is a partial sum of the [Taylor series of the sine](calculus-taylor-series.qmd#exm-taylor-polynomial-sine). <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it -->
 
-A partial sum that ends at an even $k$ differs from the next one by a single term,
-whose [absolute value](#def-complex-modulus) $\abs{\angpar}^{k+1} / (k+1)!$ approaches $0$.
-So the partial sums that end at an even $k$ have the same [limit](#def-complex-limit),
+The partial sum that ends at $\sumidx = 2\sumlast$ lacks only the last term of this one,
+whose [absolute value](#def-complex-modulus) $\abs{\angpar}^{2\sumlast+1} / \paren{2\sumlast+1}!$ approaches $0$.
+So the partial sums that end at an even $\sumidx$ have the same [limit](#def-complex-limit),
 and @eq-euler-formula follows from @def-imaginary-exponential.
 
 :::

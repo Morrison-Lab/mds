@@ -2,10 +2,10 @@
 
 #### Put an imaginary number into the exponential series
 
-For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
-the [exponential function](algebra-exponentials.qmd#def-exponential-function) is the [sum](calculus-taylor-series.qmd#exm-taylor-polynomial-exponential) $\sum_{k=0}^\infty x^k / k!$.
-Put the [imaginary unit](#def-imaginary-unit) $\imagunit$ in place of $x$.
+For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$,
+the [exponential function](algebra-exponentials.qmd#def-exponential-function) is the [sum](calculus-taylor-series.qmd#exm-taylor-polynomial-exponential) $\sum_{\sumidx=0}^\infty \angpar^{\sumidx} / \sumidx!$. <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it -->
+Put the [imaginary unit](#def-imaginary-unit) $\imagunit$ in place of $\angpar$.
 
-What do the terms $k = 0, \ldots, 4$ add up to?
+What do the terms $\sumidx = 0, \ldots, 4$ add up to?
 
 :::

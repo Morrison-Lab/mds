@@ -62,7 +62,8 @@ plt.show()
 
 :::
 
-The first twelve terms of $\imagunit^n / n$, joined in order.
-Each step turns a quarter of the way around $0$ (the triangle) and moves closer to it.
+The first twelve terms of $\imagunit^{\termidx} / \termidx$, joined in order.
+Each step turns a quarter of the way around $0$ (the triangle)
+and moves closer to it.
 
 :::

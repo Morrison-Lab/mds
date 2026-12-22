@@ -13,13 +13,13 @@ $$ {#eq-polar-form-exists}
 
 ::: proof
 
-Let $a$ and $b$ be the [real part](#def-real-part) and the [imaginary part](#def-imaginary-part) of $\cplxvar$.
-The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\paren{a / \abs{\cplxvar}, b / \abs{\cplxvar}}$ is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle):
+Let $\reterm$ and $\imterm$ be the [real part](#def-real-part) and the [imaginary part](#def-imaginary-part) of $\cplxvar$.
+The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\paren{\reterm / \abs{\cplxvar}, \imterm / \abs{\cplxvar}}$ is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle):
 
 $$
 \ba
-\paren{\frac{a}{\abs{\cplxvar}}}^2 + \paren{\frac{b}{\abs{\cplxvar}}}^2
-&= \frac{a^2 + b^2}{\abs{\cplxvar}^2}
+\paren{\frac{\reterm}{\abs{\cplxvar}}}^2 + \paren{\frac{\imterm}{\abs{\cplxvar}}}^2
+&= \frac{\reterm^2 + \imterm^2}{\abs{\cplxvar}^2}
 && \text{(add the fractions)}
 \\
 &= 1
@@ -28,7 +28,7 @@ $$
 $$ {#eq-polar-unit}
 
 Let $\angpar$ be the counterclockwise distance along the unit circle from $(1, 0)$ to that point.
-Then $\cosf{\angpar} = a / \abs{\cplxvar}$ and $\sinf{\angpar} = b / \abs{\cplxvar}$,
+Then $\cosf{\angpar} = \reterm / \abs{\cplxvar}$ and $\sinf{\angpar} = \imterm / \abs{\cplxvar}$,
 by the definitions of the [cosine](algebra-trigonometry.qmd#def-cosine-sine) and the [sine](algebra-trigonometry.qmd#def-sine).
 So:
 
@@ -38,11 +38,11 @@ $$
 &= \abs{\cplxvar} \paren{\cosf{\angpar} + \imagunit \, \sinf{\angpar}}
 && \text{(@thm-euler-formula)}
 \\
-&= a + b\,\imagunit
+&= \reterm + \imterm\,\imagunit
 && \text{(substitute and multiply)}
 \\
 &= \cplxvar
-&& \text{(definitions of } a \text{ and } b \text{)}
+&& \text{(definitions of } \reterm \text{ and } \imterm \text{)}
 \ea
 $$ {#eq-polar-form-proof}
 

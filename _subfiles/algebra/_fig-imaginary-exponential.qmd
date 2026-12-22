@@ -60,11 +60,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 sums_ie = np.cumsum([(2j)**k / math.factorial(k) for k in range(8)])
+limit_ie = np.exp(2j)
 turn_ie = np.linspace(0, 2 * np.pi, 201)
+circle_ie = np.exp(1j * turn_ie)
 fig, ax = plt.subplots(figsize=(4.5, 4.5), layout="constrained")
-ax.plot(np.cos(turn_ie), np.sin(turn_ie), color="grey")
+ax.plot(circle_ie.real, circle_ie.imag, color="grey")
 ax.plot(sums_ie.real, sums_ie.imag, marker="o", color="#0072B2")
-ax.plot(np.cos(2), np.sin(2), marker="^", markersize=9, color="#D55E00")
+ax.plot(limit_ie.real, limit_ie.imag, marker="^", markersize=9, color="#D55E00")
 ax.set_aspect("equal")
 ax.set_xlabel("real part")
 ax.set_ylabel("imaginary part")
@@ -73,7 +75,7 @@ plt.show()
 
 :::
 
-The [partial sums](algebra-polynomials.qmd#def-partial-sum) of the [exponential](#def-imaginary-exponential) [series](algebra-polynomials.qmd#def-infinite-sum) at $2\,\imagunit$, for $n = 0, \ldots, 7$, joined in order.
+The [partial sums](algebra-polynomials.qmd#def-partial-sum) of the [exponential](#def-imaginary-exponential) [series](algebra-polynomials.qmd#def-infinite-sum) at $2\,\imagunit$, for $\termidx = 0, \ldots, 7$, joined in order.
 They approach the triangle at $\cosf{2} + \imagunit \, \sinf{2} \approx -0.416 + 0.909\,\imagunit$,
 which is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle).
 

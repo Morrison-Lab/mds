@@ -8,7 +8,7 @@ is the [limit](#def-complex-limit) of the [partial sums](algebra-polynomials.qmd
 [@wikipedia_eulers_formula]:
 
 $$
-\e{\imagunit\angpar} \eqdef \lim_{n \to \infty} \sum_{k=0}^n \frac{\paren{\imagunit\angpar}^k}{k!}
+\e{\imagunit\angpar} \eqdef \lim_{\termidx \to \infty} \sum_{\sumidx=0}^{\termidx} \frac{\paren{\imagunit\angpar}^{\sumidx}}{\sumidx!}
 $$ {#eq-imaginary-exponential}
 
 :::

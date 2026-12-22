@@ -9,11 +9,11 @@ $$
 &= \sqrt{2} \paren{\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\,\imagunit}
 && \text{(factor out } \sqrt{2} \text{)}
 \\
-&= \sqrt{2} \, \e{\imagunit\pi/4}
+&= \sqrt{2} \, \e{\imagunit\circconst/4}
 && \text{(@exm-euler-formula)}
 \ea
 $$ {#eq-polar-one-plus-i}
 
-So $c = \sqrt{2}$ and $\angpar = \pi/4$.
+So $\angpar = \circconst/4$.
 
 :::

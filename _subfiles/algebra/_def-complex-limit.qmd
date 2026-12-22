@@ -9,12 +9,12 @@ is the complex number whose [real part](#def-real-part) is the [limit](algebra-p
 and whose [imaginary part](#def-imaginary-part) is the limit of the imaginary parts,
 when both of those limits exist
 [@wikipedia_limit_of_a_sequence].
-In symbols, for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $a_n$ and $b_n$:
+In symbols, for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\reterm_{\termidx}$ and $\imterm_{\termidx}$:
 
 $$
-\lim_{n \to \infty} \paren{a_n + b_n\,\imagunit}
-\eqdef \lim_{n \to \infty} a_n
-+ \paren{\lim_{n \to \infty} b_n} \imagunit
+\lim_{\termidx \to \infty} \paren{\reterm_{\termidx} + \imterm_{\termidx}\,\imagunit}
+\eqdef \lim_{\termidx \to \infty} \reterm_{\termidx}
++ \paren{\lim_{\termidx \to \infty} \imterm_{\termidx}} \imagunit
 $$ {#eq-complex-limit}
 
 :::

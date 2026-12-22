@@ -16,7 +16,7 @@ $$ {#eq-polar-three-four}
 @fig-polar-form shows both factors: how long the arrow is,
 and the place where it crosses the unit circle.
 
-Adding a full turn, $2\pi$, to the angle gives another [polar form](#def-polar-form) of the same number.
+Adding a full turn, $2\circconst$, to the angle gives another [polar form](#def-polar-form) of the same number.
 
 {{< include /mds/_subfiles/algebra/_fig-polar-form.qmd >}}
 

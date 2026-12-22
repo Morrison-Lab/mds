@@ -48,12 +48,14 @@ import numpy as np
 
 angles_ef = np.pi * np.array([0, 1 / 4, 1 / 2, 1])
 labels_ef = ["0", "\u03c0/4", "\u03c0/2", "\u03c0"]
+points_ef = np.exp(1j * angles_ef)
 turn_ef = np.linspace(0, 2 * np.pi, 201)
+circle_ef = np.exp(1j * turn_ef)
 fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
-ax.plot(np.cos(turn_ef), np.sin(turn_ef), color="grey")
-ax.plot(np.cos(angles_ef), np.sin(angles_ef), "o", color="#0072B2")
-for angle, label in zip(angles_ef, labels_ef):
-    ax.text(1.2 * np.cos(angle), 1.2 * np.sin(angle), label,
+ax.plot(circle_ef.real, circle_ef.imag, color="grey")
+ax.plot(points_ef.real, points_ef.imag, "o", color="#0072B2")
+for point, label in zip(1.2 * points_ef, labels_ef):
+    ax.text(point.real, point.imag, label,
             ha="center", va="center")
 ax.set_xlim(-1.4, 1.4)
 ax.set_ylim(-1.4, 1.4)

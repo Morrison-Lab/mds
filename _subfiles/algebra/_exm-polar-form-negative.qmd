@@ -12,7 +12,7 @@ $$
 &= 2 \cd \paren{-1}
 && \text{(factor out } 2 \text{)}
 \\
-&= 2 \, \e{\imagunit\pi}
+&= 2 \, \e{\imagunit\circconst}
 && \text{(@eq-euler-half-turn)}
 \ea
 $$ {#eq-polar-negative}

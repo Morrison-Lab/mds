@@ -1,8 +1,8 @@
 ::: {#exm-complex-limit}
 
-#### Powers of the imaginary unit divided by $n$
+#### Powers of the imaginary unit divided by $\termidx$
 
-By @exm-imaginary-unit-powers, the terms $\imagunit^n / n$ start with
+By @exm-imaginary-unit-powers, the terms $\imagunit^{\termidx} / \termidx$ start with
 
 $$
 \imagunit, \; -\tfrac{1}{2}, \; -\tfrac{1}{3}\,\imagunit, \; \tfrac{1}{4}, \; \tfrac{1}{5}\,\imagunit, \; \ldots

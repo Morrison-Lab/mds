@@ -1,19 +1,19 @@
 ::: {#cor-euler-identity}
 
-#### Euler's identity: the exponential of $\imagunit\pi$ is $-1$
+#### Euler's identity: the exponential of $\imagunit\circconst$ is $-1$
 
-The [exponential](#def-imaginary-exponential) of $\imagunit\pi$, plus one, is zero
+The [exponential](#def-imaginary-exponential) of $\imagunit\circconst$, plus one, is zero
 [@wikipedia_eulers_identity]:
 
 $$
-\e{\imagunit\pi} + 1 = 0
+\e{\imagunit\circconst} + 1 = 0
 $$ {#eq-euler-identity}
 
 :::
 
 ::: proof
 
-By @thm-euler-formula, $\e{\imagunit\pi} = \cosf{\pi} + \imagunit \, \sinf{\pi} = -1$.
+By @thm-euler-formula, $\e{\imagunit\circconst} = \cosf{\circconst} + \imagunit \, \sinf{\circconst} = -1$.
 Add $1$ to both sides.
 
 :::
