@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 09:01:54 (PST)
+Last modified: 2026-12-22 15:04:53 (PST)
 
 > **NOTE:**
 >
@@ -748,10 +748,12 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> **Definition 12 (Exponential of an imaginary number)** For a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\theta$, the **exponential** of the imaginary number $i\theta$ is the [limit](#def-complex-limit) of the [partial sums](algebra-polynomials.llms.md#def-partial-sum) of the exponential [series](algebra-polynomials.llms.md#def-infinite-sum) at $i\theta$ [\[10\]](#ref-wikipedia_eulers_formula):
+> **Definition 12 (Exponential of an imaginary number)** For a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\theta$, the **exponential** of the imaginary number $i\theta$ is the [limit](#def-complex-limit) of the [partial sums](algebra-polynomials.llms.md#def-partial-sum) of the terms $\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!$ [\[10\]](#ref-wikipedia_eulers_formula):
 >
 > $$\text{e}^{i\theta} \stackrel{\text{def}}{=}\lim_{n\to \infty} \sum_{k=0}^{n} \frac{\mathopen{}\left(i\theta\right)\mathclose{}^{k}}{k!}
 > \tag{16}$$
+>
+> Partial sums and [powers](algebra-basics.llms.md#def-power) of [complex numbers](#def-complex-number) are defined as they are for real numbers: a partial sum adds the first terms of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence), and a power multiplies copies of one number.
 
 > **NOTE:**
 >
@@ -819,13 +821,13 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > >
 > > ## R
 > >
-> > [![The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i.](algebra-complex_files/figure-html/imaginary-exponential-r-3.png)](algebra-complex_files/figure-html/imaginary-exponential-r-3.png "Figure 4: The partial sums of the exponential series at 2\,i, for n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle.")
+> > [![The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i.](algebra-complex_files/figure-html/imaginary-exponential-r-3.png)](algebra-complex_files/figure-html/imaginary-exponential-r-3.png "Figure 4: The partial sums for the exponential of 2\,i, with n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle.")
 > >
 > > ## Python
 > >
-> > [![The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i.](algebra-complex_files/figure-html/imaginary-exponential-python-1.png)](algebra-complex_files/figure-html/imaginary-exponential-python-1.png "Figure 4: The partial sums of the exponential series at 2\,i, for n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle.")
+> > [![The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i.](algebra-complex_files/figure-html/imaginary-exponential-python-1.png)](algebra-complex_files/figure-html/imaginary-exponential-python-1.png "Figure 4: The partial sums for the exponential of 2\,i, with n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle.")
 > >
-> > Figure 4: The [partial sums](algebra-polynomials.llms.md#def-partial-sum) of the [exponential](#def-imaginary-exponential) [series](algebra-polynomials.llms.md#def-infinite-sum) at $2\,i$, for $n= 0, \ldots, 7$, joined in order. They approach the triangle at ${\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i$, which is on the [unit circle](algebra-trigonometry.llms.md#def-unit-circle).
+> > Figure 4: The [partial sums](algebra-polynomials.llms.md#def-partial-sum) for the [exponential](#def-imaginary-exponential) of $2\,i$, with $n= 0, \ldots, 7$, joined in order. They approach the triangle at ${\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i$, which is on the [unit circle](algebra-trigonometry.llms.md#def-unit-circle).
 
 > **NOTE:**
 >
@@ -993,7 +995,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 >
 > **Definition 13 (Polar form)**  
 >
-> A **polar form** of a nonzero [complex number](#def-complex-number) is its [absolute value](#def-complex-modulus) times the [exponential of an imaginary number](#def-imaginary-exponential) [\[3\]](#ref-wikipedia_complex_number). In symbols, for a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\theta$:
+> A **polar form** of a nonzero [complex number](#def-complex-number) is its [absolute value](#def-complex-modulus) times the [exponential of an imaginary number](#def-imaginary-exponential) [\[3\]](#ref-wikipedia_complex_number). In symbols, for some [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\theta$:
 >
 > $$z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 > \tag{24}$$

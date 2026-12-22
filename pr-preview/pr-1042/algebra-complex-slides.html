@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 09:01:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 15:04:53 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
 </section><section class="slide level2"><div id="def-imaginary-unit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Imaginary unit)</strong></span> The <strong>imaginary unit</strong> <span class="math inline">\(i\)</span> is a number whose square is <span class="math inline">\(-1\)</span> <span class="citation" data-cites="wikipedia_imaginary_unit"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
@@ -1122,10 +1122,11 @@ Figure&nbsp;3: The first twelve terms of <span class="math inline">\(i^{n} / n\)
 <p>For comparison, <span class="math inline">\({\cos\mathopen{}\left(1\right)\mathclose{}} \approx 0.540\)</span> and <span class="math inline">\({\sin\mathopen{}\left(1\right)\mathclose{}} \approx 0.841\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-imaginary-exponential" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Exponential of an imaginary number)</strong></span> For a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <strong>exponential</strong> of the imaginary number <span class="math inline">\(i\theta\)</span> is the <a href="#/def-complex-limit">limit</a> of the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of the exponential <a href="./algebra-polynomials.html#def-infinite-sum">series</a> at <span class="math inline">\(i\theta\)</span> <span class="citation" data-cites="wikipedia_eulers_formula"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 12 (Exponential of an imaginary number)</strong></span> For a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <strong>exponential</strong> of the imaginary number <span class="math inline">\(i\theta\)</span> is the <a href="#/def-complex-limit">limit</a> of the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of the terms <span class="math inline">\(\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!\)</span> <span class="citation" data-cites="wikipedia_eulers_formula"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
 <p><span id="eq-imaginary-exponential"><span class="math display">\[
 \text{e}^{i\theta} \stackrel{\text{def}}{=}\lim_{n\to \infty} \sum_{k=0}^{n} \frac{\mathopen{}\left(i\theta\right)\mathclose{}^{k}}{k!}
 \tag{16}\]</span></span></p>
+<p>Partial sums and <a href="./algebra-basics.html#def-power">powers</a> of <a href="#/def-complex-number">complex numbers</a> are defined as they are for real numbers: a partial sum adds the first terms of a <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a>, and a power multiplies copies of one number.</p>
 </div>
 </section><section class="slide level2"><div id="exm-imaginary-exponential" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Partial sums of the exponential series at <span class="math inline">\(2\,i\)</span>)</strong></span> For <span class="math inline">\(\theta= 2\)</span>, the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> in <a href="#/eq-imaginary-exponential" class="quarto-xref">Equation&nbsp;16</a> start with</p>
@@ -1178,7 +1179,7 @@ Figure&nbsp;3: The first twelve terms of <span class="math inline">\(i^{n} / n\)
 <span id="cb8-17"><a aria-label="17"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-imaginary-exponential" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-imaginary-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of the <a href="#/def-imaginary-exponential">exponential</a> <a href="./algebra-polynomials.html#def-infinite-sum">series</a> at <span class="math inline">\(2\,i\)</span>, for <span class="math inline">\(n= 0, \ldots, 7\)</span>, joined in order. They approach the triangle at <span class="math inline">\({\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i\)</span>, which is on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>.
+Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> for the <a href="#/def-imaginary-exponential">exponential</a> of <span class="math inline">\(2\,i\)</span>, with <span class="math inline">\(n= 0, \ldots, 7\)</span>, joined in order. They approach the triangle at <span class="math inline">\({\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i\)</span>, which is on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>.
 </figcaption><div aria-describedby="fig-imaginary-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
@@ -1190,7 +1191,7 @@ Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="algebra-complex_files/figure-html/imaginary-exponential-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The partial sums of the exponential series at 2\,i, for n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle."><img data-src="algebra-complex_files/figure-html/imaginary-exponential-r-3.png" alt="The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i." width="432"></a></p>
+<figure><p><a href="algebra-complex_files/figure-html/imaginary-exponential-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The partial sums for the exponential of 2\,i, with n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle."><img data-src="algebra-complex_files/figure-html/imaginary-exponential-r-3.png" alt="The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -1200,7 +1201,7 @@ Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="algebra-complex_files/figure-html/imaginary-exponential-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;4: The partial sums of the exponential series at 2\,i, for n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle."><img data-src="algebra-complex_files/figure-html/imaginary-exponential-python-1.png" alt="The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i." width="432"></a></p>
+<figure><p><a href="algebra-complex_files/figure-html/imaginary-exponential-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;4: The partial sums for the exponential of 2\,i, with n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle."><img data-src="algebra-complex_files/figure-html/imaginary-exponential-python-1.png" alt="The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -1379,7 +1380,7 @@ Figure&nbsp;5: The numbers <span class="math inline">\(\text{e}^{i\theta}\)</spa
 </section><section class="slide level2"><div id="def-polar-form" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Polar form)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's title redirects to the complex number article cited here -->
-<p>A <strong>polar form</strong> of a nonzero <a href="#/def-complex-number">complex number</a> is its <a href="#/def-complex-modulus">absolute value</a> times the <a href="#/def-imaginary-exponential">exponential of an imaginary number</a> <span class="citation" data-cites="wikipedia_complex_number"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. In symbols, for a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>:</p>
+<p>A <strong>polar form</strong> of a nonzero <a href="#/def-complex-number">complex number</a> is its <a href="#/def-complex-modulus">absolute value</a> times the <a href="#/def-imaginary-exponential">exponential of an imaginary number</a> <span class="citation" data-cites="wikipedia_complex_number"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. In symbols, for some <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>:</p>
 <p><span id="eq-polar-form"><span class="math display">\[
 z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 \tag{24}\]</span></span></p>
