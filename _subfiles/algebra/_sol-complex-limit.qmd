@@ -1,0 +1,9 @@
+::: {#sol-complex-limit}
+
+The [real part](#def-real-part) $1 + 1/n$ approaches $1$,
+and the [imaginary part](#def-imaginary-part) $2/n$ approaches $0$.
+So the terms approach $1 + 0\,\imagunit = 1$.
+
+For example, $\cplxvar_{10} = 1.1 + 0.2\,\imagunit$ and $\cplxvar_{1000} = 1.001 + 0.002\,\imagunit$.
+
+:::

@@ -1,0 +1,71 @@
+::: {#fig-euler-formula}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: euler-formula-r
+#| fig-alt: >-
+#|   The complex plane with the unit circle as a gray curve. Four labeled
+#|   points on it go counterclockwise from the right: angle 0 at 1, angle
+#|   pi/4 at about 0.71 + 0.71i, angle pi/2 at i, and angle pi at -1.
+#| fig-height: 4
+#| fig-width: 4
+angles_ef <- pi * c(0, 1 / 4, 1 / 2, 1)
+labels_ef <- c("0", "\u03c0/4", "\u03c0/2", "\u03c0")
+points_ef <- tibble::tibble(turn = angles_ef, label = labels_ef)
+points_ef <- dplyr::mutate(points_ef, re = cos(turn), im = sin(turn))
+turn_ef <- seq(0, 2 * pi, length.out = 201)
+circle_ef <- tibble::tibble(turn = turn_ef)
+circle_ef <- dplyr::mutate(circle_ef, re = cos(turn), im = sin(turn))
+circle_ef <- labelled::set_variable_labels(
+  circle_ef,
+  re = "real part", im = "imaginary part"
+)
+label_ef <- ggplot2::aes(x = 1.2 * re, y = 1.2 * im, label = label)
+points_ef |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = re, y = im) +
+  ggplot2::geom_path(data = circle_ef, colour = "grey50") +
+  ggplot2::geom_point(colour = "#0072B2", size = 3) +
+  ggplot2::geom_text(label_ef) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: euler-formula-python
+#| fig-alt: >-
+#|   The complex plane with the unit circle as a gray curve. Four labeled
+#|   points on it go counterclockwise from the right: angle 0 at 1, angle
+#|   pi/4 at about 0.71 + 0.71i, angle pi/2 at i, and angle pi at -1.
+#| fig-height: 4
+#| fig-width: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+angles_ef = np.pi * np.array([0, 1 / 4, 1 / 2, 1])
+labels_ef = ["0", "\u03c0/4", "\u03c0/2", "\u03c0"]
+turn_ef = np.linspace(0, 2 * np.pi, 201)
+fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+ax.plot(np.cos(turn_ef), np.sin(turn_ef), color="grey")
+ax.plot(np.cos(angles_ef), np.sin(angles_ef), "o", color="#0072B2")
+for angle, label in zip(angles_ef, labels_ef):
+    ax.text(1.2 * np.cos(angle), 1.2 * np.sin(angle), label,
+            ha="center", va="center")
+ax.set_xlim(-1.4, 1.4)
+ax.set_ylim(-1.4, 1.4)
+ax.set_aspect("equal")
+ax.set_xlabel("real part")
+ax.set_ylabel("imaginary part")
+plt.show()
+```
+
+:::
+
+The numbers $\e{\imagunit\angpar}$ for four [angles](algebra-trigonometry.qmd#def-angle-unit-circle) $\angpar$, each labeled with its angle.
+All four are on the [unit circle](algebra-trigonometry.qmd#def-unit-circle), at a distance $\angpar$ along it from $1$.
+
+:::

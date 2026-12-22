@@ -1,0 +1,7 @@
+::: {#exr-euler-identity}
+
+#### A half turn and a full turn
+
+What does @thm-euler-formula give for $\e{\imagunit\pi}$ and $\e{2\pi\imagunit}$?
+
+:::

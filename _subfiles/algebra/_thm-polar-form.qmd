@@ -1,0 +1,51 @@
+::: {#thm-polar-form}
+
+#### Every nonzero complex number has a polar form
+
+For every nonzero [complex number](#def-complex-number) $\cplxvar$,
+there is a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$ with
+
+$$
+\cplxvar = \abs{\cplxvar} \, \e{\imagunit\angpar}
+$$ {#eq-polar-form-exists}
+
+:::
+
+::: proof
+
+Let $a$ and $b$ be the [real part](#def-real-part) and the [imaginary part](#def-imaginary-part) of $\cplxvar$.
+The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\paren{a / \abs{\cplxvar}, b / \abs{\cplxvar}}$ is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle):
+
+$$
+\ba
+\paren{\frac{a}{\abs{\cplxvar}}}^2 + \paren{\frac{b}{\abs{\cplxvar}}}^2
+&= \frac{a^2 + b^2}{\abs{\cplxvar}^2}
+&& \text{(add the fractions)}
+\\
+&= 1
+&& \text{(@def-complex-modulus)}
+\ea
+$$ {#eq-polar-unit}
+
+Let $\angpar$ be the counterclockwise distance along the unit circle from $(1, 0)$ to that point.
+Then $\cosf{\angpar} = a / \abs{\cplxvar}$ and $\sinf{\angpar} = b / \abs{\cplxvar}$,
+by the definitions of the [cosine](algebra-trigonometry.qmd#def-cosine-sine) and the [sine](algebra-trigonometry.qmd#def-sine).
+So:
+
+$$
+\ba
+\abs{\cplxvar} \, \e{\imagunit\angpar}
+&= \abs{\cplxvar} \paren{\cosf{\angpar} + \imagunit \, \sinf{\angpar}}
+&& \text{(@thm-euler-formula)}
+\\
+&= a + b\,\imagunit
+&& \text{(substitute and multiply)}
+\\
+&= \cplxvar
+&& \text{(definitions of } a \text{ and } b \text{)}
+\ea
+$$ {#eq-polar-form-proof}
+
+<!-- no-figure: @exm-polar-form, just before this theorem, draws this circle and point for one number -->
+
+:::

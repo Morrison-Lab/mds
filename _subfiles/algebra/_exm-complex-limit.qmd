@@ -1,0 +1,20 @@
+::: {#exm-complex-limit}
+
+#### Powers of the imaginary unit divided by $n$
+
+By @exm-imaginary-unit-powers, the terms $\imagunit^n / n$ start with
+
+$$
+\imagunit, \; -\tfrac{1}{2}, \; -\tfrac{1}{3}\,\imagunit, \; \tfrac{1}{4}, \; \tfrac{1}{5}\,\imagunit, \; \ldots
+$$ {#eq-complex-limit-powers}
+
+The [real parts](#def-real-part) $0, -\tfrac{1}{2}, 0, \tfrac{1}{4}, 0, \ldots$ have [limit](algebra-polynomials.qmd#def-sequence-limit) $0$,
+and so do the [imaginary parts](#def-imaginary-part) $1, 0, -\tfrac{1}{3}, 0, \tfrac{1}{5}, \ldots$.
+So the [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) has limit $0 + 0\,\imagunit = 0$.
+
+@fig-complex-limit draws the terms as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) that turn around $0$
+as they approach it.
+
+{{< include /mds/_subfiles/algebra/_fig-complex-limit.qmd >}}
+
+:::

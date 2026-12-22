@@ -1,0 +1,17 @@
+::: {#exm-imaginary-exponential}
+
+#### Partial sums of the exponential series at $2\,\imagunit$
+
+For $\angpar = 2$, the [partial sums](algebra-polynomials.qmd#def-partial-sum) in @eq-imaginary-exponential start with
+
+$$
+1, \; 1 + 2\,\imagunit, \; -1 + 2\,\imagunit, \; -1 + \tfrac{2}{3}\,\imagunit, \; -\tfrac{1}{3} + \tfrac{2}{3}\,\imagunit, \; \ldots
+$$ {#eq-imaginary-exponential-path}
+
+@fig-imaginary-exponential draws them as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the plane,
+with the [real part](#def-real-part) on the horizontal axis
+and the [imaginary part](#def-imaginary-part) on the vertical axis.
+
+{{< include /mds/_subfiles/algebra/_fig-imaginary-exponential.qmd >}}
+
+:::

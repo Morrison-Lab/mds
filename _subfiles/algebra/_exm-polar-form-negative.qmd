@@ -1,0 +1,22 @@
+::: {#exm-polar-form-negative}
+
+#### Polar form of a negative number
+
+Take $\cplxvar = -2$.
+Its [absolute value](#def-complex-modulus) is $2$,
+and its [polar form](#def-polar-form) uses the half turn of @exr-euler-identity:
+
+$$
+\ba
+-2
+&= 2 \cd \paren{-1}
+&& \text{(factor out } 2 \text{)}
+\\
+&= 2 \, \e{\imagunit\pi}
+&& \text{(@eq-euler-half-turn)}
+\ea
+$$ {#eq-polar-negative}
+
+<!-- no-figure: the number is one point on the horizontal axis -->
+
+:::

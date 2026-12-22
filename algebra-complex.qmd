@@ -12,6 +12,12 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
 []{#sec-complex-numbers}
 
 {{< include mds/_subfiles/algebra/_sec_algebra_complex.qmd >}}

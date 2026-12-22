@@ -1,0 +1,16 @@
+::: {#def-polar-form}
+
+#### Polar form
+
+<!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's title redirects to the complex number article cited here -->
+
+A **polar form** of a nonzero [complex number](#def-complex-number)
+is its [absolute value](#def-complex-modulus) times the [exponential of an imaginary number](#def-imaginary-exponential)
+[@wikipedia_complex_number].
+In symbols, for a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$:
+
+$$
+\cplxvar = \abs{\cplxvar} \, \e{\imagunit\angpar}
+$$ {#eq-polar-form}
+
+:::

@@ -1,0 +1,46 @@
+::: {#thm-euler-formula}
+
+#### Euler's formula: the exponential of $\imagunit\angpar$ is a point of the unit circle
+
+For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$,
+the [exponential](#def-imaginary-exponential) of $\imagunit\angpar$ is a [complex number](#def-complex-number).
+Its [real part](#def-real-part) is the [cosine](algebra-trigonometry.qmd#def-cosine-sine) of $\angpar$,
+and its [imaginary part](#def-imaginary-part) is the [sine](algebra-trigonometry.qmd#def-sine) of $\angpar$
+[@wikipedia_eulers_formula]:
+
+$$
+\e{\imagunit\angpar} = \cosf{\angpar} + \imagunit \, \sinf{\angpar}
+$$ {#eq-euler-formula}
+
+:::
+
+::: proof
+
+The [powers](algebra-basics.qmd#def-power) of $\imagunit$ are $\imagunit^{2j} = \paren{-1}^j$ and $\imagunit^{2j+1} = \paren{-1}^j \imagunit$ (@exm-imaginary-unit-powers).
+Split the [partial sum](algebra-polynomials.qmd#def-partial-sum) with terms $k = 0, \ldots, 2m + 1$ into even and odd terms:
+
+$$
+\ba
+&\sum_{k=0}^{2m+1} \frac{\paren{\imagunit\angpar}^k}{k!}
+\\
+&= \sum_{j=0}^m \frac{\imagunit^{2j} \angpar^{2j}}{\paren{2j}!}
++ \sum_{j=0}^m \frac{\imagunit^{2j+1} \angpar^{2j+1}}{\paren{2j+1}!}
+&& \text{(even and odd } k \text{)}
+\\
+&= \sum_{j=0}^m \frac{\paren{-1}^j \angpar^{2j}}{\paren{2j}!}
++ \imagunit \sum_{j=0}^m \frac{\paren{-1}^j \angpar^{2j+1}}{\paren{2j+1}!}
+&& \text{(powers of } \imagunit \text{)}
+\ea
+$$ {#eq-euler-split}
+
+As $m$ grows, the [real part](#def-real-part) approaches $\cosf{\angpar}$,
+because it is a partial sum of the [Taylor series of the cosine](calculus-taylor-series.qmd#exm-taylor-polynomial-cosine).
+The [imaginary part](#def-imaginary-part) approaches $\sinf{\angpar}$,
+because it is a partial sum of the [Taylor series of the sine](calculus-taylor-series.qmd#exm-taylor-polynomial-sine).
+
+A partial sum that ends at an even $k$ differs from the next one by a single term,
+whose [absolute value](#def-complex-modulus) $\abs{\angpar}^{k+1} / (k+1)!$ approaches $0$.
+So the partial sums that end at an even $k$ have the same [limit](#def-complex-limit),
+and @eq-euler-formula follows from @def-imaginary-exponential.
+
+:::

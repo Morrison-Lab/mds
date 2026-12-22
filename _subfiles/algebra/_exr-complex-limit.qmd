@@ -1,0 +1,13 @@
+::: {#exr-complex-limit}
+
+#### A sequence that approaches a complex number
+
+For each [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer) $n$, let
+
+$$
+\cplxvar_n \eqdef \paren{1 + \frac{1}{n}} + \frac{2}{n}\,\imagunit.
+$$ {#eq-complex-limit-sequence}
+
+What number do the terms approach as $n$ grows?
+
+:::

@@ -1,0 +1,20 @@
+::: {#sol-imaginary-exponential}
+
+$$
+\ba
+&1 + \imagunit + \frac{\imagunit^2}{2!} + \frac{\imagunit^3}{3!} + \frac{\imagunit^4}{4!}
+\\
+&= 1 + \imagunit - \frac{1}{2} - \frac{\imagunit}{6} + \frac{1}{24}
+&& \text{(@exm-imaginary-unit-powers)}
+\\
+&= \paren{1 + \frac{1}{24} - \frac{1}{2}} + \frac{5}{6}\,\imagunit
+&& \text{(@thm-complex-arithmetic)}
+\\
+&\approx 0.542 + 0.833\,\imagunit
+&& \text{(add)}
+\ea
+$$ {#eq-imaginary-exponential-sum}
+
+For comparison, $\cosf{1} \approx 0.540$ and $\sinf{1} \approx 0.841$.
+
+:::

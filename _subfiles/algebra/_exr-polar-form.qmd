@@ -1,0 +1,9 @@
+::: {#exr-polar-form}
+
+#### Write $1 + \imagunit$ with an exponential
+
+For which positive number $c$ and which [angle](algebra-trigonometry.qmd#def-angle-unit-circle) $\angpar$ is $1 + \imagunit = c \, \e{\imagunit\angpar}$?
+
+<!-- no-figure: the task is a calculation, and a drawing would show its answer -->
+
+:::

@@ -1,0 +1,68 @@
+::: {#fig-complex-limit}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: complex-limit-r
+#| fig-alt: >-
+#|   The complex plane with twelve blue points joined by line segments, for
+#|   n from 1 to 12. The path starts at i, goes left to -1/2, down to -i/3,
+#|   right to 1/4, up to i/5, and keeps turning counterclockwise in smaller
+#|   and smaller steps around a vermilion triangle at 0.
+#| fig-height: 4
+#| fig-width: 4
+indexes_cl <- 1:12
+powers_cl <- complex(real = 0, imaginary = 1)^indexes_cl
+terms_cl <- powers_cl / indexes_cl
+real_cl <- Re(terms_cl)
+imaginary_cl <- Im(terms_cl)
+path_cl <- tibble::tibble(re = real_cl, im = imaginary_cl)
+limit_cl <- tibble::tibble(re = 0, im = 0)
+path_cl <- labelled::set_variable_labels(
+  path_cl,
+  re = "real part", im = "imaginary part"
+)
+path_cl |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = re, y = im) +
+  ggplot2::geom_path(colour = "#0072B2") +
+  ggplot2::geom_point(colour = "#0072B2", size = 2) +
+  ggplot2::geom_point(
+    data = limit_cl, colour = "#D55E00", shape = 17, size = 3
+  ) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: complex-limit-python
+#| fig-alt: >-
+#|   The complex plane with twelve blue points joined by line segments, for
+#|   n from 1 to 12. The path starts at i, goes left to -1/2, down to -i/3,
+#|   right to 1/4, up to i/5, and keeps turning counterclockwise in smaller
+#|   and smaller steps around a vermilion triangle at 0.
+#| fig-height: 4
+#| fig-width: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+indexes_cl = np.arange(1, 13)
+terms_cl = 1j**indexes_cl / indexes_cl
+fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+ax.plot(terms_cl.real, terms_cl.imag, marker="o", color="#0072B2")
+ax.plot(0, 0, marker="^", markersize=9, color="#D55E00")
+ax.set_aspect("equal")
+ax.set_xlabel("real part")
+ax.set_ylabel("imaginary part")
+plt.show()
+```
+
+:::
+
+The first twelve terms of $\imagunit^n / n$, joined in order.
+Each step turns a quarter of the way around $0$ (the triangle) and moves closer to it.
+
+:::
