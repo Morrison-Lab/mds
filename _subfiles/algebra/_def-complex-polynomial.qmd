@@ -7,7 +7,7 @@ $$
 \genfnf{\cplxvar} = \polycoef{\polydeg} \cplxvar^{\polydeg} + \polycoef{\polydeg - 1} \cplxvar^{\polydeg - 1} + \cdots + \polycoef{1} \cplxvar + \polycoef{0}
 $$ {#eq-complex-polynomial}
 
-for some [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $\polydeg \ge 0$
+for some [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $\polydeg \ge 0$ <!-- mcs defines the integers on divisibility.html; its number-systems.html holds no def-integers id -->
 and [complex numbers](#def-complex-number) $\polycoef{0}, \ldots, \polycoef{\polydeg}$ with $\polycoef{\polydeg} \ne 0$
 [@axler2024linear, Chapter 4, p. 122; @wikipedia_complex_polynomial].
 

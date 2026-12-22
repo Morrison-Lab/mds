@@ -27,11 +27,11 @@ so $-\imagunit$ is a root too:
 $$
 \ba
 \genfnf{-\imagunit}
-&= \powf{-\imagunit}{2} + 1
+&= \sqf{-\imagunit} + 1
 && \text{(substitute } \cplxvar = -\imagunit \text{)}
 \\
 &= -1 + 1
-&& \text{(} \powf{-\imagunit}{2} = -1 \text{)}
+&& \text{(} \sqf{-\imagunit} = -1 \text{)}
 \\
 &= 0
 && \text{(add)}

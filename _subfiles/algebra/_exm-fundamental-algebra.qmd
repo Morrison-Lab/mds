@@ -9,7 +9,7 @@ One root is $1 + \imagunit$:
 $$
 \ba
 \genfnf{1 + \imagunit}
-&= \powf{1 + \imagunit}{2} - 2 \paren{1 + \imagunit} + 2
+&= \sqf{1 + \imagunit} - 2 \paren{1 + \imagunit} + 2
 && \text{(substitute } \cplxvar = 1 + \imagunit \text{)}
 \\
 &= \paren{1 + 2 \imagunit + \imagunit^2} - 2 \paren{1 + \imagunit} + 2

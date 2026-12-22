@@ -8,10 +8,10 @@ It factors as
 $$
 \ba
 \cplxvar^4 + 2 \cplxvar^2 + 1
-&= \powf{\cplxvar^2 + 1}{2}
+&= \sqf{\cplxvar^2 + 1}
 && \text{(square of a sum)}
 \\
-&= \powf{\cplxvar^2 - \imagunit^2}{2}
+&= \sqf{\cplxvar^2 - \imagunit^2}
 && \text{(} \imagunit^2 = -1 \text{)}
 \\
 &= \powf{\devof{\cplxvar}{\imagunit} \paren{\cplxvar + \imagunit}}{2}
