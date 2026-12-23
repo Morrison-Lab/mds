@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:04 (PST)
+Last modified: 2026-12-23 11:03:04 (PST)
 
 An **indicator function** is a mathematical function that signals whether an element belongs to a specified set, or whether a given logical condition is satisfied. In statistics and epidemiology, indicator functions are ubiquitous. They represent:
 
@@ -17,7 +17,7 @@ Despite their conceptual simplicity, notation for indicator functions varies sub
 
 > **NOTE:**
 >
-> **Definition 1 (Indicator function, set indicator)** For any subset $A \subseteq \Omega$ of a universal set $\Omega$, the **indicator function** of $A$, [\[1\]](#ref-wikipedia_indicator_function) or **set indicator**, is the function $\mathbb{1}_{A} : \Omega\to \{0, 1\}$ defined by:
+> **Definition 1 (Indicator function, set indicator)** For any [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \Omega$ of a universal [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\Omega$, the **indicator function** of $A$, [\[1\]](#ref-wikipedia_indicator_function) or **set indicator**, is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mathbb{1}_{A} : \Omega\to \{0, 1\}$ defined by:
 >
 > $$\mathbb{1}_{A}(x) \stackrel{\text{def}}{=}\begin{cases}
 > 1, & x \in A \\
@@ -26,7 +26,7 @@ Despite their conceptual simplicity, notation for indicator functions varies sub
 
 > **NOTE:**
 >
-> **Definition 2 (Predicate indicator)** For any logical proposition or predicate $P$, the **indicator** of $P$, or **predicate indicator**, takes the value $1$ when $P$ is true and $0$ when $P$ is false:
+> **Definition 2 (Predicate indicator)** For any logical [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) or [predicate](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) $P$, the **indicator** of $P$, or **predicate indicator**, takes the value $1$ when $P$ is true and $0$ when $P$ is false:
 >
 > $${\mathbb{1}\mathopen{}\left(P\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
 > 1, & \text{if } P \text{ is true} \\
@@ -119,7 +119,7 @@ In 1962, Kenneth Iverson introduced a compact notation in the programming langua
 
 > **NOTE:**
 >
-> **Definition 7 (Iverson bracket)** For any logical proposition $P$, the **Iverson bracket** of $P$ is [\[3\]](#ref-wikipedia_iverson_bracket)
+> **Definition 7 (Iverson bracket)** For any logical [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) $P$, the **Iverson bracket** of $P$ is [\[3\]](#ref-wikipedia_iverson_bracket)
 >
 > $$[P] \stackrel{\text{def}}{=}\begin{cases}
 > 1, & \text{if } P \text{ is true} \\
