@@ -1,0 +1,14 @@
+::: {#def-imaginary-exponential}
+
+#### Exponential of an imaginary number
+
+For a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$,
+the **exponential** of the imaginary number $\imagunit\angpar$
+is the [limit](#def-complex-limit) of the [partial sums](#rem-complex-partial-sums) of the terms $\paren{\imagunit\angpar}^{\sumidx} / \sumidx!$
+[@wikipedia_eulers_formula]:
+
+$$
+\e{\imagunit\angpar} \eqdef \lim_{\termidx \to \infty} \sum_{\sumidx=0}^{\termidx} \frac{\paren{\imagunit\angpar}^{\sumidx}}{\sumidx!}
+$$ {#eq-imaginary-exponential}
+
+:::

@@ -1,0 +1,20 @@
+::: {#def-complex-limit}
+
+#### Limit of a sequence of complex numbers
+
+<!-- local-definition-ok: the terms are complex numbers here, and the other limits are of real numbers -->
+
+The **limit** of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [complex numbers](#def-complex-number)
+is the complex number whose [real part](#def-real-part) is the [limit](algebra-polynomials.qmd#def-sequence-limit) of the real parts
+and whose [imaginary part](#def-imaginary-part) is the limit of the imaginary parts,
+when both of those limits exist
+[@wikipedia_limit_of_a_sequence].
+In symbols, for [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\reterm_{\termidx}$ and $\imterm_{\termidx}$:
+
+$$
+\lim_{\termidx \to \infty} \paren{\reterm_{\termidx} + \imterm_{\termidx}\,\imagunit}
+\eqdef \lim_{\termidx \to \infty} \reterm_{\termidx}
++ \paren{\lim_{\termidx \to \infty} \imterm_{\termidx}} \imagunit
+$$ {#eq-complex-limit}
+
+:::

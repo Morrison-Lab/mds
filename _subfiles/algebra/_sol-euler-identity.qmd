@@ -1,0 +1,24 @@
+::: {#sol-euler-identity}
+
+A half turn from $(1, 0)$ around the [unit circle](algebra-trigonometry.qmd#def-unit-circle) ends at $(-1, 0)$ (@fig-euler-formula):
+
+$$
+\ba
+\e{\imagunit\circconst}
+&= \cosf{\circconst} + \imagunit \, \sinf{\circconst}
+&& \text{(@thm-euler-formula)}
+\\
+&= -1 + \imagunit \cd 0
+&& \text{(a half turn reaches } (-1, 0) \text{)}
+\\
+&= -1
+&& \text{(add)}
+\ea
+$$ {#eq-euler-half-turn}
+
+A full turn ends where it started, at $(1, 0)$,
+so $\e{2\circconst\imagunit} = 1 + \imagunit \cd 0 = 1$.
+
+<!-- no-figure: the cited figure marks the half turn, and the full turn is its starting point -->
+
+:::

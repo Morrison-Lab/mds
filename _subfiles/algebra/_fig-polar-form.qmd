@@ -1,0 +1,86 @@
+::: {#fig-polar-form}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: polar-form-r
+#| fig-alt: >-
+#|   The complex plane with the unit circle as a gray curve around 0. A blue
+#|   arrow goes from 0 to the point 3 + 4i. It crosses the circle at a
+#|   vermilion point, at 0.6 + 0.8i. A black arc from the horizontal axis to
+#|   the arrow marks the angle, a little more than 53 degrees.
+#| fig-height: 4.5
+#| fig-width: 4
+angle_pf <- atan2(4, 3)
+turn_pf <- seq(0, 2 * pi, length.out = 201)
+circle_pf <- tibble::tibble(turn = turn_pf)
+circle_pf <- dplyr::mutate(circle_pf, re = cos(turn), im = sin(turn))
+sweep_pf <- seq(0, angle_pf, length.out = 51)
+arc_pf <- tibble::tibble(turn = sweep_pf)
+arc_pf <- dplyr::mutate(arc_pf, re = 2 * cos(turn), im = 2 * sin(turn))
+arrow_pf <- tibble::tribble(~re, ~im, 0, 0, 3, 4)
+unit_pf <- tibble::tibble(re = 0.6, im = 0.8)
+# ggplot2 takes the axis titles from the first curve drawn, the circle
+circle_pf <- labelled::set_variable_labels(
+  circle_pf,
+  re = "real part", im = "imaginary part"
+)
+head_length_pf <- ggplot2::unit(0.3, "cm")
+head_pf <- ggplot2::arrow(length = head_length_pf)
+arrow_pf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = re, y = im) +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey70") +
+  ggplot2::geom_vline(xintercept = 0, colour = "grey70") +
+  ggplot2::geom_path(data = circle_pf, colour = "grey50") +
+  ggplot2::geom_path(data = arc_pf, colour = "black") +
+  ggplot2::geom_path(arrow = head_pf, colour = "#0072B2", linewidth = 1) +
+  ggplot2::geom_point(data = unit_pf, colour = "#D55E00", size = 3) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: polar-form-python
+#| fig-alt: >-
+#|   The complex plane with the unit circle as a gray curve around 0. A blue
+#|   arrow goes from 0 to the point 3 + 4i. It crosses the circle at a
+#|   vermilion point, at 0.6 + 0.8i. A black arc from the horizontal axis to
+#|   the arrow marks the angle, a little more than 53 degrees.
+#| fig-height: 4.5
+#| fig-width: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+turn_pf = np.linspace(0, 2 * np.pi, 201)
+circle_pf = np.exp(1j * turn_pf)
+angle_pf = np.arctan2(4, 3)
+sweep_pf = np.linspace(0, angle_pf, 51)
+arc_pf = 2 * np.exp(1j * sweep_pf)
+fig, ax = plt.subplots(figsize=(4, 4.5), layout="constrained")
+ax.axhline(0, color="lightgrey")
+ax.axvline(0, color="lightgrey")
+ax.plot(circle_pf.real, circle_pf.imag, color="grey")
+ax.plot(arc_pf.real, arc_pf.imag, color="black")
+ax.annotate("", xy=(3, 4), xytext=(0, 0),
+            arrowprops={"arrowstyle": "->", "color": "#0072B2", "lw": 2})
+ax.plot(0.6, 0.8, marker="o", markersize=8, color="#D55E00")
+ax.set_xlim(-1.2, 3.3)
+ax.set_ylim(-1.2, 4.3)
+ax.set_aspect("equal")
+ax.set_xlabel("real part")
+ax.set_ylabel("imaginary part")
+plt.show()
+```
+
+:::
+
+The number $3 + 4\,\imagunit$ (tip of the arrow) in [polar form](#def-polar-form).
+The arrow is as long as the [absolute value](#def-complex-modulus), $5$,
+the black arc marks the [angle](algebra-trigonometry.qmd#def-angle-unit-circle) $\angpar \approx 0.927$,
+and the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) where the arrow crosses the [unit circle](algebra-trigonometry.qmd#def-unit-circle) is $\e{\imagunit\angpar} = 0.6 + 0.8\,\imagunit$.
+
+:::

@@ -1,0 +1,19 @@
+::: {#sol-polar-form}
+
+The [absolute value](#def-complex-modulus) of $1 + \imagunit$ is $\sqrt{1^2 + 1^2} = \sqrt{2}$.
+Factor it out:
+
+$$
+\ba
+1 + \imagunit
+&= \sqrt{2} \paren{\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\,\imagunit}
+&& \text{(factor out } \sqrt{2} \text{)}
+\\
+&= \sqrt{2} \, \e{\imagunit\circconst/4}
+&& \text{(@exm-euler-formula)}
+\ea
+$$ {#eq-polar-one-plus-i}
+
+So $\angpar = \circconst/4$.
+
+:::

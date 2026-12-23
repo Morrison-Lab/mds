@@ -1,0 +1,9 @@
+::: {#exr-polar-form}
+
+#### Write $1 + \imagunit$ with an exponential
+
+For which [angle](algebra-trigonometry.qmd#def-angle-unit-circle) $\angpar$ is $1 + \imagunit = \sqrt{2} \, \e{\imagunit\angpar}$?
+
+<!-- no-figure: the task is a calculation, and a drawing would show its answer -->
+
+:::

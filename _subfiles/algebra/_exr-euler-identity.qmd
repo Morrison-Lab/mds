@@ -1,0 +1,7 @@
+::: {#exr-euler-identity}
+
+#### A half turn and a full turn
+
+What does @thm-euler-formula give for $\e{\imagunit\circconst}$ and $\e{2\circconst\imagunit}$?
+
+:::

@@ -1,0 +1,25 @@
+::: {#exm-euler-formula}
+
+#### A quarter turn and an eighth of a turn
+
+$$
+\ba
+\e{\imagunit\circconst/2}
+&= \cosf{\circconst/2} + \imagunit \, \sinf{\circconst/2}
+&& \text{(@thm-euler-formula)}
+\\
+&= 0 + \imagunit \cd 1
+&& \text{(a quarter turn reaches } (0, 1) \text{)}
+\\
+&= \imagunit
+&& \text{(add)}
+\ea
+$$ {#eq-euler-quarter-turn}
+
+An [angle](algebra-trigonometry.qmd#def-angle-unit-circle) of $\circconst/4$ has [cosine](algebra-trigonometry.qmd#def-cosine-sine) and [sine](algebra-trigonometry.qmd#def-sine) $1/\sqrt{2}$,
+so $\e{\imagunit\circconst/4} = \tfrac{1}{\sqrt{2}} + \tfrac{1}{\sqrt{2}}\,\imagunit$.
+@fig-euler-formula shows both numbers on the [unit circle](algebra-trigonometry.qmd#def-unit-circle).
+
+{{< include /mds/_subfiles/algebra/_fig-euler-formula.qmd >}}
+
+:::

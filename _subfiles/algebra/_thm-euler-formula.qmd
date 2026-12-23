@@ -1,0 +1,49 @@
+::: {#thm-euler-formula}
+
+#### Euler's formula: the exponential of $\imagunit\angpar$ is a point of the unit circle
+
+For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $\angpar$,
+the [exponential](#def-imaginary-exponential) of $\imagunit\angpar$ is a [complex number](#def-complex-number).
+Its [real part](#def-real-part) is the [cosine](algebra-trigonometry.qmd#def-cosine-sine) of $\angpar$,
+and its [imaginary part](#def-imaginary-part) is the [sine](algebra-trigonometry.qmd#def-sine) of $\angpar$
+[@wikipedia_eulers_formula]:
+
+$$
+\e{\imagunit\angpar} = \cosf{\angpar} + \imagunit \, \sinf{\angpar}
+$$ {#eq-euler-formula}
+
+:::
+
+::: proof
+
+The [powers](algebra-basics.qmd#def-power) of $\imagunit$ are $\imagunit^{2\sumidxalt} = \paren{-1}^{\sumidxalt}$ and $\imagunit^{2\sumidxalt+1} = \paren{-1}^{\sumidxalt} \imagunit$ (@exm-imaginary-unit-powers).
+Split the [partial sum](algebra-polynomials.qmd#def-partial-sum) with terms $\sumidx = 0, \ldots, 2\sumlast + 1$ into even and odd terms:
+
+$$
+\ba
+&\sum_{\sumidx=0}^{2\sumlast+1} \frac{\paren{\imagunit\angpar}^{\sumidx}}{\sumidx!}
+\\
+&= \sum_{\sumidxalt=0}^{\sumlast} \frac{\imagunit^{2\sumidxalt} \angpar^{2\sumidxalt}}{\paren{2\sumidxalt}!}
++ \sum_{\sumidxalt=0}^{\sumlast} \frac{\imagunit^{2\sumidxalt+1} \angpar^{2\sumidxalt+1}}{\paren{2\sumidxalt+1}!}
+&& \text{(even and odd } \sumidx \text{)}
+\\
+&= \sum_{\sumidxalt=0}^{\sumlast} \frac{\paren{-1}^{\sumidxalt} \angpar^{2\sumidxalt}}{\paren{2\sumidxalt}!}
++ \imagunit \sum_{\sumidxalt=0}^{\sumlast} \frac{\paren{-1}^{\sumidxalt} \angpar^{2\sumidxalt+1}}{\paren{2\sumidxalt+1}!}
+&& \text{(powers of } \imagunit \text{)}
+\ea
+$$ {#eq-euler-split}
+
+As $\sumlast$ grows, the [real part](#def-real-part) approaches $\cosf{\angpar}$,
+because it is a partial sum of the [Taylor series of the cosine](calculus-taylor-series.qmd#exm-taylor-polynomial-cosine). <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it -->
+The [imaginary part](#def-imaginary-part) approaches $\sinf{\angpar}$,
+because it is a partial sum of the [Taylor series of the sine](calculus-taylor-series.qmd#exm-taylor-polynomial-sine). <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it -->
+
+The partial sum that ends at $\sumidx = 2\sumlast$ lacks only the last term of this one,
+whose [absolute value](#def-complex-modulus) $\abs{\angpar}^{2\sumlast+1} / \paren{2\sumlast+1}!$ approaches $0$.
+So the partial sums that end at an even $\sumidx$ and those that end at an odd $\sumidx$
+have the same [limit](#def-complex-limit), $\cosf{\angpar} + \imagunit \, \sinf{\angpar}$.
+Every partial sum is of one of these two kinds,
+so this limit is the limit of all of them,
+and @eq-euler-formula follows from @def-imaginary-exponential.
+
+:::

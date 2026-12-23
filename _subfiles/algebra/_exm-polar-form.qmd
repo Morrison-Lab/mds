@@ -1,0 +1,23 @@
+::: {#exm-polar-form}
+
+#### Polar form of $3 + 4\,\imagunit$
+
+By @exm-complex-modulus, $\abs{3 + 4\,\imagunit} = 5$.
+Dividing by $5$ gives $0.6 + 0.8\,\imagunit$,
+and the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(0.6, 0.8)$ is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle).
+The [angle](algebra-trigonometry.qmd#def-angle-unit-circle) from $(1, 0)$ to it is $\angpar \approx 0.927$,
+because $\cosf{0.927} \approx 0.6$ and $\sinf{0.927} \approx 0.8$.
+So:
+
+$$
+3 + 4\,\imagunit \approx 5 \, \e{0.927\,\imagunit}
+$$ {#eq-polar-three-four}
+
+@fig-polar-form shows both factors: how long the arrow is,
+and the place where it crosses the unit circle.
+
+Adding a full turn, $2\circconst$, to the angle gives another [polar form](#def-polar-form) of the same number.
+
+{{< include /mds/_subfiles/algebra/_fig-polar-form.qmd >}}
+
+:::

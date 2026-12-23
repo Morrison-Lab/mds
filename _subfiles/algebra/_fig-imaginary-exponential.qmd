@@ -1,0 +1,83 @@
+::: {#fig-imaginary-exponential}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: imaginary-exponential-r
+#| fig-alt: >-
+#|   The complex plane with the unit circle as a gray curve. Eight blue
+#|   points joined by line segments show the partial sums, starting at 1.
+#|   The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and
+#|   right to -0.33 + 0.67i, and then turns in smaller and smaller steps
+#|   around a vermilion triangle on the circle at about -0.42 + 0.91i.
+#| fig-height: 4.5
+#| fig-width: 4.5
+terms_ie <- 0:7
+powers_ie <- complex(real = 0, imaginary = 2)^terms_ie
+series_ie <- powers_ie / factorial(terms_ie)
+sums_ie <- cumsum(series_ie)
+real_ie <- Re(sums_ie)
+imaginary_ie <- Im(sums_ie)
+path_ie <- tibble::tibble(re = real_ie, im = imaginary_ie)
+turn_ie <- seq(0, 2 * pi, length.out = 201)
+circle_ie <- tibble::tibble(turn = turn_ie)
+circle_ie <- dplyr::mutate(circle_ie, re = cos(turn), im = sin(turn))
+limit_ie <- tibble::tibble(turn = 2)
+limit_ie <- dplyr::mutate(limit_ie, re = cos(turn), im = sin(turn))
+# ggplot2 takes the axis titles from the first curve drawn, the circle
+circle_ie <- labelled::set_variable_labels(
+  circle_ie,
+  re = "real part", im = "imaginary part"
+)
+path_ie |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = re, y = im) +
+  ggplot2::geom_path(data = circle_ie, colour = "grey50") +
+  ggplot2::geom_path(colour = "#0072B2") +
+  ggplot2::geom_point(colour = "#0072B2", size = 2) +
+  ggplot2::geom_point(
+    data = limit_ie, colour = "#D55E00", shape = 17, size = 3
+  ) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: imaginary-exponential-python
+#| fig-alt: >-
+#|   The complex plane with the unit circle as a gray curve. Eight blue
+#|   points joined by line segments show the partial sums, starting at 1.
+#|   The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and
+#|   right to -0.33 + 0.67i, and then turns in smaller and smaller steps
+#|   around a vermilion triangle on the circle at about -0.42 + 0.91i.
+#| fig-height: 4.5
+#| fig-width: 4.5
+import math
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+sums_ie = np.cumsum([(2j)**k / math.factorial(k) for k in range(8)])
+limit_ie = np.exp(2j)
+turn_ie = np.linspace(0, 2 * np.pi, 201)
+circle_ie = np.exp(1j * turn_ie)
+fig, ax = plt.subplots(figsize=(4.5, 4.5), layout="constrained")
+ax.plot(circle_ie.real, circle_ie.imag, color="grey")
+ax.plot(sums_ie.real, sums_ie.imag, marker="o", color="#0072B2")
+ax.plot(limit_ie.real, limit_ie.imag, marker="^", markersize=9, color="#D55E00")
+ax.set_aspect("equal")
+ax.set_xlabel("real part")
+ax.set_ylabel("imaginary part")
+plt.show()
+```
+
+:::
+
+The [partial sums](algebra-polynomials.qmd#def-partial-sum) for the [exponential](#def-imaginary-exponential) of $2\,\imagunit$, with $\termidx = 0, \ldots, 7$, joined in order.
+They approach the triangle at $\cosf{2} + \imagunit \, \sinf{2} \approx -0.416 + 0.909\,\imagunit$,
+which is on the [unit circle](algebra-trigonometry.qmd#def-unit-circle).
+
+:::
