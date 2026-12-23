@@ -1,0 +1,13 @@
+:::{#exr-factor-sum}
+#### Finding the zeros of a sum
+
+Find every number $\realvar$ with $\realvar^2 + 5 \realvar + 6 = 0$.
+
+::: {.callout-tip}
+#### Hint
+
+Read @eq-expand-product from right to left.
+
+:::
+
+:::

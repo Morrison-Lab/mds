@@ -1,0 +1,8 @@
+:::{#def-expand-product}
+#### Expanding a product
+
+**Expanding a product** is rewriting it as a [sum](algebra-sums.qmd#def-summation),
+by applying the [distributive law](algebra-sums.qmd#def-distributive) until no sum is left in parentheses
+[@wikipedia_polynomial_expansion; @wiktionary_expand].
+
+:::

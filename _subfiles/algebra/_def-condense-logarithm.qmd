@@ -1,0 +1,8 @@
+:::{#def-condense-logarithm}
+#### Condensing logarithms
+
+**Condensing logarithms** is rewriting a [sum](algebra-sums.qmd#def-summation), a difference, or a multiple of [logarithms](#def-natural-log)
+as a single one
+[@openstax_logarithmic_properties].
+
+:::

@@ -1,0 +1,57 @@
+:::{#exm-expand-product}
+#### Expanding $(\realvar + 3)(\realvar + 2)$
+
+@eq-expand-product [expands the product](#def-expand-product) $(\realvar + 3)(\realvar + 2)$ into $\realvar^2 + 5 \realvar + 6$.
+@fig-expand-product cuts the rectangle of @exr-expand-product into one piece for each term in the first step.
+
+```{r}
+#| label: fig-expand-product
+#| fig-cap: "A rectangle of width x + 3 and height x + 2, cut into pieces of area x², 3x, 2x, and 6"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 3.5
+#| fig-width: 5
+#| fig-alt: >-
+#|   A rectangle cut by one vertical and one horizontal line into four
+#|   pieces. The bottom left piece is a square of side x, labeled x². The
+#|   bottom right piece has width 3 and height x, labeled 3x. The top left
+#|   piece has width x and height 2, labeled 2x. The top right piece has
+#|   width 3 and height 2, labeled 6.
+
+pieces <- tibble::tribble(
+  ~left, ~right, ~bottom, ~top, ~area,
+  0, 4, 0, 4, "x^2",
+  4, 7, 0, 4, "3 * x",
+  0, 4, 4, 6, "2 * x",
+  4, 7, 4, 6, "6"
+)
+
+pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(xmin = left, xmax = right, ymin = bottom, ymax = top) +
+  ggplot2::geom_rect(
+    ggplot2::aes(fill = area),
+    colour = "black",
+    alpha = 0.4,
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(x = (left + right) / 2, y = (bottom + top) / 2, label = area),
+    parse = TRUE,
+    size = 5
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = c(2, 5.5), # check-unexplained-choices: allow
+    labels = c("x", "3")
+  ) +
+  ggplot2::scale_y_continuous(
+    breaks = c(2, 5), # check-unexplained-choices: allow
+    labels = c("x", "2")
+  ) +
+  ggplot2::labs(x = "Width", y = "Height") +
+  ggplot2::coord_fixed()
+```
+
+:::

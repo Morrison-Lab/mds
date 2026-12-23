@@ -1,0 +1,54 @@
+:::{#exm-expand-logarithm}
+#### Expanding $\logf{72}$
+
+@eq-expand-logarithm [expands the logarithm](#def-expand-logarithm) $\logf{72}$ into $3 \logf{2} + 2 \logf{3}$.
+@fig-expand-logarithm lays three copies of $\logf{2}$ and two of $\logf{3}$ end to end,
+and they reach exactly as far as $\logf{72}$.
+
+```{r}
+#| label: fig-expand-logarithm
+#| fig-cap: "One bar for log(72), and three bars for log(2) and two for log(3) laid end to end"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 2.5
+#| fig-width: 6
+#| fig-alt: >-
+#|   Two horizontal bars that start at 0 and end at the same place, about
+#|   4.28. The top bar is one piece, labeled log(72). The bottom bar is five
+#|   pieces, three labeled log(2), each about 0.69 long, and two labeled
+#|   log(3), each about 1.10 long.
+
+lengths_expanded <- tibble::tibble(
+  number = c(2, 2, 2, 3, 3),
+  end = cumsum(log(number)),
+  row = 1
+)
+length_whole <- tibble::tibble(number = 72, end = log(number), row = 2)
+log_pieces <- dplyr::bind_rows(lengths_expanded, length_whole) |>
+  dplyr::mutate(
+    start = end - log(number),
+    piece = paste0("log(", number, ")")
+  )
+
+log_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(xmin = start, xmax = end, ymin = row - 0.35, ymax = row + 0.35) +
+  ggplot2::geom_rect(
+    ggplot2::aes(fill = piece),
+    colour = "black",
+    alpha = 0.4,
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(x = (start + end) / 2, y = row, label = piece)
+  ) +
+  ggplot2::scale_y_continuous(
+    breaks = 1:2, # check-unexplained-choices: allow
+    labels = c("Expanded", "One logarithm")
+  ) +
+  ggplot2::labs(x = "Natural logarithm", y = NULL)
+```
+
+:::

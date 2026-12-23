@@ -1,0 +1,23 @@
+:::{#sol-expand-logarithm}
+
+<!-- no-figure: @fig-expand-logarithm, in the example after the definition, draws this sum -->
+
+Since $72 = 2^3 \cdot 3^2$,
+
+$$
+\ba
+\logf{72}
+&= \logf{2^3 \cdot 3^2}
+&& \text{(factor } 72 \text{)}
+\\
+&= \logf{2^3} + \logf{3^2}
+&& \text{(logarithm of a product)}
+\\
+&= 3 \logf{2} + 2 \logf{3}
+&& \text{(logarithm of a power)}
+\ea
+$$ {#eq-expand-logarithm}
+
+The last two steps are @thm-log-prod and @thm-log-exp.
+
+:::

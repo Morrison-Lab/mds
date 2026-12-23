@@ -66,6 +66,38 @@
 
 {{< include /mds/_subfiles/algebra/_exm-monomial-degree.qmd >}}
 
+# Expanding and factoring {#sec-expand-factor}
+
+{{< include /mds/_subfiles/algebra/_exr-expand-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_sol-expand-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-expand-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-expand-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exr-factor-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_sol-factor-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-factor-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-factor-sum.qmd >}}
+
 # Quadratic equations {#sec-quadratic-formula}
 
 {{< include /mds/_subfiles/algebra/_def-completing-the-square.qmd >}}

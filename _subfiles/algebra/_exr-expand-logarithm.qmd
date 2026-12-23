@@ -1,0 +1,6 @@
+:::{#exr-expand-logarithm}
+#### One logarithm into several
+
+Express the [logarithm](#def-natural-log) $\logf{72}$ in terms of $\logf{2}$ and $\logf{3}$.
+
+:::

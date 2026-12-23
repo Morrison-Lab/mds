@@ -1,0 +1,7 @@
+:::{#def-factor-sum}
+#### Factoring a sum
+
+**Factoring a sum** is rewriting the [sum](algebra-sums.qmd#def-summation) as a product <!-- check-term-links: allow: a product of numbers, not of matrices -->
+[@wikipedia_factorization; @wiktionary_factor].
+
+:::

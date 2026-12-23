@@ -1,0 +1,13 @@
+:::{#exr-condense-logarithm}
+#### Several logarithms into one
+
+Find the number $\realvar > 0$ with $2 \logf{\realvar} + \logf{5} = \logf{45}$.
+
+::: {.callout-tip}
+#### Hint
+
+First write the left side as a single [logarithm](#def-natural-log).
+
+:::
+
+:::

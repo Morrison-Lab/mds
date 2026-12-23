@@ -1,0 +1,36 @@
+:::{#exm-condense-logarithm}
+#### Condensing $2 \logf{\realvar} + \logf{5}$
+
+@eq-condense-logarithm [condenses the logarithms](#def-condense-logarithm) in $2 \logf{\realvar} + \logf{5}$ into $\logf{5 \realvar^2}$.
+Condensing undoes [expanding a logarithm](#def-expand-logarithm):
+from right to left, the same equation starts from the single [logarithm](#def-natural-log) $\logf{5 \realvar^2}$.
+@fig-condense-logarithm shows the [solution](algebra-polynomials.qmd#def-equation-solution) $\realvar = 3$ from @exr-condense-logarithm.
+
+```{r}
+#| label: fig-condense-logarithm
+#| fig-cap: "The curve of log(5x²), which reaches the height log(45) at x = 3"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 3.5
+#| fig-width: 5
+#| fig-alt: >-
+#|   A curve that rises quickly and then more slowly, for x from 0.5 to 5.
+#|   A dashed horizontal line at log(45), about 3.81, meets it at a dot
+#|   where x = 3.
+
+x_values <- seq(0.5, 5, length.out = 201)
+log_curve <- tibble::tibble(x = x_values, value = log(5 * x^2)) |>
+  labelled::set_variable_labels(x = "Input, x", value = "log(5 x^2)")
+solution_point <- tibble::tibble(x = 3, value = log(45))
+
+log_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = log(45), linetype = "dashed") +
+  ggplot2::geom_point(data = solution_point, size = 3)
+```
+
+:::
