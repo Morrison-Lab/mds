@@ -1,0 +1,39 @@
+:::{#sol-quadratic-formula}
+
+Each line below holds for exactly the same numbers $\realvar$ as the line before it:
+
+$$
+\ba
+\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} &= 0
+\\
+\polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+- \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}} &= 0
+&& \text{(complete the square)}
+\\
+\sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+&= \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}^2}
+&& \text{(add the fraction, then divide by } \polycoef{2} \text{)}
+\ea
+$$ {#eq-quadratic-square-isolated}
+
+The second line is @thm-complete-square.
+The right side of the last line is not negative,
+so the numbers that have it as their [square](algebra-basics.qmd#def-square)
+are its [square root](algebra-basics.qmd#def-square-root) and the negative of that square root:
+
+$$
+\ba
+\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}
+&= \pm \frac{\sqrt{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}}{2 \polycoef{2}}
+&& \text{(take square roots)}
+\\
+\realvar
+&= \frac{-\polycoef{1} \pm \sqrt{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}}{2 \polycoef{2}}
+&& \text{(subtract } \polycoef{1} / (2 \polycoef{2}) \text{)}
+\ea
+$$ {#eq-sol-quadratic-formula}
+
+The square root of $4 \polycoef{2}^2$ is $2 \abs{\polycoef{2}}$, not $2 \polycoef{2}$,
+but the sign $\pm$ gives the same two numbers either way.
+
+:::

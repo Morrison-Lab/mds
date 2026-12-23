@@ -1,0 +1,57 @@
+:::{#exm-equation-solution}
+#### A number that is a solution, and one that is not
+
+The number $5$ is a [solution of](#def-equation-solution) $\realvar^2 - 6 \realvar + 5 = 0$,
+because the left side is $0$ when $\realvar = 5$:
+
+$$
+\ba
+5^2 - 6 \cdot 5 + 5
+&= 25 - 30 + 5
+&& \text{(multiply)}
+\\
+&= 0
+&& \text{(add)}
+\ea
+$$ {#eq-exm-equation-solution}
+
+The number $2$ is not a solution,
+because the left side is $2^2 - 6 \cdot 2 + 5 = -3$ when $\realvar = 2$.
+In @fig-equation-solution, the [solutions](#def-equation-solution) are the inputs where the curve meets the horizontal axis.
+
+```{r}
+#| label: fig-equation-solution
+#| fig-cap: "The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the horizontal axis and the input 2 marked below it"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   A parabola that opens upward for x from 0 to 6. Two triangles mark
+#|   where it crosses the horizontal axis, at x = 1 and x = 5. A circle
+#|   marks the curve at x = 2, where its height is -3.
+
+x_values <- seq(0, 6, length.out = 201)
+curve <- tibble::tibble(x = x_values, value = x^2 - 6 * x + 5) |>
+  labelled::set_variable_labels(x = "Input, x", value = "Value of the left side")
+marked_inputs <- tibble::tibble(
+  x = c(1, 5, 2),
+  value = c(0, 0, -3),
+  kind = c("Solution", "Solution", "Not a solution")
+)
+
+curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(
+    data = marked_inputs,
+    ggplot2::aes(colour = kind, shape = kind),
+    size = 3
+  ) +
+  ggplot2::labs(colour = NULL, shape = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

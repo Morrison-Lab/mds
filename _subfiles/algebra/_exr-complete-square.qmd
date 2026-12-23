@@ -1,0 +1,8 @@
+:::{#exr-complete-square}
+#### Completing the square in one polynomial
+
+Let $\genfnf{\realvar} = \realvar^2 - 6 \realvar + 5$.
+
+Write $\genfnf{\realvar}$ in a new form by [completing the square](#def-completing-the-square).
+
+:::

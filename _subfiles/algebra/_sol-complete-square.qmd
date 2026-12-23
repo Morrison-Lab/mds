@@ -1,0 +1,21 @@
+:::{#sol-complete-square}
+
+Half of $6$ is $3$,
+so start from the [square](algebra-basics.qmd#def-square) of $\realvar - 3$:
+
+$$
+\ba
+\sqf{\realvar - 3}
+&= \realvar^2 - 6 \realvar + 9
+&& \text{(square of a difference)}
+\\
+\sqf{\realvar - 3} - 4
+&= \realvar^2 - 6 \realvar + 5
+&& \text{(subtract } 4 \text{ from both sides)}
+\ea
+$$ {#eq-sol-complete-square}
+
+The right side of the last line is $\genfnf{\realvar}$,
+so $\genfnf{\realvar} = \sqf{\realvar - 3} - 4$.
+
+:::

@@ -1,0 +1,51 @@
+:::{#exm-complete-square}
+#### Finding the lowest point of a parabola
+
+Let $\genfnf{\realvar} = 2 \realvar^2 - 8 \realvar + 6$.
+[Complete the square](#def-completing-the-square), using @thm-complete-square:
+
+$$
+\ba
+\genfnf{\realvar}
+&= 2 \sqf{\realvar + \frac{-8}{2 \cdot 2}} - \frac{\sqf{-8} - 4 \cdot 2 \cdot 6}{4 \cdot 2}
+&& \text{(substitute the coefficients)}
+\\
+&= 2 \sqf{\realvar - 2} - \frac{64 - 48}{8}
+&& \text{(multiply)}
+\\
+&= 2 \sqf{\realvar - 2} - 2
+&& \text{(subtract, then divide)}
+\ea
+$$ {#eq-exm-complete-square}
+
+The [square](algebra-basics.qmd#def-square) $\sqf{\realvar - 2}$ is never negative,
+and it is $0$ only at $\realvar = 2$.
+So the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the [parabola](#def-parabola) is $\pt{2, -2}$,
+which @fig-complete-square marks.
+
+```{r}
+#| label: fig-complete-square
+#| fig-cap: "The parabola of 2x² - 8x + 6 and its lowest point, which completing the square finds"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   A parabola that opens upward for x from 0 to 4. It falls from height 6 at
+#|   x = 0, crosses the horizontal axis at x = 1, reaches a marked lowest point
+#|   at (2, -2), crosses the axis again at x = 3, and rises back to height 6.
+
+x_values <- seq(0, 4, length.out = 201)
+parabola <- tibble::tibble(x = x_values, value = 2 * x^2 - 8 * x + 6) |>
+  labelled::set_variable_labels(x = "Input, x", value = "Value of the polynomial, g(x)")
+lowest_point <- tibble::tibble(x = 2, value = -2)
+
+parabola |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(data = lowest_point, colour = "firebrick", size = 3)
+```
+
+:::

@@ -1,0 +1,8 @@
+:::{#def-completing-the-square}
+#### Completing the square
+
+**Completing the square** is rewriting a [quadratic polynomial](#def-quadratic-polynomial)
+as a multiple of a [square](algebra-basics.qmd#def-square) plus a number
+[@wiktionary_completing_the_square; @wikipedia_completing_the_square].
+
+:::

@@ -1,0 +1,9 @@
+:::{#exr-quadratic-formula}
+#### Solving a quadratic equation
+
+Let $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers)
+for which the [discriminant](#def-discriminant) $\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}$ is not negative.
+
+Find every [solution of](#def-equation-solution) $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} = 0$.
+
+:::

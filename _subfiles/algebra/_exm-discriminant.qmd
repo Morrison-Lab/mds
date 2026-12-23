@@ -1,0 +1,45 @@
+:::{#exm-discriminant}
+#### Discriminants of three quadratic polynomials
+
+The three [quadratic polynomials](#def-quadratic-polynomial) in @tbl-discriminant differ only in $\polycoef{0}$,
+and their [discriminants](#def-discriminant) have different signs.
+
+| [Polynomial](#def-polynomial) | $\polycoef{1}^2$ | $4 \polycoef{2} \polycoef{0}$ | Discriminant |
+|:--|--:|--:|--:|
+| $\realvar^2 - 2 \realvar - 3$ | $4$ | $-12$ | $16$ |
+| $\realvar^2 - 2 \realvar + 1$ | $4$ | $4$ | $0$ |
+| $\realvar^2 - 2 \realvar + 2$ | $4$ | $8$ | $-4$ |
+
+: Discriminants of three quadratic polynomials that differ only in their [coefficient](#def-polynomial-coefficient) {#tbl-discriminant}
+
+The sign of each discriminant shows in @fig-discriminant as the side of $0$ its dot is on.
+
+```{r}
+#| label: fig-discriminant
+#| fig-cap: "Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and 2: one positive, one zero, one negative"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   A dot plot with one row for each polynomial and the discriminant on the
+#|   horizontal axis. With last coefficient -3, the dot is at 16, right of
+#|   a vertical line at 0. With last coefficient 1, it is on the line. With
+#|   last coefficient 2, it is at -4, left of the line.
+
+discriminants <- tibble::tibble(
+  constant = c(-3, 1, 2),
+  last_coefficient = factor(constant),
+  discriminant = (-2)^2 - 4 * 1 * constant
+) |>
+  labelled::set_variable_labels(last_coefficient = "Last coefficient, c", discriminant = "Discriminant")
+
+discriminants |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = discriminant, y = last_coefficient) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_vline(xintercept = 0, colour = "grey60")
+```
+
+:::

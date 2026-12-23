@@ -1,0 +1,8 @@
+:::{#def-equation-solution}
+#### Solution of an equation
+
+A **solution** of an equation in one unknown number
+is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) that makes the equation true when it takes the place of the unknown
+[@wiktionary_solution; @wikipedia_equation_solving].
+
+:::
