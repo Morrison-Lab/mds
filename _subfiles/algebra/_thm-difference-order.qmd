@@ -1,0 +1,50 @@
+:::{#thm-difference-order}
+#### Swapping two numbers reverses the sign of their signed difference and keeps their unsigned difference
+
+For [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\realvar_1$ and $\realvar_2$,
+swapping the two numbers negates their [signed difference](#def-signed-difference)
+and does not change their [unsigned difference](#def-unsigned-difference):
+
+$$
+\ba
+\realvar_2 - \realvar_1 &= -\devof{\realvar_1}{\realvar_2}
+\\
+\abs{\realvar_2 - \realvar_1} &= \abs{\realvar_1 - \realvar_2}
+\ea
+$$ {#eq-difference-order}
+
+:::
+
+::: proof
+
+For the [signed difference](#def-signed-difference), distribute the minus sign:
+
+$$
+\ba
+-\devof{\realvar_1}{\realvar_2}
+&= -\realvar_1 + \realvar_2
+&& \text{(distribute)}
+\\
+&= \realvar_2 - \realvar_1
+&& \text{(reorder the sum)}
+\ea
+$$ {#eq-difference-order-signed}
+
+For the [unsigned difference](#def-unsigned-difference):
+
+$$
+\ba
+\abs{\realvar_2 - \realvar_1}
+&= \abs{-\devof{\realvar_1}{\realvar_2}}
+&& \text{(the signed result)}
+\\
+&= \abs{\realvar_1 - \realvar_2}
+&& \text{(a number and its negative are equally far from } 0 \text{)}
+\ea
+$$ {#eq-difference-order-unsigned}
+
+The last step uses the definition of [absolute value](#def-absolute-value):
+of a nonzero number and its negative, one is positive,
+and that positive number is the absolute value of both.
+
+:::

@@ -1,0 +1,13 @@
+:::{#def-unsigned-difference}
+#### Unsigned difference
+
+The **unsigned difference** of two [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\realvar_1$ and $\realvar_2$,
+also called the **unsigned arithmetic difference** or the **absolute difference**,
+is the [absolute value](#def-absolute-value) of their [signed difference](#def-signed-difference)
+[@wiktionary_unsigned; @wiktionary_difference; @wikipedia_absolute_difference]:
+
+$$
+\text{unsigned difference of } \realvar_1 \text{ and } \realvar_2 = \abs{\realvar_1 - \realvar_2}.
+$$ {#eq-unsigned-difference}
+
+:::

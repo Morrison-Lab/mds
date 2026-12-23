@@ -108,6 +108,38 @@
 
 {{< include /mds/_subfiles/algebra/_rem-absolute-value-distance.qmd >}}
 
+# Signed and unsigned differences {#sec-differences}
+
+{{< include /mds/_subfiles/algebra/_exr-signed-unsigned-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_sol-signed-unsigned-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-signed-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-signed-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-unsigned-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-unsigned-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-difference-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-difference-order.qmd >}}
+
 # Percent {#sec-percent}
 
 The word "percent" comes from the Latin "per centum";

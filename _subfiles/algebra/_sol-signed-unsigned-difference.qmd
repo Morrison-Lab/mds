@@ -1,0 +1,14 @@
+:::{#sol-signed-unsigned-difference}
+
+$$
+\ba
+2 - 5 &= -3
+\\
+5 - 2 &= 3
+\ea
+$$ {#eq-sol-signed-unsigned-difference}
+
+The two answers have the same [absolute value](#def-absolute-value), $3$.
+Their signs differ.
+
+:::

@@ -1,0 +1,48 @@
+:::{#exm-unsigned-difference}
+#### The unsigned difference drops the sign
+
+The [signed difference](#def-signed-difference) of $2$ from $5$ is $-3$,
+so the [unsigned difference](#def-unsigned-difference) of $2$ and $5$ is
+
+$$
+\ba
+\abs{2 - 5} &= \abs{-3}
+\\
+&= 3.
+\ea
+$$ {#eq-exm-unsigned-difference}
+
+@fig-unsigned-difference subtracts $5$ from each number on the horizontal axis.
+The two [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) agree wherever that number is at least $5$,
+and below $5$ each one is the negative of the other.
+
+```{r}
+#| label: fig-unsigned-difference
+#| fig-cap: "The signed difference x - 5 and the unsigned difference |x - 5| for each number x from 0 to 8"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Two graphs for x from 0 to 8. The signed difference is a straight line
+#|   that rises from -5 through 0 at x = 5 to 3. The unsigned difference is a V
+#|   that falls from 5 to 0 at x = 5 and then rises to 3, lying on top of the
+#|   line from x = 5 on.
+
+both_kinds <- tidyr::expand_grid(
+  number = seq(0, 8, length.out = 201),
+  kind = c("Signed, x - 5", "Unsigned, |x - 5|")
+) |>
+  dplyr::mutate(
+    difference = dplyr::if_else(kind == "Signed, x - 5", number - 5, abs(number - 5))
+  ) |>
+  labelled::set_variable_labels(number = "Number, x", difference = "Difference", kind = "Difference")
+
+both_kinds |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = number, y = difference, colour = kind, linetype = kind) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

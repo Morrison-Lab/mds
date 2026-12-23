@@ -1,0 +1,54 @@
+:::{#exm-difference-order}
+#### Subtracting in either order
+
+By @thm-difference-order, the [signed difference](#def-signed-difference) of $5$ from $2$ is the negative of the signed difference of $2$ from $5$,
+and the [unsigned difference](#def-unsigned-difference) is the same in both orders:
+
+$$
+\ba
+5 - 2 &= -\devof{2}{5}
+\\
+&= 3
+\\
+\abs{5 - 2} &= \abs{2 - 5}
+\\
+&= 3
+\ea
+$$ {#eq-exm-difference-order}
+
+@fig-difference-order draws both orders for every number from $0$ to $8$ and the fixed number $5$.
+The two signed differences reflect each other across the horizontal axis,
+and the two unsigned differences have one [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph).
+
+```{r}
+#| label: fig-difference-order
+#| fig-cap: "Differences between a number x and 5, subtracted in each order: the order matters only when the difference is signed"
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Two panels for x from 0 to 8. In the signed panel, one line rises and the
+#|   other falls, and they cross at height 0 where x = 5. In the unsigned
+#|   panel, both orders draw the same V, which touches height 0 at x = 5.
+
+both_orders <- tidyr::expand_grid(
+  number = seq(0, 8, length.out = 201),
+  order = c("5 subtracted from x", "x subtracted from 5"),
+  kind = c("Signed", "Unsigned")
+) |>
+  dplyr::mutate(
+    signed = dplyr::if_else(order == "5 subtracted from x", number - 5, 5 - number),
+    difference = dplyr::if_else(kind == "Signed", signed, abs(signed))
+  ) |>
+  labelled::set_variable_labels(number = "Number, x", difference = "Difference", order = "Order")
+
+both_orders |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = number, y = difference, colour = order, linetype = order) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::facet_wrap(ggplot2::vars(kind)) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::
