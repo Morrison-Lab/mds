@@ -1,21 +1,31 @@
 :::{#sol-complete-square}
 
-Half of $6$ is $3$,
-so start from the [square](algebra-basics.qmd#def-square) of $\realvar - 3$:
+By @thm-square-of-a-sum:
+
+$$
+\sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+= \realvar^2 + \frac{\polycoef{1}}{\polycoef{2}} \realvar + \frac{\polycoef{1}^2}{4 \polycoef{2}^2}
+$$ {#eq-sol-complete-square-expanded}
+
+Subtract the last [term](#def-term) from both sides,
+and use the result in the second step:
 
 $$
 \ba
-\sqf{\realvar - 3}
-&= \realvar^2 - 6 \realvar + 9
-&& \text{(square of a difference)}
+&\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}
 \\
-\sqf{\realvar - 3} - 4
-&= \realvar^2 - 6 \realvar + 5
-&& \text{(subtract } 4 \text{ from both sides)}
+&= \polycoef{2} \sb{\realvar^2 + \frac{\polycoef{1}}{\polycoef{2}} \realvar} + \polycoef{0}
+&& \text{(factor out } \polycoef{2} \text{)}
+\\
+&= \polycoef{2} \sb{\sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}} - \frac{\polycoef{1}^2}{4 \polycoef{2}^2}} + \polycoef{0}
+&& \text{(substitute)}
+\\
+&= \polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}} - \frac{\polycoef{1}^2}{4 \polycoef{2}} + \polycoef{0}
+&& \text{(multiply by } \polycoef{2} \text{)}
+\\
+&= \polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}} - \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+&& \text{(combine the fractions)}
 \ea
 $$ {#eq-sol-complete-square}
-
-The right side of the last line is $\genfnf{\realvar}$,
-so $\genfnf{\realvar} = \sqf{\realvar - 3} - 4$.
 
 :::

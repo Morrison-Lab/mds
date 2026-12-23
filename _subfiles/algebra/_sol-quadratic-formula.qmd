@@ -10,9 +10,13 @@ $$
 - \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}} &= 0
 && \text{(complete the square)}
 \\
+\polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+&= \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+&& \text{(add the fraction)}
+\\
 \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
 &= \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}^2}
-&& \text{(add the fraction, then divide by } \polycoef{2} \text{)}
+&& \text{(divide by } \polycoef{2} \text{)}
 \ea
 $$ {#eq-quadratic-square-isolated}
 

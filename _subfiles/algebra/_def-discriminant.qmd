@@ -3,7 +3,8 @@
 
 The **discriminant** of a [quadratic polynomial](#def-quadratic-polynomial)
 is the [square](algebra-basics.qmd#def-square) of its middle [coefficient](#def-polynomial-coefficient) $\polycoef{1}$
-minus four times its first coefficient $\polycoef{2}$ times its last coefficient $\polycoef{0}$
+minus four times its [leading coefficient](#def-polynomial-leading-coefficient) $\polycoef{2}$
+times its last coefficient $\polycoef{0}$
 [@wiktionary_discriminant; @wikipedia_discriminant].
 
 $$

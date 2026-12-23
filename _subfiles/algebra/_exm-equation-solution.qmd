@@ -1,7 +1,8 @@
 :::{#exm-equation-solution}
 #### A number that is a solution, and one that is not
 
-The number $5$ is a [solution of](#def-equation-solution) $\realvar^2 - 6 \realvar + 5 = 0$,
+The number $5$ is a [solution of](#def-equation-solution)
+the [quadratic equation](#def-quadratic-equation) $\realvar^2 - 6 \realvar + 5 = 0$,
 because the left side is $0$ when $\realvar = 5$:
 
 $$

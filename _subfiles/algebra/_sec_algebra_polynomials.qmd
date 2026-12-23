@@ -96,6 +96,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_def-quadratic-equation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_def-equation-solution.qmd >}}
 
 {{< slidebreak >}}

@@ -1,8 +1,13 @@
 :::{#def-completing-the-square}
 #### Completing the square
 
-**Completing the square** is rewriting a [quadratic polynomial](#def-quadratic-polynomial)
-as a multiple of a [square](algebra-basics.qmd#def-square) plus a number
-[@wiktionary_completing_the_square; @wikipedia_completing_the_square].
+**Completing the square** is rewriting a [quadratic polynomial](#def-quadratic-polynomial) in $\realvar$
+as a multiple of a [square](algebra-basics.qmd#def-square) plus a number,
+<!-- check-literal-math-letters: allow -->
+where the quantity squared is $\realvar + h$ for some number $h$
+[@wiktionary_completing_the_square; @wikipedia_completing_the_square]:
+
+<!-- check-literal-math-letters: allow -->
+$$\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} = \polycoef{2} \sqf{\realvar + h} + k$$ {#eq-completing-the-square}
 
 :::

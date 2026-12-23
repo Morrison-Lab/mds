@@ -14,8 +14,11 @@ The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#d
   &= \frac{2 \pm 4}{2}
   && \text{(square root of } 16 \text{)}
   \\
+  &= \frac{6}{2} \text{ or } \frac{-2}{2}
+  && \text{(add or subtract)}
+  \\
   &= 3 \text{ or } -1.
-  && \text{(add or subtract, then divide)}
+  && \text{(divide)}
   \ea
   $$ {#eq-exm-quadratic-formula}
 
