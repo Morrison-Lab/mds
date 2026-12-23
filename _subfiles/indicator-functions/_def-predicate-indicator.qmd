@@ -1,7 +1,7 @@
 :::{#def-predicate-indicator}
 #### Predicate indicator
 
-For any logical proposition or predicate $P$,
+For any logical [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) or [predicate](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate) $P$,
 the **indicator** of $P$,
 or **predicate indicator**,
 takes the value $1$ when $P$ is true
