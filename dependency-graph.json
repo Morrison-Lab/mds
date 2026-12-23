@@ -782,6 +782,16 @@
    "position": 16
   },
   {
+   "id": "mds/algebra-complex#cor-euler-identity",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "cor-euler-identity",
+   "kind": "cor",
+   "title": "Euler's identity: the exponential of $\\imagunit\\circconst$ is $-1$",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "mds/algebra-complex#def-complex-conjugate",
    "site": "mds",
    "page": "algebra-complex",
@@ -800,6 +810,16 @@
    "title": "Equal complex numbers",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "mds/algebra-complex#def-complex-limit",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-complex-limit",
+   "kind": "def",
+   "title": "Limit of a sequence of complex numbers",
+   "external": false,
+   "position": 17
   },
   {
    "id": "mds/algebra-complex#def-complex-modulus",
@@ -832,6 +852,16 @@
    "position": 11
   },
   {
+   "id": "mds/algebra-complex#def-imaginary-exponential",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-imaginary-exponential",
+   "kind": "def",
+   "title": "Exponential of an imaginary number",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "mds/algebra-complex#def-imaginary-part",
    "site": "mds",
    "page": "algebra-complex",
@@ -850,6 +880,16 @@
    "title": "Imaginary unit",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "mds/algebra-complex#def-polar-form",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "def-polar-form",
+   "kind": "def",
+   "title": "Polar form",
+   "external": false,
+   "position": 21
   },
   {
    "id": "mds/algebra-complex#def-polynomial-root",
@@ -912,6 +952,16 @@
    "position": 10
   },
   {
+   "id": "mds/algebra-complex#thm-euler-formula",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "thm-euler-formula",
+   "kind": "thm",
+   "title": "Euler's formula: the exponential of $\\imagunit\\angpar$ is a point of the unit circle",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "mds/algebra-complex#thm-fundamental-algebra",
    "site": "mds",
    "page": "algebra-complex",
@@ -930,6 +980,16 @@
    "title": "The number $-i$ also squares to $-1$",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "mds/algebra-complex#thm-polar-form",
+   "site": "mds",
+   "page": "algebra-complex",
+   "div": "thm-polar-form",
+   "kind": "thm",
+   "title": "Every nonzero complex number has a polar form",
+   "external": false,
+   "position": 22
   },
   {
    "id": "mds/algebra-complex#thm-reals-in-complex",
@@ -3568,6 +3628,14 @@
    "mds/algebra-polynomials#def-polynomial-leading-coefficient"
   ],
   [
+   "mds/algebra-complex#cor-euler-identity",
+   "mds/algebra-complex#def-imaginary-exponential"
+  ],
+  [
+   "mds/algebra-complex#cor-euler-identity",
+   "mds/algebra-complex#thm-euler-formula"
+  ],
+  [
    "mds/algebra-complex#def-complex-conjugate",
    "mds/algebra-complex#def-complex-number"
   ],
@@ -3582,6 +3650,30 @@
   [
    "mds/algebra-complex#def-complex-equality",
    "mds/algebra-complex#def-real-part"
+  ],
+  [
+   "mds/algebra-complex#def-complex-limit",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-complex#def-complex-limit",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/algebra-complex#def-complex-limit",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#def-complex-limit",
+   "mds/algebra-complex#def-imaginary-part"
+  ],
+  [
+   "mds/algebra-complex#def-complex-limit",
+   "mds/algebra-complex#def-real-part"
+  ],
+  [
+   "mds/algebra-complex#def-complex-limit",
+   "mds/algebra-polynomials#def-sequence-limit"
   ],
   [
    "mds/algebra-complex#def-complex-modulus",
@@ -3600,8 +3692,32 @@
    "mds/algebra-complex#def-complex-number"
   ],
   [
+   "mds/algebra-complex#def-imaginary-exponential",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/algebra-complex#def-imaginary-exponential",
+   "mds/algebra-complex#def-complex-limit"
+  ],
+  [
    "mds/algebra-complex#def-imaginary-part",
    "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#def-polar-form",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/algebra-complex#def-polar-form",
+   "mds/algebra-complex#def-complex-modulus"
+  ],
+  [
+   "mds/algebra-complex#def-polar-form",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#def-polar-form",
+   "mds/algebra-complex#def-imaginary-exponential"
   ],
   [
    "mds/algebra-complex#def-polynomial-root",
@@ -3660,6 +3776,50 @@
    "mds/algebra-polynomials#def-polynomial-leading-coefficient"
   ],
   [
+   "mds/algebra-complex#thm-euler-formula",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-complex#def-complex-limit"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-complex#def-complex-modulus"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-complex#def-imaginary-exponential"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-complex#def-imaginary-part"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-complex#def-real-part"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-trigonometry#def-cosine-sine"
+  ],
+  [
+   "mds/algebra-complex#thm-euler-formula",
+   "mds/algebra-trigonometry#def-sine"
+  ],
+  [
    "mds/algebra-complex#thm-fundamental-algebra",
    "mds/algebra-complex#def-complex-number"
   ],
@@ -3674,6 +3834,46 @@
   [
    "mds/algebra-complex#thm-fundamental-algebra",
    "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-complex#def-complex-modulus"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-complex#def-complex-number"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-complex#def-imaginary-part"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-complex#def-real-part"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-complex#thm-euler-formula"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-trigonometry#def-cosine-sine"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-trigonometry#def-sine"
+  ],
+  [
+   "mds/algebra-complex#thm-polar-form",
+   "mds/algebra-trigonometry#def-unit-circle"
   ],
   [
    "mds/algebra-convexity#def-bounded",

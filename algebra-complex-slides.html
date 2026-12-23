@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 06:50:16 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 06:01:58 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
 </section><section class="slide level2"><div id="def-imaginary-unit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Imaginary unit)</strong></span> The <strong>imaginary unit</strong> <span class="math inline">\(i\)</span> is a number whose square is <span class="math inline">\(-1\)</span> <span class="citation" data-cites="wikipedia_imaginary_unit"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
@@ -954,7 +954,7 @@ Figure&nbsp;1: Modulus of the polynomial along the real numbers and along the mu
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/eq-complex-factorization" class="quarto-xref">Equation&nbsp;8</a>, <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}}\)</span> is a <a href="#/thm-complex-arithmetic">product</a> of <span class="math inline">\({a_{d}}\)</span> and the <span class="math inline">\(d\)</span> factors <span class="math inline">\(z- r_1, \ldots, z- r_{d}\)</span>. A product of <a href="#/def-complex-number">complex numbers</a> is zero exactly when one of its factors is zero. The <a href="./algebra-polynomials.html#def-polynomial-leading-coefficient">leading coefficient</a> <span class="math inline">\({a_{d}}\)</span> is not zero. So <span class="math inline">\(z\)</span> is a <a href="#/def-polynomial-root">root</a> of <span class="math inline">\(g\)</span> exactly when <span class="math inline">\(z\)</span> is in the list <span class="math inline">\(r_1, \ldots, r_{d}\)</span>.</p>
 <p>The <a href="#/def-root-multiplicity">multiplicity of a root</a> counts the places that the root takes in this list. Each of the <span class="math inline">\(d\)</span> places holds exactly one root, so the <a href="#/def-root-multiplicity">multiplicities</a> add up to <span class="math inline">\(d\)</span>.</p>
 </div>
-</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-count-roots" class="theorem example">
+</section><section class="slide level2"><div id="exm-count-roots" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (Four roots, two of them different)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(z\right)\mathclose{}} = z^4 + 2 z^2 + 1\)</span>, a <a href="#/def-complex-polynomial">complex polynomial</a> of <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(4\)</span>. It factors as</p>
 <p><span id="eq-count-roots-example"><span class="math display">\[
 \begin{aligned}
@@ -1003,6 +1003,532 @@ Figure&nbsp;2: The two different roots, each labeled with its multiplicity
 </div>
 </div>
 </div>
+</div>
+</section><section class="slide level2"><div id="exr-complex-limit" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A sequence that approaches a complex number)</strong></span> For each <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, let</p>
+<p><span id="eq-complex-limit-sequence"><span class="math display">\[
+z_{n} \stackrel{\text{def}}{=}\mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{} + \frac{2}{n}\,i.
+\tag{12}\]</span></span></p>
+<p>What number do the terms approach as <span class="math inline">\(n\)</span> grows?</p>
+</div>
+</section><section class="slide level2"><div id="sol-complex-limit" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The <a href="#/def-real-part">real part</a> <span class="math inline">\(1 + 1/n\)</span> approaches <span class="math inline">\(1\)</span>, and the <a href="#/def-imaginary-part">imaginary part</a> <span class="math inline">\(2/n\)</span> approaches <span class="math inline">\(0\)</span>. So the terms approach <span class="math inline">\(1 + 0\,i= 1\)</span>.</p>
+<p>For example, <span class="math inline">\(z_{10} = 1.1 + 0.2\,i\)</span> and <span class="math inline">\(z_{1000} = 1.001 + 0.002\,i\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-complex-limit" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Limit of a sequence of complex numbers)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: the terms are complex numbers here, and the other limits are of real numbers -->
+<p>The <strong>limit</strong> of a <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a> of <a href="#/def-complex-number">complex numbers</a> is the complex number whose <a href="#/def-real-part">real part</a> is the <a href="./algebra-polynomials.html#def-sequence-limit">limit</a> of the real parts and whose <a href="#/def-imaginary-part">imaginary part</a> is the limit of the imaginary parts, when both of those limits exist <span class="citation" data-cites="wikipedia_limit_of_a_sequence"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. In symbols, for <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a> <span class="math inline">\(a_{n}\)</span> and <span class="math inline">\(b_{n}\)</span>:</p>
+<p><span id="eq-complex-limit"><span class="math display">\[
+\lim_{n\to \infty} \mathopen{}\left(a_{n} + b_{n}\,i\right)\mathclose{}
+\stackrel{\text{def}}{=}\lim_{n\to \infty} a_{n}
++ \mathopen{}\left(\lim_{n\to \infty} b_{n}\right)\mathclose{} i
+\tag{13}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-complex-limit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Powers of the imaginary unit divided by <span class="math inline">\(n\)</span>)</strong></span> By <a href="#/exm-imaginary-unit-powers" class="quarto-xref">Example&nbsp;1</a>, the terms <span class="math inline">\(i^{n} / n\)</span> start with</p>
+<p><span id="eq-complex-limit-powers"><span class="math display">\[
+i, \; -\tfrac{1}{2}, \; -\tfrac{1}{3}\,i, \; \tfrac{1}{4}, \; \tfrac{1}{5}\,i, \; \ldots
+\tag{14}\]</span></span></p>
+<p>The <a href="#/def-real-part">real parts</a> <span class="math inline">\(0, -\tfrac{1}{2}, 0, \tfrac{1}{4}, 0, \ldots\)</span> have <a href="./algebra-polynomials.html#def-sequence-limit">limit</a> <span class="math inline">\(0\)</span>, and so do the <a href="#/def-imaginary-part">imaginary parts</a> <span class="math inline">\(1, 0, -\tfrac{1}{3}, 0, \tfrac{1}{5}, \ldots\)</span>. So the <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a> has limit <span class="math inline">\(0 + 0\,i= 0\)</span>.</p>
+<p><a href="#/fig-complex-limit" class="quarto-xref">Figure&nbsp;3</a> draws the terms as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> that turn around <span class="math inline">\(0\)</span> as they approach it.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>indexes_cl <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span></span>
+<span id="cb5-2"><a aria-label="2"></a>powers_cl <span class="ot">&lt;-</span> <span class="fu">complex</span>(<span class="at">real =</span> <span class="dv">0</span>, <span class="at">imaginary =</span> <span class="dv">1</span>)<span class="sc">^</span>indexes_cl</span>
+<span id="cb5-3"><a aria-label="3"></a>terms_cl <span class="ot">&lt;-</span> powers_cl <span class="sc">/</span> indexes_cl</span>
+<span id="cb5-4"><a aria-label="4"></a>real_cl <span class="ot">&lt;-</span> <span class="fu">Re</span>(terms_cl)</span>
+<span id="cb5-5"><a aria-label="5"></a>imaginary_cl <span class="ot">&lt;-</span> <span class="fu">Im</span>(terms_cl)</span>
+<span id="cb5-6"><a aria-label="6"></a>path_cl <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">re =</span> real_cl, <span class="at">im =</span> imaginary_cl)</span>
+<span id="cb5-7"><a aria-label="7"></a>limit_cl <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">re =</span> <span class="dv">0</span>, <span class="at">im =</span> <span class="dv">0</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a>path_cl <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb5-9"><a aria-label="9"></a>  path_cl,</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb5-11"><a aria-label="11"></a>)</span>
+<span id="cb5-12"><a aria-label="12"></a>path_cl <span class="sc">|&gt;</span></span>
+<span id="cb5-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb5-18"><a aria-label="18"></a>    <span class="at">data =</span> limit_cl, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">shape =</span> <span class="dv">17</span>, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb5-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>indexes_cl <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">13</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>terms_cl <span class="op">=</span> <span class="ot">1j</span><span class="op">**</span>indexes_cl <span class="op">/</span> indexes_cl</span>
+<span id="cb6-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a>ax.plot(terms_cl.real, terms_cl.imag, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a>ax.plot(<span class="dv">0</span>, <span class="dv">0</span>, marker<span class="op">=</span><span class="st">"^"</span>, markersize<span class="op">=</span><span class="dv">9</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb6-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"real part"</span>)</span>
+<span id="cb6-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"imaginary part"</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-complex-limit" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-complex-limit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The first twelve terms of <span class="math inline">\(i^{n} / n\)</span>, joined in order. Each step turns a quarter of the way around <span class="math inline">\(0\)</span> (the triangle) and moves closer to it.
+</figcaption><div aria-describedby="fig-complex-limit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/complex-limit-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The first twelve terms of i^{n} / n, joined in order. Each step turns a quarter of the way around 0 (the triangle) and moves closer to it."><img data-src="algebra-complex_files/figure-revealjs/complex-limit-r-1.png" alt="The complex plane with twelve blue points joined by line segments, for n from 1 to 12. The path starts at i, goes left to -1/2, down to -i/3, right to 1/4, up to i/5, and keeps turning counterclockwise in smaller and smaller steps around a vermilion triangle at 0." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/complex-limit-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The first twelve terms of i^{n} / n, joined in order. Each step turns a quarter of the way around 0 (the triangle) and moves closer to it."><img data-src="algebra-complex_files/figure-revealjs/complex-limit-python-1.png" alt="The complex plane with twelve blue points joined by line segments, for n from 1 to 12. The path starts at i, goes left to -1/2, down to -i/3, right to 1/4, up to i/5, and keeps turning counterclockwise in smaller and smaller steps around a vermilion triangle at 0." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-imaginary-exponential" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Put an imaginary number into the exponential series)</strong></span> For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a> is the <a href="./calculus-taylor-series.html#exm-taylor-polynomial-exponential">sum</a> <span class="math inline">\(\sum_{k=0}^\infty \theta^{k} / k!\)</span>. <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it --> Put the <a href="#/def-imaginary-unit">imaginary unit</a> <span class="math inline">\(i\)</span> in place of <span class="math inline">\(\theta\)</span>.</p>
+<p>What do the terms <span class="math inline">\(k= 0, \ldots, 4\)</span> add up to?</p>
+</div>
+</section><section class="slide level2"><div id="sol-imaginary-exponential" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span><span id="eq-imaginary-exponential-sum"><span class="math display">\[
+\begin{aligned}
+&amp;1 + i+ \frac{i^2}{2!} + \frac{i^3}{3!} + \frac{i^4}{4!}
+\\
+&amp;= 1 + i- \frac{1}{2} - \frac{i}{6} + \frac{1}{24}
+&amp;&amp; \text{(}\href{#exm-imaginary-unit-powers}{\text{Example~1}}\text{)}
+\\
+&amp;= \mathopen{}\left(1 + \frac{1}{24} - \frac{1}{2}\right)\mathclose{} + \frac{5}{6}\,i
+&amp;&amp; \text{(}\href{#thm-complex-arithmetic}{\text{Theorem~3}}\text{)}
+\\
+&amp;\approx 0.542 + 0.833\,i
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>For comparison, <span class="math inline">\({\cos\mathopen{}\left(1\right)\mathclose{}} \approx 0.540\)</span> and <span class="math inline">\({\sin\mathopen{}\left(1\right)\mathclose{}} \approx 0.841\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-complex-partial-sums" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Powers and partial sums of complex numbers). </span><a href="./algebra-basics.html#def-power">Powers</a> and <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of <a href="#/def-complex-number">complex numbers</a> are defined as they are for <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a>. A power multiplies copies of one number, and a partial sum adds the first terms of a <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a>.</p>
+</div>
+</section><section class="slide level2"><div id="def-imaginary-exponential" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Exponential of an imaginary number)</strong></span> For a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <strong>exponential</strong> of the imaginary number <span class="math inline">\(i\theta\)</span> is the <a href="#/def-complex-limit">limit</a> of the <a href="#/rem-complex-partial-sums">partial sums</a> of the terms <span class="math inline">\(\mathopen{}\left(i\theta\right)\mathclose{}^{k} / k!\)</span> <span class="citation" data-cites="wikipedia_eulers_formula"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p><span id="eq-imaginary-exponential"><span class="math display">\[
+\text{e}^{i\theta} \stackrel{\text{def}}{=}\lim_{n\to \infty} \sum_{k=0}^{n} \frac{\mathopen{}\left(i\theta\right)\mathclose{}^{k}}{k!}
+\tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-imaginary-exponential" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (Partial sums of the exponential series at <span class="math inline">\(2\,i\)</span>)</strong></span> For <span class="math inline">\(\theta= 2\)</span>, the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> in <a href="#/eq-imaginary-exponential" class="quarto-xref">Equation&nbsp;16</a> start with</p>
+<p><span id="eq-imaginary-exponential-path"><span class="math display">\[
+1, \; 1 + 2\,i, \; -1 + 2\,i, \; -1 + \tfrac{2}{3}\,i, \; -\tfrac{1}{3} + \tfrac{2}{3}\,i, \; \ldots
+\tag{17}\]</span></span></p>
+<p><a href="#/fig-imaginary-exponential" class="quarto-xref">Figure&nbsp;4</a> draws them as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> of the plane, with the <a href="#/def-real-part">real part</a> on the horizontal axis and the <a href="#/def-imaginary-part">imaginary part</a> on the vertical axis.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>terms_ie <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">7</span></span>
+<span id="cb7-2"><a aria-label="2"></a>powers_ie <span class="ot">&lt;-</span> <span class="fu">complex</span>(<span class="at">real =</span> <span class="dv">0</span>, <span class="at">imaginary =</span> <span class="dv">2</span>)<span class="sc">^</span>terms_ie</span>
+<span id="cb7-3"><a aria-label="3"></a>series_ie <span class="ot">&lt;-</span> powers_ie <span class="sc">/</span> <span class="fu">factorial</span>(terms_ie)</span>
+<span id="cb7-4"><a aria-label="4"></a>sums_ie <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(series_ie)</span>
+<span id="cb7-5"><a aria-label="5"></a>real_ie <span class="ot">&lt;-</span> <span class="fu">Re</span>(sums_ie)</span>
+<span id="cb7-6"><a aria-label="6"></a>imaginary_ie <span class="ot">&lt;-</span> <span class="fu">Im</span>(sums_ie)</span>
+<span id="cb7-7"><a aria-label="7"></a>path_ie <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">re =</span> real_ie, <span class="at">im =</span> imaginary_ie)</span>
+<span id="cb7-8"><a aria-label="8"></a>turn_ie <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb7-9"><a aria-label="9"></a>circle_ie <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> turn_ie)</span>
+<span id="cb7-10"><a aria-label="10"></a>circle_ie <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(circle_ie, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
+<span id="cb7-11"><a aria-label="11"></a>limit_ie <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> <span class="dv">2</span>)</span>
+<span id="cb7-12"><a aria-label="12"></a>limit_ie <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(limit_ie, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
+<span id="cb7-13"><a aria-label="13"></a><span class="co"># ggplot2 takes the axis titles from the first curve drawn, the circle</span></span>
+<span id="cb7-14"><a aria-label="14"></a>circle_ie <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb7-15"><a aria-label="15"></a>  circle_ie,</span>
+<span id="cb7-16"><a aria-label="16"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb7-17"><a aria-label="17"></a>)</span>
+<span id="cb7-18"><a aria-label="18"></a>path_ie <span class="sc">|&gt;</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb7-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ie, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb7-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="at">data =</span> limit_ie, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">shape =</span> <span class="dv">17</span>, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-4"><a aria-label="4"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-5"><a aria-label="5"></a></span>
+<span id="cb8-6"><a aria-label="6"></a>sums_ie <span class="op">=</span> np.cumsum([(<span class="ot">2j</span>)<span class="op">**</span>k <span class="op">/</span> math.factorial(k) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)])</span>
+<span id="cb8-7"><a aria-label="7"></a>limit_ie <span class="op">=</span> np.exp(<span class="ot">2j</span>)</span>
+<span id="cb8-8"><a aria-label="8"></a>turn_ie <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">201</span>)</span>
+<span id="cb8-9"><a aria-label="9"></a>circle_ie <span class="op">=</span> np.exp(<span class="ot">1j</span> <span class="op">*</span> turn_ie)</span>
+<span id="cb8-10"><a aria-label="10"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-11"><a aria-label="11"></a>ax.plot(circle_ie.real, circle_ie.imag, color<span class="op">=</span><span class="st">"grey"</span>)</span>
+<span id="cb8-12"><a aria-label="12"></a>ax.plot(sums_ie.real, sums_ie.imag, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>ax.plot(limit_ie.real, limit_ie.imag, marker<span class="op">=</span><span class="st">"^"</span>, markersize<span class="op">=</span><span class="dv">9</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb8-14"><a aria-label="14"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb8-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"real part"</span>)</span>
+<span id="cb8-16"><a aria-label="16"></a>ax.set_ylabel(<span class="st">"imaginary part"</span>)</span>
+<span id="cb8-17"><a aria-label="17"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-imaginary-exponential" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-imaginary-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> for the <a href="#/def-imaginary-exponential">exponential</a> of <span class="math inline">\(2\,i\)</span>, with <span class="math inline">\(n= 0, \ldots, 7\)</span>, joined in order. They approach the triangle at <span class="math inline">\({\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i\)</span>, which is on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>.
+</figcaption><div aria-describedby="fig-imaginary-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/imaginary-exponential-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The partial sums for the exponential of 2\,i, with n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle."><img data-src="algebra-complex_files/figure-revealjs/imaginary-exponential-r-3.png" alt="The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i." width="432"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/imaginary-exponential-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;4: The partial sums for the exponential of 2\,i, with n= 0, \ldots, 7, joined in order. They approach the triangle at {\cos\mathopen{}\left(2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(2\right)\mathclose{}} \approx -0.416 + 0.909\,i, which is on the unit circle."><img data-src="algebra-complex_files/figure-revealjs/imaginary-exponential-python-1.png" alt="The complex plane with the unit circle as a gray curve. Eight blue points joined by line segments show the partial sums, starting at 1. The path goes up to 1 + 2i, left to -1 + 2i, down to -1 + 0.67i, and right to -0.33 + 0.67i, and then turns in smaller and smaller steps around a vermilion triangle on the circle at about -0.42 + 0.91i." width="432"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-euler-formula" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (Euler’s formula: the exponential of <span class="math inline">\(i\theta\)</span> is a point of the unit circle)</strong></span> For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>, the <a href="#/def-imaginary-exponential">exponential</a> of <span class="math inline">\(i\theta\)</span> is a <a href="#/def-complex-number">complex number</a>. Its <a href="#/def-real-part">real part</a> is the <a href="./algebra-trigonometry.html#def-cosine-sine">cosine</a> of <span class="math inline">\(\theta\)</span>, and its <a href="#/def-imaginary-part">imaginary part</a> is the <a href="./algebra-trigonometry.html#def-sine">sine</a> of <span class="math inline">\(\theta\)</span> <span class="citation" data-cites="wikipedia_eulers_formula"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p><span id="eq-euler-formula"><span class="math display">\[
+\text{e}^{i\theta} = {\cos\mathopen{}\left(\theta\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\theta\right)\mathclose{}}
+\tag{18}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="./algebra-basics.html#def-power">powers</a> of <span class="math inline">\(i\)</span> are <span class="math inline">\(i^{2j} = \mathopen{}\left(-1\right)\mathclose{}^{j}\)</span> and <span class="math inline">\(i^{2j+1} = \mathopen{}\left(-1\right)\mathclose{}^{j} i\)</span> (<a href="#/exm-imaginary-unit-powers" class="quarto-xref">Example&nbsp;1</a>). Split the <a href="./algebra-polynomials.html#def-partial-sum">partial sum</a> with terms <span class="math inline">\(k= 0, \ldots, 2m+ 1\)</span> into even and odd terms:</p>
+<p><span id="eq-euler-split"><span class="math display">\[
+\begin{aligned}
+&amp;\sum_{k=0}^{2m+1} \frac{\mathopen{}\left(i\theta\right)\mathclose{}^{k}}{k!}
+\\
+&amp;= \sum_{j=0}^{m} \frac{i^{2j} \theta^{2j}}{\mathopen{}\left(2j\right)\mathclose{}!}
++ \sum_{j=0}^{m} \frac{i^{2j+1} \theta^{2j+1}}{\mathopen{}\left(2j+1\right)\mathclose{}!}
+&amp;&amp; \text{(even and odd } k\text{)}
+\\
+&amp;= \sum_{j=0}^{m} \frac{\mathopen{}\left(-1\right)\mathclose{}^{j} \theta^{2j}}{\mathopen{}\left(2j\right)\mathclose{}!}
++ i\sum_{j=0}^{m} \frac{\mathopen{}\left(-1\right)\mathclose{}^{j} \theta^{2j+1}}{\mathopen{}\left(2j+1\right)\mathclose{}!}
+&amp;&amp; \text{(powers of } i\text{)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>As <span class="math inline">\(m\)</span> grows, the <a href="#/def-real-part">real part</a> approaches <span class="math inline">\({\cos\mathopen{}\left(\theta\right)\mathclose{}}\)</span>, because it is a partial sum of the <a href="./calculus-taylor-series.html#exm-taylor-polynomial-cosine">Taylor series of the cosine</a>. <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it --> The <a href="#/def-imaginary-part">imaginary part</a> approaches <span class="math inline">\({\sin\mathopen{}\left(\theta\right)\mathclose{}}\)</span>, because it is a partial sum of the <a href="./calculus-taylor-series.html#exm-taylor-polynomial-sine">Taylor series of the sine</a>. <!-- check-forward-crossrefs: allow: the reader needs only the series, and the later page derives it --></p>
+<p>The partial sum that ends at <span class="math inline">\(k= 2m\)</span> lacks only the last term of this one, whose <a href="#/def-complex-modulus">absolute value</a> <span class="math inline">\(\mathopen{}\left|\theta\right|\mathclose{}^{2m+1} / \mathopen{}\left(2m+1\right)\mathclose{}!\)</span> approaches <span class="math inline">\(0\)</span>. So the partial sums that end at an even <span class="math inline">\(k\)</span> and those that end at an odd <span class="math inline">\(k\)</span> have the same <a href="#/def-complex-limit">limit</a>, <span class="math inline">\({\cos\mathopen{}\left(\theta\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\theta\right)\mathclose{}}\)</span>. Every partial sum is of one of these two kinds, so this limit is the limit of all of them, and <a href="#/eq-euler-formula" class="quarto-xref">Equation&nbsp;18</a> follows from <a href="#/def-imaginary-exponential" class="quarto-xref">Definition&nbsp;12</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-euler-formula" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (A quarter turn and an eighth of a turn)</strong></span> <span id="eq-euler-quarter-turn"><span class="math display">\[
+\begin{aligned}
+\text{e}^{i\pi/2}
+&amp;= {\cos\mathopen{}\left(\pi/2\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\pi/2\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-euler-formula}{\text{Theorem~7}}\text{)}
+\\
+&amp;= 0 + i\cdot 1
+&amp;&amp; \text{(a quarter turn reaches } (0, 1) \text{)}
+\\
+&amp;= i
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{20}\]</span></span></p>
+<p>An <a href="./algebra-trigonometry.html#def-angle-unit-circle">angle</a> of <span class="math inline">\(\pi/4\)</span> has <a href="./algebra-trigonometry.html#def-cosine-sine">cosine</a> and <a href="./algebra-trigonometry.html#def-sine">sine</a> <span class="math inline">\(1/\sqrt{2}\)</span>, so <span class="math inline">\(\text{e}^{i\pi/4} = \tfrac{1}{\sqrt{2}} + \tfrac{1}{\sqrt{2}}\,i\)</span>. <a href="#/fig-euler-formula" class="quarto-xref">Figure&nbsp;5</a> shows both numbers on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>angles_ef <span class="ot">&lt;-</span> pi <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>labels_ef <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"\u03c0/4"</span>, <span class="st">"\u03c0/2"</span>, <span class="st">"\u03c0"</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a>points_ef <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> angles_ef, <span class="at">label =</span> labels_ef)</span>
+<span id="cb9-4"><a aria-label="4"></a>points_ef <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(points_ef, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
+<span id="cb9-5"><a aria-label="5"></a>turn_ef <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb9-6"><a aria-label="6"></a>circle_ef <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> turn_ef)</span>
+<span id="cb9-7"><a aria-label="7"></a>circle_ef <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(circle_ef, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
+<span id="cb9-8"><a aria-label="8"></a><span class="co"># ggplot2 takes the axis titles from the first curve drawn, the circle</span></span>
+<span id="cb9-9"><a aria-label="9"></a>circle_ef <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb9-10"><a aria-label="10"></a>  circle_ef,</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb9-12"><a aria-label="12"></a>)</span>
+<span id="cb9-13"><a aria-label="13"></a>label_ef <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">1.2</span> <span class="sc">*</span> re, <span class="at">y =</span> <span class="fl">1.2</span> <span class="sc">*</span> im, <span class="at">label =</span> label)</span>
+<span id="cb9-14"><a aria-label="14"></a>points_ef <span class="sc">|&gt;</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ef, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(label_ef) <span class="sc">+</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb10-3"><a aria-label="3"></a></span>
+<span id="cb10-4"><a aria-label="4"></a>angles_ef <span class="op">=</span> np.pi <span class="op">*</span> np.array([<span class="dv">0</span>, <span class="dv">1</span> <span class="op">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="op">/</span> <span class="dv">2</span>, <span class="dv">1</span>])</span>
+<span id="cb10-5"><a aria-label="5"></a>labels_ef <span class="op">=</span> [<span class="st">"0"</span>, <span class="st">"</span><span class="ch">\u03c0</span><span class="st">/4"</span>, <span class="st">"</span><span class="ch">\u03c0</span><span class="st">/2"</span>, <span class="st">"</span><span class="ch">\u03c0</span><span class="st">"</span>]</span>
+<span id="cb10-6"><a aria-label="6"></a>points_ef <span class="op">=</span> np.exp(<span class="ot">1j</span> <span class="op">*</span> angles_ef)</span>
+<span id="cb10-7"><a aria-label="7"></a>turn_ef <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">201</span>)</span>
+<span id="cb10-8"><a aria-label="8"></a>circle_ef <span class="op">=</span> np.exp(<span class="ot">1j</span> <span class="op">*</span> turn_ef)</span>
+<span id="cb10-9"><a aria-label="9"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a>ax.plot(circle_ef.real, circle_ef.imag, color<span class="op">=</span><span class="st">"grey"</span>)</span>
+<span id="cb10-11"><a aria-label="11"></a>ax.plot(points_ef.real, points_ef.imag, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb10-12"><a aria-label="12"></a><span class="cf">for</span> point, label <span class="kw">in</span> <span class="bu">zip</span>(<span class="fl">1.2</span> <span class="op">*</span> points_ef, labels_ef):</span>
+<span id="cb10-13"><a aria-label="13"></a>    ax.text(point.real, point.imag, label,</span>
+<span id="cb10-14"><a aria-label="14"></a>            ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb10-15"><a aria-label="15"></a>ax.set_xlim(<span class="op">-</span><span class="fl">1.4</span>, <span class="fl">1.4</span>)</span>
+<span id="cb10-16"><a aria-label="16"></a><span class="co">#&gt; (-1.4, 1.4)</span></span>
+<span id="cb10-17"><a aria-label="17"></a>ax.set_ylim(<span class="op">-</span><span class="fl">1.4</span>, <span class="fl">1.4</span>)</span>
+<span id="cb10-18"><a aria-label="18"></a><span class="co">#&gt; (-1.4, 1.4)</span></span>
+<span id="cb10-19"><a aria-label="19"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb10-20"><a aria-label="20"></a>ax.set_xlabel(<span class="st">"real part"</span>)</span>
+<span id="cb10-21"><a aria-label="21"></a>ax.set_ylabel(<span class="st">"imaginary part"</span>)</span>
+<span id="cb10-22"><a aria-label="22"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-euler-formula" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-euler-formula-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The numbers <span class="math inline">\(\text{e}^{i\theta}\)</span> for four <a href="./algebra-trigonometry.html#def-angle-unit-circle">angles</a> <span class="math inline">\(\theta\)</span>, each labeled with its angle. All four are on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>, at a distance <span class="math inline">\(\theta\)</span> along it from <span class="math inline">\(1\)</span>.
+</figcaption><div aria-describedby="fig-euler-formula-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/euler-formula-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;5: The numbers \text{e}^{i\theta} for four angles \theta, each labeled with its angle. All four are on the unit circle, at a distance \theta along it from 1."><img data-src="algebra-complex_files/figure-revealjs/euler-formula-r-3.png" alt="The complex plane with the unit circle as a gray curve. Four labeled points on it go counterclockwise from the right: angle 0 at 1, angle pi/4 at about 0.71 + 0.71i, angle pi/2 at i, and angle pi at -1." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/euler-formula-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;5: The numbers \text{e}^{i\theta} for four angles \theta, each labeled with its angle. All four are on the unit circle, at a distance \theta along it from 1."><img data-src="algebra-complex_files/figure-revealjs/euler-formula-python-1.png" alt="The complex plane with the unit circle as a gray curve. Four labeled points on it go counterclockwise from the right: angle 0 at 1, angle pi/4 at about 0.71 + 0.71i, angle pi/2 at i, and angle pi at -1." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-euler-identity" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A half turn and a full turn)</strong></span> What does <a href="#/thm-euler-formula" class="quarto-xref">Theorem&nbsp;7</a> give for <span class="math inline">\(\text{e}^{i\pi}\)</span> and <span class="math inline">\(\text{e}^{2\pi i}\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-euler-identity" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>A half turn from <span class="math inline">\((1, 0)\)</span> around the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a> ends at <span class="math inline">\((-1, 0)\)</span> (<a href="#/fig-euler-formula" class="quarto-xref">Figure&nbsp;5</a>):</p>
+<p><span id="eq-euler-half-turn"><span class="math display">\[
+\begin{aligned}
+\text{e}^{i\pi}
+&amp;= {\cos\mathopen{}\left(\pi\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\pi\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-euler-formula}{\text{Theorem~7}}\text{)}
+\\
+&amp;= -1 + i\cdot 0
+&amp;&amp; \text{(a half turn reaches } (-1, 0) \text{)}
+\\
+&amp;= -1
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>A full turn ends where it started, at <span class="math inline">\((1, 0)\)</span>, so <span class="math inline">\(\text{e}^{2\pi i} = 1 + i\cdot 0 = 1\)</span>.</p>
+<!-- no-figure: the cited figure marks the half turn, and the full turn is its starting point -->
+</div>
+</section><section class="slide level2"><div id="cor-euler-identity" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (Euler’s identity: the exponential of <span class="math inline">\(i\pi\)</span> is <span class="math inline">\(-1\)</span>)</strong></span> The <a href="#/def-imaginary-exponential">exponential</a> of <span class="math inline">\(i\pi\)</span>, plus one, is zero <span class="citation" data-cites="wikipedia_eulers_identity"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
+<p><span id="eq-euler-identity"><span class="math display">\[
+\text{e}^{i\pi} + 1 = 0
+\tag{22}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-euler-formula" class="quarto-xref">Theorem&nbsp;7</a>, <span class="math inline">\(\text{e}^{i\pi} = {\cos\mathopen{}\left(\pi\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\pi\right)\mathclose{}} = -1\)</span>. Add <span class="math inline">\(1\)</span> to both sides.</p>
+</div>
+</section><section class="slide level2"><div id="exr-polar-form" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Write <span class="math inline">\(1 + i\)</span> with an exponential)</strong></span> For which <a href="./algebra-trigonometry.html#def-angle-unit-circle">angle</a> <span class="math inline">\(\theta\)</span> is <span class="math inline">\(1 + i= \sqrt{2} \, \text{e}^{i\theta}\)</span>?</p>
+<!-- no-figure: the task is a calculation, and a drawing would show its answer -->
+</div>
+</section><section class="slide level2"><div id="sol-polar-form" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>The <a href="#/def-complex-modulus">absolute value</a> of <span class="math inline">\(1 + i\)</span> is <span class="math inline">\(\sqrt{1^2 + 1^2} = \sqrt{2}\)</span>. Factor it out:</p>
+<p><span id="eq-polar-one-plus-i"><span class="math display">\[
+\begin{aligned}
+1 + i
+&amp;= \sqrt{2} \mathopen{}\left(\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}\,i\right)\mathclose{}
+&amp;&amp; \text{(factor out } \sqrt{2} \text{)}
+\\
+&amp;= \sqrt{2} \, \text{e}^{i\pi/4}
+&amp;&amp; \text{(}\href{#exm-euler-formula}{\text{Example~18}}\text{)}
+\end{aligned}
+\tag{23}\]</span></span></p>
+<p>So <span class="math inline">\(\theta= \pi/4\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-polar-form" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Polar form)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's title redirects to the complex number article cited here -->
+<p>A <strong>polar form</strong> of a nonzero <a href="#/def-complex-number">complex number</a> is its <a href="#/def-complex-modulus">absolute value</a> times the <a href="#/def-imaginary-exponential">exponential of an imaginary number</a> <span class="citation" data-cites="wikipedia_complex_number"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. In symbols, for some <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span>:</p>
+<p><span id="eq-polar-form"><span class="math display">\[
+z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
+\tag{24}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-polar-form" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Polar form of <span class="math inline">\(3 + 4\,i\)</span>)</strong></span> By <a href="#/exm-complex-modulus" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\(\mathopen{}\left|3 + 4\,i\right|\mathclose{} = 5\)</span>. Dividing by <span class="math inline">\(5\)</span> gives <span class="math inline">\(0.6 + 0.8\,i\)</span>, and the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((0.6, 0.8)\)</span> is on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>. The <a href="./algebra-trigonometry.html#def-angle-unit-circle">angle</a> from <span class="math inline">\((1, 0)\)</span> to it is <span class="math inline">\(\theta\approx 0.927\)</span>, because <span class="math inline">\({\cos\mathopen{}\left(0.927\right)\mathclose{}} \approx 0.6\)</span> and <span class="math inline">\({\sin\mathopen{}\left(0.927\right)\mathclose{}} \approx 0.8\)</span>. So:</p>
+<p><span id="eq-polar-three-four"><span class="math display">\[
+3 + 4\,i\approx 5 \, \text{e}^{0.927\,i}
+\tag{25}\]</span></span></p>
+<p><a href="#/fig-polar-form" class="quarto-xref">Figure&nbsp;6</a> shows both factors: how long the arrow is, and the place where it crosses the unit circle.</p>
+<p>Adding a full turn, <span class="math inline">\(2\pi\)</span>, to the angle gives another <a href="#/def-polar-form">polar form</a> of the same number.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>angle_pf <span class="ot">&lt;-</span> <span class="fu">atan2</span>(<span class="dv">4</span>, <span class="dv">3</span>)</span>
+<span id="cb11-2"><a aria-label="2"></a>turn_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb11-3"><a aria-label="3"></a>circle_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> turn_pf)</span>
+<span id="cb11-4"><a aria-label="4"></a>circle_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(circle_pf, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
+<span id="cb11-5"><a aria-label="5"></a>sweep_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, angle_pf, <span class="at">length.out =</span> <span class="dv">51</span>)</span>
+<span id="cb11-6"><a aria-label="6"></a>arc_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> sweep_pf)</span>
+<span id="cb11-7"><a aria-label="7"></a>arc_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(arc_pf, <span class="at">re =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sin</span>(turn))</span>
+<span id="cb11-8"><a aria-label="8"></a>arrow_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(<span class="sc">~</span>re, <span class="sc">~</span>im, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb11-9"><a aria-label="9"></a>unit_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">re =</span> <span class="fl">0.6</span>, <span class="at">im =</span> <span class="fl">0.8</span>)</span>
+<span id="cb11-10"><a aria-label="10"></a><span class="co"># ggplot2 takes the axis titles from the first curve drawn, the circle</span></span>
+<span id="cb11-11"><a aria-label="11"></a>circle_pf <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb11-12"><a aria-label="12"></a>  circle_pf,</span>
+<span id="cb11-13"><a aria-label="13"></a>  <span class="at">re =</span> <span class="st">"real part"</span>, <span class="at">im =</span> <span class="st">"imaginary part"</span></span>
+<span id="cb11-14"><a aria-label="14"></a>)</span>
+<span id="cb11-15"><a aria-label="15"></a>head_length_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.3</span>, <span class="st">"cm"</span>)</span>
+<span id="cb11-16"><a aria-label="16"></a>head_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> head_length_pf)</span>
+<span id="cb11-17"><a aria-label="17"></a>arrow_pf <span class="sc">|&gt;</span></span>
+<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
+<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
+<span id="cb11-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>) <span class="sc">+</span></span>
+<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_pf, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> arc_pf, <span class="at">colour =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb11-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">arrow =</span> head_pf, <span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb11-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> unit_pf, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb11-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-3"><a aria-label="3"></a></span>
+<span id="cb12-4"><a aria-label="4"></a>turn_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">201</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a>circle_pf <span class="op">=</span> np.exp(<span class="ot">1j</span> <span class="op">*</span> turn_pf)</span>
+<span id="cb12-6"><a aria-label="6"></a>angle_pf <span class="op">=</span> np.arctan2(<span class="dv">4</span>, <span class="dv">3</span>)</span>
+<span id="cb12-7"><a aria-label="7"></a>sweep_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, angle_pf, <span class="dv">51</span>)</span>
+<span id="cb12-8"><a aria-label="8"></a>arc_pf <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.exp(<span class="ot">1j</span> <span class="op">*</span> sweep_pf)</span>
+<span id="cb12-9"><a aria-label="9"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="fl">4.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb12-10"><a aria-label="10"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"lightgrey"</span>)</span>
+<span id="cb12-11"><a aria-label="11"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"lightgrey"</span>)</span>
+<span id="cb12-12"><a aria-label="12"></a>ax.plot(circle_pf.real, circle_pf.imag, color<span class="op">=</span><span class="st">"grey"</span>)</span>
+<span id="cb12-13"><a aria-label="13"></a>ax.plot(arc_pf.real, arc_pf.imag, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb12-14"><a aria-label="14"></a>ax.annotate(<span class="st">""</span>, xy<span class="op">=</span>(<span class="dv">3</span>, <span class="dv">4</span>), xytext<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb12-15"><a aria-label="15"></a>            arrowprops<span class="op">=</span>{<span class="st">"arrowstyle"</span>: <span class="st">"-&gt;"</span>, <span class="st">"color"</span>: <span class="st">"#0072B2"</span>, <span class="st">"lw"</span>: <span class="dv">2</span>})</span>
+<span id="cb12-16"><a aria-label="16"></a>ax.plot(<span class="fl">0.6</span>, <span class="fl">0.8</span>, marker<span class="op">=</span><span class="st">"o"</span>, markersize<span class="op">=</span><span class="dv">8</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb12-17"><a aria-label="17"></a>ax.set_xlim(<span class="op">-</span><span class="fl">1.2</span>, <span class="fl">3.3</span>)</span>
+<span id="cb12-18"><a aria-label="18"></a><span class="co">#&gt; (-1.2, 3.3)</span></span>
+<span id="cb12-19"><a aria-label="19"></a>ax.set_ylim(<span class="op">-</span><span class="fl">1.2</span>, <span class="fl">4.3</span>)</span>
+<span id="cb12-20"><a aria-label="20"></a><span class="co">#&gt; (-1.2, 4.3)</span></span>
+<span id="cb12-21"><a aria-label="21"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb12-22"><a aria-label="22"></a>ax.set_xlabel(<span class="st">"real part"</span>)</span>
+<span id="cb12-23"><a aria-label="23"></a>ax.set_ylabel(<span class="st">"imaginary part"</span>)</span>
+<span id="cb12-24"><a aria-label="24"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-polar-form" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-polar-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The number <span class="math inline">\(3 + 4\,i\)</span> (tip of the arrow) in <a href="#/def-polar-form">polar form</a>. The arrow is as long as the <a href="#/def-complex-modulus">absolute value</a>, <span class="math inline">\(5\)</span>, the black arc marks the <a href="./algebra-trigonometry.html#def-angle-unit-circle">angle</a> <span class="math inline">\(\theta\approx 0.927\)</span>, and the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> where the arrow crosses the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a> is <span class="math inline">\(\text{e}^{i\theta} = 0.6 + 0.8\,i\)</span>.
+</figcaption><div aria-describedby="fig-polar-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/polar-form-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;6: The number 3 + 4\,i (tip of the arrow) in polar form. The arrow is as long as the absolute value, 5, the black arc marks the angle \theta\approx 0.927, and the point where the arrow crosses the unit circle is \text{e}^{i\theta} = 0.6 + 0.8\,i."><img data-src="algebra-complex_files/figure-revealjs/polar-form-r-3.png" alt="The complex plane with the unit circle as a gray curve around 0. A blue arrow goes from 0 to the point 3 + 4i. It crosses the circle at a vermilion point, at 0.6 + 0.8i. A black arc from the horizontal axis to the arrow marks the angle, a little more than 53 degrees." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/polar-form-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;6: The number 3 + 4\,i (tip of the arrow) in polar form. The arrow is as long as the absolute value, 5, the black arc marks the angle \theta\approx 0.927, and the point where the arrow crosses the unit circle is \text{e}^{i\theta} = 0.6 + 0.8\,i."><img data-src="algebra-complex_files/figure-revealjs/polar-form-python-1.png" alt="The complex plane with the unit circle as a gray curve around 0. A blue arrow goes from 0 to the point 3 + 4i. It crosses the circle at a vermilion point, at 0.6 + 0.8i. A black arc from the horizontal axis to the arrow marks the angle, a little more than 53 degrees." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-polar-form" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (Every nonzero complex number has a polar form)</strong></span> For every nonzero <a href="#/def-complex-number">complex number</a> <span class="math inline">\(z\)</span>, there is a <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real number</a> <span class="math inline">\(\theta\)</span> with</p>
+<p><span id="eq-polar-form-exists"><span class="math display">\[
+z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
+\tag{26}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be the <a href="#/def-real-part">real part</a> and the <a href="#/def-imaginary-part">imaginary part</a> of <span class="math inline">\(z\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\(\mathopen{}\left(a/ \mathopen{}\left|z\right|\mathclose{}, b/ \mathopen{}\left|z\right|\mathclose{}\right)\mathclose{}\)</span> is on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>:</p>
+<p><span id="eq-polar-unit"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left(\frac{a}{\mathopen{}\left|z\right|\mathclose{}}\right)\mathclose{}^2 + \mathopen{}\left(\frac{b}{\mathopen{}\left|z\right|\mathclose{}}\right)\mathclose{}^2
+&amp;= \frac{a^2 + b^2}{\mathopen{}\left|z\right|\mathclose{}^2}
+&amp;&amp; \text{(add the fractions)}
+\\
+&amp;= 1
+&amp;&amp; \text{(}\href{#def-complex-modulus}{\text{Definition~7}}\text{)}
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>Let <span class="math inline">\(\theta\)</span> be the counterclockwise distance along the unit circle from <span class="math inline">\((1, 0)\)</span> to that point. Then <span class="math inline">\({\cos\mathopen{}\left(\theta\right)\mathclose{}} = a/ \mathopen{}\left|z\right|\mathclose{}\)</span> and <span class="math inline">\({\sin\mathopen{}\left(\theta\right)\mathclose{}} = b/ \mathopen{}\left|z\right|\mathclose{}\)</span>, by the definitions of the <a href="./algebra-trigonometry.html#def-cosine-sine">cosine</a> and the <a href="./algebra-trigonometry.html#def-sine">sine</a>. So:</p>
+<p><span id="eq-polar-form-proof"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
+&amp;= \mathopen{}\left|z\right|\mathclose{} \mathopen{}\left({\cos\mathopen{}\left(\theta\right)\mathclose{}} + i\, {\sin\mathopen{}\left(\theta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#thm-euler-formula}{\text{Theorem~7}}\text{)}
+\\
+&amp;= a+ b\,i
+&amp;&amp; \text{(substitute and multiply)}
+\\
+&amp;= z
+&amp;&amp; \text{(definitions of } a\text{ and } b\text{)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<!-- no-figure: @exm-polar-form, just before this theorem, draws this circle and point for one number -->
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-polar-form-negative" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Polar form of a negative number)</strong></span> Take <span class="math inline">\(z= -2\)</span>. Its <a href="#/def-complex-modulus">absolute value</a> is <span class="math inline">\(2\)</span>, and its <a href="#/def-polar-form">polar form</a> uses <a href="#/cor-euler-identity" class="quarto-xref">Corollary&nbsp;2</a>:</p>
+<p><span id="eq-polar-negative"><span class="math display">\[
+\begin{aligned}
+-2
+&amp;= 2 \cdot\mathopen{}\left(-1\right)\mathclose{}
+&amp;&amp; \text{(factor out } 2 \text{)}
+\\
+&amp;= 2 \, \text{e}^{i\pi}
+&amp;&amp; \text{(}\href{#cor-euler-identity}{\text{Corollary~2}}\text{)}
+\end{aligned}
+\tag{29}\]</span></span></p>
+<!-- no-figure: the number is one point on the horizontal axis -->
 </div>
 
 
@@ -1431,6 +1957,21 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-wiktionary_multiplicity" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Multiplicity — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/multiplicity">https://en.wiktionary.org/wiki/multiplicity</a>
+</div>
+</div>
+<div id="ref-wikipedia_limit_of_a_sequence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Limit of a sequence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Limit_of_a_sequence">https://en.wikipedia.org/wiki/Limit_of_a_sequence</a>
+</div>
+</div>
+<div id="ref-wikipedia_eulers_formula" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Euler’s formula — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Euler%27s_formula">https://en.wikipedia.org/wiki/Euler%27s_formula</a>
+</div>
+</div>
+<div id="ref-wikipedia_eulers_identity" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Euler’s identity — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Euler%27s_identity">https://en.wikipedia.org/wiki/Euler%27s_identity</a>
 </div>
 </div>
 </div>
