@@ -1,7 +1,7 @@
 :::{#def-iverson-bracket}
 #### Iverson bracket
 
-For any logical proposition $P$,
+For any logical [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) $P$,
 the **Iverson bracket** of $P$ is
 [@wikipedia_iverson_bracket]
 

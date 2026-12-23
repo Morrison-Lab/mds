@@ -1,11 +1,11 @@
 :::{#def-indicator-function}
 #### Indicator function, set indicator
 
-For any subset $A \subseteq \universe$ of a universal set $\universe$,
+For any [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) $A \subseteq \universe$ of a universal [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\universe$,
 the **indicator function** of $A$,
 [@wikipedia_indicator_function]
 or **set indicator**,
-is the function
+is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
 $\indic{A} : \universe \to \{0, 1\}$ defined by:
 
 $$
