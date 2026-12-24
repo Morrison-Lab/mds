@@ -91,6 +91,8 @@ website:
           - calculus-integration.qmd
           - calculus-ftc.qmd
           - calculus-double-integrals.qmd
+      - text: "Learning Math"
+        href: learning-math.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
     right:
@@ -144,6 +146,7 @@ website:
           - calculus-integration.qmd
           - calculus-ftc.qmd
           - calculus-double-integrals.qmd
+      - learning-math.qmd
       - dependency-tree.qmd
 
 # Each type below gets a title bar (type, number, name) apart from the body,

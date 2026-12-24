@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: f and x are the usual names in single-variable calculus, as on the Derivatives page -->
+::: {#exm-derivative-views}
+#### Four views of one derivative
+
+Take $f(x) = x^2$ at $x = 3$.
+Four of the views given in @thurston1994proof describe the same number:
+
+- **Symbolic:** the [power rule](calculus-derivatives.qmd#thm-deriv-polynomial) gives $f'(x) = 2x$,
+  so $f'(3) = 6$.
+- **Geometric:** the [tangent line](calculus-derivatives.qmd#def-tangent-line) to the [graph](@mcs:def-graph) at $x = 3$ has [slope](algebra-polynomials.qmd#def-slope) $6$.
+- **Speed:** if a car has gone $x^2$ meters after $x$ seconds, its speed at $3$ seconds is $6$ meters per second.
+- **Approximation:** near $x = 3$, the function is close to $9 + 6(x - 3)$.
+  At $x = 3.1$, that gives $9.6$,
+  and the exact value is $9.61$.
+
+A student who knows only the first view can compute the $6$.
+The other three say what the $6$ is good for.
+@fig-derivative-views draws the second view and the fourth.
+
+{{< include /mds/_subfiles/learning-math/_fig-derivative-views.qmd >}}
+
+:::
