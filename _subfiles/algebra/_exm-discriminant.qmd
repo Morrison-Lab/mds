@@ -18,7 +18,9 @@ and the dot for the discriminant $0$ is on the line.
 
 ```{r}
 #| label: fig-discriminant
-#| fig-cap: "Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and 2: one positive, one zero, one negative"
+#| fig-cap: >-
+#|   Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and
+#|   2: one positive, one zero, one negative
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
@@ -30,12 +32,16 @@ and the dot for the discriminant $0$ is on the line.
 #|   a vertical line at 0. With last coefficient 1, it is on the line. With
 #|   last coefficient 2, it is at -4, left of the line.
 
-discriminants <- tibble::tibble(
-  constant = c(-3, 1, 2),
-  last_coefficient = factor(constant),
-  discriminant = (-2)^2 - 4 * 1 * constant
-) |>
-  labelled::set_variable_labels(last_coefficient = "Last coefficient, c", discriminant = "Discriminant")
+constants <- c(-3, 1, 2)
+discriminants <- tibble::tibble(constant = constants) |>
+  dplyr::mutate(
+    last_coefficient = factor(constant),
+    discriminant = (-2)^2 - 4 * 1 * constant
+  ) |>
+  labelled::set_variable_labels(
+    last_coefficient = "Last coefficient, c",
+    discriminant = "Discriminant"
+  )
 
 discriminants |>
   ggplot2::ggplot() +

@@ -22,7 +22,9 @@ In @fig-equation-solution, the [solutions](#def-equation-solution) are the input
 
 ```{r}
 #| label: fig-equation-solution
-#| fig-cap: "The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the horizontal axis and the input 2 marked below it"
+#| fig-cap: >-
+#|   The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the
+#|   horizontal axis and the input 2 marked below it
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
@@ -34,11 +36,15 @@ In @fig-equation-solution, the [solutions](#def-equation-solution) are the input
 
 x_values <- seq(0, 6, length.out = 201)
 curve <- tibble::tibble(x = x_values, value = x^2 - 6 * x + 5) |>
-  labelled::set_variable_labels(x = "Input, x", value = "Value of the left side")
-marked_inputs <- tibble::tibble(
-  x = c(1, 5, 2),
-  value = c(0, 0, -3),
-  kind = c("Solution", "Solution", "Not a solution")
+  labelled::set_variable_labels(
+    x = "Input, x",
+    value = "Value of the left side"
+  )
+marked_inputs <- tibble::tribble(
+  ~x, ~value, ~kind,
+  1,  0,      "Solution",
+  5,  0,      "Solution",
+  2,  -3,     "Not a solution"
 )
 
 kind_aes <- ggplot2::aes(colour = kind, shape = kind)

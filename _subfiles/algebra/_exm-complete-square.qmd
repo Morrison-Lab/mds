@@ -27,12 +27,14 @@ $$ {#eq-exm-complete-square}
 The [square](algebra-basics.qmd#def-square) $\sqf{\realvar - 2}$ is never negative,
 it is multiplied by the positive number $2$,
 and it is $0$ only at $\realvar = 2$.
-So the lowest [point](@lads:def-real-coordinate-space) of the [parabola](#def-parabola) is $\pt{2, -2}$,
+So the lowest [point](@lads:def-real-coordinate-space) of the [parabola](#def-parabola) is $\paren{2, -2}$,
 which @fig-complete-square marks.
 
 ```{r}
 #| label: fig-complete-square
-#| fig-cap: "The parabola of 2x² - 8x + 6 and its lowest point, which completing the square finds"
+#| fig-cap: >-
+#|   The parabola of 2x² - 8x + 6 and its lowest point, which completing the
+#|   square finds
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
@@ -44,7 +46,10 @@ which @fig-complete-square marks.
 
 x_values <- seq(0, 4, length.out = 201)
 parabola <- tibble::tibble(x = x_values, value = 2 * x^2 - 8 * x + 6) |>
-  labelled::set_variable_labels(x = "Input, x", value = "Value of the polynomial, g(x)")
+  labelled::set_variable_labels(
+    x = "Input, x",
+    value = "Value of the polynomial, g(x)"
+  )
 lowest_point <- tibble::tibble(x = 2, value = -2)
 
 parabola |>
