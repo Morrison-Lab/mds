@@ -3,6 +3,8 @@
 
 Let $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$ be [real numbers](@mcs:def-real-numbers).
 
-[Complete the square](#def-completing-the-square) in $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$.
+Write $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$
+as a multiple of a [square](algebra-basics.qmd#def-square) plus a number,
+by [completing the square](#def-completing-the-square).
 
 :::
