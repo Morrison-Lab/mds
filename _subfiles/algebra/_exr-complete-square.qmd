@@ -3,6 +3,6 @@
 
 Let $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$ be [real numbers](@mcs:def-real-numbers).
 
-Write $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$ in a new form by [completing the square](#def-completing-the-square).
+[Complete the square](#def-completing-the-square) in $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$.
 
 :::

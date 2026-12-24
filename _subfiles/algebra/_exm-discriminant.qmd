@@ -12,7 +12,9 @@ and their [discriminants](#def-discriminant) have different signs.
 
 : Discriminants of three quadratic polynomials that differ only in their [coefficient](#def-polynomial-coefficient) {#tbl-discriminant}
 
-The sign of each discriminant shows in @fig-discriminant as the side of $0$ its dot is on.
+In @fig-discriminant, the dot for a positive discriminant is to the right of $0$,
+the dot for a negative one is to the left,
+and the dot for the discriminant $0$ is on the line.
 
 ```{r}
 #| label: fig-discriminant

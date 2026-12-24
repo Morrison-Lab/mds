@@ -41,6 +41,7 @@ marked_inputs <- tibble::tibble(
   kind = c("Solution", "Solution", "Not a solution")
 )
 
+kind_aes <- ggplot2::aes(colour = kind, shape = kind)
 curve |>
   ggplot2::ggplot() +
   ggplot2::aes(x = x, y = value) +
@@ -48,7 +49,7 @@ curve |>
   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
   ggplot2::geom_point(
     data = marked_inputs,
-    ggplot2::aes(colour = kind, shape = kind),
+    mapping = kind_aes,
     size = 3
   ) +
   ggplot2::labs(colour = NULL, shape = NULL) +

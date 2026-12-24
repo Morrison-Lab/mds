@@ -3,7 +3,8 @@
 
 The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#def-polynomial) of @exm-discriminant is $0$.
 
-- For $\realvar^2 - 2 \realvar - 3$, the [discriminant](#def-discriminant) is $16$, so there are two [solutions](#def-equation-solution):
+- For $\realvar^2 - 2 \realvar - 3$, the [discriminant](#def-discriminant) is $16$,
+  so there are two [solutions](#def-equation-solution):
 
   $$
   \ba
@@ -22,10 +23,12 @@ The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#d
   \ea
   $$ {#eq-exm-quadratic-formula}
 
-- For $\realvar^2 - 2 \realvar + 1$, the discriminant is $0$, so there is one solution, $\realvar = 2 / 2 = 1$.
-- For $\realvar^2 - 2 \realvar + 2$, the discriminant is $-4$, so no [real number](@mcs:def-real-numbers) is a solution.
+- For $\realvar^2 - 2 \realvar + 1$, the discriminant is $0$,
+  so there is one solution, $\realvar = 2 / 2 = 1$.
+- For $\realvar^2 - 2 \realvar + 2$, the discriminant is $-4$,
+  so no [real number](@mcs:def-real-numbers) is a solution.
 
-In @fig-quadratic-formula, the solutions are the [points](@lads:def-real-coordinate-space) where each [parabola](#def-parabola) meets the horizontal axis:
+In @fig-quadratic-formula, the solutions are the inputs where each [parabola](#def-parabola) meets the horizontal axis:
 the first crosses it twice, the second touches it once, and the third stays above it.
 
 ```{r}
@@ -43,15 +46,17 @@ the first crosses it twice, the second touches it once, and the third stays abov
 #|   it stays above the axis, with its lowest point at height 1.
 
 panel_names <- c("Discriminant 16", "Discriminant 0", "Discriminant -4")
+panels <- factor(panel_names, levels = panel_names)
 polynomials <- tibble::tibble(
-  panel = factor(panel_names, levels = panel_names),
+  panel = panels,
   a0 = c(-3, 1, 2)
 )
 x_values <- seq(-2, 4, length.out = 301)
 three_parabolas <- tidyr::expand_grid(polynomials, x = x_values) |>
   dplyr::mutate(value = x^2 - 2 * x + a0) |>
   labelled::set_variable_labels(x = "Input, x", value = "Value of the polynomial")
-solutions <- polynomials[c(1, 1, 2), ] |>
+solutions <- polynomials |>
+  dplyr::slice(1, 1, 2) |>
   dplyr::mutate(x = c(-1, 3, 1), value = 0)
 
 three_parabolas |>
@@ -60,7 +65,7 @@ three_parabolas |>
   ggplot2::geom_line() +
   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
   ggplot2::geom_point(data = solutions, colour = "firebrick", size = 3) +
-  ggplot2::facet_wrap(ggplot2::vars(panel))
+  ggplot2::facet_wrap("panel")
 ```
 
 :::
