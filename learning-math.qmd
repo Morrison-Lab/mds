@@ -31,11 +31,11 @@ and that the feeling fades with use.
 Taken literally, though, the quotation denies that anyone understands mathematics,
 which the authors in the next section dispute.
 
-The quotation is also secondhand.
+The quotation also reaches us indirectly.
 Gary Zukav reports it in a footnote,
-from a story that Felix Smith of the Stanford Research Institute told [@zukav1979dancing, p. 208].
+from a story that Felix Smith of the Stanford Research Institute told about a friend [@zukav1979dancing, p. 208].
 
-David Root once gave similar advice to Ezra Morrison, an author of these notes: <!-- check-term-links: allow: a person's surname -->
+[David Root](https://mtt.org/profile/david-root/) once gave similar advice to Ezra Morrison, an author of these notes: <!-- check-term-links: allow: a person's surname -->
 don't worry at first about the meaning of the math,
 work out how to do the math analytically,
 and the understanding will emerge later.
@@ -56,7 +56,7 @@ can adapt it to a new problem and remembers it better.
 
 William Thurston, a mathematician who won the Fields Medal,
 described understanding as the goal of the whole subject.
-People who first use computers to make large computations, he wrote, find out that
+It is common, he wrote, for people who are new to computers to run large computations, and to find out that
 "what they really want is usually not some collection of 'answers'---what they want is *understanding*" <!-- check-term-links: allow: quoted words -->
 [@thurston1994proof].
 
@@ -83,7 +83,7 @@ These studies do not settle which one a course should teach first.
 
 These notes therefore give you both to work with.
 Where they include a [derivation](@mcs:def-derivation), you can practice its steps.
-The definitions, examples, and figures show what the results say about quantities you can picture.
+Where they include an example or a figure, you can use it to see what a result says.
 
 - If you can follow the steps but don't see their purpose,
   finish the steps, look at an example, and come back to the result later.
