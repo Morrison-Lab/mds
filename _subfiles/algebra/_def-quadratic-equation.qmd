@@ -2,7 +2,7 @@
 #### Quadratic equation
 
 A **quadratic equation** is an equation in which a [quadratic polynomial](#def-quadratic-polynomial) equals $0$
-[@wikipedia_quadratic_equation]:
+[@wikipedia_quadratic_equation; @wiktionary_quadratic_equation]:
 
 $$\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} = 0$$ {#eq-quadratic-equation}
 
