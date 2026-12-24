@@ -1,0 +1,81 @@
+:::{#exm-quadratic-formula}
+#### Two solutions, one solution, and none
+
+The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#def-polynomial) of @exm-discriminant is $0$.
+
+- For $\realvar^2 - 2 \realvar - 3$, the [discriminant](#def-discriminant) is $16$,
+  so there are two [solutions](#def-equation-solution):
+
+  $$
+  \ba
+  \realvar
+  &= \frac{2 \pm \sqrt{16}}{2 \cdot 1}
+  && \text{(substitute into the quadratic formula)}
+  \\
+  &= \frac{2 \pm 4}{2}
+  && \text{(square root of } 16 \text{)}
+  \\
+  &= \frac{6}{2} \text{ or } \frac{-2}{2}
+  && \text{(add or subtract)}
+  \\
+  &= 3 \text{ or } -1.
+  && \text{(divide)}
+  \ea
+  $$ {#eq-exm-quadratic-formula}
+
+- For $\realvar^2 - 2 \realvar + 1$, the discriminant is $0$,
+  so there is one solution, $\realvar = 2 / 2 = 1$.
+- For $\realvar^2 - 2 \realvar + 2$, the discriminant is $-4$,
+  so no [real number](@mcs:def-real-numbers) is a solution.
+
+In @fig-quadratic-formula, the solutions are the inputs where each [parabola](#def-parabola) meets the horizontal axis:
+the first crosses it twice, the second touches it once, and the third stays above it.
+
+```{r}
+#| label: fig-quadratic-formula
+#| fig-cap: >-
+#|   Three parabolas whose discriminants are positive, zero, and negative, with
+#|   the real solutions marked
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-alt: >-
+#|   Three panels for x from -2 to 4, each with a parabola that opens upward
+#|   and is lowest at x = 1. With discriminant 16, the parabola crosses the
+#|   horizontal axis at two marked points, x = -1 and x = 3. With discriminant
+#|   0, it touches the axis at one marked point, x = 1. With discriminant -4,
+#|   it stays above the axis, with its lowest point at height 1.
+
+polynomials <- tibble::tribble(
+  ~discriminant, ~a0,
+  16,            -3,
+  0,             1,
+  -4,            2
+) |>
+  dplyr::mutate(
+    panel = paste("Discriminant", discriminant),
+    panel = factor(panel, levels = panel)
+  )
+x_values <- seq(-2, 4, length.out = 301)
+three_parabolas <- tidyr::expand_grid(polynomials, x = x_values) |>
+  dplyr::mutate(value = x^2 - 2 * x + a0) |>
+  labelled::set_variable_labels(
+    x = "Input, x",
+    value = "Value of the polynomial"
+  )
+solution_inputs <- c(-1, 3, 1)
+solutions <- polynomials |>
+  dplyr::slice(1, 1, 2) |>
+  dplyr::mutate(x = solution_inputs, value = 0)
+
+three_parabolas |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(data = solutions, colour = "firebrick", size = 3) +
+  ggplot2::facet_wrap("panel")
+```
+
+:::

@@ -1,0 +1,43 @@
+:::{#thm-complete-square}
+#### Every quadratic polynomial is a multiple of a square plus a number
+
+Every [quadratic polynomial](#def-quadratic-polynomial) is a multiple of a [square](algebra-basics.qmd#def-square) plus a number:
+for a quadratic polynomial with [coefficients](#def-polynomial-coefficient) $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$,
+and every [real number](@mcs:def-real-numbers) $\realvar$,
+
+$$
+\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}
+= \polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+- \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}.
+$$ {#eq-complete-square}
+
+:::
+
+::: proof
+
+Expand the right side of @eq-complete-square:
+
+$$
+\ba
+&\polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+- \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+\\
+&= \polycoef{2} \sb{\realvar^2 + \frac{\polycoef{1}}{\polycoef{2}} \realvar + \frac{\polycoef{1}^2}{4 \polycoef{2}^2}}
+- \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+&& \text{(square of a sum)}
+\\
+&= \polycoef{2} \realvar^2 + \polycoef{1} \realvar + \frac{\polycoef{1}^2}{4 \polycoef{2}}
+- \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+&& \text{(multiply by } \polycoef{2} \text{)}
+\\
+&= \polycoef{2} \realvar^2 + \polycoef{1} \realvar + \frac{4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+&& \text{(subtract the fractions)}
+\\
+&= \polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}
+&& \text{(cancel } 4 \polycoef{2} \text{)}
+\ea
+$$ {#eq-complete-square-proof}
+
+The first step is @thm-square-of-a-sum.
+
+:::

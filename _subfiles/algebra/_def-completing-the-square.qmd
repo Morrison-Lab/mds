@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: h and k are only the two numbers this rewriting finds -->
+:::{#def-completing-the-square}
+#### Completing the square
+
+**Completing the square** is rewriting a [quadratic polynomial](#def-quadratic-polynomial) in $\realvar$
+as a multiple of a [square](algebra-basics.qmd#def-square) plus a [real number](@mcs:def-real-numbers) $k$,
+where the quantity squared is $\realvar + h$ for some number $h$
+[@wiktionary_completing_the_square; @wikipedia_completing_the_square]:
+
+$$\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} = \polycoef{2} \sqf{\realvar + h} + k$$ {#eq-completing-the-square}
+
+:::

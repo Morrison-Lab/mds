@@ -39,7 +39,7 @@ goes on to the page that now holds it.
 - [MATH 112, Functions and Algebraic Methods](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164328)
   at Western Washington University
   covers [polynomials](algebra-polynomials.qmd#def-polynomial),
-  linear and quadratic equations,
+  linear and [quadratic equations](algebra-polynomials.qmd#def-quadratic-equation), <!-- check-forward-crossrefs: allow: this list says which later page covers each course topic -->
   inequalities,
   rational expressions, <!-- check-term-links: allow: a ratio of polynomials, not the rational numbers that mcs defines -->
   and radicals.

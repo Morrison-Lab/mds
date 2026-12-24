@@ -1,0 +1,9 @@
+:::{#def-equation-solution}
+#### Solution of an equation
+
+<!-- def-prose-ok: the equation is any equation, so there is no symbol to define -->
+A **solution** of an equation in one unknown number
+is a [real number](@mcs:def-real-numbers) that makes the equation true when it takes the place of the unknown
+[@wiktionary_solution; @wikipedia_equation_solving].
+
+:::

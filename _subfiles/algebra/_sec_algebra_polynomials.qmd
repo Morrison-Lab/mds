@@ -66,6 +66,62 @@
 
 {{< include /mds/_subfiles/algebra/_exm-monomial-degree.qmd >}}
 
+# Quadratic equations {#sec-quadratic-formula}
+
+{{< include /mds/_subfiles/algebra/_def-completing-the-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exr-complete-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_sol-complete-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-complete-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-complete-square.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-discriminant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-discriminant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-quadratic-equation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-equation-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-equation-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exr-quadratic-formula.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_sol-quadratic-formula.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-quadratic-formula.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-quadratic-formula.qmd >}}
+
 # Even and odd functions {#sec-even-odd-functions}
 
 {{< include /mds/_subfiles/algebra/_def-even-function.qmd >}}

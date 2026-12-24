@@ -1,0 +1,65 @@
+:::{#thm-quadratic-formula}
+#### Quadratic formula: the sign of the discriminant decides how many real numbers solve a quadratic equation
+
+The sign of the [discriminant](#def-discriminant) decides how many [real numbers](@mcs:def-real-numbers) solve a [quadratic equation](#def-quadratic-equation).
+Let $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$ be a [quadratic polynomial](#def-quadratic-polynomial),
+and consider the equation $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} = 0$
+[@wikipedia_quadratic_formula].
+
+- If the discriminant is positive, the equation has exactly two [solutions](#def-equation-solution):
+
+  $$
+  \realvar = \frac{-\polycoef{1} \pm \sqrt{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}}{2 \polycoef{2}}.
+  $$ {#eq-quadratic-formula}
+
+- If the discriminant is $0$, it has exactly one solution, $\realvar = -\polycoef{1} / (2 \polycoef{2})$.
+- If the discriminant is negative, it has no solution.
+
+:::
+
+::: proof
+
+By @thm-complete-square, a [real number](@mcs:def-real-numbers) $\realvar$ solves the equation exactly when the first line of @eq-quadratic-formula-proof holds,
+and each later line holds for the same numbers $\realvar$ as the line before it:
+
+$$
+\ba
+\polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+- \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}} &= 0
+\\
+\polycoef{2} \sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+&= \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}}
+&& \text{(add the fraction)}
+\\
+\sqf{\realvar + \frac{\polycoef{1}}{2 \polycoef{2}}}
+&= \frac{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}{4 \polycoef{2}^2}
+&& \text{(divide by } \polycoef{2} \text{)}
+\ea
+$$ {#eq-quadratic-formula-proof}
+
+The [denominator](algebra-sums.qmd#def-denominator) $4 \polycoef{2}^2$ is positive,
+so the right side has the sign of the [discriminant](#def-discriminant).
+
+- If the discriminant is positive, the last line holds for two numbers $\realvar$:
+
+  $$
+  \ba
+  \realvar + \frac{\polycoef{1}}{2 \polycoef{2}}
+  &= \pm \frac{\sqrt{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}}{2 \polycoef{2}}
+  && \text{(take square roots)}
+  \\
+  \realvar
+  &= \frac{-\polycoef{1} \pm \sqrt{\polycoef{1}^2 - 4 \polycoef{2} \polycoef{0}}}{2 \polycoef{2}}
+  && \text{(subtract } \polycoef{1} / (2 \polycoef{2}) \text{)}
+  \ea
+  $$ {#eq-quadratic-formula-proof-roots}
+
+  The sign $\pm$ covers both a positive and a negative $\polycoef{2}$.
+  The two [solutions](#def-equation-solution) differ,
+  because the [square root](algebra-basics.qmd#def-square-root) of a positive number is not $0$.
+- If the discriminant is $0$, the left side of the last line must be $0$,
+  which happens only at $\realvar = -\polycoef{1} / (2 \polycoef{2})$.
+- If the discriminant is negative, no real number solves the equation,
+  because the [square](algebra-basics.qmd#def-square) of a real number is never negative.
+
+:::
