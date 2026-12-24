@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:18:01 (PST)
+Last modified: 2026-12-24 06:03:14 (PST)
 
 # 1 The Fundamental Theorem of Calculus
 
@@ -222,7 +222,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > \end{aligned}
 > \tag{5}$$
 >
-> where the last step uses [Equation 4 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 4](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
+> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 4](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > I &= G(a) - G(-a) \\
@@ -265,7 +265,7 @@ The standard form of the FTC assumes $f$ is continuous on $[a, b]$; continuity i
 > \end{aligned}
 > \tag{9}$$
 >
-> where the last step uses [Equation 2 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 2](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
+> where the last step uses [Equation 17 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 2](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > F(0) - F(-a) &= G(0) - G(-a) \\

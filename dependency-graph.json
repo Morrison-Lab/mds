@@ -1369,7 +1369,17 @@
    "kind": "def",
    "title": "Affine function of one variable",
    "external": false,
-   "position": 12
+   "position": 18
+  },
+  {
+   "id": "mds/algebra-polynomials#def-completing-the-square",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-completing-the-square",
+   "kind": "def",
+   "title": "Completing the square",
+   "external": false,
+   "position": 10
   },
   {
    "id": "mds/algebra-polynomials#def-constant-function",
@@ -1389,7 +1399,7 @@
    "kind": "def",
    "title": "Convergent sequence (converges)",
    "external": false,
-   "position": 22
+   "position": 28
   },
   {
    "id": "mds/algebra-polynomials#def-cubic-polynomial",
@@ -1402,6 +1412,16 @@
    "position": 6
   },
   {
+   "id": "mds/algebra-polynomials#def-discriminant",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-discriminant",
+   "kind": "def",
+   "title": "Discriminant",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "mds/algebra-polynomials#def-divergent-sequence",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -1409,7 +1429,7 @@
    "kind": "def",
    "title": "Divergent sequence (diverges)",
    "external": false,
-   "position": 23
+   "position": 29
   },
   {
    "id": "mds/algebra-polynomials#def-diverges-to-infinity",
@@ -1419,7 +1439,17 @@
    "kind": "def",
    "title": "Divergence of a sequence to infinity",
    "external": false,
-   "position": 24
+   "position": 30
+  },
+  {
+   "id": "mds/algebra-polynomials#def-equation-solution",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-equation-solution",
+   "kind": "def",
+   "title": "Solution of an equation",
+   "external": false,
+   "position": 14
   },
   {
    "id": "mds/algebra-polynomials#def-even-function",
@@ -1429,7 +1459,7 @@
    "kind": "def",
    "title": "Even function",
    "external": false,
-   "position": 10
+   "position": 16
   },
   {
    "id": "mds/algebra-polynomials#def-infinite-sum",
@@ -1439,7 +1469,7 @@
    "kind": "def",
    "title": "Infinite sum, series",
    "external": false,
-   "position": 27
+   "position": 33
   },
   {
    "id": "mds/algebra-polynomials#def-intercept",
@@ -1449,7 +1479,7 @@
    "kind": "def",
    "title": "Intercept, y-intercept",
    "external": false,
-   "position": 14
+   "position": 20
   },
   {
    "id": "mds/algebra-polynomials#def-intercept-term",
@@ -1459,7 +1489,7 @@
    "kind": "def",
    "title": "Intercept term",
    "external": false,
-   "position": 15
+   "position": 21
   },
   {
    "id": "mds/algebra-polynomials#def-linear-function",
@@ -1469,7 +1499,7 @@
    "kind": "def",
    "title": "Linear function of one variable",
    "external": false,
-   "position": 17
+   "position": 23
   },
   {
    "id": "mds/algebra-polynomials#def-monomial",
@@ -1499,7 +1529,7 @@
    "kind": "def",
    "title": "Non-decreasing sequence",
    "external": false,
-   "position": 25
+   "position": 31
   },
   {
    "id": "mds/algebra-polynomials#def-odd-function",
@@ -1509,7 +1539,7 @@
    "kind": "def",
    "title": "Odd function",
    "external": false,
-   "position": 11
+   "position": 17
   },
   {
    "id": "mds/algebra-polynomials#def-parabola",
@@ -1529,7 +1559,7 @@
    "kind": "def",
    "title": "Partial sum",
    "external": false,
-   "position": 26
+   "position": 32
   },
   {
    "id": "mds/algebra-polynomials#def-polynomial",
@@ -1572,6 +1602,16 @@
    "position": 4
   },
   {
+   "id": "mds/algebra-polynomials#def-quadratic-equation",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-quadratic-equation",
+   "kind": "def",
+   "title": "Quadratic equation",
+   "external": false,
+   "position": 13
+  },
+  {
    "id": "mds/algebra-polynomials#def-quadratic-polynomial",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -1589,7 +1629,7 @@
    "kind": "def",
    "title": "Limit of a sequence",
    "external": false,
-   "position": 21
+   "position": 27
   },
   {
    "id": "mds/algebra-polynomials#def-slope",
@@ -1599,7 +1639,7 @@
    "kind": "def",
    "title": "Slope",
    "external": false,
-   "position": 13
+   "position": 19
   },
   {
    "id": "mds/algebra-polynomials#def-x-intercept",
@@ -1609,7 +1649,7 @@
    "kind": "def",
    "title": "x-intercept",
    "external": false,
-   "position": 16
+   "position": 22
   },
   {
    "id": "mds/algebra-polynomials#lem-nonneg-series",
@@ -1619,7 +1659,7 @@
    "kind": "lem",
    "title": "Sums of non-negative terms",
    "external": false,
-   "position": 28
+   "position": 34
   },
   {
    "id": "mds/algebra-polynomials#thm-affine-function-props",
@@ -1629,7 +1669,7 @@
    "kind": "thm",
    "title": "Intercept and slope of an affine function",
    "external": false,
-   "position": 18
+   "position": 24
   },
   {
    "id": "mds/algebra-polynomials#thm-affine-intercept-shift",
@@ -1639,7 +1679,7 @@
    "kind": "thm",
    "title": "Changing the intercept term adds a constant to every output",
    "external": false,
-   "position": 20
+   "position": 26
   },
   {
    "id": "mds/algebra-polynomials#thm-affine-origin",
@@ -1649,7 +1689,27 @@
    "kind": "thm",
    "title": "The graph of an affine function passes through the origin exactly when its intercept term is zero",
    "external": false,
-   "position": 19
+   "position": 25
+  },
+  {
+   "id": "mds/algebra-polynomials#thm-complete-square",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "thm-complete-square",
+   "kind": "thm",
+   "title": "Every quadratic polynomial is a multiple of a square plus a number",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "mds/algebra-polynomials#thm-quadratic-formula",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "thm-quadratic-formula",
+   "kind": "thm",
+   "title": "Quadratic formula: the sign of the discriminant decides how many real numbers solve a quadratic equation",
+   "external": false,
+   "position": 15
   },
   {
    "id": "mds/algebra-sums#def-associative",
@@ -4008,6 +4068,14 @@
    "mcs/functions#def-function"
   ],
   [
+   "mds/algebra-polynomials#def-completing-the-square",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/algebra-polynomials#def-completing-the-square",
+   "mds/algebra-polynomials#def-quadratic-polynomial"
+  ],
+  [
    "mds/algebra-polynomials#def-constant-function",
    "mcs/functions#def-function"
   ],
@@ -4022,6 +4090,22 @@
   [
    "mds/algebra-polynomials#def-cubic-polynomial",
    "mds/algebra-polynomials#def-polynomial-degree"
+  ],
+  [
+   "mds/algebra-polynomials#def-discriminant",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/algebra-polynomials#def-discriminant",
+   "mds/algebra-polynomials#def-polynomial-coefficient"
+  ],
+  [
+   "mds/algebra-polynomials#def-discriminant",
+   "mds/algebra-polynomials#def-polynomial-leading-coefficient"
+  ],
+  [
+   "mds/algebra-polynomials#def-discriminant",
+   "mds/algebra-polynomials#def-quadratic-polynomial"
   ],
   [
    "mds/algebra-polynomials#def-divergent-sequence",
@@ -4184,6 +4268,10 @@
    "mds/algebra-polynomials#def-polynomial-degree"
   ],
   [
+   "mds/algebra-polynomials#def-quadratic-equation",
+   "mds/algebra-polynomials#def-quadratic-polynomial"
+  ],
+  [
    "mds/algebra-polynomials#def-quadratic-polynomial",
    "mds/algebra-polynomials#def-polynomial"
   ],
@@ -4282,6 +4370,50 @@
   [
    "mds/algebra-polynomials#thm-affine-origin",
    "mds/algebra-polynomials#thm-affine-function-props"
+  ],
+  [
+   "mds/algebra-polynomials#thm-complete-square",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/algebra-polynomials#thm-complete-square",
+   "mds/algebra-polynomials#def-polynomial-coefficient"
+  ],
+  [
+   "mds/algebra-polynomials#thm-complete-square",
+   "mds/algebra-polynomials#def-quadratic-polynomial"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-polynomials#def-discriminant"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-polynomials#def-equation-solution"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-polynomials#def-quadratic-equation"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-polynomials#def-quadratic-polynomial"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-polynomials#thm-complete-square"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mds/algebra-sums#def-denominator"
   ],
   [
    "mds/algebra-sums#def-associative",
