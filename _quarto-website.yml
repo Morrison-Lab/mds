@@ -58,6 +58,8 @@ website:
         href: notation.qmd
       - text: "Sets and Functions"
         menu:
+          - text: "Overview"
+            href: sets-functions.qmd
           - indicator-functions.qmd
       - text: "Algebra"
         menu:
