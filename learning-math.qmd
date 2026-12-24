@@ -35,7 +35,7 @@ The quotation also reaches us indirectly.
 Gary Zukav reports it in a footnote,
 from a story that Felix Smith of the Stanford Research Institute told about a friend [@zukav1979dancing, p. 208].
 
-[David Root](https://mtt.org/profile/david-root/) once gave similar advice to Ezra Morrison, an author of these notes: <!-- check-term-links: allow: a person's surname -->
+[David Root](https://mtt.org/profile/david-root/) once gave similar advice to Ezra Morrison, an author of these notes:
 don't worry at first about the meaning of the math,
 work out how to do the math analytically,
 and the understanding will emerge later.
