@@ -84,6 +84,9 @@ The remaining topics build on the foundations and on each other:
   optimality conditions, Taylor approximations, convexity in several variables,
   Lagrange multipliers, Newton's method, and gradient descent
 
+The page [Understanding Math and Manipulating It](learning-math.qmd) discusses how to learn any of these topics:
+whether to practice the steps first or to understand them first.
+
 # Further reading {.unnumbered}
 
 These resources cover related material.

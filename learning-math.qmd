@@ -1,0 +1,108 @@
+---
+title: "Understanding Math and Manipulating It"
+format:
+  html: default
+  revealjs:
+    output-file: learning-math-slides.html
+  pdf:
+    output-file: learning-math-handout.pdf
+  docx:
+    output-file: learning-math.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Learning a piece of mathematics has two parts:
+carrying out its steps correctly,
+and knowing what the steps and the answer say.
+You may wonder which part should come first.
+Mathematicians, teachers, and researchers have given different answers.
+
+# Practice first {#sec-practice-first}
+
+John von Neumann is said to have told a physicist
+who did not understand a method for solving equations:
+
+> Young man, in mathematics you don't understand things. <!-- check-avoided-words: allow: quoted words -->
+> You just get used to them. <!-- check-avoided-words: allow: quoted words -->
+
+One reading is that a new idea feels strange at first even when every step is clear,
+and that the feeling fades with use.
+Taken literally, though, the quotation denies that anyone understands mathematics,
+which the authors in the next section dispute.
+
+The quotation is also secondhand.
+Gary Zukav reports it in a footnote,
+from a story that Felix Smith of the Stanford Research Institute told [@zukav1979dancing, p. 208].
+
+David Root once gave similar advice to Ezra Morrison, an author of these notes: <!-- check-term-links: allow: a person's surname -->
+don't worry at first about the meaning of the math,
+work out how to do the math analytically,
+and the understanding will emerge later.
+
+Barbara Oakley, an engineering professor who learned math as an adult,
+argues that repeated practice is what builds understanding [@oakley2014rewired].
+
+# Understanding first {#sec-understanding-first}
+
+@skemp1976relational separated two kinds of understanding:
+
+- With *instrumental* understanding, a student can use a rule without knowing why it works.
+- With *relational* understanding, a student knows both what to do and why it works.
+
+Skemp argued for teaching the second kind,
+because a student who knows why a rule works
+can adapt it to a new problem and remembers it better.
+
+William Thurston, a mathematician who won the Fields Medal,
+described understanding as the goal of the whole subject.
+People who first use computers to make large computations, he wrote, find out that
+"what they really want is usually not some collection of 'answers'---what they want is *understanding*" <!-- check-term-links: allow: quoted words -->
+[@thurston1994proof].
+
+{{< slidebreak >}}
+
+Thurston also pointed out that one idea can be understood in many ways.
+His example was the [derivative](calculus-derivatives.qmd#def-derivative).
+
+{{< include mds/_subfiles/learning-math/_exm-derivative-views.qmd >}}
+
+# Each one helps the other {#sec-practice-and-understanding}
+
+Studies of students learning mathematics support both sides.
+In experiments with decimals,
+children who began with more understanding gained more skill,
+and children who gained more skill then gained more understanding
+[@rittlejohnson2001developing].
+A later review of the evidence, titled *Not a One-Way Street*,
+concluded that each kind of knowledge supports the other
+[@rittlejohnson2015oneway].
+These studies do not settle which one a course should teach first.
+
+{{< slidebreak >}}
+
+These notes therefore give you both to work with.
+Where they include a [derivation](@mcs:def-derivation), you can practice its steps.
+The definitions, examples, and figures show what the results say about quantities you can picture.
+
+- If you can follow the steps but don't see their purpose,
+  finish the steps, look at an example, and come back to the result later.
+- If you see the idea but can't carry out the steps,
+  work the exercises until the steps are routine.
+- If a concept still feels strange after you can use it,
+  practice with several views of it and compare them, as in @exm-derivative-views.
+  Thurston wrote that he came back to each view of the [derivative](calculus-derivatives.qmd#def-derivative) later
+  "with added meaning and understanding" [@thurston1994proof].
+
+# Further reading {.unnumbered}
+
+- [Terence Tao, *There's more to mathematics than rigour and proofs*](https://terrytao.wordpress.com/career-advice/theres-more-to-mathematics-than-rigour-and-proofs/)
+  describes three stages of learning mathematics:
+  intuitive, then rigorous, then intuitive again with the rigor to support it.
+- [A discussion of the von Neumann quotation](https://www.reddit.com/r/math/comments/ubcvrv/young_man_in_mathematics_you_dont_understand/)
+  takes place on Reddit's mathematics forum.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
