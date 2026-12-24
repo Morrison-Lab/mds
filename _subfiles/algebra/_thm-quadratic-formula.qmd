@@ -1,7 +1,7 @@
 :::{#thm-quadratic-formula}
 #### Quadratic formula: the sign of the discriminant decides how many real numbers solve a quadratic equation
 
-The sign of the [discriminant](#def-discriminant) decides how many [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) solve a [quadratic equation](#def-quadratic-equation).
+The sign of the [discriminant](#def-discriminant) decides how many [real numbers](@mcs:def-real-numbers) solve a [quadratic equation](#def-quadratic-equation).
 Let $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$ be a [quadratic polynomial](#def-quadratic-polynomial),
 and consider the equation $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0} = 0$
 [@wikipedia_quadratic_formula].
@@ -19,7 +19,7 @@ and consider the equation $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \po
 
 ::: proof
 
-By @thm-complete-square, a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\realvar$ solves the equation exactly when the first line of @eq-quadratic-formula-proof holds,
+By @thm-complete-square, a [real number](@mcs:def-real-numbers) $\realvar$ solves the equation exactly when the first line of @eq-quadratic-formula-proof holds,
 and each later line holds for the same numbers $\realvar$ as the line before it:
 
 $$

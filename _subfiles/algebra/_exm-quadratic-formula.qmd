@@ -23,9 +23,9 @@ The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#d
   $$ {#eq-exm-quadratic-formula}
 
 - For $\realvar^2 - 2 \realvar + 1$, the discriminant is $0$, so there is one solution, $\realvar = 2 / 2 = 1$.
-- For $\realvar^2 - 2 \realvar + 2$, the discriminant is $-4$, so no [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is a solution.
+- For $\realvar^2 - 2 \realvar + 2$, the discriminant is $-4$, so no [real number](@mcs:def-real-numbers) is a solution.
 
-In @fig-quadratic-formula, the solutions are the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) where each [parabola](#def-parabola) meets the horizontal axis:
+In @fig-quadratic-formula, the solutions are the [points](@lads:def-real-coordinate-space) where each [parabola](#def-parabola) meets the horizontal axis:
 the first crosses it twice, the second touches it once, and the third stays above it.
 
 ```{r}

@@ -27,7 +27,7 @@ $$ {#eq-exm-complete-square}
 The [square](algebra-basics.qmd#def-square) $\sqf{\realvar - 2}$ is never negative,
 it is multiplied by the positive number $2$,
 and it is $0$ only at $\realvar = 2$.
-So the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the [parabola](#def-parabola) is $\pt{2, -2}$,
+So the lowest [point](@lads:def-real-coordinate-space) of the [parabola](#def-parabola) is $\pt{2, -2}$,
 which @fig-complete-square marks.
 
 ```{r}

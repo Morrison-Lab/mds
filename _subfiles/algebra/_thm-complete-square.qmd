@@ -3,7 +3,7 @@
 
 Every [quadratic polynomial](#def-quadratic-polynomial) is a multiple of a [square](algebra-basics.qmd#def-square) plus a number:
 for a quadratic polynomial with [coefficients](#def-polynomial-coefficient) $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$,
-and every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\realvar$,
+and every [real number](@mcs:def-real-numbers) $\realvar$,
 
 $$
 \polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}

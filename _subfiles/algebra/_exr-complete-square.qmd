@@ -1,7 +1,7 @@
 :::{#exr-complete-square}
 #### Completing the square in any quadratic polynomial
 
-Let $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+Let $\polycoef{2} \ne 0$, $\polycoef{1}$, and $\polycoef{0}$ be [real numbers](@mcs:def-real-numbers).
 
 Write $\polycoef{2} \realvar^2 + \polycoef{1} \realvar + \polycoef{0}$ in a new form by [completing the square](#def-completing-the-square).
 
