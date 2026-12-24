@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:03:14 (PST)
+Last modified: 2026-12-24 08:33:13 (PST)
 
 # Welcome
 
@@ -34,6 +34,8 @@ The remaining topics build on the foundations and on each other:
 - [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra.html): vectors, matrices and their operations, special matrices, quadratic forms, eigendecompositions, definite matrices, determinants, and the design matrix
 - [Vector Calculus](https://morrison-lab.github.io/vcods/vector-calculus.html): derivatives with respect to vectors and matrices, quadratic forms, and the vector chain rule
 - [Optimization](https://morrison-lab.github.io/vcods/optimization.html): optimality conditions, Taylor approximations, convexity in several variables, Lagrange multipliers, Newton’s method, and gradient descent
+
+The page [Understanding Math and Manipulating It](learning-math.llms.md) discusses how to learn any of these topics: whether to practice the steps first or to understand them first.
 
 # Further reading
 
