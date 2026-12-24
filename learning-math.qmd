@@ -56,7 +56,8 @@ can adapt it to a new problem and remembers it better.
 
 William Thurston, a mathematician who won the Fields Medal,
 described understanding as the goal of the whole subject.
-It is common, he wrote, for people who are new to computers to run large computations, and to find out that
+It is common, he wrote, for people who are new to computers to run large computations,
+and to find out that
 "what they really want is usually not some collection of 'answers'---what they want is *understanding*" <!-- check-term-links: allow: quoted words -->
 [@thurston1994proof].
 

@@ -42,6 +42,8 @@ exclude = [
   # (mds#929 and mds#913 on 2026-11-30; pds#546 made the same exclusion); the links work in a browser.
   # calculus.qmd has two http:// links, so the scheme is optional.
   "^https?://(www\\.)?youtube\\.com/",
+  # Reddit answers CI runners with 403 (mds#1046, 2026-12-24), so its links cannot be checked here
+  "^https://www\\.reddit\\.com/",
 ]
 
 # `mds` is a symlink to the repository root, so include paths read
