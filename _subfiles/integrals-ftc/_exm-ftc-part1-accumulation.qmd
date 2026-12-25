@@ -31,7 +31,7 @@ as @thm-ftc-part1 predicts.
 In @fig-ftc-part1-left,
 the area under the [integrand](calculus-integration.qmd#def-integrand) up to $\realvar$ is $\antiderivf{\realvar}$.
 In @fig-ftc-part1-right,
-the [slope](algebra-polynomials.qmd#def-slope) of the accumulation function at $\realvar$ is $\genfnf{\realvar} = 2\realvar$.
+the [tangent slope](calculus-derivatives.qmd#def-tangent-line) of the accumulation function at $\realvar$ is $\genfnf{\realvar} = 2\realvar$.
 
 {{< slidebreak >}}
 
@@ -49,6 +49,9 @@ x_focus <- 1.5
 ```{r}
 #| label: ftc-part1-left-code
 #| code-fold: true
+#| fig-alt: >-
+#|   A straight line through the origin with slope 2. The triangle under it
+#|   from 0 to 1.5 is shaded, and dashed vertical lines stand at 1, 1.5 and 2.
 ggplot2::ggplot() +
   ggplot2::geom_area(
     data = tibble::tibble(t = seq(0, x_focus, length.out = 200)),
@@ -67,7 +70,7 @@ ggplot2::ggplot() +
 ```
 
 The [integrand](calculus-integration.qmd#def-integrand).
-The shaded area is `r x_focus^2`,
+The shaded area, from $0$ to `r x_focus`, is $\antiderivf{`r x_focus`}$, or `r x_focus^2`,
 and the vertical lines mark the [upper limits](algebra-sums.qmd#def-upper-limit) `r paste(x_marks, collapse = ", ")`.
 :::
 
@@ -76,6 +79,9 @@ and the vertical lines mark the [upper limits](algebra-sums.qmd#def-upper-limit)
 ```{r}
 #| label: ftc-part1-right-code
 #| code-fold: true
+#| fig-alt: >-
+#|   A parabola that rises from the origin, with a point and a short tangent
+#|   segment at 1, 1.5 and 2. Each segment is steeper than the one before.
 slope_df <- tibble::tibble(
   x = x_marks,
   Fx = x_marks^2,
@@ -111,7 +117,7 @@ The [accumulation function](calculus-ftc.qmd#def-accumulation-function).
 The [tangent line](calculus-derivatives.qmd#def-tangent-line) at each marked $\realvar$ has [slope](algebra-polynomials.qmd#def-slope) $2\realvar$.
 :::
 
-The [integrand](calculus-integration.qmd#def-integrand) $\genfnf{\intvar} = 2\intvar$ and its [accumulation function](calculus-ftc.qmd#def-accumulation-function) $\antiderivf{\realvar} = \realvar^2$
+The [integrand](calculus-integration.qmd#def-integrand) $\genfnf{\intvar} = 2\intvar$ and its [accumulation function](calculus-ftc.qmd#def-accumulation-function) $\antiderivf{\realvar} = \realvar^2$.
 
 :::
 
