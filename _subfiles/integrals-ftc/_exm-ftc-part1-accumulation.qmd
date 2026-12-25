@@ -1,38 +1,36 @@
-<!-- check-literal-math-letters: ignore-file: f, F, t and x are the letters in the figure's axis titles -->
-
 ::::{#exm-ftc-part1-accumulation}
-#### FTC Part 1 visualized: accumulation function for $f(t) = 2t$
+#### FTC Part 1 visualized: accumulation function for $\genfnf{\intvar} = 2\intvar$
 
 <!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
 
-Take $f(t) = 2t$ on $[0, 2]$. The accumulation function from $0$ is
+Take $\genfnf{\intvar} = 2\intvar$ on $[0, 2]$. The accumulation function from $0$ is
 
 $$
 \begin{aligned}
-F(x) \;
-&\eqdef\; \int_0^x 2t\,dt \; \\
-&=\; x^2 - 0^2 \; \\
-&=\; x^2,
+\antiderivf{\realvar} \;
+&\eqdef\; \int_0^{\realvar} 2\intvar\,\diffl\intvar \; \\
+&=\; \realvar^2 - 0^2 \; \\
+&=\; \realvar^2,
 \end{aligned}
 $$
 
 where the second line is @thm-ftc-part2
-with the [antiderivative](calculus-integration.qmd#def-antiderivative) $t^2$ of $2t$.
-So $F(x) = x^2$, and indeed
+with the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
+So $\antiderivf{\realvar} = \realvar^2$, and indeed
 
 $$
 \begin{aligned}
-F'(x) &= 2x \\
-&= f(x),
+\antideriv'\paren{\realvar} &= 2\realvar \\
+&= \genfnf{\realvar},
 \end{aligned}
 $$
 
 as @thm-ftc-part1
 predicts.
 @fig-ftc-part1 shows the integrand on the left
-(shaded area equals $F(x)$ at each $x$)
-and the accumulation function $F(x) = x^2$ on the right
-(its slope at $x$ equals $f(x) = 2x$).
+(shaded area equals $\antiderivf{\realvar}$ at each $\realvar$)
+and the accumulation function $\antiderivf{\realvar} = \realvar^2$ on the right
+(its slope at $\realvar$ equals $\genfnf{\realvar} = 2\realvar$).
 
 {{< slidebreak >}}
 
@@ -62,12 +60,12 @@ ggplot2::ggplot() +
     ggplot2::aes(xintercept = x, color = factor(x)),
     linetype = "dashed", linewidth = 0.6
   ) +
-  ggplot2::labs(x = "Input, t", y = "Output, f(t) = 2t", color = "x") +
+  ggplot2::labs(x = "Input, u", y = "Output, g(u) = 2u", color = "x") +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-$f(t) = 2t$; shaded area equals $F(`r x_focus`) = `r x_focus^2`$; vertical lines mark $x \in \{`r paste(x_marks, collapse = ", ")`\}$.
+$\genfnf{\intvar} = 2\intvar$; shaded area equals $\antiderivf{`r x_focus`} = `r x_focus^2`$; vertical lines mark $\realvar \in \{`r paste(x_marks, collapse = ", ")`\}$.
 :::
 
 :::{#fig-ftc-part1-right}
@@ -99,27 +97,27 @@ ggplot2::ggplot() +
   ) +
   ggplot2::labs(
     x = "Upper limit, x",
-    y = expression("Accumulated area, " * F(x) == x^2),
+    y = expression("Accumulated area, " * G(x) == x^2),
     color = "x"
   ) +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-$F(x) = x^2$; tangent slope at each marked $x$ equals $f(x) = 2x$.
+$\antiderivf{\realvar} = \realvar^2$; tangent slope at each marked $\realvar$ equals $\genfnf{\realvar} = 2\realvar$.
 :::
 
-Left: $f(t) = 2t$; the shaded area
+Left: $\genfnf{\intvar} = 2\intvar$; the shaded area
 
 $$
 \begin{aligned}
-\int_0^{`r x_focus`} 2t\,dt &= F(`r x_focus`) \\
+\int_0^{`r x_focus`} 2\intvar\,\diffl\intvar &= \antiderivf{`r x_focus`} \\
 &= `r x_focus^2`;
 \end{aligned}
 $$
 
-vertical lines mark $x \in \{`r paste(x_marks, collapse = ", ")`\}$.
-Right: $F(x) = x^2$; for each marked $x$, the tangent slope equals $f(x) = 2x$.
+vertical lines mark $\realvar \in \{`r paste(x_marks, collapse = ", ")`\}$.
+Right: $\antiderivf{\realvar} = \realvar^2$; for each marked $\realvar$, the tangent slope equals $\genfnf{\realvar} = 2\realvar$.
 
 :::
 

@@ -33,27 +33,27 @@ the area of a rectangle of height $2$ and width $1.5$ (@fig-accumulation-constan
 
 ```{r}
 #| label: fig-accumulation-constant
-#| fig-cap: "The accumulation function of the constant 2 at 1.5 is the shaded area."
+#| fig-cap: >-
+#|   The accumulation function of the constant 2 at 1.5 is the shaded area.
 #| fig-alt: >-
 #|   A horizontal line at height 2 from 0 to 3. The rectangle under it from 0
 #|   to 1.5 is shaded and labeled area 3.
-ggplot2::ggplot() +
+constant_line <- tibble::tibble(input = c(0, 3), value = 2) |>
+  labelled::set_variable_labels(input = "Input", value = "Function value")
+ggplot2::ggplot(constant_line) +
+  ggplot2::aes(x = input, y = value) +
   ggplot2::annotate(
     "rect",
     xmin = 0, xmax = 1.5, ymin = 0, ymax = 2,
     fill = "steelblue", alpha = 0.4
   ) +
-  ggplot2::annotate(
-    "segment",
-    x = 0, xend = 3, y = 2, yend = 2, linewidth = 1
-  ) +
+  ggplot2::geom_line(linewidth = 1) +
   ggplot2::annotate(
     "text",
     x = 0.75, y = 1,
     label = "area 3"
   ) +
-  ggplot2::expand_limits(y = c(0, 2.5)) +
-  ggplot2::labs(x = "Input", y = "Function value") +
+  ggplot2::ylim(0, 2.5) +
   ggplot2::theme_minimal()
 ```
 
