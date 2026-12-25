@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:18:50 (PST)
+Last modified: 2026-12-24 18:21:22 (PST)
 
 # 1 $L^p$ spaces for finite $p$
 
@@ -158,13 +158,13 @@ Last modified: 2026-12-24 17:18:50 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f3fbbb0d450>
-> #> [<matplotlib.lines.Line2D object at 0x7f3fbbb0d590>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f2237741590>
+> #> [<matplotlib.lines.Line2D object at 0x7f22377416d0>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f3fbbb0d6d0>
-> #> [<matplotlib.lines.Line2D object at 0x7f3fbbb0d810>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f2237741810>
+> #> [<matplotlib.lines.Line2D object at 0x7f2237741950>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -200,7 +200,7 @@ Last modified: 2026-12-24 17:18:50 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The $L^p$ norm is a norm only on the $L^p$ space). Despite its name, the $L^p$ norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_p$ is a [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) only on the $L^p$ space, where [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that are [equal almost everywhere](#def-equal-almost-everywhere) count as the same element ([Example 4](#exm-lp-space-zero)).
+> *Remark 1* (The $L^p$ norm is a norm only on the $L^p$ space). Despite its name, the $L^p$ norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_p$ is a [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) only on the $L^p$ space, where [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that are [equal almost everywhere](#def-equal-almost-everywhere) count as the same [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) ([Example 4](#exm-lp-space-zero)).
 
 # 2 The $L^\infty$ space
 
