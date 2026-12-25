@@ -18,6 +18,14 @@
 
 {{< include /mds/_subfiles/measures/_sec_measures_lp_spaces.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/measures/_sec_measures_linf_space.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/measures/_sec_measures_lp_inequalities.qmd >}}
+
 # Product measures
 
 {{< include /mds/_subfiles/measures/_sec_measures_product.qmd >}}
