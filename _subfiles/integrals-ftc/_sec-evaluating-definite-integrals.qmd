@@ -1,0 +1,25 @@
+{{< include /mds/_subfiles/integrals-ftc/_def-evaluation-bracket.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/integrals-ftc/_exm-evaluation-bracket.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/integrals-ftc/_rem-evaluation-bracket-ftc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-polynomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-quadratic-complete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-composite-power.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/videos/_note-video-definite-integrals.qmd >}}
