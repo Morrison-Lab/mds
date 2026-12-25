@@ -52,19 +52,26 @@ x_focus <- 1.5
 #| fig-alt: >-
 #|   A straight line through the origin with slope 2. The triangle under it
 #|   from 0 to 1.5 is shaded, and dashed vertical lines stand at 1, 1.5 and 2.
-ggplot2::ggplot() +
-  ggplot2::geom_area(
-    data = tibble::tibble(t = seq(0, x_focus, length.out = 200)),
-    ggplot2::aes(x = t, y = 2 * t),
-    fill = "steelblue", alpha = 0.4
-  ) +
-  ggplot2::geom_function(fun = \(t) 2 * t, xlim = c(0, 2.2), linewidth = 1) +
+line_ends <- c(0, 2.2)
+integrand_line <- tibble::tibble(input = line_ends, output = 2 * input) |>
+  labelled::set_variable_labels(
+    input = "Input, u",
+    output = "Output, g(u) = 2u"
+  )
+focus_ends <- c(0, x_focus)
+focus_area <- tibble::tibble(input = focus_ends, output = 2 * input)
+limit_lines <- tibble::tibble(limit = x_marks, x = factor(limit))
+
+integrand_line |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = input, y = output) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_area(data = focus_area, fill = "steelblue", alpha = 0.4) +
   ggplot2::geom_vline(
-    data = tibble::tibble(x = x_marks),
-    ggplot2::aes(xintercept = x, color = factor(x)),
+    data = limit_lines,
+    ggplot2::aes(xintercept = limit, color = x),
     linetype = "dashed", linewidth = 0.6
   ) +
-  ggplot2::labs(x = "Input, u", y = "Output, g(u) = 2u", color = "x") +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
 ```
@@ -82,32 +89,36 @@ and the vertical lines mark the [upper limits](algebra-sums.qmd#def-upper-limit)
 #| fig-alt: >-
 #|   A parabola that rises from the origin, with a point and a short tangent
 #|   segment at 1, 1.5 and 2. Each segment is steeper than the one before.
-slope_df <- tibble::tibble(
-  x = x_marks,
-  Fx = x_marks^2,
-  slope = 2 * x_marks
+curve_inputs <- seq(0, 2.2, length.out = 100)
+accumulation_curve <- tibble::tibble(limit = curve_inputs, area = limit^2) |>
+  labelled::set_variable_labels(
+    limit = "Upper limit, x",
+    area = "Accumulated area, G(x) = x\u00b2"
+  )
+tangent_segments <- tibble::tibble(
+  limit = x_marks,
+  area = limit^2,
+  slope = 2 * limit,
+  x = factor(limit)
 )
 
-ggplot2::ggplot() +
-  ggplot2::geom_function(fun = \(x) x^2, xlim = c(0, 2.2), linewidth = 1) +
+accumulation_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = limit, y = area) +
+  ggplot2::geom_line(linewidth = 1) +
   ggplot2::geom_point(
-    data = slope_df,
-    ggplot2::aes(x = x, y = Fx, color = factor(x)),
+    data = tangent_segments,
+    ggplot2::aes(color = x),
     size = 3
   ) +
   ggplot2::geom_segment(
-    data = slope_df,
+    data = tangent_segments,
     ggplot2::aes(
-      x = x - 0.3, xend = x + 0.3,
-      y = Fx - 0.3 * slope, yend = Fx + 0.3 * slope,
-      color = factor(x)
+      x = limit - 0.3, xend = limit + 0.3,
+      y = area - 0.3 * slope, yend = area + 0.3 * slope,
+      color = x
     ),
     linewidth = 0.8
-  ) +
-  ggplot2::labs(
-    x = "Upper limit, x",
-    y = expression("Accumulated area, " * G(x) == x^2),
-    color = "x"
   ) +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")

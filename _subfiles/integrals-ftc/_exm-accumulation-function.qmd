@@ -38,9 +38,11 @@ the area of a rectangle of height $2$ and width $1.5$ (@fig-accumulation-constan
 #| fig-alt: >-
 #|   A horizontal line at height 2 from 0 to 3. The rectangle under it from 0
 #|   to 1.5 is shaded and labeled area 3.
-constant_line <- tibble::tibble(input = c(0, 3), value = 2) |>
+line_ends <- c(0, 3)
+constant_line <- tibble::tibble(input = line_ends, value = 2) |>
   labelled::set_variable_labels(input = "Input", value = "Function value")
-ggplot2::ggplot(constant_line) +
+constant_line |>
+  ggplot2::ggplot() +
   ggplot2::aes(x = input, y = value) +
   ggplot2::annotate(
     "rect",
