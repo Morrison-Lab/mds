@@ -12,9 +12,121 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-# The Fundamental Theorem of Calculus {#sec-ftc}
+# The accumulation function {#sec-accumulation-function}
 
-{{< include mds/_subfiles/integrals-ftc/_calc_integrals_ftc.qmd >}}
+{{< include mds/_subfiles/integrals-ftc/_def-accumulation-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-accumulation-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_rem-accumulation-function-dummy-variable.qmd >}}
+
+# The two parts of the theorem {#sec-ftc}
+
+{{< include mds/_subfiles/integrals-ftc/_thm-ftc-part1.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_thm-ftc-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_rem-ftc-names.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_prose-ftc-parts-connection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
+
+# Evaluating definite integrals {#sec-evaluating-definite-integrals}
+
+{{< include mds/_subfiles/integrals-ftc/_def-evaluation-bracket.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-evaluation-bracket.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_rem-evaluation-bracket-ftc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-polynomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-quadratic-complete.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-composite-power.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/videos/_note-video-definite-integrals.qmd >}}
+
+# Integrals of odd and even functions {#sec-integrals-odd-even}
+
+{{< include mds/_subfiles/integrals-ftc/_thm-integral-odd-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-integral-odd-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_thm-integral-even-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-integral-even-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-trig-symmetry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-polynomial-symmetry.qmd >}}
+
+# Substitution and integration by parts {#sec-substitution-parts}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-log-substitution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-power-substitution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-trig-substitution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}
+
+# Densities and distribution functions {#sec-ftc-densities}
+
+{{< include mds/_subfiles/integrals-ftc/_exm-ftc-cdf-pdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_exr-miller-int-uniform-convolution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/calculus-review/_thm-int-uniform-convolution.qmd >}}
 
 # The gamma function {#sec-gamma-function}
 

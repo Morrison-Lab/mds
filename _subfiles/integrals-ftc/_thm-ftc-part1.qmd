@@ -1,0 +1,23 @@
+[]{#thm-ftc}
+
+:::{#thm-ftc-part1}
+#### Fundamental Theorem of Calculus, Part 1 (derivative of an integral)
+
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
+Then the [accumulation function](#def-accumulation-function) of $\genfn$ from $\lowend$ is [differentiable on](calculus-derivatives.qmd#def-differentiable) $[\lowend, \highend]$,
+and its [derivative](calculus-derivatives.qmd#def-derivative) is $\genfn$, for every $\realvar \in [\lowend, \highend]$:
+
+$$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar}$$ {#eq-ftc-deriv-of-integral}
+
+::: {.callout-note}
+[Continuity](calculus-integration.qmd#def-continuous) on all of $[\lowend, \highend]$ is a [sufficient condition](@mcs:def-sufficient-condition).
+More generally, Part 1 holds at any single value of $\realvar$
+where $\genfn$ is [integrable](calculus-integration.qmd#def-integrable) on $[\lowend, \highend]$
+and [continuous at](calculus-integration.qmd#def-continuous) $\realvar$,
+even if $\genfn$ has [jump discontinuities](calculus-integration.qmd#def-jump-discontinuity) elsewhere
+[@rudin1976principles, Theorem 6.20, p. 133].
+:::
+
+[@larsonCalc11e, Theorem 4.11, p. 288]
+
+:::

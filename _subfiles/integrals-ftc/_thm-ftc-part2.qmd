@@ -1,0 +1,24 @@
+:::{#thm-ftc-part2}
+#### Fundamental Theorem of Calculus, Part 2 (evaluation theorem)
+
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$,
+and let $\antideriv$ be any [antiderivative](calculus-integration.qmd#def-antiderivative) of $\genfn$ on $[\lowend, \highend]$.
+Then
+
+$$\int_{\lowend}^{\highend} \genfnf{\realvar}\,\diffl\realvar = \antiderivf{\highend} - \antiderivf{\lowend}$$ {#eq-ftc-part2}
+
+The [accumulation function](#def-accumulation-function) in @thm-ftc-part1 is one antiderivative of $\genfn$,
+and every other antiderivative gives the same difference.
+
+Equivalently, with the [upper limit](algebra-sums.qmd#def-upper-limit) $\highend$ replaced by any $\realvar \in [\lowend, \highend]$,
+integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the net change in $\antideriv$:
+
+$$\int_{\lowend}^{\realvar} \antideriv'\paren{\intvar}\,\diffl\intvar = \antiderivf{\realvar} - \antiderivf{\lowend}$$ {#eq-ftc-integral-of-deriv}
+
+In [Leibniz notation](calculus-derivatives.qmd#def-leibniz-notation), the same equation is
+
+$$\int_{\lowend}^{\realvar} \dif{\antideriv}{\intvar}\,\diffl\intvar = \antiderivf{\realvar} - \antiderivf{\lowend}$$ {#eq-ftc-integral-of-deriv-leibniz}
+
+[@calclifesaver, Chapter 18; @larsonCalc11e, Theorem 4.9, p. 282]
+
+:::

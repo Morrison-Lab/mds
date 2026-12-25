@@ -1,6 +1,8 @@
 ::::{#exm-ftc-part1-accumulation}
 #### FTC Part 1 visualized: accumulation function for $f(t) = 2t$
 
+<!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
+
 Take $f(t) = 2t$ on $[0, 2]$. The accumulation function from $0$ is
 
 $$
