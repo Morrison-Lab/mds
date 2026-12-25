@@ -4,11 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-24 08:33:13 (PST)
+Last modified: 2026-12-24 19:45:26 (PST)
+
+# 1 $L^p$ spaces for finite $p$
 
 > **NOTE:**
 >
-> **Definition 1 (**$L^p$ norm ($p$-norm of a function)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). For any [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $p \ge 1$, the $L^p$ norm of a [measurable function](measures-integrals.llms.md#def-measurable-function) $f : S \to \mathbb{R}$ is:
+> **Definition 1 (**$L^p$ norm ($p$-norm of a function)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). For any [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $p \ge 1$, the $L^p$ [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of a [measurable function](measures-integrals.llms.md#def-measurable-function) $f : S \to \mathbb{R}$ is:
 >
 > $$\mathopen{}\left\lVert f\right\rVert\mathclose{}_p \stackrel{\text{def}}{=}\mathopen{}\left(\int_S \mathopen{}\left|f\right|\mathclose{}^p \, d\mu\right)\mathclose{}^{1/p}.$$
 
@@ -156,13 +158,13 @@ Last modified: 2026-12-24 08:33:13 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f2b28d9d450>
-> #> [<matplotlib.lines.Line2D object at 0x7f2b28d9d590>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f704bf99450>
+> #> [<matplotlib.lines.Line2D object at 0x7f704bf99590>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f2b28d9d6d0>
-> #> [<matplotlib.lines.Line2D object at 0x7f2b28d9d810>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f704bf996d0>
+> #> [<matplotlib.lines.Line2D object at 0x7f704bf99810>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -195,6 +197,12 @@ Last modified: 2026-12-24 08:33:13 (PST)
 > **NOTE:**
 >
 > **Example 4 (The zero element of** $L^p$) Let $f$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 3](#exm-equal-almost-everywhere), which is $1$ at $s = 0$ and $0$ elsewhere. Then $f = 0$ [almost everywhere](measures-measure-spaces.llms.md#def-almost-everywhere), so $[f] = [0]$. Also $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p = 0$ although $f \neq 0$, so $\mathopen{}\left\lVert f\right\rVert\mathclose{}_p = 0$ can hold for a nonzero element of $\mathcal{L}^p$; on $L^p(\mu)$, $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_p = 0$ only for $[f] = [0]$, as a [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) requires.
+
+> **NOTE:**
+>
+> *Remark 1* (The $L^p$ norm is a norm only on the $L^p$ space). Despite its name, the $L^p$ norm $\mathopen{}\left\lVert\cdot\right\rVert\mathclose{}_p$ is a [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) only on the $L^p$ space, where [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that are [equal almost everywhere](#def-equal-almost-everywhere) count as the same [element](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) ([Example 4](#exm-lp-space-zero)).
+
+# 2 The $L^\infty$ space
 
 > **NOTE:**
 >
@@ -267,6 +275,8 @@ Last modified: 2026-12-24 08:33:13 (PST)
 >
 > **Example 7 (Bounded functions equal almost everywhere)** Let $f$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 5](#exm-essential-supremum-norm) and $h(s) = s$ on $[0, 1]$. Then $f = h$ almost everywhere ([Definition 3](#def-equal-almost-everywhere)), so $[f] = [h]$ in $L^\infty(\mu)$, and $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty = \mathopen{}\left\lVert h\right\rVert\mathclose{}_\infty = 1$.
 
+# 3 Inequalities and applications
+
 > **NOTE:**
 >
 > **Theorem 1 (Holder’s inequality)** Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space), and let $p, q \in [1, \infty]$ be conjugate exponents satisfying $\frac{1}{p} + \frac{1}{q} = 1$ (with the convention that $q = \infty$ when $p = 1$, and $q = 1$ when $p = \infty$). If $f \in L^p(\mu)$ and $g \in L^q(\mu)$ ([Definition 4](#def-lp-space)), then their product $f g$ is [absolutely integrable](measures-integrals.llms.md#def-absolutely-integrable) ($f g \in L^1(\mu)$) and satisfies:
@@ -314,7 +324,7 @@ Last modified: 2026-12-24 08:33:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* ($L^p$ spaces and norms in probability and machine learning). In probability, statistics, and machine learning, $L^p$ spaces structure the geometry of random variables, estimators, and loss functions:
+> *Remark 2* ($L^p$ spaces and norms in probability and machine learning). In probability, statistics, and machine learning, $L^p$ spaces structure the geometry of random variables, estimators, and loss functions:
 >
 > 1.  **Random variables, moments, and inclusion of** $L^p$ spaces: When $\mu= \mathbb{P}$ is a probability measure ([Definition 12 in Measures and Probability Measures](measures-measure-spaces.llms.md#def-probability-measure)) with total measure ${\mathbb{P}\mathopen{}\left(S\right)\mathclose{}} = 1$, an $L^p$ function is a random variable $X$ with finite $p$-th moment: $$\mathopen{}\left\lVert X\right\rVert\mathclose{}_p = \mathopen{}\left({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}^p\right]\mathclose{}}\right)\mathclose{}^{1/p}.$$ By [Jensen’s inequality](algebra-convexity.llms.md#thm-jensen), if $1 \le p \le q \le \infty$, then $\mathopen{}\left\lVert X\right\rVert\mathclose{}_p \le \mathopen{}\left\lVert X\right\rVert\mathclose{}_q$, so $L^q(P) \subseteq L^p(P)$. For instance, every random variable with finite variance ($X \in L^2$) has finite expectation ($X \in L^1$).
 >
