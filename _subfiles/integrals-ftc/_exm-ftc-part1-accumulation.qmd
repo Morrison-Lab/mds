@@ -3,7 +3,8 @@
 
 <!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
 
-Take $\genfnf{\intvar} = 2\intvar$ on $[0, 2]$. The accumulation function from $0$ is
+Take $\genfnf{\intvar} = 2\intvar$ on $[0, 2]$.
+The [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
 
 $$
 \begin{aligned}
@@ -12,7 +13,7 @@ $$
 &=\; \realvar^2 - 0^2 \; \\
 &=\; \realvar^2,
 \end{aligned}
-$$
+$$ {#eq-accumulation-linear}
 
 where the second line is @thm-ftc-part2
 with the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
@@ -23,14 +24,13 @@ $$
 \antideriv'\paren{\realvar} &= 2\realvar \\
 &= \genfnf{\realvar},
 \end{aligned}
-$$
+$$ {#eq-accumulation-linear-derivative}
 
-as @thm-ftc-part1
-predicts.
-@fig-ftc-part1 shows the integrand on the left
-(shaded area equals $\antiderivf{\realvar}$ at each $\realvar$)
-and the accumulation function $\antiderivf{\realvar} = \realvar^2$ on the right
-(its slope at $\realvar$ equals $\genfnf{\realvar} = 2\realvar$).
+as @thm-ftc-part1 predicts.
+In @fig-ftc-part1-left,
+the area under the integrand up to $\realvar$ is $\antiderivf{\realvar}$.
+In @fig-ftc-part1-right,
+the [slope](algebra-polynomials.qmd#def-slope) of the accumulation function at $\realvar$ is $\genfnf{\realvar} = 2\realvar$.
 
 {{< slidebreak >}}
 
@@ -65,7 +65,9 @@ ggplot2::ggplot() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-$\genfnf{\intvar} = 2\intvar$; shaded area equals $\antiderivf{`r x_focus`} = `r x_focus^2`$; vertical lines mark $\realvar \in \{`r paste(x_marks, collapse = ", ")`\}$.
+The integrand.
+The shaded area is $\antiderivf{`r x_focus`} = `r x_focus^2`$,
+and the vertical lines mark $\realvar \in \{`r paste(x_marks, collapse = ", ")`\}$.
 :::
 
 :::{#fig-ftc-part1-right}
@@ -104,20 +106,11 @@ ggplot2::ggplot() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-$\antiderivf{\realvar} = \realvar^2$; tangent slope at each marked $\realvar$ equals $\genfnf{\realvar} = 2\realvar$.
+The accumulation function.
+The [tangent line](calculus-derivatives.qmd#def-tangent-line) at each marked $\realvar$ has slope $2\realvar$.
 :::
 
-Left: $\genfnf{\intvar} = 2\intvar$; the shaded area
-
-$$
-\begin{aligned}
-\int_0^{`r x_focus`} 2\intvar\,\diffl\intvar &= \antiderivf{`r x_focus`} \\
-&= `r x_focus^2`;
-\end{aligned}
-$$
-
-vertical lines mark $\realvar \in \{`r paste(x_marks, collapse = ", ")`\}$.
-Right: $\antiderivf{\realvar} = \realvar^2$; for each marked $\realvar$, the tangent slope equals $\genfnf{\realvar} = 2\realvar$.
+The integrand $\genfnf{\intvar} = 2\intvar$ and its accumulation function $\antiderivf{\realvar} = \realvar^2$
 
 :::
 
