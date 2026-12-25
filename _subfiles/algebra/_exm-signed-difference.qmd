@@ -22,17 +22,27 @@ so the arrow of a negative signed difference goes left and the arrow of a positi
 #|   2 - 5 = -3 starts at 5 and points left to 2. The arrow for 5 - 2 = 3
 #|   starts at 2 and points right to 5. The arrows have the same length.
 
-differences <- tibble::tibble(
-  subtracted = c(5, 2),
-  other = c(2, 5),
-  subtraction = c("2 - 5 = -3", "5 - 2 = 3")
+differences <- tibble::tribble(
+  ~subtracted, ~other, ~subtraction,
+  5, 2, "2 - 5 = -3",
+  2, 5, "5 - 2 = 3"
 ) |>
-  labelled::set_variable_labels(subtracted = "Number line", subtraction = "Signed difference")
+  labelled::set_variable_labels(
+    subtracted = "Number line",
+    subtraction = "Signed difference"
+  )
+
+arrow_head <- grid::arrow(length = grid::unit(0.3, "cm"))
 
 differences |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = subtracted, xend = other, y = subtraction, yend = subtraction) +
-  ggplot2::geom_segment(arrow = grid::arrow(length = grid::unit(0.3, "cm")), linewidth = 1) +
+  ggplot2::aes(
+    x = subtracted,
+    xend = other,
+    y = subtraction,
+    yend = subtraction
+  ) +
+  ggplot2::geom_segment(arrow = arrow_head, linewidth = 1) +
   ggplot2::scale_x_continuous(limits = c(0, 7), n.breaks = 8)
 ```
 

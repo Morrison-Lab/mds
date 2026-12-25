@@ -32,16 +32,25 @@ and the two unsigned differences have one [graph](@mcs:def-graph).
 #|   other falls, and they cross at height 0 where x = 5. In the unsigned
 #|   panel, both orders draw the same V, which touches height 0 at x = 5.
 
-both_orders <- tidyr::expand_grid(
-  number = seq(0, 8, length.out = 201),
-  order = c("5 subtracted from x", "x subtracted from 5"),
-  kind = c("Signed", "Unsigned")
-) |>
+grid_x <- seq(0, 8, length.out = 201)
+
+both_orders <- tibble::tibble(number = grid_x) |>
   dplyr::mutate(
-    signed = dplyr::if_else(order == "5 subtracted from x", number - 5, 5 - number),
-    difference = dplyr::if_else(kind == "Signed", signed, abs(signed))
+    "5 subtracted from x" = number - 5,
+    "x subtracted from 5" = 5 - number
   ) |>
-  labelled::set_variable_labels(number = "Number, x", difference = "Difference", order = "Order")
+  tidyr::pivot_longer(-number, names_to = "order", values_to = "Signed") |>
+  dplyr::mutate(Unsigned = abs(Signed)) |>
+  tidyr::pivot_longer(
+    c(Signed, Unsigned),
+    names_to = "kind",
+    values_to = "difference"
+  ) |>
+  labelled::set_variable_labels(
+    number = "Number, x",
+    difference = "Difference",
+    order = "Order"
+  )
 
 both_orders |>
   ggplot2::ggplot() +

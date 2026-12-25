@@ -29,14 +29,17 @@ and below $5$ each one is the negative of the other.
 #|   that falls from 5 to 0 at x = 5 and then rises to 3, lying on top of the
 #|   line from x = 5 on.
 
-both_kinds <- tidyr::expand_grid(
-  number = seq(0, 8, length.out = 201),
-  kind = c("Signed, x - 5", "Unsigned, |x - 5|")
-) |>
-  dplyr::mutate(
-    difference = dplyr::if_else(kind == "Signed, x - 5", number - 5, abs(number - 5))
-  ) |>
-  labelled::set_variable_labels(number = "Number, x", difference = "Difference", kind = "Difference")
+grid_x <- seq(0, 8, length.out = 201)
+
+both_kinds <- tibble::tibble(number = grid_x) |>
+  dplyr::mutate(signed = number - 5, unsigned = abs(signed)) |>
+  dplyr::rename("Signed, x - 5" = signed, "Unsigned, |x - 5|" = unsigned) |>
+  tidyr::pivot_longer(-number, names_to = "kind", values_to = "difference") |>
+  labelled::set_variable_labels(
+    number = "Number, x",
+    difference = "Difference",
+    kind = "Difference"
+  )
 
 both_kinds |>
   ggplot2::ggplot() +
