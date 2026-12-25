@@ -40,6 +40,10 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/measures/_rem-lp-norm-is-norm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/measures/_def-essential-supremum-norm.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,7 @@
+:::{#rem-lp-norm-is-norm}
+#### Where the $L^p$ norm becomes a norm
+
+Despite its name, the [$L^p$ norm](#def-lp-norm) $\norm{\cdot}_p$ is a [norm](@lads:def-norm) only on the [$L^p$ space](#def-lp-space),
+where functions that are [equal almost everywhere](#def-equal-almost-everywhere) count as the same element (@exm-lp-space-zero).
+
+:::
