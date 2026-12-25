@@ -34,15 +34,15 @@ format:
 
 {{< slidebreak >}}
 
+{{< include mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include mds/_subfiles/integrals-ftc/_rem-ftc-names.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include mds/_subfiles/integrals-ftc/_prose-ftc-parts-connection.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
 
 # Evaluating definite integrals {#sec-evaluating-definite-integrals}
 
