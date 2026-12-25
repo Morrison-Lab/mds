@@ -27,7 +27,7 @@ $$
 $$ {#eq-accumulation-linear-derivative}
 
 as @thm-ftc-part1 predicts.
-@fig-ftc-part1 shows both functions.
+@fig-ftc-part1 shows $\genfn$ and $\antideriv$ side by side.
 In @fig-ftc-part1-left,
 the area under the [integrand](calculus-integration.qmd#def-integrand) up to $\realvar$ is $\antiderivf{\realvar}$.
 In @fig-ftc-part1-right,
@@ -68,7 +68,7 @@ ggplot2::ggplot() +
 
 The [integrand](calculus-integration.qmd#def-integrand).
 The shaded area is `r x_focus^2`,
-and the vertical lines mark the upper limits `r paste(x_marks, collapse = ", ")`.
+and the vertical lines mark the [upper limits](algebra-sums.qmd#def-upper-limit) `r paste(x_marks, collapse = ", ")`.
 :::
 
 :::{#fig-ftc-part1-right}
