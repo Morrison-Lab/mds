@@ -12,6 +12,8 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+<!-- check-literal-math-letters: ignore-file: the headings name the L^p and L^infinity function spaces and the exponent p -->
+
 # $L^p$ spaces for finite $p$ {#sec-lp-spaces-finite-p}
 
 {{< include mds/_subfiles/measures/_sec_measures_lp_spaces.qmd >}}
