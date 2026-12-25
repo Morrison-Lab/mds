@@ -18,6 +18,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/integrals-ftc/_rem-ftc-names.qmd >}}
 
 {{< slidebreak >}}
@@ -87,10 +91,6 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/integrals-ftc/_exm-ftc-part1-accumulation.qmd >}}
 
 {{< slidebreak >}}
 

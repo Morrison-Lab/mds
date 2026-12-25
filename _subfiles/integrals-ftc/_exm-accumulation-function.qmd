@@ -1,43 +1,60 @@
 :::{#exm-accumulation-function}
 #### The accumulation function of a constant
 
-Let $f(t) = 2$ on $[0, 3]$, which is Riemann integrable (@exm-integrable-constant).
-For $0 < x \le 3$, the computation of @exm-integrable-constant,
-with the interval $[0, 3]$ replaced by $[0, x]$, gives
+Let $\genfnf{\intvar} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.qmd#def-integrable) (@exm-integrable-constant).
+For $\realvar \in (0, 3]$, the computation of @exm-integrable-constant,
+with the [interval](@mcs:def-interval) $[0, 3]$ replaced by $[0, \realvar]$, gives
 
 $$
 \ba
-F(x)
-&= \int_0^x 2\,dt
+\antiderivf{\realvar}
+&= \int_0^{\realvar} 2\,\diffl\intvar
 && \text{(definition of the accumulation function)}
 \\
-&= 2 \cd (x - 0)
-&& \text{(every Riemann sum is } 2 \text{ times the total width } x - 0 \text{)}
+&= 2 \cd (\realvar - 0)
+&& \text{(every Riemann sum is } 2 \text{ times the total width } \realvar - 0 \text{)}
 \\
-&= 2x
+&= 2 \realvar
 && \text{(subtract)}
 \ea
-$$
+$$ {#eq-accumulation-constant}
 
-and
-
-$$
-\begin{aligned}
-F(0) &= 0 \\
-&= 2 \cd 0
-\end{aligned}
-$$
-
-too.
+By definition $\antiderivf{0} = 0$, which is also $2 \cd 0$.
 For example,
 
 $$
 \begin{aligned}
-F(1.5) &= 2 \cd 1.5 \\
+\antiderivf{1.5} &= 2 \cd 1.5 \\
 &= 3,
 \end{aligned}
-$$
+$$ {#eq-accumulation-constant-value}
 
-the area of a rectangle of height $2$ and width $1.5$.
+the area of a rectangle of height $2$ and width $1.5$ (@fig-accumulation-constant).
+
+```{r}
+#| label: fig-accumulation-constant
+#| fig-cap: "The accumulation function of the constant 2 at 1.5 is the shaded area."
+#| fig-alt: >-
+#|   A horizontal line at height 2 from 0 to 3. The rectangle under it from 0
+#|   to 1.5 is shaded and labeled area 3.
+ggplot2::ggplot() +
+  ggplot2::annotate(
+    "rect",
+    xmin = 0, xmax = 1.5, ymin = 0, ymax = 2,
+    fill = "steelblue", alpha = 0.4
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = 0, xend = 3, y = 2, yend = 2, linewidth = 1
+  ) +
+  ggplot2::annotate(
+    "text",
+    x = 0.75, y = 1,
+    label = "area 3"
+  ) +
+  ggplot2::expand_limits(y = c(0, 2.5)) +
+  ggplot2::labs(x = "Input", y = "Function value") +
+  ggplot2::theme_minimal()
+```
 
 :::

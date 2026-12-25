@@ -4,7 +4,7 @@
 #### Fundamental Theorem of Calculus, Part 1 (derivative of an integral)
 
 Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
-Then the [accumulation function](#def-accumulation-function) of $\genfn$ from $\lowend$ is [differentiable on](calculus-derivatives.qmd#def-differentiable) $[\lowend, \highend]$,
+Then the [accumulation function](calculus-ftc.qmd#def-accumulation-function) of $\genfn$ from $\lowend$ is [differentiable on](calculus-derivatives.qmd#def-differentiable) $[\lowend, \highend]$,
 and its [derivative](calculus-derivatives.qmd#def-derivative) is $\genfn$, for every $\realvar \in [\lowend, \highend]$:
 
 $$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar}$$ {#eq-ftc-deriv-of-integral}

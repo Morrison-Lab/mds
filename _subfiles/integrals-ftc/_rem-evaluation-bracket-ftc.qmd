@@ -1,7 +1,7 @@
 :::{#rem-evaluation-bracket-ftc}
 #### The evaluation bracket and the Fundamental Theorem of Calculus
 
-With the [evaluation theorem](#thm-ftc-part2),
+With the [evaluation theorem](calculus-ftc.qmd#thm-ftc-part2),
 if $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$,
 any [antiderivative](calculus-integration.qmd#def-antiderivative) $\antideriv$ of $\genfn$ on $[\lowend, \highend]$ gives
 
