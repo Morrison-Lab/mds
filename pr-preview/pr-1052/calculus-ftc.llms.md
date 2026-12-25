@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 13:22:11 (PST)
+Last modified: 2026-12-25 13:53:13 (PST)
 
 # 1 The accumulation function
 
@@ -59,23 +59,24 @@ Last modified: 2026-12-25 13:22:11 (PST)
 > Show code
 >
 > ``` downlit
-> ggplot2::ggplot() +
+> line_ends <- c(0, 3)
+> constant_line <- tibble::tibble(input = line_ends, value = 2) |>
+>   labelled::set_variable_labels(input = "Input", value = "Function value")
+> constant_line |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = input, y = value) +
 >   ggplot2::annotate(
 >     "rect",
 >     xmin = 0, xmax = 1.5, ymin = 0, ymax = 2,
 >     fill = "steelblue", alpha = 0.4
 >   ) +
->   ggplot2::annotate(
->     "segment",
->     x = 0, xend = 3, y = 2, yend = 2, linewidth = 1
->   ) +
+>   ggplot2::geom_line(linewidth = 1) +
 >   ggplot2::annotate(
 >     "text",
 >     x = 0.75, y = 1,
 >     label = "area 3"
 >   ) +
->   ggplot2::expand_limits(y = c(0, 2.5)) +
->   ggplot2::labs(x = "Input", y = "Function value") +
+>   ggplot2::ylim(0, 2.5) +
 >   ggplot2::theme_minimal()
 > ```
 >
@@ -134,98 +135,104 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> **Example 2 (FTC Part 1 visualized: accumulation function for** $f(t) = 2t$)  
+> **Example 2 (FTC Part 1 visualized: accumulation function for** ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$)  
 >
-> Take $f(t) = 2t$ on $[0, 2]$. The accumulation function from $0$ is
+> Take ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ on $[0, 2]$. The [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
 >
 > $$\begin{aligned}
-> F(x) \;
-> &\stackrel{\text{def}}{=}\; \int_0^x 2t\,dt \; \\
+> {G\mathopen{}\left(x\right)\mathclose{}} \;
+> &\stackrel{\text{def}}{=}\; \int_0^{x} 2u\,du\; \\
 > &=\; x^2 - 0^2 \; \\
 > &=\; x^2,
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
 >
-> where the second line is [Theorem 2](#thm-ftc-part2) with the [antiderivative](calculus-integration.llms.md#def-antiderivative) $t^2$ of $2t$. So $F(x) = x^2$, and indeed
+> where the second line is [Theorem 2](#thm-ftc-part2) with the [antiderivative](calculus-integration.llms.md#def-antiderivative) $u^2$ of $2u$. So ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$, and indeed
 >
 > $$\begin{aligned}
-> F'(x) &= 2x \\
-> &= f(x),
-> \end{aligned}$$
+> G'\mathopen{}\left(x\right)\mathclose{} &= 2x\\
+> &= {g\mathopen{}\left(x\right)\mathclose{}},
+> \end{aligned}
+> \tag{9}$$
 >
-> as [Theorem 1](#thm-ftc-part1) predicts. [Figure 2](#fig-ftc-part1) shows the integrand on the left (shaded area equals $F(x)$ at each $x$) and the accumulation function $F(x) = x^2$ on the right (its slope at $x$ equals $f(x) = 2x$).
+> as [Theorem 1](#thm-ftc-part1) predicts. [Figure 2](#fig-ftc-part1) shows $g$ and $G$ side by side. In [Figure 2 (a)](#fig-ftc-part1-left), the area under the [integrand](calculus-integration.llms.md#def-integrand) up to $x$ is ${G\mathopen{}\left(x\right)\mathclose{}}$. In [Figure 2 (b)](#fig-ftc-part1-right), the [tangent slope](calculus-derivatives.llms.md#def-tangent-line) of the accumulation function at $x$ is ${g\mathopen{}\left(x\right)\mathclose{}} = 2x$.
 >
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` downlit
-> > ggplot2::ggplot() +
-> >   ggplot2::geom_area(
-> >     data = tibble::tibble(t = seq(0, x_focus, length.out = 200)),
-> >     ggplot2::aes(x = t, y = 2 * t),
-> >     fill = "steelblue", alpha = 0.4
-> >   ) +
-> >   ggplot2::geom_function(fun = \(t) 2 * t, xlim = c(0, 2.2), linewidth = 1) +
+> > integrand_ends <- c(0, 2.2)
+> > integrand_line <- tibble::tibble(input = integrand_ends, output = 2 * input) |>
+> >   labelled::set_variable_labels(
+> >     input = "Input, u",
+> >     output = "Output, g(u) = 2u"
+> >   )
+> > focus_ends <- c(0, x_focus)
+> > focus_area <- tibble::tibble(input = focus_ends, output = 2 * input)
+> > limit_lines <- tibble::tibble(limit = x_marks, x = marked_limit)
+> >
+> > integrand_line |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = input, y = output) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::geom_area(data = focus_area, fill = "steelblue", alpha = 0.4) +
 > >   ggplot2::geom_vline(
-> >     data = tibble::tibble(x = x_marks),
-> >     ggplot2::aes(xintercept = x, color = factor(x)),
+> >     data = limit_lines,
+> >     ggplot2::aes(xintercept = limit, color = x),
 > >     linetype = "dashed", linewidth = 0.6
 > >   ) +
-> >   ggplot2::labs(x = "Input, t", y = "Output, f(t) = 2t", color = "x") +
 > >   ggplot2::theme_minimal() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png "Figure 2 (a): f(t) = 2t; shaded area equals F(1.5) = 2.25; vertical lines mark x \in \{1, 1.5, 2\}.")
+> > [![A straight line through the origin with slope 2. The triangle under it from 0 to 1.5 is shaded, and dashed vertical lines stand at 1, 1.5 and 2.](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png "Figure 2 (a): The integrand. The shaded area, from 0 to 1.5, is {G\mathopen{}\left(1.5\right)\mathclose{}}, or 2.25, and the vertical lines mark the upper limits 1, 1.5, 2.")
 > >
-> > \(a\) $f(t) = 2t$; shaded area equals $F(1.5) = 2.25$; vertical lines mark $x \in \{1, 1.5, 2\}$.
+> > \(a\) The [integrand](calculus-integration.llms.md#def-integrand). The shaded area, from $0$ to 1.5, is ${G\mathopen{}\left(1.5\right)\mathclose{}}$, or 2.25, and the vertical lines mark the [upper limits](algebra-sums.llms.md#def-upper-limit) 1, 1.5, 2.
 > >
 > > Show code
 > >
 > > ``` downlit
-> > slope_df <- tibble::tibble(
-> >   x = x_marks,
-> >   Fx = x_marks^2,
-> >   slope = 2 * x_marks
+> > curve_inputs <- seq(0, 2.2, length.out = 100)
+> > accumulation_curve <- tibble::tibble(limit = curve_inputs, area = limit^2) |>
+> >   labelled::set_variable_labels(
+> >     limit = "Upper limit, x",
+> >     area = "Accumulated area, G(x) = x\u00b2"
+> >   )
+> > tangent_segments <- tibble::tibble(
+> >   limit = x_marks,
+> >   area = limit^2,
+> >   slope = 2 * limit,
+> >   x = marked_limit
 > > )
 > >
-> > ggplot2::ggplot() +
-> >   ggplot2::geom_function(fun = \(x) x^2, xlim = c(0, 2.2), linewidth = 1) +
+> > accumulation_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = limit, y = area) +
+> >   ggplot2::geom_line(linewidth = 1) +
 > >   ggplot2::geom_point(
-> >     data = slope_df,
-> >     ggplot2::aes(x = x, y = Fx, color = factor(x)),
+> >     data = tangent_segments,
+> >     ggplot2::aes(color = x),
 > >     size = 3
 > >   ) +
 > >   ggplot2::geom_segment(
-> >     data = slope_df,
+> >     data = tangent_segments,
 > >     ggplot2::aes(
-> >       x = x - 0.3, xend = x + 0.3,
-> >       y = Fx - 0.3 * slope, yend = Fx + 0.3 * slope,
-> >       color = factor(x)
+> >       x = limit - 0.3, xend = limit + 0.3,
+> >       y = area - 0.3 * slope, yend = area + 0.3 * slope,
+> >       color = x
 > >     ),
 > >     linewidth = 0.8
-> >   ) +
-> >   ggplot2::labs(
-> >     x = "Upper limit, x",
-> >     y = expression("Accumulated area, " * F(x) == x^2),
-> >     color = "x"
 > >   ) +
 > >   ggplot2::theme_minimal() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png "Figure 2 (b): F(x) = x^2; tangent slope at each marked x equals f(x) = 2x.")
+> > [![A parabola that rises from the origin, with a point and a short tangent segment at 1, 1.5 and 2. Each segment is steeper than the one before.](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png "Figure 2 (b): The accumulation function. The tangent line at each marked x has slope 2x.")
 > >
-> > \(b\) $F(x) = x^2$; tangent slope at each marked $x$ equals $f(x) = 2x$.
+> > \(b\) The [accumulation function](calculus-ftc.llms.md#def-accumulation-function). The [tangent line](calculus-derivatives.llms.md#def-tangent-line) at each marked $x$ has [slope](algebra-polynomials.llms.md#def-slope) $2x$.
 > >
-> > Left: $f(t) = 2t$; the shaded area
-> >
-> > $$\begin{aligned}
-> > \int_0^{1.5} 2t\,dt &= F(1.5) \\
-> > &= 2.25;
-> > \end{aligned}$$
-> >
-> > Figure 2: vertical lines mark $x \in \{1, 1.5, 2\}$. Right: $F(x) = x^2$; for each marked $x$, the tangent slope equals $f(x) = 2x$.
+> > Figure 2: The [integrand](calculus-integration.llms.md#def-integrand) ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ and its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$.
 
 # 3 Evaluating definite integrals
 
@@ -260,7 +267,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 >
 > *Remark 3* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
 >
-> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{8}$$
+> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{10}$$
 
 > **NOTE:**
 >
@@ -356,7 +363,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > **Theorem 3 (The integral of an odd function over a symmetric interval is zero)** Let $a$ be a positive number, and let $f$ be an [odd function](algebra-polynomials.llms.md#def-odd-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is zero:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 0.
-> \tag{9}$$
+> \tag{11}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -369,9 +376,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{10}$$
+> \tag{12}$$
 >
-> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 9](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
+> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 11](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > I &= G(a) - G(-a) \\
@@ -379,7 +386,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
 > &= -I.
 > \end{aligned}
-> \tag{11}$$
+> \tag{13}$$
 >
 > So $2I = 0$, and $I = 0$.
 
@@ -392,14 +399,14 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= \frac{16}{4} - \frac{16}{4} \\
 > &= 0.
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
 > **Theorem 4 (The integral of an even function over a symmetric interval is twice its integral over the right half)** Let $a$ be a positive number, and let $f$ be an [even function](algebra-polynomials.llms.md#def-even-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is twice its integral over $[0, a]$:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
-> \tag{13}$$
+> \tag{15}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -412,7 +419,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > where the last step uses [Equation 17 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 2](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
 >
@@ -421,7 +428,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -F(0) + F(a) \\
 > &= F(a) - F(0).
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > Then, by [Theorem 2](#thm-ftc-part2) on $[-a, a]$ and on $[0, a]$,
 >
@@ -431,9 +438,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
 > &= 2 \int_{0}^{a} f(x)\,dx,
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
-> where the third line uses [Equation 15](#eq-integral-even-function-halves).
+> where the third line uses [Equation 17](#eq-integral-even-function-halves).
 
 > **NOTE:**
 >
@@ -445,7 +452,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \cdot\frac{1}{3} \\
 > &= \frac{2}{3}.
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 >
 > [Theorem 2](#thm-ftc-part2) on the whole [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) gives the same value: $\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3$.
 
@@ -878,7 +885,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 >
 > **Definition 3 (Gamma function)** The **gamma function** $\Gamma$ is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined for each $s > 0$ by:
 >
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{18}$$
+> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{20}$$
 >
 > > **NOTE:**
 > >
@@ -907,7 +914,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > $$\begin{aligned}
 > \Gamma(1)
 > &= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-> && (\text{}\href{#eq-gamma-function}{\text{Equation~18}}\text{ at } s = 1) \\
+> && (\text{}\href{#eq-gamma-function}{\text{Equation~20}}\text{ at } s = 1) \\
 > &= \int_0^\infty u^{0} \text{e}^{-u} \, du
 > && (1 - 1 = 0) \\
 > &= \int_0^\infty \text{e}^{-u} \, du
@@ -923,7 +930,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 1
 > && (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > [Figure 4](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
 
