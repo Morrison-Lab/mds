@@ -1,7 +1,7 @@
 :::{#thm-difference-order}
 #### Swapping two numbers reverses the sign of their signed difference and keeps their unsigned difference
 
-For [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\realvar_1$ and $\realvar_2$,
+For [real numbers](@mcs:def-real-numbers) $\realvar_1$ and $\realvar_2$,
 swapping the two numbers negates their [signed difference](#def-signed-difference)
 and does not change their [unsigned difference](#def-unsigned-difference):
 

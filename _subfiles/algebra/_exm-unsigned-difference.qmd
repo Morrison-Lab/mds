@@ -13,7 +13,7 @@ $$
 $$ {#eq-exm-unsigned-difference}
 
 @fig-unsigned-difference subtracts $5$ from each number on the horizontal axis.
-The two [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) agree wherever that number is at least $5$,
+The two [graphs](@mcs:def-graph) agree wherever that number is at least $5$,
 and below $5$ each one is the negative of the other.
 
 ```{r}

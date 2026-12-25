@@ -18,7 +18,7 @@ $$ {#eq-exm-difference-order}
 
 @fig-difference-order draws both orders for every number from $0$ to $8$ and the fixed number $5$.
 The two signed differences reflect each other across the horizontal axis,
-and the two unsigned differences have one [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph).
+and the two unsigned differences have one [graph](@mcs:def-graph).
 
 ```{r}
 #| label: fig-difference-order

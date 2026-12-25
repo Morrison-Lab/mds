@@ -1,7 +1,7 @@
 :::{#def-signed-difference}
 #### Signed difference
 
-The **signed difference** of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\realvar_1$ from a real number $\realvar_2$,
+The **signed difference** of a [real number](@mcs:def-real-numbers) $\realvar_1$ from a real number $\realvar_2$,
 also called the **signed arithmetic difference**,
 is $\realvar_1$ minus $\realvar_2$
 [@wiktionary_signed; @wiktionary_difference; @wikipedia_subtraction]:

@@ -4,6 +4,6 @@
 Subtract $5$ from $2$,
 and then subtract $2$ from $5$.
 
-Which parts of the two answers agree, and which parts differ?
+How do the two answers compare?
 
 :::
