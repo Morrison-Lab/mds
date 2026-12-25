@@ -40,34 +40,4 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/measures/_def-essential-supremum-norm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-essential-supremum-norm.qmd >}}
-
-{{< include /mds/_subfiles/measures/_fig-essential-supremum-norm.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_def-linf-function-space.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-linf-function-space.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_def-linf-space.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-linf-space.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_thm-holder-minkowski.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_rem-lp-spaces-machine-learning.qmd >}}
+{{< include /mds/_subfiles/measures/_rem-lp-norm-is-norm.qmd >}}
