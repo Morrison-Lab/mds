@@ -370,7 +370,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 13:53:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 14:46:15 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-accumulation-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The accumulation function</h2>
 </section><section class="slide level2"><div id="def-accumulation-function" class="theorem definition">
@@ -471,15 +471,6 @@ Figure&nbsp;1: The accumulation function of the constant 2 at 1.5 is the shaded 
 <p><span id="eq-ftc-integral-of-deriv-leibniz"><span class="math display">\[\int_{\alpha}^{x} \frac{d G}{d u}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{7}\]</span></span></p>
 <p><span class="citation" data-cites="calclifesaver larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Theorem 4.9, p.&nbsp;282</span></p>
 </div>
-</section><section class="slide level2"><div id="rem-ftc-names" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Books number the two parts differently). </span>In <span class="citation" data-cites="larsonCalc11e">Larson and Edwards <a href="#/references" role="doc-biblioref" onclick="">[2, p. 282]</a></span>, the Fundamental Theorem of Calculus is <a href="#/thm-ftc-part2">the evaluation theorem</a>, <!-- check-term-links: allow: the name the book gives this result --> and the Second Fundamental Theorem of Calculus on p.&nbsp;288 is <a href="#/thm-ftc-part1">the derivative of an integral</a>. So the first part here comes second in that book.</p>
-</div>
-</section><section class="slide level2"><p>The two parts of the FTC together express that <strong>differentiation and integration are inverse operations</strong>:</p>
-<ul>
-<li>Part 1: differentiating the <a href="./calculus-integration.html#def-riemann-integral">integral</a> of <span class="math inline">\(g\)</span> recovers <span class="math inline">\(g\)</span> (<a href="#/eq-ftc-deriv-of-integral" class="quarto-xref">Equation&nbsp;4</a>).</li>
-<li>Part 2: the integral of <span class="math inline">\(g\)</span> over <span class="math inline">\([\alpha, \beta]\)</span> is the difference of any <a href="./calculus-integration.html#def-antiderivative">antiderivative</a>’s values at the endpoints (<a href="#/eq-ftc-part2" class="quarto-xref">Equation&nbsp;5</a>), which rearranges to “integrating the <a href="./calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(G\)</span> recovers the net change in <span class="math inline">\(G\)</span>” (<a href="#/eq-ftc-integral-of-deriv" class="quarto-xref">Equation&nbsp;6</a>).</li>
-</ul>
-<p>The standard form of the FTC assumes that <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span>. <a href="./calculus-integration.html#def-continuous">Continuity</a> is <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition" class="cross-site-xref">sufficient</a> but not strictly necessary, as the callout note inside <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;1</a> states. Since differentiability implies continuity (<a href="./calculus-integration.html#thm-diff-implies-cont">Theorem&nbsp;2 in Antiderivatives and Integrability</a>), the FTC applies in particular whenever <span class="math inline">\(g\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable</a>, a common situation in applied statistics.</p>
 </section><section class="slide level2"><div id="exm-ftc-part1-accumulation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (FTC Part 1 visualized: accumulation function for <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span>)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
@@ -600,6 +591,15 @@ Figure&nbsp;2: The <a href="./calculus-integration.html#def-integrand">integrand
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="rem-ftc-names" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Books number the two parts differently). </span>In <span class="citation" data-cites="larsonCalc11e">Larson and Edwards <a href="#/references" role="doc-biblioref" onclick="">[2, p. 282]</a></span>, the Fundamental Theorem of Calculus is <a href="./calculus-ftc.html#thm-ftc-part2">the evaluation theorem</a>, <!-- check-term-links: allow: the name the book gives this result --> and the Second Fundamental Theorem of Calculus on p.&nbsp;288 is <a href="./calculus-ftc.html#thm-ftc-part1">the derivative of an integral</a>. So the first part here comes second in that book.</p>
+</div>
+</section><section class="slide level2"><p>The two parts of the FTC together express that <strong>differentiation and integration are inverse operations</strong>:</p>
+<ul>
+<li>Part 1: differentiating the <a href="./calculus-integration.html#def-riemann-integral">integral</a> of <span class="math inline">\(g\)</span> recovers <span class="math inline">\(g\)</span> (<a href="#/eq-ftc-deriv-of-integral" class="quarto-xref">Equation&nbsp;4</a>).</li>
+<li>Part 2: the integral of <span class="math inline">\(g\)</span> over <span class="math inline">\([\alpha, \beta]\)</span> is the difference of any <a href="./calculus-integration.html#def-antiderivative">antiderivative</a>’s values at the endpoints (<a href="#/eq-ftc-part2" class="quarto-xref">Equation&nbsp;5</a>), which rearranges to “integrating the <a href="./calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(G\)</span> recovers the net change in <span class="math inline">\(G\)</span>” (<a href="#/eq-ftc-integral-of-deriv" class="quarto-xref">Equation&nbsp;6</a>).</li>
+</ul>
+<p>The standard form of the FTC assumes that <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span>. <a href="./calculus-integration.html#def-continuous">Continuity</a> is <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition" class="cross-site-xref">sufficient</a> but not strictly necessary, as the callout note inside <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;1</a> states. Since differentiability implies continuity (<a href="./calculus-integration.html#thm-diff-implies-cont">Theorem&nbsp;2 in Antiderivatives and Integrability</a>), the FTC applies in particular whenever <span class="math inline">\(g\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable</a>, a common situation in applied statistics.</p>
 </section><section id="sec-evaluating-definite-integrals" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Evaluating definite integrals</h2>
 </section><section class="slide level2"><div id="def-evaluation-bracket" class="theorem definition">

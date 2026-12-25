@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 13:53:13 (PST)
+Last modified: 2026-12-25 14:46:15 (PST)
 
 # 1 The accumulation function
 
@@ -124,17 +124,6 @@ Last modified: 2026-12-25 13:53:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](#thm-ftc-part1). So the first part here comes second in that book.
-
-The two parts of the FTC together express that **differentiation and integration are inverse operations**:
-
-- Part 1: differentiating the [integral](calculus-integration.llms.md#def-riemann-integral) of $g$ recovers $g$ ([Equation 4](#eq-ftc-deriv-of-integral)).
-- Part 2: the integral of $g$ over $[\alpha, \beta]$ is the difference of any [antiderivative](calculus-integration.llms.md#def-antiderivative)’s values at the endpoints ([Equation 5](#eq-ftc-part2)), which rearranges to “integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$” ([Equation 6](#eq-ftc-integral-of-deriv)).
-
-The standard form of the FTC assumes that $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. [Continuity](calculus-integration.llms.md#def-continuous) is [sufficient](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) but not strictly necessary, as the callout note inside [Theorem 1](#thm-ftc-part1) states. Since differentiability implies continuity ([Theorem 2 in Antiderivatives and Integrability](calculus-integration.llms.md#thm-diff-implies-cont)), the FTC applies in particular whenever $g$ is [differentiable](calculus-derivatives.llms.md#def-differentiable), a common situation in applied statistics.
-
-> **NOTE:**
->
 > **Example 2 (FTC Part 1 visualized: accumulation function for** ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$)  
 >
 > Take ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ on $[0, 2]$. The [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
@@ -233,6 +222,17 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > > \(b\) The [accumulation function](calculus-ftc.llms.md#def-accumulation-function). The [tangent line](calculus-derivatives.llms.md#def-tangent-line) at each marked $x$ has [slope](algebra-polynomials.llms.md#def-slope) $2x$.
 > >
 > > Figure 2: The [integrand](calculus-integration.llms.md#def-integrand) ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ and its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$.
+
+> **NOTE:**
+>
+> *Remark 2* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](calculus-ftc.llms.md#thm-ftc-part1). So the first part here comes second in that book.
+
+The two parts of the FTC together express that **differentiation and integration are inverse operations**:
+
+- Part 1: differentiating the [integral](calculus-integration.llms.md#def-riemann-integral) of $g$ recovers $g$ ([Equation 4](#eq-ftc-deriv-of-integral)).
+- Part 2: the integral of $g$ over $[\alpha, \beta]$ is the difference of any [antiderivative](calculus-integration.llms.md#def-antiderivative)’s values at the endpoints ([Equation 5](#eq-ftc-part2)), which rearranges to “integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$” ([Equation 6](#eq-ftc-integral-of-deriv)).
+
+The standard form of the FTC assumes that $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. [Continuity](calculus-integration.llms.md#def-continuous) is [sufficient](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) but not strictly necessary, as the callout note inside [Theorem 1](#thm-ftc-part1) states. Since differentiability implies continuity ([Theorem 2 in Antiderivatives and Integrability](calculus-integration.llms.md#thm-diff-implies-cont)), the FTC applies in particular whenever $g$ is [differentiable](calculus-derivatives.llms.md#def-differentiable), a common situation in applied statistics.
 
 # 3 Evaluating definite integrals
 
