@@ -46,5 +46,6 @@ $$ {#eq-difference-order-unsigned}
 The last step uses the definition of [absolute value](#def-absolute-value):
 of a nonzero number and its negative, one is positive,
 and that positive number is the absolute value of both.
+If the number is $0$, so is its negative, and both absolute values are $0$.
 
 :::

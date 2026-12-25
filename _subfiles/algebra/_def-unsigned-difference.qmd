@@ -2,12 +2,12 @@
 #### Unsigned difference
 
 The **unsigned difference** of two [real numbers](@mcs:def-real-numbers) $\realvar_1$ and $\realvar_2$,
-also called the **unsigned arithmetic difference** or the **absolute difference**,
-is the [absolute value](#def-absolute-value) of their [signed difference](#def-signed-difference)
-[@wiktionary_unsigned; @wiktionary_difference; @wikipedia_absolute_difference]:
+also called the **unsigned arithmetic difference** or the **absolute difference** [@wikipedia_absolute_difference],
+is their difference [@wiktionary_difference] without its sign [@wiktionary_unsigned],
+which is the [absolute value](#def-absolute-value) of their [signed difference](#def-signed-difference):
 
 $$
-\text{unsigned difference of } \realvar_1 \text{ and } \realvar_2 = \abs{\realvar_1 - \realvar_2}.
+\text{unsigned difference of } \realvar_1 \text{ and } \realvar_2 \eqdef \abs{\realvar_1 - \realvar_2}.
 $$ {#eq-unsigned-difference}
 
 :::
