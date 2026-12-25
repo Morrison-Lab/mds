@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-25 12:54:09 (PST)
+Last modified: 2026-12-25 13:22:11 (PST)
 
 # 1 The accumulation function
 
@@ -21,35 +31,59 @@ Last modified: 2026-12-25 12:54:09 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (The accumulation function of a constant)** Let $f(t) = 2$ on $[0, 3]$, which is Riemann integrable ([Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant)). For $0 < x \le 3$, the computation of [Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant), with the interval $[0, 3]$ replaced by $[0, x]$, gives
+> **Example 1 (The accumulation function of a constant)** Let ${g\mathopen{}\left(u\right)\mathclose{}} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.llms.md#def-integrable) ([Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant)). For $x\in (0, 3]$, the computation of [Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant), with the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[0, 3]$ replaced by $[0, x]$, gives
 >
 > $$\begin{aligned}
-> F(x)
-> &= \int_0^x 2\,dt
+> {G\mathopen{}\left(x\right)\mathclose{}}
+> &= \int_0^{x} 2\,du
 > && \text{(definition of the accumulation function)}
 > \\
-> &= 2 \cdot(x - 0)
-> && \text{(every Riemann sum is } 2 \text{ times the total width } x - 0 \text{)}
+> &= 2 \cdot(x- 0)
+> && \text{(every Riemann sum is } 2 \text{ times the total width } x- 0 \text{)}
 > \\
-> &= 2x
+> &= 2 x
 > && \text{(subtract)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
-> and
->
-> $$\begin{aligned}
-> F(0) &= 0 \\
-> &= 2 \cdot 0
-> \end{aligned}$$
->
-> too. For example,
+> By definition ${G\mathopen{}\left(0\right)\mathclose{}} = 0$, which is also $2 \cdot 0$. For example,
 >
 > $$\begin{aligned}
-> F(1.5) &= 2 \cdot 1.5 \\
+> {G\mathopen{}\left(1.5\right)\mathclose{}} &= 2 \cdot 1.5 \\
 > &= 3,
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
-> the area of a rectangle of height $2$ and width $1.5$.
+> the area of a rectangle of height $2$ and width $1.5$ ([Figure 1](#fig-accumulation-constant)).
+>
+> Show code
+>
+> ``` downlit
+> ggplot2::ggplot() +
+>   ggplot2::annotate(
+>     "rect",
+>     xmin = 0, xmax = 1.5, ymin = 0, ymax = 2,
+>     fill = "steelblue", alpha = 0.4
+>   ) +
+>   ggplot2::annotate(
+>     "segment",
+>     x = 0, xend = 3, y = 2, yend = 2, linewidth = 1
+>   ) +
+>   ggplot2::annotate(
+>     "text",
+>     x = 0.75, y = 1,
+>     label = "area 3"
+>   ) +
+>   ggplot2::expand_limits(y = c(0, 2.5)) +
+>   ggplot2::labs(x = "Input", y = "Function value") +
+>   ggplot2::theme_minimal()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A horizontal line at height 2 from 0 to 3. The rectangle under it from 0 to 1.5 is shaded and labeled area 3.](calculus-ftc_files/figure-html/fig-accumulation-constant-1.png)](calculus-ftc_files/figure-html/fig-accumulation-constant-1.png "Figure 1: The accumulation function of the constant 2 at 1.5 is the shaded area.")
+> >
+> > Figure 1: The accumulation function of the constant 2 at 1.5 is the shaded area.
 
 > **NOTE:**
 >
@@ -59,9 +93,9 @@ Last modified: 2026-12-25 12:54:09 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. Then the [accumulation function](#def-accumulation-function) of $g$ from $\alpha$ is [differentiable on](calculus-derivatives.llms.md#def-differentiable) $[\alpha, \beta]$, and its [derivative](calculus-derivatives.llms.md#def-derivative) is $g$, for every $x\in [\alpha, \beta]$:
+> **Theorem 1 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. Then the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) of $g$ from $\alpha$ is [differentiable on](calculus-derivatives.llms.md#def-differentiable) $[\alpha, \beta]$, and its [derivative](calculus-derivatives.llms.md#def-derivative) is $g$, for every $x\in [\alpha, \beta]$:
 >
-> $$\frac{\partial}{\partial x}\int_{\alpha}^{x} {g\mathopen{}\left(u\right)\mathclose{}}\,du= {g\mathopen{}\left(x\right)\mathclose{}} \tag{2}$$
+> $$\frac{\partial}{\partial x}\int_{\alpha}^{x} {g\mathopen{}\left(u\right)\mathclose{}}\,du= {g\mathopen{}\left(x\right)\mathclose{}} \tag{4}$$
 >
 > > **NOTE:**
 > >
@@ -73,17 +107,17 @@ Last modified: 2026-12-25 12:54:09 (PST)
 >
 > **Theorem 2 (Fundamental Theorem of Calculus, Part 2 (evaluation theorem))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, and let $G$ be any [antiderivative](calculus-integration.llms.md#def-antiderivative) of $g$ on $[\alpha, \beta]$. Then
 >
-> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(x\right)\mathclose{}}\,dx= {G\mathopen{}\left(\beta\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{3}$$
+> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(x\right)\mathclose{}}\,dx= {G\mathopen{}\left(\beta\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{5}$$
 >
-> The [accumulation function](#def-accumulation-function) in [Theorem 1](#thm-ftc-part1) is one antiderivative of $g$, and every other antiderivative gives the same difference.
+> The [accumulation function](calculus-ftc.llms.md#def-accumulation-function) in [Theorem 1](#thm-ftc-part1) is one antiderivative of $g$, and every other antiderivative gives the same difference.
 >
 > Equivalently, with the [upper limit](algebra-sums.llms.md#def-upper-limit) $\beta$ replaced by any $x\in [\alpha, \beta]$, integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$:
 >
-> $$\int_{\alpha}^{x} G'\mathopen{}\left(u\right)\mathclose{}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{4}$$
+> $$\int_{\alpha}^{x} G'\mathopen{}\left(u\right)\mathclose{}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{6}$$
 >
 > In [Leibniz notation](calculus-derivatives.llms.md#def-leibniz-notation), the same equation is
 >
-> $$\int_{\alpha}^{x} \frac{d G}{d u}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{5}$$
+> $$\int_{\alpha}^{x} \frac{d G}{d u}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{7}$$
 >
 > [\[3, Ch. 18\]](#ref-calclifesaver), [\[2\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
 
@@ -93,8 +127,8 @@ Last modified: 2026-12-25 12:54:09 (PST)
 
 The two parts of the FTC together express that **differentiation and integration are inverse operations**:
 
-- Part 1: differentiating the [integral](calculus-integration.llms.md#def-riemann-integral) of $g$ recovers $g$ ([Equation 2](#eq-ftc-deriv-of-integral)).
-- Part 2: the integral of $g$ over $[\alpha, \beta]$ is the difference of any [antiderivative](calculus-integration.llms.md#def-antiderivative)’s values at the endpoints ([Equation 3](#eq-ftc-part2)), which rearranges to “integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$” ([Equation 4](#eq-ftc-integral-of-deriv)).
+- Part 1: differentiating the [integral](calculus-integration.llms.md#def-riemann-integral) of $g$ recovers $g$ ([Equation 4](#eq-ftc-deriv-of-integral)).
+- Part 2: the integral of $g$ over $[\alpha, \beta]$ is the difference of any [antiderivative](calculus-integration.llms.md#def-antiderivative)’s values at the endpoints ([Equation 5](#eq-ftc-part2)), which rearranges to “integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$” ([Equation 6](#eq-ftc-integral-of-deriv)).
 
 The standard form of the FTC assumes that $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. [Continuity](calculus-integration.llms.md#def-continuous) is [sufficient](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) but not strictly necessary, as the callout note inside [Theorem 1](#thm-ftc-part1) states. Since differentiability implies continuity ([Theorem 2 in Antiderivatives and Integrability](calculus-integration.llms.md#thm-diff-implies-cont)), the FTC applies in particular whenever $g$ is [differentiable](calculus-derivatives.llms.md#def-differentiable), a common situation in applied statistics.
 
@@ -107,19 +141,18 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > $$\begin{aligned}
 > F(x) \;
 > &\stackrel{\text{def}}{=}\; \int_0^x 2t\,dt \; \\
-> &=\; \mathopen{}\left[t^2\right]\mathclose{}_{t=0}^{t=x} \; \\
 > &=\; x^2 - 0^2 \; \\
 > &=\; x^2,
 > \end{aligned}$$
 >
-> so $F(x) = x^2$, and indeed
+> where the second line is [Theorem 2](#thm-ftc-part2) with the [antiderivative](calculus-integration.llms.md#def-antiderivative) $t^2$ of $2t$. So $F(x) = x^2$, and indeed
 >
 > $$\begin{aligned}
 > F'(x) &= 2x \\
 > &= f(x),
 > \end{aligned}$$
 >
-> as [Theorem 1](#thm-ftc-part1) predicts. [Figure 1](#fig-ftc-part1) shows the integrand on the left (shaded area equals $F(x)$ at each $x$) and the accumulation function $F(x) = x^2$ on the right (its slope at $x$ equals $f(x) = 2x$).
+> as [Theorem 1](#thm-ftc-part1) predicts. [Figure 2](#fig-ftc-part1) shows the integrand on the left (shaded area equals $F(x)$ at each $x$) and the accumulation function $F(x) = x^2$ on the right (its slope at $x$ equals $f(x) = 2x$).
 >
 > > **NOTE:**
 > >
@@ -143,7 +176,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png "Figure 1 (a): f(t) = 2t; shaded area equals F(1.5) = 2.25; vertical lines mark x \in \{1, 1.5, 2\}.")
+> > [![](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-left-code-1.png "Figure 2 (a): f(t) = 2t; shaded area equals F(1.5) = 2.25; vertical lines mark x \in \{1, 1.5, 2\}.")
 > >
 > > \(a\) $f(t) = 2t$; shaded area equals $F(1.5) = 2.25$; vertical lines mark $x \in \{1, 1.5, 2\}$.
 > >
@@ -181,7 +214,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png "Figure 1 (b): F(x) = x^2; tangent slope at each marked x equals f(x) = 2x.")
+> > [![](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png "Figure 2 (b): F(x) = x^2; tangent slope at each marked x equals f(x) = 2x.")
 > >
 > > \(b\) $F(x) = x^2$; tangent slope at each marked $x$ equals $f(x) = 2x$.
 > >
@@ -192,7 +225,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > > &= 2.25;
 > > \end{aligned}$$
 > >
-> > Figure 1: vertical lines mark $x \in \{1, 1.5, 2\}$. Right: $F(x) = x^2$; for each marked $x$, the tangent slope equals $f(x) = 2x$.
+> > Figure 2: vertical lines mark $x \in \{1, 1.5, 2\}$. Right: $F(x) = x^2$; for each marked $x$, the tangent slope equals $f(x) = 2x$.
 
 # 3 Evaluating definite integrals
 
@@ -225,9 +258,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> *Remark 3* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
+> *Remark 3* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
 >
-> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{6}$$
+> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{8}$$
 
 > **NOTE:**
 >
@@ -323,7 +356,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > **Theorem 3 (The integral of an odd function over a symmetric interval is zero)** Let $a$ be a positive number, and let $f$ be an [odd function](algebra-polynomials.llms.md#def-odd-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is zero:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 0.
-> \tag{7}$$
+> \tag{9}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -336,9 +369,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 >
-> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 7](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
+> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 9](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > I &= G(a) - G(-a) \\
@@ -346,7 +379,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
 > &= -I.
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 >
 > So $2I = 0$, and $I = 0$.
 
@@ -359,14 +392,14 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= \frac{16}{4} - \frac{16}{4} \\
 > &= 0.
 > \end{aligned}
-> \tag{10}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
 > **Theorem 4 (The integral of an even function over a symmetric interval is twice its integral over the right half)** Let $a$ be a positive number, and let $f$ be an [even function](algebra-polynomials.llms.md#def-even-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is twice its integral over $[0, a]$:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
-> \tag{11}$$
+> \tag{13}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -379,7 +412,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 >
 > where the last step uses [Equation 17 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 2](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
 >
@@ -388,7 +421,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -F(0) + F(a) \\
 > &= F(a) - F(0).
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 >
 > Then, by [Theorem 2](#thm-ftc-part2) on $[-a, a]$ and on $[0, a]$,
 >
@@ -398,9 +431,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
 > &= 2 \int_{0}^{a} f(x)\,dx,
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
-> where the third line uses [Equation 13](#eq-integral-even-function-halves).
+> where the third line uses [Equation 15](#eq-integral-even-function-halves).
 
 > **NOTE:**
 >
@@ -412,7 +445,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \cdot\frac{1}{3} \\
 > &= \frac{2}{3}.
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > [Theorem 2](#thm-ftc-part2) on the whole [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) gives the same value: $\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3$.
 
@@ -714,7 +747,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 0.865
 > \end{aligned}$$
 >
-> See [Figure 2](#fig-exp-pdf-cdf).
+> See [Figure 3](#fig-exp-pdf-cdf).
 >
 > > **NOTE:**
 > >
@@ -735,7 +768,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png "Figure 2 (a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865.")
+> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png "Figure 3 (a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865.")
 > >
 > > \(a\) PDF with ${\lambda}= 1$; shaded area equals $F(2) \approx 0.865$.
 > >
@@ -763,11 +796,11 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png "Figure 2 (b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865.")
+> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png "Figure 3 (b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865.")
 > >
 > > \(b\) CDF with ${\lambda}= 1$; point marks $F(2) \approx 0.865$.
 > >
-> > Figure 2: Exponential distribution with ${\lambda}= 1$. Left: the PDF $f(t) = {\lambda}\text{e}^{-{\lambda}t}$; the shaded area under the curve from $0$ to $2$ equals $F(2) \approx 0.865$. Right: the CDF $F(t) = 1 - \text{e}^{-{\lambda}t}$; the dashed lines mark the value $F(2)$ computed via FTC Part 2.
+> > Figure 3: Exponential distribution with ${\lambda}= 1$. Left: the PDF $f(t) = {\lambda}\text{e}^{-{\lambda}t}$; the shaded area under the curve from $0$ to $2$ equals $F(2) \approx 0.865$. Right: the CDF $F(t) = 1 - \text{e}^{-{\lambda}t}$; the dashed lines mark the value $F(2)$ computed via FTC Part 2.
 
 > **NOTE:**
 >
@@ -845,7 +878,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 >
 > **Definition 3 (Gamma function)** The **gamma function** $\Gamma$ is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined for each $s > 0$ by:
 >
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{16}$$
+> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{18}$$
 >
 > > **NOTE:**
 > >
@@ -863,9 +896,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-html/gamma-function-plot-1.png)](calculus-ftc_files/figure-html/gamma-function-plot-1.png "Figure 3: The graph of the gamma function \Gamma on [0.2, 4.5].")
+> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-html/gamma-function-plot-1.png)](calculus-ftc_files/figure-html/gamma-function-plot-1.png "Figure 4: The graph of the gamma function \Gamma on [0.2, 4.5].")
 > >
-> > Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [gamma function](#def-gamma-function) $\Gamma$ on $[0.2, 4.5]$.
+> > Figure 4: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [gamma function](#def-gamma-function) $\Gamma$ on $[0.2, 4.5]$.
 
 > **NOTE:**
 >
@@ -874,7 +907,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > $$\begin{aligned}
 > \Gamma(1)
 > &= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-> && (\text{}\href{#eq-gamma-function}{\text{Equation~16}}\text{ at } s = 1) \\
+> && (\text{}\href{#eq-gamma-function}{\text{Equation~18}}\text{ at } s = 1) \\
 > &= \int_0^\infty u^{0} \text{e}^{-u} \, du
 > && (1 - 1 = 0) \\
 > &= \int_0^\infty \text{e}^{-u} \, du
@@ -890,9 +923,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 1
 > && (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 >
-> [Figure 3](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
+> [Figure 4](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
 
 # Definitions on this page
 
