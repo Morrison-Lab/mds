@@ -1,0 +1,19 @@
+:::{#exm-ftc-integral-of-deriv}
+#### Finding the net change in a square from its derivative
+
+<!-- no-figure: the example computes one number, and the next figure draws the same function -->
+
+Take $\antiderivf{\intvar} = \intvar^2$ on $[1, 3]$, so its [derivative](calculus-derivatives.qmd#def-derivative) is $\antideriv'\paren{\intvar} = 2\intvar$.
+By @cor-ftc-integral-of-deriv,
+the [integral](calculus-integration.qmd#def-riemann-integral) of the derivative is the net change in the square:
+
+$$
+\begin{aligned}
+\int_1^3 2\intvar\,\diffl\intvar
+&= \antiderivf{3} - \antiderivf{1} \\
+&= 9 - 1 \\
+&= 8.
+\end{aligned}
+$$ {#eq-exm-ftc-integral-of-deriv}
+
+:::

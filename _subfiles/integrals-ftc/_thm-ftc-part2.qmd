@@ -7,17 +7,6 @@ Then
 
 $$\int_{\lowend}^{\highend} \genfnf{\realvar}\,\diffl\realvar = \antiderivf{\highend} - \antiderivf{\lowend}$$ {#eq-ftc-part2}
 
-Equivalently, with the [upper limit](algebra-sums.qmd#def-upper-limit) $\highend$ replaced by $\realvar$,
-integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the net change in $\antideriv$:
-
-$$\int_{\lowend}^{\realvar} \antideriv'\paren{\intvar}\,\diffl\intvar = \antiderivf{\realvar} - \antiderivf{\lowend}
-\quad \text{for every } \realvar \in (\lowend, \highend]$$ {#eq-ftc-integral-of-deriv}
-
-In [Leibniz notation](calculus-derivatives.qmd#def-leibniz-notation), the same equation is
-
-$$\int_{\lowend}^{\realvar} \dif{\antideriv}{\intvar}\,\diffl\intvar = \antiderivf{\realvar} - \antiderivf{\lowend}
-\quad \text{for every } \realvar \in (\lowend, \highend]$$ {#eq-ftc-integral-of-deriv-leibniz}
-
 [@calclifesaver, Chapter 18; @larsonCalc11e, Theorem 4.9, p. 282]
 
 :::

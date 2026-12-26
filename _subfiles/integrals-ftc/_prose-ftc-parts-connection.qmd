@@ -6,12 +6,12 @@ integration are inverse operations**:
 - Part 2: the integral of $\genfn$ over $[\lowend, \highend]$ is the difference of
   any [antiderivative](calculus-integration.qmd#def-antiderivative)'s values at the endpoints (@eq-ftc-part2),
   which rearranges to "integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the
-  net change in $\antideriv$" (@eq-ftc-integral-of-deriv).
+  net change in $\antideriv$" (@cor-ftc-integral-of-deriv).
 
 The standard form of the FTC assumes that $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
 [Continuity](calculus-integration.qmd#def-continuous) is [sufficient](@mcs:def-sufficient-condition)
 but not strictly necessary,
-as @rem-ftc-part1-weaker-condition states.
+as @thm-ftc-at-continuity-point states.
 Since differentiability implies continuity (@thm-diff-implies-cont),
 the FTC applies in particular whenever $\genfn$ is [differentiable](calculus-derivatives.qmd#def-differentiable),
 a common situation in applied statistics.

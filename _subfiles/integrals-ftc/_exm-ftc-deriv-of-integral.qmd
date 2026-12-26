@@ -1,14 +1,14 @@
 :::{#exm-ftc-deriv-of-integral}
 #### Differentiating an integral without finding an antiderivative
 
-<!-- no-figure: the example applies the corollary once, and the next figure shows the same relationship -->
+<!-- no-figure: the example applies the corollary once, and a later figure on this page shows the relationship -->
 
 Take $\genfnf{\intvar} = \exp{-\intvar^2}$,
 which is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[0, \highend]$ for every positive $\highend$.
-None of its [antiderivatives](calculus-integration.qmd#def-antiderivative) has a formula in terms of powers, exponentials, logarithms, and trigonometric functions,
-but @cor-ftc-deriv-of-integral still gives the [derivative](calculus-derivatives.qmd#def-derivative) of its [integral](calculus-integration.qmd#def-riemann-integral):
+We need no [antiderivative](calculus-integration.qmd#def-antiderivative) of $\genfn$:
+@cor-ftc-deriv-of-integral gives the [derivative](calculus-derivatives.qmd#def-derivative) of its [integral](calculus-integration.qmd#def-riemann-integral) directly:
 
-$$\deriv{\realvar}\int_{0}^{\realvar} \exp{-\intvar^2}\,\diffl\intvar = \exp{-\realvar^2}
-\quad \text{for every } \realvar \in (0, \highend]$$ {#eq-exm-ftc-deriv-of-integral}
+$$\deriv{\realvar}\int_{0}^{\realvar} \exp{-\intvar^2}\,\diffl\intvar = \exp{-\realvar^2},
+\quad \all \realvar \in (0, \highend]$$ {#eq-exm-ftc-deriv-of-integral}
 
 :::

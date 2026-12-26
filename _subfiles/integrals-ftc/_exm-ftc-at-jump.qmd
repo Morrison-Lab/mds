@@ -1,0 +1,71 @@
+::::{#exm-ftc-at-jump}
+#### The accumulation function of a step has a corner at the jump
+
+Let $\genfn$ be the function on $[0, 2]$ with $\genfnf{\intvar} = 0$ for $\intvar < 1$ and $\genfnf{\intvar} = 1$ for $\intvar \ge 1$.
+It has a [jump discontinuity](calculus-integration.qmd#def-jump-discontinuity) at $1$.
+Its [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
+
+$$\antiderivf{\realvar} = \begin{cases}
+0 & \text{if } \realvar \in [0, 1] \\
+\realvar - 1 & \text{if } \realvar \in (1, 2]
+\end{cases}$$ {#eq-exm-ftc-at-jump}
+
+At every point other than $1$, the integrand is continuous, so @thm-ftc-at-continuity-point applies:
+the [slope](algebra-polynomials.qmd#def-slope) of $\antideriv$ is $0$ before $1$ and $1$ after it.
+At $1$ the theorem does not apply, and $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
+@fig-ftc-at-jump shows a corner, where the slope changes from $0$ to $1$.
+
+{{< slidebreak >}}
+
+:::{#fig-ftc-at-jump}
+
+```{r}
+#| label: ftc-at-jump-code
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels against the input from 0 to 2. The first shows a step that is 0
+#|   before 1 and 1 from 1 on. The second shows a line that stays at 0 until 1,
+#|   turns a corner there, and rises to 1 at the input 2.
+curve_names <- c("Integrand, g", "Accumulation function, G")
+step_curve <- tibble::tibble(
+  input = c(0, 1, 1, 2),
+  output = c(0, 0, 1, 1),
+  piece = c("before", "before", "after", "after"),
+  curve = curve_names[1]
+)
+corner_curve <- tibble::tibble(
+  input = c(0, 1, 2),
+  output = c(0, 0, 1),
+  piece = "whole",
+  curve = curve_names[2]
+)
+jump_ends <- tibble::tibble(
+  input = 1,
+  output = c(0, 1),
+  piece = c("before", "after"),
+  curve = factor(curve_names[1], levels = curve_names)
+)
+
+step_curve |>
+  dplyr::bind_rows(corner_curve) |>
+  dplyr::mutate(curve = factor(curve, levels = curve_names)) |>
+  labelled::set_variable_labels(input = "Input", output = "Output") |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = input, y = output, group = piece) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(
+    data = jump_ends,
+    ggplot2::aes(shape = piece),
+    size = 3,
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_shape_manual(values = c(before = 1, after = 16)) +
+  ggplot2::facet_wrap(ggplot2::vars(curve)) +
+  ggplot2::theme_minimal()
+```
+
+A step and its accumulation function.
+The open circle marks the value that $\genfn$ approaches from the left at $1$, and the filled circle marks $\genfnf{1} = 1$.
+:::
+
+::::

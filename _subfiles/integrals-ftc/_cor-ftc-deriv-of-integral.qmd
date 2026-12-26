@@ -6,8 +6,8 @@ Then the [derivative](calculus-derivatives.qmd#def-derivative) of the [integral]
 with respect to its [upper limit](algebra-sums.qmd#def-upper-limit) $\realvar$,
 is the [integrand](calculus-integration.qmd#def-integrand) at $\realvar$:
 
-$$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar}
-\quad \text{for every } \realvar \in (\lowend, \highend]$$ {#eq-ftc-deriv-of-integral-written-out}
+$$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar},
+\quad \all \realvar \in (\lowend, \highend]$$ {#eq-ftc-deriv-of-integral-written-out}
 
 :::
 

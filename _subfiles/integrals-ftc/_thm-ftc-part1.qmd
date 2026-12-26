@@ -7,9 +7,15 @@ Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed 
 Then the [accumulation function](calculus-ftc.qmd#def-accumulation-function) $\antideriv$ of $\genfn$ from $\lowend$ is [differentiable on](calculus-derivatives.qmd#def-differentiable) $[\lowend, \highend]$,
 and its [derivative](calculus-derivatives.qmd#def-derivative) is $\genfn$:
 
-$$\deriv{\realvar}\antiderivf{\realvar} = \genfnf{\realvar}
-\quad \text{for every } \realvar \in [\lowend, \highend]$$ {#eq-ftc-deriv-of-integral}
+$$\deriv{\realvar}\antiderivf{\realvar} = \genfnf{\realvar},
+\quad \all \realvar \in [\lowend, \highend]$$ {#eq-ftc-deriv-of-integral}
 
 [@larsonCalc11e, Theorem 4.11, p. 288]
 
+:::
+
+::: proof
+Since $\genfn$ is continuous on $[\lowend, \highend]$, it is integrable there (@thm-cont-implies-int),
+and it is continuous at every point of the interval.
+So @thm-ftc-at-continuity-point applies at every $\realvar \in [\lowend, \highend]$.
 :::
