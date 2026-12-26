@@ -9,31 +9,3 @@ and its [rate of change](calculus-derivatives.qmd#def-derivative) is a constant 
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/derivatives/_def-exponential-decay.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_thm-exponential-rate.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_cor-exponential-relative-rate.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_def-doubling-time.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_thm-doubling-time.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_def-half-life.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_thm-half-life.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/derivatives/_exm-carbon-14.qmd >}}

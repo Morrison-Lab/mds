@@ -1,0 +1,25 @@
+---
+title: "Exponential Growth and Decay"
+format:
+  html: default
+  revealjs:
+    output-file: calculus-exponential-growth-slides.html
+  pdf:
+    output-file: calculus-exponential-growth-handout.pdf
+  docx:
+    output-file: calculus-exponential-growth.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+# Two shapes of exponential change {#sec-exponential-growth-decay}
+
+{{< include mds/_subfiles/derivatives/_sec-exponential-growth-decay.qmd >}}
+
+# Rates of growth and decay {#sec-exponential-rate}
+
+{{< include mds/_subfiles/derivatives/_sec-exponential-rate.qmd >}}
+
+# Doubling time and half-life {#sec-doubling-time-half-life}
+
+{{< include mds/_subfiles/derivatives/_sec-doubling-time-half-life.qmd >}}

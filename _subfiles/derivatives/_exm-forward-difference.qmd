@@ -1,0 +1,30 @@
+:::{#exm-forward-difference}
+#### The forward difference of $x^2$ at $1$
+
+<!-- check-literal-math-letters: ignore-file: f and h are the function and the step that every definition on this page uses -->
+
+For $f(x) = x^2$, the [forward difference](#def-forward-difference) at $1$ with step $h$ is:
+
+$$
+\ba
+\fwddiff{f}{1}{h}
+&= f(1 + h) - f(1)
+&& \text{(@def-forward-difference)}
+\\
+&= (1 + h)^2 - 1^2
+&& \text{(substitute into } f \text{)}
+\\
+&= 1 + 2h + h^2 - 1
+&& \text{(expand } (1 + h)^2 \text{)}
+\\
+&= 2h + h^2
+&& \text{(} 1 - 1 = 0 \text{)}
+\ea
+$$ {#eq-forward-difference-square}
+
+A step of $h = 0.5$ gives $2(0.5) + 0.5^2 = 1.25$,
+the height of the vertical segment in @fig-forward-difference.
+
+{{< include /mds/_subfiles/derivatives/_fig-forward-difference.qmd >}}
+
+:::

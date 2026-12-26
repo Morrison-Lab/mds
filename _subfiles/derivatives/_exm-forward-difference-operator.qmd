@@ -1,0 +1,28 @@
+:::{#exm-forward-difference-operator}
+#### The forward-difference operator applied to $x^2$
+
+<!-- check-literal-math-letters: ignore-file: f, x and h are the function, the input and the step that every definition on this page uses -->
+
+For $f(x) = x^2$, the [forward-difference operator](#def-forward-difference-operator) gives:
+
+$$
+\ba
+\paren{\fwddiffop{h} f}\paren{x}
+&= (x + h)^2 - x^2
+&& \text{(@def-forward-difference-operator)}
+\\
+&= x^2 + 2hx + h^2 - x^2
+&& \text{(expand } (x + h)^2 \text{)}
+\\
+&= 2hx + h^2
+&& \text{(} x^2 - x^2 = 0 \text{)}
+\ea
+$$ {#eq-forward-difference-operator-square}
+
+At $x = 1$ it is $2h + h^2$,
+the [forward difference](#def-forward-difference) of @exm-forward-difference.
+@fig-forward-difference-operator draws the whole function for $h = 0.5$.
+
+{{< include /mds/_subfiles/derivatives/_fig-forward-difference-operator.qmd >}}
+
+:::

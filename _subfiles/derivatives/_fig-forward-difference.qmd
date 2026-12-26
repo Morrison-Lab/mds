@@ -1,0 +1,56 @@
+```{r}
+#| label: fig-forward-difference
+#| fig-cap: >-
+#|   The forward difference of the square function at 1 with step 0.5.
+#|   The dotted horizontal segment is the step, 0.5,
+#|   and the thick vertical segment is the forward difference, 1.25.
+#|   The dashed line through the two points has slope 1.25 / 0.5 = 2.5,
+#|   the difference quotient.
+#| fig-alt: >-
+#|   A rising curve with points at (1, 1) and (1.5, 2.25).
+#|   A horizontal segment runs from the first point to x = 1.5,
+#|   and a vertical segment runs from there up to the second point.
+#|   A dashed straight line passes through both points.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+fwd_inputs <- seq(0.5, 2, by = 0.02)
+fwd_curve <- tibble::tibble(x = fwd_inputs, y = fwd_inputs^2) |>
+  labelled::set_variable_labels(x = "input, x", y = "output, f(x)")
+fwd_points <- tibble::tribble(
+  ~x, ~y, ~name,
+  1, 1, "(1, 1)",
+  1.5, 2.25, "(1.5, 2.25)"
+)
+fwd_pieces <- tibble::tribble(
+  ~x, ~y, ~xend, ~yend, ~piece,
+  1, 1, 1.5, 1, "step, 0.5",
+  1.5, 1, 1.5, 2.25, "forward difference, 1.25"
+)
+fwd_piece_aes <- ggplot2::aes(
+  x = x,
+  y = y,
+  xend = xend,
+  yend = yend,
+  color = piece,
+  linetype = piece
+)
+
+fwd_linetypes <- c("solid", "dotted")
+
+fwd_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_abline(slope = 2.5, intercept = -1.5, linetype = "dashed") +
+  ggplot2::geom_segment(fwd_piece_aes, data = fwd_pieces, linewidth = 1.2) +
+  ggplot2::geom_point(data = fwd_points, size = 3) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = name),
+    data = fwd_points,
+    hjust = 1.15,
+    vjust = -0.4
+  ) +
+  ggplot2::scale_linetype_manual(values = fwd_linetypes) +
+  ggplot2::labs(color = NULL, linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
