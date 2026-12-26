@@ -18,5 +18,5 @@ $$\int_{\lowend}^{\realvar} \dif{\antideriv}{\intvar}\,\diffl\intvar = \antideri
 
 ::: proof
 The function $\antideriv$ is an [antiderivative](calculus-integration.qmd#def-antiderivative) of $\antideriv'$.
-Apply @thm-ftc-part2 to $\antideriv'$ on the interval $[\lowend, \realvar]$.
+Apply @thm-ftc-part2 to $\antideriv'$ on the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[\lowend, \realvar]$.
 :::

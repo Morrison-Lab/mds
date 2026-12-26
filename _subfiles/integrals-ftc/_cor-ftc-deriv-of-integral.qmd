@@ -2,7 +2,7 @@
 #### The derivative of an integral with respect to its upper limit is the integrand at that limit
 
 Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
-Then the [derivative](calculus-derivatives.qmd#def-derivative) of the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ from $\lowend$ to $\realvar$,
+Then the [derivative](calculus-derivatives.qmd#def-derivative) $\deriv{\realvar}$ of the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ from $\lowend$ to $\realvar$,
 with respect to its [upper limit](algebra-sums.qmd#def-upper-limit) $\realvar$,
 is the [integrand](calculus-integration.qmd#def-integrand) at $\realvar$:
 

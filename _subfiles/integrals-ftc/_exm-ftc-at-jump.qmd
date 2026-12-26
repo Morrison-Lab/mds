@@ -10,9 +10,9 @@ $$\antiderivf{\realvar} = \begin{cases}
 \realvar - 1 & \text{if } \realvar \in (1, 2]
 \end{cases}$$ {#eq-exm-ftc-at-jump}
 
-At every point other than $1$, the integrand is continuous, so @thm-ftc-at-continuity-point applies:
+At every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.qmd#def-integrand) is [continuous](calculus-integration.qmd#def-continuous), so @thm-ftc-at-continuity-point applies:
 the [slope](algebra-polynomials.qmd#def-slope) of $\antideriv$ is $0$ before $1$ and $1$ after it.
-At $1$ the theorem does not apply, and $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
+At $1$ @thm-ftc-at-continuity-point does not apply, and $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
 @fig-ftc-at-jump shows a corner, where the slope changes from $0$ to $1$.
 
 {{< slidebreak >}}
@@ -64,8 +64,8 @@ step_curve |>
   ggplot2::theme_minimal()
 ```
 
-A step and its accumulation function.
-The open circle marks the value that $\genfn$ approaches from the left at $1$, and the filled circle marks $\genfnf{1} = 1$.
+A step and its [accumulation function](calculus-ftc.qmd#def-accumulation-function).
+The open dot marks the value that $\genfn$ approaches from the left at $1$, and the filled dot marks $\genfnf{1} = 1$.
 :::
 
 ::::

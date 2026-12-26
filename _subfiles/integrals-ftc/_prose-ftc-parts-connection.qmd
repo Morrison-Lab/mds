@@ -5,8 +5,8 @@ integration are inverse operations**:
   as @cor-ftc-deriv-of-integral states.
 - Part 2: the integral of $\genfn$ over $[\lowend, \highend]$ is the difference of
   any [antiderivative](calculus-integration.qmd#def-antiderivative)'s values at the endpoints (@eq-ftc-part2),
-  which rearranges to "integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the
-  net change in $\antideriv$" (@cor-ftc-integral-of-deriv).
+  so integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the
+  net change in $\antideriv$, as @cor-ftc-integral-of-deriv states.
 
 The standard form of the FTC assumes that $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
 [Continuity](calculus-integration.qmd#def-continuous) is [sufficient](@mcs:def-sufficient-condition)
