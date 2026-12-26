@@ -10,7 +10,7 @@ $$
 f(t) = A \expf{k t}.
 $$ {#eq-exponential-decay}
 
-The [formula](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression) in @eq-exponential-decay is that of [exponential growth](calculus-derivatives.qmd#def-exponential-growth) with a negative $k$,
+The [formula](@mcs:def-closed-form-expression) in @eq-exponential-decay is that of [exponential growth](#def-exponential-growth) with a negative $k$,
 so $f$ shrinks toward 0 instead of growing.
 @fig-exponential-decay [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) one such quantity.
 

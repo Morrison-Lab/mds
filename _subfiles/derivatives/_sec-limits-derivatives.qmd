@@ -22,6 +22,22 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_def-forward-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/derivatives/_exm-forward-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/derivatives/_def-forward-difference-operator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/derivatives/_exm-forward-difference-operator.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_def-difference-quotient.qmd >}}
 
 {{< slidebreak >}}

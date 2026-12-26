@@ -87,6 +87,7 @@ website:
           - text: "Overview"
             href: calculus.qmd
           - calculus-derivatives.qmd
+          - calculus-exponential-growth.qmd
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
           - calculus-ftc.qmd
@@ -142,6 +143,7 @@ website:
         href: calculus.qmd
         contents:
           - calculus-derivatives.qmd
+          - calculus-exponential-growth.qmd
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
           - calculus-ftc.qmd

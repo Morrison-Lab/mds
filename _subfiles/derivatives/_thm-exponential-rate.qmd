@@ -3,8 +3,8 @@
 
 If $A$ and $k$ are constants, <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector -->
 and $f(t) = A \expf{k t}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
-as in [exponential growth](calculus-derivatives.qmd#def-exponential-growth)
-and [exponential decay](calculus-derivatives.qmd#def-exponential-decay),
+as in [exponential growth](#def-exponential-growth)
+and [exponential decay](#def-exponential-decay),
 then the [derivative](calculus-derivatives.qmd#def-derivative) of $f$ is $k$ times $f$:
 
 $$

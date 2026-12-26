@@ -1,15 +1,20 @@
 :::{#def-difference-quotient}
 #### Difference quotient (average rate of change)
 
-Let $f$ be a real-valued function of one variable, defined at $c$ and at $c + h$, with $h \ne 0$.
-The **difference quotient** of $f$ at $c$ with increment $h$,
-also called the **average rate of change** of $f$ between $c$ and $c + h$, is
-[@wikipedia_difference_quotient]
+<!-- check-literal-math-letters: ignore-file: f, c and h are the function, the point and the step that every definition on this page uses -->
+
+Let $f$ be a [real-valued function](@lads:def-real-vector-valued) of one variable
+whose [domain](@mcs:def-domain) contains both $c$ and $c + h$,
+with $h \ne 0$.
+The **difference quotient** of $f$ at $c$ with step $h$,
+also called the **average rate of change** of $f$ between $c$ and $c + h$,
+is the [forward difference](#def-forward-difference) divided by the step
+[@wikipedia_difference_quotient]:
 
 $$
-\frac{f(c + h) - f(c)}{h},
-$$
+\frac{\fwddiff{f}{c}{h}}{h} = \diffquot{f}{c}{h}
+$$ {#eq-difference-quotient}
 
-the [slope](algebra-polynomials.qmd#def-slope) of the line through the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
+It is the [slope](#def-slope) of the line through the [points](@lads:def-real-coordinate-space) $(c, f(c))$ and $(c + h, f(c + h))$.
 
 :::

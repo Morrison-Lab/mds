@@ -11,6 +11,8 @@ The calculus notes are split across these pages:
   [limits](calculus-derivatives.qmd#def-limit) and [derivatives](calculus-derivatives.qmd#def-derivative),
   [derivative](calculus-derivatives.qmd#def-derivative) rules, [tangent lines](calculus-derivatives.qmd#def-tangent-line),
   and [linear approximation](calculus-derivatives.qmd#def-linear-approximation).
+- The [Exponential Growth and Decay](calculus-exponential-growth.qmd) page:
+  [doubling time](#def-doubling-time) and [half-life](#def-half-life). <!-- check-forward-crossrefs: allow: the overview page lists what its own later pages define -->
 - [Taylor Series](calculus-taylor-series.qmd):
   Taylor and [Maclaurin polynomials](calculus-taylor-series.qmd#def-maclaurin-polynomial),
   and [Taylor series](calculus-taylor-series.qmd#def-taylor-series).

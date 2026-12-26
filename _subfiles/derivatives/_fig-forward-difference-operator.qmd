@@ -1,0 +1,30 @@
+```{r}
+#| label: fig-forward-difference-operator
+#| fig-cap: >-
+#|   The square function, and its forward difference with step 0.5.
+#|   The operator turns the curve into the straight line x + 0.25.
+#|   At x = 1 the line's height is 1.25.
+#| fig-alt: >-
+#|   A solid U-shaped curve with its lowest point at (0, 0),
+#|   and a dashed straight line that rises from -1.75 at x = -2
+#|   to 2.25 at x = 2.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+operator_inputs <- seq(-2, 2, by = 0.1)
+operator_values <- tibble::tibble(x = operator_inputs) |>
+  dplyr::mutate(
+    `the function f` = x^2,
+    `its forward difference, step 0.5` = (x + 0.5)^2 - x^2
+  ) |>
+  tidyr::pivot_longer(-x, names_to = "curve", values_to = "output") |>
+  labelled::set_variable_labels(x = "input, x")
+operator_linetypes <- c("dashed", "solid")
+
+operator_values |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = output, color = curve, linetype = curve) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_linetype_manual(values = operator_linetypes) +
+  ggplot2::labs(color = NULL, linetype = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```

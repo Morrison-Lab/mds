@@ -102,15 +102,13 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
 - **A book with no DOI**: add its key to `exclude-keys` in `.github/workflows/check-bibliography-dois.yml` in the same PR as its `references.bib` entry and citations (mds#635).
   A separate exemption PR is flagged for a key no entry uses, and the entry's PR fails the check without it.
-- **Reference an id on another page with a page link**, `[text](page.qmd#exm-some-id)`, rather than a bare `@exm-some-id`, to avoid false unresolved-reference flags in review.
-  A cross-page `@id` is valid and does render (as "Example N in <page title>"),
-  but the Claude PR reviewer does not render the site,
-  so it flags one as unresolved,
-  and a rebuttal comment did not clear the flag across two rounds (mds#906, 2026-11-29).
-- **A bare `[text](#id)` link resolves only on its own page, or on one of the split pages listed under `page-xrefs:`** (see the `page-xrefs.lua` entry under "Repository layout").
-  Unlike lds, mds has no site-wide resolver like lds's `filters/site-xrefs.lua` (checked 2026-11-29, mds#913).
-  A link to an id on a page outside those groups must name the page.
-  Name the page inside a group too, since the link then works without the filter and the automated review flags bare ones (mds#934), as in `[Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm)`.
+- **Link by the id alone**, `[text](#def-some-id)`, with no page name (ai-config#7498).
+  `page-xrefs.lua` turns the link into one to the page that holds the id,
+  from every page of the site,
+  when that page is listed in any group under `page-xrefs:` in `_quarto.yml`
+  (checked on the rendered Derivatives page, whose `#def-slope` links open `algebra-polynomials.html`, mds#1056, 2026-12-26).
+  So a reviewer who finds a bare link to an id on another page looks for that page in `page-xrefs:` before calling the link dead.
+  Name the page, `[text](page.qmd#def-some-id)`, only when no group lists it.
   To find that page, follow which top-level `.qmd` includes the `_sec_*.qmd` file that includes the subfile holding the id.
 - **Every warning annotation fails the `annotation-gate` check** (`.github/workflows/annotation-gate.yml`, which gates every workflow run on a commit).
   A disposition comment on the PR does not clear it.
