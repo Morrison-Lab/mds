@@ -7,7 +7,8 @@ is their difference [@wiktionary_difference; @wikipedia_subtraction]
 with its sign kept [@wiktionary_signed]:
 
 $$
-\text{signed difference of } \realvar_1 \text{ from } \realvar_2 \eqdef \realvar_1 - \realvar_2.
+\text{signed difference of } \realvar_1 \text{ from } \realvar_2 \eqdef \realvar_1 - \realvar_2,
+\quad \all \realvar_1, \realvar_2 \in \reals.
 $$ {#eq-signed-difference}
 
 :::

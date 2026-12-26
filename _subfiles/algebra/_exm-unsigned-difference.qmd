@@ -7,8 +7,10 @@ so the [unsigned difference](#def-unsigned-difference) of $2$ and $5$ is
 $$
 \ba
 \abs{2 - 5} &= \abs{-3}
+&& \text{(subtract)}
 \\
 &= 3.
+&& \text{(@def-absolute-value)}
 \ea
 $$ {#eq-exm-unsigned-difference}
 
