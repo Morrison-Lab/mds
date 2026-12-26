@@ -9,10 +9,6 @@ and its [derivative](calculus-derivatives.qmd#def-derivative) is $\genfn$, for e
 
 $$\deriv{\realvar}\antiderivf{\realvar} = \genfnf{\realvar}$$ {#eq-ftc-deriv-of-integral}
 
-For $\realvar \in (\lowend, \highend]$, writing out $\antiderivf{\realvar}$ by @eq-accumulation-function gives
-
-$$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar}$$ {#eq-ftc-deriv-of-integral-written-out}
-
 [@larsonCalc11e, Theorem 4.11, p. 288]
 
 :::

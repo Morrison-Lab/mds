@@ -1,7 +1,7 @@
 The two parts of the FTC together express that **differentiation and
 integration are inverse operations**:
 
-- Part 1: differentiating the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ recovers $\genfn$ (@eq-ftc-deriv-of-integral-written-out).
+- Part 1: differentiating the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ recovers $\genfn$ (@cor-ftc-deriv-of-integral).
 - Part 2: the integral of $\genfn$ over $[\lowend, \highend]$ is the difference of
   any [antiderivative](calculus-integration.qmd#def-antiderivative)'s values at the endpoints (@eq-ftc-part2),
   which rearranges to "integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the

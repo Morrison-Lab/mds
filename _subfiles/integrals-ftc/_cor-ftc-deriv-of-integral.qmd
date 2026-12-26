@@ -1,0 +1,29 @@
+:::{#cor-ftc-deriv-of-integral}
+#### Derivative of an integral with respect to its upper limit
+
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
+Then for every $\realvar \in (\lowend, \highend]$,
+the [derivative](calculus-derivatives.qmd#def-derivative) of the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ from $\lowend$ to $\realvar$,
+with respect to its [upper limit](algebra-sums.qmd#def-upper-limit) $\realvar$,
+is $\genfnf{\realvar}$:
+
+$$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar}$$ {#eq-ftc-deriv-of-integral-written-out}
+
+:::
+
+::: proof
+Let $\antideriv$ be the [accumulation function](calculus-ftc.qmd#def-accumulation-function) of $\genfn$ from $\lowend$.
+
+$$
+\begin{aligned}
+\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar
+&= \deriv{\realvar}\antiderivf{\realvar}
+&& \text{(definition of } \antideriv \text{ on } (\lowend, \highend] \text{)}
+\\
+&= \genfnf{\realvar}
+&& \text{(Part 1 of the theorem)}
+\end{aligned}
+$$ {#eq-ftc-deriv-of-integral-written-out-steps}
+
+The first step uses @eq-accumulation-function, and the second uses @thm-ftc-part1.
+:::

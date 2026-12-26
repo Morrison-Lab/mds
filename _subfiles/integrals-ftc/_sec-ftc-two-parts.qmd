@@ -2,6 +2,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/integrals-ftc/_cor-ftc-deriv-of-integral.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/integrals-ftc/_rem-ftc-part1-weaker-condition.qmd >}}
 
 {{< slidebreak >}}
