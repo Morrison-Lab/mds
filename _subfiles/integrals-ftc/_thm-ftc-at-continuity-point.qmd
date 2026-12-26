@@ -5,9 +5,9 @@
 Let $\genfn$ be [Riemann integrable on](calculus-integration.qmd#def-integrable) $[\lowend, \highend]$,
 and let $\antideriv$ be its [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $\lowend$.
 Let $\realvar$ be a [point](@lads:def-real-coordinate-space) of $[\lowend, \highend]$ at which $\genfn$ is [continuous](calculus-integration.qmd#def-continuous)
-(from one side only, if $\realvar$ is an [endpoint](@mcs:def-interval)).
+([from one side](calculus-derivatives.qmd#def-one-sided-limit) only, if $\realvar$ is an [endpoint](@mcs:def-interval)).
 Then $\antideriv$ is [differentiable at](calculus-derivatives.qmd#def-differentiable) $\realvar$
-(from that side only, at an endpoint),
+([from that side](calculus-derivatives.qmd#def-one-sided-derivative) only, at an endpoint),
 and its [derivative](calculus-derivatives.qmd#def-derivative) there is the value of the [integrand](calculus-integration.qmd#def-integrand):
 
 $$\antideriv'\paren{\realvar} = \genfnf{\realvar}$$ {#eq-ftc-at-continuity-point}
@@ -46,13 +46,17 @@ Dividing by $h$ gives
 <!-- check-ball-neighborhoods: allow: this bounds an error, and names no neighborhood -->
 $$\abs{\frac{\antiderivf{\realvar + h} - \antiderivf{\realvar}}{h} - \genfnf{\realvar}} \le \tolout$$ {#eq-ftc-at-continuity-point-bound}
 
-For a negative step $h$ with $\abs{h} < \tolin$, the same steps on $[\realvar + h, \realvar]$ lead to @eq-ftc-at-continuity-point-bound again.
+For a negative step $h$ with $\abs{h} < \tolin$ that keeps $\realvar + h$ in $[\lowend, \highend]$,
+the same steps on $[\realvar + h, \realvar]$ lead to @eq-ftc-at-continuity-point-bound again.
 Since $\tolout$ can be any positive number,
 the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) has [limit](calculus-derivatives.qmd#def-limit) $\genfnf{\realvar}$ as $h$ approaches $0$.
 
-The proof uses three properties of the [Riemann integral](calculus-integration.qmd#def-riemann-integral):
-integrals over adjacent intervals add,
-the integral of a [sum](algebra-sums.qmd#def-summation) is the sum of the integrals,
-and the integral of a function that stays between two numbers lies between those numbers times the width of the interval
-[@rudin1976principles, Theorem 6.12].
+The proof uses three properties of the [Riemann integral](calculus-integration.qmd#def-riemann-integral)
+[@rudin1976principles, Theorem 6.12]:
+
+- Integrals over adjacent intervals add.
+- The integral of a [sum](algebra-sums.qmd#def-summation) is the sum of the integrals.
+- The integral of a function that stays between two numbers
+  lies between those numbers times the width of the interval.
+
 :::

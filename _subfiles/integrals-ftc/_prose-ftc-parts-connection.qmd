@@ -9,9 +9,9 @@ integration are inverse operations**:
   net change in $\antideriv$, as @cor-ftc-integral-of-deriv states.
 
 The standard form of the FTC assumes that $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
-[Continuity](calculus-integration.qmd#def-continuous) is [sufficient](@mcs:def-sufficient-condition)
-but not strictly necessary,
-as @thm-ftc-at-continuity-point states.
+That is [sufficient](@mcs:def-sufficient-condition) but not necessary:
+@thm-ftc-at-continuity-point needs $\genfn$ to be integrable on $[\lowend, \highend]$,
+and [continuous](calculus-integration.qmd#def-continuous) only at the point where we differentiate.
 Since differentiability implies continuity (@thm-diff-implies-cont),
 the FTC applies in particular whenever $\genfn$ is [differentiable](calculus-derivatives.qmd#def-differentiable),
 a common situation in applied statistics.

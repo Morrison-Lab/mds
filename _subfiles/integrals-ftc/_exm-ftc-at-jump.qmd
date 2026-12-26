@@ -3,6 +3,9 @@
 
 Let $\genfn$ be the function on $[0, 2]$ with $\genfnf{\intvar} = 0$ for $\intvar < 1$ and $\genfnf{\intvar} = 1$ for $\intvar \ge 1$.
 It has a [jump discontinuity](calculus-integration.qmd#def-jump-discontinuity) at $1$.
+It is [bounded](algebra-convexity.qmd#def-bounded),
+and $1$ is its only discontinuity,
+so it is [integrable](calculus-integration.qmd#def-integrable) [@rudin1976principles, Theorem 6.10].
 Its [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
 
 $$\antiderivf{\realvar} = \begin{cases}
@@ -10,7 +13,8 @@ $$\antiderivf{\realvar} = \begin{cases}
 \realvar - 1 & \text{if } \realvar \in (1, 2]
 \end{cases}$$ {#eq-exm-ftc-at-jump}
 
-At every [point](@lads:def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.qmd#def-integrand) is [continuous](calculus-integration.qmd#def-continuous), so @thm-ftc-at-continuity-point applies:
+At every [point](@lads:def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.qmd#def-integrand) is [continuous](calculus-integration.qmd#def-continuous),
+so @thm-ftc-at-continuity-point applies:
 the [slope](algebra-polynomials.qmd#def-slope) of $\antideriv$ is $0$ before $1$ and $1$ after it.
 At $1$ @thm-ftc-at-continuity-point does not apply, and $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
 @fig-ftc-at-jump shows a corner, where the slope changes from $0$ to $1$.
@@ -65,7 +69,8 @@ step_curve |>
 ```
 
 A step and its [accumulation function](calculus-ftc.qmd#def-accumulation-function).
-The open dot marks the value that $\genfn$ approaches from the left at $1$, and the filled dot marks $\genfnf{1} = 1$.
+The open dot marks the value that $\genfn$ approaches from the left at $1$,
+and the filled dot marks $\genfnf{1} = 1$.
 :::
 
 ::::
