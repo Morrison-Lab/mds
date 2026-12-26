@@ -2,6 +2,8 @@
 #### The accumulation function of a constant
 
 Let $\genfnf{\intvar} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.qmd#def-integrable) (@exm-integrable-constant).
+Let $\antideriv$ be its [accumulation function](#def-accumulation-function) from $0$.
+The first case of @eq-accumulation-function gives $\antiderivf{0} = 0$.
 For $\realvar \in (0, 3]$, the computation of @exm-integrable-constant,
 with the [interval](@mcs:def-interval) $[0, 3]$ replaced by $[0, \realvar]$, gives
 
@@ -9,7 +11,7 @@ $$
 \ba
 \antiderivf{\realvar}
 &= \int_0^{\realvar} 2\,\diffl\intvar
-&& \text{(definition of the accumulation function)}
+&& \text{(second case of @eq-accumulation-function)}
 \\
 &= 2 \cd (\realvar - 0)
 && \text{(every Riemann sum is } 2 \text{ times the total width } \realvar - 0 \text{)}
@@ -19,14 +21,19 @@ $$
 \ea
 $$ {#eq-accumulation-constant}
 
-By definition $\antiderivf{0} = 0$, which is also $2 \cd 0$.
-For example,
+This formula also holds at $\realvar = 0$, since $2 \cd 0 = 0$.
+So $\antiderivf{\realvar} = 2 \realvar$ for every $\realvar \in [0, 3]$.
+Its value at $\realvar = 1.5$ is
 
 $$
-\begin{aligned}
-\antiderivf{1.5} &= 2 \cd 1.5 \\
+\ba
+\antiderivf{1.5}
+&= 2 \cd 1.5
+&& \text{(@eq-accumulation-constant at } \realvar = 1.5 \text{)}
+\\
 &= 3,
-\end{aligned}
+&& \text{(multiply)}
+\ea
 $$ {#eq-accumulation-constant-value}
 
 the area of a rectangle of height $2$ and width $1.5$ (@fig-accumulation-constant).
