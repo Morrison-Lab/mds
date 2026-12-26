@@ -1,0 +1,22 @@
+:::{#cor-ftc-integral-of-deriv}
+#### The integral of a derivative is the net change of the function
+
+Let $\antideriv$ be a [function](@mcs:def-function) that is [differentiable on](calculus-derivatives.qmd#def-differentiable) $[\lowend, \highend]$,
+with a [derivative](calculus-derivatives.qmd#def-derivative) $\antideriv'$ that is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
+Then the [integral](calculus-integration.qmd#def-riemann-integral) of $\antideriv'$ from $\lowend$ to $\realvar$
+is the net change in $\antideriv$ from $\lowend$ to $\realvar$:
+
+$$\int_{\lowend}^{\realvar} \antideriv'\paren{\intvar}\,\diffl\intvar = \antiderivf{\realvar} - \antiderivf{\lowend},
+\quad \all \realvar \in (\lowend, \highend]$$ {#eq-ftc-integral-of-deriv}
+
+In [Leibniz notation](calculus-derivatives.qmd#def-leibniz-notation), the same equation is
+
+$$\int_{\lowend}^{\realvar} \dif{\antideriv}{\intvar}\,\diffl\intvar = \antiderivf{\realvar} - \antiderivf{\lowend},
+\quad \all \realvar \in (\lowend, \highend]$$ {#eq-ftc-integral-of-deriv-leibniz}
+
+:::
+
+::: proof
+The function $\antideriv$ is an [antiderivative](calculus-integration.qmd#def-antiderivative) of $\antideriv'$.
+Apply @thm-ftc-part2 to $\antideriv'$ on the [interval](@mcs:def-interval) $[\lowend, \realvar]$.
+:::

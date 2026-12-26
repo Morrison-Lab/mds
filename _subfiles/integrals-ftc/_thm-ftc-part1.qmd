@@ -1,0 +1,23 @@
+[]{#thm-ftc}
+
+:::{#thm-ftc-part1}
+#### Fundamental Theorem of Calculus, Part 1 (derivative of an integral)
+
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
+Then the [accumulation function](calculus-ftc.qmd#def-accumulation-function) $\antideriv$ of $\genfn$ from $\lowend$ is [differentiable on](calculus-derivatives.qmd#def-differentiable) $[\lowend, \highend]$,
+and its [derivative](calculus-derivatives.qmd#def-derivative) is $\genfn$:
+
+$$\deriv{\realvar}\antiderivf{\realvar} = \genfnf{\realvar},
+\quad \all \realvar \in [\lowend, \highend]$$ {#eq-ftc-deriv-of-integral}
+
+[@larsonCalc11e, Theorem 4.11, p. 288]
+
+:::
+
+::: proof
+Since $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$,
+it is [integrable](calculus-integration.qmd#def-integrable) there, by @thm-cont-implies-int,
+and it is [continuous at](calculus-integration.qmd#def-continuous) every [point](@lads:def-real-coordinate-space) of the [interval](@mcs:def-interval)
+([from one side](calculus-derivatives.qmd#def-one-sided-limit) only, at each [endpoint](@mcs:def-interval)).
+So @thm-ftc-at-continuity-point applies at every $\realvar \in [\lowend, \highend]$.
+:::

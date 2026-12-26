@@ -1,33 +1,47 @@
 ::::{#exm-ftc-part1-accumulation}
-#### FTC Part 1 visualized: accumulation function for $f(t) = 2t$
+#### FTC Part 1 visualized: accumulation function for $\genfnf{\intvar} = 2\intvar$
 
-Take $f(t) = 2t$ on $[0, 2]$. The accumulation function from $0$ is
+<!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
 
-$$
-\begin{aligned}
-F(x) \;
-&\eqdef\; \int_0^x 2t\,dt \; \\
-&=\; \sb{t^2}_{t=0}^{t=x} \; \\
-&=\; x^2 - 0^2 \; \\
-&=\; x^2,
-\end{aligned}
-$$
-
-so $F(x) = x^2$, and indeed
+Take $\genfnf{\intvar} = 2\intvar$ on $[0, 2]$.
+For $\realvar \in (0, 2]$, the [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
 
 $$
-\begin{aligned}
-F'(x) &= 2x \\
-&= f(x),
-\end{aligned}
-$$
+\ba
+\antiderivf{\realvar}
+&= \int_0^{\realvar} 2\intvar\,\diffl\intvar
+&& \text{(second case of @eq-accumulation-function)}
+\\
+&= \realvar^2 - 0^2
+&& \text{(@thm-ftc-part2)}
+\\
+&= \realvar^2,
+&& \text{(subtract)}
+\ea
+$$ {#eq-accumulation-linear}
 
-as @thm-ftc-part1
-predicts.
-@fig-ftc-part1 shows the integrand on the left
-(shaded area equals $F(x)$ at each $x$)
-and the accumulation function $F(x) = x^2$ on the right
-(its slope at $x$ equals $f(x) = 2x$).
+where the second line uses the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
+At $\realvar = 0$, both $\antiderivf{\realvar}$ and $\realvar^2$ are $0$,
+so $\antiderivf{\realvar} = \realvar^2$ for every $\realvar \in [0, 2]$.
+The [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ is
+
+$$
+\ba
+\antideriv'\paren{\realvar}
+&= 2\realvar
+&& \text{(@thm-deriv-polynomial)}
+\\
+&= \genfnf{\realvar},
+&& \text{(} \genfnf{\intvar} = 2\intvar \text{)}
+\ea
+$$ {#eq-accumulation-linear-derivative}
+
+as @thm-ftc-part1 predicts.
+@fig-ftc-part1 shows $\genfn$ and $\antideriv$ side by side.
+In @fig-ftc-part1-left,
+the area under the [integrand](calculus-integration.qmd#def-integrand) up to $\realvar$ is $\antiderivf{\realvar}$.
+In @fig-ftc-part1-right,
+the [tangent slope](calculus-derivatives.qmd#def-tangent-line) of the accumulation function at $\realvar$ is $\genfnf{\realvar} = 2\realvar$.
 
 {{< slidebreak >}}
 
@@ -36,6 +50,7 @@ and the accumulation function $F(x) = x^2$ on the right
 #| include: false
 x_marks <- c(1, 1.5, 2)
 x_focus <- 1.5
+marked_limit <- factor(x_marks)
 ```
 
 :::{#fig-ftc-part1 layout-ncol="2"}
@@ -45,24 +60,36 @@ x_focus <- 1.5
 ```{r}
 #| label: ftc-part1-left-code
 #| code-fold: true
-ggplot2::ggplot() +
-  ggplot2::geom_area(
-    data = tibble::tibble(t = seq(0, x_focus, length.out = 200)),
-    ggplot2::aes(x = t, y = 2 * t),
-    fill = "steelblue", alpha = 0.4
-  ) +
-  ggplot2::geom_function(fun = \(t) 2 * t, xlim = c(0, 2.2), linewidth = 1) +
+#| fig-alt: >-
+#|   A straight line through the origin with slope 2. The triangle under it
+#|   from 0 to 1.5 is shaded, and dashed vertical lines stand at 1, 1.5 and 2.
+integrand_ends <- c(0, 2.2)
+integrand_line <- tibble::tibble(input = integrand_ends, output = 2 * input) |>
+  labelled::set_variable_labels(
+    input = "Input, u",
+    output = "Output, g(u) = 2u"
+  )
+focus_ends <- c(0, x_focus)
+focus_area <- tibble::tibble(input = focus_ends, output = 2 * input)
+limit_lines <- tibble::tibble(limit = x_marks, x = marked_limit)
+
+integrand_line |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = input, y = output) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_area(data = focus_area, fill = "steelblue", alpha = 0.4) +
   ggplot2::geom_vline(
-    data = tibble::tibble(x = x_marks),
-    ggplot2::aes(xintercept = x, color = factor(x)),
+    data = limit_lines,
+    ggplot2::aes(xintercept = limit, color = x),
     linetype = "dashed", linewidth = 0.6
   ) +
-  ggplot2::labs(x = "Input, t", y = "Output, f(t) = 2t", color = "x") +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-$f(t) = 2t$; shaded area equals $F(`r x_focus`) = `r x_focus^2`$; vertical lines mark $x \in \{`r paste(x_marks, collapse = ", ")`\}$.
+The [integrand](calculus-integration.qmd#def-integrand).
+The shaded area, from $0$ to `r x_focus`, is $\antiderivf{`r x_focus`}$, or `r x_focus^2`,
+and the vertical lines mark the [upper limits](algebra-sums.qmd#def-upper-limit) `r paste(x_marks, collapse = ", ")`.
 :::
 
 :::{#fig-ftc-part1-right}
@@ -70,51 +97,49 @@ $f(t) = 2t$; shaded area equals $F(`r x_focus`) = `r x_focus^2`$; vertical lines
 ```{r}
 #| label: ftc-part1-right-code
 #| code-fold: true
-slope_df <- tibble::tibble(
-  x = x_marks,
-  Fx = x_marks^2,
-  slope = 2 * x_marks
+#| fig-alt: >-
+#|   A parabola that rises from the origin, with a point and a short tangent
+#|   segment at 1, 1.5 and 2. Each segment is steeper than the one before.
+curve_inputs <- seq(0, 2.2, length.out = 100)
+accumulation_curve <- tibble::tibble(limit = curve_inputs, area = limit^2) |>
+  labelled::set_variable_labels(
+    limit = "Upper limit, x",
+    area = "Accumulated area, G(x) = x\u00b2"
+  )
+tangent_segments <- tibble::tibble(
+  limit = x_marks,
+  area = limit^2,
+  slope = 2 * limit,
+  x = marked_limit
 )
 
-ggplot2::ggplot() +
-  ggplot2::geom_function(fun = \(x) x^2, xlim = c(0, 2.2), linewidth = 1) +
+accumulation_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = limit, y = area) +
+  ggplot2::geom_line(linewidth = 1) +
   ggplot2::geom_point(
-    data = slope_df,
-    ggplot2::aes(x = x, y = Fx, color = factor(x)),
+    data = tangent_segments,
+    ggplot2::aes(color = x),
     size = 3
   ) +
   ggplot2::geom_segment(
-    data = slope_df,
+    data = tangent_segments,
     ggplot2::aes(
-      x = x - 0.3, xend = x + 0.3,
-      y = Fx - 0.3 * slope, yend = Fx + 0.3 * slope,
-      color = factor(x)
+      x = limit - 0.3, xend = limit + 0.3,
+      y = area - 0.3 * slope, yend = area + 0.3 * slope,
+      color = x
     ),
     linewidth = 0.8
-  ) +
-  ggplot2::labs(
-    x = "Upper limit, x",
-    y = expression("Accumulated area, " * F(x) == x^2),
-    color = "x"
   ) +
   ggplot2::theme_minimal() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-$F(x) = x^2$; tangent slope at each marked $x$ equals $f(x) = 2x$.
+The [accumulation function](calculus-ftc.qmd#def-accumulation-function).
+The [tangent line](calculus-derivatives.qmd#def-tangent-line) at each marked $\realvar$ has [slope](algebra-polynomials.qmd#def-slope) $2\realvar$.
 :::
 
-Left: $f(t) = 2t$; the shaded area
-
-$$
-\begin{aligned}
-\int_0^{`r x_focus`} 2t\,dt &= F(`r x_focus`) \\
-&= `r x_focus^2`;
-\end{aligned}
-$$
-
-vertical lines mark $x \in \{`r paste(x_marks, collapse = ", ")`\}$.
-Right: $F(x) = x^2$; for each marked $x$, the tangent slope equals $f(x) = 2x$.
+The [integrand](calculus-integration.qmd#def-integrand) $\genfnf{\intvar} = 2\intvar$ and its [accumulation function](calculus-ftc.qmd#def-accumulation-function) $\antiderivf{\realvar} = \realvar^2$.
 
 :::
 

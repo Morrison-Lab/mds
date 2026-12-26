@@ -1,0 +1,58 @@
+::::{#exm-ftc-deriv-of-integral}
+#### Differentiating an integral without finding an antiderivative
+
+Take $\genfnf{\intvar} = \exp{-\intvar^2}$,
+which is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[0, \highend]$ for every positive $\highend$.
+We need no [antiderivative](calculus-integration.qmd#def-antiderivative) of $\genfn$:
+@cor-ftc-deriv-of-integral gives the [derivative](calculus-derivatives.qmd#def-derivative) of its [integral](calculus-integration.qmd#def-riemann-integral) directly:
+
+$$\deriv{\realvar}\int_{0}^{\realvar} \exp{-\intvar^2}\,\diffl\intvar = \exp{-\realvar^2},
+\quad \all \realvar \in (0, \highend]$$ {#eq-exm-ftc-deriv-of-integral}
+
+In @fig-ftc-deriv-of-integral, the integral rises quickly where the [integrand](calculus-integration.qmd#def-integrand) is large,
+and levels off where the integrand is near $0$.
+
+{{< slidebreak >}}
+
+:::{#fig-ftc-deriv-of-integral}
+
+```{r}
+#| label: ftc-deriv-of-integral-code
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels against the input from 0 to 3. The first shows the integrand
+#|   falling from 1 toward 0. The second shows its integral from 0, which rises
+#|   with slope 1 at first and levels off near 0.89.
+panel_names <- c("Integrand", "Integral from 0")
+input_grid <- seq(0, 3, by = 0.01)
+scaled_grid <- input_grid * sqrt(2)
+standard_area <- pnorm(scaled_grid) - 0.5
+integrand_height <- exp(-input_grid^2)
+integral_height <- sqrt(pi) * standard_area
+integrand_curve <- tibble::tibble(
+  input = input_grid,
+  output = integrand_height,
+  curve = panel_names[1]
+)
+integral_curve <- tibble::tibble(
+  input = input_grid,
+  output = integral_height,
+  curve = panel_names[2]
+)
+
+integrand_curve |>
+  dplyr::bind_rows(integral_curve) |>
+  dplyr::mutate(curve = factor(curve, levels = panel_names)) |>
+  labelled::set_variable_labels(input = "Input", output = "Output") |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = input, y = output) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::facet_wrap(ggplot2::vars(curve)) +
+  ggplot2::theme_minimal()
+```
+
+The [integrand](calculus-integration.qmd#def-integrand) $\exp{-\intvar^2}$ and its [integral](calculus-integration.qmd#def-riemann-integral) from $0$.
+The height of the first curve is the [slope](algebra-polynomials.qmd#def-slope) of the second.
+:::
+
+::::

@@ -1,0 +1,17 @@
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-log-substitution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-power-substitution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-trig-substitution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}

@@ -1,7 +1,7 @@
 :::{#rem-accumulation-function-dummy-variable}
-#### Why the integration variable is called $t$
+#### The integration variable has a letter of its own
 
-The letter $t$ inside the integral is a placeholder,
-renamed from $x$ so that $x$ can serve as the [upper limit](algebra-sums.qmd#def-upper-limit).
+The letter $\intvar$ inside the [integral](calculus-integration.qmd#def-riemann-integral) is a placeholder,
+renamed from $\realvar$ so that $\realvar$ can serve as the [upper limit](algebra-sums.qmd#def-upper-limit).
 
 :::

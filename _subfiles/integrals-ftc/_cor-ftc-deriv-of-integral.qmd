@@ -1,0 +1,30 @@
+:::{#cor-ftc-deriv-of-integral}
+#### The derivative of an integral with respect to its upper limit is the integrand at that limit
+
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
+Then the [derivative](calculus-derivatives.qmd#def-derivative) $\deriv{\realvar}$ of the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ from $\lowend$ to $\realvar$,
+with respect to its [upper limit](algebra-sums.qmd#def-upper-limit) $\realvar$,
+is the [integrand](calculus-integration.qmd#def-integrand) at $\realvar$:
+
+$$\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar = \genfnf{\realvar},
+\quad \all \realvar \in (\lowend, \highend]$$ {#eq-ftc-deriv-of-integral-written-out}
+
+:::
+
+::: proof
+Let $\antideriv$ be the [accumulation function](calculus-ftc.qmd#def-accumulation-function) of $\genfn$ from $\lowend$,
+and let $\realvar \in (\lowend, \highend]$.
+
+$$
+\begin{aligned}
+\deriv{\realvar}\int_{\lowend}^{\realvar} \genfnf{\intvar}\,\diffl\intvar
+&= \deriv{\realvar}\antiderivf{\realvar}
+&& \text{(definition of } \antideriv \text{ on } (\lowend, \highend] \text{)}
+\\
+&= \genfnf{\realvar}
+&& \text{(Part 1 of the theorem)}
+\end{aligned}
+$$ {#eq-ftc-deriv-of-integral-written-out-steps}
+
+The first step uses @eq-accumulation-function, and the second uses @thm-ftc-part1.
+:::

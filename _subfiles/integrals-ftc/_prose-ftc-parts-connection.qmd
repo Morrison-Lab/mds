@@ -1,15 +1,17 @@
 The two parts of the FTC together express that **differentiation and
 integration are inverse operations**:
 
-- Part 1: differentiating the integral of $f$ recovers $f$ (@eq-ftc-deriv-of-integral).
-- Part 2: the integral of $f$ over $[a, b]$ equals the difference of
-  any antiderivative's values at the endpoints (@eq-ftc-part2),
-  which rearranges to "integrating the derivative of $F$ recovers the
-  net change in $F$" (@eq-ftc-integral-of-deriv).
+- Part 1: differentiating the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ recovers $\genfn$,
+  as @cor-ftc-deriv-of-integral states.
+- Part 2: the integral of $\genfn$ over $[\lowend, \highend]$ is the difference of
+  any [antiderivative](calculus-integration.qmd#def-antiderivative)'s values at the endpoints (@eq-ftc-part2),
+  so integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the
+  net change in $\antideriv$, as @cor-ftc-integral-of-deriv states.
 
-The standard form of the FTC assumes $f$ is continuous on $[a, b]$;
-continuity is *sufficient* but not strictly necessary (see the
-callout note inside @thm-ftc-part1 for the more general statement).
+The standard form of the FTC assumes that $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$.
+This condition is [sufficient](@mcs:def-sufficient-condition) but not necessary:
+@thm-ftc-at-continuity-point needs $\genfn$ to be [integrable](calculus-integration.qmd#def-integrable) on $[\lowend, \highend]$,
+and [continuous](calculus-integration.qmd#def-continuous) only at the [point](@lads:def-real-coordinate-space) where we differentiate.
 Since differentiability implies continuity (@thm-diff-implies-cont),
-the FTC applies in particular whenever $f$ is differentiable ---
+the FTC applies in particular whenever $\genfn$ is [differentiable](calculus-derivatives.qmd#def-differentiable),
 a common situation in applied statistics.

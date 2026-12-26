@@ -1,0 +1,62 @@
+<!-- check-literal-math-letters: ignore-file: h is the step in the difference quotient, as in its definition on the Derivatives page -->
+:::{#thm-ftc-at-continuity-point}
+#### An accumulation function has the integrand as its derivative wherever the integrand is continuous
+
+Let $\genfn$ be [Riemann integrable on](calculus-integration.qmd#def-integrable) $[\lowend, \highend]$,
+and let $\antideriv$ be its [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $\lowend$.
+Let $\realvar$ be a [point](@lads:def-real-coordinate-space) of $[\lowend, \highend]$ at which $\genfn$ is [continuous](calculus-integration.qmd#def-continuous)
+([from one side](calculus-derivatives.qmd#def-one-sided-limit) only, if $\realvar$ is an [endpoint](@mcs:def-interval)).
+Then $\antideriv$ is [differentiable at](calculus-derivatives.qmd#def-differentiable) $\realvar$
+([from that side](calculus-derivatives.qmd#def-one-sided-derivative) only, at an endpoint),
+and its [derivative](calculus-derivatives.qmd#def-derivative) there is the value of the [integrand](calculus-integration.qmd#def-integrand):
+
+$$\antideriv'\paren{\realvar} = \genfnf{\realvar}$$ {#eq-ftc-at-continuity-point}
+
+[@rudin1976principles, Theorem 6.20, p. 133]
+
+:::
+
+::: proof
+Let $\tolout$ be a positive number ($\tolout > 0$).
+Since $\genfn$ is [continuous at](calculus-integration.qmd#def-continuous) $\realvar$, there is a positive number $\tolin$ such that
+every input in $[\lowend, \highend]$ that lies in the [open ball](@vcods:def-ball) $\ball{\realvar}{\tolin}$
+has its output in the open ball $\ball{\genfnf{\realvar}}{\tolout}$:
+
+$$\genfnf{\intvar} \in \ball{\genfnf{\realvar}}{\tolout},
+\quad \all \intvar \in \ball{\realvar}{\tolin} \cap [\lowend, \highend]$$ {#eq-ftc-at-continuity-point-near}
+
+Take a positive step $h$ that is less than $\tolin$ and keeps $\realvar + h$ in $[\lowend, \highend]$.
+Then
+
+$$
+\begin{aligned}
+\diffquot{\antideriv}{\realvar}{h} - \genfnf{\realvar}
+&= \frac{1}{h} \int_{\realvar}^{\realvar + h} \genfnf{\intvar}\,\diffl\intvar - \genfnf{\realvar}
+&& \text{(integrals over adjacent intervals add)}
+\\
+&= \frac{1}{h} \int_{\realvar}^{\realvar + h} \paren{\genfnf{\intvar} - \genfnf{\realvar}}\,\diffl\intvar
+&& \text{(the constant } \genfnf{\realvar} \text{ integrates to } h \, \genfnf{\realvar} \text{)}
+\end{aligned}
+$$ {#eq-ftc-at-continuity-point-quotient}
+
+By @eq-ftc-at-continuity-point-near, the last [integrand](calculus-integration.qmd#def-integrand) stays between $-\tolout$ and $\tolout$,
+so its [integral](calculus-integration.qmd#def-riemann-integral) over an [interval](@mcs:def-interval) of width $h$ is between $-\tolout h$ and $\tolout h$.
+Dividing by $h$ gives
+
+<!-- check-ball-neighborhoods: allow: this bounds an error, and names no neighborhood -->
+$$\abs{\diffquot{\antideriv}{\realvar}{h} - \genfnf{\realvar}} \le \tolout$$ {#eq-ftc-at-continuity-point-bound}
+
+For a negative step $h$ with $\abs{h} < \tolin$ that keeps $\realvar + h$ in $[\lowend, \highend]$,
+the same steps on $[\realvar + h, \realvar]$ lead to @eq-ftc-at-continuity-point-bound again.
+Since $\tolout$ can be any positive number,
+the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) has [limit](calculus-derivatives.qmd#def-limit) $\genfnf{\realvar}$ as $h$ approaches $0$.
+
+The proof uses three properties of the [Riemann integral](calculus-integration.qmd#def-riemann-integral)
+[@rudin1976principles, Theorem 6.12]:
+
+- Integrals over adjacent intervals add.
+- The integral of a [sum](algebra-sums.qmd#def-summation) is the sum of the integrals.
+- The integral of a function that stays between two numbers
+  lies between those numbers times the width of the interval.
+
+:::

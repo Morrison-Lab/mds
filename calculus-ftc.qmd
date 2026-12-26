@@ -12,9 +12,29 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-# The Fundamental Theorem of Calculus {#sec-ftc}
+# The accumulation function {#sec-accumulation-function}
 
-{{< include mds/_subfiles/integrals-ftc/_calc_integrals_ftc.qmd >}}
+{{< include mds/_subfiles/integrals-ftc/_sec-accumulation-function.qmd >}}
+
+# The two parts of the theorem {#sec-ftc}
+
+{{< include mds/_subfiles/integrals-ftc/_sec-ftc-two-parts.qmd >}}
+
+# Evaluating definite integrals {#sec-evaluating-definite-integrals}
+
+{{< include mds/_subfiles/integrals-ftc/_sec-evaluating-definite-integrals.qmd >}}
+
+# Integrals of odd and even functions {#sec-integrals-odd-even}
+
+{{< include mds/_subfiles/integrals-ftc/_sec-integrals-odd-even.qmd >}}
+
+# Substitution and integration by parts {#sec-substitution-parts}
+
+{{< include mds/_subfiles/integrals-ftc/_sec-substitution-parts.qmd >}}
+
+# Densities and distribution functions {#sec-ftc-densities}
+
+{{< include mds/_subfiles/integrals-ftc/_sec-ftc-densities.qmd >}}
 
 # The gamma function {#sec-gamma-function}
 
