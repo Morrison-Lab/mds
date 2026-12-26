@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 18:02:37 (PST)
+Last modified: 2026-12-25 18:28:26 (PST)
 
 # 1 The accumulation function
 
@@ -110,7 +110,7 @@ Last modified: 2026-12-25 18:02:37 (PST)
 > Take a positive step $h$ that is less than $\delta$ and keeps $x+ h$ in $[\alpha, \beta]$. Then
 >
 > $$\begin{aligned}
-> \frac{{G\mathopen{}\left(x+ h\right)\mathclose{}} - {G\mathopen{}\left(x\right)\mathclose{}}}{h} - {g\mathopen{}\left(x\right)\mathclose{}}
+> {\frac{G\mathopen{}\left(x + h\right)\mathclose{} - G\mathopen{}\left(x\right)\mathclose{}}{h}} - {g\mathopen{}\left(x\right)\mathclose{}}
 > &= \frac{1}{h} \int_{x}^{x+ h} {g\mathopen{}\left(u\right)\mathclose{}}\,du- {g\mathopen{}\left(x\right)\mathclose{}}
 > && \text{(integrals over adjacent intervals add)}
 > \\
@@ -121,7 +121,7 @@ Last modified: 2026-12-25 18:02:37 (PST)
 >
 > By [Equation 5](#eq-ftc-at-continuity-point-near), the last [integrand](calculus-integration.llms.md#def-integrand) stays between $-\varepsilon$ and $\varepsilon$, so its [integral](calculus-integration.llms.md#def-riemann-integral) over an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $h$ is between $-\varepsilon h$ and $\varepsilon h$. Dividing by $h$ gives
 >
-> $$\mathopen{}\left|\frac{{G\mathopen{}\left(x+ h\right)\mathclose{}} - {G\mathopen{}\left(x\right)\mathclose{}}}{h} - {g\mathopen{}\left(x\right)\mathclose{}}\right|\mathclose{} \le \varepsilon \tag{7}$$
+> $$\mathopen{}\left|{\frac{G\mathopen{}\left(x + h\right)\mathclose{} - G\mathopen{}\left(x\right)\mathclose{}}{h}} - {g\mathopen{}\left(x\right)\mathclose{}}\right|\mathclose{} \le \varepsilon \tag{7}$$
 >
 > For a negative step $h$ with $\mathopen{}\left|h\right|\mathclose{} < \delta$ that keeps $x+ h$ in $[\alpha, \beta]$, the same steps on $[x+ h, x]$ lead to [Equation 7](#eq-ftc-at-continuity-point-bound) again. Since $\varepsilon$ can be any positive number, the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) has [limit](calculus-derivatives.llms.md#def-limit) ${g\mathopen{}\left(x\right)\mathclose{}}$ as $h$ approaches $0$.
 >
@@ -140,7 +140,7 @@ Last modified: 2026-12-25 18:02:37 (PST)
 > x- 1 & \text{if } x\in (1, 2]
 > \end{cases} \tag{8}$$
 >
-> At every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.llms.md#def-integrand) is [continuous](calculus-integration.llms.md#def-continuous), so [Theorem 1](#thm-ftc-at-continuity-point) applies: the [slope](algebra-polynomials.llms.md#def-slope) of $G$ is $0$ before $1$ and $1$ after it. At $1$ [Theorem 1](#thm-ftc-at-continuity-point) does not apply, and $G$ has no [derivative](calculus-derivatives.llms.md#def-derivative): [Figure 2](#fig-ftc-at-jump) shows a corner, where the slope changes from $0$ to $1$.
+> At every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.llms.md#def-integrand) is [continuous](calculus-integration.llms.md#def-continuous), so [Theorem 1](#thm-ftc-at-continuity-point) applies: the [slope](algebra-polynomials.llms.md#def-slope) of $G$ is $0$ before $1$ and $1$ after it. [Theorem 1](#thm-ftc-at-continuity-point) does not apply at $1$, and there $G$ has no [derivative](calculus-derivatives.llms.md#def-derivative): [Figure 2](#fig-ftc-at-jump) shows a corner, where the slope changes from $0$ to $1$.
 >
 > > **NOTE:**
 > >
@@ -148,29 +148,25 @@ Last modified: 2026-12-25 18:02:37 (PST)
 > >
 > > ``` downlit
 > > curve_names <- c("Integrand, g", "Accumulation function, G")
-> > step_curve <- tibble::tibble(
-> >   input = c(0, 1, 1, 2),
-> >   output = c(0, 0, 1, 1),
-> >   piece = c("before", "before", "after", "after"),
-> >   curve = curve_names[1]
-> > )
-> > corner_curve <- tibble::tibble(
-> >   input = c(0, 1, 2),
-> >   output = c(0, 0, 1),
-> >   piece = "whole",
-> >   curve = curve_names[2]
-> > )
-> > jump_ends <- tibble::tibble(
-> >   input = 1,
-> >   output = c(0, 1),
-> >   piece = c("before", "after"),
-> >   curve = factor(curve_names[1], levels = curve_names)
-> > )
-> >
-> > step_curve |>
-> >   dplyr::bind_rows(corner_curve) |>
+> > panel_curves <-
+> >   tibble::tribble(
+> >     ~input, ~output, ~piece, ~curve,
+> >     0, 0, "before", "Integrand, g",
+> >     1, 0, "before", "Integrand, g",
+> >     1, 1, "after", "Integrand, g",
+> >     2, 1, "after", "Integrand, g",
+> >     0, 0, "whole", "Accumulation function, G",
+> >     1, 0, "whole", "Accumulation function, G",
+> >     2, 1, "whole", "Accumulation function, G"
+> >   ) |>
 > >   dplyr::mutate(curve = factor(curve, levels = curve_names)) |>
-> >   labelled::set_variable_labels(input = "Input", output = "Output") |>
+> >   labelled::set_variable_labels(input = "Input", output = "Output")
+> > jump_ends <-
+> >   panel_curves |>
+> >   dplyr::filter(input == 1, piece != "whole")
+> > end_shapes <- c(before = 1, after = 16)
+> >
+> > panel_curves |>
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = input, y = output, group = piece) +
 > >   ggplot2::geom_line(linewidth = 1) +
@@ -180,7 +176,7 @@ Last modified: 2026-12-25 18:02:37 (PST)
 > >     size = 3,
 > >     show.legend = FALSE
 > >   ) +
-> >   ggplot2::scale_shape_manual(values = c(before = 1, after = 16)) +
+> >   ggplot2::scale_shape_manual(values = end_shapes) +
 > >   ggplot2::facet_wrap(ggplot2::vars(curve)) +
 > >   ggplot2::theme_minimal()
 > > ```
@@ -241,15 +237,18 @@ Last modified: 2026-12-25 18:02:37 (PST)
 > > ``` downlit
 > > panel_names <- c("Integrand", "Integral from 0")
 > > input_grid <- seq(0, 3, by = 0.01)
-> > standard_area <- pnorm(input_grid * sqrt(2)) - 0.5
+> > scaled_grid <- input_grid * sqrt(2)
+> > standard_area <- pnorm(scaled_grid) - 0.5
+> > integrand_height <- exp(-input_grid^2)
+> > integral_height <- sqrt(pi) * standard_area
 > > integrand_curve <- tibble::tibble(
 > >   input = input_grid,
-> >   output = exp(-input_grid^2),
+> >   output = integrand_height,
 > >   curve = panel_names[1]
 > > )
 > > integral_curve <- tibble::tibble(
 > >   input = input_grid,
-> >   output = sqrt(pi) * standard_area,
+> >   output = integral_height,
 > >   curve = panel_names[2]
 > > )
 > >
