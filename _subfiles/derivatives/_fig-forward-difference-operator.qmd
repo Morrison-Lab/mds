@@ -6,7 +6,8 @@
 #|   At x = 1 the line's height is 1.25.
 #| fig-alt: >-
 #|   A solid U-shaped curve with its lowest point at (0, 0),
-#|   and a dashed straight line that rises from -1.75 at x = -2 to 2.25 at x = 2.
+#|   and a dashed straight line that rises from -1.75 at x = -2
+#|   to 2.25 at x = 2.
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 operator_inputs <- seq(-2, 2, by = 0.1)
