@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:02 (PST)
+Last modified: 2026-12-26 10:12:00 (PST)
 
 # 1 Polynomials
 
@@ -144,27 +144,178 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > - The [constant](#def-constant-function) [monomial](#def-monomial) $1$ has degree $0$.
 > - With one variable, the monomial $x^n$ has degree $n$, which is the [degree](#def-polynomial-degree) of the one-term [polynomial](#def-polynomial) $f(x) = x^n$.
 
-# 2 Quadratic equations
+# 2 Expanding and factoring
 
 > **NOTE:**
 >
-> **Definition 11 (Completing the square)** **Completing the square** is rewriting a [quadratic polynomial](#def-quadratic-polynomial) in $x$ as a multiple of a [square](algebra-basics.llms.md#def-square) plus a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $k$, where the quantity squared is $x+ h$ for some number $h$ [\[5\]](#ref-wiktionary_completing_the_square), [\[6\]](#ref-wikipedia_completing_the_square):
+> **Exercise 2 (The area of a rectangle in four pieces)** A rectangle has width $x+ 3$ and height $x+ 2$, where $x> 0$.
 >
-> $${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = {a_{2}} {\mathopen{}\left(x+ h\right)\mathclose{}}^{2} + k \tag{2}$$
+> Express its area as a [sum](algebra-sums.llms.md#def-summation) with no parentheses.
 
 > **NOTE:**
 >
-> **Exercise 2 (Completing the square in any quadratic polynomial)** Let ${a_{2}} \ne 0$, ${a_{1}}$, and ${a_{0}}$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+> *Solution 2*.
+>
+> The area of the rectangle in [Exercise 2](#exr-expand-product) is its width times its height:
+>
+> $$\begin{aligned}
+> (x+ 3)(x+ 2)
+> &= x^2 + 2 x+ 3 x+ 6
+> && \text{(product of two sums)}
+> \\
+> &= x^2 + 5 x+ 6
+> && \text{(combine like terms)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The first step is [Theorem 9 in Sums, Products and Quotients](algebra-sums.llms.md#thm-product-of-sums).
+
+> **NOTE:**
+>
+> **Definition 11 (Expanding a product)**  
+>
+> **Expanding a product** is rewriting it as a [sum](algebra-sums.llms.md#def-summation), by applying the [distributive law](algebra-sums.llms.md#def-distributive) until no sum is left in parentheses [\[5\]](#ref-wikipedia_polynomial_expansion), [\[6\]](#ref-wiktionary_expand).
+
+> **NOTE:**
+>
+> **Example 8 (Expanding** $(x+ 3)(x+ 2)$) [Equation 2](#eq-expand-product) [expands the product](#def-expand-product) $(x+ 3)(x+ 2)$ into $x^2 + 5 x+ 6$. [Figure 1](#fig-expand-product) cuts the rectangle of [Exercise 2](#exr-expand-product) into one piece for each term in the first step.
+>
+> Show code
+>
+> ``` downlit
+> pieces <- tibble::tribble(
+>   ~left, ~right, ~bottom, ~top, ~area,
+>   0, 4, 0, 4, "x^2",
+>   4, 7, 0, 4, "3 * x",
+>   0, 4, 4, 6, "2 * x",
+>   4, 7, 4, 6, "6"
+> ) |>
+>   dplyr::mutate(
+>     middle_x = (left + right) / 2,
+>     middle_y = (bottom + top) / 2
+>   ) |>
+>   labelled::set_variable_labels(middle_x = "Width", middle_y = "Height")
+>
+> width_middles <- c(2, 5.5)
+> width_names <- c("x", "3")
+> height_middles <- c(2, 5)
+> height_names <- c("x", "2")
+>
+> pieces |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(xmin = left, xmax = right, ymin = bottom, ymax = top) +
+>   ggplot2::geom_rect(
+>     ggplot2::aes(fill = area),
+>     colour = "black",
+>     alpha = 0.4,
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::geom_text(
+>     ggplot2::aes(x = middle_x, y = middle_y, label = area),
+>     parse = TRUE,
+>     size = 5
+>   ) +
+>   ggplot2::scale_x_continuous(
+>     breaks = width_middles, # check-unexplained-choices: allow
+>     labels = width_names
+>   ) +
+>   ggplot2::scale_y_continuous(
+>     breaks = height_middles, # check-unexplained-choices: allow
+>     labels = height_names
+>   ) +
+>   ggplot2::coord_fixed()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A rectangle cut by one vertical and one horizontal line into four pieces. The bottom left piece is a square of side x, labeled x². The bottom right piece has width 3 and height x, labeled 3x. The top left piece has width x and height 2, labeled 2x. The top right piece has width 3 and height 2, labeled 6.](algebra-polynomials_files/figure-html/fig-expand-product-1.png)](algebra-polynomials_files/figure-html/fig-expand-product-1.png "Figure 1: A rectangle of width x + 3 and height x + 2, cut into pieces of area x², 3x, 2x, and 6")
+> >
+> > Figure 1: A rectangle of width x + 3 and height x + 2, cut into pieces of area x², 3x, 2x, and 6
+
+> **NOTE:**
+>
+> **Exercise 3 (Finding the zeros of a sum)** Find every number $x$ with $x^2 + 5 x+ 6 = 0$.
+>
+> > **TIP:**
+> >
+> > Read [Equation 2](#eq-expand-product) from right to left.
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> By [Equation 2](#eq-expand-product), the equation says that
+>
+> $$(x+ 3)(x+ 2) = 0.
+> \tag{3}$$
+>
+> A product of two numbers is $0$ only when one of them is $0$. So $x+ 3 = 0$ or $x+ 2 = 0$, which gives $x= -3$ or $x= -2$.
+
+> **NOTE:**
+>
+> **Definition 12 (Factoring a sum)**  
+>
+> **Factoring a sum** is rewriting the [sum](algebra-sums.llms.md#def-summation) as a product [\[7\]](#ref-wikipedia_factorization), [\[8\]](#ref-wiktionary_factor).
+
+> **NOTE:**
+>
+> **Example 9 (Factoring** $x^2 + 5 x+ 6$) [Equation 2](#eq-expand-product) [factors the sum](#def-factor-sum) $x^2 + 5 x+ 6$ into $(x+ 3)(x+ 2)$ when it is read from right to left. The factors show where the [sum](algebra-sums.llms.md#def-summation) is $0$, as in [Exercise 3](#exr-factor-sum), and [Figure 2](#fig-factor-sum) marks the two inputs. The [expanded product](#def-expand-product) shows the sum’s value at $x= 0$ instead, which is $6$.
+>
+> Show code
+>
+> ``` downlit
+> x_values <- seq(-5.5, 0.5, length.out = 201)
+> curve <- tibble::tibble(x = x_values, value = (x + 3) * (x + 2)) |>
+>   labelled::set_variable_labels(x = "Input, x", value = "Value of the sum")
+> marked_inputs <- tibble::tribble(
+>   ~x, ~form,
+>   -3, "Factored form",
+>   -2, "Factored form",
+>   0, "Expanded form"
+> ) |>
+>   dplyr::mutate(value = (x + 3) * (x + 2)) |>
+>   labelled::set_variable_labels(form = "Shown by the")
+>
+> curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = value) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+>   ggplot2::geom_point(
+>     data = marked_inputs,
+>     ggplot2::aes(colour = form, shape = form),
+>     size = 3
+>   ) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A parabola that opens upward for x from -5.5 to 0.5. Two triangles mark where it crosses the horizontal axis, at x = -3 and x = -2. A circle marks its value 6 at x = 0.](algebra-polynomials_files/figure-html/fig-factor-sum-1.png)](algebra-polynomials_files/figure-html/fig-factor-sum-1.png "Figure 2: The curve of x² + 5x + 6, which is 0 at x = -3 and x = -2, where one of its factors is 0, and 6 at x = 0")
+> >
+> > Figure 2: The curve of x² + 5x + 6, which is 0 at x = -3 and x = -2, where one of its factors is 0, and 6 at x = 0
+
+# 3 Quadratic equations
+
+> **NOTE:**
+>
+> **Definition 13 (Completing the square)** **Completing the square** is rewriting a [quadratic polynomial](#def-quadratic-polynomial) in $x$ as a multiple of a [square](algebra-basics.llms.md#def-square) plus a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $k$, where the quantity squared is $x+ h$ for some number $h$ [\[9\]](#ref-wiktionary_completing_the_square), [\[10\]](#ref-wikipedia_completing_the_square):
+>
+> $${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = {a_{2}} {\mathopen{}\left(x+ h\right)\mathclose{}}^{2} + k \tag{4}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (Completing the square in any quadratic polynomial)** Let ${a_{2}} \ne 0$, ${a_{1}}$, and ${a_{0}}$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
 >
 > Write ${a_{2}} x^2 + {a_{1}} x+ {a_{0}}$ as a multiple of a [square](algebra-basics.llms.md#def-square) plus a number, by [completing the square](#def-completing-the-square).
 
 > **NOTE:**
 >
-> *Solution 2*. By [Theorem 10 in Sums, Products and Quotients](algebra-sums.llms.md#thm-square-of-a-sum):
+> *Solution 4*. By [Theorem 10 in Sums, Products and Quotients](algebra-sums.llms.md#thm-square-of-a-sum):
 >
 > $${\mathopen{}\left(x+ \frac{{a_{1}}}{2 {a_{2}}}\right)\mathclose{}}^{2}
 > = x^2 + \frac{{a_{1}}}{{a_{2}}} x+ \frac{{a_{1}}^2}{4 {a_{2}}^2}
-> \tag{3}$$
+> \tag{5}$$
 >
 > Subtract the last [term](algebra-sums.llms.md#def-term) from both sides, and use the result in the second step:
 >
@@ -183,7 +334,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= {a_{2}} {\mathopen{}\left(x+ \frac{{a_{1}}}{2 {a_{2}}}\right)\mathclose{}}^{2} - \frac{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}{4 {a_{2}}}
 > && \text{(combine the fractions)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -192,11 +343,11 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > $${a_{2}} x^2 + {a_{1}} x+ {a_{0}}
 > = {a_{2}} {\mathopen{}\left(x+ \frac{{a_{1}}}{2 {a_{2}}}\right)\mathclose{}}^{2}
 > - \frac{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}{4 {a_{2}}}.
-> \tag{5}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
-> *Proof*. Expand the right side of [Equation 5](#eq-complete-square):
+> *Proof*. [Expand](#def-expand-product) the right side of [Equation 7](#eq-complete-square):
 >
 > $$\begin{aligned}
 > &{a_{2}} {\mathopen{}\left(x+ \frac{{a_{1}}}{2 {a_{2}}}\right)\mathclose{}}^{2}
@@ -216,13 +367,13 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= {a_{2}} x^2 + {a_{1}} x+ {a_{0}}
 > && \text{(cancel } 4 {a_{2}} \text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{8}$$
 >
 > The first step is [Theorem 10 in Sums, Products and Quotients](algebra-sums.llms.md#thm-square-of-a-sum).
 
 > **NOTE:**
 >
-> **Example 8 (Finding the lowest point of a parabola)** Let ${g\mathopen{}\left(x\right)\mathclose{}} = 2 x^2 - 8 x+ 6$. [Complete the square](#def-completing-the-square), using [Theorem 1](#thm-complete-square):
+> **Example 10 (Finding the lowest point of a parabola)** Let ${g\mathopen{}\left(x\right)\mathclose{}} = 2 x^2 - 8 x+ 6$. [Complete the square](#def-completing-the-square), using [Theorem 1](#thm-complete-square):
 >
 > $$\begin{aligned}
 > {g\mathopen{}\left(x\right)\mathclose{}}
@@ -241,9 +392,9 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= 2 {\mathopen{}\left(x- 2\right)\mathclose{}}^{2} - 2
 > && \text{(divide)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{9}$$
 >
-> The [square](algebra-basics.llms.md#def-square) ${\mathopen{}\left(x- 2\right)\mathclose{}}^{2}$ is never negative, it is multiplied by the positive number $2$, and it is $0$ only at $x= 2$. So the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the [parabola](#def-parabola) is $\mathopen{}\left(2, -2\right)\mathclose{}$, which [Figure 1](#fig-complete-square) marks.
+> The [square](algebra-basics.llms.md#def-square) ${\mathopen{}\left(x- 2\right)\mathclose{}}^{2}$ is never negative, it is multiplied by the positive number $2$, and it is $0$ only at $x= 2$. So the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the [parabola](#def-parabola) is $\mathopen{}\left(2, -2\right)\mathclose{}$, which [Figure 3](#fig-complete-square) marks.
 >
 > Show code
 >
@@ -266,20 +417,20 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A parabola that opens upward for x from 0 to 4. It falls from height 6 at x = 0, crosses the horizontal axis at x = 1, reaches a marked lowest point at (2, -2), crosses the axis again at x = 3, and rises back to height 6.](algebra-polynomials_files/figure-html/fig-complete-square-1.png)](algebra-polynomials_files/figure-html/fig-complete-square-1.png "Figure 1: The parabola of 2x² - 8x + 6 and its lowest point, which completing the square finds")
+> > [![A parabola that opens upward for x from 0 to 4. It falls from height 6 at x = 0, crosses the horizontal axis at x = 1, reaches a marked lowest point at (2, -2), crosses the axis again at x = 3, and rises back to height 6.](algebra-polynomials_files/figure-html/fig-complete-square-1.png)](algebra-polynomials_files/figure-html/fig-complete-square-1.png "Figure 3: The parabola of 2x² - 8x + 6 and its lowest point, which completing the square finds")
 > >
-> > Figure 1: The parabola of 2x² - 8x + 6 and its lowest point, which completing the square finds
+> > Figure 3: The parabola of 2x² - 8x + 6 and its lowest point, which completing the square finds
 
 > **NOTE:**
 >
-> **Definition 12 (Discriminant)** The **discriminant** of a [quadratic polynomial](#def-quadratic-polynomial) is the [square](algebra-basics.llms.md#def-square) of its middle [coefficient](#def-polynomial-coefficient) ${a_{1}}$ minus four times its [leading coefficient](#def-polynomial-leading-coefficient) ${a_{2}}$ times its last coefficient ${a_{0}}$ [\[7\]](#ref-wiktionary_discriminant), [\[8\]](#ref-wikipedia_discriminant).
+> **Definition 14 (Discriminant)** The **discriminant** of a [quadratic polynomial](#def-quadratic-polynomial) is the [square](algebra-basics.llms.md#def-square) of its middle [coefficient](#def-polynomial-coefficient) ${a_{1}}$ minus four times its [leading coefficient](#def-polynomial-leading-coefficient) ${a_{2}}$ times its last coefficient ${a_{0}}$ [\[11\]](#ref-wiktionary_discriminant), [\[12\]](#ref-wikipedia_discriminant).
 >
 > $$\text{discriminant} = {a_{1}}^2 - 4 {a_{2}} {a_{0}}
-> \tag{8}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
-> **Example 9 (Discriminants of three quadratic polynomials)** The three [quadratic polynomials](#def-quadratic-polynomial) in [Table 1](#tbl-discriminant) differ only in ${a_{0}}$, and their [discriminants](#def-discriminant) have different signs.
+> **Example 11 (Discriminants of three quadratic polynomials)** The three [quadratic polynomials](#def-quadratic-polynomial) in [Table 1](#tbl-discriminant) differ only in ${a_{0}}$, and their [discriminants](#def-discriminant) have different signs.
 >
 > > **NOTE:**
 > >
@@ -291,7 +442,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > >
 > > Table 1: Discriminants of three quadratic polynomials that differ only in their [coefficient](#def-polynomial-coefficient)
 >
-> In [Figure 2](#fig-discriminant), the dot for a positive discriminant is to the right of $0$, the dot for a negative one is to the left, and the dot for the discriminant $0$ is on the line.
+> In [Figure 4](#fig-discriminant), the dot for a positive discriminant is to the right of $0$, the dot for a negative one is to the left, and the dot for the discriminant $0$ is on the line.
 >
 > Show code
 >
@@ -316,25 +467,25 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A dot plot with one row for each polynomial and the discriminant on the horizontal axis. With last coefficient -3, the dot is at 16, right of a vertical line at 0. With last coefficient 1, it is on the line. With last coefficient 2, it is at -4, left of the line.](algebra-polynomials_files/figure-html/fig-discriminant-1.png)](algebra-polynomials_files/figure-html/fig-discriminant-1.png "Figure 2: Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and 2: one positive, one zero, one negative")
+> > [![A dot plot with one row for each polynomial and the discriminant on the horizontal axis. With last coefficient -3, the dot is at 16, right of a vertical line at 0. With last coefficient 1, it is on the line. With last coefficient 2, it is at -4, left of the line.](algebra-polynomials_files/figure-html/fig-discriminant-1.png)](algebra-polynomials_files/figure-html/fig-discriminant-1.png "Figure 4: Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and 2: one positive, one zero, one negative")
 > >
-> > Figure 2: Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and 2: one positive, one zero, one negative
+> > Figure 4: Discriminants of three polynomials x² - 2x + c, with c equal to -3, 1, and 2: one positive, one zero, one negative
 
 > **NOTE:**
 >
-> **Definition 13 (Quadratic equation)** A **quadratic equation** is an equation in which a [quadratic polynomial](#def-quadratic-polynomial) equals $0$ [\[9\]](#ref-wikipedia_quadratic_equation), [\[10\]](#ref-wiktionary_quadratic_equation):
+> **Definition 15 (Quadratic equation)** A **quadratic equation** is an equation in which a [quadratic polynomial](#def-quadratic-polynomial) equals $0$ [\[13\]](#ref-wikipedia_quadratic_equation), [\[14\]](#ref-wiktionary_quadratic_equation):
 >
-> $${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = 0 \tag{9}$$
+> $${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = 0 \tag{11}$$
 
 > **NOTE:**
 >
-> **Definition 14 (Solution of an equation)**  
+> **Definition 16 (Solution of an equation)**  
 >
-> A **solution** of an equation in one unknown number is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) that makes the equation true when it takes the place of the unknown [\[11\]](#ref-wiktionary_solution), [\[12\]](#ref-wikipedia_equation_solving).
+> A **solution** of an equation in one unknown number is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) that makes the equation true when it takes the place of the unknown [\[15\]](#ref-wiktionary_solution), [\[16\]](#ref-wikipedia_equation_solving).
 
 > **NOTE:**
 >
-> **Example 10 (A number that is a solution, and one that is not)** The number $5$ is a [solution of](#def-equation-solution) the [quadratic equation](#def-quadratic-equation) $x^2 - 6 x+ 5 = 0$, because the left side is $0$ when $x= 5$:
+> **Example 12 (A number that is a solution, and one that is not)** The number $5$ is a [solution of](#def-equation-solution) the [quadratic equation](#def-quadratic-equation) $x^2 - 6 x+ 5 = 0$, because the left side is $0$ when $x= 5$:
 >
 > $$\begin{aligned}
 > 5^2 - 6 \cdot 5 + 5
@@ -344,9 +495,9 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= 0
 > && \text{(add)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{12}$$
 >
-> The number $2$ is not a solution, because the left side is $2^2 - 6 \cdot 2 + 5 = -3$ when $x= 2$. In [Figure 3](#fig-equation-solution), the [solutions](#def-equation-solution) are the inputs where the curve meets the horizontal axis.
+> The number $2$ is not a solution, because the left side is $2^2 - 6 \cdot 2 + 5 = -3$ when $x= 2$. In [Figure 5](#fig-equation-solution), the [solutions](#def-equation-solution) are the inputs where the curve meets the horizontal axis.
 >
 > Show code
 >
@@ -381,19 +532,19 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A parabola that opens upward for x from 0 to 6. Two triangles mark where it crosses the horizontal axis, at x = 1 and x = 5. A circle marks the curve at x = 2, where its height is -3.](algebra-polynomials_files/figure-html/fig-equation-solution-1.png)](algebra-polynomials_files/figure-html/fig-equation-solution-1.png "Figure 3: The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the horizontal axis and the input 2 marked below it")
+> > [![A parabola that opens upward for x from 0 to 6. Two triangles mark where it crosses the horizontal axis, at x = 1 and x = 5. A circle marks the curve at x = 2, where its height is -3.](algebra-polynomials_files/figure-html/fig-equation-solution-1.png)](algebra-polynomials_files/figure-html/fig-equation-solution-1.png "Figure 5: The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the horizontal axis and the input 2 marked below it")
 > >
-> > Figure 3: The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the horizontal axis and the input 2 marked below it
+> > Figure 5: The curve of x² - 6x + 5, with the solutions 1 and 5 marked on the horizontal axis and the input 2 marked below it
 
 > **NOTE:**
 >
-> **Exercise 3 (Solving a quadratic equation)** Let ${a_{2}} \ne 0$, ${a_{1}}$, and ${a_{0}}$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) for which the [discriminant](#def-discriminant) ${a_{1}}^2 - 4 {a_{2}} {a_{0}}$ is not negative.
+> **Exercise 5 (Solving a quadratic equation)** Let ${a_{2}} \ne 0$, ${a_{1}}$, and ${a_{0}}$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) for which the [discriminant](#def-discriminant) ${a_{1}}^2 - 4 {a_{2}} {a_{0}}$ is not negative.
 >
 > Find every [solution of](#def-equation-solution) the [quadratic equation](#def-quadratic-equation) ${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = 0$.
 
 > **NOTE:**
 >
-> *Solution 3*. Each line below holds for exactly the same numbers $x$ as the line before it:
+> *Solution 5*. Each line below holds for exactly the same numbers $x$ as the line before it:
 >
 > $$\begin{aligned}
 > {a_{2}} x^2 + {a_{1}} x+ {a_{0}} &= 0
@@ -410,7 +561,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= \frac{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}{4 {a_{2}}^2}
 > && \text{(divide by } {a_{2}} \text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{13}$$
 >
 > The second line is [Theorem 1](#thm-complete-square). The right side of the last line is not negative, so the numbers that have it as their [square](algebra-basics.llms.md#def-square) are its [square root](algebra-basics.llms.md#def-square-root) and the negative of that square root:
 >
@@ -423,18 +574,18 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= \frac{-{a_{1}} \pm \sqrt{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}}{2 {a_{2}}}
 > && \text{(subtract } {a_{1}} / (2 {a_{2}}) \text{)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 >
 > The square root of $4 {a_{2}}^2$ is $2 \mathopen{}\left|{a_{2}}\right|\mathclose{}$, not $2 {a_{2}}$, but the sign $\pm$ gives the same two numbers either way.
 
 > **NOTE:**
 >
-> **Theorem 2 (Quadratic formula: the sign of the discriminant decides how many real numbers solve a quadratic equation)** The sign of the [discriminant](#def-discriminant) decides how many [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) solve a [quadratic equation](#def-quadratic-equation). Let ${a_{2}} x^2 + {a_{1}} x+ {a_{0}}$ be a [quadratic polynomial](#def-quadratic-polynomial), and consider the equation ${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = 0$ [\[13\]](#ref-wikipedia_quadratic_formula).
+> **Theorem 2 (Quadratic formula: the sign of the discriminant decides how many real numbers solve a quadratic equation)** The sign of the [discriminant](#def-discriminant) decides how many [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) solve a [quadratic equation](#def-quadratic-equation). Let ${a_{2}} x^2 + {a_{1}} x+ {a_{0}}$ be a [quadratic polynomial](#def-quadratic-polynomial), and consider the equation ${a_{2}} x^2 + {a_{1}} x+ {a_{0}} = 0$ [\[17\]](#ref-wikipedia_quadratic_formula).
 >
 > - If the discriminant is positive, the equation has exactly two [solutions](#def-equation-solution):
 >
 >   $$x= \frac{-{a_{1}} \pm \sqrt{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}}{2 {a_{2}}}.
->   \tag{13}$$
+>   \tag{15}$$
 >
 > - If the discriminant is $0$, it has exactly one solution, $x= -{a_{1}} / (2 {a_{2}})$.
 >
@@ -442,7 +593,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1](#thm-complete-square), a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ solves the equation exactly when the first line of [Equation 14](#eq-quadratic-formula-proof) holds, and each later line holds for the same numbers $x$ as the line before it:
+> *Proof*. By [Theorem 1](#thm-complete-square), a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ solves the equation exactly when the first line of [Equation 16](#eq-quadratic-formula-proof) holds, and each later line holds for the same numbers $x$ as the line before it:
 >
 > $$\begin{aligned}
 > {a_{2}} {\mathopen{}\left(x+ \frac{{a_{1}}}{2 {a_{2}}}\right)\mathclose{}}^{2}
@@ -456,7 +607,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > &= \frac{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}{4 {a_{2}}^2}
 > && \text{(divide by } {a_{2}} \text{)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > The [denominator](algebra-sums.llms.md#def-denominator) $4 {a_{2}}^2$ is positive, so the right side has the sign of the [discriminant](#def-discriminant).
 >
@@ -471,7 +622,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >   &= \frac{-{a_{1}} \pm \sqrt{{a_{1}}^2 - 4 {a_{2}} {a_{0}}}}{2 {a_{2}}}
 >   && \text{(subtract } {a_{1}} / (2 {a_{2}}) \text{)}
 >   \end{aligned}
->   \tag{15}$$
+>   \tag{17}$$
 >
 >   The sign $\pm$ covers both a positive and a negative ${a_{2}}$. The two [solutions](#def-equation-solution) differ, because the [square root](algebra-basics.llms.md#def-square-root) of a positive number is not $0$.
 >
@@ -481,7 +632,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Two solutions, one solution, and none)** The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#def-polynomial) of [Example 9](#exm-discriminant) is $0$.
+> **Example 13 (Two solutions, one solution, and none)** The [quadratic formula](#thm-quadratic-formula) finds where each [polynomial](#def-polynomial) of [Example 11](#exm-discriminant) is $0$.
 >
 > - For $x^2 - 2 x- 3$, the [discriminant](#def-discriminant) is $16$, so there are two [solutions](#def-equation-solution):
 >
@@ -499,13 +650,13 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >   &= 3 \text{ or } -1.
 >   && \text{(divide)}
 >   \end{aligned}
->   \tag{16}$$
+>   \tag{18}$$
 >
 > - For $x^2 - 2 x+ 1$, the discriminant is $0$, so there is one solution, $x= 2 / 2 = 1$.
 >
 > - For $x^2 - 2 x+ 2$, the discriminant is $-4$, so no [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is a solution.
 >
-> In [Figure 4](#fig-quadratic-formula), the solutions are the inputs where each [parabola](#def-parabola) meets the horizontal axis: the first crosses it twice, the second touches it once, and the third stays above it.
+> In [Figure 6](#fig-quadratic-formula), the solutions are the inputs where each [parabola](#def-parabola) meets the horizontal axis: the first crosses it twice, the second touches it once, and the third stays above it.
 >
 > Show code
 >
@@ -543,33 +694,33 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Three panels for x from -2 to 4, each with a parabola that opens upward and is lowest at x = 1. With discriminant 16, the parabola crosses the horizontal axis at two marked points, x = -1 and x = 3. With discriminant 0, it touches the axis at one marked point, x = 1. With discriminant -4, it stays above the axis, with its lowest point at height 1.](algebra-polynomials_files/figure-html/fig-quadratic-formula-1.png)](algebra-polynomials_files/figure-html/fig-quadratic-formula-1.png "Figure 4: Three parabolas whose discriminants are positive, zero, and negative, with the real solutions marked")
+> > [![Three panels for x from -2 to 4, each with a parabola that opens upward and is lowest at x = 1. With discriminant 16, the parabola crosses the horizontal axis at two marked points, x = -1 and x = 3. With discriminant 0, it touches the axis at one marked point, x = 1. With discriminant -4, it stays above the axis, with its lowest point at height 1.](algebra-polynomials_files/figure-html/fig-quadratic-formula-1.png)](algebra-polynomials_files/figure-html/fig-quadratic-formula-1.png "Figure 6: Three parabolas whose discriminants are positive, zero, and negative, with the real solutions marked")
 > >
-> > Figure 4: Three parabolas whose discriminants are positive, zero, and negative, with the real solutions marked
+> > Figure 6: Three parabolas whose discriminants are positive, zero, and negative, with the real solutions marked
 
-# 3 Even and odd functions
+# 4 Even and odd functions
 
 > **NOTE:**
 >
-> **Definition 15 (Even function)** Let $D \subseteq \mathbb{R}$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$ whenever it contains $x$. An **[even function](https://en.wiktionary.org/wiki/even_function)** [\[14\]](#ref-wikipedia_even_odd_functions) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \mathbb{R}$ that satisfies
+> **Definition 17 (Even function)** Let $D \subseteq \mathbb{R}$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$ whenever it contains $x$. An **[even function](https://en.wiktionary.org/wiki/even_function)** [\[18\]](#ref-wikipedia_even_odd_functions) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \mathbb{R}$ that satisfies
 >
 > $$f(-x) = f(x)
-> \tag{17}$$
+> \tag{19}$$
 >
 > for every $x \in D$.
 
 > **NOTE:**
 >
-> **Example 12 (The square function is even)** Let $f(x) = x^2$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+> **Example 14 (The square function is even)** Let $f(x) = x^2$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
 >
 > $$\begin{aligned}
 > f(-x) &= (-x)^2 \\
 > &= x^2 \\
 > &= f(x),
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
-> so $f$ is an [even function](#def-even-function). [Figure 5](#fig-even-function-square) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$, a [parabola](#def-parabola). Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height, so reflecting the graph across the vertical axis leaves it unchanged.
+> so $f$ is an [even function](#def-even-function). [Figure 7](#fig-even-function-square) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$, a [parabola](#def-parabola). Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height, so reflecting the graph across the vertical axis leaves it unchanged.
 >
 > > **NOTE:**
 > >
@@ -594,31 +745,31 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > >   ggplot2::geom_point(data = mirror_points, size = 2.5)
 > > ```
 > >
-> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 5: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
+> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 7: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
 > >
-> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
+> > Figure 7: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
 
 > **NOTE:**
 >
-> **Definition 16 (Odd function)** Let $D \subseteq \mathbb{R}$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$ whenever it contains $x$. An **[odd function](https://en.wiktionary.org/wiki/odd_function)** [\[14\]](#ref-wikipedia_even_odd_functions) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \mathbb{R}$ that satisfies
+> **Definition 18 (Odd function)** Let $D \subseteq \mathbb{R}$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$ whenever it contains $x$. An **[odd function](https://en.wiktionary.org/wiki/odd_function)** [\[18\]](#ref-wikipedia_even_odd_functions) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \mathbb{R}$ that satisfies
 >
 > $$f(-x) = -f(x)
-> \tag{19}$$
+> \tag{21}$$
 >
 > for every $x \in D$.
 
 > **NOTE:**
 >
-> **Example 13 (The cube function is odd)** Let $f(x) = x^3$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+> **Example 15 (The cube function is odd)** Let $f(x) = x^3$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
 >
 > $$\begin{aligned}
 > f(-x) &= (-x)^3 \\
 > &= -x^3 \\
 > &= -f(x),
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
-> so $f$ is an [odd function](#def-odd-function). [Figure 6](#fig-odd-function-cube) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$. Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.
+> so $f$ is an [odd function](#def-odd-function). [Figure 8](#fig-odd-function-cube) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$. Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.
 >
 > > **NOTE:**
 > >
@@ -644,49 +795,49 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > >   ggplot2::geom_point(data = origin, size = 2.5, shape = 1)
 > > ```
 > >
-> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 6: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
+> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 8: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
 > >
-> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
+> > Figure 8: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
 
 > **NOTE:**
 >
-> **Example 14 (A function that is neither even nor odd)** Let $f(x) = x^2 + x$ for every $x \in \mathbb{R}$. At $x = 1$,
+> **Example 16 (A function that is neither even nor odd)** Let $f(x) = x^2 + x$ for every $x \in \mathbb{R}$. At $x = 1$,
 >
 > $$\begin{aligned}
 > f(-1) &= (-1)^2 + (-1) \\
 > &= 0,
 > \end{aligned}
-> \tag{21}$$
+> \tag{23}$$
 >
 > while $f(1) = 2$ and $-f(1) = -2$. So $f(-1)$ equals neither $f(1)$ nor $-f(1)$, and $f$ is neither an [even function](#def-even-function) nor an [odd function](#def-odd-function). One value of $x$ where the condition fails is enough, because each definition asks for its equation at every $x$ in the [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain).
 
-# 4 Affine and linear functions of one variable
+# 5 Affine and linear functions of one variable
 
 > **NOTE:**
 >
-> **Definition 17 (Affine function of one variable)** A [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f: \mathbb{R}\to \mathbb{R}$ is **affine** [\[15\]](#ref-wikipedia_affine_transformation) if there are numbers $m$ and $b$ such that
+> **Definition 19 (Affine function of one variable)** A [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f: \mathbb{R}\to \mathbb{R}$ is **affine** [\[19\]](#ref-wikipedia_affine_transformation) if there are numbers $m$ and $b$ such that
 >
 > $$f(x) = m x + b \quad \text{for all } x \in \mathbb{R}$$
 
 > **NOTE:**
 >
-> **Definition 18 (Slope)** In the formula $f(x) = m x + b$ for an affine function $f$ ([Definition 17](#def-affine-function)), $m$ is called the **slope** of $f$ [\[16\]](#ref-wikipedia_slope).
+> **Definition 20 (Slope)** In the formula $f(x) = m x + b$ for an affine function $f$ ([Definition 19](#def-affine-function)), $m$ is called the **slope** of $f$ [\[20\]](#ref-wikipedia_slope).
 
 > **NOTE:**
 >
-> **Definition 19 (Intercept, y-intercept)** The **intercept** (or **y-intercept**) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ whose [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain) contains $0$ is $f(0)$, the height at which the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ crosses the vertical axis.
+> **Definition 21 (Intercept, y-intercept)** The **intercept** (or **y-intercept**) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ whose [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain) contains $0$ is $f(0)$, the height at which the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ crosses the vertical axis.
 
 > **NOTE:**
 >
-> **Definition 20 (Intercept term)** When a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is written as [terms](algebra-sums.llms.md#def-term) added together, its **intercept term** is the [term](algebra-sums.llms.md#def-term) with no factor of the [input](https://morrison-lab.github.io/mcs/functions.html#def-argument). When every other term has a factor of the input, the intercept ([Definition 19](#def-intercept)) of the function is this term.
+> **Definition 22 (Intercept term)** When a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) is written as [terms](algebra-sums.llms.md#def-term) added together, its **intercept term** is the [term](algebra-sums.llms.md#def-term) with no factor of the [input](https://morrison-lab.github.io/mcs/functions.html#def-argument). When every other term has a factor of the input, the intercept ([Definition 21](#def-intercept)) of the function is this term.
 
 > **NOTE:**
 >
-> **Definition 21 (x-intercept)** An **x-intercept** of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ is an [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) $x$ with $f(x) = 0$, a point where the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ crosses the horizontal axis. A function can have no x-intercept, one, or many.
+> **Definition 23 (x-intercept)** An **x-intercept** of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ is an [input](https://morrison-lab.github.io/mcs/functions.html#def-argument) $x$ with $f(x) = 0$, a point where the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ crosses the horizontal axis. A function can have no x-intercept, one, or many.
 
 > **NOTE:**
 >
-> *Remark 2* (Intercepts of an affine function). For an affine function $f(x) = m x + b$ ([Definition 17](#def-affine-function)):
+> *Remark 2* (Intercepts of an affine function). For an affine function $f(x) = m x + b$ ([Definition 19](#def-affine-function)):
 >
 > - the [intercept term](#def-intercept-term) is $b$,
 > - the [intercept](#def-intercept) is $f(0) = b$,
@@ -694,13 +845,13 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 22 (Linear function of one variable)** A function $f: \mathbb{R}\to \mathbb{R}$ is **linear** [\[17\]](#ref-wikipedia_linear_function) if it is affine ([Definition 17](#def-affine-function)) with intercept $0$; that is, if there is a number $m$ such that
+> **Definition 24 (Linear function of one variable)** A function $f: \mathbb{R}\to \mathbb{R}$ is **linear** [\[21\]](#ref-wikipedia_linear_function) if it is affine ([Definition 19](#def-affine-function)) with intercept $0$; that is, if there is a number $m$ such that
 >
 > $$f(x) = m x \quad \text{for all } x \in \mathbb{R}$$
 
 > **NOTE:**
 >
-> **Exercise 4 (When does a line pass through the origin?)** An [affine function](#def-affine-function) $f(x) = m x + b$ is fixed by its two numbers $m$ and $b$, such as $3 - x$ or $-x$.
+> **Exercise 6 (When does a line pass through the origin?)** An [affine function](#def-affine-function) $f(x) = m x + b$ is fixed by its two numbers $m$ and $b$, such as $3 - x$ or $-x$.
 >
 > > **TIP:**
 > >
@@ -710,11 +861,11 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ passes through the origin exactly when $b = 0$, whatever $m$ is. The graph holds the origin when the output at $x = 0$ is $0$, and the output at $x = 0$ is $f(0) = m \cdot 0 + b = b$. So $-x$ passes through the origin, and $3 - x$ does not. The [intercept term](#def-intercept-term) $b$ moves the graph up or down, and the [slope](#def-slope) $m$ tilts it.
+> *Solution 6*. The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = m x + b$ passes through the origin exactly when $b = 0$, whatever $m$ is. The graph holds the origin when the output at $x = 0$ is $0$, and the output at $x = 0$ is $f(0) = m \cdot 0 + b = b$. So $-x$ passes through the origin, and $3 - x$ does not. The [intercept term](#def-intercept-term) $b$ moves the graph up or down, and the [slope](#def-slope) $m$ tilts it.
 
 > **NOTE:**
 >
-> **Theorem 3 (Intercept and slope of an affine function)** Let $f(x) = m x + b$ be an affine function ([Definition 17](#def-affine-function)).
+> **Theorem 3 (Intercept and slope of an affine function)** Let $f(x) = m x + b$ be an affine function ([Definition 19](#def-affine-function)).
 >
 > 1.  The intercept is the value at zero: $f(0) = b$.
 > 2.  The slope is the change in $f$ per unit change in $x$: for any $x_1 \neq x_2$, $$\frac{f(x_2) - f(x_1)}{x_2 - x_1} = m$$
@@ -727,7 +878,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > $$\begin{aligned}
 > f(0)
 > &= m \cdot 0 + b
-> && \text{(}\href{#def-affine-function}{\text{Definition~17}}\text{)}
+> && \text{(}\href{#def-affine-function}{\text{Definition~19}}\text{)}
 > \\&= 0 + b
 > && \text{(any number times } 0 \text{ is } 0 \text{)}
 > \\&= b + 0
@@ -741,7 +892,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > $$\begin{aligned}
 > f(x_2) - f(x_1)
 > &= (m x_2 + b) - (m x_1 + b)
-> && \text{(}\href{#def-affine-function}{\text{Definition~17}}\text{)}
+> && \text{(}\href{#def-affine-function}{\text{Definition~19}}\text{)}
 > \\&= m x_2 + b - m x_1 - b
 > && \text{(subtracting a sum subtracts each term)}
 > \\&= m x_2 - m x_1 + b - b
@@ -794,7 +945,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (An affine function, and a linear one)** $f(x) = 2x + 3$ is affine with slope $2$ and intercept $3$. By [Theorem 3](#thm-affine-function-props), $f(0) = 3$, and each unit step in $x$ raises $f$ by $2$: for example, $f(1) = 5$ and $f(2) = 7$. Its intercept is not $0$, so it is not linear.
+> **Example 17 (An affine function, and a linear one)** $f(x) = 2x + 3$ is affine with slope $2$ and intercept $3$. By [Theorem 3](#thm-affine-function-props), $f(0) = 3$, and each unit step in $x$ raises $f$ by $2$: for example, $f(1) = 5$ and $f(2) = 7$. Its intercept is not $0$, so it is not linear.
 >
 > $g(x) = -\tfrac{1}{2} x$ is affine with intercept $0$, so it is linear: $g(0) = 0$, and each unit step in $x$ lowers $g$ by $\tfrac{1}{2}$.
 
@@ -808,7 +959,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > $$(0, 0) \in \text{graph of } f
 > \iff b = 0
-> \tag{22}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -821,11 +972,11 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > \\&\iff b = 0
 > && \text{(}\href{#thm-affine-function-props}{\text{Theorem~3}}\text{, part 1: } f(0) = b \text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
-> **Example 16 (Which of two lines passes through the origin)**  
+> **Example 18 (Which of two lines passes through the origin)**  
 >
 > The [affine function](#def-affine-function) $f(x) = -x$ has [intercept term](#def-intercept-term) $0$, so by [Theorem 4](#thm-affine-origin) its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) passes through the origin: $f(0) = 0$. The affine function $g(x) = 3 - x$ has intercept term $3$, so its graph misses the origin: $g(0) = 3$.
 
@@ -834,7 +985,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > **Theorem 5 (Changing the intercept term adds a constant to every output)** Let $f(x) = m x + b$ and $g(x) = m x + (b + \delta)$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$, whose [intercept terms](#def-intercept-term) differ by $\delta$. Then $g$ adds the constant $\delta$ to every output of $f$, that is, for every $x \in \mathbb{R}$,
 >
 > $$g(x) = f(x) + \delta
-> \tag{24}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
@@ -849,11 +1000,11 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > \\&= f(x) + \delta
 > && \text{(definition of } f \text{)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
-> **Example 17 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 7](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
+> **Example 19 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 9](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
 >
 > Show code
 >
@@ -885,9 +1036,9 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot.](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png)](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png "Figure 7: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.")
+> > [![A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot.](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png)](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png "Figure 9: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.")
 > >
-> > Figure 7: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
+> > Figure 9: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
 >
 > The [affine](#def-affine-function) line is the linear line moved up by the intercept term. Doubling the input shows the other difference. The next chunk doubles $x = 1$ and compares the output at the doubled input with twice the original output.
 >
@@ -919,49 +1070,49 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > The graph of $g$ is therefore the graph of $f$ moved up or down by $\mathopen{}\left|\delta\right|\mathclose{}$, and both graphs keep the [slope](#def-slope) $m$.
 
-# 5 Limits of sequences
+# 6 Limits of sequences
 
 > **NOTE:**
 >
-> **Definition 23 (Limit of a sequence)** A [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $L$ is the **limit** of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $(a_n)$ of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) [\[18\]](#ref-wikipedia_limit_of_a_sequence), written $\lim_{n \to \infty} a_n = L$ or $a_n \to L$, if for every $\varepsilon> 0$ there is a natural number $N$ such that
+> **Definition 25 (Limit of a sequence)** A [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $L$ is the **limit** of a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $(a_n)$ of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) [\[22\]](#ref-wikipedia_limit_of_a_sequence), written $\lim_{n \to \infty} a_n = L$ or $a_n \to L$, if for every $\varepsilon> 0$ there is a natural number $N$ such that
 >
 > $$\mathopen{}\left|a_n - L\right|\mathclose{} < \varepsilon\quad \text{for every } n \ge N.$$
 
 > **NOTE:**
 >
-> **Example 18 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
+> **Example 20 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
 
 > **NOTE:**
 >
-> **Definition 24 (Convergent sequence (converges))** A sequence $(a_n)$ of real numbers **converges** to a real number $L$ if $L$ is its limit ([Definition 23](#def-sequence-limit)). A sequence that converges to some real number is **convergent**.
+> **Definition 26 (Convergent sequence (converges))** A sequence $(a_n)$ of real numbers **converges** to a real number $L$ if $L$ is its limit ([Definition 25](#def-sequence-limit)). A sequence that converges to some real number is **convergent**.
 
 > **NOTE:**
 >
-> **Example 19 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 18](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
+> **Example 21 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 20](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
 
 > **NOTE:**
 >
-> **Definition 25 (Divergent sequence (diverges))** A sequence that does not converge ([Definition 24](#def-convergent-sequence)) to any real number **diverges**, and a sequence that diverges is **divergent**.
+> **Definition 27 (Divergent sequence (diverges))** A sequence that does not converge ([Definition 26](#def-convergent-sequence)) to any real number **diverges**, and a sequence that diverges is **divergent**.
 
 > **NOTE:**
 >
-> **Example 20 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
+> **Example 22 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
 
 > **NOTE:**
 >
-> **Definition 26 (Divergence of a sequence to infinity)** A [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $(a_n)$ of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) **diverges to** $\infty$, written $\lim_{n \to \infty} a_n = \infty$, if for every real number $M$ there is a natural number $N$ such that $a_n > M$ for every $n \ge N$.
+> **Definition 28 (Divergence of a sequence to infinity)** A [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $(a_n)$ of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) **diverges to** $\infty$, written $\lim_{n \to \infty} a_n = \infty$, if for every real number $M$ there is a natural number $N$ such that $a_n > M$ for every $n \ge N$.
 
-# 6 Series
+# 7 Series
 
 > **NOTE:**
 >
-> **Definition 27 (Non-decreasing sequence)** A [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $a_1, a_2, \ldots$ of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) or of [extended non-negative reals](https://morrison-lab.github.io/mcs/sets.html#def-extended-nonneg-reals) is **non-decreasing** if each term is at least as large as the one before it:
+> **Definition 29 (Non-decreasing sequence)** A [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) $a_1, a_2, \ldots$ of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) or of [extended non-negative reals](https://morrison-lab.github.io/mcs/sets.html#def-extended-nonneg-reals) is **non-decreasing** if each term is at least as large as the one before it:
 >
 > $$a_n \le a_{n+1} \quad \text{for every } n \in \mathbb{N}$$
 
 > **NOTE:**
 >
-> **Example 21 (Non-decreasing and not)**  
+> **Example 23 (Non-decreasing and not)**  
 >
 > - $1, 2, 2, 3, 3, 3, \ldots$ is non-decreasing: a term may equal the one before it.
 >
@@ -977,17 +1128,17 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 28**  
+> **Definition 30**  
 >
 > #### Partial sum
 >
-> Let $a_1, a_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) or of [extended non-negative reals](https://morrison-lab.github.io/mcs/sets.html#def-extended-nonneg-reals). For each $n \in \mathbb{N}$, its $n$th **partial sum** [\[19\]](#ref-wikipedia_series_mathematics) is the [sum](algebra-sums.llms.md#def-summation) of its first $n$ terms:
+> Let $a_1, a_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) or of [extended non-negative reals](https://morrison-lab.github.io/mcs/sets.html#def-extended-nonneg-reals). For each $n \in \mathbb{N}$, its $n$th **partial sum** [\[23\]](#ref-wikipedia_series_mathematics) is the [sum](algebra-sums.llms.md#def-summation) of its first $n$ terms:
 >
 > $$s_n \stackrel{\text{def}}{=}\sum_{i=1}^na_i = a_1 + \cdots + a_n$$
 
 > **NOTE:**
 >
-> **Example 22 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
+> **Example 24 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
 >
 > $$\begin{aligned}
 > s_2 &= \frac{1}{2} + \frac{1}{4} \\
@@ -1005,7 +1156,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 29 (Infinite sum, series)** Let $a_1, a_2, \ldots$ be a sequence in $[0, \infty]$, with partial sums $s_n$ ([Definition 28](#def-partial-sum)). The **infinite sum** (also called a **series**) [\[19\]](#ref-wikipedia_series_mathematics) $\sum_{i=1}^{\infty} a_i$ is the limit of the partial sums:
+> **Definition 31 (Infinite sum, series)** Let $a_1, a_2, \ldots$ be a sequence in $[0, \infty]$, with partial sums $s_n$ ([Definition 30](#def-partial-sum)). The **infinite sum** (also called a **series**) [\[23\]](#ref-wikipedia_series_mathematics) $\sum_{i=1}^{\infty} a_i$ is the limit of the partial sums:
 >
 > $$\sum_{i=1}^{\infty} a_i \stackrel{\text{def}}{=}\lim_{n \to \infty} s_n$$
 >
@@ -1013,14 +1164,14 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (A finite and an infinite sum)**  
+> **Example 25 (A finite and an infinite sum)**  
 >
-> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 22](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
+> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 24](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
 > - For $a_i = 1$, the partial sums are $s_n = n$, which diverge to $\infty$. So $\sum_{i=1}^{\infty} 1 = \infty$.
 
 > **NOTE:**
 >
-> **Lemma 1 (Sums of non-negative terms)** Let $a_1, a_2, \ldots$ be values in $[0, \infty]$, with partial sums $s_n$ ([Definition 28](#def-partial-sum)), where $x + \infty = \infty$ for every $x$ in $[0, \infty]$. Then the partial sums are [non-decreasing](#def-non-decreasing), $s_1 \le s_2 \le \cdots$, so their [limit](algebra-polynomials.llms.md#def-sequence-limit), the infinite sum $\sum_{i=1}^{\infty} a_i$ ([Definition 29](#def-infinite-sum)), always exists, and it is either a finite number or $\infty$.
+> **Lemma 1 (Sums of non-negative terms)** Let $a_1, a_2, \ldots$ be values in $[0, \infty]$, with partial sums $s_n$ ([Definition 30](#def-partial-sum)), where $x + \infty = \infty$ for every $x$ in $[0, \infty]$. Then the partial sums are [non-decreasing](#def-non-decreasing), $s_1 \le s_2 \le \cdots$, so their [limit](algebra-polynomials.llms.md#def-sequence-limit), the infinite sum $\sum_{i=1}^{\infty} a_i$ ([Definition 31](#def-infinite-sum)), always exists, and it is either a finite number or $\infty$.
 
 > **NOTE:**
 >
@@ -1034,7 +1185,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > && \text{(} a_{n+1} \ge 0 \text{)}
 > \end{aligned}$$
 >
-> If some partial sum $s_N$ is $\infty$, then $s_n = \infty$ for every $n \ge N$, so the limit is $\infty$. Otherwise, the [partial sums](#def-partial-sum) form a [non-decreasing sequence](#def-non-decreasing) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). If that [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is [bounded above](algebra-convexity.llms.md#def-bounded-above), it [converges](algebra-polynomials.llms.md#def-convergent-sequence) to a finite number [\[20\]](#ref-wikipedia_monotone_convergence_theorem). If it is not bounded above, then for every number $M$ some $s_N$ exceeds $M$, and so does every later $s_n \ge s_N$; the limit is $\infty$.
+> If some partial sum $s_N$ is $\infty$, then $s_n = \infty$ for every $n \ge N$, so the limit is $\infty$. Otherwise, the [partial sums](#def-partial-sum) form a [non-decreasing sequence](#def-non-decreasing) of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). If that [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) is [bounded above](algebra-convexity.llms.md#def-bounded-above), it [converges](algebra-polynomials.llms.md#def-convergent-sequence) to a finite number [\[24\]](#ref-wikipedia_monotone_convergence_theorem). If it is not bounded above, then for every number $M$ some $s_N$ exceeds $M$, and so does every later $s_n \ge s_N$; the limit is $\infty$.
 
 # Definitions on this page
 
@@ -1048,25 +1199,27 @@ Last modified: 2026-12-26 06:45:02 (PST)
 - [Definition 8 (Parabola)](#def-parabola)
 - [Definition 9 (Monomial (power product))](#def-monomial)
 - [Definition 10 (Degree of a monomial)](#def-monomial-degree)
-- [Definition 11 (Completing the square)](#def-completing-the-square)
-- [Definition 12 (Discriminant)](#def-discriminant)
-- [Definition 13 (Quadratic equation)](#def-quadratic-equation)
-- [Definition 14 (Solution of an equation)](#def-equation-solution)
-- [Definition 15 (Even function)](#def-even-function)
-- [Definition 16 (Odd function)](#def-odd-function)
-- [Definition 17 (Affine function of one variable)](#def-affine-function)
-- [Definition 18 (Slope)](#def-slope)
-- [Definition 19 (Intercept, y-intercept)](#def-intercept)
-- [Definition 20 (Intercept term)](#def-intercept-term)
-- [Definition 21 (x-intercept)](#def-x-intercept)
-- [Definition 22 (Linear function of one variable)](#def-linear-function)
-- [Definition 23 (Limit of a sequence)](#def-sequence-limit)
-- [Definition 24 (Convergent sequence (converges))](#def-convergent-sequence)
-- [Definition 25 (Divergent sequence (diverges))](#def-divergent-sequence)
-- [Definition 26 (Divergence of a sequence to infinity)](#def-diverges-to-infinity)
-- [Definition 27 (Non-decreasing sequence)](#def-non-decreasing)
-- [Definition 28](#def-partial-sum)
-- [Definition 29 (Infinite sum, series)](#def-infinite-sum)
+- [Definition 11 (Expanding a product)](#def-expand-product)
+- [Definition 12 (Factoring a sum)](#def-factor-sum)
+- [Definition 13 (Completing the square)](#def-completing-the-square)
+- [Definition 14 (Discriminant)](#def-discriminant)
+- [Definition 15 (Quadratic equation)](#def-quadratic-equation)
+- [Definition 16 (Solution of an equation)](#def-equation-solution)
+- [Definition 17 (Even function)](#def-even-function)
+- [Definition 18 (Odd function)](#def-odd-function)
+- [Definition 19 (Affine function of one variable)](#def-affine-function)
+- [Definition 20 (Slope)](#def-slope)
+- [Definition 21 (Intercept, y-intercept)](#def-intercept)
+- [Definition 22 (Intercept term)](#def-intercept-term)
+- [Definition 23 (x-intercept)](#def-x-intercept)
+- [Definition 24 (Linear function of one variable)](#def-linear-function)
+- [Definition 25 (Limit of a sequence)](#def-sequence-limit)
+- [Definition 26 (Convergent sequence (converges))](#def-convergent-sequence)
+- [Definition 27 (Divergent sequence (diverges))](#def-divergent-sequence)
+- [Definition 28 (Divergence of a sequence to infinity)](#def-diverges-to-infinity)
+- [Definition 29 (Non-decreasing sequence)](#def-non-decreasing)
+- [Definition 30](#def-partial-sum)
+- [Definition 31 (Infinite sum, series)](#def-infinite-sum)
 
 Back to top
 
@@ -1090,64 +1243,80 @@ Wikipedia contributors, “Monomial — Wikipedia, the free encyclopedia.” 202
 
 \[5\]
 
-Wiktionary contributors, “Completing the square — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/completing_the_square>
+Wikipedia contributors, “Polynomial expansion — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Polynomial_expansion>
 
 \[6\]
 
-Wikipedia contributors, “Completing the square — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Completing_the_square>
+Wiktionary contributors, “Expand — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/expand>
 
 \[7\]
 
-Wiktionary contributors, “Discriminant — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discriminant>
+Wikipedia contributors, “Factorization — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Factorization>
 
 \[8\]
 
-Wikipedia contributors, “Discriminant — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Discriminant>
+Wiktionary contributors, “Factor — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/factor>
 
 \[9\]
 
-Wikipedia contributors, “Quadratic equation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_equation>
+Wiktionary contributors, “Completing the square — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/completing_the_square>
 
 \[10\]
 
-Wiktionary contributors, “Quadratic equation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/quadratic_equation>
+Wikipedia contributors, “Completing the square — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Completing_the_square>
 
 \[11\]
 
-Wiktionary contributors, “Solution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/solution>
+Wiktionary contributors, “Discriminant — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discriminant>
 
 \[12\]
 
-Wikipedia contributors, “Equation solving — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Equation_solving>
+Wikipedia contributors, “Discriminant — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Discriminant>
 
 \[13\]
 
-Wikipedia contributors, “Quadratic formula — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_formula>
+Wikipedia contributors, “Quadratic equation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_equation>
 
 \[14\]
 
-Wikipedia contributors, “Even and odd functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Even_and_odd_functions>
+Wiktionary contributors, “Quadratic equation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/quadratic_equation>
 
 \[15\]
 
-Wikipedia contributors, “Affine transformation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Affine_transformation>
+Wiktionary contributors, “Solution — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/solution>
 
 \[16\]
 
-Wikipedia contributors, “Slope — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Slope>
+Wikipedia contributors, “Equation solving — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Equation_solving>
 
 \[17\]
 
-Wikipedia contributors, “Linear function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_function>
+Wikipedia contributors, “Quadratic formula — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_formula>
 
 \[18\]
 
-Wikipedia contributors, “Limit of a sequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Limit_of_a_sequence>
+Wikipedia contributors, “Even and odd functions — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Even_and_odd_functions>
 
 \[19\]
 
-Wikipedia contributors, “Series (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Series_(mathematics)>
+Wikipedia contributors, “Affine transformation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Affine_transformation>
 
 \[20\]
+
+Wikipedia contributors, “Slope — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Slope>
+
+\[21\]
+
+Wikipedia contributors, “Linear function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_function>
+
+\[22\]
+
+Wikipedia contributors, “Limit of a sequence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Limit_of_a_sequence>
+
+\[23\]
+
+Wikipedia contributors, “Series (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Series_(mathematics)>
+
+\[24\]
 
 Wikipedia contributors, “Monotone convergence theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Monotone_convergence_theorem>

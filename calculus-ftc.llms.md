@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:02 (PST)
+Last modified: 2026-12-26 10:12:00 (PST)
 
 # 1 The accumulation function
 
@@ -583,7 +583,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > \end{aligned}
 > \tag{21}$$
 >
-> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 20](#eq-integral-odd-function). Applying [Theorem 3](#thm-ftc-part2) once with $F$ and once with $G$ gives
+> where the last step uses [Equation 21 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 20](#eq-integral-odd-function). Applying [Theorem 3](#thm-ftc-part2) once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > I &= G(a) - G(-a) \\
@@ -626,7 +626,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > \end{aligned}
 > \tag{25}$$
 >
-> where the last step uses [Equation 17 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 3](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
+> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 3](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > F(0) - F(-a) &= G(0) - G(-a) \\

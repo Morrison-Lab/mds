@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:02 (PST)
+Last modified: 2026-12-26 10:12:00 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -89,6 +89,8 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > - ${\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0$, because ${\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 1$ ([Example 1](#exm-exponential-function)).
 > - ${\operatorname{log}\mathopen{}\left\{e\right\}\mathclose{}} = 1$, because ${\operatorname{exp}\mathopen{}\left\{1\right\}\mathclose{}} = e$ ([Definition 2](#def-euler-number)).
 > - ${\operatorname{log}\mathopen{}\left\{0\right\}\mathclose{}}$ and ${\operatorname{log}\mathopen{}\left\{-2\right\}\mathclose{}}$ are not defined, because ${\operatorname{exp}\mathopen{}\left\{y\right\}\mathclose{}} > 0$ for every real $y$.
+
+# 2 Powers and logarithms with any base
 
 > **NOTE:**
 >
@@ -189,6 +191,8 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > *Remark 2* (The logarithm to base $b$ through the natural logarithm). For each $x > 0$, exactly one $y$ satisfies [Definition 5](#def-logarithm), and $$\log_b x = \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}}.$$
 >
 > To see why, note that by [Definition 4](#def-real-power), $b^y = {\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}}$, so we need ${\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}} = x$. If $y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}$, then ${\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}\right\}\mathclose{}} = x$, by part 1 of [Theorem 1](#thm-exp-log-inverse). Conversely, if ${\operatorname{exp}\mathopen{}\left\{y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}\right\}\mathclose{}} = x$, then applying $\operatorname{log}$ to both sides gives $y \cdot{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}$, by part 2 of [Theorem 1](#thm-exp-log-inverse). Since $b \ne 1$, ${\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}} \ne 0$, so we can divide by it, and $y = \frac{{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}}$ is the only solution.
+
+# 3 Rules of logarithms
 
 > **NOTE:**
 >
@@ -375,6 +379,157 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > $${\operatorname{log}\mathopen{}\left\{a^b\right\}\mathclose{}} = b \cdot{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}$$
 
+# 4 Expanding and condensing logarithms
+
+> **NOTE:**
+>
+> **Exercise 1 (One logarithm into several)** Express the [logarithm](#def-natural-log) ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$ in terms of ${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}$ and ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> Since $72 = 2^3 \cdot 3^2$,
+>
+> $$\begin{aligned}
+> {\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{2^3 \cdot 3^2\right\}\mathclose{}}
+> && \text{(factor } 72 \text{)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{2^3\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{3^2\right\}\mathclose{}}
+> && \text{(logarithm of a product)}
+> \\
+> &= 3 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} + 2 {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}
+> && \text{(logarithm of a power)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The last two steps are [Theorem 3](#thm-log-prod) and [Theorem 4](#thm-log-exp).
+
+> **NOTE:**
+>
+> **Definition 7 (Expanding a logarithm)**  
+>
+> **Expanding a logarithm** of a product, a [quotient](algebra-sums.llms.md#def-quotient), or a [power](algebra-basics.llms.md#def-power) is rewriting it as a [sum](algebra-sums.llms.md#def-summation), a difference, or a multiple of simpler [logarithms](#def-natural-log) [\[6\]](#ref-openstax_logarithmic_properties), [\[7\]](#ref-wiktionary_expand).
+
+> **NOTE:**
+>
+> **Example 9 (Expanding** ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$) [Equation 4](#eq-expand-logarithm) [expands the logarithm](#def-expand-logarithm) ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$ into $3 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} + 2 {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$. [Figure 2](#fig-expand-logarithm) lays three copies of ${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}$ and two of ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$ end to end, and they reach exactly as far as ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$.
+>
+> Show code
+>
+> ``` downlit
+> log_pieces <- tibble::tribble(
+>   ~row, ~number,
+>   1, 2,
+>   1, 2,
+>   1, 2,
+>   1, 3,
+>   1, 3,
+>   2, 72
+> ) |>
+>   dplyr::mutate(
+>     length = log(number),
+>     piece = paste0("log(", number, ")")
+>   ) |>
+>   dplyr::mutate(
+>     end = cumsum(length),
+>     start = end - length,
+>     middle = (start + end) / 2,
+>     .by = row
+>   ) |>
+>   labelled::set_variable_labels(middle = "Natural logarithm")
+>
+> row_names <- c("Expanded", "One logarithm")
+> no_title <- ggplot2::element_blank()
+>
+> log_pieces |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(xmin = start, xmax = end, ymin = row - 0.35, ymax = row + 0.35) +
+>   ggplot2::geom_rect(
+>     ggplot2::aes(fill = piece),
+>     colour = "black",
+>     alpha = 0.4,
+>     show.legend = FALSE
+>   ) +
+>   ggplot2::geom_text(
+>     ggplot2::aes(x = middle, y = row, label = piece)
+>   ) +
+>   ggplot2::scale_y_continuous(
+>     breaks = 1:2, # check-unexplained-choices: allow
+>     labels = row_names
+>   ) +
+>   ggplot2::theme(axis.title.y = no_title)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two horizontal bars that start at 0 and end at the same place, about 4.28. The top bar is one piece, labeled log(72). The bottom bar is five pieces, three labeled log(2), each about 0.69 long, and two labeled log(3), each about 1.10 long.](algebra-exponentials_files/figure-html/fig-expand-logarithm-1.png)](algebra-exponentials_files/figure-html/fig-expand-logarithm-1.png "Figure 2: One bar for log(72), and three bars for log(2) and two for log(3) laid end to end")
+> >
+> > Figure 2: One bar for log(72), and three bars for log(2) and two for log(3) laid end to end
+
+> **NOTE:**
+>
+> **Exercise 2 (Several logarithms into one)** Find the number $x> 0$ with $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{45\right\}\mathclose{}}$.
+>
+> > **TIP:**
+> >
+> > First rewrite the left side as a single [logarithm](#def-natural-log).
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> The left side of the equation in [Exercise 2](#exr-condense-logarithm) is a single [logarithm](#def-natural-log):
+>
+> $$\begin{aligned}
+> 2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{x^2\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}
+> && \text{(logarithm of a power)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}
+> && \text{(logarithm of a product)}
+> \end{aligned}
+> \tag{5}$$
+>
+> The two steps are [Theorem 4](#thm-log-exp) and [Theorem 3](#thm-log-prod). By [Theorem 1](#thm-exp-log-inverse), two positive numbers with the same logarithm are the same number, so $5 x^2 = 45$ and $x^2 = 9$. Since $x> 0$, $x= 3$.
+
+> **NOTE:**
+>
+> **Definition 8 (Condensing logarithms)**  
+>
+> **Condensing logarithms** is rewriting a [sum](algebra-sums.llms.md#def-summation), a difference, or a multiple of [logarithms](#def-natural-log) as a single logarithm [\[6\]](#ref-openstax_logarithmic_properties).
+
+> **NOTE:**
+>
+> **Example 10 (Condensing** $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$) [Equation 5](#eq-condense-logarithm) [condenses the logarithms](#def-condense-logarithm) in $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ into ${\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}$. Condensing undoes [expanding a logarithm](#def-expand-logarithm): from right to left, the same equation starts from the single [logarithm](#def-natural-log) ${\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}$. [Figure 3](#fig-condense-logarithm) shows the [solution](algebra-polynomials.llms.md#def-equation-solution) $x= 3$ from [Exercise 2](#exr-condense-logarithm).
+>
+> Show code
+>
+> ``` downlit
+> x_values <- seq(0.5, 5, length.out = 201)
+> log_curve <- tibble::tibble(x = x_values) |>
+>   dplyr::mutate(value = log(5 * x^2)) |>
+>   labelled::set_variable_labels(x = "Input, x", value = "log(5x²)")
+> target_height <- log(45)
+> solution_point <- tibble::tibble(x = 3, value = target_height)
+>
+> log_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = value) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_hline(yintercept = target_height, linetype = "dashed") +
+>   ggplot2::geom_point(data = solution_point, size = 3)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A curve that rises quickly and then more slowly, for x from 0.5 to 5. A dashed horizontal line at log(45), about 3.81, meets it at a dot where x = 3.](algebra-exponentials_files/figure-html/fig-condense-logarithm-1.png)](algebra-exponentials_files/figure-html/fig-condense-logarithm-1.png "Figure 3: The curve of log(5x²), which reaches the height log(45) at x = 3")
+> >
+> > Figure 3: The curve of log(5x²), which reaches the height log(45) at x = 3
+
+# 5 Rules of exponents
+
 > **NOTE:**
 >
 > **Theorem 5 (Exponential of a sum)** The exponential of a sum is equal to the product of the exponentials of its [terms](algebra-sums.llms.md#def-term):
@@ -383,7 +538,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Exponential of a sum)** With $a = 2$ and $b = 3$, ${\operatorname{exp}\mathopen{}\left\{2 + 3\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}} \approx 148.41$, and ${\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 7.3891 \cdot 20.0855 \approx 148.41$.
+> **Example 11 (Exponential of a sum)** With $a = 2$ and $b = 3$, ${\operatorname{exp}\mathopen{}\left\{2 + 3\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}} \approx 148.41$, and ${\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 7.3891 \cdot 20.0855 \approx 148.41$.
 
 > **NOTE:**
 >
@@ -393,7 +548,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Exponential of a difference)** With $a = 5$ and $b = 2$, ${\operatorname{exp}\mathopen{}\left\{5 - 2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 20.09$, and $\frac{{\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}}} \approx \frac{148.4132}{7.3891} \approx 20.09$.
+> **Example 12 (Exponential of a difference)** With $a = 5$ and $b = 2$, ${\operatorname{exp}\mathopen{}\left\{5 - 2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 20.09$, and $\frac{{\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}}} \approx \frac{148.4132}{7.3891} \approx 20.09$.
 
 > **NOTE:**
 >
@@ -413,7 +568,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Power of a sum)** With $a = 2$, $b = 3$, and $c = 4$,
+> **Example 13 (Power of a sum)** With $a = 2$, $b = 3$, and $c = 4$,
 >
 > $$\begin{aligned}
 > 2^{3+4} &= 2^7 \\
@@ -437,7 +592,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Power of a product)** With $a = 2$, $b = 3$, and $c = 2$,
+> **Example 14 (Power of a product)** With $a = 2$, $b = 3$, and $c = 2$,
 >
 > $$\begin{aligned}
 > (2 \cdot 3)^2 &= 6^2 \\
@@ -463,7 +618,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (A negative base)** With $a = -1$, $b = 2$, and $c = \frac{1}{2}$:
+> **Example 15 (A negative base)** With $a = -1$, $b = 2$, and $c = \frac{1}{2}$:
 >
 > $$\begin{aligned}
 > a^{bc}
@@ -497,7 +652,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Tarski’s high school identities). Restricted to positive integers, the following results are Tarski’s eleven “high school” identities [\[6\]](#ref-wikipedia_tarskis_high_school_algebra_problem):
+> *Remark 3* (Tarski’s high school identities). Restricted to positive integers, the following results are Tarski’s eleven “high school” identities [\[8\]](#ref-wikipedia_tarskis_high_school_algebra_problem):
 >
 > - sums are symmetric and associative ([Theorem 2 in Sums, Products and Quotients](algebra-sums.llms.md#thm-sum-symmetric), [Theorem 3 in Sums, Products and Quotients](algebra-sums.llms.md#thm-sum-assoc));
 > - multiplying by 1 changes nothing, products are symmetric and associative, and multiplication is distributive ([Theorem 4 in Sums, Products and Quotients](algebra-sums.llms.md#thm-mult-one), [Theorem 5 in Sums, Products and Quotients](algebra-sums.llms.md#thm-prod-symmetric), [Theorem 6 in Sums, Products and Quotients](algebra-sums.llms.md#thm-prod-assoc), [Theorem 8 in Sums, Products and Quotients](algebra-sums.llms.md#thm-mult-distr));
@@ -507,15 +662,17 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > *Remark 4* (Tarski’s identities are not complete). Tarski asked whether every identity in $+$, $\times$, exponentiation and 1 that is true for all positive integers can be derived from the eleven identities in [Remark 3](#rem-tarski-identities). It cannot: Wilkie found an identity that is true for all positive integers but does not follow from them. So this list is a useful core, not a complete rulebook.
 
+# 6 Contour lines
+
 > **NOTE:**
 >
-> **Definition 7 (Contour line)** For a function $g$ of two real variables $b$ and $c$ and a number $k$, the **contour line** [\[7\]](#ref-wikipedia_contour_line) of $g$ at height $k$ is the set of points where $g$ equals $k$:
+> **Definition 9 (Contour line)** For a function $g$ of two real variables $b$ and $c$ and a number $k$, the **contour line** [\[9\]](#ref-wikipedia_contour_line) of $g$ at height $k$ is the set of points where $g$ equals $k$:
 >
 > $$\mathopen{}\left\{(b, c) : g(b, c) = k\right\}\mathclose{}$$
 
 > **NOTE:**
 >
-> **Example 14 (Contour lines of a bowl)** For $g(b, c) = b^2 + c^2$, the contour line at height $k = 4$ is $\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}$, the circle of radius $2$ around $(0, 0)$: for example,
+> **Example 16 (Contour lines of a bowl)** For $g(b, c) = b^2 + c^2$, the contour line at height $k = 4$ is $\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}$, the circle of radius $2$ around $(0, 0)$: for example,
 >
 > $$\begin{aligned}
 > g(2, 0) &= 4 + 0 \\
@@ -573,7 +730,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > > }
 > > ```
 > >
-> > Figure 2: The contour lines of $g(b, c) = b^2 + c^2$ at heights $1$, $4$ and $9$. The dots mark the points $(2, 0)$ and $(0, -2)$ of the example on the circle at height $4$.
+> > Figure 4: The contour lines of $g(b, c) = b^2 + c^2$ at heights $1$, $4$ and $9$. The dots mark the points $(2, 0)$ and $(0, -2)$ of the example on the circle at height $4$.
 
 > **NOTE:**
 >
@@ -707,7 +864,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > ## Python
 >
-> Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 2](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 14](#exm-contour-line) on the one at height $4$.
+> Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 4](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 16](#exm-contour-line) on the one at height $4$.
 
 > **NOTE:**
 >
@@ -715,11 +872,11 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Exponentiation versus multiplication)** For $b,c \in \mathbb{R}$, when does $b^c = bc$?
+> **Exercise 3 (Exponentiation versus multiplication)** For $b,c \in \mathbb{R}$, when does $b^c = bc$?
 
 > **NOTE:**
 >
-> *Solution 1*. We only count a pair $(b, c)$ when $b^c$ is defined, so for $b < 0$ we only consider integer $c$ ([Definition 6](#def-power-nonpositive-base)). With that convention, $bc = b^c$ in each of the following cases:
+> *Solution 3*. We only count a pair $(b, c)$ when $b^c$ is defined, so for $b < 0$ we only consider integer $c$ ([Definition 6](#def-power-nonpositive-base)). With that convention, $bc = b^c$ in each of the following cases:
 >
 > 1.  $c = 1$, for every $b$.
 >
@@ -755,7 +912,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >
 > For $b < 0$, cases 4 and 5 come from $b^{c-1} = c$ as well: when $c - 1$ is even, $b^{c-1} > 0$, so $c$ must be positive; when $c - 1$ is odd, $b^{c-1} < 0$, so $c$ must be negative.
 >
-> See the red contours in [Figure 5](#fig-double-exponential2) for a visualization of the $b \ge 0$ cases.
+> See the red contours in [Figure 7](#fig-double-exponential2) for a visualization of the $b \ge 0$ cases.
 
 > **NOTE:**
 >
@@ -829,7 +986,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >   )
 > ```
 >
-> Figure 4: Graph of $b*c$ and $b^c$
+> Figure 6: Graph of $b*c$ and $b^c$
 
 > **NOTE:**
 >
@@ -880,7 +1037,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 >   )
 > ```
 >
-> Figure 5: **Graph of** $b^c - b*c$. The red [contour lines](#def-contour-line) are at heights $0$ and $1$; the ones at height $0$ show where $b^c = b*c$.
+> Figure 7: **Graph of** $b^c - b*c$. The red [contour lines](#def-contour-line) are at heights $0$ and $1$; the ones at height $0$ show where $b^c = b*c$.
 
 > **NOTE:**
 >
@@ -894,15 +1051,15 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 1](#exr-exp-vs-mult), worked in [Solution 1](#sol-exp-vs-mult).
+> *Proof*. This is the solution to [Exercise 3](#exr-exp-vs-mult), worked in [Solution 3](#sol-exp-vs-mult).
 
 > **NOTE:**
 >
-> **Exercise 2 (Repeated exponentiation)** For $a \ge 0,~b,c \in \mathbb{R}$, when does $(a^b)^c = a^{(b^c)}$?
+> **Exercise 4 (Repeated exponentiation)** For $a \ge 0,~b,c \in \mathbb{R}$, when does $(a^b)^c = a^{(b^c)}$?
 
 > **NOTE:**
 >
-> *Solution 2*. Short answer: rarely (that’s all you need to know for this course).
+> *Solution 4*. Short answer: rarely (that’s all you need to know for this course).
 >
 > Long answer:
 >
@@ -919,9 +1076,9 @@ Last modified: 2026-12-26 06:45:02 (PST)
 > bc \cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} &= b^c\cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
 > && \text{(logarithm of a power)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{6}$$
 >
-> The last line of [Equation 4](#eq-double-exp-log-scale) holds exactly when
+> The last line of [Equation 6](#eq-double-exp-log-scale) holds exactly when
 >
 > 1.  $a = 1$ (so that ${\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} = 0$), or
 > 2.  $bc = b^c$ (see [Theorem 10](#thm-exp-vs-mult)).
@@ -977,7 +1134,7 @@ Last modified: 2026-12-26 06:45:02 (PST)
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 2](#exr-double-exponential), worked in [Solution 2](#sol-double-exponential).
+> *Proof*. This is the solution to [Exercise 4](#exr-double-exponential), worked in [Solution 4](#sol-double-exponential).
 
 # Definitions on this page
 
@@ -987,7 +1144,9 @@ Last modified: 2026-12-26 06:45:02 (PST)
 - [Definition 4 (Power with a real exponent)](#def-real-power)
 - [Definition 5 (Logarithm)](#def-logarithm)
 - [Definition 6 (Real powers of zero and of negative numbers)](#def-power-nonpositive-base)
-- [Definition 7 (Contour line)](#def-contour-line)
+- [Definition 7 (Expanding a logarithm)](#def-expand-logarithm)
+- [Definition 8 (Condensing logarithms)](#def-condense-logarithm)
+- [Definition 9 (Contour line)](#def-contour-line)
 
 Back to top
 
@@ -1015,8 +1174,16 @@ Wiktionary contributors, “Logarithm — Wiktionary, the free dictionary.” 20
 
 \[6\]
 
-Wikipedia contributors, “Tarski’s high school algebra problem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tarski%27s_high_school_algebra_problem>
+OpenStax, “Logarithmic properties, section 6.5 of College Algebra with Corequisite Support 2e.” Available: <https://openstax.org/books/college-algebra-corequisite-support-2e/pages/6-5-logarithmic-properties>
 
 \[7\]
+
+Wiktionary contributors, “Expand — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/expand>
+
+\[8\]
+
+Wikipedia contributors, “Tarski’s high school algebra problem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tarski%27s_high_school_algebra_problem>
+
+\[9\]
 
 Wikipedia contributors, “Contour line — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contour_line>
