@@ -25,7 +25,8 @@ and levels off where the integrand is near $0$.
 #|   with slope 1 at first and levels off near 0.89.
 panel_names <- c("Integrand", "Integral from 0")
 input_grid <- seq(0, 3, by = 0.01)
-standard_area <- pnorm(input_grid * sqrt(2)) - 0.5
+scaled_grid <- input_grid * sqrt(2)
+standard_area <- pnorm(scaled_grid) - 0.5
 integrand_curve <- tibble::tibble(
   input = input_grid,
   output = exp(-input_grid^2),

@@ -30,7 +30,7 @@ Then
 
 $$
 \begin{aligned}
-\frac{\antiderivf{\realvar + h} - \antiderivf{\realvar}}{h} - \genfnf{\realvar}
+\diffquot{\antideriv}{\realvar}{h} - \genfnf{\realvar}
 &= \frac{1}{h} \int_{\realvar}^{\realvar + h} \genfnf{\intvar}\,\diffl\intvar - \genfnf{\realvar}
 && \text{(integrals over adjacent intervals add)}
 \\
@@ -44,7 +44,7 @@ so its [integral](calculus-integration.qmd#def-riemann-integral) over an [interv
 Dividing by $h$ gives
 
 <!-- check-ball-neighborhoods: allow: this bounds an error, and names no neighborhood -->
-$$\abs{\frac{\antiderivf{\realvar + h} - \antiderivf{\realvar}}{h} - \genfnf{\realvar}} \le \tolout$$ {#eq-ftc-at-continuity-point-bound}
+$$\abs{\diffquot{\antideriv}{\realvar}{h} - \genfnf{\realvar}} \le \tolout$$ {#eq-ftc-at-continuity-point-bound}
 
 For a negative step $h$ with $\abs{h} < \tolin$ that keeps $\realvar + h$ in $[\lowend, \highend]$,
 the same steps on $[\realvar + h, \realvar]$ lead to @eq-ftc-at-continuity-point-bound again.

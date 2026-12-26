@@ -31,29 +31,25 @@ At $1$ @thm-ftc-at-continuity-point does not apply, and $\antideriv$ has no [der
 #|   before 1 and 1 from 1 on. The second shows a line that stays at 0 until 1,
 #|   turns a corner there, and rises to 1 at the input 2.
 curve_names <- c("Integrand, g", "Accumulation function, G")
-step_curve <- tibble::tibble(
-  input = c(0, 1, 1, 2),
-  output = c(0, 0, 1, 1),
-  piece = c("before", "before", "after", "after"),
-  curve = curve_names[1]
-)
-corner_curve <- tibble::tibble(
-  input = c(0, 1, 2),
-  output = c(0, 0, 1),
-  piece = "whole",
-  curve = curve_names[2]
-)
-jump_ends <- tibble::tibble(
-  input = 1,
-  output = c(0, 1),
-  piece = c("before", "after"),
-  curve = factor(curve_names[1], levels = curve_names)
-)
-
-step_curve |>
-  dplyr::bind_rows(corner_curve) |>
+panel_curves <-
+  tibble::tribble(
+    ~input, ~output, ~piece, ~curve,
+    0, 0, "before", "Integrand, g",
+    1, 0, "before", "Integrand, g",
+    1, 1, "after", "Integrand, g",
+    2, 1, "after", "Integrand, g",
+    0, 0, "whole", "Accumulation function, G",
+    1, 0, "whole", "Accumulation function, G",
+    2, 1, "whole", "Accumulation function, G"
+  ) |>
   dplyr::mutate(curve = factor(curve, levels = curve_names)) |>
-  labelled::set_variable_labels(input = "Input", output = "Output") |>
+  labelled::set_variable_labels(input = "Input", output = "Output")
+jump_ends <-
+  panel_curves |>
+  dplyr::filter(input == 1, piece != "whole")
+end_shapes <- c(before = 1, after = 16)
+
+panel_curves |>
   ggplot2::ggplot() +
   ggplot2::aes(x = input, y = output, group = piece) +
   ggplot2::geom_line(linewidth = 1) +
@@ -63,7 +59,7 @@ step_curve |>
     size = 3,
     show.legend = FALSE
   ) +
-  ggplot2::scale_shape_manual(values = c(before = 1, after = 16)) +
+  ggplot2::scale_shape_manual(values = end_shapes) +
   ggplot2::facet_wrap(ggplot2::vars(curve)) +
   ggplot2::theme_minimal()
 ```
