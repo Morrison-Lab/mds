@@ -24,14 +24,14 @@ x_values <- seq(0.5, 5, length.out = 201)
 log_curve <- tibble::tibble(x = x_values) |>
   dplyr::mutate(value = log(5 * x^2)) |>
   labelled::set_variable_labels(x = "Input, x", value = "log(5x²)")
-log_45 <- log(45)
-solution_point <- tibble::tibble(x = 3, value = log_45)
+target_height <- log(45)
+solution_point <- tibble::tibble(x = 3, value = target_height)
 
 log_curve |>
   ggplot2::ggplot() +
   ggplot2::aes(x = x, y = value) +
   ggplot2::geom_line() +
-  ggplot2::geom_hline(yintercept = log_45, linetype = "dashed") +
+  ggplot2::geom_hline(yintercept = target_height, linetype = "dashed") +
   ggplot2::geom_point(data = solution_point, size = 3)
 ```
 

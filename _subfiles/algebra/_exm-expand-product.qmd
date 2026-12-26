@@ -6,7 +6,9 @@
 
 ```{r}
 #| label: fig-expand-product
-#| fig-cap: "A rectangle of width x + 3 and height x + 2, cut into pieces of area x², 3x, 2x, and 6"
+#| fig-cap: >-
+#|   A rectangle of width x + 3 and height x + 2, cut into pieces of area x²,
+#|   3x, 2x, and 6
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false

@@ -2,11 +2,12 @@
 #### Expanding a logarithm
 
 <!-- def-prose-ok: a way of rewriting an expression, which has no formula of its own; the example shows one -->
+<!-- wiktionary-link: allow: the entry for the -ing form only points to the verb, which is cited; logarithm links to its definition here -->
 
 **Expanding a logarithm** of a product,
 a [quotient](#def-quotient),
 or a [power](#def-power)
 is rewriting it as a [sum](#def-summation), a difference, or a multiple of simpler [logarithms](#def-natural-log)
-[@openstax_logarithmic_properties].
+[@openstax_logarithmic_properties; @wiktionary_expand].
 
 :::

@@ -19,6 +19,7 @@ The two steps are @thm-log-exp and @thm-log-prod.
 By @thm-exp-log-inverse,
 two positive numbers with the same logarithm are the same number,
 so $5 \realvar^2 = 45$ and $\realvar^2 = 9$.
-Since $\realvar > 0$, $\realvar = 3$.
+Since $\realvar > 0$,
+$\realvar = 3$.
 
 :::
