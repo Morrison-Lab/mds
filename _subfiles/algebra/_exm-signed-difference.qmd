@@ -1,0 +1,53 @@
+:::{#exm-signed-difference}
+#### The sign says which number is larger
+
+The [signed difference](#def-signed-difference) of $2$ from $5$ is $2 - 5 = -3$:
+it is negative, because $2$ is less than $5$.
+The signed difference of $5$ from $2$ is $5 - 2 = 3$:
+it is positive, because $5$ is greater than $2$.
+
+In @fig-signed-difference, each arrow starts at the number subtracted and ends at the other number,
+so the arrow of a negative signed difference goes left and the arrow of a positive one goes right.
+
+```{r}
+#| label: fig-signed-difference
+#| fig-cap: >-
+#|   The signed differences 2 - 5 and 5 - 2 as arrows on a number line:
+#|   they have the same length and point in opposite directions
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Two horizontal arrows over a number line from 0 to 7. The arrow for
+#|   2 - 5 = -3 starts at 5 and points left to 2. The arrow for 5 - 2 = 3
+#|   starts at 2 and points right to 5. The arrows have the same length.
+
+differences <- tibble::tribble(
+  ~subtracted, ~other, ~subtraction,
+  5, 2, "2 - 5 = -3",
+  2, 5, "5 - 2 = 3"
+) |>
+  labelled::set_variable_labels(
+    subtracted = "Number line",
+    subtraction = "Signed difference"
+  )
+
+arrow_size <- grid::unit(0.3, "cm")
+arrow_head <- grid::arrow(length = arrow_size)
+axis_limits <- c(0, 7)
+
+differences |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = subtracted,
+    xend = other,
+    y = subtraction,
+    yend = subtraction
+  ) +
+  ggplot2::geom_segment(arrow = arrow_head, linewidth = 1) +
+  ggplot2::scale_x_continuous(limits = axis_limits, n.breaks = 8)
+```
+
+:::
