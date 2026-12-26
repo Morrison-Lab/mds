@@ -18,6 +18,6 @@ $$\deriv{\realvar}\antiderivf{\realvar} = \genfnf{\realvar},
 Since $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$,
 it is [integrable](calculus-integration.qmd#def-integrable) there, by @thm-cont-implies-int,
 and it is [continuous at](calculus-integration.qmd#def-continuous) every [point](@lads:def-real-coordinate-space) of the [interval](@mcs:def-interval)
-(from one side only, at each endpoint).
+([from one side](calculus-derivatives.qmd#def-one-sided-limit) only, at each [endpoint](@mcs:def-interval)).
 So @thm-ftc-at-continuity-point applies at every $\realvar \in [\lowend, \highend]$.
 :::
