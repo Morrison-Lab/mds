@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 14:46:15 (PST)
+Last modified: 2026-12-25 16:08:24 (PST)
 
 This page moved to [Special Matrices, Quadratic Forms and Trace](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html) in the Linear Algebra for Data Science notes.
 

@@ -5057,19 +5057,7 @@
   ],
   [
    "mds/calculus-ftc#thm-ftc-part1",
-   "mds/calculus-integration#def-continuous"
-  ],
-  [
-   "mds/calculus-ftc#thm-ftc-part1",
    "mds/calculus-integration#def-continuous-on-interval"
-  ],
-  [
-   "mds/calculus-ftc#thm-ftc-part1",
-   "mds/calculus-integration#def-integrable"
-  ],
-  [
-   "mds/calculus-ftc#thm-ftc-part1",
-   "mds/calculus-integration#def-jump-discontinuity"
   ],
   [
    "mds/calculus-ftc#thm-ftc-part2",
@@ -5082,14 +5070,6 @@
   [
    "mds/calculus-ftc#thm-ftc-part2",
    "mds/calculus-derivatives#def-leibniz-notation"
-  ],
-  [
-   "mds/calculus-ftc#thm-ftc-part2",
-   "mds/calculus-ftc#def-accumulation-function"
-  ],
-  [
-   "mds/calculus-ftc#thm-ftc-part2",
-   "mds/calculus-ftc#thm-ftc-part1"
   ],
   [
    "mds/calculus-ftc#thm-ftc-part2",

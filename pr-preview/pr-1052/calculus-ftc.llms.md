@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 14:46:15 (PST)
+Last modified: 2026-12-25 16:08:24 (PST)
 
 # 1 The accumulation function
 
@@ -94,33 +94,39 @@ Last modified: 2026-12-25 14:46:15 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. Then the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) of $g$ from $\alpha$ is [differentiable on](calculus-derivatives.llms.md#def-differentiable) $[\alpha, \beta]$, and its [derivative](calculus-derivatives.llms.md#def-derivative) is $g$, for every $x\in [\alpha, \beta]$:
+> **Theorem 1 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. Then the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) $G$ of $g$ from $\alpha$ is [differentiable on](calculus-derivatives.llms.md#def-differentiable) $[\alpha, \beta]$, and its [derivative](calculus-derivatives.llms.md#def-derivative) is $g$, for every $x\in [\alpha, \beta]$:
 >
-> $$\frac{\partial}{\partial x}\int_{\alpha}^{x} {g\mathopen{}\left(u\right)\mathclose{}}\,du= {g\mathopen{}\left(x\right)\mathclose{}} \tag{4}$$
+> $$\frac{\partial}{\partial x}{G\mathopen{}\left(x\right)\mathclose{}} = {g\mathopen{}\left(x\right)\mathclose{}} \tag{4}$$
 >
-> > **NOTE:**
-> >
-> > [Continuity](calculus-integration.llms.md#def-continuous) on all of $[\alpha, \beta]$ is a [sufficient condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition). More generally, Part 1 holds at any single value of $x$ where $g$ is [integrable](calculus-integration.llms.md#def-integrable) on $[\alpha, \beta]$ and [continuous at](calculus-integration.llms.md#def-continuous) $x$, even if $g$ has [jump discontinuities](calculus-integration.llms.md#def-jump-discontinuity) elsewhere [\[1\]](#ref-rudin1976principles), Theorem 6.20, p. 133.
+> For $x\in (\alpha, \beta]$, writing out ${G\mathopen{}\left(x\right)\mathclose{}}$ by [Equation 1](#eq-accumulation-function) gives
 >
-> [\[2\]](#ref-larsonCalc11e), Theorem 4.11, p. 288
+> $$\frac{\partial}{\partial x}\int_{\alpha}^{x} {g\mathopen{}\left(u\right)\mathclose{}}\,du= {g\mathopen{}\left(x\right)\mathclose{}} \tag{5}$$
+>
+> [\[1\]](#ref-larsonCalc11e), Theorem 4.11, p. 288
+
+> **NOTE:**
+>
+> *Remark 2* (Part 1 needs continuity only at the point). [Continuity](calculus-integration.llms.md#def-continuous) on all of $[\alpha, \beta]$ is a [sufficient condition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) for [Equation 4](#eq-ftc-deriv-of-integral), but not a [necessary](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-necessary-condition) one. More generally, let $g$ be [integrable](calculus-integration.llms.md#def-integrable) on $[\alpha, \beta]$, and let $G$ be its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $\alpha$. Then [Equation 4](#eq-ftc-deriv-of-integral) holds at every $x\in [\alpha, \beta]$ where $g$ is [continuous at](calculus-integration.llms.md#def-continuous) $x$, even if $g$ has [jump discontinuities](calculus-integration.llms.md#def-jump-discontinuity) elsewhere [\[2\]](#ref-rudin1976principles), Theorem 6.20, p. 133.
 
 > **NOTE:**
 >
 > **Theorem 2 (Fundamental Theorem of Calculus, Part 2 (evaluation theorem))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, and let $G$ be any [antiderivative](calculus-integration.llms.md#def-antiderivative) of $g$ on $[\alpha, \beta]$. Then
 >
-> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(x\right)\mathclose{}}\,dx= {G\mathopen{}\left(\beta\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{5}$$
->
-> The [accumulation function](calculus-ftc.llms.md#def-accumulation-function) in [Theorem 1](#thm-ftc-part1) is one antiderivative of $g$, and every other antiderivative gives the same difference.
+> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(x\right)\mathclose{}}\,dx= {G\mathopen{}\left(\beta\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{6}$$
 >
 > Equivalently, with the [upper limit](algebra-sums.llms.md#def-upper-limit) $\beta$ replaced by any $x\in [\alpha, \beta]$, integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$:
 >
-> $$\int_{\alpha}^{x} G'\mathopen{}\left(u\right)\mathclose{}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{6}$$
+> $$\int_{\alpha}^{x} G'\mathopen{}\left(u\right)\mathclose{}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{7}$$
 >
 > In [Leibniz notation](calculus-derivatives.llms.md#def-leibniz-notation), the same equation is
 >
-> $$\int_{\alpha}^{x} \frac{d G}{d u}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{7}$$
+> $$\int_{\alpha}^{x} \frac{d G}{d u}\,du= {G\mathopen{}\left(x\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{8}$$
 >
-> [\[3, Ch. 18\]](#ref-calclifesaver), [\[2\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
+> [\[3, Ch. 18\]](#ref-calclifesaver), [\[1\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
+
+> **NOTE:**
+>
+> *Remark 3* (Part 2 allows any antiderivative). By [Theorem 1](#thm-ftc-part1), the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$ is one [antiderivative](calculus-integration.llms.md#def-antiderivative) of $g$. Every other antiderivative gives the same difference in [Equation 6](#eq-ftc-part2).
 
 > **NOTE:**
 >
@@ -134,7 +140,7 @@ Last modified: 2026-12-25 14:46:15 (PST)
 > &=\; x^2 - 0^2 \; \\
 > &=\; x^2,
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > where the second line is [Theorem 2](#thm-ftc-part2) with the [antiderivative](calculus-integration.llms.md#def-antiderivative) $u^2$ of $2u$. So ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$, and indeed
 >
@@ -142,7 +148,7 @@ Last modified: 2026-12-25 14:46:15 (PST)
 > G'\mathopen{}\left(x\right)\mathclose{} &= 2x\\
 > &= {g\mathopen{}\left(x\right)\mathclose{}},
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > as [Theorem 1](#thm-ftc-part1) predicts. [Figure 2](#fig-ftc-part1) shows $g$ and $G$ side by side. In [Figure 2 (a)](#fig-ftc-part1-left), the area under the [integrand](calculus-integration.llms.md#def-integrand) up to $x$ is ${G\mathopen{}\left(x\right)\mathclose{}}$. In [Figure 2 (b)](#fig-ftc-part1-right), the [tangent slope](calculus-derivatives.llms.md#def-tangent-line) of the accumulation function at $x$ is ${g\mathopen{}\left(x\right)\mathclose{}} = 2x$.
 >
@@ -225,14 +231,14 @@ Last modified: 2026-12-25 14:46:15 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](calculus-ftc.llms.md#thm-ftc-part1). So the first part here comes second in that book.
+> *Remark 4* (Books number the two parts differently). In Larson and Edwards [\[1, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](calculus-ftc.llms.md#thm-ftc-part1). So the first part here comes second in that book.
 
 The two parts of the FTC together express that **differentiation and integration are inverse operations**:
 
-- Part 1: differentiating the [integral](calculus-integration.llms.md#def-riemann-integral) of $g$ recovers $g$ ([Equation 4](#eq-ftc-deriv-of-integral)).
-- Part 2: the integral of $g$ over $[\alpha, \beta]$ is the difference of any [antiderivative](calculus-integration.llms.md#def-antiderivative)’s values at the endpoints ([Equation 5](#eq-ftc-part2)), which rearranges to “integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$” ([Equation 6](#eq-ftc-integral-of-deriv)).
+- Part 1: differentiating the [integral](calculus-integration.llms.md#def-riemann-integral) of $g$ recovers $g$ ([Equation 5](#eq-ftc-deriv-of-integral-written-out)).
+- Part 2: the integral of $g$ over $[\alpha, \beta]$ is the difference of any [antiderivative](calculus-integration.llms.md#def-antiderivative)’s values at the endpoints ([Equation 6](#eq-ftc-part2)), which rearranges to “integrating the [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ recovers the net change in $G$” ([Equation 7](#eq-ftc-integral-of-deriv)).
 
-The standard form of the FTC assumes that $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. [Continuity](calculus-integration.llms.md#def-continuous) is [sufficient](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) but not strictly necessary, as the callout note inside [Theorem 1](#thm-ftc-part1) states. Since differentiability implies continuity ([Theorem 2 in Antiderivatives and Integrability](calculus-integration.llms.md#thm-diff-implies-cont)), the FTC applies in particular whenever $g$ is [differentiable](calculus-derivatives.llms.md#def-differentiable), a common situation in applied statistics.
+The standard form of the FTC assumes that $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. [Continuity](calculus-integration.llms.md#def-continuous) is [sufficient](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-sufficient-condition) but not strictly necessary, as [Remark 2](#rem-ftc-part1-weaker-condition) states. Since differentiability implies continuity ([Theorem 2 in Antiderivatives and Integrability](calculus-integration.llms.md#thm-diff-implies-cont)), the FTC applies in particular whenever $g$ is [differentiable](calculus-derivatives.llms.md#def-differentiable), a common situation in applied statistics.
 
 # 3 Evaluating definite integrals
 
@@ -265,9 +271,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> *Remark 3* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
+> *Remark 5* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
 >
-> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{10}$$
+> $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{11}$$
 
 > **NOTE:**
 >
@@ -363,7 +369,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > **Theorem 3 (The integral of an odd function over a symmetric interval is zero)** Let $a$ be a positive number, and let $f$ be an [odd function](algebra-polynomials.llms.md#def-odd-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is zero:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 0.
-> \tag{11}$$
+> \tag{12}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -376,9 +382,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{12}$$
+> \tag{13}$$
 >
-> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 11](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
+> where the last step uses [Equation 19 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 12](#eq-integral-odd-function). Applying [Theorem 2](#thm-ftc-part2) once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > I &= G(a) - G(-a) \\
@@ -386,7 +392,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
 > &= -I.
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > So $2I = 0$, and $I = 0$.
 
@@ -399,14 +405,14 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= \frac{16}{4} - \frac{16}{4} \\
 > &= 0.
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
 > **Theorem 4 (The integral of an even function over a symmetric interval is twice its integral over the right half)** Let $a$ be a positive number, and let $f$ be an [even function](algebra-polynomials.llms.md#def-even-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is twice its integral over $[0, a]$:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
-> \tag{15}$$
+> \tag{16}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -419,7 +425,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{16}$$
+> \tag{17}$$
 >
 > where the last step uses [Equation 17 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 2](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
 >
@@ -428,7 +434,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -F(0) + F(a) \\
 > &= F(a) - F(0).
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 >
 > Then, by [Theorem 2](#thm-ftc-part2) on $[-a, a]$ and on $[0, a]$,
 >
@@ -438,9 +444,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
 > &= 2 \int_{0}^{a} f(x)\,dx,
 > \end{aligned}
-> \tag{18}$$
+> \tag{19}$$
 >
-> where the third line uses [Equation 17](#eq-integral-even-function-halves).
+> where the third line uses [Equation 18](#eq-integral-even-function-halves).
 
 > **NOTE:**
 >
@@ -452,7 +458,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \cdot\frac{1}{3} \\
 > &= \frac{2}{3}.
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > [Theorem 2](#thm-ftc-part2) on the whole [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) gives the same value: $\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3$.
 
@@ -885,7 +891,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 >
 > **Definition 3 (Gamma function)** The **gamma function** $\Gamma$ is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined for each $s > 0$ by:
 >
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{20}$$
+> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{21}$$
 >
 > > **NOTE:**
 > >
@@ -914,7 +920,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > $$\begin{aligned}
 > \Gamma(1)
 > &= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-> && (\text{}\href{#eq-gamma-function}{\text{Equation~20}}\text{ at } s = 1) \\
+> && (\text{}\href{#eq-gamma-function}{\text{Equation~21}}\text{ at } s = 1) \\
 > &= \int_0^\infty u^{0} \text{e}^{-u} \, du
 > && (1 - 1 = 0) \\
 > &= \int_0^\infty \text{e}^{-u} \, du
@@ -930,7 +936,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 1
 > && (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > [Figure 4](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
 
@@ -946,11 +952,11 @@ Back to top
 
 \[1\]
 
-W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
+R. Larson and B. H. Edwards, *Calculus*, 11th ed. Boston, MA: Cengage Learning, 2018. Available: <https://www.cengage.com/c/calculus-11e-larson/>
 
 \[2\]
 
-R. Larson and B. H. Edwards, *Calculus*, 11th ed. Boston, MA: Cengage Learning, 2018. Available: <https://www.cengage.com/c/calculus-11e-larson/>
+W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
 
 \[3\]
 
