@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-26 00:59:11 (PST)
+Last modified: 2026-12-26 06:45:02 (PST)
 
 # 1 Equalities
 
@@ -196,13 +206,231 @@ Mastery of [Elementary Algebra](https://en.wikipedia.org/wiki/Elementary_algebra
 >
 > *Remark 2* (Absolute value as distance). For real numbers $a$ and $b$, $\mathopen{}\left|a - b\right|\mathclose{}$ is the distance between $a$ and $b$ on the number line.
 
-# 4 Percent
-
-The word “percent” comes from the Latin “per centum”; “centum” is Latin for 100, so “percent” means “per hundred” [\[6\]](#ref-wikipedia_percentage).
+# 4 Signed and unsigned differences
 
 > **NOTE:**
 >
-> **Definition 11 (Percent)** For a real number $x$, “$x$ **percent**”, written $x\%$, means $x / 100$ [\[6\]](#ref-wikipedia_percentage):
+> **Exercise 1 (Subtracting in both orders)** Subtract $5$ from $2$, and then subtract $2$ from $5$.
+>
+> How do the two answers compare?
+
+> **NOTE:**
+>
+> *Solution 1*. $$\begin{aligned}
+> 2 - 5 &= -3
+> \\
+> 5 - 2 &= 3
+> \end{aligned}
+> \tag{1}$$
+>
+> The two answers have the same [absolute value](#def-absolute-value), $3$. Their signs differ.
+
+> **NOTE:**
+>
+> **Definition 11 (Signed difference)** The **signed difference** of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x_1$ from a real number $x_2$, also called the **signed arithmetic difference**, is their difference [\[6\]](#ref-wiktionary_difference), [\[7\]](#ref-wikipedia_subtraction) with its sign kept [\[8\]](#ref-wiktionary_signed):
+>
+> $$\text{signed difference of } x_1 \text{ from } x_2 \stackrel{\text{def}}{=}x_1 - x_2,
+> \quad \forall x_1, x_2 \in \mathbb{R}.
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 8 (The sign says which number is larger)** The [signed difference](#def-signed-difference) of $2$ from $5$ is $2 - 5 = -3$: it is negative, because $2$ is less than $5$. The signed difference of $5$ from $2$ is $5 - 2 = 3$: it is positive, because $5$ is greater than $2$.
+>
+> In [Figure 1](#fig-signed-difference), each arrow starts at the number subtracted and ends at the other number, so the arrow of a negative signed difference goes left and the arrow of a positive one goes right.
+>
+> Show code
+>
+> ``` downlit
+> differences <- tibble::tribble(
+>   ~subtracted, ~other, ~subtraction,
+>   5, 2, "2 - 5 = -3",
+>   2, 5, "5 - 2 = 3"
+> ) |>
+>   labelled::set_variable_labels(
+>     subtracted = "Number line",
+>     subtraction = "Signed difference"
+>   )
+>
+> arrow_size <- grid::unit(0.3, "cm")
+> arrow_head <- grid::arrow(length = arrow_size)
+> axis_limits <- c(0, 7)
+>
+> differences |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = subtracted,
+>     xend = other,
+>     y = subtraction,
+>     yend = subtraction
+>   ) +
+>   ggplot2::geom_segment(arrow = arrow_head, linewidth = 1) +
+>   ggplot2::scale_x_continuous(limits = axis_limits, n.breaks = 8)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two horizontal arrows over a number line from 0 to 7. The arrow for 2 - 5 = -3 starts at 5 and points left to 2. The arrow for 5 - 2 = 3 starts at 2 and points right to 5. The arrows have the same length.](algebra-basics_files/figure-html/fig-signed-difference-1.png)](algebra-basics_files/figure-html/fig-signed-difference-1.png "Figure 1: The signed differences 2 - 5 and 5 - 2 as arrows on a number line: they have the same length and point in opposite directions")
+> >
+> > Figure 1: The signed differences 2 - 5 and 5 - 2 as arrows on a number line: they have the same length and point in opposite directions
+
+> **NOTE:**
+>
+> **Definition 12 (Unsigned difference)** The **unsigned difference** of two [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x_1$ and $x_2$, also called the **unsigned arithmetic difference** or the **absolute difference**, is their difference [\[6\]](#ref-wiktionary_difference) without its sign [\[9\]](#ref-wiktionary_unsigned), which is the [absolute value](#def-absolute-value) of their [signed difference](#def-signed-difference) [\[10\]](#ref-wikipedia_absolute_difference):
+>
+> $$\text{unsigned difference of } x_1 \text{ and } x_2 \stackrel{\text{def}}{=}\mathopen{}\left|x_1 - x_2\right|\mathclose{},
+> \quad \forall x_1, x_2 \in \mathbb{R}.
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Example 9 (The unsigned difference drops the sign)** The [signed difference](#def-signed-difference) of $2$ from $5$ is $-3$, so the [unsigned difference](#def-unsigned-difference) of $2$ and $5$ is
+>
+> $$\begin{aligned}
+> \mathopen{}\left|2 - 5\right|\mathclose{} &= \mathopen{}\left|-3\right|\mathclose{}
+> && \text{(subtract)}
+> \\
+> &= 3.
+> && \text{(}\href{#def-absolute-value}{\text{Definition~10}}\text{)}
+> \end{aligned}
+> \tag{4}$$
+>
+> [Figure 2](#fig-unsigned-difference) subtracts $5$ from each number on the horizontal axis. The two [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) agree wherever that number is at least $5$, and below $5$ each one is the negative of the other.
+>
+> Show code
+>
+> ``` downlit
+> grid_x <- seq(0, 8, length.out = 201)
+>
+> both_kinds <- tibble::tibble(number = grid_x) |>
+>   dplyr::mutate(signed = number - 5, unsigned = abs(signed)) |>
+>   dplyr::rename("Signed, x - 5" = signed, "Unsigned, |x - 5|" = unsigned) |>
+>   tidyr::pivot_longer(-number, names_to = "kind", values_to = "difference") |>
+>   labelled::set_variable_labels(
+>     number = "Number, x",
+>     difference = "Difference",
+>     kind = "Difference"
+>   )
+>
+> both_kinds |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = number, y = difference, colour = kind, linetype = kind) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two graphs for x from 0 to 8. The signed difference is a straight line that rises from -5 through 0 at x = 5 to 3. The unsigned difference is a V that falls from 5 to 0 at x = 5 and then rises to 3, lying on top of the line from x = 5 on.](algebra-basics_files/figure-html/fig-unsigned-difference-1.png)](algebra-basics_files/figure-html/fig-unsigned-difference-1.png "Figure 2: The signed difference x - 5 and the unsigned difference |x - 5| for each number x from 0 to 8")
+> >
+> > Figure 2: The signed difference x - 5 and the unsigned difference \|x - 5\| for each number x from 0 to 8
+
+> **NOTE:**
+>
+> **Theorem 9 (Swapping two numbers reverses the sign of their signed difference and keeps their unsigned difference)** Swapping two [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x_1$ and $x_2$ negates their [signed difference](#def-signed-difference) and does not change their [unsigned difference](#def-unsigned-difference):
+>
+> $$\begin{aligned}
+> x_2 - x_1 &= -{\mathopen{}\left(x_1 - x_2\right)\mathclose{}},
+> && \forall x_1, x_2 \in \mathbb{R}
+> \\
+> \mathopen{}\left|x_2 - x_1\right|\mathclose{} &= \mathopen{}\left|x_1 - x_2\right|\mathclose{},
+> && \forall x_1, x_2 \in \mathbb{R}
+> \end{aligned}
+> \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $x_1, x_2 \in \mathbb{R}$. For the [signed difference](#def-signed-difference), distribute the minus sign:
+>
+> $$\begin{aligned}
+> -{\mathopen{}\left(x_1 - x_2\right)\mathclose{}}
+> &= -x_1 + x_2
+> && \text{(distribute)}
+> \\
+> &= x_2 - x_1
+> && \text{(reorder the sum)}
+> \end{aligned}
+> \tag{6}$$
+>
+> For the [unsigned difference](#def-unsigned-difference):
+>
+> $$\begin{aligned}
+> \mathopen{}\left|x_2 - x_1\right|\mathclose{}
+> &= \mathopen{}\left|-{\mathopen{}\left(x_1 - x_2\right)\mathclose{}}\right|\mathclose{}
+> && \text{(}\href{#eq-difference-order-signed}{\text{Equation~6}}\text{)}
+> \\
+> &= \mathopen{}\left|x_1 - x_2\right|\mathclose{}
+> && \text{(}\href{#def-absolute-value}{\text{Definition~10}}\text{)}
+> \end{aligned}
+> \tag{7}$$
+>
+> The last step uses the definition of [absolute value](#def-absolute-value): of a nonzero number and its negative, one is positive, and that positive number is the absolute value of both. If the number is $0$, so is its negative, and both absolute values are $0$.
+
+> **NOTE:**
+>
+> **Example 10 (Subtracting in either order)** By [Theorem 9](#thm-difference-order), the [signed difference](#def-signed-difference) of $5$ from $2$ is the negative of the signed difference of $2$ from $5$, and the [unsigned difference](#def-unsigned-difference) is the same in both orders:
+>
+> $$\begin{aligned}
+> 5 - 2 &= -{\mathopen{}\left(2 - 5\right)\mathclose{}}
+> && \text{(}\href{#thm-difference-order}{\text{Theorem~9}}\text{)}
+> \\
+> &= 3
+> && \text{(arithmetic)}
+> \\
+> \mathopen{}\left|5 - 2\right|\mathclose{} &= \mathopen{}\left|2 - 5\right|\mathclose{}
+> && \text{(}\href{#thm-difference-order}{\text{Theorem~9}}\text{)}
+> \\
+> &= 3
+> && \text{(}\href{#def-absolute-value}{\text{Definition~10}}\text{)}
+> \end{aligned}
+> \tag{8}$$
+>
+> [Figure 3](#fig-difference-order) draws both orders for every number from $0$ to $8$ and the fixed number $5$. The two signed differences reflect each other across the horizontal axis, and the two unsigned differences have one [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph).
+>
+> Show code
+>
+> ``` downlit
+> grid_x <- seq(0, 8, length.out = 201)
+>
+> both_orders <- tibble::tibble(number = grid_x) |>
+>   dplyr::mutate(
+>     "5 subtracted from x" = number - 5,
+>     "x subtracted from 5" = 5 - number
+>   ) |>
+>   tidyr::pivot_longer(-number, names_to = "order", values_to = "Signed") |>
+>   dplyr::mutate(Unsigned = abs(Signed)) |>
+>   tidyr::pivot_longer(
+>     Signed:Unsigned,
+>     names_to = "kind",
+>     values_to = "difference"
+>   ) |>
+>   labelled::set_variable_labels(
+>     number = "Number, x",
+>     difference = "Difference",
+>     order = "Order"
+>   )
+>
+> both_orders |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = number, y = difference, colour = order, linetype = order) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::facet_wrap(ggplot2::vars(kind)) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two panels for x from 0 to 8. In the signed panel, one line rises and the other falls, and they cross at height 0 where x = 5. In the unsigned panel, both orders draw the same V, which touches height 0 at x = 5.](algebra-basics_files/figure-html/fig-difference-order-1.png)](algebra-basics_files/figure-html/fig-difference-order-1.png "Figure 3: Differences between a number x and 5, subtracted in each order: the order matters only when the difference is signed")
+> >
+> > Figure 3: Differences between a number x and 5, subtracted in each order: the order matters only when the difference is signed
+
+# 5 Percent
+
+The word “percent” comes from the Latin “per centum”; “centum” is Latin for 100, so “percent” means “per hundred” [\[11\]](#ref-wikipedia_percentage).
+
+> **NOTE:**
+>
+> **Definition 13 (Percent)** For a real number $x$, “$x$ **percent**”, written $x\%$, means $x / 100$ [\[11\]](#ref-wikipedia_percentage):
 >
 > $$x\% \stackrel{\text{def}}{=}\frac{x}{100}$$
 >
@@ -210,7 +438,7 @@ The word “percent” comes from the Latin “per centum”; “centum” is La
 
 > **NOTE:**
 >
-> **Example 8 (Ten percent is one tenth)** Contrary to what you may have learned previously, the equality $10\% = 0.1$ is true and correct, just as $10 \text{kg} = 10,000 \text{g}$ is true and correct:
+> **Example 11 (Ten percent is one tenth)** Contrary to what you may have learned previously, the equality $10\% = 0.1$ is true and correct, just as $10 \text{kg} = 10,000 \text{g}$ is true and correct:
 >
 > $$\begin{aligned}
 > 10\% &= \frac{10}{100}
@@ -221,18 +449,18 @@ The word “percent” comes from the Latin “per centum”; “centum” is La
 
 You are welcome to switch between decimal and percent notation freely; just make sure you execute it correctly.
 
-# 5 Minimum, maximum, argmin and argmax
+# 6 Minimum, maximum, argmin and argmax
 
 > **NOTE:**
 >
-> **Exercise 1 (Smallest value, and where it occurs)**  
+> **Exercise 2 (Smallest value, and where it occurs)**  
 >
 > 1.  Let $f(x) = (x - 2)^2 + 1$ for every $x \in \mathbb{R}$. What is the smallest value $f$ takes, and at which $x$ does it take that value?
 > 2.  Now let $g(x) = (x - 2)^2 + 1$ only for $x \in \mathopen{}\left\{0, 1, 3, 4\right\}\mathclose{}$. What is the smallest value $g$ takes, and at which $x$ does it take that value?
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > 1.  The square of a real number is never negative, so $(x - 2)^2 \ge 0$ for every $x$, and therefore $f(x) \ge 0 + 1 = 1$. The square is $0$ only when $x - 2 = 0$, that is, when $x = 2$, and there $f(2) = 1$. So the smallest value of $f$ is $1$, and $x = 2$ is the only input where $f$ takes it.
 >
@@ -246,7 +474,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Definition 12 (Minimum)** Let $A \subseteq \mathbb{R}$. A number $m$ is the **minimum** of $A$ [\[7\]](#ref-wikipedia_maxima_and_minima), written $\min A$, if $m \in A$ and $m \le a$ for all $a \in A$.
+> **Definition 14 (Minimum)** Let $A \subseteq \mathbb{R}$. A number $m$ is the **minimum** of $A$ [\[12\]](#ref-wikipedia_maxima_and_minima), written $\min A$, if $m \in A$ and $m \le a$ for all $a \in A$.
 
 > **NOTE:**
 >
@@ -254,18 +482,18 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Definition 13 (Maximum)** Let $A \subseteq \mathbb{R}$. A number $M$ is the **maximum** of $A$ [\[7\]](#ref-wikipedia_maxima_and_minima), written $\max A$, if $M \in A$ and $a \le M$ for all $a \in A$.
+> **Definition 15 (Maximum)** Let $A \subseteq \mathbb{R}$. A number $M$ is the **maximum** of $A$ [\[12\]](#ref-wikipedia_maxima_and_minima), written $\max A$, if $M \in A$ and $a \le M$ for all $a \in A$.
 
 > **NOTE:**
 >
-> **Example 9 (A maximum, and a set without one)**  
+> **Example 12 (A maximum, and a set without one)**  
 >
 > - $\max \mathopen{}\left\{-2, 5, 0\right\}\mathclose{} = 5$: $5$ is in the set, and $-2 \le 5$, $5 \le 5$, $0 \le 5$.
 > - The interval $[0, 1)$ has no maximum. For any $a \in [0, 1)$, the number $\tfrac{a + 1}{2}$ is also in $[0, 1)$, and it is larger than $a$, since $\tfrac{a + 1}{2} > a$ exactly when $a < 1$. So no element of $[0, 1)$ is at least as large as every element.
 
 > **NOTE:**
 >
-> **Definition 14 (Argmin)** Let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). The **argmin** of $f$ over $A$ [\[8\]](#ref-wikipedia_arg_max) is the set of inputs where $f$ takes its smallest value:
+> **Definition 16 (Argmin)** Let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). The **argmin** of $f$ over $A$ [\[13\]](#ref-wikipedia_arg_max) is the set of inputs where $f$ takes its smallest value:
 >
 > $$\arg \min_{x \in A} f(x) \stackrel{\text{def}}{=}\mathopen{}\left\{x \in A : \forall a \in A,\ f(x) \le f(a)\right\}\mathclose{}$$
 >
@@ -273,13 +501,13 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> *Remark 4* (Smallest value versus where it occurs). The smallest value itself is $\min f(A)$, the minimum ([Definition 12](#def-minimum)) of the [image](https://morrison-lab.github.io/mcs/functions.html#def-image) of $f$, and the argmin is where that value is attained. For example, let $f(x) = x^2$ on $A = \mathopen{}\left\{-1, 0, 2\right\}\mathclose{}$. The image is $f(A) = \mathopen{}\left\{1, 0, 4\right\}\mathclose{}$, so the smallest value is $\min f(A) = 0$, and $\arg \min_{x \in A} f(x) = \mathopen{}\left\{0\right\}\mathclose{}$.
+> *Remark 4* (Smallest value versus where it occurs). The smallest value itself is $\min f(A)$, the minimum ([Definition 14](#def-minimum)) of the [image](https://morrison-lab.github.io/mcs/functions.html#def-image) of $f$, and the argmin is where that value is attained. For example, let $f(x) = x^2$ on $A = \mathopen{}\left\{-1, 0, 2\right\}\mathclose{}$. The image is $f(A) = \mathopen{}\left\{1, 0, 4\right\}\mathclose{}$, so the smallest value is $\min f(A) = 0$, and $\arg \min_{x \in A} f(x) = \mathopen{}\left\{0\right\}\mathclose{}$.
 >
 > The argmin is empty when $f$ has no smallest value, for example $f(x) = x$ on $(0, 1]$.
 
 > **NOTE:**
 >
-> **Definition 15 (Argmax)** Let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). The **argmax** of $f$ over $A$ [\[8\]](#ref-wikipedia_arg_max) is the set of inputs where $f$ takes its largest value:
+> **Definition 17 (Argmax)** Let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). The **argmax** of $f$ over $A$ [\[13\]](#ref-wikipedia_arg_max) is the set of inputs where $f$ takes its largest value:
 >
 > $$\arg \max_{x \in A} f(x) \stackrel{\text{def}}{=}\mathopen{}\left\{x \in A : \forall a \in A,\ f(a) \le f(x)\right\}\mathclose{}$$
 >
@@ -287,18 +515,18 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 10 (An argmax with two points, and an empty one)**  
+> **Example 13 (An argmax with two points, and an empty one)**  
 >
 > - Let $g(x) = x^2$ on $A = \mathopen{}\left\{-2, 0, 1, 2\right\}\mathclose{}$. The values are $g(-2) = 4$, $g(0) = 0$, $g(1) = 1$ and $g(2) = 4$, so the largest value is $4$ and $\arg \max_{x \in A} g(x) = \mathopen{}\left\{-2, 2\right\}\mathclose{}$. This argmax has two elements, so it is not written as a single $\hat{x}$.
-> - Let $f(x) = x$ on $[0, 1)$. As in [Example 9](#exm-maximum), for every input $x$ the input $\tfrac{x + 1}{2}$ has a larger value, so no input attains a largest value, and $\arg \max_{x \in [0, 1)} f(x)$ is the [empty set](https://morrison-lab.github.io/mcs/sets.html#def-empty-set).
+> - Let $f(x) = x$ on $[0, 1)$. As in [Example 12](#exm-maximum), for every input $x$ the input $\tfrac{x + 1}{2}$ has a larger value, so no input attains a largest value, and $\arg \max_{x \in [0, 1)} f(x)$ is the [empty set](https://morrison-lab.github.io/mcs/sets.html#def-empty-set).
 
 > **NOTE:**
 >
-> **Exercise 2 (The argmax of a quadratic)** Let $g(x) = x(4 - x)$ for $x \in [0, 4]$. Find the [argmax](#def-argmax) of $g$ over $[0, 4]$.
+> **Exercise 3 (The argmax of a quadratic)** Let $g(x) = x(4 - x)$ for $x \in [0, 4]$. Find the [argmax](#def-argmax) of $g$ over $[0, 4]$.
 
 > **NOTE:**
 >
-> *Solution 2*. Completing the [square](algebra-basics.llms.md#def-square) gives
+> *Solution 3*. Completing the [square](algebra-basics.llms.md#def-square) gives
 >
 > $$\begin{aligned}
 > g(x) &= 4x - x^2 \\
@@ -309,11 +537,11 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Exercise 3 (The argmax of a scaled quadratic)** Let $f(x) = 5\,x(4 - x)$ for $x \in [0, 4]$. Find the [argmax](#def-argmax) of $f$ over $[0, 4]$.
+> **Exercise 4 (The argmax of a scaled quadratic)** Let $f(x) = 5\,x(4 - x)$ for $x \in [0, 4]$. Find the [argmax](#def-argmax) of $f$ over $[0, 4]$.
 
 > **NOTE:**
 >
-> *Solution 3*. Completing the [square](algebra-basics.llms.md#def-square) gives
+> *Solution 4*. Completing the [square](algebra-basics.llms.md#def-square) gives
 >
 > $$\begin{aligned}
 > f(x) &= 5\,(4x - x^2) \\
@@ -324,13 +552,13 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Theorem 9 (A positive multiple has the same argmax)** Let $g : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) and let $c > 0$. Then
+> **Theorem 10 (A positive multiple has the same argmax)** Let $g : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) and let $c > 0$. Then
 >
 > $$\arg \max_{x \in A} c\,g(x) = \arg \max_{x \in A} g(x).$$
 
 > **NOTE:**
 >
-> *Proof*. Let $x^* \in A$. By [Definition 15](#def-argmax), $x^*$ is in the [argmax](#def-argmax) of $c\,g$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $c\,g(a) \le c\,g(x^*)$ for every $a \in A$.
+> *Proof*. Let $x^* \in A$. By [Definition 17](#def-argmax), $x^*$ is in the [argmax](#def-argmax) of $c\,g$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $c\,g(a) \le c\,g(x^*)$ for every $a \in A$.
 >
 > Suppose $g(a) \le g(x^*)$. If $g(a) = g(x^*)$, then $c\,g(a) = c\,g(x^*)$. If $g(a) < g(x^*)$, then $c\,g(a) < c\,g(x^*)$ by [Theorem 7](#thm-mult-ineq). Either way, $c\,g(a) \le c\,g(x^*)$.
 >
@@ -340,33 +568,33 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 11 (A quadratic and its positive multiple)** With $g(x) = x(4 - x)$ of [Exercise 2](#exr-argmax-quadratic) and $f = 5\,g$ of [Exercise 3](#exr-argmax-scaled-quadratic), [Theorem 9](#thm-argmax-positive-multiple) (with $c = 5$) gives $\arg \max_{x \in [0, 4]} f(x) = \arg \max_{x \in [0, 4]} g(x) = \mathopen{}\left\{2\right\}\mathclose{}$, the same [argmax](#def-argmax) as the exercises found. The largest [values](https://morrison-lab.github.io/mcs/functions.html#def-value) differ, $f(2) = 20$ and $g(2) = 4$, so only the argmax is unchanged by the multiple.
+> **Example 14 (A quadratic and its positive multiple)** With $g(x) = x(4 - x)$ of [Exercise 3](#exr-argmax-quadratic) and $f = 5\,g$ of [Exercise 4](#exr-argmax-scaled-quadratic), [Theorem 10](#thm-argmax-positive-multiple) (with $c = 5$) gives $\arg \max_{x \in [0, 4]} f(x) = \arg \max_{x \in [0, 4]} g(x) = \mathopen{}\left\{2\right\}\mathclose{}$, the same [argmax](#def-argmax) as the exercises found. The largest [values](https://morrison-lab.github.io/mcs/functions.html#def-value) differ, $f(2) = 20$ and $g(2) = 4$, so only the argmax is unchanged by the multiple.
 
 > **NOTE:**
 >
-> **Definition 16 (Positive part of a function)** Let $S$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set), and let $f : S \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). The **positive part** of $f$ is the non-negative function
+> **Definition 18 (Positive part of a function)** Let $S$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set), and let $f : S \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). The **positive part** of $f$ is the non-negative function
 >
 > $$f^{+}(s) \stackrel{\text{def}}{=}\max\mathopen{}\left\{f(s), 0\right\}\mathclose{}.$$
 
 > **NOTE:**
 >
-> **Example 12 (The positive part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [positive part](#def-positive-negative-parts) is $f^{+}(x) = \max\mathopen{}\left\{x, 0\right\}\mathclose{}$. At $x = 3$, $f^{+}(3) = \max\mathopen{}\left\{3, 0\right\}\mathclose{} = 3$, and at $x = -2$, $f^{+}(-2) = \max\mathopen{}\left\{-2, 0\right\}\mathclose{} = 0$.
+> **Example 15 (The positive part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [positive part](#def-positive-negative-parts) is $f^{+}(x) = \max\mathopen{}\left\{x, 0\right\}\mathclose{}$. At $x = 3$, $f^{+}(3) = \max\mathopen{}\left\{3, 0\right\}\mathclose{} = 3$, and at $x = -2$, $f^{+}(-2) = \max\mathopen{}\left\{-2, 0\right\}\mathclose{} = 0$.
 
 > **NOTE:**
 >
-> **Definition 17 (Negative part of a function)** For $f$ as in [Definition 16](#def-positive-negative-parts), the **negative part** of $f$ is the non-negative [function](https://morrison-lab.github.io/mcs/functions.html#def-function)
+> **Definition 19 (Negative part of a function)** For $f$ as in [Definition 18](#def-positive-negative-parts), the **negative part** of $f$ is the non-negative [function](https://morrison-lab.github.io/mcs/functions.html#def-function)
 >
 > $$f^{-}(s) \stackrel{\text{def}}{=}\max\mathopen{}\left\{-f(s), 0\right\}\mathclose{}.$$
 
 > **NOTE:**
 >
-> **Example 13 (The negative part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [negative part](#def-negative-part) is $f^{-}(x) = \max\mathopen{}\left\{-x, 0\right\}\mathclose{}$. At $x = 3$, $f^{-}(3) = \max\mathopen{}\left\{-3, 0\right\}\mathclose{} = 0$, and at $x = -2$, $f^{-}(-2) = \max\mathopen{}\left\{2, 0\right\}\mathclose{} = 2$.
+> **Example 16 (The negative part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [negative part](#def-negative-part) is $f^{-}(x) = \max\mathopen{}\left\{-x, 0\right\}\mathclose{}$. At $x = 3$, $f^{-}(3) = \max\mathopen{}\left\{-3, 0\right\}\mathclose{} = 0$, and at $x = -2$, $f^{-}(-2) = \max\mathopen{}\left\{2, 0\right\}\mathclose{} = 2$.
 
-# 6 Global and local minimizers
+# 7 Global and local minimizers
 
 > **NOTE:**
 >
-> **Exercise 4 (A dip that is not the bottom)** Let $f(x) = x^3 - 3x$ for $x \in \mathbb{R}$.
+> **Exercise 5 (A dip that is not the bottom)** Let $f(x) = x^3 - 3x$ for $x \in \mathbb{R}$.
 >
 > 1.  Factor $f(x) - f(1)$ completely.
 > 2.  Use part 1 to compare $f(x)$ with $f(1)$ for every $x$ in the interval $(0, 2)$. Is $f(x)$ larger than, smaller than, or equal to $f(1)$, and for which $x$?
@@ -375,7 +603,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 5*.
 >
 > 1.  Since
 >
@@ -414,15 +642,15 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Definition 18 (Global minimizer)** Let $A \subseteq \mathbb{R}^p$ and let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A point $x^* \in A$ is a **global minimizer** of $f$ over $A$ if $f(x^*) \le f(x)$ for all $x \in A$.
+> **Definition 20 (Global minimizer)** Let $A \subseteq \mathbb{R}^p$ and let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A point $x^* \in A$ is a **global minimizer** of $f$ over $A$ if $f(x^*) \le f(x)$ for all $x \in A$.
 
 > **NOTE:**
 >
-> *Remark 5* (Global minimizers form the argmin). The global minimizers of $f$ are exactly the elements of $\arg \min_{x \in A} f(x)$ ([Definition 14](#def-argmin)). A function can have more than one global minimizer. For example, $f(x) = (x^2 - 1)^2$ on $\mathbb{R}$ satisfies $f(x) \ge 0$ for every $x$, and $f(x) = 0$ exactly when $x = -1$ or $x = 1$, so its global minimizers are $-1$ and $1$, and $\arg \min_{x \in \mathbb{R}} f(x) = \mathopen{}\left\{-1, 1\right\}\mathclose{}$.
+> *Remark 5* (Global minimizers form the argmin). The global minimizers of $f$ are exactly the elements of $\arg \min_{x \in A} f(x)$ ([Definition 16](#def-argmin)). A function can have more than one global minimizer. For example, $f(x) = (x^2 - 1)^2$ on $\mathbb{R}$ satisfies $f(x) \ge 0$ for every $x$, and $f(x) = 0$ exactly when $x = -1$ or $x = 1$, so its global minimizers are $-1$ and $1$, and $\arg \min_{x \in \mathbb{R}} f(x) = \mathopen{}\left\{-1, 1\right\}\mathclose{}$.
 
 > **NOTE:**
 >
-> **Definition 19 (Local minimizer)** Let $A \subseteq \mathbb{R}^p$ and let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A point $x^* \in A$ is a **local minimizer** of $f$ if there is a number $\delta> 0$ such that $f(x^*) \le f(x)$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x \in A$ in the [open ball](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball) ${B_{\delta}\mathopen{}\left(x^*\right)\mathclose{}}$ of radius $\delta$ around $x^*$.
+> **Definition 21 (Local minimizer)** Let $A \subseteq \mathbb{R}^p$ and let $f : A \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A point $x^* \in A$ is a **local minimizer** of $f$ if there is a number $\delta> 0$ such that $f(x^*) \le f(x)$ [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x \in A$ in the [open ball](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball) ${B_{\delta}\mathopen{}\left(x^*\right)\mathclose{}}$ of radius $\delta$ around $x^*$.
 
 > **NOTE:**
 >
@@ -430,11 +658,11 @@ You are welcome to switch between decimal and percent notation freely; just make
 >
 > Every [global minimizer](#def-global-minimizer) is a [local minimizer](#def-local-minimizer): take any $\delta> 0$. For example, $x^* = 0$ is a global minimizer of $f(x) = x^2$ on $\mathbb{R}$, so it is also a local minimizer.
 >
-> The [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) fails. In [Exercise 4](#exr-local-vs-global-min), $x^* = 1$ is a local minimizer of $f(x) = x^3 - 3x$ (take $\delta= 1$), but not a global one.
+> The [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) fails. In [Exercise 5](#exr-local-vs-global-min), $x^* = 1$ is a local minimizer of $f(x) = x^3 - 3x$ (take $\delta= 1$), but not a global one.
 
 > **NOTE:**
 >
-> **Example 14 (A point that is not a local minimizer)** For $f(x) = x^3 - 3x$, the point $x = -1$ is not a local minimizer. For any $t$,
+> **Example 17 (A point that is not a local minimizer)** For $f(x) = x^3 - 3x$, the point $x = -1$ is not a local minimizer. For any $t$,
 >
 > $$\begin{aligned}
 > f(-1 + t)
@@ -477,15 +705,17 @@ You are welcome to switch between decimal and percent notation freely; just make
 - [Definition 8 (Powers with exponent zero or a negative integer)](#def-power-integer)
 - [Definition 9 (Square root)](#def-square-root)
 - [Definition 10 (Absolute value of a real number)](#def-absolute-value)
-- [Definition 11 (Percent)](#def-percent)
-- [Definition 12 (Minimum)](#def-minimum)
-- [Definition 13 (Maximum)](#def-maximum)
-- [Definition 14 (Argmin)](#def-argmin)
-- [Definition 15 (Argmax)](#def-argmax)
-- [Definition 16 (Positive part of a function)](#def-positive-negative-parts)
-- [Definition 17 (Negative part of a function)](#def-negative-part)
-- [Definition 18 (Global minimizer)](#def-global-minimizer)
-- [Definition 19 (Local minimizer)](#def-local-minimizer)
+- [Definition 11 (Signed difference)](#def-signed-difference)
+- [Definition 12 (Unsigned difference)](#def-unsigned-difference)
+- [Definition 13 (Percent)](#def-percent)
+- [Definition 14 (Minimum)](#def-minimum)
+- [Definition 15 (Maximum)](#def-maximum)
+- [Definition 16 (Argmin)](#def-argmin)
+- [Definition 17 (Argmax)](#def-argmax)
+- [Definition 18 (Positive part of a function)](#def-positive-negative-parts)
+- [Definition 19 (Negative part of a function)](#def-negative-part)
+- [Definition 20 (Global minimizer)](#def-global-minimizer)
+- [Definition 21 (Local minimizer)](#def-local-minimizer)
 
 Back to top
 
@@ -513,12 +743,32 @@ Wikipedia contributors, “Absolute value — Wikipedia, the free encyclopedia.�
 
 \[6\]
 
-Wikipedia contributors, “Percentage — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Percentage>
+Wiktionary contributors, “Difference — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/difference>
 
 \[7\]
 
-Wikipedia contributors, “Maxima and minima — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Maxima_and_minima>
+Wikipedia contributors, “Subtraction — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Subtraction>
 
 \[8\]
+
+Wiktionary contributors, “Signed — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/signed>
+
+\[9\]
+
+Wiktionary contributors, “Unsigned — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/unsigned>
+
+\[10\]
+
+Wikipedia contributors, “Absolute difference — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Absolute_difference>
+
+\[11\]
+
+Wikipedia contributors, “Percentage — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Percentage>
+
+\[12\]
+
+Wikipedia contributors, “Maxima and minima — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Maxima_and_minima>
+
+\[13\]
 
 Wikipedia contributors, “Arg max — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Arg_max>

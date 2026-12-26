@@ -509,7 +509,7 @@
    "kind": "def",
    "title": "Argmax",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "mds/algebra-basics#def-argmin",
@@ -519,7 +519,7 @@
    "kind": "def",
    "title": "Argmin",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "mds/algebra-basics#def-global-minimizer",
@@ -529,7 +529,7 @@
    "kind": "def",
    "title": "Global minimizer",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "mds/algebra-basics#def-identity",
@@ -549,7 +549,7 @@
    "kind": "def",
    "title": "Local minimizer",
    "external": false,
-   "position": 27
+   "position": 30
   },
   {
    "id": "mds/algebra-basics#def-maximum",
@@ -559,7 +559,7 @@
    "kind": "def",
    "title": "Maximum",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "mds/algebra-basics#def-minimum",
@@ -569,7 +569,7 @@
    "kind": "def",
    "title": "Minimum",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "mds/algebra-basics#def-negative-part",
@@ -579,7 +579,7 @@
    "kind": "def",
    "title": "Negative part of a function",
    "external": false,
-   "position": 25
+   "position": 28
   },
   {
    "id": "mds/algebra-basics#def-non-strict-inequality",
@@ -599,7 +599,7 @@
    "kind": "def",
    "title": "Percent",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "mds/algebra-basics#def-positive-negative-parts",
@@ -609,7 +609,7 @@
    "kind": "def",
    "title": "Positive part of a function",
    "external": false,
-   "position": 24
+   "position": 27
   },
   {
    "id": "mds/algebra-basics#def-power",
@@ -652,6 +652,16 @@
    "position": 15
   },
   {
+   "id": "mds/algebra-basics#def-signed-difference",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-signed-difference",
+   "kind": "def",
+   "title": "Signed difference",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -682,6 +692,16 @@
    "position": 3
   },
   {
+   "id": "mds/algebra-basics#def-unsigned-difference",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-unsigned-difference",
+   "kind": "def",
+   "title": "Unsigned difference",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "mds/algebra-basics#thm-add-ineq",
    "site": "mds",
    "page": "algebra-basics",
@@ -699,7 +719,17 @@
    "kind": "thm",
    "title": "A positive multiple has the same argmax",
    "external": false,
-   "position": 23
+   "position": 26
+  },
+  {
+   "id": "mds/algebra-basics#thm-difference-order",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "thm-difference-order",
+   "kind": "thm",
+   "title": "Swapping two numbers reverses the sign of their signed difference and keeps their unsigned difference",
+   "external": false,
+   "position": 20
   },
   {
    "id": "mds/algebra-basics#thm-equal-trans",
@@ -3682,8 +3712,28 @@
    "mcs/number-systems#def-real-numbers"
   ],
   [
+   "mds/algebra-basics#def-unsigned-difference",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-basics#def-unsigned-difference",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
    "mds/algebra-basics#thm-argmax-positive-multiple",
    "mcs/functions#def-function"
+  ],
+  [
+   "mds/algebra-basics#thm-difference-order",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-basics#thm-difference-order",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "mds/algebra-basics#thm-difference-order",
+   "mds/algebra-basics#def-unsigned-difference"
   ],
   [
    "mds/algebra-complex#cor-count-roots",
