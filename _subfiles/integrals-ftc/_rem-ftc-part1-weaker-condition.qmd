@@ -5,7 +5,7 @@
 but not a [necessary](@mcs:def-necessary-condition) one.
 More generally, let $\genfn$ be [integrable](calculus-integration.qmd#def-integrable) on $[\lowend, \highend]$,
 and let $\antideriv$ be its [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $\lowend$.
-Then @eq-ftc-deriv-of-integral holds at every $\realvar \in [\lowend, \highend]$
+Then $\antideriv$ has [derivative](calculus-derivatives.qmd#def-derivative) $\genfnf{\realvar}$ at every $\realvar \in [\lowend, \highend]$
 where $\genfn$ is [continuous at](calculus-integration.qmd#def-continuous) $\realvar$,
 even if $\genfn$ has [jump discontinuities](calculus-integration.qmd#def-jump-discontinuity) elsewhere
 [@rudin1976principles, Theorem 6.20, p. 133].
