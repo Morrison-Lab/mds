@@ -11,7 +11,9 @@ so the arrow of a negative signed difference goes left and the arrow of a positi
 
 ```{r}
 #| label: fig-signed-difference
-#| fig-cap: "The signed differences 2 - 5 and 5 - 2 as arrows on a number line: they have the same length and point in opposite directions"
+#| fig-cap: >-
+#|   The signed differences 2 - 5 and 5 - 2 as arrows on a number line:
+#|   they have the same length and point in opposite directions
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
@@ -32,7 +34,9 @@ differences <- tibble::tribble(
     subtraction = "Signed difference"
   )
 
-arrow_head <- grid::arrow(length = grid::unit(0.3, "cm"))
+arrow_size <- grid::unit(0.3, "cm")
+arrow_head <- grid::arrow(length = arrow_size)
+axis_limits <- c(0, 7)
 
 differences |>
   ggplot2::ggplot() +
@@ -43,7 +47,7 @@ differences |>
     yend = subtraction
   ) +
   ggplot2::geom_segment(arrow = arrow_head, linewidth = 1) +
-  ggplot2::scale_x_continuous(limits = c(0, 7), n.breaks = 8)
+  ggplot2::scale_x_continuous(limits = axis_limits, n.breaks = 8)
 ```
 
 :::

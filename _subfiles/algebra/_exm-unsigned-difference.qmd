@@ -20,7 +20,9 @@ and below $5$ each one is the negative of the other.
 
 ```{r}
 #| label: fig-unsigned-difference
-#| fig-cap: "The signed difference x - 5 and the unsigned difference |x - 5| for each number x from 0 to 8"
+#| fig-cap: >-
+#|   The signed difference x - 5 and the unsigned difference |x - 5|
+#|   for each number x from 0 to 8
 #| code-fold: true
 #| echo: !expr knitr::is_html_output()
 #| message: false
