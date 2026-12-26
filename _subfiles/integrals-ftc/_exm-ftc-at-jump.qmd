@@ -16,7 +16,8 @@ $$\antiderivf{\realvar} = \begin{cases}
 At every [point](@lads:def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.qmd#def-integrand) is [continuous](calculus-integration.qmd#def-continuous),
 so @thm-ftc-at-continuity-point applies:
 the [slope](algebra-polynomials.qmd#def-slope) of $\antideriv$ is $0$ before $1$ and $1$ after it.
-@thm-ftc-at-continuity-point does not apply at $1$, and there $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
+@thm-ftc-at-continuity-point does not apply at $1$,
+and there $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
 @fig-ftc-at-jump shows a corner, where the slope changes from $0$ to $1$.
 
 {{< slidebreak >}}

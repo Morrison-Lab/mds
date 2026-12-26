@@ -27,14 +27,16 @@ panel_names <- c("Integrand", "Integral from 0")
 input_grid <- seq(0, 3, by = 0.01)
 scaled_grid <- input_grid * sqrt(2)
 standard_area <- pnorm(scaled_grid) - 0.5
+integrand_height <- exp(-input_grid^2)
+integral_height <- sqrt(pi) * standard_area
 integrand_curve <- tibble::tibble(
   input = input_grid,
-  output = exp(-input_grid^2),
+  output = integrand_height,
   curve = panel_names[1]
 )
 integral_curve <- tibble::tibble(
   input = input_grid,
-  output = sqrt(pi) * standard_area,
+  output = integral_height,
   curve = panel_names[2]
 )
 
