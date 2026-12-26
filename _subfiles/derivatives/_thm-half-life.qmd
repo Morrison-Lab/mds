@@ -3,8 +3,8 @@
 
 If $A$ is a positive constant ($A > 0$) and $k$ is a negative constant ($k < 0$), <!-- check-term-links: allow: a constant here is a fixed real number, not the vcods sense of a vector constant with respect to another vector -->
 and $f(t) = A \expf{k t}$ for every [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
-so that $f$ shows [exponential decay](calculus-derivatives.qmd#def-exponential-decay),
-then the [half-life](calculus-derivatives.qmd#def-half-life) of $f$ is
+so that $f$ shows [exponential decay](#def-exponential-decay),
+then the [half-life](#def-half-life) of $f$ is
 
 $$
 T = \frac{\logf{2}}{-k}.

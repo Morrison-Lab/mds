@@ -1,34 +1,23 @@
 :::{#exm-difference-quotient}
 #### The difference quotient of $x^2$ at $1$
 
-For $f(x) = x^2$, $c = 1$, and $h \ne 0$,
+<!-- check-literal-math-letters: ignore-file: f, c and h are the function, the point and the step that every definition on this page uses -->
+
+For $f(x) = x^2$ and $h \ne 0$, the [difference quotient](#def-difference-quotient) at $1$ is:
 
 $$
 \ba
-\frac{f(1 + h) - f(1)}{h}
-&= \frac{(1 + h)^2 - 1}{h}
-&& \text{(substitute into } f \text{)}
-\\
-&= \frac{1 + 2h + h^2 - 1}{h}
-&& \text{(expand } (1 + h)^2 \text{)}
-\\
+\frac{\fwddiff{f}{1}{h}}{h}
 &= \frac{2h + h^2}{h}
-&& \text{(} 1 - 1 = 0 \text{)}
+&& \text{(@eq-forward-difference-square)}
 \\
-&= 2 + h,
+&= 2 + h
 && \text{(divide by } h \ne 0 \text{)}
 \ea
-$$
+$$ {#eq-difference-quotient-square}
 
-which tends to $2$ as $h \to 0$ (@def-limit).
-With $h = 0.1$ the difference quotient is $2 + 0.1 = 2.1$:
-the line through $(1, 1)$ and $(1.1, 1.21)$ has slope
-
-$$
-\begin{aligned}
-\tfrac{1.21 - 1}{0.1} &= \tfrac{0.21}{0.1} \\
-&= 2.1.
-\end{aligned}
-$$
+It [tends to](#def-limit) $2$ as $h \to 0$.
+A step of $h = 0.5$ gives $2 + 0.5 = 2.5$,
+the [slope](#def-slope) of the dashed line in @fig-forward-difference.
 
 :::
