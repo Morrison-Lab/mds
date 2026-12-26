@@ -7,16 +7,20 @@ Take $\genfnf{\intvar} = 2\intvar$ on $[0, 2]$.
 The [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
 
 $$
-\begin{aligned}
-\antiderivf{\realvar} \;
-&\eqdef\; \int_0^{\realvar} 2\intvar\,\diffl\intvar \; \\
-&=\; \realvar^2 - 0^2 \; \\
-&=\; \realvar^2,
-\end{aligned}
+\ba
+\antiderivf{\realvar}
+&= \int_0^{\realvar} 2\intvar\,\diffl\intvar
+&& \text{(second case of @eq-accumulation-function)}
+\\
+&= \realvar^2 - 0^2
+&& \text{(@thm-ftc-part2)}
+\\
+&= \realvar^2,
+&& \text{(subtract)}
+\ea
 $$ {#eq-accumulation-linear}
 
-where the second line is @thm-ftc-part2
-with the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
+where the second line uses the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
 So $\antiderivf{\realvar} = \realvar^2$, and indeed
 
 $$
