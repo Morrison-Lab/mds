@@ -7,9 +7,6 @@ Then
 
 $$\int_{\lowend}^{\highend} \genfnf{\realvar}\,\diffl\realvar = \antiderivf{\highend} - \antiderivf{\lowend}$$ {#eq-ftc-part2}
 
-The [accumulation function](calculus-ftc.qmd#def-accumulation-function) in @thm-ftc-part1 is one antiderivative of $\genfn$,
-and every other antiderivative gives the same difference.
-
 Equivalently, with the [upper limit](algebra-sums.qmd#def-upper-limit) $\highend$ replaced by any $\realvar \in [\lowend, \highend]$,
 integrating the [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ recovers the net change in $\antideriv$:
 

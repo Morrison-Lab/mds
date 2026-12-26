@@ -1,0 +1,8 @@
+:::{#rem-ftc-part2-any-antiderivative}
+#### Part 2 allows any antiderivative
+
+By @thm-ftc-part1, the [accumulation function](calculus-ftc.qmd#def-accumulation-function) of a [function](@mcs:def-function) $\genfn$ that is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$
+is one [antiderivative](calculus-integration.qmd#def-antiderivative) of $\genfn$.
+Every other antiderivative gives the same difference in @eq-ftc-part2.
+
+:::
