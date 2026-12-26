@@ -1,7 +1,9 @@
 :::{#def-factor-sum}
 #### Factoring a sum
 
-**Factoring a sum** is rewriting the [sum](algebra-sums.qmd#def-summation) as a product <!-- check-term-links: allow: a product of numbers, not of matrices -->
+<!-- def-prose-ok: a way of rewriting an expression, which has no formula of its own; the example shows one -->
+
+**Factoring a sum** is rewriting the [sum](#def-summation) as a product
 [@wikipedia_factorization; @wiktionary_factor].
 
 :::

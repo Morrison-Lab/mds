@@ -1,5 +1,6 @@
 :::{#sol-expand-product}
 
+<!-- restated-ok: the example after the definition restates this expansion -->
 <!-- no-figure: @fig-expand-product, in the example after the definition, draws the four pieces -->
 
 The area of the rectangle in @exr-expand-product is its width times its height:

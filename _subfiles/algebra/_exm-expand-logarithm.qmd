@@ -20,17 +20,29 @@ and they reach exactly as far as $\logf{72}$.
 #|   pieces, three labeled log(2), each about 0.69 long, and two labeled
 #|   log(3), each about 1.10 long.
 
-lengths_expanded <- tibble::tibble(
-  number = c(2, 2, 2, 3, 3),
-  end = cumsum(log(number)),
-  row = 1
-)
-length_whole <- tibble::tibble(number = 72, end = log(number), row = 2)
-log_pieces <- dplyr::bind_rows(lengths_expanded, length_whole) |>
+log_pieces <- tibble::tribble(
+  ~row, ~number,
+  1, 2,
+  1, 2,
+  1, 2,
+  1, 3,
+  1, 3,
+  2, 72
+) |>
   dplyr::mutate(
-    start = end - log(number),
+    length = log(number),
     piece = paste0("log(", number, ")")
-  )
+  ) |>
+  dplyr::mutate(
+    end = cumsum(length),
+    start = end - length,
+    middle = (start + end) / 2,
+    .by = row
+  ) |>
+  labelled::set_variable_labels(middle = "Natural logarithm")
+
+row_names <- c("Expanded", "One logarithm")
+no_title <- ggplot2::element_blank()
 
 log_pieces |>
   ggplot2::ggplot() +
@@ -42,13 +54,13 @@ log_pieces |>
     show.legend = FALSE
   ) +
   ggplot2::geom_text(
-    ggplot2::aes(x = (start + end) / 2, y = row, label = piece)
+    ggplot2::aes(x = middle, y = row, label = piece)
   ) +
   ggplot2::scale_y_continuous(
     breaks = 1:2, # check-unexplained-choices: allow
-    labels = c("Expanded", "One logarithm")
+    labels = row_names
   ) +
-  ggplot2::labs(x = "Natural logarithm", y = NULL)
+  ggplot2::theme(axis.title.y = no_title)
 ```
 
 :::

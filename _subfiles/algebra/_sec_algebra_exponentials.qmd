@@ -26,7 +26,7 @@
 
 {{< include /mds/_subfiles/algebra/_exm-natural-log.qmd >}}
 
-{{< slidebreak >}}
+# Powers and logarithms with any base {#sec-real-powers}
 
 {{< include /mds/_subfiles/algebra/_def-real-power.qmd >}}
 
@@ -58,7 +58,7 @@
 
 {{< include /mds/_subfiles/algebra/_rem-logarithm-formula.qmd >}}
 
-{{< slidebreak >}}
+# Rules of logarithms {#sec-log-rules}
 
 {{< include /mds/_subfiles/algebra/_thm-log-change-of-base.qmd >}}
 
@@ -86,7 +86,7 @@
 
 {{< include /mds/_subfiles/algebra/_thm-log-exp.qmd >}}
 
-{{< slidebreak >}}
+# Expanding and condensing logarithms {#sec-expand-condense-logarithms}
 
 {{< include /mds/_subfiles/algebra/_exr-expand-logarithm.qmd >}}
 
@@ -118,7 +118,7 @@
 
 {{< include /mds/_subfiles/algebra/_exm-condense-logarithm.qmd >}}
 
-{{< slidebreak >}}
+# Rules of exponents {#sec-exponent-rules}
 
 {{< include /mds/_subfiles/algebra/_thm-exp-sum.qmd >}}
 
@@ -150,7 +150,7 @@
 
 {{< include /mds/_subfiles/algebra/_rem-tarski-identities.qmd >}}
 
-{{< slidebreak >}}
+# Contour lines {#sec-contour-lines}
 
 {{< include /mds/_subfiles/algebra/_def-contour-line.qmd >}}
 

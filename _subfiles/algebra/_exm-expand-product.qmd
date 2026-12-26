@@ -26,7 +26,17 @@ pieces <- tibble::tribble(
   4, 7, 0, 4, "3 * x",
   0, 4, 4, 6, "2 * x",
   4, 7, 4, 6, "6"
-)
+) |>
+  dplyr::mutate(
+    middle_x = (left + right) / 2,
+    middle_y = (bottom + top) / 2
+  ) |>
+  labelled::set_variable_labels(middle_x = "Width", middle_y = "Height")
+
+width_middles <- c(2, 5.5)
+width_names <- c("x", "3")
+height_middles <- c(2, 5)
+height_names <- c("x", "2")
 
 pieces |>
   ggplot2::ggplot() +
@@ -38,19 +48,18 @@ pieces |>
     show.legend = FALSE
   ) +
   ggplot2::geom_text(
-    ggplot2::aes(x = (left + right) / 2, y = (bottom + top) / 2, label = area),
+    ggplot2::aes(x = middle_x, y = middle_y, label = area),
     parse = TRUE,
     size = 5
   ) +
   ggplot2::scale_x_continuous(
-    breaks = c(2, 5.5), # check-unexplained-choices: allow
-    labels = c("x", "3")
+    breaks = width_middles, # check-unexplained-choices: allow
+    labels = width_names
   ) +
   ggplot2::scale_y_continuous(
-    breaks = c(2, 5), # check-unexplained-choices: allow
-    labels = c("x", "2")
+    breaks = height_middles, # check-unexplained-choices: allow
+    labels = height_names
   ) +
-  ggplot2::labs(x = "Width", y = "Height") +
   ggplot2::coord_fixed()
 ```
 

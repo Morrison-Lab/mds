@@ -1,5 +1,6 @@
 :::{#sol-expand-logarithm}
 
+<!-- restated-ok: the example after the definition restates this sum -->
 <!-- no-figure: @fig-expand-logarithm, in the example after the definition, draws this sum -->
 
 Since $72 = 2^3 \cdot 3^2$,

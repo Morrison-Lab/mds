@@ -1,10 +1,12 @@
 :::{#def-expand-logarithm}
 #### Expanding a logarithm
 
-**Expanding a logarithm** of a product, <!-- check-term-links: allow: a product of numbers, not of matrices -->
-a [quotient](algebra-sums.qmd#def-quotient),
-or a [power](algebra-basics.qmd#def-power)
-is rewriting it as a [sum](algebra-sums.qmd#def-summation), a difference, or a multiple of simpler [logarithms](#def-natural-log)
+<!-- def-prose-ok: a way of rewriting an expression, which has no formula of its own; the example shows one -->
+
+**Expanding a logarithm** of a product,
+a [quotient](#def-quotient),
+or a [power](#def-power)
+is rewriting it as a [sum](#def-summation), a difference, or a multiple of simpler [logarithms](#def-natural-log)
 [@openstax_logarithmic_properties].
 
 :::

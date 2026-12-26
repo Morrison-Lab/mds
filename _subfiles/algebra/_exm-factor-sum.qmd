@@ -3,7 +3,7 @@
 
 @eq-expand-product [factors the sum](#def-factor-sum) $\realvar^2 + 5 \realvar + 6$ into $(\realvar + 3)(\realvar + 2)$
 when it is read from right to left.
-The factors show where the [sum](algebra-sums.qmd#def-summation) is $0$, as in @exr-factor-sum,
+The factors show where the [sum](#def-summation) is $0$, as in @exr-factor-sum,
 and @fig-factor-sum marks the two inputs.
 The [expanded product](#def-expand-product) shows the sum's value at $\realvar = 0$ instead, which is $6$.
 
@@ -24,11 +24,13 @@ The [expanded product](#def-expand-product) shows the sum's value at $\realvar =
 x_values <- seq(-5.5, 0.5, length.out = 201)
 curve <- tibble::tibble(x = x_values, value = (x + 3) * (x + 2)) |>
   labelled::set_variable_labels(x = "Input, x", value = "Value of the sum")
-marked_inputs <- tibble::tibble(
-  x = c(-3, -2, 0),
-  value = (x + 3) * (x + 2),
-  form = c("Factored form", "Factored form", "Expanded form")
-)
+marked_inputs <- tibble::tribble(
+  ~x, ~form,
+  -3, "Factored form",
+  -2, "Factored form",
+  0, "Expanded form"
+) |>
+  dplyr::mutate(value = (x + 3) * (x + 2))
 
 curve |>
   ggplot2::ggplot() +

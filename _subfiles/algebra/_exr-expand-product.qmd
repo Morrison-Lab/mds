@@ -3,6 +3,6 @@
 
 A rectangle has width $\realvar + 3$ and height $\realvar + 2$, where $\realvar > 0$.
 
-Write its area without parentheses.
+Express its area as a [sum](#def-summation) with no parentheses.
 
 :::
