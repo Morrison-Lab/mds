@@ -21,9 +21,9 @@ $$
 \ea
 $$ {#eq-accumulation-constant}
 
-@eq-accumulation-constant also holds at $\realvar = 0$, since $2 \cd 0 = 0$.
-So $\antiderivf{\realvar} = 2 \realvar$ for every $\realvar \in [0, 3]$.
-Its value at $\realvar = 1.5$ is
+At $\realvar = 0$, $2 \realvar$ is also $0$,
+so $\antiderivf{\realvar} = 2 \realvar$ for every $\realvar \in [0, 3]$.
+The value of $\antideriv$ at $\realvar = 1.5$ is
 
 $$
 \ba
