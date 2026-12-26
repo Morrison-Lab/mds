@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:45:26 (PST)
+Last modified: 2026-12-25 20:46:21 (PST)
 
 Learning a piece of mathematics has two parts: carrying out its steps correctly, and knowing what the steps and the answer say. You may wonder which part should come first. Mathematicians, teachers, and researchers have given different answers.
 

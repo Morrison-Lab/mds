@@ -2682,6 +2682,26 @@
    "position": 6
   },
   {
+   "id": "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "cor-ftc-deriv-of-integral",
+   "kind": "cor",
+   "title": "The derivative of an integral with respect to its upper limit is the integrand at that limit",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "cor-ftc-integral-of-deriv",
+   "kind": "cor",
+   "title": "The integral of a derivative is the net change of the function",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "mds/calculus-ftc#def-accumulation-function",
    "site": "mds",
    "page": "calculus-ftc",
@@ -2699,7 +2719,7 @@
    "kind": "def",
    "title": "Evaluation bracket",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "mds/calculus-ftc#def-gamma-function",
@@ -2709,7 +2729,17 @@
    "kind": "def",
    "title": "Gamma function",
    "external": false,
-   "position": 7
+   "position": 10
+  },
+  {
+   "id": "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-at-continuity-point",
+   "kind": "thm",
+   "title": "An accumulation function has the integrand as its derivative wherever the integrand is continuous",
+   "external": false,
+   "position": 1
   },
   {
    "id": "mds/calculus-ftc#thm-ftc-part1",
@@ -2719,7 +2749,7 @@
    "kind": "thm",
    "title": "Fundamental Theorem of Calculus, Part 1 (derivative of an integral)",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "mds/calculus-ftc#thm-ftc-part2",
@@ -2729,7 +2759,7 @@
    "kind": "thm",
    "title": "Fundamental Theorem of Calculus, Part 2 (evaluation theorem)",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "mds/calculus-ftc#thm-int-uniform-convolution",
@@ -2739,7 +2769,7 @@
    "kind": "thm",
    "title": "Convolution of two uniform densities",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "mds/calculus-ftc#thm-integral-even-function",
@@ -2749,7 +2779,7 @@
    "kind": "thm",
    "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "mds/calculus-ftc#thm-integral-odd-function",
@@ -2759,7 +2789,7 @@
    "kind": "thm",
    "title": "The integral of an odd function over a symmetric interval is zero",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "mds/calculus-integration#def-antiderivative",
@@ -5024,6 +5054,70 @@
    "mds/measures-product#def-product-sigma-algebra"
   ],
   [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/algebra-sums#def-upper-limit"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/calculus-ftc#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-derivatives#def-leibniz-notation"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-ftc#thm-ftc-part2"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-integration#def-antiderivative"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-ftc#def-accumulation-function",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-ftc#def-accumulation-function",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
    "mds/calculus-ftc#def-evaluation-bracket",
    "mds/algebra-sums#def-limits-of-integration"
   ],
@@ -5036,12 +5130,96 @@
    "mcs/functions#def-graph"
   ],
   [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-derivatives#def-one-sided-limit"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-ftc#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-derivatives#def-one-sided-limit"
+  ],
+  [
    "mds/calculus-ftc#thm-ftc-part1",
    "mds/calculus-ftc#def-accumulation-function"
   ],
   [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-ftc#thm-ftc-at-continuity-point"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
    "mds/calculus-ftc#thm-ftc-part2",
-   "mds/calculus-ftc#thm-ftc-part1"
+   "mds/calculus-integration#def-antiderivative"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mds/calculus-integration#def-riemann-integral"
   ],
   [
    "mds/calculus-ftc#thm-integral-even-function",
