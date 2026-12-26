@@ -23,7 +23,7 @@ $$ {#eq-accumulation-linear}
 where the second line uses the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
 At $\realvar = 0$, both $\antiderivf{\realvar}$ and $\realvar^2$ are $0$,
 so $\antiderivf{\realvar} = \realvar^2$ for every $\realvar \in [0, 2]$.
-The derivative of $\antideriv$ is
+The [derivative](calculus-derivatives.qmd#def-derivative) of $\antideriv$ is
 
 $$
 \ba
