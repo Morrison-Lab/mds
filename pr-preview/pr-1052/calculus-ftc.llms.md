@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 18:28:26 (PST)
+Last modified: 2026-12-25 20:07:51 (PST)
 
 # 1 The accumulation function
 
@@ -31,12 +31,12 @@ Last modified: 2026-12-25 18:28:26 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (The accumulation function of a constant)** Let ${g\mathopen{}\left(u\right)\mathclose{}} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.llms.md#def-integrable) ([Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant)). For $x\in (0, 3]$, the computation of [Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant), with the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[0, 3]$ replaced by $[0, x]$, gives
+> **Example 1 (The accumulation function of a constant)** Let ${g\mathopen{}\left(u\right)\mathclose{}} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.llms.md#def-integrable) ([Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant)). Let $G$ be its [accumulation function](#def-accumulation-function) from $0$. The first case of [Equation 1](#eq-accumulation-function) gives ${G\mathopen{}\left(0\right)\mathclose{}} = 0$. For $x\in (0, 3]$, the computation of [Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant), with the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[0, 3]$ replaced by $[0, x]$, gives
 >
 > $$\begin{aligned}
 > {G\mathopen{}\left(x\right)\mathclose{}}
 > &= \int_0^{x} 2\,du
-> && \text{(definition of the accumulation function)}
+> && \text{(second case of }\href{#eq-accumulation-function}{\text{Equation~1}}\text{)}
 > \\
 > &= 2 \cdot(x- 0)
 > && \text{(every Riemann sum is } 2 \text{ times the total width } x- 0 \text{)}
@@ -46,11 +46,15 @@ Last modified: 2026-12-25 18:28:26 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> By definition ${G\mathopen{}\left(0\right)\mathclose{}} = 0$, which is also $2 \cdot 0$. For example,
+> At $x= 0$, both ${G\mathopen{}\left(x\right)\mathclose{}}$ and $2 x$ are $0$, so ${G\mathopen{}\left(x\right)\mathclose{}} = 2 x$ for every $x\in [0, 3]$. The value of $G$ at $x= 1.5$ is
 >
 > $$\begin{aligned}
-> {G\mathopen{}\left(1.5\right)\mathclose{}} &= 2 \cdot 1.5 \\
+> {G\mathopen{}\left(1.5\right)\mathclose{}}
+> &= 2 \cdot 1.5
+> && \text{(}\href{#eq-accumulation-constant}{\text{Equation~2}}\text{ at } x= 1.5 \text{)}
+> \\
 > &= 3,
+> && \text{(multiply)}
 > \end{aligned}
 > \tag{3}$$
 >
@@ -303,9 +307,14 @@ Last modified: 2026-12-25 18:28:26 (PST)
 >
 > $$\begin{aligned}
 > \int_1^3 2u\,du
-> &= {G\mathopen{}\left(3\right)\mathclose{}} - {G\mathopen{}\left(1\right)\mathclose{}} \\
-> &= 9 - 1 \\
+> &= {G\mathopen{}\left(3\right)\mathclose{}} - {G\mathopen{}\left(1\right)\mathclose{}}
+> && \text{(}\href{#cor-ftc-integral-of-deriv}{\text{Corollary~2}}\text{)}
+> \\
+> &= 3^2 - 1^2
+> && \text{(} {G\mathopen{}\left(u\right)\mathclose{}} = u^2 \text{)}
+> \\
 > &= 8.
+> && \text{(arithmetic)}
 > \end{aligned}
 > \tag{16}$$
 
@@ -313,21 +322,30 @@ Last modified: 2026-12-25 18:28:26 (PST)
 >
 > **Example 5 (FTC Part 1 visualized: accumulation function for** ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$)  
 >
-> Take ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ on $[0, 2]$. The [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
+> Take ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ on $[0, 2]$. For $x\in (0, 2]$, the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
 >
 > $$\begin{aligned}
-> {G\mathopen{}\left(x\right)\mathclose{}} \;
-> &\stackrel{\text{def}}{=}\; \int_0^{x} 2u\,du\; \\
-> &=\; x^2 - 0^2 \; \\
-> &=\; x^2,
+> {G\mathopen{}\left(x\right)\mathclose{}}
+> &= \int_0^{x} 2u\,du
+> && \text{(second case of }\href{#eq-accumulation-function}{\text{Equation~1}}\text{)}
+> \\
+> &= x^2 - 0^2
+> && \text{(}\href{#thm-ftc-part2}{\text{Theorem~3}}\text{)}
+> \\
+> &= x^2,
+> && \text{(subtract)}
 > \end{aligned}
 > \tag{17}$$
 >
-> where the second line is [Theorem 3](#thm-ftc-part2) with the [antiderivative](calculus-integration.llms.md#def-antiderivative) $u^2$ of $2u$. So ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$, and indeed
+> where the second line uses the [antiderivative](calculus-integration.llms.md#def-antiderivative) $u^2$ of $2u$. At $x= 0$, both ${G\mathopen{}\left(x\right)\mathclose{}}$ and $x^2$ are $0$, so ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$ for every $x\in [0, 2]$. The [derivative](calculus-derivatives.llms.md#def-derivative) of $G$ is
 >
 > $$\begin{aligned}
-> G'\mathopen{}\left(x\right)\mathclose{} &= 2x\\
+> G'\mathopen{}\left(x\right)\mathclose{}
+> &= 2x
+> && \text{(}\href{calculus-derivatives.html#thm-deriv-polynomial}{\text{Theorem~3 in Derivatives}}\text{)}
+> \\
 > &= {g\mathopen{}\left(x\right)\mathclose{}},
+> && \text{(} {g\mathopen{}\left(u\right)\mathclose{}} = 2u\text{)}
 > \end{aligned}
 > \tag{18}$$
 >

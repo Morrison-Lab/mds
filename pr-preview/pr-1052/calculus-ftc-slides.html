@@ -370,7 +370,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 18:28:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 20:07:51 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-accumulation-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The accumulation function</h2>
 </section><section class="slide level2"><div id="def-accumulation-function" class="theorem definition">
@@ -383,12 +383,12 @@
 <!-- wiktionary-link: allow: Wikipedia's entry for this name is about compound interest -->
 </div>
 </section><section class="slide level2"><div id="exm-accumulation-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The accumulation function of a constant)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2\)</span> on <span class="math inline">\([0, 3]\)</span>, which is <a href="./calculus-integration.html#def-integrable">Riemann integrable</a> (<a href="./calculus-integration.html#exm-integrable-constant">Example&nbsp;12 in Antiderivatives and Integrability</a>). For <span class="math inline">\(x\in (0, 3]\)</span>, the computation of <a href="./calculus-integration.html#exm-integrable-constant">Example&nbsp;12 in Antiderivatives and Integrability</a>, with the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\([0, 3]\)</span> replaced by <span class="math inline">\([0, x]\)</span>, gives</p>
+<p><span class="theorem-title"><strong>Example 1 (The accumulation function of a constant)</strong></span> Let <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2\)</span> on <span class="math inline">\([0, 3]\)</span>, which is <a href="./calculus-integration.html#def-integrable">Riemann integrable</a> (<a href="./calculus-integration.html#exm-integrable-constant">Example&nbsp;12 in Antiderivatives and Integrability</a>). Let <span class="math inline">\(G\)</span> be its <a href="#/def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span>. The first case of <a href="#/eq-accumulation-function" class="quarto-xref">Equation&nbsp;1</a> gives <span class="math inline">\({G\mathopen{}\left(0\right)\mathclose{}} = 0\)</span>. For <span class="math inline">\(x\in (0, 3]\)</span>, the computation of <a href="./calculus-integration.html#exm-integrable-constant">Example&nbsp;12 in Antiderivatives and Integrability</a>, with the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\([0, 3]\)</span> replaced by <span class="math inline">\([0, x]\)</span>, gives</p>
 <p><span id="eq-accumulation-constant"><span class="math display">\[
 \begin{aligned}
 {G\mathopen{}\left(x\right)\mathclose{}}
 &amp;= \int_0^{x} 2\,du
-&amp;&amp; \text{(definition of the accumulation function)}
+&amp;&amp; \text{(second case of }\href{#eq-accumulation-function}{\text{Equation~1}}\text{)}
 \\
 &amp;= 2 \cdot(x- 0)
 &amp;&amp; \text{(every Riemann sum is } 2 \text{ times the total width } x- 0 \text{)}
@@ -397,11 +397,15 @@
 &amp;&amp; \text{(subtract)}
 \end{aligned}
 \tag{2}\]</span></span></p>
-<p>By definition <span class="math inline">\({G\mathopen{}\left(0\right)\mathclose{}} = 0\)</span>, which is also <span class="math inline">\(2 \cdot 0\)</span>. For example,</p>
+<p>At <span class="math inline">\(x= 0\)</span>, both <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}}\)</span> and <span class="math inline">\(2 x\)</span> are <span class="math inline">\(0\)</span>, so <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}} = 2 x\)</span> for every <span class="math inline">\(x\in [0, 3]\)</span>. The value of <span class="math inline">\(G\)</span> at <span class="math inline">\(x= 1.5\)</span> is</p>
 <p><span id="eq-accumulation-constant-value"><span class="math display">\[
 \begin{aligned}
-{G\mathopen{}\left(1.5\right)\mathclose{}} &amp;= 2 \cdot 1.5 \\
+{G\mathopen{}\left(1.5\right)\mathclose{}}
+&amp;= 2 \cdot 1.5
+&amp;&amp; \text{(}\href{#eq-accumulation-constant}{\text{Equation~2}}\text{ at } x= 1.5 \text{)}
+\\
 &amp;= 3,
+&amp;&amp; \text{(multiply)}
 \end{aligned}
 \tag{3}\]</span></span></p>
 <p>the area of a rectangle of height <span class="math inline">\(2\)</span> and width <span class="math inline">\(1.5\)</span> (<a href="#/fig-accumulation-constant" class="quarto-xref">Figure&nbsp;1</a>).</p>
@@ -632,29 +636,43 @@ Figure&nbsp;3: The <a href="./calculus-integration.html#def-integrand">integrand
 <p><span id="eq-exm-ftc-integral-of-deriv"><span class="math display">\[
 \begin{aligned}
 \int_1^3 2u\,du
-&amp;= {G\mathopen{}\left(3\right)\mathclose{}} - {G\mathopen{}\left(1\right)\mathclose{}} \\
-&amp;= 9 - 1 \\
+&amp;= {G\mathopen{}\left(3\right)\mathclose{}} - {G\mathopen{}\left(1\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#cor-ftc-integral-of-deriv}{\text{Corollary~2}}\text{)}
+\\
+&amp;= 3^2 - 1^2
+&amp;&amp; \text{(} {G\mathopen{}\left(u\right)\mathclose{}} = u^2 \text{)}
+\\
 &amp;= 8.
+&amp;&amp; \text{(arithmetic)}
 \end{aligned}
 \tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ftc-part1-accumulation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (FTC Part 1 visualized: accumulation function for <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span>)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
-<p>Take <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span> on <span class="math inline">\([0, 2]\)</span>. The <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span> is</p>
+<p>Take <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span> on <span class="math inline">\([0, 2]\)</span>. For <span class="math inline">\(x\in (0, 2]\)</span>, the <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span> is</p>
 <p><span id="eq-accumulation-linear"><span class="math display">\[
 \begin{aligned}
-{G\mathopen{}\left(x\right)\mathclose{}} \;
-&amp;\stackrel{\text{def}}{=}\; \int_0^{x} 2u\,du\; \\
-&amp;=\; x^2 - 0^2 \; \\
-&amp;=\; x^2,
+{G\mathopen{}\left(x\right)\mathclose{}}
+&amp;= \int_0^{x} 2u\,du
+&amp;&amp; \text{(second case of }\href{#eq-accumulation-function}{\text{Equation~1}}\text{)}
+\\
+&amp;= x^2 - 0^2
+&amp;&amp; \text{(}\href{#thm-ftc-part2}{\text{Theorem~3}}\text{)}
+\\
+&amp;= x^2,
+&amp;&amp; \text{(subtract)}
 \end{aligned}
 \tag{17}\]</span></span></p>
-<p>where the second line is <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> with the <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> <span class="math inline">\(u^2\)</span> of <span class="math inline">\(2u\)</span>. So <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>, and indeed</p>
+<p>where the second line uses the <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> <span class="math inline">\(u^2\)</span> of <span class="math inline">\(2u\)</span>. At <span class="math inline">\(x= 0\)</span>, both <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}}\)</span> and <span class="math inline">\(x^2\)</span> are <span class="math inline">\(0\)</span>, so <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span> for every <span class="math inline">\(x\in [0, 2]\)</span>. The <a href="./calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(G\)</span> is</p>
 <p><span id="eq-accumulation-linear-derivative"><span class="math display">\[
 \begin{aligned}
-G'\mathopen{}\left(x\right)\mathclose{} &amp;= 2x\\
+G'\mathopen{}\left(x\right)\mathclose{}
+&amp;= 2x
+&amp;&amp; \text{(}\href{calculus-derivatives.html#thm-deriv-polynomial}{\text{Theorem~3 in Derivatives}}\text{)}
+\\
 &amp;= {g\mathopen{}\left(x\right)\mathclose{}},
+&amp;&amp; \text{(} {g\mathopen{}\left(u\right)\mathclose{}} = 2u\text{)}
 \end{aligned}
 \tag{18}\]</span></span></p>
 <p>as <a href="#/thm-ftc-part1" class="quarto-xref">Theorem&nbsp;2</a> predicts. <a href="#/fig-ftc-part1" class="quarto-xref">Figure&nbsp;4</a> shows <span class="math inline">\(g\)</span> and <span class="math inline">\(G\)</span> side by side. In <a href="#/fig-ftc-part1-left" class="quarto-xref">Figure&nbsp;4 (a)</a>, the area under the <a href="./calculus-integration.html#def-integrand">integrand</a> up to <span class="math inline">\(x\)</span> is <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}}\)</span>. In <a href="#/fig-ftc-part1-right" class="quarto-xref">Figure&nbsp;4 (b)</a>, the <a href="./calculus-derivatives.html#def-tangent-line">tangent slope</a> of the accumulation function at <span class="math inline">\(x\)</span> is <span class="math inline">\({g\mathopen{}\left(x\right)\mathclose{}} = 2x\)</span>.</p>
