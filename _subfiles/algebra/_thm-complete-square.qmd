@@ -15,7 +15,7 @@ $$ {#eq-complete-square}
 
 ::: proof
 
-Expand the right side of @eq-complete-square:
+[Expand](#def-expand-product) the right side of @eq-complete-square:
 
 $$
 \ba

@@ -1,0 +1,21 @@
+:::{#sol-expand-product}
+
+<!-- restated-ok: the example after the definition restates this expansion -->
+<!-- no-figure: @fig-expand-product, in the example after the definition, draws the four pieces -->
+
+The area of the rectangle in @exr-expand-product is its width times its height:
+
+$$
+\ba
+(\realvar + 3)(\realvar + 2)
+&= \realvar^2 + 2 \realvar + 3 \realvar + 6
+&& \text{(product of two sums)}
+\\
+&= \realvar^2 + 5 \realvar + 6
+&& \text{(combine like terms)}
+\ea
+$$ {#eq-expand-product}
+
+The first step is @thm-product-of-sums.
+
+:::

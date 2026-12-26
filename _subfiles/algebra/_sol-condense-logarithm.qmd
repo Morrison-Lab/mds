@@ -1,0 +1,25 @@
+:::{#sol-condense-logarithm}
+
+<!-- no-figure: @fig-condense-logarithm, in the example after the definition, draws this equation -->
+
+The left side of the equation in @exr-condense-logarithm is a single [logarithm](#def-natural-log):
+
+$$
+\ba
+2 \logf{\realvar} + \logf{5}
+&= \logf{\realvar^2} + \logf{5}
+&& \text{(logarithm of a power)}
+\\
+&= \logf{5 \realvar^2}
+&& \text{(logarithm of a product)}
+\ea
+$$ {#eq-condense-logarithm}
+
+The two steps are @thm-log-exp and @thm-log-prod.
+By @thm-exp-log-inverse,
+two positive numbers with the same logarithm are the same number,
+so $5 \realvar^2 = 45$ and $\realvar^2 = 9$.
+Since $\realvar > 0$,
+$\realvar = 3$.
+
+:::

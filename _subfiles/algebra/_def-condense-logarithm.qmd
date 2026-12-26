@@ -1,0 +1,11 @@
+:::{#def-condense-logarithm}
+#### Condensing logarithms
+
+<!-- def-prose-ok: a way of rewriting an expression, which has no formula of its own; the example shows one -->
+<!-- wiktionary-link: allow: the entry for condense has no mathematical sense; logarithms links to its definition here -->
+
+**Condensing logarithms** is rewriting a [sum](#def-summation), a difference, or a multiple of [logarithms](#def-natural-log)
+as a single logarithm
+[@openstax_logarithmic_properties].
+
+:::

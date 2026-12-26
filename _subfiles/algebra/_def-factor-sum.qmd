@@ -1,0 +1,10 @@
+:::{#def-factor-sum}
+#### Factoring a sum
+
+<!-- def-prose-ok: a way of rewriting an expression, which has no formula of its own; the example shows one -->
+<!-- wiktionary-link: allow: the entry for the -ing form only points to the verb, which is cited; sum links to its definition here -->
+
+**Factoring a sum** is rewriting the [sum](#def-summation) as a product
+[@wikipedia_factorization; @wiktionary_factor].
+
+:::

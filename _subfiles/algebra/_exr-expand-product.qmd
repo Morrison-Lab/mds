@@ -1,0 +1,9 @@
+:::{#exr-expand-product}
+#### The area of a rectangle in four pieces
+
+A rectangle has width $\realvar + 3$ and height $\realvar + 2$,
+where $\realvar > 0$.
+
+Express its area as a [sum](#def-summation) with no parentheses.
+
+:::

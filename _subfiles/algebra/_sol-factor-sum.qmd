@@ -1,0 +1,16 @@
+:::{#sol-factor-sum}
+
+<!-- no-figure: @fig-factor-sum, in the example after the definition, draws the curve and its two zeros -->
+
+By @eq-expand-product, the equation says that
+
+$$
+(\realvar + 3)(\realvar + 2) = 0.
+$$ {#eq-factor-sum}
+
+A product of two numbers is $0$
+only when one of them is $0$.
+So $\realvar + 3 = 0$ or $\realvar + 2 = 0$,
+which gives $\realvar = -3$ or $\realvar = -2$.
+
+:::

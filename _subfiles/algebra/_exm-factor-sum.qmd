@@ -1,0 +1,54 @@
+:::{#exm-factor-sum}
+#### Factoring $\realvar^2 + 5 \realvar + 6$
+
+@eq-expand-product [factors the sum](#def-factor-sum) $\realvar^2 + 5 \realvar + 6$ into $(\realvar + 3)(\realvar + 2)$
+when it is read from right to left.
+The factors show
+where the [sum](#def-summation) is $0$,
+as in @exr-factor-sum,
+and @fig-factor-sum marks the two inputs.
+The [expanded product](#def-expand-product) shows the sum's value at $\realvar = 0$ instead,
+which is $6$.
+
+```{r}
+#| label: fig-factor-sum
+#| fig-cap: >-
+#|   The curve of x² + 5x + 6, which is 0 at x = -3 and x = -2, where one of
+#|   its factors is 0, and 6 at x = 0
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| message: false
+#| warning: false
+#| fig-height: 3.5
+#| fig-width: 5
+#| fig-alt: >-
+#|   A parabola that opens upward for x from -5.5 to 0.5. Two triangles
+#|   mark where it crosses the horizontal axis, at x = -3 and x = -2. A
+#|   circle marks its value 6 at x = 0.
+
+x_values <- seq(-5.5, 0.5, length.out = 201)
+curve <- tibble::tibble(x = x_values, value = (x + 3) * (x + 2)) |>
+  labelled::set_variable_labels(x = "Input, x", value = "Value of the sum")
+marked_inputs <- tibble::tribble(
+  ~x, ~form,
+  -3, "Factored form",
+  -2, "Factored form",
+  0, "Expanded form"
+) |>
+  dplyr::mutate(value = (x + 3) * (x + 2)) |>
+  labelled::set_variable_labels(form = "Shown by the")
+
+curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 0, colour = "grey60") +
+  ggplot2::geom_point(
+    data = marked_inputs,
+    ggplot2::aes(colour = form, shape = form),
+    size = 3
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

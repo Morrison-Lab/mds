@@ -1,0 +1,11 @@
+:::{#def-expand-product}
+#### Expanding a product
+
+<!-- def-prose-ok: a way of rewriting an expression, which has no formula of its own; the example shows one -->
+<!-- wiktionary-link: allow: the entry for the -ing form only points to the verb, which is cited; product is the ordinary product of numbers -->
+
+**Expanding a product** is rewriting it as a [sum](#def-summation),
+by applying the [distributive law](#def-distributive) until no sum is left in parentheses
+[@wikipedia_polynomial_expansion; @wiktionary_expand].
+
+:::
