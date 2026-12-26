@@ -3,7 +3,7 @@
 
 Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$,
 and let $\antideriv$ be any [antiderivative](calculus-integration.qmd#def-antiderivative) of $\genfn$ on $[\lowend, \highend]$.
-Then the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ over $[\lowend, \highend]$ is the net change in $\antideriv$ over that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval):
+Then the [integral](calculus-integration.qmd#def-riemann-integral) of $\genfn$ over $[\lowend, \highend]$ is the net change in $\antideriv$ over that [interval](@mcs:def-interval):
 
 $$\int_{\lowend}^{\highend} \genfnf{\realvar}\,\diffl\realvar = \antiderivf{\highend} - \antiderivf{\lowend}$$ {#eq-ftc-part2}
 

@@ -9,7 +9,7 @@ We need no [antiderivative](calculus-integration.qmd#def-antiderivative) of $\ge
 $$\deriv{\realvar}\int_{0}^{\realvar} \exp{-\intvar^2}\,\diffl\intvar = \exp{-\realvar^2},
 \quad \all \realvar \in (0, \highend]$$ {#eq-exm-ftc-deriv-of-integral}
 
-In @fig-ftc-deriv-of-integral, the integral rises quickly where the integrand is large,
+In @fig-ftc-deriv-of-integral, the integral rises quickly where the [integrand](calculus-integration.qmd#def-integrand) is large,
 and levels off where the integrand is near $0$.
 
 {{< slidebreak >}}
@@ -48,8 +48,8 @@ integrand_curve |>
   ggplot2::theme_minimal()
 ```
 
-The integrand $\exp{-\intvar^2}$ and its integral from $0$.
-The height of the first curve is the slope of the second.
+The [integrand](calculus-integration.qmd#def-integrand) $\exp{-\intvar^2}$ and its [integral](calculus-integration.qmd#def-riemann-integral) from $0$.
+The height of the first curve is the [slope](algebra-polynomials.qmd#def-slope) of the second.
 :::
 
 ::::

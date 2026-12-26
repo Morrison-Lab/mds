@@ -17,6 +17,6 @@ $$\deriv{\realvar}\antiderivf{\realvar} = \genfnf{\realvar},
 ::: proof
 Since $\genfn$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[\lowend, \highend]$,
 it is integrable there, by @thm-cont-implies-int,
-and it is [continuous at](calculus-integration.qmd#def-continuous) every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval).
+and it is [continuous at](calculus-integration.qmd#def-continuous) every [point](@lads:def-real-coordinate-space) of the [interval](@mcs:def-interval).
 So @thm-ftc-at-continuity-point applies at every $\realvar \in [\lowend, \highend]$.
 :::

@@ -4,8 +4,8 @@
 
 Let $\genfn$ be [Riemann integrable on](calculus-integration.qmd#def-integrable) $[\lowend, \highend]$,
 and let $\antideriv$ be its [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $\lowend$.
-Let $\realvar$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $[\lowend, \highend]$ at which $\genfn$ is [continuous](calculus-integration.qmd#def-continuous)
-(from one side only, if $\realvar$ is an [endpoint](https://morrison-lab.github.io/mcs/sets.html#def-interval)).
+Let $\realvar$ be a [point](@lads:def-real-coordinate-space) of $[\lowend, \highend]$ at which $\genfn$ is [continuous](calculus-integration.qmd#def-continuous)
+(from one side only, if $\realvar$ is an [endpoint](@mcs:def-interval)).
 Then $\antideriv$ is [differentiable at](calculus-derivatives.qmd#def-differentiable) $\realvar$
 (from that side only, at an endpoint),
 and its [derivative](calculus-derivatives.qmd#def-derivative) there is the value of the [integrand](calculus-integration.qmd#def-integrand):
@@ -19,8 +19,8 @@ $$\antideriv'\paren{\realvar} = \genfnf{\realvar}$$ {#eq-ftc-at-continuity-point
 ::: proof
 Let $\tolout$ be a positive number ($\tolout > 0$).
 Since $\genfn$ is [continuous at](calculus-integration.qmd#def-continuous) $\realvar$, there is a positive number $\tolin$ such that
-$\genfn$ maps the part of the [open ball](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball) $\ball{\realvar}{\tolin}$ inside $[\lowend, \highend]$
-into the open ball $\ball{\genfnf{\realvar}}{\tolout}$:
+every input in $[\lowend, \highend]$ that lies in the [open ball](@vcods:def-ball) $\ball{\realvar}{\tolin}$
+has its output in the open ball $\ball{\genfnf{\realvar}}{\tolout}$:
 
 $$\genfnf{\intvar} \in \ball{\genfnf{\realvar}}{\tolout},
 \quad \all \intvar \in \ball{\realvar}{\tolin} \cap [\lowend, \highend]$$ {#eq-ftc-at-continuity-point-near}
@@ -40,20 +40,19 @@ $$
 $$ {#eq-ftc-at-continuity-point-quotient}
 
 By @eq-ftc-at-continuity-point-near, the last [integrand](calculus-integration.qmd#def-integrand) stays between $-\tolout$ and $\tolout$,
-so its [integral](calculus-integration.qmd#def-riemann-integral) over an [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) of width $h$ is between $-\tolout h$ and $\tolout h$.
+so its [integral](calculus-integration.qmd#def-riemann-integral) over an [interval](@mcs:def-interval) of width $h$ is between $-\tolout h$ and $\tolout h$.
 Dividing by $h$ gives
 
 <!-- check-ball-neighborhoods: allow: this bounds an error, and names no neighborhood -->
-
 $$\abs{\frac{\antiderivf{\realvar + h} - \antiderivf{\realvar}}{h} - \genfnf{\realvar}} \le \tolout$$ {#eq-ftc-at-continuity-point-bound}
 
-For a negative step $h$ with $\abs{h} < \tolin$, the same steps on $[\realvar + h, \realvar]$ give the same inequality.
+For a negative step $h$ with $\abs{h} < \tolin$, the same steps on $[\realvar + h, \realvar]$ lead to @eq-ftc-at-continuity-point-bound again.
 Since $\tolout$ can be any positive number,
 the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) has [limit](calculus-derivatives.qmd#def-limit) $\genfnf{\realvar}$ as $h$ approaches $0$.
 
 The proof uses three properties of the [Riemann integral](calculus-integration.qmd#def-riemann-integral):
 integrals over adjacent intervals add,
 the integral of a [sum](algebra-sums.qmd#def-summation) is the sum of the integrals,
-and an integral lies between the bounds of its integrand times the width of the interval
+and the integral of a function that stays between two numbers lies between those numbers times the width of the interval
 [@rudin1976principles, Theorem 6.12].
 :::

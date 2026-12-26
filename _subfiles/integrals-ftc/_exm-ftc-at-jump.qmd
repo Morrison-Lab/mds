@@ -10,7 +10,7 @@ $$\antiderivf{\realvar} = \begin{cases}
 \realvar - 1 & \text{if } \realvar \in (1, 2]
 \end{cases}$$ {#eq-exm-ftc-at-jump}
 
-At every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.qmd#def-integrand) is [continuous](calculus-integration.qmd#def-continuous), so @thm-ftc-at-continuity-point applies:
+At every [point](@lads:def-real-coordinate-space) other than $1$, the [integrand](calculus-integration.qmd#def-integrand) is [continuous](calculus-integration.qmd#def-continuous), so @thm-ftc-at-continuity-point applies:
 the [slope](algebra-polynomials.qmd#def-slope) of $\antideriv$ is $0$ before $1$ and $1$ after it.
 At $1$ @thm-ftc-at-continuity-point does not apply, and $\antideriv$ has no [derivative](calculus-derivatives.qmd#def-derivative):
 @fig-ftc-at-jump shows a corner, where the slope changes from $0$ to $1$.
