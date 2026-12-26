@@ -4,7 +4,7 @@
 <!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
 
 Take $\genfnf{\intvar} = 2\intvar$ on $[0, 2]$.
-The [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
+For $\realvar \in (0, 2]$, the [accumulation function](calculus-ftc.qmd#def-accumulation-function) from $0$ is
 
 $$
 \ba
@@ -21,13 +21,19 @@ $$
 $$ {#eq-accumulation-linear}
 
 where the second line uses the [antiderivative](calculus-integration.qmd#def-antiderivative) $\intvar^2$ of $2\intvar$.
-So $\antiderivf{\realvar} = \realvar^2$, and indeed
+At $\realvar = 0$, both $\antiderivf{\realvar}$ and $\realvar^2$ are $0$,
+so $\antiderivf{\realvar} = \realvar^2$ for every $\realvar \in [0, 2]$.
+The derivative of $\antideriv$ is
 
 $$
-\begin{aligned}
-\antideriv'\paren{\realvar} &= 2\realvar \\
+\ba
+\antideriv'\paren{\realvar}
+&= 2\realvar
+&& \text{(@thm-deriv-polynomial)}
+\\
 &= \genfnf{\realvar},
-\end{aligned}
+&& \text{(} \genfnf{\intvar} = 2\intvar \text{)}
+\ea
 $$ {#eq-accumulation-linear-derivative}
 
 as @thm-ftc-part1 predicts.
