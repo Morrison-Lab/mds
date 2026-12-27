@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 21:14:27 (PST)
+Last modified: 2026-12-27 06:07:18 (PST)
 
 This page moved to [Subspaces and Rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html) in the Linear Algebra for Data Science notes.
 
