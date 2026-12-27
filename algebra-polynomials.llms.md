@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 20:31:40 (PST)
+Last modified: 2026-12-26 21:14:27 (PST)
 
 # 1 Polynomials
 
