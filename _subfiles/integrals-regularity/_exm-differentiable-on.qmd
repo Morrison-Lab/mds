@@ -10,7 +10,7 @@
   Its [limit](#def-limit) as $h \to 0$ is $2c$,
   including the one-sided limits at the endpoints $0$ and $1$.
 - $g(x) = \sqrt[3]{x}$ is differentiable on $[1, 2]$ but not on $[-1, 1]$.
-  The [point](@lads:def-real-coordinate-space) $0$ is in $[-1, 1]$ and is not an endpoint,
+  The input $0$ is in $[-1, 1]$ and is not an endpoint,
   and @exm-differentiable shows that $g$ is not [differentiable](#def-differentiable) there.
   In @fig-cube-root, the curve is vertical at $0$.
 
