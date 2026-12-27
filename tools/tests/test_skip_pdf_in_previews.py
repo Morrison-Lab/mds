@@ -132,6 +132,19 @@ def main() -> int:
         run(root, {"GITHUB_EVENT_NAME": "push"})
         check((root / "functions.qmd").read_text(encoding="utf-8") == PAGE, "push dropped pdf")
 
+        dispatch = {"GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "GITHUB_EVENT_PATH": str(root / "event.json")}
+        (root / "event.json").write_text('{"inputs": {"pr_number": "7"}}', encoding="utf-8")
+        project(root)
+        run(root, dispatch)
+        head = (root / "functions.qmd").read_text(encoding="utf-8").partition("\n---\n")[0]
+        check("pdf:" not in head and "docx:" not in head, "a dispatched preview kept a format")
+
+        (root / "event.json").write_text('{"inputs": null}', encoding="utf-8")
+        project(root)
+        run(root, dispatch)
+        check((root / "functions.qmd").read_text(encoding="utf-8") == PAGE, "a dispatched publish dropped pdf")
+
         project(root)
         run(root, {**event(root, []), "MDS_SKIP_PDF": "0"})
         check((root / "functions.qmd").read_text(encoding="utf-8") == PAGE, "MDS_SKIP_PDF=0 ignored")
