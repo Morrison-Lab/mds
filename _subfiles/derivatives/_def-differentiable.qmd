@@ -1,11 +1,13 @@
 :::{#def-differentiable}
 #### Differentiable function
 
+<!-- check-literal-math-letters: ignore-file: f, c and h are the function, the point and the step that every definition on this page uses -->
+
 A function $f$ is **differentiable at** $x = c$
 [@wikipedia_differentiable_function]
-if the limit (@def-limit) of the difference quotient (@def-difference-quotient) as $h \to 0$,
+if the [limit](#def-limit) of the [difference quotient](#def-difference-quotient) as $h \to 0$,
 
-$$f'(c) \eqdef \lim_{h \to 0} \frac{f(c + h) - f(c)}{h},$$
+$$f'(c) \eqdef \lim_{h \to 0} \diffquot{f}{c}{h}$$ {#eq-derivative-at-a-point}
 
 exists and is finite.
 The value of this limit is denoted $f'(c)$. <!-- check-term-links: allow -->

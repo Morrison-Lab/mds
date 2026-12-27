@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# check-one-function-per-file: allow-multiple
 """Leave the PDF handouts and Word files out of a pull request's preview render.
 
 The LaTeX handouts take most of the full render's time, and the 90-minute cap
@@ -12,6 +13,8 @@ script removes the `pdf:` blocks from the working copy before Quarto reads them.
 
 It acts only on a `pull_request` event, and skips each format whose label the
 pull request lacks: `preview:pdf` keeps the PDFs, `preview:docx` the Word files;
+a `workflow_dispatch` run that names a `pr_number` is a preview too, but has no
+labels to read, so it skips both formats (gha#2987);
 everywhere else it does nothing, so `publish.yml` and local
 renders still build the handouts.
 Set `MDS_SKIP_PDF=1` to force the handouts off, or `MDS_SKIP_PDF=0` to force
@@ -49,12 +52,15 @@ def formats_to_skip() -> list:
     forced = os.environ.get("MDS_SKIP_PDF")
     if forced in ("0", "1"):
         return list(FORMATS) if forced == "1" else []
-    if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+    event_name = os.environ.get("GITHUB_EVENT_NAME")
+    if event_name not in ("pull_request", "workflow_dispatch"):
         return []
     path = os.environ.get("GITHUB_EVENT_PATH")
     if not path or not Path(path).is_file():
         return []
     event = json.loads(Path(path).read_text(encoding="utf-8"))
+    if event_name == "workflow_dispatch":
+        return list(FORMATS) if (event.get("inputs") or {}).get("pr_number") else []
     labels = {x["name"] for x in event.get("pull_request", {}).get("labels", [])}
     return [name for name, (_, label) in FORMATS.items() if label not in labels]
 

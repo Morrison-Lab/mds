@@ -1,0 +1,16 @@
+:::{#def-forward-difference}
+#### Forward difference
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this term, and the cited Wikipedia article defines it -->
+<!-- check-literal-math-letters: ignore-file: f, c and h are the function, the point and the step that every definition on this page uses -->
+
+Let $f$ be a [real-valued function](@lads:def-real-vector-valued) of one variable
+whose [domain](@mcs:def-domain) contains both $c$ and $c + h$.
+The **forward difference** of $f$ at $c$ with step $h$ is
+[@wikipedia_finite_difference]:
+
+$$
+\fwddiff{f}{c}{h} \eqdef f(c + h) - f(c)
+$$ {#eq-forward-difference}
+
+:::
