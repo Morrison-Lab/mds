@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 06:07:18 (PST)
+Last modified: 2026-12-27 13:38:04 (PST)
 
 This page moved to [Matrix-Induced Inner Products and Mahalanobis Distance](https://morrison-lab.github.io/lads/linear-algebra-mahalanobis.html) in the Linear Algebra for Data Science notes.
 
