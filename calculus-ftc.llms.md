@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 13:38:04 (PST)
+Last modified: 2026-12-27 14:38:51 (PST)
 
 # 1 The accumulation function
 
