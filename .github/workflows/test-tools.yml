@@ -1,6 +1,7 @@
-# Runs the self-tests of this site's own scripts and filters: every
-# tools/tests/test_*.py. Without this, nothing ran them after a merge (mds#946).
-# A new test file is picked up by its name, with no change here.
+# Runs this site's self-tests for its own scripts and Lua filters: every
+# tools/tests/test_*.py. A new test file is picked up by its name, with no
+# change here. Reference page:
+# https://morrison-lab.github.io/gha/reference/test-tools.html
 name: Test Tools
 
 on:
@@ -22,42 +23,9 @@ permissions: {}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
     permissions:
       contents: read
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.x'
-
-      # The dependency graph reads _quarto-website.yml.
-      - name: Install PyYAML
-        run: python3 -m pip install --quiet 'pyyaml==6.0.5'
-
+    uses: Morrison-Lab/gha/.github/workflows/test-tools.yml@v3
+    with:
       # test_page_xrefs.py runs page-xrefs.lua through Quarto's Pandoc.
-      - name: Install Quarto
-        uses: Morrison-Lab/gha/.github/actions/install-quarto@v3
-
-      - name: Run every tool test
-        run: |
-          shopt -s nullglob
-          tests=(tools/tests/test_*.py)
-          if [ ${#tests[@]} -eq 0 ]; then
-            echo "::error::No tools/tests/test_*.py found, so nothing was tested."
-            exit 1
-          fi
-          failed=0
-          for test in "${tests[@]}"; do
-            echo "::group::$test"
-            python3 "$test" || { echo "::error file=$test::$test failed"; failed=1; }
-            echo "::endgroup::"
-          done
-          echo "Ran ${#tests[@]} test file(s)."
-          exit "$failed"
+      quarto: true
