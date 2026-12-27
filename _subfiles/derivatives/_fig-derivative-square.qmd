@@ -1,0 +1,39 @@
+```{r}
+#| label: fig-derivative-square
+#| fig-cap: >-
+#|   The square function and its slope at two points.
+#|   Each dashed line touches the curve at a dot,
+#|   and its slope is the derivative there: -2 at x = -1, and 6 at x = 3.
+#| fig-alt: >-
+#|   A U-shaped curve with its lowest point at (0, 0), and dots at (-1, 1)
+#|   and (3, 9). A dashed line falls gently through the first dot, and
+#|   another rises steeply through the second. Each touches the curve
+#|   only at its dot.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+square_inputs <- seq(-2.5, 4, by = 0.02)
+square_curve <- tibble::tibble(x = square_inputs, y = square_inputs^2) |>
+  labelled::set_variable_labels(x = "input, x", y = "output, f(x)")
+square_points <- tibble::tribble(
+  ~x, ~name, ~side,
+  -1, "slope -2", 1.1,
+  3, "slope 6", -0.2
+) |>
+  dplyr::mutate(y = x^2, slope = 2 * x, intercept = y - slope * x)
+
+square_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_abline(
+    ggplot2::aes(slope = slope, intercept = intercept),
+    data = square_points,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(data = square_points, size = 3) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = name, hjust = side),
+    data = square_points,
+    vjust = 1.8
+  )
+```
