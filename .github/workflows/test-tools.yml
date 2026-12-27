@@ -27,5 +27,7 @@ jobs:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/test-tools.yml@v3
     with:
+      # The shared workflow installs PyYAML by default (its `packages` input),
+      # which build_dependency_graph.py needs.
       # test_page_xrefs.py runs page-xrefs.lua through Quarto's Pandoc.
       quarto: true
