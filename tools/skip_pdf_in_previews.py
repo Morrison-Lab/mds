@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# check-one-function-per-file: allow-multiple
 """Leave the PDF handouts and Word files out of a pull request's preview render.
 
 The LaTeX handouts take most of the full render's time, and the 90-minute cap
