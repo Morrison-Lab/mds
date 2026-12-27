@@ -88,11 +88,22 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
 - **Render packages in a cloud session**: a fresh container has no knitr.
   Install knitr, rmarkdown and the `Imports` and `Suggests` of `DESCRIPTION` (such as plotly and haven) from the binary mirror `https://packagemanager.posit.co/cran/__linux__/noble/latest` before rendering a page with R chunks (2026-11-29, mds#911).
-- **Running the gha checks locally**: mds has no local runner script.
-  For each caller in `.github/workflows/` of a `Morrison-Lab/gha` `check-*` workflow, run that check's Python script from a gha clone,
-  with the environment variables its `action.yml` maps from its inputs (the defaults, then the caller's `with:`) and `base-ref` set to `origin/main`.
-  Stage new files first, because the diff-scoped checks skip untracked files.
-  check-links needs lychee, so leave it to CI.
+- **Running the gha checks locally**: before each push, run every gha check this repository's workflows call, with their own settings, in one command (about 10 seconds):
+
+  ```bash
+  python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../lads ../vcods"
+  ```
+
+  It needs clones of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) (pull it first) and `Morrison-Lab/lads` and `Morrison-Lab/vcods` (for `check-term-links`) beside this one,
+  and the submodule checked out (`git submodule update --init latex-macros`).
+  It checks the merge of `origin/main` and your branch, uncommitted changes included.
+  Stage new files first, because it skips untracked files.
+  At the end it lists the checks that run only in CI, such as `check-links`.
+  Run it for a small edit too:
+  when a PR touches one line of a div, several checks read the whole div,
+  and splitting a file brings its old text under them.
+  Put an exemption comment after a div's `####` title line, never before it,
+  because Quarto reads that heading as the div's title only when it comes first.
   `check-term-links` treats a callout, such as a Hint, as its own div, so link a term again inside it.
   The cloud proxy blocks en.wiktionary.org, so a cloud session cannot confirm the Wiktionary link that psw asks for on a defined term.
   Say so in the PR.
