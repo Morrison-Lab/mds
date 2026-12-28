@@ -101,7 +101,7 @@ goes on to the page that now holds it.
   has its course materials.
 - @garfinkel2022teaching describe a course at the University of California, Los Angeles,
   that teaches calculus and linear algebra to life science students
-  through models of how living things change over time.
+  through models of how organisms and populations change over time.
   Its textbook is *Modeling Life* [@garfinkel2017modeling].
   Its [videos](https://modelinginbiology.github.io/Videos/) are free to watch.
 
