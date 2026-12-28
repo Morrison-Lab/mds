@@ -28,6 +28,8 @@ jobs:
       source-repo: Morrison-Lab/qwt
       dest-files: |
         Morrison-Lab/qwx:_extensions/qwx/cross-site-xrefs.lua=cross-site-xrefs.lua
+        Morrison-Lab/qwx:_extensions/qwx/breakable-code-figures.lua=_extensions/Morrison-Lab/qwx/breakable-code-figures.lua
+        Morrison-Lab/qwx:_extensions/qwx/handout-numbers.lua=_extensions/Morrison-Lab/qwx/handout-numbers.lua
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
