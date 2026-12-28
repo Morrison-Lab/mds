@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 12:01:47 (PST)
+Last modified: 2026-12-28 13:12:34 (PST)
 
 This page moved to [Vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html) in the Linear Algebra for Data Science notes.
 
