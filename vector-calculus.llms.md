@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:38:29 (PST)
+Last modified: 2026-12-28 11:02:33 (PST)
 
 This page moved to [Vector Calculus](https://morrison-lab.github.io/vcods/vector-calculus.html) in the Vector Calculus and Optimization for Data Science notes.
 
