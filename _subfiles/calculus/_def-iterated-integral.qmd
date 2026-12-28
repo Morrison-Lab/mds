@@ -1,0 +1,20 @@
+:::{#def-iterated-integral}
+#### Iterated integral
+
+An **iterated integral** is an integral of an integral
+[@wikipedia_iterated_integral]:
+
+$$
+\int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx
+\eqdef \int_a^b \paren{\int_{g_1(x)}^{g_2(x)} f(x, y)\,dy}\,dx
+$$
+
+That is, integrate over the inner variable ($y$) first,
+holding the outer variable ($x$) fixed,
+and then integrate the result over the outer variable.
+The inner limits $g_1(x)$ and $g_2(x)$ may depend on the outer variable,
+or be constants $c$ and $d$, as in $\int_a^b \int_c^d f(x, y)\,dy\,dx$.
+Iterated integrals in the other order, $\int \int \cdots \,dx\,dy$,
+are defined the same way with the roles of $x$ and $y$ swapped.
+
+:::

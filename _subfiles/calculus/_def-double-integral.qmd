@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the function, region and grid of calculus, not statistical quantities -->
+:::{#def-double-integral}
+#### Double integral
+<!-- wiktionary-link: allow: Wiktionary has no entry for this term, and the cited Wikipedia article defines it -->
+<!-- The limit is in words because the usual symbol for the longest diagonal is a delta,
+which already means "change in" on these pages (mds#1063). -->
+
+Let $f$ be a [bounded](#def-bounded) function on a closed plane region $R \subseteq \reals^2$
+that fits inside a rectangle.
+Cover $R$ with a grid of rectangles,
+keep the $n$ rectangles that lie entirely inside $R$,
+with areas $A_1, \ldots, A_n$, <!-- check-macro-expansions: allow: the areas of rectangles, not a dataset -->
+and choose a point $(x_i, y_i)$ in the $i$-th rectangle.
+The **double integral** of $f$ over $R$
+is the limit of the [sums](#def-summation) of $f(x_i, y_i)\,A_i$ <!-- check-term-links: allow: a limit over grids of rectangles, not of a function at a point -->
+as the longest diagonal among the $n$ rectangles shrinks to zero
+[@wikipedia_multiple_integral]:
+
+$$
+\iint_R f(x, y)\,dA
+\eqdef
+\lim_{\text{longest diagonal} \to 0} \sumin f(x_i, y_i)\,A_i
+$${#eq-double-integral}
+
+when that limit exists and has the same value
+for every choice of grids and of the points $(x_i, y_i)$.
+The symbol $dA$ stands for an element of area.
+
+[@larsonCalc11e, Section 14.2]
+
+:::
