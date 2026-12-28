@@ -9,6 +9,25 @@ $$
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
-By @sol-sum-rules, part 2.
+
+$$
+\ba
+&\sum_{i=m}^{n} \paren{a_i + b_i}
+\\ &= \paren{a_m + b_m} + \cdots + \paren{a_n + b_n}
+&& \text{(expand)}
+\\ &= \paren{a_m + \cdots + a_n} + \paren{b_m + \cdots + b_n}
+&& \text{(regroup)}
+\\ &= \sum_{i=m}^{n} a_i + \sum_{i=m}^{n} b_i
+&& \text{(collect)}
+\ea
+$$ {#eq-sum-of-sums-proof}
+
+The first and last steps apply the [definition of a sum](#def-summation).
+The second step reorders the terms by the [commutative law](#thm-sum-symmetric)
+and regroups them by the [associative law](#thm-sum-assoc).
 :::
+
+<!-- check-literal-math-letters: ignore-file: a, b and c are any numbers, and m and n are the limits that the definition of a sum uses -->

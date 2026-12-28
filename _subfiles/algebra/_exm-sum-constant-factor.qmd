@@ -1,0 +1,31 @@
+:::{#exm-sum-constant-factor}
+#### Twice the first three positive integers
+
+Doubling each [term](#def-term) of $1 + 2 + 3$ first gives
+
+$$
+\ba
+\sumto{i}{3} 2 i
+&= 2 + 4 + 6
+&& \text{(expand)}
+\\ &= 12
+&& \text{(add)}
+\ea
+$$ {#eq-exm-sum-constant-factor-terms}
+
+Doubling the [sum](#def-summation) gives the same number:
+
+$$
+\ba
+2 \sumto{i}{3} i
+&= 2 \cdot 6
+&& \text{(add the first three)}
+\\ &= 12
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-sum-constant-factor-total}
+
+<!-- check-literal-math-letters: ignore-file: i is the index that the definition of a sum uses -->
+<!-- no-figure: a check of the rule on three small numbers -->
+
+:::
