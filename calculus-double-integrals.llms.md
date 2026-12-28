@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:34:49 (PST)
+Last modified: 2026-12-27 17:22:57 (PST)
 
 # 1 Double Integrals
 
@@ -12,11 +12,16 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 
 > **NOTE:**
 >
-> **Definition 1 (Double integral)** Let $f$ be a bounded function on a closed, bounded plane region $R \subseteq \mathbb{R}^2$ [\[2\]](#ref-wikipedia_multiple_integral). Cover $R$ with a grid of rectangles, keep the $n$ rectangles that lie entirely inside $R$, with areas $\Delta A_1, \ldots, \Delta A_n$, and choose a point $(x_i, y_i)$ in the $i$-th rectangle. The **double integral** of $f$ over $R$ is
+> **Definition 1 (Double integral)**
 >
-> $$\iint_R f(x, y)\,dA \stackrel{\text{def}}{=}\lim_{\mathopen{}\left\lVert\Delta\right\rVert\mathclose{} \to 0} \sum_{i=1}^nf(x_i, y_i)\,\Delta A_i,$$
+> Let $f$ be a [bounded](algebra-convexity.llms.md#def-bounded) function on a closed plane region $R \subseteq \mathbb{R}^2$ that fits inside a rectangle. Cover $R$ with a grid of rectangles, keep the $n$ rectangles that lie entirely inside $R$, with areas $A_1, \ldots, A_n$, and choose a point $(x_i, y_i)$ in the $i$-th rectangle. The **double integral** of $f$ over $R$ is the limit of the [sums](algebra-sums.llms.md#def-summation) of $f(x_i, y_i)\,A_i$ as the longest diagonal among the $n$ rectangles shrinks to zero [\[2\]](#ref-wikipedia_multiple_integral):
 >
-> where $\mathopen{}\left\lVert\Delta\right\rVert\mathclose{}$ is the length of the longest diagonal among the $n$ rectangles, when that limit exists and has the same value for every choice of grids and of the points $(x_i, y_i)$. The symbol $dA$ stands for an element of area.
+> $$\iint_R f(x, y)\,dA
+> \stackrel{\text{def}}{=}
+> \lim_{\text{longest diagonal} \to 0} \sum_{i=1}^nf(x_i, y_i)\,A_i
+> \tag{1}$$
+>
+> when that limit exists and has the same value for every choice of grids and of the points $(x_i, y_i)$. The symbol $dA$ stands for an element of area.
 >
 > [\[3, Sec. 14.2\]](#ref-larsonCalc11e)
 
@@ -723,7 +728,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > &= \int_{\Omega_1} \mathopen{}\left(\int_{\Omega_2} f(\omega_1, \omega_2)\,d\mu_2(\omega_2)\right)\mathclose{}\,d\mu_1(\omega_1)\\
 > &= \int_{\Omega_2} \mathopen{}\left(\int_{\Omega_1} f(\omega_1, \omega_2)\,d\mu_1(\omega_1)\right)\mathclose{}\,d\mu_2(\omega_2).
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 >
 > [\[7\]](#ref-billingsley1995probability), Theorem 18.3, [\[8\]](#ref-gut2013), Theorem 9.1, p. 65, [\[5\]](#ref-wp:fubini), [\[9\]](#ref-fubini1907)
 
@@ -761,7 +766,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > \\&= (1 - e^{-1})^2
 > && \text{(evaluate at the limits)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > Integrating $x$ first, then $y$:
 >
@@ -783,7 +788,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > \\&= (1 - e^{-1})^2
 > && \text{(evaluate at the limits)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > Both iterated integrals equal $(1 - e^{-1})^2 \approx 0.400$, as [Theorem 4](#thm-tonelli-measure) guarantees.
 
