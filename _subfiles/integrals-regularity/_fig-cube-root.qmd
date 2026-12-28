@@ -1,0 +1,28 @@
+```{r}
+#| label: fig-cube-root
+#| fig-cap: >-
+#|   The cube root function.
+#|   The curve is vertical at the dot, where the input is 0,
+#|   so the function has no derivative there.
+#|   Between the inputs 1 and 2, drawn thicker, it has one everywhere.
+#| fig-alt: >-
+#|   An S-shaped curve through (-1, -1), (0, 0), and (1, 1). It flattens away
+#|   from 0 on both sides, and it runs straight up through the dot at (0, 0).
+#|   The part from x = 1 to x = 2 is thicker and nearly straight.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+cube_root_outputs <- seq(-1, 1.26, by = 0.01)
+cube_root_curve <- tibble::tibble(y = cube_root_outputs) |>
+  dplyr::mutate(x = y^3) |>
+  labelled::set_variable_labels(x = "input, x", y = "output, g(x)")
+cube_root_smooth <- cube_root_curve |>
+  dplyr::filter(x >= 1)
+cube_root_origin <- tibble::tibble(x = 0, y = 0)
+
+cube_root_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_path() +
+  ggplot2::geom_path(data = cube_root_smooth, linewidth = 2) +
+  ggplot2::geom_point(data = cube_root_origin, size = 3)
+```

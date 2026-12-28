@@ -70,11 +70,15 @@
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/derivatives/_def-one-sided-derivative.qmd >}}
+{{< include /mds/_subfiles/derivatives/_def-right-hand-derivative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/derivatives/_rem-one-sided-derivative-notation.qmd >}}
+{{< include /mds/_subfiles/derivatives/_def-left-hand-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/derivatives/_def-one-sided-derivative.qmd >}}
 
 {{< slidebreak >}}
 
