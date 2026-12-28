@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:17:39 (PST)
+Last modified: 2026-12-28 10:38:29 (PST)
 
 This page moved to [Number Systems](https://morrison-lab.github.io/mcs/number-systems.html) in the Math for Computer Science notes.
 

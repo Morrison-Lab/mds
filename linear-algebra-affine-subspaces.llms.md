@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:17:39 (PST)
+Last modified: 2026-12-28 10:38:29 (PST)
 
 This page moved to [Affine Subspaces and Half-Spaces](https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html) in the Linear Algebra for Data Science notes.
 
