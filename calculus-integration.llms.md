@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-27 15:04:22 (PST)
+Last modified: 2026-12-27 16:34:49 (PST)
 
 # 1 Integration
 
@@ -153,8 +163,33 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > **Example 3 (Differentiable on one interval but not another)**
 >
-> - $f(x) = x^2$ is differentiable on $[0, 1]$: the computation of [Example 6 in Derivatives](calculus-derivatives.llms.md#exm-differentiable) with $3$ replaced by any $c$ gives $\tfrac{f(c + h) - f(c)}{h} = 2c + h$, which tends to $2c$, including the one-sided limits at the endpoints $0$ and $1$.
-> - $g(x) = \sqrt[3]{x}$ is differentiable on $[1, 2]$, but not on $[-1, 1]$: the point $0$ is in $[-1, 1]$ and is not an endpoint, and [Example 6 in Derivatives](calculus-derivatives.llms.md#exm-differentiable) shows $g$ is not differentiable there.
+> - $f(x) = x^2$ is [differentiable on](#def-differentiable-on) $[0, 1]$: the computation of [Example 6 in Derivatives](calculus-derivatives.llms.md#exm-differentiable), with $3$ replaced by any $c$, gives ${\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} = 2c + h$. Its [limit](calculus-derivatives.llms.md#def-limit) as $h \to 0$ is $2c$, including the one-sided limits at the endpoints $0$ and $1$.
+> - $g(x) = \sqrt[3]{x}$ is differentiable on $[1, 2]$ but not on $[-1, 1]$. The input $0$ is in $[-1, 1]$ and is not an endpoint, and [Example 6 in Derivatives](calculus-derivatives.llms.md#exm-differentiable) shows that $g$ is not [differentiable](calculus-derivatives.llms.md#def-differentiable) there. In [Figure 2](#fig-cube-root), the curve is vertical at $0$.
+>
+> Show code
+>
+> ``` downlit
+> cube_root_outputs <- seq(-1, 1.26, by = 0.01)
+> cube_root_curve <- tibble::tibble(y = cube_root_outputs) |>
+>   dplyr::mutate(x = y^3) |>
+>   labelled::set_variable_labels(x = "input, x", y = "output, g(x)")
+> cube_root_smooth <- cube_root_curve |>
+>   dplyr::filter(x >= 1)
+> cube_root_origin <- tibble::tibble(x = 0, y = 0)
+>
+> cube_root_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x, y = y) +
+>   ggplot2::geom_path() +
+>   ggplot2::geom_path(data = cube_root_smooth, linewidth = 2) +
+>   ggplot2::geom_point(data = cube_root_origin, size = 3)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![An S-shaped curve through (-1, -1), (0, 0), and (1, 1). It flattens away from 0 on both sides, and it runs straight up through the dot at (0, 0). The part from x = 1 to x = 2 is thicker and nearly straight.](calculus-integration_files/figure-html/fig-cube-root-1.png)](calculus-integration_files/figure-html/fig-cube-root-1.png "Figure 2: The cube root function. The curve is vertical at the dot, where the input is 0, so the function has no derivative there. Between the inputs 1 and 2, drawn thicker, it has one everywhere.")
+> >
+> > Figure 2: The cube root function. The curve is vertical at the dot, where the input is 0, so the function has no derivative there. Between the inputs 1 and 2, drawn thicker, it has one everywhere.
 
 > **NOTE:**
 >
@@ -233,7 +268,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > &= f(1),
 > \end{aligned}$$
 >
-> so $f$ is [continuous on](#def-continuous-on-interval) $[0, 1]$. [Figure 2](#fig-continuous-on-sqrt) shows its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph), which has no break anywhere on $[0, 1]$.
+> so $f$ is [continuous on](#def-continuous-on-interval) $[0, 1]$. [Figure 3](#fig-continuous-on-sqrt) shows its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph), which has no break anywhere on $[0, 1]$.
 >
 > > **NOTE:**
 > >
@@ -256,9 +291,9 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > >   ggplot2::geom_point(data = endpoints, size = 2.5)
 > > ```
 > >
-> > [![The graph of the square root of x for x from 0 to 1: an unbroken curve rising steeply from the point (0, 0) and flattening as it reaches the point (1, 1). Both endpoints are marked with filled dots.](calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png)](calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png "Figure 2: The square root f(x) = \sqrt{x} on [0, 1]. The curve meets both filled endpoints, (0, 0) and (1, 1), without a jump.")
+> > [![The graph of the square root of x for x from 0 to 1: an unbroken curve rising steeply from the point (0, 0) and flattening as it reaches the point (1, 1). Both endpoints are marked with filled dots.](calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png)](calculus-integration_files/figure-html/continuous-on-sqrt-plot-1.png "Figure 3: The square root f(x) = \sqrt{x} on [0, 1]. The curve meets both filled endpoints, (0, 0) and (1, 1), without a jump.")
 > >
-> > Figure 2: The [square root](algebra-basics.llms.md#def-square-root) $f(x) = \sqrt{x}$ on $[0, 1]$. The curve meets both filled [endpoints](https://morrison-lab.github.io/mcs/sets.html#def-interval), $(0, 0)$ and $(1, 1)$, without a jump.
+> > Figure 3: The [square root](algebra-basics.llms.md#def-square-root) $f(x) = \sqrt{x}$ on $[0, 1]$. The curve meets both filled [endpoints](https://morrison-lab.github.io/mcs/sets.html#def-interval), $(0, 0)$ and $(1, 1)$, without a jump.
 
 > **NOTE:**
 >
@@ -270,7 +305,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > &= f(1),
 > \end{aligned}$$
 >
-> so condition 3 fails and $f$ is not continuous on $[0, 1]$. [Figure 3](#fig-not-continuous-on) shows the jump at $x = 1$.
+> so condition 3 fails and $f$ is not continuous on $[0, 1]$. [Figure 4](#fig-not-continuous-on) shows the jump at $x = 1$.
 >
 > > **NOTE:**
 > >
@@ -293,9 +328,9 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > >   ggplot2::geom_point(data = value_at_one, size = 2.5)
 > > ```
 > >
-> > [![A horizontal segment at height 0 from x = 0 to x = 1, ending in an open circle at (1, 0), and a separate filled dot at (1, 2) above it.](calculus-integration_files/figure-html/not-continuous-on-plot-1.png)](calculus-integration_files/figure-html/not-continuous-on-plot-1.png "Figure 3: The function with f(x) = 0 for 0 \le x < 1 and f(1) = 2. The open circle at (1, 0) marks the left-hand limit of f at 1,  and the filled dot at (1, 2) is f(1).")
+> > [![A horizontal segment at height 0 from x = 0 to x = 1, ending in an open circle at (1, 0), and a separate filled dot at (1, 2) above it.](calculus-integration_files/figure-html/not-continuous-on-plot-1.png)](calculus-integration_files/figure-html/not-continuous-on-plot-1.png "Figure 4: The function with f(x) = 0 for 0 \le x < 1 and f(1) = 2. The open circle at (1, 0) marks the left-hand limit of f at 1,  and the filled dot at (1, 2) is f(1).")
 > >
-> > Figure 3: The function with $f(x) = 0$ for $0 \le x < 1$ and $f(1) = 2$. The open circle at $(1, 0)$ marks the [left-hand limit](calculus-derivatives.llms.md#def-one-sided-limit) of $f$ at $1$, and the filled dot at $(1, 2)$ is $f(1)$.
+> > Figure 4: The function with $f(x) = 0$ for $0 \le x < 1$ and $f(1) = 2$. The open circle at $(1, 0)$ marks the [left-hand limit](calculus-derivatives.llms.md#def-one-sided-limit) of $f$ at $1$, and the filled dot at $(1, 2)$ is $f(1)$.
 
 > **NOTE:**
 >
@@ -481,14 +516,16 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 
 > **NOTE:**
 >
-> *Proof*. Because $f'(c)$ exists, $f(c)$ is defined, and:
+> *Proof*.
+>
+> Because $f'(c)$ exists, $f(c)$ is defined, and:
 >
 > $$\begin{aligned}
-> \lim_{h \to 0} \mathopen{}\left(f(c + h) - f(c)\right)\mathclose{}
-> &= \lim_{h \to 0} \mathopen{}\left(\frac{f(c + h) - f(c)}{h} \cdot h\right)\mathclose{}
+> \lim_{h \to 0} {{\Delta_{h}} f\mathopen{}\left(c\right)\mathclose{}}
+> &= \lim_{h \to 0} \mathopen{}\left({\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} \cdot h\right)\mathclose{}
 > && \text{(multiply and divide by } h \neq 0 \text{)}
 > \\
-> &= \mathopen{}\left(\lim_{h \to 0} \frac{f(c + h) - f(c)}{h}\right)\mathclose{} \cdot\mathopen{}\left(\lim_{h \to 0} h\right)\mathclose{}
+> &= \mathopen{}\left(\lim_{h \to 0} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}\right)\mathclose{} \cdot\mathopen{}\left(\lim_{h \to 0} h\right)\mathclose{}
 > && \text{(limit of a product, both limits exist)}
 > \\
 > &= f'(c) \cdot 0
@@ -496,7 +533,8 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > \\
 > &= 0
 > && \text{(multiply)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
 > So $\lim_{h \to 0} f(c + h) = f(c)$, which is $\lim_{x \to c} f(x) = f(c)$ with $x = c + h$; all three conditions of [Definition 4](#def-continuous) hold.
 
@@ -515,7 +553,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 >
 > but it is not differentiable at $x = 0$: its left-hand derivative there is $-1$ and its right-hand derivative is $+1$ ([Example 8 in Derivatives](calculus-derivatives.llms.md#exm-one-sided-derivative)).
 >
-> This [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample) shows that the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 2](#thm-diff-implies-cont) fails: continuity does not imply differentiability. See [Figure 4](#fig-abs-value).
+> This [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample) shows that the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 2](#thm-diff-implies-cont) fails: continuity does not imply differentiability. See [Figure 5](#fig-abs-value).
 >
 > > **NOTE:**
 > >
@@ -529,9 +567,9 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-html/abs-value-code-1.png)](calculus-integration_files/figure-html/abs-value-code-1.png "Figure 4: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps.")
+> > [![](calculus-integration_files/figure-html/abs-value-code-1.png)](calculus-integration_files/figure-html/abs-value-code-1.png "Figure 5: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps.")
 > >
-> > Figure 4: $f(x) = \mathopen{}\left|x\right|\mathclose{}$ has a sharp corner at $x = 0$ (not differentiable there) but is continuous everywhere: no gaps or jumps.
+> > Figure 5: $f(x) = \mathopen{}\left|x\right|\mathclose{}$ has a sharp corner at $x = 0$ (not differentiable there) but is continuous everywhere: no gaps or jumps.
 
 > **NOTE:**
 >
@@ -554,7 +592,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > &= \tfrac{1}{2}.
 > \end{aligned}$$
 >
-> This counterexample shows that the converse of [Theorem 3](#thm-cont-implies-int) fails: integrability does not imply continuity. See [Figure 5](#fig-step).
+> This counterexample shows that the converse of [Theorem 3](#thm-cont-implies-int) fails: integrability does not imply continuity. See [Figure 6](#fig-step).
 >
 > > **NOTE:**
 > >
@@ -588,9 +626,9 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-html/step-code-1.png)](calculus-integration_files/figure-html/step-code-1.png "Figure 5: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example 18.")
+> > [![](calculus-integration_files/figure-html/step-code-1.png)](calculus-integration_files/figure-html/step-code-1.png "Figure 6: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example 18.")
 > >
-> > Figure 5: Step function: $f(x) = 0$ on $[0, \tfrac{1}{2})$ (open circle at the jump) and $f(x) = 1$ on $[\tfrac{1}{2}, 1]$ (filled circle). The shaded rectangle has area $\tfrac{1}{2}$, matching the integral computed in [Example 18](#exm-int-not-cont).
+> > Figure 6: Step function: $f(x) = 0$ on $[0, \tfrac{1}{2})$ (open circle at the jump) and $f(x) = 1$ on $[\tfrac{1}{2}, 1]$ (filled circle). The shaded rectangle has area $\tfrac{1}{2}$, matching the integral computed in [Example 18](#exm-int-not-cont).
 
 Together, [Theorem 2](#thm-diff-implies-cont) and [Theorem 3](#thm-cont-implies-int) establish the chain:
 

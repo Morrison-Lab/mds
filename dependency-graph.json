@@ -4781,7 +4781,15 @@
   ],
   [
    "mds/calculus-derivatives#def-left-hand-derivative",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "mds/calculus-derivatives#def-left-hand-derivative",
    "mds/calculus-derivatives#def-left-hand-limit"
+  ],
+  [
+   "mds/calculus-derivatives#def-left-hand-derivative",
+   "mds/calculus-derivatives#def-limit"
   ],
   [
    "mds/calculus-derivatives#def-leibniz-notation",
@@ -4838,6 +4846,10 @@
   [
    "mds/calculus-derivatives#def-right-hand-derivative",
    "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "mds/calculus-derivatives#def-right-hand-derivative",
+   "mds/calculus-derivatives#def-limit"
   ],
   [
    "mds/calculus-derivatives#def-right-hand-derivative",
