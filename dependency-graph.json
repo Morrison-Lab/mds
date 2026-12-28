@@ -28,6 +28,10 @@
     {
      "page": "sets-functions",
      "title": "Sets and Functions"
+    },
+    {
+     "page": "indicator-functions",
+     "title": "Indicator Functions"
     }
    ]
   },
@@ -37,6 +41,34 @@
     {
      "page": "algebra",
      "title": "Algebra"
+    },
+    {
+     "page": "algebra-basics",
+     "title": "Equalities, Inequalities and Minimizers"
+    },
+    {
+     "page": "algebra-convexity",
+     "title": "Convexity, Infimum and Supremum"
+    },
+    {
+     "page": "algebra-sums",
+     "title": "Sums, Products and Quotients"
+    },
+    {
+     "page": "algebra-polynomials",
+     "title": "Polynomials, Affine Functions and Series"
+    },
+    {
+     "page": "algebra-exponentials",
+     "title": "Exponentials and Logarithms"
+    },
+    {
+     "page": "algebra-trigonometry",
+     "title": "Trigonometry"
+    },
+    {
+     "page": "algebra-complex",
+     "title": "Complex Numbers"
     }
    ]
   },
@@ -46,6 +78,30 @@
     {
      "page": "measures",
      "title": "Measures"
+    },
+    {
+     "page": "measures-sigma-algebras",
+     "title": "Sigma-Algebras"
+    },
+    {
+     "page": "measures-additivity",
+     "title": "Additivity"
+    },
+    {
+     "page": "measures-measure-spaces",
+     "title": "Measures and Probability Measures"
+    },
+    {
+     "page": "measures-integrals",
+     "title": "Measurable Functions and Integrals"
+    },
+    {
+     "page": "measures-lp-spaces",
+     "title": "$L^p$ Spaces"
+    },
+    {
+     "page": "measures-product",
+     "title": "Product Measures"
     }
    ]
   },
@@ -55,6 +111,30 @@
     {
      "page": "calculus",
      "title": "Calculus"
+    },
+    {
+     "page": "calculus-derivatives",
+     "title": "Derivatives"
+    },
+    {
+     "page": "calculus-exponential-growth",
+     "title": "Exponential Growth and Decay"
+    },
+    {
+     "page": "calculus-taylor-series",
+     "title": "Taylor Series"
+    },
+    {
+     "page": "calculus-integration",
+     "title": "Antiderivatives and Integrability"
+    },
+    {
+     "page": "calculus-ftc",
+     "title": "The Fundamental Theorem of Calculus"
+    },
+    {
+     "page": "calculus-double-integrals",
+     "title": "Double Integrals and Fubini's Theorem"
     }
    ]
   },
