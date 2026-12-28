@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:41:21 (PST)
+Last modified: 2026-12-28 07:17:39 (PST)
 
 The calculus notes are split across these pages:
 
@@ -31,10 +31,14 @@ A link to a section, theorem or definition on this page from before the split go
 - Nield [\[7\]](#ref-nield2022essential) is a short, code-driven review of the calculus used in data science (Chapter 1), with Python examples and little rigor.
 - [Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) is a 12-video YouTube playlist by Grant Sanderson (3Blue1Brown) that develops geometric and visual intuition for limits, derivatives, product and chain rules, implicit differentiation, integration, and Taylor series.
 - [Calculus I](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfT9RMcReZ4WcoVILP4k6-m) and [Calculus II](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxc4ySKTIW19TLrT91Ik9M4n) are full-course YouTube playlists by Trefor Bazett. Calculus I covers [limits](calculus-derivatives.llms.md#def-limit), [derivatives](calculus-derivatives.llms.md#def-derivative), and [integrals](calculus-integration.llms.md#def-riemann-integral). Calculus II covers techniques of integration, [series](algebra-polynomials.llms.md#def-infinite-sum), Taylor series, and parametric and polar curves.
+
+# 2 University courses
+
 - [MATH 124, Calculus and Analytic Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164334) at Western Washington University covers [rates](algebra-sums.llms.md#def-rate) of change, [derivatives](calculus-derivatives.llms.md#def-derivative) and their use in optimization, and [antiderivatives](calculus-integration.llms.md#def-antiderivative).
 - [MATH 125, Calculus and Analytic Geometry II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164335) at Western Washington University covers the [definite integral](calculus-integration.llms.md#def-riemann-integral), techniques of integration, and an introduction to differential equations.
 - [MATH 226, Limits and Infinite Series](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164346) at Western Washington University treats [limits](calculus-derivatives.llms.md#def-limit) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) and [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence) formally, with epsilon-delta proofs, and covers tests for the [convergence](algebra-polynomials.llms.md#def-convergent-sequence) of series and [Taylor series](calculus-taylor-series.llms.md#def-taylor-series). Branko Curgus’s [Spring 2021 page for the course](https://faculty.curgus.wwu.edu/Courses/226_202120/226.html) has its course materials.
 - [MATH 312, Proofs in Elementary Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164351) at Western Washington University covers open and closed [sets](https://morrison-lab.github.io/mcs/sets.html#def-set) in the line and plane, sequences, the axiom that a set of [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) that is [bounded above](algebra-convexity.llms.md#def-bounded-above) has a [least upper bound](algebra-convexity.llms.md#def-supremum), and [continuous functions](calculus-integration.llms.md#def-continuous), with an emphasis on writing proofs. Branko Curgus’s [Fall 2025 page for the course](https://faculty.curgus.wwu.edu/Courses/312_202540/312.html) has its course materials.
+- Garfinkel et al. [\[8\]](#ref-garfinkel2022teaching) describe a course at the University of California, Los Angeles, that teaches calculus and linear algebra to life science students through models of how organisms and populations change over time. Its textbook is *Modeling Life* [\[9\]](#ref-garfinkel2017modeling). Its [videos](https://modelinginbiology.github.io/Videos/) are free to watch.
 
 # References
 
@@ -65,5 +69,13 @@ R. Grinberg, *The real analysis lifesaver: All the tools you need to understand 
 \[7\]
 
 T. Nield, *Essential math for data science: Take control of your data with fundamental linear algebra, probability, and statistics*. Sebastopol, CA: O’Reilly Media, 2022.
+
+\[8\]
+
+A. Garfinkel, S. Bennoun, E. Deeds, and B. Van Valkenburgh, “Teaching dynamics to biology undergraduates: The UCLA experience,” *Bulletin of Mathematical Biology*, vol. 84, no. 3, p. 43, 2022, doi: [10.1007/s11538-022-00999-4](https://doi.org/10.1007/s11538-022-00999-4).
+
+\[9\]
+
+A. Garfinkel, J. Shevtsov, and Y. Guo, *Modeling life: The mathematics of biological systems*. Springer, 2017. doi: [10.1007/978-3-319-59731-7](https://doi.org/10.1007/978-3-319-59731-7).
 
 Back to top
