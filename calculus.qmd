@@ -96,6 +96,11 @@ goes on to the page that now holds it.
   with an emphasis on writing proofs.
   Branko Curgus's [Fall 2025 page for the course](https://faculty.curgus.wwu.edu/Courses/312_202540/312.html)
   has its course materials.
+- @garfinkel2022teaching describe a course at the University of California, Los Angeles,
+  that teaches calculus and linear algebra to life science students
+  through models of how a biological system changes over time.
+  Its textbook is *Modeling Life* [@garfinkel2017modeling],
+  and its [videos](https://modelinginbiology.github.io/Videos/) are free to watch.
 
 # References {.unnumbered}
 
