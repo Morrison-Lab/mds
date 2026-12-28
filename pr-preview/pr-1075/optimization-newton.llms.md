@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 12:32:58 (PST)
+Last modified: 2026-12-28 12:47:44 (PST)
 
 This page moved to [Newton’s Method](https://morrison-lab.github.io/vcods/optimization-newton.html) in the Vector Calculus and Optimization for Data Science notes.
 
