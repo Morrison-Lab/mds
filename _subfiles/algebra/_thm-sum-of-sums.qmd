@@ -30,4 +30,4 @@ The second step reorders the terms by the [commutative law](#thm-sum-symmetric)
 and regroups them by the [associative law](#thm-sum-assoc).
 :::
 
-<!-- check-literal-math-letters: ignore-file: a, b and c are any numbers, and m and n are the limits that the definition of a sum uses -->
+<!-- check-literal-math-letters: ignore-file: a and b are any numbers, and m and n are the limits that the definition of a sum uses -->

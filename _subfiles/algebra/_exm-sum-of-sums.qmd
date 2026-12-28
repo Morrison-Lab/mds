@@ -1,7 +1,7 @@
 :::{#exm-sum-of-sums}
 #### Integers plus their squares
 
-Adding each of the [integers](@mcs:def-integers) 1, 2, and 3 to its [square](algebra-basics.qmd#def-square) first gives
+Adding each of the [integers](@mcs:def-integers) 1, 2, and 3 to its [square](#def-square) first gives
 
 $$
 \ba

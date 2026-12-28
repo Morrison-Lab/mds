@@ -29,4 +29,4 @@ The first and last steps apply the [definition of a sum](#def-summation).
 The second step uses the [distributive law](#thm-mult-distr) once for each term after the first.
 :::
 
-<!-- check-literal-math-letters: ignore-file: a, b and c are any numbers, and m and n are the limits that the definition of a sum uses -->
+<!-- check-literal-math-letters: ignore-file: a and c are any numbers, and m and n are the limits that the definition of a sum uses -->
