@@ -1,18 +1,123 @@
+<!-- check-literal-math-letters: ignore-file: X is a generic binary variable, not a design matrix -->
+
 :::{#exm-binary-variable}
 #### A binary variable is an indicator
 
-In a study of $n$ people,
-let $s_i = 1$ if person $i$ smokes and $s_i = 0$ otherwise,
-for $i \in \cb{1, \ldots, n}$.
-Then $s_i$ is a binary variable (@def-binary-variable).
-It is also the predicate indicator (@def-indicator-function)
-of the proposition "person $i$ smokes":
-$s_i = \indicp{\text{person } i \text{ smokes}}$.
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+car_manual <- datasets::mtcars$am
+car_weight <- datasets::mtcars$wt
+car_count <- length(car_manual)
+manual_count <- sum(car_manual)
+automatic_count <- car_count - manual_count
+```
+
+The [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) data in R describe `r car_count` car models from the 1973 and 1974 model years.
+Its variable `am` holds a number $m_{\iobs}$ for car $\iobs$:
+$1$ for a manual transmission and $0$ for an automatic one.
+Then $m_{\iobs}$ is a [binary variable](#def-binary-variable).
+It is also the [indicator](#def-predicate-indicator) of the [proposition](@mcs:def-proposition) "car $\iobs$ has a manual transmission":
+
+$$m_{\iobs} = \indicp{\text{car } \iobs \text{ has a manual transmission}}$$ {#eq-binary-variable-manual}
+
+@fig-binary-variable shows the two values.
+`r manual_count` car models have $m_{\iobs} = 1$,
+and `r automatic_count` have $m_{\iobs} = 0$.
 
 In the same way,
 every indicator is a binary variable,
 and every binary variable $X$ is the indicator of its own value being $1$:
-$X = \indicp{X = 1}$,
-since both sides are $1$ when $X = 1$ and $0$ when $X = 0$.
+
+$$X = \indicp{X = 1}$$ {#eq-binary-variable-indicator}
+
+Both sides are $1$
+when $X = 1$,
+and both sides are $0$
+when $X = 0$.
+
+::: {#fig-binary-variable}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: binary-variable-r
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: >-
+#|   Dots for 32 car models, with weight across
+#|   and the binary variable up.
+#|   Every dot is at height 0 or at height 1.
+#|   The dots at height 1 are at weights from about 1.5 to 3.6,
+#|   and the dots at height 0 are at weights from about 2.5 to 5.4.
+cars <- datasets::mtcars |>
+  tibble::as_tibble() |>
+  dplyr::select(wt, am) |>
+  labelled::set_variable_labels(
+    wt = "Weight (1000 pounds)",
+    am = "Manual transmission, m"
+  )
+binary_values <- c(0, 1)
+
+cars |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = wt, y = am) +
+  ggplot2::geom_point(colour = "#0072B2", size = 2, alpha = 0.6) +
+  ggplot2::scale_y_continuous(breaks = binary_values)
+```
+
+### Python
+
+```{python}
+#| label: binary-variable-python
+#| fig-alt: >-
+#|   Dots for 32 car models, with weight across
+#|   and the binary variable up.
+#|   Every dot is at height 0 or at height 1.
+#|   The dots at height 1 are at weights from about 1.5 to 3.6,
+#|   and the dots at height 0 are at weights from about 2.5 to 5.4.
+import matplotlib.pyplot as plt
+
+# the weights and transmissions in R's mtcars data
+manual_weight = [
+    2.62, 2.875, 2.32, 2.2, 1.615, 1.835, 1.935,
+    2.14, 1.513, 3.17, 2.77, 3.57, 2.78,
+]
+automatic_weight = [
+    3.215, 3.44, 3.46, 3.57, 3.19, 3.15, 3.44, 3.44, 4.07, 3.73,
+    3.78, 5.25, 5.424, 5.345, 2.465, 3.52, 3.435, 3.84, 3.845,
+]
+weight = manual_weight + automatic_weight
+manual = [1] * len(manual_weight) + [0] * len(automatic_weight)
+
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+dots = ax.scatter(weight, manual, color="#0072B2", alpha=0.6)
+ax.set_xlabel("Weight (1000 pounds)")
+ax.set_ylabel("Manual transmission, m")
+ticks = ax.set_yticks([0, 1])
+plt.show()
+```
 
 :::
+
+The [binary variable](#def-binary-variable) $m_{\iobs}$ for each of the `r car_count` car models.
+The vertical axis marks only $0$ and $1$
+because a binary variable has no other values.
+
+:::
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same cars.
+python_manual <- as.numeric(reticulate::py$manual_weight)
+python_automatic <- as.numeric(reticulate::py$automatic_weight)
+stopifnot(
+  python_manual == car_weight[car_manual == 1],
+  python_automatic == car_weight[car_manual == 0]
+)
+```
