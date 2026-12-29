@@ -220,6 +220,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_exm-proportion.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_def-proportional.qmd >}}
 
 {{< slidebreak >}}
