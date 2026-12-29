@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 08:09:36 (PST)
+Last modified: 2026-12-29 09:06:07 (PST)
 
 This page moved to [Gradient Descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.html) in the Vector Calculus and Optimization for Data Science notes.
 

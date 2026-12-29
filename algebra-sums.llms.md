@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 08:09:36 (PST)
+Last modified: 2026-12-29 09:06:07 (PST)
 
 # 1 Sums
 
@@ -758,7 +758,7 @@ cf. <https://en.wikipedia.org/wiki/Rate_(mathematics)>
 > > no_bars = ax.bar(
 > >     classes, died, bottom=survived, color="#D55E00", label="No"
 > > )
-> > legend = ax.legend(title="Survived")
+> > legend = ax.legend(handles=[no_bars, yes_bars], title="Survived")
 > > ax.set_xlabel("Class")
 > > ax.set_ylabel("Number of people")
 > > plt.show()
