@@ -1,4 +1,4 @@
-{{< slidebreak >}}
+# The imaginary unit {#sec-imaginary-unit}
 
 {{< include /mds/_subfiles/algebra/_def-imaginary-unit.qmd >}}
 
@@ -22,7 +22,7 @@
 
 {{< include /mds/_subfiles/algebra/_rem-imaginary-unit-choice.qmd >}}
 
-{{< slidebreak >}}
+# Complex numbers and their arithmetic {#sec-complex-arithmetic}
 
 {{< include /mds/_subfiles/algebra/_def-complex-number.qmd >}}
 
@@ -46,7 +46,7 @@
 
 {{< include /mds/_subfiles/algebra/_exm-complex-arithmetic.qmd >}}
 
-{{< slidebreak >}}
+# Conjugates and absolute values {#sec-conjugate-modulus}
 
 {{< include /mds/_subfiles/algebra/_def-complex-conjugate.qmd >}}
 
@@ -70,7 +70,7 @@
 
 {{< include /mds/_subfiles/algebra/_exm-conj-product.qmd >}}
 
-{{< slidebreak >}}
+# Polynomials with complex coefficients {#sec-complex-polynomials}
 
 {{< include /mds/_subfiles/algebra/_def-complex-polynomial.qmd >}}
 
@@ -126,7 +126,7 @@
 
 {{< include /mds/_subfiles/algebra/_exm-count-roots.qmd >}}
 
-{{< slidebreak >}}
+# Exponentials of imaginary numbers and polar form {#sec-imaginary-exponential}
 
 {{< include /mds/_subfiles/algebra/_exr-complex-limit.qmd >}}
 
