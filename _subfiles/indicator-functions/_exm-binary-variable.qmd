@@ -103,7 +103,7 @@ plt.show()
 
 :::
 
-The [binary variable](#def-binary-variable) $m_{\iobs}$ for each of the 32 car models.
+The [binary variable](#def-binary-variable) $m_{\iobs}$ for each of the `r car_count` car models.
 The vertical axis marks only $0$ and $1$
 because a binary variable has no other values.
 
