@@ -1,0 +1,147 @@
+```{r}
+#| include: false
+# The example's Python chunk uses numpy and matplotlib;
+# reticulate provisions them.
+usp_py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(usp_py_packages)
+# The census counts of 1790 to 1900, in millions of people.
+usp_decade <- 0:11
+usp_count <- as.numeric(datasets::uspop)[usp_decade + 1]
+# The curve through the counts of 1790 and 1860.
+usp_start <- usp_count[1]
+usp_end <- usp_count[8]
+usp_rate <- log(usp_end / usp_start) / 7
+usp_fit <- usp_start * exp(usp_rate * usp_decade)
+usp_gap <- abs(usp_fit / usp_count - 1)
+usp_early_gap <- max(usp_gap[1:8])
+usp_factor <- exp(usp_rate)
+# The text says that the curve is within 2% up to 1860
+# and above every later count.
+stopifnot(usp_early_gap < 0.02, usp_fit[9:12] > usp_count[9:12])
+```
+
+<!-- check-literal-math-letters: ignore-file: f, t, A and k are the letters of def-exponential-growth, which this example applies -->
+
+:::{#exm-us-population}
+#### The population of the United States from 1790 to 1860
+
+Every ten years since 1790, a census has counted the people of the United States.
+The [`uspop`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/uspop.html) data in R hold the counts, in millions of people.
+Let $f(t)$ be the population $t$ decades after 1790.
+The counts of 1790 and 1860 are $f(0) = `r usp_start`$ and $f(7) = `r usp_end`$.
+
+The [exponential growth](#def-exponential-growth) curve through these two counts has $A = `r usp_start`$,
+and its $k$ solves
+
+$$
+\ba
+`r usp_end`
+&= `r usp_start` \cd \expf{7 k}
+&& \text{(substitute } A \text{ and } t = 7 \text{)}
+\\
+k
+&= \frac{1}{7} \logf{\frac{`r usp_end`}{`r usp_start`}}
+&& \text{(solve for } k \text{)}
+\\
+&\approx `r round(usp_rate, 3)`.
+&& \text{(per decade)}
+\ea
+$$ {#eq-us-population-rate}
+
+@fig-us-population shows the curve and the counts.
+Up to 1860, the curve is within 2% of every count.
+Over those seventy years,
+the population grew by a factor of about $\expf{k} \approx `r round(usp_factor, 2)`$ in every decade.
+
+The counts after 1860 fall below the curve.
+In 1900 the curve gives `r round(usp_fit[12])` million people,
+and the census counted `r round(usp_count[12])` million.
+Exponential growth describes this population well only up to 1860.
+
+::: {#fig-us-population}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: us-population-r
+#| fig-alt: >-
+#|   Twelve dots show the census counts from 1790 to 1900,
+#|   rising from about 4 to 76 million people.
+#|   A rising curve passes through or next to the first eight dots.
+#|   After decade 7 it climbs above the dots
+#|   and ends near 103 million.
+census_decade <- 0:11
+census_count <- as.numeric(datasets::uspop)[census_decade + 1]
+census <- tibble::tibble(decade = census_decade, people = census_count)
+
+# the curve passes through the counts of 1790 and 1860
+start <- census_count[1]
+rate <- log(census_count[8] / start) / 7
+curve_decade <- seq(0, 11, by = 0.1)
+curve_people <- start * exp(rate * curve_decade)
+curve <- tibble::tibble(decade = curve_decade, people = curve_people) |>
+  labelled::set_variable_labels(
+    decade = "Decades since 1790, t",
+    people = "Population (millions), f(t)"
+  )
+
+curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = decade, y = people) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(data = census, colour = "#D55E00", size = 2) +
+  ggplot2::expand_limits(y = 0)
+```
+
+### Python
+
+```{python}
+#| label: us-population-python
+#| fig-alt: >-
+#|   Twelve dots show the census counts from 1790 to 1900,
+#|   rising from about 4 to 76 million people.
+#|   A rising curve passes through or next to the first eight dots.
+#|   After decade 7 it climbs above the dots
+#|   and ends near 103 million.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# the counts of R's uspop data, in millions of people
+census_count = np.array([
+    3.93, 5.31, 7.24, 9.64, 12.9, 17.1,
+    23.2, 31.4, 39.8, 50.2, 62.9, 76.0,
+])
+census_decade = np.arange(12)
+
+# the curve passes through the counts of 1790 and 1860
+start = census_count[0]
+rate = np.log(census_count[7] / start) / 7
+curve_decade = np.linspace(0, 11, 111)
+curve_people = start * np.exp(rate * curve_decade)
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.plot(curve_decade, curve_people, color="#0072B2")
+ax.plot(census_decade, census_count, "o", color="#D55E00")
+ax.set_xlabel("Decades since 1790, t")
+ax.set_ylabel("Population (millions), f(t)")
+plt.show()
+```
+
+:::
+
+The census counts of the United States population from 1790 to 1900 (dots),
+and the [exponential growth](#def-exponential-growth) curve through the counts of 1790 and 1860.
+
+:::
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same counts.
+usp_python <- as.numeric(reticulate::py$census_count)
+usp_differences <- abs(usp_python - usp_count)
+stopifnot(usp_differences < 1e-9)
+```

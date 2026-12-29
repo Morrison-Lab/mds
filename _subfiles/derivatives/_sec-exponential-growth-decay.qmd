@@ -8,4 +8,8 @@ and its [rate of change](calculus-derivatives.qmd#def-derivative) is a constant 
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_exm-us-population.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_def-exponential-decay.qmd >}}
