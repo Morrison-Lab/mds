@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>Indicator Functions – Math for Data Science</title>
 <style>
 /* Default styles provided by pandoc.
@@ -83,7 +79,6 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
-
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -113,7 +108,9 @@ div.csl-indent {
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -136,18 +133,13 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script>
-
-<script type="text/plain" cookie-consent="tracking">
+}</script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script><script type="text/plain" cookie-consent="tracking">
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-VLDZY2T3JF', { 'anonymize_ip': true});
-</script>
-
-<script type="text/javascript" charset="UTF-8">
+</script><script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -162,9 +154,7 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script> 
-  
-<script>
+</script><script>
 // Theme dropdown: Light, Off-white, Parchment, Dark. Quarto's own toggle
 // handles light/dark and remembers it; the two tinted palettes are a
 // data-palette attribute on <html>. The choice is kept under "lds-theme"
@@ -227,8 +217,28 @@ cookieconsent.run({
     apply(choice, false);
   });
 })();
-</script>
-<style>
+</script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -248,6 +258,36 @@ div.callout-tbl.callout-style-default .callout-header {
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -269,26 +309,6 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -299,16 +319,6 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -318,26 +328,6 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -350,11 +340,7 @@ div.callout-remark.callout-style-default .callout-icon::before, div.callout-rema
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -379,11 +365,8 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="styles.css">
+</script><link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -557,9 +540,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Math for Data Science</span>
@@ -570,7 +551,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link active" href="./notation.html" aria-current="page"> 
 <span class="menu-text">Notation</span></a>
   </li>  
@@ -578,8 +559,8 @@ window.Quarto = {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets-and-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Sets and Functions</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">
+<li>
     <a class="dropdown-item" href="./sets-functions.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -588,13 +569,13 @@ window.Quarto = {
  <span class="dropdown-text">Indicator Functions</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algebra" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Algebra</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-algebra">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algebra">
+<li>
     <a class="dropdown-item" href="./algebra.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -627,13 +608,13 @@ window.Quarto = {
  <span class="dropdown-text">Complex Numbers</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-measures" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Measures</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-measures">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-measures">
+<li>
     <a class="dropdown-item" href="./measures.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -662,13 +643,13 @@ window.Quarto = {
  <span class="dropdown-text">Product Measures</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-calculus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Calculus</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-calculus">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-calculus">
+<li>
     <a class="dropdown-item" href="./calculus.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -697,7 +678,7 @@ window.Quarto = {
  <span class="dropdown-text">Double Integrals and Fubini’s Theorem</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="./learning-math.html"> 
 <span class="menu-text">Learning Math</span></a>
@@ -707,14 +688,14 @@ window.Quarto = {
 <span class="menu-text">Dependency Tree</span></a>
   </li>  
 </ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Morrison-Lab/mds"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -725,9 +706,7 @@ window.Quarto = {
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -735,15 +714,11 @@ window.Quarto = {
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -763,15 +738,15 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./indicator-functions.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Indicator Functions</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./algebra.html" class="sidebar-item-text sidebar-link">
@@ -780,8 +755,8 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./algebra-basics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Equalities, Inequalities and Minimizers</span></a>
@@ -824,7 +799,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./measures.html" class="sidebar-item-text sidebar-link">
@@ -833,8 +808,8 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./measures-sigma-algebras.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Sigma-Algebras</span></a>
@@ -871,7 +846,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./calculus.html" class="sidebar-item-text sidebar-link">
@@ -880,8 +855,8 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./calculus-derivatives.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Derivatives</span></a>
@@ -918,7 +893,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./learning-math.html" class="sidebar-item-text sidebar-link">
@@ -932,36 +907,31 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#two-primary-notational-paradigms-set-vs.-predicate-notation" id="toc-two-primary-notational-paradigms-set-vs.-predicate-notation" class="nav-link active" data-scroll-target="#two-primary-notational-paradigms-set-vs.-predicate-notation"><span class="header-section-number">1</span> Two primary notational paradigms: set vs.&nbsp;predicate notation</a>
+<li>
+<a href="#two-primary-notational-paradigms-set-vs.-predicate-notation" id="toc-two-primary-notational-paradigms-set-vs.-predicate-notation" class="nav-link active" data-scroll-target="#two-primary-notational-paradigms-set-vs.-predicate-notation"><span class="header-section-number">1</span> Two primary notational paradigms: set vs.&nbsp;predicate notation</a>
   <ul class="collapse">
-  <li><a href="#set-notation" id="toc-set-notation" class="nav-link" data-scroll-target="#set-notation"><span class="header-section-number">1.1</span> Set notation</a></li>
+<li><a href="#set-notation" id="toc-set-notation" class="nav-link" data-scroll-target="#set-notation"><span class="header-section-number">1.1</span> Set notation</a></li>
   <li><a href="#predicate-notation" id="toc-predicate-notation" class="nav-link" data-scroll-target="#predicate-notation"><span class="header-section-number">1.2</span> Predicate notation</a></li>
   <li><a href="#equivalence-between-paradigms" id="toc-equivalence-between-paradigms" class="nav-link" data-scroll-target="#equivalence-between-paradigms"><span class="header-section-number">1.3</span> Equivalence between paradigms</a></li>
-  </ul></li>
+  </ul>
+</li>
   <li><a href="#iverson-bracket-notation" id="toc-iverson-bracket-notation" class="nav-link" data-scroll-target="#iverson-bracket-notation"><span class="header-section-number">2</span> Iverson bracket notation</a></li>
   <li><a href="#strengths-and-limitations-of-the-iverson-bracket" id="toc-strengths-and-limitations-of-the-iverson-bracket" class="nav-link" data-scroll-target="#strengths-and-limitations-of-the-iverson-bracket"><span class="header-section-number">3</span> Strengths and limitations of the Iverson bracket</a></li>
   <li><a href="#summary-of-indicator-notations" id="toc-summary-of-indicator-notations" class="nav-link" data-scroll-target="#summary-of-indicator-notations"><span class="header-section-number">4</span> Summary of indicator notations</a></li>
   <li><a href="#conventions-in-this-book" id="toc-conventions-in-this-book" class="nav-link" data-scroll-target="#conventions-in-this-book"><span class="header-section-number">5</span> Conventions in this book</a></li>
   <li><a href="#key-algebraic-properties" id="toc-key-algebraic-properties" class="nav-link" data-scroll-target="#key-algebraic-properties"><span class="header-section-number">6</span> Key algebraic properties</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/indicator-functions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/indicator-functions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="indicator-functions-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="indicator-functions-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="indicator-functions.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/indicator-functions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/indicator-functions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="indicator-functions-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="indicator-functions-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="indicator-functions.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sets-functions.html">Sets and Functions</a></li><li class="breadcrumb-item"><a href="./indicator-functions.html">Indicator Functions</a></li></ol></nav>
-<div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sets-functions.html">Sets and Functions</a></li><li class="breadcrumb-item"><a href="./indicator-functions.html">Indicator Functions</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Indicator Functions</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
@@ -973,7 +943,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-29 09:06:07 (PST)</p>
+      <p class="date">Last modified: 2026-12-29 12:17:46 (PST)</p>
     </div>
   </div>
   
@@ -982,10 +952,7 @@ window.Quarto = {
   
 
 
-</header>
-
-
-<p><span id="sec-indicator-functions"></span></p>
+</header><p><span id="sec-indicator-functions"></span></p>
 <p>An <strong>indicator function</strong> is a mathematical function that signals whether an element belongs to a specified set, or whether a given logical condition is satisfied. In statistics and epidemiology, indicator functions are ubiquitous. They represent:</p>
 <ul>
 <li>binary variables, which take only the values <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> (<a href="#def-binary-variable" class="quarto-xref">Definition&nbsp;3</a>);</li>
@@ -1061,12 +1028,14 @@ window.Quarto = {
 <ul>
 <li>For <span class="math inline">\(x = 3.5\)</span>: since <span class="math inline">\(3.5 \in [0, \infty)\)</span>, <span class="math inline">\(\mathbb{1}_{A}(3.5) = 1\)</span>.</li>
 <li>For <span class="math inline">\(x = -2.1\)</span>: since <span class="math inline">\(-2.1 \notin [0, \infty)\)</span>, <span class="math inline">\(\mathbb{1}_{A}(-2.1) = 0\)</span>.</li>
-</ul></li>
+</ul>
+</li>
 <li>Predicate indicator <span class="math inline">\({\mathbb{1}\mathopen{}\left(Y &gt; 5\right)\mathclose{}}\)</span>:
 <ul>
 <li>If an observation yields <span class="math inline">\(Y = 7.2\)</span>, the predicate <span class="math inline">\(7.2 &gt; 5\)</span> is true, so <span class="math inline">\({\mathbb{1}\mathopen{}\left(7.2 &gt; 5\right)\mathclose{}} = 1\)</span>.</li>
 <li>If an observation yields <span class="math inline">\(Y = 4.1\)</span>, the predicate <span class="math inline">\(4.1 &gt; 5\)</span> is false, so <span class="math inline">\({\mathbb{1}\mathopen{}\left(4.1 &gt; 5\right)\mathclose{}} = 0\)</span>.</li>
-</ul></li>
+</ul>
+</li>
 </ol>
 </div>
 </div>
@@ -1090,6 +1059,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<!-- check-literal-math-letters: ignore-file: X is a generic binary variable, not a design matrix -->
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1103,14 +1073,96 @@ window.Quarto = {
 <div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-binary-variable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A binary variable is an indicator)</strong></span> In a study of <span class="math inline">\(n\)</span> people, let <span class="math inline">\(s_i = 1\)</span> if person <span class="math inline">\(i\)</span> smokes and <span class="math inline">\(s_i = 0\)</span> otherwise, for <span class="math inline">\(i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span>. Then <span class="math inline">\(s_i\)</span> is a binary variable (<a href="#def-binary-variable" class="quarto-xref">Definition&nbsp;3</a>). It is also the predicate indicator (<a href="#def-indicator-function" class="quarto-xref">Definition&nbsp;1</a>) of the proposition “person <span class="math inline">\(i\)</span> smokes”: <span class="math inline">\(s_i = {\mathbb{1}\mathopen{}\left(\text{person } i \text{ smokes}\right)\mathclose{}}\)</span>.</p>
-<p>In the same way, every indicator is a binary variable, and every binary variable <span class="math inline">\(X\)</span> is the indicator of its own value being <span class="math inline">\(1\)</span>: <span class="math inline">\(X = {\mathbb{1}\mathopen{}\left(X = 1\right)\mathclose{}}\)</span>, since both sides are <span class="math inline">\(1\)</span> when <span class="math inline">\(X = 1\)</span> and <span class="math inline">\(0\)</span> when <span class="math inline">\(X = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 2 (A binary variable is an indicator)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code></a> data in R describe 32 car models from the 1973 and 1974 model years. Its variable <code>am</code> holds a number <span class="math inline">\(m_{i}\)</span> for car <span class="math inline">\(i\)</span>: <span class="math inline">\(1\)</span> for a manual transmission and <span class="math inline">\(0\)</span> for an automatic one. Then <span class="math inline">\(m_{i}\)</span> is a <a href="#def-binary-variable">binary variable</a>. It is also the <a href="#def-predicate-indicator">indicator</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition" class="cross-site-xref">proposition</a> “car <span class="math inline">\(i\)</span> has a manual transmission”:</p>
+<p><span id="eq-binary-variable-manual"><span class="math display">\[m_{i} = {\mathbb{1}\mathopen{}\left(\text{car } i\text{ has a manual transmission}\right)\mathclose{}} \tag{1}\]</span></span></p>
+<p><a href="#fig-binary-variable" class="quarto-xref">Figure&nbsp;1</a> shows the two values. 13 car models have <span class="math inline">\(m_{i} = 1\)</span>, and 19 have <span class="math inline">\(m_{i} = 0\)</span>.</p>
+<p>In the same way, every indicator is a binary variable, and every binary variable <span class="math inline">\(X\)</span> is the indicator of its own value being <span class="math inline">\(1\)</span>:</p>
+<p><span id="eq-binary-variable-indicator"><span class="math display">\[X = {\mathbb{1}\mathopen{}\left(X = 1\right)\mathclose{}} \tag{2}\]</span></span></p>
+<p>Both sides are <span class="math inline">\(1\)</span> when <span class="math inline">\(X = 1\)</span>, and both sides are <span class="math inline">\(0\)</span> when <span class="math inline">\(X = 0\)</span>.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cars</span> <span class="op">&lt;-</span> <span class="fu">datasets</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/r/datasets/mtcars.html">mtcars</a></span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">am</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    wt <span class="op">=</span> <span class="st">"Weight (1000 pounds)"</span>,</span>
+<span>    am <span class="op">=</span> <span class="st">"Manual transmission, m"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="va">binary_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">cars</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">wt</span>, y <span class="op">=</span> <span class="va">am</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"#0072B2"</span>, size <span class="op">=</span> <span class="fl">2</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="va">binary_values</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># the weights and transmissions in R's mtcars data</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>manual_weight <span class="op">=</span> [</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2.62</span>, <span class="fl">2.875</span>, <span class="fl">2.32</span>, <span class="fl">2.2</span>, <span class="fl">1.615</span>, <span class="fl">1.835</span>, <span class="fl">1.935</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2.14</span>, <span class="fl">1.513</span>, <span class="fl">3.17</span>, <span class="fl">2.77</span>, <span class="fl">3.57</span>, <span class="fl">2.78</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>automatic_weight <span class="op">=</span> [</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.215</span>, <span class="fl">3.44</span>, <span class="fl">3.46</span>, <span class="fl">3.57</span>, <span class="fl">3.19</span>, <span class="fl">3.15</span>, <span class="fl">3.44</span>, <span class="fl">3.44</span>, <span class="fl">4.07</span>, <span class="fl">3.73</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.78</span>, <span class="fl">5.25</span>, <span class="fl">5.424</span>, <span class="fl">5.345</span>, <span class="fl">2.465</span>, <span class="fl">3.52</span>, <span class="fl">3.435</span>, <span class="fl">3.84</span>, <span class="fl">3.845</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> manual_weight <span class="op">+</span> automatic_weight</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>manual <span class="op">=</span> [<span class="dv">1</span>] <span class="op">*</span> <span class="bu">len</span>(manual_weight) <span class="op">+</span> [<span class="dv">0</span>] <span class="op">*</span> <span class="bu">len</span>(automatic_weight)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>dots <span class="op">=</span> ax.scatter(weight, manual, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Weight (1000 pounds)"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Manual transmission, m"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>ticks <span class="op">=</span> ax.set_yticks([<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-binary-variable" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-binary-variable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="#def-binary-variable">binary variable</a> <span class="math inline">\(m_{i}\)</span> for each of the 32 car models. The vertical axis marks only <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> because a binary variable has no other values.
+</figcaption><div aria-describedby="fig-binary-variable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="indicator-functions_files/figure-html/binary-variable-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The binary variable m_{i} for each of the 32 car models. The vertical axis marks only 0 and 1 because a binary variable has no other values."><img src="indicator-functions_files/figure-html/binary-variable-r-1.png" class="img-fluid figure-img" alt="Dots for 32 car models, with weight across and the binary variable up. Every dot is at height 0 or at height 1. The dots at height 1 are at weights from about 1.5 to 3.6, and the dots at height 0 are at weights from about 2.5 to 5.4." width="576"></a></p>
+</figure>
 </div>
 </div>
 </div>
 </div>
-<section id="two-primary-notational-paradigms-set-vs.-predicate-notation" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Two primary notational paradigms: set vs.&nbsp;predicate notation</h1>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="indicator-functions_files/figure-html/binary-variable-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The binary variable m_{i} for each of the 32 car models. The vertical axis marks only 0 and 1 because a binary variable has no other values."><img src="indicator-functions_files/figure-html/binary-variable-python-1.png" class="img-fluid figure-img" alt="Dots for 32 car models, with weight across and the binary variable up. Every dot is at height 0 or at height 1. The dots at height 1 are at weights from about 1.5 to 3.6, and the dots at height 0 are at weights from about 2.5 to 5.4." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="two-primary-notational-paradigms-set-vs.-predicate-notation" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Two primary notational paradigms: set vs.&nbsp;predicate notation</h1>
 <p>The vast majority of indicator notations belong to one of two families: set notation or predicate notation.</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
@@ -1166,32 +1218,45 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<section id="set-notation" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="set-notation"><span class="header-section-number">1.1</span> Set notation</h2>
+<section id="set-notation" class="level2" data-number="1.1"><h2 data-number="1.1" class="anchored" data-anchor-id="set-notation">
+<span class="header-section-number">1.1</span> Set notation</h2>
 <p>In set notation, the indicator is tied to a set <span class="math inline">\(A\)</span>, which appears as a subscript:</p>
 <ul>
-<li><span class="math inline">\(\mathbf{1}_A(x)\)</span> (bold numeral one)</li>
-<li><span class="math inline">\(\mathbb{1}_{A}(x)\)</span> (blackboard bold numeral one)</li>
-<li><span class="math inline">\(I_A(x)\)</span> (capital letter <span class="math inline">\(I\)</span>)</li>
-<li><span class="math inline">\(\mathbb{I}_A(x)\)</span> (blackboard bold letter <span class="math inline">\(I\)</span>)</li>
-<li><span class="math inline">\(\chi_A(x)\)</span> (Greek letter chi, historically termed the <em>characteristic function</em>)</li>
+<li>
+<span class="math inline">\(\mathbf{1}_A(x)\)</span> (bold numeral one)</li>
+<li>
+<span class="math inline">\(\mathbb{1}_{A}(x)\)</span> (blackboard bold numeral one)</li>
+<li>
+<span class="math inline">\(I_A(x)\)</span> (capital letter <span class="math inline">\(I\)</span>)</li>
+<li>
+<span class="math inline">\(\mathbb{I}_A(x)\)</span> (blackboard bold letter <span class="math inline">\(I\)</span>)</li>
+<li>
+<span class="math inline">\(\chi_A(x)\)</span> (Greek letter chi, historically termed the <em>characteristic function</em>)</li>
 </ul>
 <p>When the function is viewed as a mathematical object in its own right (for instance, as an element of an <span class="math inline">\(L^p\)</span> function space, the set of functions <span class="math inline">\(f\)</span> for which <span class="math inline">\(\int \mathopen{}\left|f(x)\right|\mathclose{}^p \, dx\)</span> is finite), authors often omit the argument <span class="math inline">\(x\)</span>, writing simply <span class="math inline">\(\mathbf{1}_A\)</span>, <span class="math inline">\(\mathbb{1}_{A}\)</span>, or <span class="math inline">\(I_A\)</span>.</p>
-</section>
-<section id="predicate-notation" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="predicate-notation"><span class="header-section-number">1.2</span> Predicate notation</h2>
+</section><section id="predicate-notation" class="level2" data-number="1.2"><h2 data-number="1.2" class="anchored" data-anchor-id="predicate-notation">
+<span class="header-section-number">1.2</span> Predicate notation</h2>
 <p>In predicate notation, the indicator takes a logical condition, relation, or proposition <span class="math inline">\(P\)</span> directly as its argument or subscript:</p>
 <ul>
-<li><span class="math inline">\(\mathbb{I}(x \in A)\)</span> or <span class="math inline">\(\mathbb{I}(P)\)</span></li>
-<li><span class="math inline">\(\mathbf{1}(x \in A)\)</span> or <span class="math inline">\(\mathbf{1}(P)\)</span></li>
-<li><span class="math inline">\(\mathbb{1}(x \in A)\)</span> or <span class="math inline">\(\mathbb{1}(P)\)</span></li>
-<li><span class="math inline">\(\mathbb{1}\{x \in A\}\)</span> or <span class="math inline">\(\mathbb{1}\{P\}\)</span></li>
-<li><span class="math inline">\(I(x \in A)\)</span> or <span class="math inline">\(I(P)\)</span></li>
+<li>
+<span class="math inline">\(\mathbb{I}(x \in A)\)</span> or <span class="math inline">\(\mathbb{I}(P)\)</span>
+</li>
+<li>
+<span class="math inline">\(\mathbf{1}(x \in A)\)</span> or <span class="math inline">\(\mathbf{1}(P)\)</span>
+</li>
+<li>
+<span class="math inline">\(\mathbb{1}(x \in A)\)</span> or <span class="math inline">\(\mathbb{1}(P)\)</span>
+</li>
+<li>
+<span class="math inline">\(\mathbb{1}\{x \in A\}\)</span> or <span class="math inline">\(\mathbb{1}\{P\}\)</span>
+</li>
+<li>
+<span class="math inline">\(I(x \in A)\)</span> or <span class="math inline">\(I(P)\)</span>
+</li>
 </ul>
 <p>Predicate notation is especially common in applied statistics and survival analysis, where <a href="#def-indicator-function">indicators</a> frequently depend on <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequalities</a> involving <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, such as <span class="math inline">\({\mathbb{1}\mathopen{}\left(T_i \le t\right)\mathclose{}}\)</span> (an event occurring before time <span class="math inline">\(t\)</span>) or <span class="math inline">\({\mathbb{1}\mathopen{}\left(Y_i = 1\right)\mathclose{}}\)</span> (a binary outcome).</p>
-</section>
-<section id="equivalence-between-paradigms" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="equivalence-between-paradigms"><span class="header-section-number">1.3</span> Equivalence between paradigms</h2>
+</section><section id="equivalence-between-paradigms" class="level2" data-number="1.3"><h2 data-number="1.3" class="anchored" data-anchor-id="equivalence-between-paradigms">
+<span class="header-section-number">1.3</span> Equivalence between paradigms</h2>
 <p>The two paradigms are connected by evaluating the predicate indicator at the membership statement <span class="math inline">\(x \in A\)</span>:</p>
 <p><span id="eqn-e04b22a6" class="equation-anchor-auto"><span class="math display">\[
 \mathbf{1}_A(x) = \mathbb{I}(x \in A)
@@ -1237,10 +1302,8 @@ window.Quarto = {
 </div>
 </div>
 <p>Set notation is more natural when the underlying set <span class="math inline">\(A\)</span> has a standard name (such as the support of a distribution (<a href="#def-support" class="quarto-xref">Definition&nbsp;6</a>), or a geometric region). Predicate notation is more natural when the condition involves compound inequalities, such as <span class="math inline">\({\mathbb{1}\mathopen{}\left(0 \le t \le u\right)\mathclose{}}\)</span>.</p>
-</section>
-</section>
-<section id="iverson-bracket-notation" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Iverson bracket notation</h1>
+</section></section><section id="iverson-bracket-notation" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Iverson bracket notation</h1>
 <p>In 1962, Kenneth Iverson introduced a compact notation in the programming language APL, later popularized in mathematics and computer science by Donald Knuth: the Iverson bracket <span class="citation" data-cites="wikipedia_iverson_bracket"><a href="#ref-wikipedia_iverson_bracket" role="doc-biblioref">[3]</a></span>.</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
@@ -1281,9 +1344,12 @@ window.Quarto = {
 <div id="exm-iverson-bracket" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Evaluating Iverson brackets)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
-<li><span class="math inline">\([3 &gt; 2] = 1\)</span>, because <span class="math inline">\(3 &gt; 2\)</span> is true.</li>
-<li><span class="math inline">\([2 &gt; 3] = 0\)</span>, because <span class="math inline">\(2 &gt; 3\)</span> is false.</li>
-<li><span class="math inline">\([4 \in \mathopen{}\left\{1, 2\right\}\mathclose{}] = 0\)</span>, because <span class="math inline">\(4\)</span> is not an element of <span class="math inline">\(\mathopen{}\left\{1, 2\right\}\mathclose{}\)</span>.</li>
+<li>
+<span class="math inline">\([3 &gt; 2] = 1\)</span>, because <span class="math inline">\(3 &gt; 2\)</span> is true.</li>
+<li>
+<span class="math inline">\([2 &gt; 3] = 0\)</span>, because <span class="math inline">\(2 &gt; 3\)</span> is false.</li>
+<li>
+<span class="math inline">\([4 \in \mathopen{}\left\{1, 2\right\}\mathclose{}] = 0\)</span>, because <span class="math inline">\(4\)</span> is not an element of <span class="math inline">\(\mathopen{}\left\{1, 2\right\}\mathclose{}\)</span>.</li>
 </ul>
 </div>
 </div>
@@ -1384,18 +1450,16 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="strengths-and-limitations-of-the-iverson-bracket" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Strengths and limitations of the Iverson bracket</h1>
+</section><section id="strengths-and-limitations-of-the-iverson-bracket" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Strengths and limitations of the Iverson bracket</h1>
 <p>The primary advantage of the Iverson bracket is algebraic conciseness: it turns a sum or integral over a subset into a sum or integral over a larger, fixed set. For example, if <span class="math inline">\(U\)</span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite set</a> that contains <span class="math inline">\(A\)</span>, then:</p>
 <p><span id="eqn-f5fcefe0" class="equation-anchor-auto"><span class="math display">\[
 \sum_{x \in A} f(x) = \sum_{x \in U} f(x) [x \in A]
 \]</span></span></p>
 <p>With <span class="math inline">\(A = \mathopen{}\left\{2, 4\right\}\mathclose{}\)</span>, <span class="math inline">\(f(x) = x\)</span>, and <span class="math inline">\(U = \mathopen{}\left\{1, 2, 3, 4, 5\right\}\mathclose{}\)</span>, both sides equal <span class="math inline">\(2 + 4 = 6\)</span>.</p>
 <p>However, in statistics and epidemiology, square brackets are already heavily overloaded: they denote <a href="https://morrison-lab.github.io/mcs/sets.html#def-closed-interval">closed intervals</a> <span class="math inline">\([a, b]\)</span>, <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation">conditional expectations</a> <span class="math inline">\(\mathbb{E}[Y \mid X]\)</span> (defined in the probability notes), and matrix delimiters. To prevent visual confusion with expectation brackets or intervals, statistical literature predominantly uses <span class="math inline">\(\mathbb{1}\)</span> or <span class="math inline">\(I\)</span> rather than the bare Iverson bracket.</p>
-</section>
-<section id="summary-of-indicator-notations" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Summary of indicator notations</h1>
+</section><section id="summary-of-indicator-notations" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Summary of indicator notations</h1>
 <p><a href="#tbl-indicator-notations" class="quarto-xref">Table&nbsp;1</a> compares the major notations encountered across the literature.</p>
 <div class="callout callout-style-simple callout-tbl no-icon">
 <div class="callout-body d-flex">
@@ -1404,11 +1468,9 @@ window.Quarto = {
 </div>
 <div class="callout-body-container">
 <div id="tbl-indicator-notations" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-indicator-notations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-indicator-notations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Notations for indicator functions across mathematical and statistical literature
-</figcaption>
-<div aria-describedby="tbl-indicator-notations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="tbl-indicator-notations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 19%">
@@ -1416,42 +1478,50 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 <col style="width: 19%">
 <col style="width: 40%">
 </colgroup>
-<thead>
-<tr class="header">
+<thead><tr class="header">
 <th style="text-align: left;">Notation style</th>
 <th style="text-align: left;">Typical syntax</th>
 <th style="text-align: left;">Primary fields</th>
 <th style="text-align: left;">Notes and potential ambiguities</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Blackboard bold 1</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbb{1}_{A}(x)\)</span>, <span class="math inline">\(\mathbb{1}(P)\)</span></td>
+<td style="text-align: left;">
+<span class="math inline">\(\mathbb{1}_{A}(x)\)</span>, <span class="math inline">\(\mathbb{1}(P)\)</span>
+</td>
 <td style="text-align: left;">Modern probability, mathematical statistics</td>
 <td style="text-align: left;">Unambiguous; distinct from matrices and scalars; standard in this book.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Bold numeral 1</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{1}_A(x)\)</span>, <span class="math inline">\(\mathbf{1}(P)\)</span></td>
+<td style="text-align: left;">
+<span class="math inline">\(\mathbf{1}_A(x)\)</span>, <span class="math inline">\(\mathbf{1}(P)\)</span>
+</td>
 <td style="text-align: left;">Probability theory, measure theory</td>
 <td style="text-align: left;">Can be confused with a vector of ones <span class="math inline">\(\mathbf{1} = (1, \dots, 1)^{\top}\)</span>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Blackboard bold I</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbb{I}(x \in A)\)</span>, <span class="math inline">\(\mathbb{I}(P)\)</span></td>
+<td style="text-align: left;">
+<span class="math inline">\(\mathbb{I}(x \in A)\)</span>, <span class="math inline">\(\mathbb{I}(P)\)</span>
+</td>
 <td style="text-align: left;">Econometrics, machine learning, statistics</td>
 <td style="text-align: left;">Clear predicate notation; avoids confusion with numerals.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Letter <span class="math inline">\(I\)</span></strong></td>
-<td style="text-align: left;"><span class="math inline">\(I_A(x)\)</span>, <span class="math inline">\(I(P)\)</span></td>
+<td style="text-align: left;">
+<span class="math inline">\(I_A(x)\)</span>, <span class="math inline">\(I(P)\)</span>
+</td>
 <td style="text-align: left;">Classical statistics, epidemiology</td>
 <td style="text-align: left;">Can be confused with the identity matrix <span class="math inline">\(I\)</span> or the Fisher information <span class="math inline">\(\mathcal{I}\)</span>, which measures how much a sample tells about a parameter.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Iverson bracket</strong></td>
-<td style="text-align: left;"><span class="math inline">\([P]\)</span>, <span class="math inline">\([x \in A]\)</span></td>
+<td style="text-align: left;">
+<span class="math inline">\([P]\)</span>, <span class="math inline">\([x \in A]\)</span>
+</td>
 <td style="text-align: left;">Computer science, discrete mathematics</td>
 <td style="text-align: left;">Very compact, but square brackets collide with intervals and expectation brackets.</td>
 </tr>
@@ -1469,20 +1539,22 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 </div>
 </div>
 </div>
-</section>
-<section id="conventions-in-this-book" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Conventions in this book</h1>
+</section><section id="conventions-in-this-book" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> Conventions in this book</h1>
 <p>In these notes, we standardize on blackboard bold <span class="math inline">\(\mathbb{1}\)</span> via the macros defined in <code>latex-macros/macros.qmd</code>:</p>
 <ul>
-<li><code>\indic{A}</code> produces <span class="math inline">\(\mathbb{1}_{A}\)</span> (set subscript)</li>
-<li><code>\indicp{P}</code> produces <span class="math inline">\({\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}\)</span> (predicate in parentheses)</li>
-<li><code>\indiccb{P}</code> produces <span class="math inline">\({\mathbb{1}\mathopen{}\left\{P\right\}\mathclose{}}\)</span> (predicate in curly braces)</li>
-<li><code>\1{P}</code> produces <span class="math inline">\(\text{1}_{P}\)</span> (text numeral with subscript, used in legacy formulas)</li>
+<li>
+<code>\indic{A}</code> produces <span class="math inline">\(\mathbb{1}_{A}\)</span> (set subscript)</li>
+<li>
+<code>\indicp{P}</code> produces <span class="math inline">\({\mathbb{1}\mathopen{}\left(P\right)\mathclose{}}\)</span> (predicate in parentheses)</li>
+<li>
+<code>\indiccb{P}</code> produces <span class="math inline">\({\mathbb{1}\mathopen{}\left\{P\right\}\mathclose{}}\)</span> (predicate in curly braces)</li>
+<li>
+<code>\1{P}</code> produces <span class="math inline">\(\text{1}_{P}\)</span> (text numeral with subscript, used in legacy formulas)</li>
 </ul>
 <p>Blackboard bold <span class="math inline">\(\mathbb{1}\)</span> is preferred because it avoids all common collisions: it is visually distinct from the scalar <span class="math inline">\(1\)</span>, the identity matrix <span class="math inline">\(I\)</span>, and the observed and expected Fisher information matrices (<span class="math inline">\(I\)</span>, <span class="math inline">\(\mathcal{I}\)</span>).</p>
-</section>
-<section id="key-algebraic-properties" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Key algebraic properties</h1>
+</section><section id="key-algebraic-properties" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> Key algebraic properties</h1>
 <p><a href="#def-indicator-function">Indicator functions</a> translate the logical connectives (<a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-connective">definition</a>) “and”, “or”, and “not”, applied to set membership, into ordinary arithmetic on real numbers. One of the identities below uses idempotence:</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
@@ -1519,14 +1591,16 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 <ul>
 <li><p><span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> are idempotent: <span class="math inline">\(0 \cdot 0 = 0\)</span> and <span class="math inline">\(1 \cdot 1 = 1\)</span>.</p></li>
 <li><p><span class="math inline">\(2\)</span> is not idempotent: <span class="math inline">\(2 \cdot 2 = 4 \neq 2\)</span>.</p></li>
-<li><p>Every indicator function <span class="math inline">\(\mathbb{1}_{A}\)</span> is idempotent, because each of its values is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. For example, with <span class="math inline">\(A = [0, \infty)\)</span>,</p>
+<li>
+<p>Every indicator function <span class="math inline">\(\mathbb{1}_{A}\)</span> is idempotent, because each of its values is <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. For example, with <span class="math inline">\(A = [0, \infty)\)</span>,</p>
 <p><span id="eqn-36257c31" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{1}_{A}(3.5) \cdot\mathbb{1}_{A}(3.5) &amp;= 1 \cdot 1 \\
 &amp;= 1 \\
 &amp;= \mathbb{1}_{A}(3.5).
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ul>
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-idempotent-matrix">idempotent matrices</a> of linear algebra satisfy the same equation with matrix multiplication: <span class="math inline">\(\mathbf{M}^2 = \mathbf{M}\)</span> for a square matrix <span class="math inline">\(\mathbf{M}\)</span>.</p>
 </div>
@@ -1539,14 +1613,16 @@ Table&nbsp;1: Notations for indicator functions across mathematical and statisti
 <li><p><strong>Union (“or”):</strong> <span class="math inline">\(\mathbb{1}_{A \cup B}(x) = \mathbb{1}_{A}(x) + \mathbb{1}_{B}(x) - \mathbb{1}_{A}(x) \cdot \mathbb{1}_{B}(x)\)</span></p></li>
 <li><p><strong>Complement (“not”):</strong> <span class="math inline">\(\mathbb{1}_{A^c}(x) = 1 - \mathbb{1}_{A}(x)\)</span></p></li>
 <li><p><strong>Idempotence (<a href="#def-idempotent" class="quarto-xref">Definition&nbsp;9</a>):</strong> <span class="math inline">\((\mathbb{1}_{A}(x))^2 = \mathbb{1}_{A}(x)\)</span></p></li>
-<li><p><strong>Expectation gives probability:</strong> When <span class="math inline">\(\Omega\)</span> is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-sample-space">sample space</a> and <span class="math inline">\(A\)</span> is an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of its indicator is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the event (all four terms are defined in the Morrison Lab’s probability notes):</p>
+<li>
+<p><strong>Expectation gives probability:</strong> When <span class="math inline">\(\Omega\)</span> is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-sample-space">sample space</a> and <span class="math inline">\(A\)</span> is an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of its indicator is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the event (all four terms are defined in the Morrison Lab’s probability notes):</p>
 <p><span id="eqn-77c106f4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbb{E}[\mathbb{1}_{A}]
 &amp;= 0 \cdot \Pr(A^c) + 1 \cdot \Pr(A) \\
 &amp;= \Pr(A)
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ul>
 <p>This <a href="./algebra-basics.html#def-identity">identity</a> turns probabilities into expectations. It is the mathematical foundation for:</p>
 <ul>
@@ -1734,9 +1810,7 @@ window.addEventListener("load", () => {
   normalizeInternalAnchorLinkIcons();
   moveTheoremDivAnchorsInlineWithRetry();
 });
-</script>
-
-<script>
+</script><script>
 function getQuartoHeadingAnchorIcon() {
   const afterBodyScript = document.getElementById("quarto-html-after-body");
   if (!afterBodyScript) {
@@ -2009,11 +2083,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-</section>
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
+</script></section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-indicator-function"><span class="quarto-xref">Definition&nbsp;1</span> (Indicator function, set indicator)</a></li>
 <li><a href="#def-predicate-indicator"><span class="quarto-xref">Definition&nbsp;2</span> (Predicate indicator)</a></li>
@@ -2026,26 +2096,33 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <li><a href="#def-idempotent"><span class="quarto-xref">Definition&nbsp;9</span> (Idempotent)</a></li>
 </ul>
 
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_indicator_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Indicator function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Indicator_function">https://en.wikipedia.org/wiki/Indicator_function</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Indicator function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Indicator_function">https://en.wikipedia.org/wiki/Indicator_function</a>
+</div>
 </div>
 <div id="ref-wikipedia_support_measure_theory" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Support (measure theory) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Support_(measure_theory)">https://en.wikipedia.org/wiki/Support_(measure_theory)</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Support (measure theory) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Support_(measure_theory)">https://en.wikipedia.org/wiki/Support_(measure_theory)</a>
+</div>
 </div>
 <div id="ref-wikipedia_iverson_bracket" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Iverson bracket — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Iverson_bracket">https://en.wikipedia.org/wiki/Iverson_bracket</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Iverson bracket — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Iverson_bracket">https://en.wikipedia.org/wiki/Iverson_bracket</a>
+</div>
 </div>
 <div id="ref-wikipedia_kronecker_delta" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Kronecker delta — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Kronecker_delta">https://en.wikipedia.org/wiki/Kronecker_delta</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Kronecker delta — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Kronecker_delta">https://en.wikipedia.org/wiki/Kronecker_delta</a>
+</div>
 </div>
 <div id="ref-wikipedia_idempotence" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Idempotence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Idempotence">https://en.wikipedia.org/wiki/Idempotence</a></div>
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Idempotence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Idempotence">https://en.wikipedia.org/wiki/Idempotence</a>
 </div>
-</div></section></div></main> <!-- /main -->
-<script>
+</div>
+</div></section></div></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
 // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -2160,8 +2237,7 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
   document.addEventListener("shown.bs.tab", refit);
   document.addEventListener("slideenter", refit);
 })();
-</script>
-<!--
+</script><!--
 Page-navigation helpers for the HTML format, included after the body of every
 page by _quarto-website.yml. Vendored from Morrison-Lab/lbt (a private repo), via Morrison-Lab/qwt.
 
@@ -2184,8 +2260,7 @@ the text, the sidebar, or the table of contents:
 
 Both are hidden below Bootstrap's large breakpoint, where the sidebar
 collapses and there is no gutter to put them in.
--->
-<style>
+--><style>
 .page-nav-arrow {
   position: fixed;
   top: 50%;
@@ -2308,8 +2383,7 @@ document.addEventListener("DOMContentLoaded", function () {
   place();
   window.addEventListener("resize", place);
 });
-</script>
-<script>
+</script><script>
 // A link to an id that has moved to another page of this site: when the page
 // holds no element with the link's #id, look the id up in anchor-index.json,
 // which the site's anchor-index.py post-render step writes at the site root,
@@ -2462,8 +2536,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "complete") afterMath();
   else window.addEventListener("load", afterMath);
 })();
-</script>
-<script>
+</script><script>
 // The table-fit rule makes a page table a block box so it can scroll.
 // Some browsers then drop the table role, so give each one back.
 document.querySelectorAll("main table").forEach(function (t) {
@@ -2471,8 +2544,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     t.setAttribute("role", "table");
   }
 });
-</script>
-<script>
+</script><script>
 // Vector-notation dropdown (mds#50). Every vector macro in latex-macros
 // (\vx, \vb, \v{...}, \vec{...}) expands to \vecf, which draws a tilde under
 // the letter. Pandoc expands those macros when it reads the page, so the
@@ -2629,8 +2701,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     apply(known(choice) ? choice : "tilde", false);
   });
 })();
-</script>
-<script id="quarto-html-after-body" type="application/javascript">
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -3203,12 +3274,9 @@ document.querySelectorAll("main table").forEach(function (t) {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="./sets-functions.html" class="pagination-link" aria-label="Sets and Functions">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Sets and Functions</span>
       </a>          
@@ -3219,25 +3287,24 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Indicator Functions"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: indicator-functions-slides.html</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: indicator-functions-handout.pdf</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: indicator-functions.docx</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - split-page-headings.lua</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_indicator-functions.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Indicator Functions"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: indicator-functions-slides.html</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: indicator-functions-handout.pdf</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: indicator-functions.docx</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="an">filters:</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">  - split-page-headings.lua</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_indicator-functions.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -3248,10 +3315,38 @@ document.querySelectorAll("main table").forEach(function (t) {
       &nbsp;
     </div>
   </div>
-</footer>
-<script src="dependency-graph.js" defer=""></script>
-
-
+</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>

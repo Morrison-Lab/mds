@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 09:06:07 (PST)
+Last modified: 2026-12-29 12:17:46 (PST)
 
 An **indicator function** is a mathematical function that signals whether an element belongs to a specified set, or whether a given logical condition is satisfied. In statistics and epidemiology, indicator functions are ubiquitous. They represent:
 
@@ -50,9 +50,73 @@ Despite their conceptual simplicity, notation for indicator functions varies sub
 
 > **NOTE:**
 >
-> **Example 2 (A binary variable is an indicator)** In a study of $n$ people, let $s_i = 1$ if person $i$ smokes and $s_i = 0$ otherwise, for $i \in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{}$. Then $s_i$ is a binary variable ([Definition 3](#def-binary-variable)). It is also the predicate indicator ([Definition 1](#def-indicator-function)) of the proposition “person $i$ smokes”: $s_i = {\mathbb{1}\mathopen{}\left(\text{person } i \text{ smokes}\right)\mathclose{}}$.
+> **Example 2 (A binary variable is an indicator)** The [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) data in R describe 32 car models from the 1973 and 1974 model years. Its variable `am` holds a number $m_{i}$ for car $i$: $1$ for a manual transmission and $0$ for an automatic one. Then $m_{i}$ is a [binary variable](#def-binary-variable). It is also the [indicator](#def-predicate-indicator) of the [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) “car $i$ has a manual transmission”:
 >
-> In the same way, every indicator is a binary variable, and every binary variable $X$ is the indicator of its own value being $1$: $X = {\mathbb{1}\mathopen{}\left(X = 1\right)\mathclose{}}$, since both sides are $1$ when $X = 1$ and $0$ when $X = 0$.
+> $$m_{i} = {\mathbb{1}\mathopen{}\left(\text{car } i\text{ has a manual transmission}\right)\mathclose{}} \tag{1}$$
+>
+> [Figure 1](#fig-binary-variable) shows the two values. 13 car models have $m_{i} = 1$, and 19 have $m_{i} = 0$.
+>
+> In the same way, every indicator is a binary variable, and every binary variable $X$ is the indicator of its own value being $1$:
+>
+> $$X = {\mathbb{1}\mathopen{}\left(X = 1\right)\mathclose{}} \tag{2}$$
+>
+> Both sides are $1$ when $X = 1$, and both sides are $0$ when $X = 0$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cars <- datasets::mtcars |>
+> >   tibble::as_tibble() |>
+> >   dplyr::select(wt, am) |>
+> >   labelled::set_variable_labels(
+> >     wt = "Weight (1000 pounds)",
+> >     am = "Manual transmission, m"
+> >   )
+> > binary_values <- c(0, 1)
+> >
+> > cars |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = wt, y = am) +
+> >   ggplot2::geom_point(colour = "#0072B2", size = 2, alpha = 0.6) +
+> >   ggplot2::scale_y_continuous(breaks = binary_values)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the weights and transmissions in R's mtcars data
+> > manual_weight = [
+> >     2.62, 2.875, 2.32, 2.2, 1.615, 1.835, 1.935,
+> >     2.14, 1.513, 3.17, 2.77, 3.57, 2.78,
+> > ]
+> > automatic_weight = [
+> >     3.215, 3.44, 3.46, 3.57, 3.19, 3.15, 3.44, 3.44, 4.07, 3.73,
+> >     3.78, 5.25, 5.424, 5.345, 2.465, 3.52, 3.435, 3.84, 3.845,
+> > ]
+> > weight = manual_weight + automatic_weight
+> > manual = [1] * len(manual_weight) + [0] * len(automatic_weight)
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+> > dots = ax.scatter(weight, manual, color="#0072B2", alpha=0.6)
+> > ax.set_xlabel("Weight (1000 pounds)")
+> > ax.set_ylabel("Manual transmission, m")
+> > ticks = ax.set_yticks([0, 1])
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Dots for 32 car models, with weight across and the binary variable up. Every dot is at height 0 or at height 1. The dots at height 1 are at weights from about 1.5 to 3.6, and the dots at height 0 are at weights from about 2.5 to 5.4.](indicator-functions_files/figure-html/binary-variable-r-1.png)](indicator-functions_files/figure-html/binary-variable-r-1.png "Figure 1: The binary variable m_{i} for each of the 32 car models. The vertical axis marks only 0 and 1 because a binary variable has no other values.")
+> >
+> > ## Python
+> >
+> > [![Dots for 32 car models, with weight across and the binary variable up. Every dot is at height 0 or at height 1. The dots at height 1 are at weights from about 1.5 to 3.6, and the dots at height 0 are at weights from about 2.5 to 5.4.](indicator-functions_files/figure-html/binary-variable-python-1.png)](indicator-functions_files/figure-html/binary-variable-python-1.png "Figure 1: The binary variable m_{i} for each of the 32 car models. The vertical axis marks only 0 and 1 because a binary variable has no other values.")
+> >
+> > Figure 1: The [binary variable](#def-binary-variable) $m_{i}$ for each of the 32 car models. The vertical axis marks only $0$ and $1$ because a binary variable has no other values.
 
 # 1 Two primary notational paradigms: set vs. predicate notation
 
