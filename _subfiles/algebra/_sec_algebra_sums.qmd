@@ -110,6 +110,10 @@
 
 {{< include /mds/_subfiles/algebra/_thm-square-of-a-sum.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-square-of-a-sum-area.qmd >}}
+
 # Summation notation {#sec-summation}
 
 {{< include /mds/_subfiles/algebra/_exr-expand-a-sum.qmd >}}
@@ -136,7 +140,15 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_exm-sum-constant-factor.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_thm-sum-of-sums.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-sum-of-sums.qmd >}}
 
 {{< slidebreak >}}
 

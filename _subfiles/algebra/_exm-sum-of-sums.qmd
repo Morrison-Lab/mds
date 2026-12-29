@@ -1,0 +1,31 @@
+:::{#exm-sum-of-sums}
+#### Integers plus their squares
+
+Adding each of the [integers](@mcs:def-integers) 1, 2, and 3 to its [square](#def-square) first gives
+
+$$
+\ba
+\sumtof{i}{3}{i + i^2}
+&= 2 + 6 + 12
+&& \text{(expand)}
+\\ &= 20
+&& \text{(add)}
+\ea
+$$ {#eq-exm-sum-of-sums-terms}
+
+Two separate [sums](#def-summation) give the same number:
+
+$$
+\ba
+\sumto{i}{3} i + \sumto{i}{3} i^2
+&= 6 + 14
+&& \text{(add each sum)}
+\\ &= 20
+&& \text{(add)}
+\ea
+$$ {#eq-exm-sum-of-sums-totals}
+
+<!-- check-literal-math-letters: ignore-file: i is the index that the definition of a sum uses -->
+<!-- no-figure: a check of the rule on three small numbers -->
+
+:::

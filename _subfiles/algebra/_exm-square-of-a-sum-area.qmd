@@ -1,0 +1,81 @@
+:::{#exm-square-of-a-sum-area}
+#### The square of 3 + 4 as four areas
+
+By direct multiplication, $(3 + 4)^2 = 49$.
+The [expansion of a squared sum](#thm-square-of-a-sum) gives the same number:
+
+$$
+\ba
+3^2 + 2 \cdot 3 \cdot 4 + 4^2
+&= 9 + 24 + 16
+&& \text{(multiply)}
+\\ &= 49
+&& \text{(add)}
+\ea
+$$ {#eq-square-of-a-sum-area}
+
+@fig-square-of-a-sum-area shows each [term](#def-term) as an area.
+The two orange rectangles are the 24 that $3^2 + 4^2$ leaves out.
+
+:::{#fig-square-of-a-sum-area}
+
+```{r}
+#| label: square-of-a-sum-area
+#| echo: !expr knitr::is_html_output()
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| fig-width: 4
+#| fig-height: 4
+#| fig-alt: >-
+#|   A square with sides of length 7, cut at 3 along both sides.
+#|   The pieces are a blue 3 by 3 square of area 9,
+#|   a blue 4 by 4 square of area 16,
+#|   and two orange 3 by 4 rectangles of area 12 each.
+pieces <- tibble::tribble(
+  ~center_x, ~center_y, ~width, ~height, ~piece, ~area,
+  1.5, 1.5, 3, 3, "square", "3^2 == 9",
+  5, 5, 4, 4, "square", "4^2 == 16",
+  5, 1.5, 4, 3, "rectangle", "3 %.% 4 == 12",
+  1.5, 5, 3, 4, "rectangle", "3 %.% 4 == 12"
+)
+
+ends <- c(0, 3, 7)
+piece_colors <- c(square = "#9ecae1", rectangle = "#fdbe85")
+
+pieces |>
+  labelled::set_variable_labels(
+    center_x = "Length along one side",
+    center_y = "Length along the other side"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = center_x,
+    y = center_y,
+    width = width,
+    height = height,
+    fill = piece,
+    label = area
+  ) +
+  ggplot2::geom_tile(color = "black") +
+  ggplot2::geom_text(parse = TRUE, size = 5) +
+  ggplot2::scale_fill_manual(
+    values = piece_colors,
+    guide = "none"
+  ) +
+  # The axis labels sit at the cuts, as the caption says.
+  ggplot2::scale_x_continuous(
+    breaks = ends # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    breaks = ends # check-unexplained-choices: allow
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_minimal()
+```
+
+A region of width and height $3 + 4$, cut into the terms of $3^2 + 2 \cdot 3 \cdot 4 + 4^2$.
+The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.
+
+:::
+
+:::

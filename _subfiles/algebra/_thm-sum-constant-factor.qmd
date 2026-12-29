@@ -9,6 +9,24 @@ $$
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
-By @sol-sum-rules, part 1.
+
+$$
+\ba
+\sum_{i=m}^{n} c\, a_i
+&= c\, a_m + \cdots + c\, a_n
+&& \text{(expand)}
+\\ &= c \paren{a_m + \cdots + a_n}
+&& \text{(distribute)}
+\\ &= c \sum_{i=m}^{n} a_i
+&& \text{(collect)}
+\ea
+$$ {#eq-sum-constant-factor-proof}
+
+The first and last steps apply the [definition of a sum](#def-summation).
+The second step uses the [distributive law](#thm-mult-distr) once for each term after the first.
 :::
+
+<!-- check-literal-math-letters: ignore-file: a and c are any numbers, and m and n are the limits that the definition of a sum uses -->
