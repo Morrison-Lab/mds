@@ -66,6 +66,8 @@ Exponential growth describes this population well only up to 1860.
 
 ```{r}
 #| label: us-population-r
+#| fig-width: 6
+#| fig-height: 4
 #| fig-alt: >-
 #|   Twelve dots show the census counts from 1790 to 1900,
 #|   rising from about 4 to 76 million people.
