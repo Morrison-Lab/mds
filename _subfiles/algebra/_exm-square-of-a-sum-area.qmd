@@ -21,6 +21,7 @@ The two orange rectangles are the 24 that $3^2 + 4^2$ leaves out.
 
 ```{r}
 #| label: square-of-a-sum-area
+#| echo: !expr knitr::is_html_output()
 #| code-fold: true
 #| code-summary: "Show the plotting code"
 #| fig-width: 4
@@ -61,7 +62,7 @@ pieces |>
     values = piece_colors,
     guide = "none"
   ) +
-  # The ticks sit at the cuts, as the caption says.
+  # The axis labels sit at the cuts, as the caption says.
   ggplot2::scale_x_continuous(
     breaks = ends # check-unexplained-choices: allow
   ) +
@@ -73,7 +74,7 @@ pieces |>
 ```
 
 A region of width and height $3 + 4$, cut into the terms of $3^2 + 2 \cdot 3 \cdot 4 + 4^2$.
-The axis ticks mark the ends of the sides and the cuts.
+The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.
 
 :::
 
