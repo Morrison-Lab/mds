@@ -15,12 +15,12 @@ automatic_count <- car_count - manual_count
 ```
 
 The [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) data in R describe `r car_count` car models from the 1973 and 1974 model years.
-Its variable `am` holds a number $m_{\iobs}$ for car model $\iobs$:
+Its variable `am` holds a number $m_{\iobs}$ for car $\iobs$:
 $1$ for a manual transmission and $0$ for an automatic one.
 Then $m_{\iobs}$ is a [binary variable](#def-binary-variable).
-It is also the [indicator](#def-predicate-indicator) of the [proposition](@mcs:def-proposition) "car model $\iobs$ has a manual transmission":
+It is also the [indicator](#def-predicate-indicator) of the [proposition](@mcs:def-proposition) "car $\iobs$ has a manual transmission":
 
-$$m_{\iobs} = \indicp{\text{car model } \iobs \text{ has a manual transmission}}$$ {#eq-binary-variable-manual}
+$$m_{\iobs} = \indicp{\text{car } \iobs \text{ has a manual transmission}}$$ {#eq-binary-variable-manual}
 
 @fig-binary-variable shows the two values.
 `r manual_count` car models have $m_{\iobs} = 1$,
