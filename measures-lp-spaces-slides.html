@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 06:22:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 08:09:41 (PST)</p>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the headings name the L^p and L^infinity function spaces and the exponent p --></section><section id="sec-lp-spaces-finite-p" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> <span class="math inline">\(L^p\)</span> spaces for finite <span class="math inline">\(p\)</span>
 </h2>
@@ -499,13 +499,13 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <span id="cb4-14"><a aria-label="14"></a>    ax.set_title(title)</span>
 <span id="cb4-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
 <span id="cb4-16"><a aria-label="16"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f59a65c9590&gt;</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f59a65c96d0&gt;]</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7faa193c5590&gt;</span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7faa193c56d0&gt;]</span></span>
 <span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 1: area = 2')</span></span>
 <span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f59a65c9810&gt;</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f59a65c9950&gt;]</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7faa193c5810&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7faa193c5950&gt;]</span></span>
 <span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 2: area = infinity')</span></span>
 <span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-26"><a aria-label="26"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
@@ -1306,6 +1306,8 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     // so an R and a Python tab end up with their folds stacked above the whole figure.
     // For every language tabset, take the run of folds immediately before it (or before the figure
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
+    // with several outputs has one fold per output), give each chunk's folds back to its output instead.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -1317,7 +1319,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         folds.unshift(node);
         node = node.previousElementSibling;
       }
-      if (folds.length === 0 || folds.length !== panes.length || tabs.length !== panes.length) {
+      if (folds.length === 0 || tabs.length !== panes.length) {
         return;
       }
       var language = function (fold) {
@@ -1327,6 +1329,52 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         });
         return found ? found.toLowerCase() : "";
       };
+      if (folds.length !== panes.length) {
+        // Quarto hoists the folds in document order and leaves each chunk's output behind in a
+        // code-less `div.cell`. A chunk with several outputs gives several folds with one summary,
+        // so group consecutive folds by language and summary: the i-th group is the i-th chunk.
+        var summary = function (fold) {
+          var s = fold.querySelector("summary");
+          return s ? s.textContent.trim() : "";
+        };
+        var groups = [];
+        folds.forEach(function (fold) {
+          var last = groups[groups.length - 1];
+          var key = language(fold) + "\n" + summary(fold);
+          if (last && last.key === key) {
+            last.folds.push(fold);
+          } else {
+            groups.push({ key: key, folds: [fold] });
+          }
+        });
+        var cells = [];
+        panes.forEach(function (pane) {
+          pane.querySelectorAll("div.cell").forEach(function (cell) {
+            if (!cell.querySelector("details.code-fold, .cell-code")) {
+              cells.push(cell);
+            }
+          });
+        });
+        if (cells.length !== groups.length) {
+          return;
+        }
+        groups.forEach(function (group, i) {
+          var cell = cells[i];
+          var outputs = Array.prototype.slice.call(cell.children);
+          if (outputs.length === group.folds.length) {
+            // One fold per output: put each fold back just above the output it made.
+            group.folds.forEach(function (fold, j) {
+              cell.insertBefore(fold, outputs[j]);
+            });
+          } else {
+            // Otherwise stack the chunk's folds, in order, above all of its output.
+            group.folds.slice().reverse().forEach(function (fold) {
+              cell.insertBefore(fold, cell.firstChild);
+            });
+          }
+        });
+        return;
+      }
       var used = {};
       var unused = function () {
         return tabs.findIndex(function (tab, j) {
@@ -1344,6 +1392,29 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+
+    // Fit each plotly figure made in Python to its tab or slide when that opens.
+    // Plotly draws a figure in a hidden tab at 700 pixels, its default width,
+    // and redraws it only on a window resize, so this sends one when the hidden part appears.
+    // The event reaches each figure's own copy of plotly.js,
+    // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
+    // R's figures need nothing here: htmlwidgets resizes them already.
+    (function () {
+      var refit = function () {
+        var shown = Array.prototype.some.call(
+          document.querySelectorAll(".plotly-graph-div"),
+          function (figure) {
+            return figure.offsetWidth > 0;
+          }
+        );
+        if (shown) {
+          window.dispatchEvent(new Event("resize"));
+        }
+      };
+      // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
+      document.addEventListener("shown.bs.tab", refit);
+      document.addEventListener("slideenter", refit);
+    })();
     </script><script>
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
