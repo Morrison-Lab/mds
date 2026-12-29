@@ -1,0 +1,123 @@
+:::{#exm-proportion}
+#### The proportion of the people on the Titanic who survived
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib;
+# reticulate provisions it.
+reticulate::py_require("matplotlib")
+titanic_counts <- as.data.frame(datasets::Titanic) |>
+  dplyr::summarize(
+    people = sum(Freq),
+    .by = c(Class, Survived)
+  )
+titanic_classes <- titanic_counts |>
+  tidyr::pivot_wider(names_from = Survived, values_from = people) |>
+  dplyr::mutate(total = Yes + No, proportion = Yes / total)
+titanic_survived <- sum(titanic_classes$Yes)
+titanic_died <- sum(titanic_classes$No)
+titanic_people <- titanic_survived + titanic_died
+titanic_first <- titanic_classes |>
+  dplyr::slice_max(proportion)
+# The text says that first class had the largest proportion of survivors.
+stopifnot(titanic_first$Class == "1st")
+```
+
+In 1912, the ocean liner Titanic sank.
+The [`Titanic`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html) data in R count the people on board by class and by whether they survived.
+They count `r titanic_people` people.
+Of these people, `r titanic_survived` survived,
+and the other `r titanic_died` died.
+
+- **A [proportion](#def-proportion):** the survivors are a [subset](@mcs:def-subset) of the people on board.
+  The proportion who survived is
+
+  $$\frac{`r titanic_survived`}{`r titanic_people`} \approx `r round(titanic_survived / titanic_people, 2)`$$ {#eq-titanic-proportion}
+
+- **A [ratio](#def-ratio) that is not a proportion:** the survivors are not part of the group who died.
+  The ratio of the two counts is
+
+  $$\frac{`r titanic_survived`}{`r titanic_died`} \approx `r round(titanic_survived / titanic_died, 2)`$$ {#eq-titanic-ratio}
+
+@fig-titanic-proportion shows the survivors of each class as a part of its bar.
+First class had the largest proportion of survivors:
+`r titanic_first$Yes` of `r titanic_first$total` people,
+or about `r round(titanic_first$proportion, 2)`.
+
+::: {#fig-titanic-proportion}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: titanic-proportion-r
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Four stacked bars show the people of each class,
+#|   split into those who survived and those who died.
+#|   More than half of the first-class bar is survivors.
+#|   In third class and the crew, the survivors are about a quarter.
+titanic_counts <- as.data.frame(datasets::Titanic) |>
+  dplyr::summarize(
+    people = sum(Freq),
+    .by = c(Class, Survived)
+  ) |>
+  labelled::set_variable_labels(
+    Class = "Class",
+    people = "Number of people",
+    Survived = "Survived"
+  )
+survival_colors <- c(No = "#D55E00", Yes = "#0072B2")
+
+titanic_counts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = Class, y = people, fill = Survived) +
+  ggplot2::geom_col() +
+  ggplot2::scale_fill_manual(values = survival_colors)
+```
+
+### Python
+
+```{python}
+#| label: titanic-proportion-python
+#| fig-alt: >-
+#|   Four stacked bars show the people of each class,
+#|   split into those who survived and those who died.
+#|   More than half of the first-class bar is survivors.
+#|   In third class and the crew, the survivors are about a quarter.
+import matplotlib.pyplot as plt
+
+# the counts of R's Titanic data
+classes = ["1st", "2nd", "3rd", "Crew"]
+survived = [203, 118, 178, 212]
+died = [122, 167, 528, 673]
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+yes_bars = ax.bar(classes, survived, color="#0072B2", label="Yes")
+no_bars = ax.bar(
+    classes, died, bottom=survived, color="#D55E00", label="No"
+)
+legend = ax.legend(title="Survived")
+ax.set_xlabel("Class")
+ax.set_ylabel("Number of people")
+plt.show()
+```
+
+:::
+
+The people on the Titanic by class, split into those who survived and those who died.
+
+:::
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same counts.
+stopifnot(
+  reticulate::py$survived == titanic_classes$Yes,
+  reticulate::py$died == titanic_classes$No
+)
+```
