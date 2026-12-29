@@ -1,0 +1,172 @@
+<!-- check-literal-math-letters: ignore-file: a and b are the letters of the corollary this example applies -->
+
+:::{#exm-log-quot-mercury}
+#### The vapor pressure of mercury
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+low_temperature <- 220
+high_temperature <- 300
+low_row <- match(low_temperature, datasets::pressure$temperature)
+high_row <- match(high_temperature, datasets::pressure$temperature)
+low_pressure <- datasets::pressure$pressure[[low_row]]
+high_pressure <- datasets::pressure$pressure[[high_row]]
+pressure_ratio <- high_pressure / low_pressure
+log_low <- log(low_pressure)
+log_high <- log(high_pressure)
+log_difference <- log_high - log_low
+log_ratio <- log(pressure_ratio)
+same_value <- all.equal(log_difference, log_ratio)
+stopifnot(same_value)
+```
+
+The [`pressure`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/pressure.html) data in R give the vapor pressure of mercury,
+in millimeters of mercury (mm),
+at `r nrow(datasets::pressure)` temperatures.
+The pressure is $b = `r low_pressure`$ mm at `r low_temperature` °C,
+and $a = `r high_pressure`$ mm at `r high_temperature` °C.
+
+The [ratio](#def-ratio) of the two pressures is
+$\frac{a}{b} \approx `r round(pressure_ratio, 2)`$.
+The [logarithm](#def-natural-log) of that ratio is the difference of the two logarithms:
+
+$$
+\ba
+\logf{\frac{a}{b}}
+&= \logf{a} - \logf{b}
+&& \text{(quotient)}
+\\
+&\approx `r round(log_high, 2)` - `r round(log_low, 2)`
+&& \text{(both logs)}
+\\
+&= `r round(log_difference, 2)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-log-quot-mercury}
+
+The first step applies [the logarithm of a quotient](#cor-log-quot).
+
+In @fig-log-quot-mercury,
+the marked dot at `r high_temperature` °C is higher than the marked dot at `r low_temperature` °C by that difference.
+The dashed segment marks that gap.
+
+::: {#fig-log-quot-mercury}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: log-quot-mercury-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Dots for the logarithm of mercury's vapor pressure
+#|   at 19 temperatures from 0 to 360 degrees Celsius.
+#|   The dots rise from about -8.5 to about 6.7, less and less steeply.
+#|   The dots at 220 and 300 degrees are red,
+#|   and a dashed red vertical segment at 300 degrees
+#|   joins their two heights, about 3.5 and 5.5.
+marked_temperatures <- c(220, 300)
+mercury <- datasets::pressure |>
+  tibble::as_tibble() |>
+  dplyr::mutate(log_pressure = log(pressure))
+marked <- mercury |>
+  dplyr::filter(temperature %in% marked_temperatures)
+marked_heights <- marked |>
+  dplyr::pull(log_pressure)
+temperature_label <- "Temperature (degrees Celsius)"
+log_label <- "Logarithm of the pressure in mm"
+
+mercury |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = temperature, y = log_pressure) +
+  ggplot2::geom_point(colour = "#0072B2") +
+  ggplot2::annotate(
+    "segment",
+    x = marked_temperatures[[1]],
+    xend = marked_temperatures[[2]],
+    y = marked_heights[[1]],
+    yend = marked_heights[[1]],
+    colour = "grey60"
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = marked_temperatures[[2]],
+    xend = marked_temperatures[[2]],
+    y = marked_heights[[1]],
+    yend = marked_heights[[2]],
+    colour = "firebrick",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(data = marked, colour = "firebrick", size = 2.5) +
+  ggplot2::xlab(temperature_label) +
+  ggplot2::ylab(log_label)
+```
+
+### Python
+
+```{python}
+#| label: log-quot-mercury-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Dots for the logarithm of mercury's vapor pressure
+#|   at 19 temperatures from 0 to 360 degrees Celsius.
+#|   The dots rise from about -8.5 to about 6.7, less and less steeply.
+#|   The dots at 220 and 300 degrees are red,
+#|   and a dashed red vertical segment at 300 degrees
+#|   joins their two heights, about 3.5 and 5.5.
+import math
+
+import matplotlib.pyplot as plt
+
+# the temperatures and pressures in R's pressure data
+temperature = [20 * step for step in range(19)]
+vapor_pressure = [
+    0.0002, 0.0012, 0.006, 0.03, 0.09, 0.27, 0.75, 1.85, 4.2, 8.8,
+    17.3, 32.1, 57, 96, 157, 247, 376, 558, 806,
+]
+log_pressure = [math.log(value) for value in vapor_pressure]
+
+marked_temperature = [220, 300]
+marked_rows = [temperature.index(value) for value in marked_temperature]
+low, high = [log_pressure[row] for row in marked_rows]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+dots = ax.scatter(temperature, log_pressure, color="#0072B2")
+level = ax.plot(marked_temperature, [low, low], color="0.6")
+gap = ax.plot(
+    [300, 300], [low, high],
+    color="firebrick", linestyle="dashed",
+)
+marks = ax.scatter(
+    marked_temperature, [low, high],
+    color="firebrick", zorder=3,
+)
+ax.set_xlabel("Temperature (degrees Celsius)")
+ax.set_ylabel("Logarithm of the pressure in mm")
+plt.show()
+```
+
+:::
+
+The [logarithm](#def-natural-log) of the vapor pressure of mercury at each temperature.
+The dashed segment shows the logarithm of the [ratio](#def-ratio) of the two marked pressures.
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same data.
+python_pressure <- as.numeric(reticulate::py$vapor_pressure)
+python_temperature <- as.numeric(reticulate::py$temperature)
+stopifnot(
+  python_pressure == datasets::pressure$pressure,
+  python_temperature == datasets::pressure$temperature
+)
+```
+
+:::

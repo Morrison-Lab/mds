@@ -76,6 +76,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_exm-log-quot-mercury.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_cor-log-recip.qmd >}}
 
 {{< slidebreak >}}
