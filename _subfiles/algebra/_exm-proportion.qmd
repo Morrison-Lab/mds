@@ -99,7 +99,7 @@ yes_bars = ax.bar(classes, survived, color="#0072B2", label="Yes")
 no_bars = ax.bar(
     classes, died, bottom=survived, color="#D55E00", label="No"
 )
-legend = ax.legend(title="Survived")
+legend = ax.legend(handles=[no_bars, yes_bars], title="Survived")
 ax.set_xlabel("Class")
 ax.set_ylabel("Number of people")
 plt.show()
@@ -117,7 +117,7 @@ The people on the Titanic by class, split into those who survived and those who 
 #| include: false
 # Both tabs plot the same counts.
 stopifnot(
-  reticulate::py$survived == titanic_classes$Yes,
-  reticulate::py$died == titanic_classes$No
+  as.numeric(reticulate::py$survived) == titanic_classes$Yes,
+  as.numeric(reticulate::py$died) == titanic_classes$No
 )
 ```
