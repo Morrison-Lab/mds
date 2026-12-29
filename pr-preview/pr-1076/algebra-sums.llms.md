@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 15:55:07 (PST)
+Last modified: 2026-12-28 16:13:07 (PST)
 
 # 1 Sums
 
@@ -358,7 +358,7 @@ Last modified: 2026-12-28 15:55:07 (PST)
 > >     values = piece_colors,
 > >     guide = "none"
 > >   ) +
-> >   # The ticks sit at the cuts, as the caption says.
+> >   # The axis labels sit at the cuts, as the caption says.
 > >   ggplot2::scale_x_continuous(
 > >     breaks = ends # check-unexplained-choices: allow
 > >   ) +
@@ -369,9 +369,9 @@ Last modified: 2026-12-28 15:55:07 (PST)
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![A square with sides of length 7, cut at 3 along both sides. The pieces are a blue 3 by 3 square of area 9, a blue 4 by 4 square of area 16, and two orange 3 by 4 rectangles of area 12 each.](algebra-sums_files/figure-html/square-of-a-sum-area-1.png)](algebra-sums_files/figure-html/square-of-a-sum-area-1.png "Figure 1: A region of width and height 3 + 4, cut into the terms of 3^2 + 2 \cdot 3 \cdot 4 + 4^2. The axis ticks mark the ends of the sides and the cuts.")
+> > [![A square with sides of length 7, cut at 3 along both sides. The pieces are a blue 3 by 3 square of area 9, a blue 4 by 4 square of area 16, and two orange 3 by 4 rectangles of area 12 each.](algebra-sums_files/figure-html/square-of-a-sum-area-1.png)](algebra-sums_files/figure-html/square-of-a-sum-area-1.png "Figure 1: A region of width and height 3 + 4, cut into the terms of 3^2 + 2 \cdot 3 \cdot 4 + 4^2. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.")
 > >
-> > Figure 1: A region of width and height $3 + 4$, cut into the terms of $3^2 + 2 \cdot 3 \cdot 4 + 4^2$. The axis ticks mark the ends of the sides and the cuts.
+> > Figure 1: A region of width and height $3 + 4$, cut into the terms of $3^2 + 2 \cdot 3 \cdot 4 + 4^2$. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.
 
 # 5 Summation notation
 
