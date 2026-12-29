@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 05:19:19 (PST)
+Last modified: 2026-12-29 05:37:26 (PST)
 
 This page moved to [Complex Vectors and Matrices](https://morrison-lab.github.io/lads/linear-algebra-complex.html) in the Linear Algebra for Data Science notes.
 
