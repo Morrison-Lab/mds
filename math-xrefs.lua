@@ -26,6 +26,17 @@ local function note(id)
   end
 end
 
+-- The site's address, for a PDF handout, which is read away from the site.
+-- Read from the project file, because a filter does not see `website:` keys.
+local function site_url()
+  local f = io.open(pandoc.path.join({ quarto.project.directory or ".", "_quarto-website.yml" }))
+  if not f then return "" end
+  local text = f:read("a")
+  f:close()
+  local url = text:match("\n%s*site%-url:%s*[\"']?([^%s\"']+)")
+  return url and url:gsub("/*$", "/") or ""
+end
+
 -- Rewrite "@id" inside a TeX string. Inside \text{...} the reference closes
 -- the text, emits the label and reopens the text, so that the label is set
 -- in math mode where \href works.
@@ -58,12 +69,13 @@ local function rewrite(tex)
         -- A target on another page of a split chapter (page-xrefs.lua).
         local shown = "\\text{" .. far.label .. "}"
         if html or is_latex then
-          local url = is_latex and far.url:gsub("#", "\\#") or far.url
-          if html then
-            -- page-xrefs.lua gives a page as "x.qmd#id" because Quarto rewrites
-            -- the target of a Link to the .html output. A \href inside math is
-            -- not a Link, so it keeps ".qmd" and 404s on the site: rewrite it here.
-            url = url:gsub("%.qmd#", ".html#")
+          -- page-xrefs.lua gives a page as "x.qmd#id" because Quarto rewrites
+          -- the target of a Link to the .html output. A \href inside math is
+          -- not a Link, so it keeps ".qmd" and 404s on the site: rewrite it here.
+          local url = far.url:gsub("%.qmd#", ".html#")
+          if is_latex then
+            if not url:match("^%a+:") then url = site_url() .. url end
+            url = url:gsub("#", "\\#")
           end
           shown = "\\href{" .. url .. "}{" .. shown .. "}"
         end

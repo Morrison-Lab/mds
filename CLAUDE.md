@@ -51,10 +51,11 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   On each `index:` page it adds a script that sends an old link to that index page, such as `linear-algebra.html#id`, on to the page that now holds `#id`.
   That script, like `anchor-landing.html`, is JavaScript, so it does not reach a link checker, a search index, or a reader without JavaScript.
   When you split a page or move content off it, list the old page as an `index:` group with the new pages (mds#873 did this for `linear-algebra-definite-matrices.qmd`).
-- `_extensions/Morrison-Lab/qwx/` --- two PDF filters from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), listed under `format: pdf:`.
+- `_extensions/Morrison-Lab/qwx/` --- three filters from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx), listed under `format: pdf:`, and the last one under `docx:` too.
   Do not edit them here: fix them in qwx, and the weekly site-scaffolding sync copies them.
   - `breakable-code-figures.lua` lets a figure that shows its code break across pages
   - `handout-numbers.lua` numbers definitions and theorems through a whole handout
+  - `cross-page-refs.lua` gives each link to another page its published address
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
 - `.github/workflows/` --- CI workflow definitions
 - `.github/scripts/` --- helper scripts used by workflows

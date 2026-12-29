@@ -283,6 +283,11 @@ format:
     # with callouty-theorem 1.5.0). HTML only: decks and handouts are unchanged.
     def-list: true
   docx:
+    filters:
+      # A handout is read away from the site: this gives each link to another
+      # page its published address. At post-quarto, after page-xrefs.lua.
+      - path: _extensions/Morrison-Lab/qwx/cross-page-refs.lua
+        at: post-quarto
     number-sections: true
     number-depth: 3
     df-print: tibble

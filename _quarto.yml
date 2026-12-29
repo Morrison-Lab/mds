@@ -91,6 +91,10 @@ format:
       # Numbers definitions and theorems through the whole handout,
       # as the web page does, instead of afresh in each section.
       - _extensions/Morrison-Lab/qwx/handout-numbers.lua
+      # A handout is read away from the site: this gives each link to another
+      # page its published address. At post-quarto, after page-xrefs.lua.
+      - path: _extensions/Morrison-Lab/qwx/cross-page-refs.lua
+        at: post-quarto
       # Lets a figure that shows its code break across pages.
       # Without it, a long one runs off the page and loses its caption.
       - path: _extensions/Morrison-Lab/qwx/breakable-code-figures.lua
