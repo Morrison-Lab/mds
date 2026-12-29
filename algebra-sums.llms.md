@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 05:54:03 (PST)
+Last modified: 2026-12-29 06:22:24 (PST)
 
 # 1 Sums
 
@@ -707,10 +707,72 @@ cf. <https://en.wikipedia.org/wiki/Rate_(mathematics)>
 
 > **NOTE:**
 >
-> **Example 18 (A proportion, and a ratio that is not one)** In a clinic with $120$ patients, $30$ of whom smoke:
+> **Example 18 (The proportion of the people on the Titanic who survived)** In 1912, the ocean liner Titanic sank. The [`Titanic`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html) data in R count the people on board by class and by whether they survived. They count 2201 people. Of these people, 711 survived, and the other 1490 died.
 >
-> - the proportion of patients who smoke is $\tfrac{30}{120} = 0.25$: the $30$ smokers are a subset of the $120$ patients;
-> - the ratio of smokers to non-smokers is $\tfrac{30}{90} = \tfrac{1}{3}$. Both counts are of patients, so this quotient is a ratio, but it is not a proportion: the $30$ smokers are not part of the $90$ non-smokers.
+> - **A [proportion](#def-proportion):** the survivors are a [subset](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of the people on board. The proportion who survived is
+>
+>   $$\frac{711}{2201} \approx 0.32 \tag{8}$$
+>
+> - **A [ratio](#def-ratio) that is not a proportion:** the survivors are not part of the group who died. The ratio of the two counts is
+>
+>   $$\frac{711}{1490} \approx 0.48 \tag{9}$$
+>
+> [Figure 2](#fig-titanic-proportion) shows the survivors of each class as a part of its bar. First class had the largest proportion of survivors: 203 of 325 people, or about 0.62.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > titanic_counts <- as.data.frame(datasets::Titanic) |>
+> >   dplyr::summarize(
+> >     people = sum(Freq),
+> >     .by = c(Class, Survived)
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     Class = "Class",
+> >     people = "Number of people",
+> >     Survived = "Survived"
+> >   )
+> > survival_colors <- c(No = "#D55E00", Yes = "#0072B2")
+> >
+> > titanic_counts |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = Class, y = people, fill = Survived) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::scale_fill_manual(values = survival_colors)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the counts of R's Titanic data
+> > classes = ["1st", "2nd", "3rd", "Crew"]
+> > survived = [203, 118, 178, 212]
+> > died = [122, 167, 528, 673]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+> > yes_bars = ax.bar(classes, survived, color="#0072B2", label="Yes")
+> > no_bars = ax.bar(
+> >     classes, died, bottom=survived, color="#D55E00", label="No"
+> > )
+> > legend = ax.legend(title="Survived")
+> > ax.set_xlabel("Class")
+> > ax.set_ylabel("Number of people")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Four stacked bars show the people of each class, split into those who survived and those who died. More than half of the first-class bar is survivors. In third class and the crew, the survivors are about a quarter.](algebra-sums_files/figure-html/titanic-proportion-r-1.png)](algebra-sums_files/figure-html/titanic-proportion-r-1.png "Figure 2: The people on the Titanic by class, split into those who survived and those who died.")
+> >
+> > ## Python
+> >
+> > [![Four stacked bars show the people of each class, split into those who survived and those who died. More than half of the first-class bar is survivors. In third class and the crew, the survivors are about a quarter.](algebra-sums_files/figure-html/titanic-proportion-python-1.png)](algebra-sums_files/figure-html/titanic-proportion-python-1.png "Figure 2: The people on the Titanic by class, split into those who survived and those who died.")
+> >
+> > Figure 2: The people on the Titanic by class, split into those who survived and those who died.
 
 > **NOTE:**
 >

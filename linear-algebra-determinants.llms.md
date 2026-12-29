@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 05:54:03 (PST)
+Last modified: 2026-12-29 06:22:24 (PST)
 
 This page moved to [Determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html) in the Linear Algebra for Data Science notes.
 
