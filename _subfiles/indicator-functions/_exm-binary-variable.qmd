@@ -1,3 +1,8 @@
+<!-- check-literal-math-letters: ignore-file: X is a generic binary variable, not a design matrix -->
+
+:::{#exm-binary-variable}
+#### A binary variable is an indicator
+
 ```{r}
 #| include: false
 # The example's Python chunk uses matplotlib; reticulate provisions it.
@@ -9,16 +14,11 @@ manual_count <- sum(car_manual)
 automatic_count <- car_count - manual_count
 ```
 
-<!-- check-literal-math-letters: ignore-file: X is a generic binary variable, not a design matrix -->
-
-:::{#exm-binary-variable}
-#### A binary variable is an indicator
-
 The [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) data in R describe `r car_count` car models from the 1973 and 1974 model years.
-Its column `am` holds a number $m_{\iobs}$ for car model $\iobs$:
+Its variable `am` holds a number $m_{\iobs}$ for car model $\iobs$:
 $1$ for a manual transmission and $0$ for an automatic one.
 Then $m_{\iobs}$ is a [binary variable](#def-binary-variable).
-It is also the [indicator](#def-predicate-indicator) of the proposition "car model $\iobs$ has a manual transmission":
+It is also the [indicator](#def-predicate-indicator) of the [proposition](@mcs:def-proposition) "car model $\iobs$ has a manual transmission":
 
 $$m_{\iobs} = \indicp{\text{car model } \iobs \text{ has a manual transmission}}$$ {#eq-binary-variable-manual}
 
@@ -57,16 +57,13 @@ cars <- datasets::mtcars |>
     wt = "Weight (1000 pounds)",
     am = "Manual transmission, m"
   )
-# the axis marks the only two values of a binary variable
 binary_values <- c(0, 1)
 
 cars |>
   ggplot2::ggplot() +
   ggplot2::aes(x = wt, y = am) +
   ggplot2::geom_point(colour = "#0072B2", size = 2, alpha = 0.6) +
-  ggplot2::scale_y_continuous(
-    breaks = binary_values # check-unexplained-choices: allow
-  )
+  ggplot2::scale_y_continuous(breaks = binary_values)
 ```
 
 ### Python
@@ -97,14 +94,14 @@ fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
 dots = ax.scatter(weight, manual, color="#0072B2", alpha=0.6)
 ax.set_xlabel("Weight (1000 pounds)")
 ax.set_ylabel("Manual transmission, m")
-# the axis marks the only two values of a binary variable
 ticks = ax.set_yticks([0, 1])
 plt.show()
 ```
 
 :::
 
-The binary variable $m_{\iobs}$ and the weight of each car model.
+The [binary variable](#def-binary-variable) $m_{\iobs}$ of each car model.
+The vertical axis marks only $0$ and $1$ because a binary variable has no other values.
 
 :::
 
