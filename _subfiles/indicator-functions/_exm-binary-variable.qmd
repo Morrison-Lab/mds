@@ -32,7 +32,10 @@ and every binary variable $X$ is the indicator of its own value being $1$:
 
 $$X = \indicp{X = 1}$$ {#eq-binary-variable-indicator}
 
-Both sides are $1$ when $X = 1$ and $0$ when $X = 0$.
+Both sides are $1$
+when $X = 1$,
+and both sides are $0$
+when $X = 0$.
 
 ::: {#fig-binary-variable}
 
@@ -100,8 +103,9 @@ plt.show()
 
 :::
 
-The [binary variable](#def-binary-variable) $m_{\iobs}$ of each car model.
-The vertical axis marks only $0$ and $1$ because a binary variable has no other values.
+The [binary variable](#def-binary-variable) $m_{\iobs}$ for each of the 32 car models.
+The vertical axis marks only $0$ and $1$
+because a binary variable has no other values.
 
 :::
 
