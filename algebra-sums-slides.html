@@ -9,16 +9,18 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Math for Data Science – Sums, Products and Quotients</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Math for Data Science – Sums, Products and Quotients</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -36,6 +38,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -57,18 +125,14 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
-  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script>
-
-  <script type="text/plain" cookie-consent="tracking">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script><script type="text/plain" cookie-consent="tracking">
 
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-VLDZY2T3JF', { 'anonymize_ip': true});
-  </script>
-  
-  <script type="text/javascript" charset="UTF-8">
+  </script><script type="text/javascript" charset="UTF-8">
   document.addEventListener('DOMContentLoaded', function () {
   cookieconsent.run({
     "notice_banner_type":"simple",
@@ -83,13 +147,11 @@
   "language":"en"
     });
   });
-  </script> 
-    
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -177,7 +239,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -189,8 +251,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -219,7 +280,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -284,94 +345,71 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Sums, Products and Quotients</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Sums, Products and Quotients</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 13:12:32 (PST)</p>
-</section>
-<section class="slide level2">
-
-
-</section>
-<section id="sums" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Sums</h2>
-</section>
-<section class="slide level2">
-
-<div id="def-term" class="theorem definition">
+  <p class="date">Last modified: 2026-12-28 18:19:57 (PST)</p>
+</section><section class="slide level2"></section><section id="sums" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Sums</h2>
+</section><section class="slide level2"><div id="def-term" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Term of a sum)</strong></span> In a sum <span class="math inline">\(a_1 + a_2 + \cdots + a_n\)</span>, each of the numbers or expressions <span class="math inline">\(a_1, a_2, \ldots, a_n\)</span> being added is a <strong>term</strong> of the sum.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-term" class="theorem example">
+</section><section class="slide level2"><div id="exm-term" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Terms of a sum)</strong></span> &nbsp;</p>
 <ul>
 <li>The sum <span class="math inline">\(3 + 5 + 9\)</span> has three terms: <span class="math inline">\(3\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(9\)</span>.</li>
 <li>The sum <span class="math inline">\(x^2 - 3x + 7 = x^2 + (-3x) + 7\)</span> has three terms: <span class="math inline">\(x^2\)</span>, <span class="math inline">\(-3x\)</span> and <span class="math inline">\(7\)</span>. A subtracted expression counts as a term with a minus sign.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-identity-element" class="theorem definition">
+</section><section class="slide level2"><div id="def-identity-element" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Identity element)</strong></span> Let <span class="math inline">\(S\)</span> be a set, such as the real numbers <span class="math inline">\(\mathbb{R}\)</span>, and let <span class="math inline">\(\star\)</span> be an operation that combines two elements <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> of <span class="math inline">\(S\)</span> into an element <span class="math inline">\(a \star b\)</span> of <span class="math inline">\(S\)</span>, such as addition (<span class="math inline">\(a + b\)</span>) or multiplication (<span class="math inline">\(a \times b\)</span>) of real numbers. An element <span class="math inline">\(u\)</span> of <span class="math inline">\(S\)</span> is an <strong>identity element</strong> for <span class="math inline">\(\star\)</span> <span class="citation" data-cites="wikipedia_identity_element"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> if <span class="math inline">\(a \star u = a\)</span> and <span class="math inline">\(u \star a = a\)</span> for every <span class="math inline">\(a \in S\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-identity-element" class="theorem example">
+</section><section class="slide level2"><div id="exm-identity-element" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Identity elements for addition and multiplication)</strong></span> &nbsp;</p>
 <ul>
-<li><span class="math inline">\(0\)</span> is the identity element for addition: for example, <span class="math inline">\(5 + 0 = 5\)</span> and <span class="math inline">\(0 + 5 = 5\)</span> (<a href="#/thm-add-ident" class="quarto-xref">Theorem&nbsp;1</a>).</li>
-<li><span class="math inline">\(1\)</span> is the identity element for multiplication: for example, <span class="math inline">\(5 \times 1 = 5\)</span> and <span class="math inline">\(1 \times 5 = 5\)</span> (<a href="#/thm-mult-one" class="quarto-xref">Theorem&nbsp;4</a>).</li>
-<li><span class="math inline">\(0\)</span> is not an identity element for subtraction: <span class="math inline">\(5 - 0 = 5\)</span>, but <span class="math inline">\(0 - 5 = -5 \ne 5\)</span>.</li>
+<li>
+<span class="math inline">\(0\)</span> is the identity element for addition: for example, <span class="math inline">\(5 + 0 = 5\)</span> and <span class="math inline">\(0 + 5 = 5\)</span> (<a href="#/thm-add-ident" class="quarto-xref">Theorem&nbsp;1</a>).</li>
+<li>
+<span class="math inline">\(1\)</span> is the identity element for multiplication: for example, <span class="math inline">\(5 \times 1 = 5\)</span> and <span class="math inline">\(1 \times 5 = 5\)</span> (<a href="#/thm-mult-one" class="quarto-xref">Theorem&nbsp;4</a>).</li>
+<li>
+<span class="math inline">\(0\)</span> is not an identity element for subtraction: <span class="math inline">\(5 - 0 = 5\)</span>, but <span class="math inline">\(0 - 5 = -5 \ne 5\)</span>.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-commutative" class="theorem definition">
+</section><section class="slide level2"><div id="def-commutative" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Commutative operation)</strong></span> An operation <span class="math inline">\(\star\)</span> on a set <span class="math inline">\(S\)</span> (<a href="#/def-identity-element" class="quarto-xref">Definition&nbsp;2</a>) is <strong>commutative</strong> <span class="citation" data-cites="wikipedia_commutative_property"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> if <span class="math inline">\(a \star b = b \star a\)</span> for all <span class="math inline">\(a, b \in S\)</span>: the order of the two inputs does not matter. Some sources call a commutative operation <strong>symmetric</strong>, as in the theorem titles “Sums are symmetric” and “Products are symmetric”. <!-- check-term-links: allow --></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-commutative" class="theorem example">
+</section><section class="slide level2"><div id="exm-commutative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A commutative operation, and one that is not)</strong></span> &nbsp;</p>
 <ul>
-<li><p>Addition is commutative: for example,</p>
+<li>
+<p>Addition is commutative: for example,</p>
 <p><span id="eqn-9f546be4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2 + 5 &amp;= 7 \\
 &amp;= 5 + 2.
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 <li><p>Subtraction is not commutative: <span class="math inline">\(5 - 3 = 2\)</span>, but <span class="math inline">\(3 - 5 = -2\)</span>.</p></li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-associative" class="theorem definition">
+</section><section class="slide level2"><div id="def-associative" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Associative operation)</strong></span> An operation <span class="math inline">\(\star\)</span> on a set <span class="math inline">\(S\)</span> (<a href="#/def-identity-element" class="quarto-xref">Definition&nbsp;2</a>) is <strong>associative</strong> <span class="citation" data-cites="wikipedia_associative_property"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if <span class="math inline">\((a \star b) \star c = a \star (b \star c)\)</span> for all <span class="math inline">\(a, b, c \in S\)</span>: which pair is combined first does not matter.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-associative" class="theorem example">
+</section><section class="slide level2"><div id="exm-associative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (An associative operation, and one that is not)</strong></span> &nbsp;</p>
 <ul>
-<li><p>Multiplication is associative: for example,</p>
+<li>
+<p>Multiplication is associative: for example,</p>
 <p><span id="eqn-6cc80563" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (2 \times 3) \times 4 &amp;= 6 \times 4 \\
@@ -384,8 +422,10 @@
 2 \times (3 \times 4) &amp;= 2 \times 12 \\
 &amp;= 24.
 \end{aligned}
-\]</span></span></p></li>
-<li><p>Subtraction is not associative:</p>
+\]</span></span></p>
+</li>
+<li>
+<p>Subtraction is not associative:</p>
 <p><span id="eqn-d7481b66" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (8 - 4) - 2 &amp;= 4 - 2 \\
@@ -398,32 +438,21 @@
 8 - (4 - 2) &amp;= 8 - 2 \\
 &amp;= 6.
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-add-ident" class="theorem">
+</section><section class="slide level2"><div id="thm-add-ident" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Adding zero changes nothing)</strong></span> <span id="eqn-d31931c4" class="equation-anchor-auto"><span class="math display">\[a+0=a\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-sum-symmetric" class="theorem">
+</section><section class="slide level2"><div id="thm-sum-symmetric" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Sums are symmetric)</strong></span> <span id="eqn-f0b123f9" class="equation-anchor-auto"><span class="math display">\[a+b = b+a\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-sum-assoc" class="theorem">
+</section><section class="slide level2"><div id="thm-sum-assoc" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Sums are associative)</strong></span> When adding three numbers, it does not matter which pair you add first:</p>
 <p><span id="eqn-870f7845" class="equation-anchor-auto"><span class="math display">\[(a + b) + c = a + (b + c)\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-sum-assoc" class="theorem example">
+</section><section class="slide level2"><div id="exm-sum-assoc" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Grouping a sum two ways)</strong></span> <span id="eqn-34c6c622" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (2 + 3) + 4 &amp;= 5 + 4 \\
@@ -438,54 +467,31 @@
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section id="products" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Products</h2>
-</section>
-<section class="slide level2">
-
-<!-- heading shares the slide; do not re-flag -->
-<div id="thm-mult-one" class="theorem">
+</section><section id="products" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Products</h2>
+</section><section class="slide level2"><!-- heading shares the slide; do not re-flag --><div id="thm-mult-one" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Multiplying by 1 changes nothing)</strong></span> <span id="eqn-bb261852" class="equation-anchor-auto"><span class="math display">\[a \times 1 = a\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-prod-symmetric" class="theorem">
+</section><section class="slide level2"><div id="thm-prod-symmetric" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Products are symmetric)</strong></span> <span id="eqn-65abece8" class="equation-anchor-auto"><span class="math display">\[a \times b = b \times a\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-prod-assoc" class="theorem">
+</section><section class="slide level2"><div id="thm-prod-assoc" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Products are associative)</strong></span> <span id="eqn-877e5d99" class="equation-anchor-auto"><span class="math display">\[(a \times b) \times c = a \times (b \times c)\]</span></span></p>
 </div>
-</section>
-<section id="division" class="slide level2" data-number="3">
-<h2><span class="header-section-number">3</span> Division</h2>
-</section>
-<section class="slide level2">
-
-<div id="thm-prod-div" class="theorem">
+</section><section id="division" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Division</h2>
+</section><section class="slide level2"><div id="thm-prod-div" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Division can be written as a product)</strong></span> If <span class="math inline">\(b \neq 0\)</span>, then</p>
 <p><span id="eqn-8ba49c08" class="equation-anchor-auto"><span class="math display">\[\frac {a}{b} = a \times \frac{1}{b}\]</span></span></p>
 </div>
-</section>
-<section id="sums-and-products-together" class="slide level2" data-number="4">
-<h2><span class="header-section-number">4</span> Sums and products together</h2>
-</section>
-<section class="slide level2">
-
-<!-- heading shares the slide; do not re-flag -->
-<div id="def-distributes-over" class="theorem definition">
+</section><section id="sums-and-products-together" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Sums and products together</h2>
+</section><section class="slide level2"><!-- heading shares the slide; do not re-flag --><div id="def-distributes-over" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Distributes over)</strong></span> An operation <span class="math inline">\(\star\)</span> on a set <span class="math inline">\(S\)</span> <strong>distributes over</strong> an operation <span class="math inline">\(\diamond\)</span> on <span class="math inline">\(S\)</span> if</p>
 <p><span id="eqn-48456267" class="equation-anchor-auto"><span class="math display">\[a \star (b \diamond c) = (a \star b) \diamond (a \star c)\]</span></span></p>
 <p>for all <span class="math inline">\(a, b, c \in S\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-addition-not-distributive" class="theorem example">
+</section><section class="slide level2"><div id="exm-addition-not-distributive" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Addition does not distribute over multiplication)</strong></span> <span id="eqn-96d4dc9c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2 + (3 \times 4) &amp;= 2 + 12 \\
@@ -501,22 +507,13 @@
 \]</span></span></p>
 <p>So <a href="#/def-distributes-over" class="quarto-xref">Definition&nbsp;5</a> fails with <span class="math inline">\(\star = +\)</span> and <span class="math inline">\(\diamond = \times\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-mult-distr" class="theorem">
+</section><section class="slide level2"><div id="thm-mult-distr" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Multiplication is distributive)</strong></span> <span id="eqn-0d38aa26" class="equation-anchor-auto"><span class="math display">\[a(b+c) = ab + ac\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-distributive" class="theorem definition">
+</section><section class="slide level2"><div id="def-distributive" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Distributive law)</strong></span> The <strong>distributive law</strong> <span class="citation" data-cites="wikipedia_distributive_property"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is the statement that multiplication distributes over addition (<a href="#/def-distributes-over" class="quarto-xref">Definition&nbsp;5</a>): <span class="math inline">\(a \times (b + c) = (a \times b) + (a \times c)\)</span> (<a href="#/thm-mult-distr" class="quarto-xref">Theorem&nbsp;8</a>). We then say multiplication is <strong>distributive</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-distributive" class="theorem example">
+</section><section class="slide level2"><div id="exm-distributive" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Multiplication distributes over addition)</strong></span> <span id="eqn-6b734a41" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 3 \times (4 + 5) &amp;= 3 \times 9 \\
@@ -531,44 +528,31 @@
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-like-terms" class="theorem definition">
+</section><section class="slide level2"><div id="def-like-terms" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Like terms)</strong></span> Two <a href="#/def-term">terms</a> of a sum are <strong>like terms</strong> <span class="citation" data-cites="wikipedia_like_terms"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> if they are the same product of variables, each to the same power, possibly multiplied by different constants: <span class="math inline">\(c_1 m\)</span> and <span class="math inline">\(c_2 m\)</span>, where <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> are constants and <span class="math inline">\(m\)</span> is that product.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-collect-like-terms" class="theorem definition">
+</section><section class="slide level2"><div id="def-collect-like-terms" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Collecting like terms)</strong></span> To <strong>collect</strong> like terms (<a href="#/def-like-terms" class="quarto-xref">Definition&nbsp;7</a>) is to replace their sum by one term, using the distributive law (<a href="#/thm-mult-distr" class="quarto-xref">Theorem&nbsp;8</a>): <span class="math inline">\(c_1 m + c_2 m = (c_1 + c_2) m\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-like-terms" class="theorem example">
+</section><section class="slide level2"><div id="exm-like-terms" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Like and unlike terms)</strong></span> &nbsp;</p>
 <ul>
-<li><p><span class="math inline">\(3ab\)</span> and <span class="math inline">\(-5ab\)</span> are like terms; collecting them gives</p>
+<li>
+<p><span class="math inline">\(3ab\)</span> and <span class="math inline">\(-5ab\)</span> are like terms; collecting them gives</p>
 <p><span id="eqn-cb5c923e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 3ab + (-5ab) &amp;= (3 - 5) ab \\
 &amp;= -2ab.
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 <li><p><span class="math inline">\(2x\)</span> and <span class="math inline">\(2x^2\)</span> are not like terms: <span class="math inline">\(x\)</span> appears to different powers.</p></li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-square-of-a-sum" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-square-of-a-sum" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Expand a squared sum)</strong></span> Is <span class="math inline">\((3 + 4)^2\)</span> equal to <span class="math inline">\(3^2 + 4^2\)</span>? Then expand <span class="math inline">\((a + b)^2\)</span> for any numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, using only the distributive law and the rules above.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-square-of-a-sum" class="proof solution">
+</section><section class="slide level2"><div id="sol-square-of-a-sum" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>No:</p>
 <p><span id="eqn-4676308b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -586,10 +570,7 @@
 <p>The difference, <span class="math inline">\(49 - 25 = 24\)</span>, is <span class="math inline">\(2 \cdot 3 \cdot 4\)</span>.</p>
 <p>To see where that extra term comes from, write the square as a product and apply the distributive law (<a href="#/thm-mult-distr" class="quarto-xref">Theorem&nbsp;8</a>) twice:</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="proof solution">
+</section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eqn-e1c7e4e4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (a + b)^2
@@ -607,10 +588,7 @@
 \]</span></span></p>
 <p>The step “commutative and associative laws” uses <a href="#/thm-prod-symmetric" class="quarto-xref">Theorem&nbsp;5</a> to write <span class="math inline">\(ba\)</span> as <span class="math inline">\(ab\)</span>, and <a href="#/thm-sum-assoc" class="quarto-xref">Theorem&nbsp;3</a> to drop the parentheses.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-product-of-sums" class="theorem">
+</section><section class="slide level2"><div id="thm-product-of-sums" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Product of two sums (FOIL))</strong></span> For any numbers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span>,</p>
 <p><span id="eqn-4833bb55" class="equation-anchor-auto"><span class="math display">\[
 (a + b)(c + d) = ac + ad + bc + bd.
@@ -630,10 +608,7 @@
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-product-of-sums" class="theorem example">
+</section><section class="slide level2"><div id="exm-product-of-sums" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Checking FOIL)</strong></span> With <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 2\)</span>, <span class="math inline">\(c = 3\)</span> and <span class="math inline">\(d = 4\)</span>,</p>
 <p><span id="eqn-3b443b77" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -650,10 +625,7 @@
 \]</span></span></p>
 <p>Setting <span class="math inline">\(c = a\)</span> and <span class="math inline">\(d = b\)</span> gives <span class="math inline">\((a + b)^2 = a^2 + ab + ba + b^2\)</span>, which is the <a href="#/thm-square-of-a-sum">square of a sum</a> once <span class="math inline">\(ab\)</span> and <span class="math inline">\(ba\)</span> are combined.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-square-of-a-sum" class="theorem">
+</section><section class="slide level2"><div id="thm-square-of-a-sum" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Square of a sum)</strong></span> For any numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>,</p>
 <p><span id="eqn-b4be67cb" class="equation-anchor-auto"><span class="math display">\[
 (a + b)^2 = a^2 + 2ab + b^2
@@ -662,10 +634,7 @@
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-square-of-a-sum" class="quarto-xref">Solution&nbsp;1</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-square-of-a-difference" class="proof remark">
+</section><section class="slide level2"><div id="rem-square-of-a-difference" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Square of a difference). </span>Replacing <span class="math inline">\(b\)</span> by <span class="math inline">\(-b\)</span> in <a href="#/thm-square-of-a-sum" class="quarto-xref">Theorem&nbsp;10</a> gives <span class="math inline">\((a - b)^2 = a^2 - 2ab + b^2\)</span>. For example, the square <span class="math inline">\((y - \hat y)^2\)</span> of the difference between an observed value <span class="math inline">\(y\)</span> and a prediction <span class="math inline">\(\hat y\)</span> of it expands this way. With <span class="math inline">\(y = 5\)</span> and <span class="math inline">\(\hat y= 3\)</span>,</p>
 <p><span id="eqn-dfb961f1" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -681,26 +650,88 @@
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section id="sec-summation" class="slide level2" data-number="5">
-<h2><span class="header-section-number">5</span> Summation notation</h2>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exr-expand-a-sum" class="theorem exercise">
+</section><section class="slide level2"><div id="exm-square-of-a-sum-area" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The square of 3 + 4 as four areas)</strong></span> By direct multiplication, <span class="math inline">\((3 + 4)^2 = 49\)</span>. The <a href="#/thm-square-of-a-sum">expansion of a squared sum</a> gives the same number:</p>
+<p><span id="eq-square-of-a-sum-area"><span class="math display">\[
+\begin{aligned}
+3^2 + 2 \cdot 3 \cdot 4 + 4^2
+&amp;= 9 + 24 + 16
+&amp;&amp; \text{(multiply)}
+\\ &amp;= 49
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p><a href="#/fig-square-of-a-sum-area" class="quarto-xref">Figure&nbsp;1</a> shows each <a href="#/def-term">term</a> as an area. The two orange rectangles are the 24 that <span class="math inline">\(3^2 + 4^2\)</span> leaves out.</p>
+<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>pieces <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="sc">~</span>center_x, <span class="sc">~</span>center_y, <span class="sc">~</span>width, <span class="sc">~</span>height, <span class="sc">~</span>piece, <span class="sc">~</span>area,</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="st">"square"</span>, <span class="st">"3^2 == 9"</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="st">"square"</span>, <span class="st">"4^2 == 16"</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="dv">5</span>, <span class="fl">1.5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="st">"rectangle"</span>, <span class="st">"3 %.% 4 == 12"</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="fl">1.5</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="st">"rectangle"</span>, <span class="st">"3 %.% 4 == 12"</span></span>
+<span id="cb1-7"><a aria-label="7"></a>)</span>
+<span id="cb1-8"><a aria-label="8"></a></span>
+<span id="cb1-9"><a aria-label="9"></a>ends <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">7</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a>piece_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">square =</span> <span class="st">"#9ecae1"</span>, <span class="at">rectangle =</span> <span class="st">"#fdbe85"</span>)</span>
+<span id="cb1-11"><a aria-label="11"></a></span>
+<span id="cb1-12"><a aria-label="12"></a>pieces <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a aria-label="13"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-14"><a aria-label="14"></a>    <span class="at">center_x =</span> <span class="st">"Length along one side"</span>,</span>
+<span id="cb1-15"><a aria-label="15"></a>    <span class="at">center_y =</span> <span class="st">"Length along the other side"</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="at">x =</span> center_x,</span>
+<span id="cb1-20"><a aria-label="20"></a>    <span class="at">y =</span> center_y,</span>
+<span id="cb1-21"><a aria-label="21"></a>    <span class="at">width =</span> width,</span>
+<span id="cb1-22"><a aria-label="22"></a>    <span class="at">height =</span> height,</span>
+<span id="cb1-23"><a aria-label="23"></a>    <span class="at">fill =</span> piece,</span>
+<span id="cb1-24"><a aria-label="24"></a>    <span class="at">label =</span> area</span>
+<span id="cb1-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(<span class="at">parse =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb1-29"><a aria-label="29"></a>    <span class="at">values =</span> piece_colors,</span>
+<span id="cb1-30"><a aria-label="30"></a>    <span class="at">guide =</span> <span class="st">"none"</span></span>
+<span id="cb1-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  <span class="co"># The axis labels sit at the cuts, as the caption says.</span></span>
+<span id="cb1-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb1-34"><a aria-label="34"></a>    <span class="at">breaks =</span> ends <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb1-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
+<span id="cb1-37"><a aria-label="37"></a>    <span class="at">breaks =</span> ends <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb1-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-square-of-a-sum-area" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-square-of-a-sum-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A region of width and height <span class="math inline">\(3 + 4\)</span>, cut into the terms of <span class="math inline">\(3^2 + 2 \cdot 3 \cdot 4 + 4^2\)</span>. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.
+</figcaption><div aria-describedby="fig-square-of-a-sum-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sums_files/figure-revealjs/square-of-a-sum-area-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A region of width and height 3 + 4, cut into the terms of 3^2 + 2 \cdot 3 \cdot 4 + 4^2. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts."><img data-src="algebra-sums_files/figure-revealjs/square-of-a-sum-area-1.png" alt="A square with sides of length 7, cut at 3 along both sides. The pieces are a blue 3 by 3 square of area 9, a blue 4 by 4 square of area 16, and two orange 3 by 4 rectangles of area 12 each." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-summation" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Summation notation</h2>
+</section><section class="slide level2 scrollable"><div id="exr-expand-a-sum" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Expand a sum)</strong></span> The expression <span class="math inline">\(\sum_{i=1}^{4} i^2\)</span> is shorthand for a sum of four terms.</p>
 <ol type="1">
 <li>Guess which four terms, and add them up.</li>
 <li>Write <span class="math inline">\(\frac{1}{N}\sum_{i=1}^N\mathopen{}\left(y_i - \hat y_i\right)\mathclose{}^2\)</span> for <span class="math inline">\(N = 3\)</span> without the <span class="math inline">\(\sum\)</span> symbol.</li>
 </ol>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="sol-expand-a-sum" class="proof solution">
+</section><section class="slide level2 scrollable"><div id="sol-expand-a-sum" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <ol type="1">
-<li><p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3, 4\)</span> in turn, and add the results:</p>
+<li>
+<p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3, 4\)</span> in turn, and add the results:</p>
 <p><span id="eqn-72885605" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{4} i^2
@@ -708,16 +739,15 @@
 \\ &amp;= 1 + 4 + 9 + 16
 \\ &amp;= 30
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ol>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div class="proof solution">
+</section><section class="slide level2 scrollable"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span></p>
 <ol start="2" type="1">
-<li><p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3\)</span> in turn inside the parentheses, add the three squares, and multiply the total by <span class="math inline">\(\frac{1}{3}\)</span>:</p>
+<li>
+<p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3\)</span> in turn inside the parentheses, add the three squares, and multiply the total by <span class="math inline">\(\frac{1}{3}\)</span>:</p>
 <p><span id="eqn-45a27f5b" class="equation-anchor-auto"><span class="math display">\[
 \frac{1}{3} \sum_{i=1}^{3} \mathopen{}\left(y_i - \hat y_i\right)\mathclose{}^2
 = \frac{1}{3} \mathopen{}\left[
@@ -725,29 +755,21 @@
   + \mathopen{}\left(y_2 - \hat y_2\right)\mathclose{}^2
   + \mathopen{}\left(y_3 - \hat y_3\right)\mathclose{}^2
 \right]\mathclose{}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ol>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-summation" class="theorem definition">
+</section><section class="slide level2"><div id="def-summation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Summation notation)</strong></span> Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers with <span class="math inline">\(m \le n\)</span>, and let <span class="math inline">\(a_m, a_{m+1}, \ldots, a_n\)</span> be numbers. The <strong>sum</strong> of <span class="math inline">\(a_m\)</span> through <span class="math inline">\(a_n\)</span> is</p>
 <p><span id="eqn-1d89a425" class="equation-anchor-auto"><span class="math display">\[
 \sum_{i=m}^{n} a_i \stackrel{\text{def}}{=}a_m + a_{m+1} + \cdots + a_n
 \]</span></span></p>
 <p>The numbers <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> are its lower and upper limits: <!-- check-term-links: allow --> the first and last values of the index. <!-- check-term-links: allow --></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-summation-index" class="theorem definition">
+</section><section class="slide level2"><div id="def-summation-index" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Index of a sum)</strong></span> The variable <span class="math inline">\(i\)</span> in <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span> (<a href="#/def-summation" class="quarto-xref">Definition&nbsp;9</a>) is the <strong>index</strong> of the sum.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-summation-index" class="proof remark">
+</section><section class="slide level2"><div id="rem-summation-index" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (The index is a placeholder). </span>The name of the index does not change the sum: <span class="math inline">\(\sum_{i=1}^na_i\)</span> and <span class="math inline">\(\sum_{j=1}^na_j\)</span> are the same number. For example,</p>
 <p><span id="eqn-3aab3f63" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -763,30 +785,24 @@
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-empty-sum" class="theorem definition">
+</section><section class="slide level2"><div id="def-empty-sum" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Empty sum)</strong></span> When the upper limit is less than the lower limit (<span class="math inline">\(n &lt; m\)</span>), the sum <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span> has no terms. By convention, such an <strong>empty sum</strong> equals <span class="math inline">\(0\)</span>. For example, <span class="math inline">\(\sum_{i=1}^{0} a_i = 0\)</span>.</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="exr-sum-rules" class="theorem exercise">
+</section><section class="slide level2 scrollable"><div id="exr-sum-rules" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Rearrange a sum)</strong></span> Let <span class="math inline">\(c\)</span> be a number, and let <span class="math inline">\(a_1, a_2, a_3\)</span> and <span class="math inline">\(b_1, b_2, b_3\)</span> be numbers. Using <a href="#/def-summation" class="quarto-xref">Definition&nbsp;9</a> and the rules of algebra above, show that:</p>
 <ol type="1">
-<li><span class="math inline">\(\sum_{i=1}^{3} c\, a_i = c \sum_{i=1}^{3} a_i\)</span>;</li>
-<li><span class="math inline">\(\sum_{i=1}^{3} \mathopen{}\left(a_i + b_i\right)\mathclose{} = \sum_{i=1}^{3} a_i + \sum_{i=1}^{3} b_i\)</span>.</li>
+<li>
+<span class="math inline">\(\sum_{i=1}^{3} c\, a_i = c \sum_{i=1}^{3} a_i\)</span>;</li>
+<li>
+<span class="math inline">\(\sum_{i=1}^{3} \mathopen{}\left(a_i + b_i\right)\mathclose{} = \sum_{i=1}^{3} a_i + \sum_{i=1}^{3} b_i\)</span>.</li>
 </ol>
 <p>Does either argument depend on there being exactly three terms?</p>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div id="sol-sum-rules" class="proof solution">
+</section><section class="slide level2 scrollable"><div id="sol-sum-rules" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Each step below applies <a href="#/def-summation" class="quarto-xref">Definition&nbsp;9</a>, the distributive law (<a href="#/thm-mult-distr" class="quarto-xref">Theorem&nbsp;8</a>), or the commutative and associative laws of addition (<a href="#/thm-sum-symmetric" class="quarto-xref">Theorem&nbsp;2</a> and <a href="#/thm-sum-assoc" class="quarto-xref">Theorem&nbsp;3</a>).</p>
 <ol type="1">
-<li><p>Expand the sum, then factor out <span class="math inline">\(c\)</span>:</p>
+<li>
+<p>Expand the sum, then factor out <span class="math inline">\(c\)</span>:</p>
 <p><span id="eqn-a2c34fd2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} c\, a_i
@@ -797,16 +813,15 @@
 \\ &amp;= c \sum_{i=1}^{3} a_i
 &amp;&amp; \text{(collect the sum)}
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ol>
 </div>
-</section>
-<section class="slide level2 scrollable">
-
-<div class="proof solution">
+</section><section class="slide level2 scrollable"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span></p>
 <ol start="2" type="1">
-<li><p>Expand the sum, then regroup the terms:</p>
+<li>
+<p>Expand the sum, then regroup the terms:</p>
 <p><span id="eqn-fe181f06" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} \mathopen{}\left(a_i + b_i\right)\mathclose{}
@@ -817,58 +832,113 @@
 \\ &amp;= \sum_{i=1}^{3} a_i + \sum_{i=1}^{3} b_i
 &amp;&amp; \text{(collect the sum)}
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ol>
 <p>Neither argument uses the number of terms: the same steps work for any lower and upper limits.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-sum-constant-factor" class="theorem">
+</section><section class="slide level2"><div id="thm-sum-constant-factor" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (A constant factor comes out of a sum)</strong></span> For any number <span class="math inline">\(c\)</span> and numbers <span class="math inline">\(a_m, \ldots, a_n\)</span>,</p>
 <p><span id="eqn-991c8b97" class="equation-anchor-auto"><span class="math display">\[
 \sum_{i=m}^{n} c\, a_i = c \sum_{i=m}^{n} a_i
 \]</span></span></p>
 </div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-sum-rules" class="quarto-xref">Solution&nbsp;3</a>, part 1.</p>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-sum-constant-factor-proof"><span class="math display">\[
+\begin{aligned}
+\sum_{i=m}^{n} c\, a_i
+&amp;= c\, a_m + \cdots + c\, a_n
+&amp;&amp; \text{(expand)}
+\\ &amp;= c \mathopen{}\left(a_m + \cdots + a_n\right)\mathclose{}
+&amp;&amp; \text{(distribute)}
+\\ &amp;= c \sum_{i=m}^{n} a_i
+&amp;&amp; \text{(collect)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>The first and last steps apply the <a href="#/def-summation">definition of a sum</a>. The second step uses the <a href="#/thm-mult-distr">distributive law</a> once for each term after the first.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-sum-of-sums" class="theorem">
+<!-- check-literal-math-letters: ignore-file: a and c are any numbers, and m and n are the limits that the definition of a sum uses -->
+</section><section class="slide level2"><div id="exm-sum-constant-factor" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Twice the first three positive integers)</strong></span> Doubling each <a href="#/def-term">term</a> of <span class="math inline">\(1 + 2 + 3\)</span> first gives</p>
+<p><span id="eq-exm-sum-constant-factor-terms"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{3} 2 i
+&amp;= 2 + 4 + 6
+&amp;&amp; \text{(expand)}
+\\ &amp;= 12
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>Doubling the <a href="#/def-summation">sum</a> gives the same number:</p>
+<p><span id="eq-exm-sum-constant-factor-total"><span class="math display">\[
+\begin{aligned}
+2 \sum_{i=1}^{3} i
+&amp;= 2 \cdot 6
+&amp;&amp; \text{(add the first three)}
+\\ &amp;= 12
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<!-- check-literal-math-letters: ignore-file: i is the index that the definition of a sum uses -->
+<!-- no-figure: a check of the rule on three small numbers -->
+</div>
+</section><section class="slide level2"><div id="thm-sum-of-sums" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (A sum of sums splits)</strong></span> For any numbers <span class="math inline">\(a_m, \ldots, a_n\)</span> and <span class="math inline">\(b_m, \ldots, b_n\)</span>,</p>
 <p><span id="eqn-4fe95ce9" class="equation-anchor-auto"><span class="math display">\[
 \sum_{i=m}^{n} \mathopen{}\left(a_i + b_i\right)\mathclose{} = \sum_{i=m}^{n} a_i + \sum_{i=m}^{n} b_i
 \]</span></span></p>
 </div>
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-sum-rules" class="quarto-xref">Solution&nbsp;3</a>, part 2.</p>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-sum-of-sums-proof"><span class="math display">\[
+\begin{aligned}
+&amp;\sum_{i=m}^{n} \mathopen{}\left(a_i + b_i\right)\mathclose{}
+\\ &amp;= \mathopen{}\left(a_m + b_m\right)\mathclose{} + \cdots + \mathopen{}\left(a_n + b_n\right)\mathclose{}
+&amp;&amp; \text{(expand)}
+\\ &amp;= \mathopen{}\left(a_m + \cdots + a_n\right)\mathclose{} + \mathopen{}\left(b_m + \cdots + b_n\right)\mathclose{}
+&amp;&amp; \text{(regroup)}
+\\ &amp;= \sum_{i=m}^{n} a_i + \sum_{i=m}^{n} b_i
+&amp;&amp; \text{(collect)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>The first and last steps apply the <a href="#/def-summation">definition of a sum</a>. The second step reorders the terms by the <a href="#/thm-sum-symmetric">commutative law</a> and regroups them by the <a href="#/thm-sum-assoc">associative law</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-sum-over-set" class="theorem exercise">
+<!-- check-literal-math-letters: ignore-file: a and b are any numbers, and m and n are the limits that the definition of a sum uses -->
+</section><section class="slide level2"><div id="exm-sum-of-sums" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Integers plus their squares)</strong></span> Adding each of the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers" class="cross-site-xref">integers</a> 1, 2, and 3 to its <a href="./algebra-basics.html#def-square">square</a> first gives</p>
+<p><span id="eq-exm-sum-of-sums-terms"><span class="math display">\[
+\begin{aligned}
+{\sum_{i=1}^{3} \mathopen{}\left(i + i^2\right)\mathclose{}}
+&amp;= 2 + 6 + 12
+&amp;&amp; \text{(expand)}
+\\ &amp;= 20
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>Two separate <a href="#/def-summation">sums</a> give the same number:</p>
+<p><span id="eq-exm-sum-of-sums-totals"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{3} i + \sum_{i=1}^{3} i^2
+&amp;= 6 + 14
+&amp;&amp; \text{(add each sum)}
+\\ &amp;= 20
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<!-- check-literal-math-letters: ignore-file: i is the index that the definition of a sum uses -->
+<!-- no-figure: a check of the rule on three small numbers -->
+</div>
+</section><section class="slide level2"><div id="exr-sum-over-set" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Sum over a set)</strong></span> Let <span class="math inline">\(A = \mathopen{}\left\{-1, 2, 5\right\}\mathclose{}\)</span> and let <span class="math inline">\(f(x) = x^2\)</span>. The expression <span class="math inline">\(\sum_{x \in A} f(x)\)</span> means: add up <span class="math inline">\(f(x)\)</span> for each element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>.</p>
 <p>Write <span class="math inline">\(\sum_{x \in A} f(x)\)</span> without the <span class="math inline">\(\sum\)</span> symbol.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-sum-over-set" class="proof solution">
+</section><section class="slide level2"><div id="sol-sum-over-set" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>Replace <span class="math inline">\(x\)</span> by each element of <span class="math inline">\(A\)</span> in turn, and add:</p>
 <p><span id="eqn-86d7f9ee" class="equation-anchor-auto"><span class="math display">\[\sum_{x \in A} f(x) = f(-1) + f(2) + f(5)\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-sum-over-set-value" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-sum-over-set-value" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Value of a sum over a set)</strong></span> In the setting of <a href="#/exr-sum-over-set" class="quarto-xref">Exercise&nbsp;4</a>, find the <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> of <span class="math inline">\(\sum_{x \in A} f(x)\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-sum-over-set-value" class="proof solution">
+</section><section class="slide level2"><div id="sol-sum-over-set-value" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>Evaluate each <a href="#/def-term">term</a> and add:</p>
 <p><span id="eqn-7f5c0a0e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -879,137 +949,75 @@ f(-1) + f(2) + f(5)
 \end{aligned}
 \]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-sum-over-set-reorder" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-sum-over-set-reorder" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (List the terms in a different order)</strong></span> In the setting of <a href="#/exr-sum-over-set" class="quarto-xref">Exercise&nbsp;4</a>, list the elements of <span class="math inline">\(A\)</span> in a different order, and write the <a href="#/def-term">term</a> for each element in that order.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-sum-over-set-reorder" class="proof solution">
+</section><section class="slide level2"><div id="sol-sum-over-set-reorder" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span>In the order <span class="math inline">\(5, -1, 2\)</span>, the <a href="#/def-term">terms</a> are <span class="math inline">\(25\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-sum-over-set-reorder-total" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-sum-over-set-reorder-total" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Add the terms in the new order)</strong></span> In the setting of <a href="#/exr-sum-over-set-reorder" class="quarto-xref">Exercise&nbsp;6</a>, add up the <a href="#/def-term">terms</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-sum-over-set-reorder-total" class="proof solution">
+</section><section class="slide level2"><div id="sol-sum-over-set-reorder-total" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span>The total is <span class="math inline">\(25 + 1 + 4 = 30\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-sum-over-set-order-total" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-sum-over-set-order-total" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Does the order change the total?)</strong></span> Say whether the total in <a href="#/exr-sum-over-set-reorder-total" class="quarto-xref">Exercise&nbsp;7</a> is the same as the total in <a href="#/exr-sum-over-set-value" class="quarto-xref">Exercise&nbsp;5</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-sum-over-set-order-total" class="proof solution">
+</section><section class="slide level2"><div id="sol-sum-over-set-order-total" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span>The total is the same, because addition does not depend on the order of the terms.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-sum-over-set" class="theorem definition">
+</section><section class="slide level2"><div id="def-sum-over-set" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Sum over a finite set)</strong></span> Let <span class="math inline">\(A = \mathopen{}\left\{x_1, x_2, \ldots, x_k\right\}\mathclose{}\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite set</a> with <span class="math inline">\(k \ge 1\)</span> different elements. Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that gives a number <span class="math inline">\(f(x)\)</span> for each element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>. The <strong>sum of <span class="math inline">\(f\)</span> over <span class="math inline">\(A\)</span></strong> is</p>
 <p><span id="eqn-af4f55c2" class="equation-anchor-auto"><span class="math display">\[
 \sum_{x \in A} f(x) \stackrel{\text{def}}{=}f(x_1) + f(x_2) + \cdots + f(x_k)
 \]</span></span></p>
 <p>If <span class="math inline">\(A\)</span> has no elements, the sum has no terms, and by convention it equals <span class="math inline">\(0\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-sum-over-set-order" class="proof remark">
+</section><section class="slide level2"><div id="rem-sum-over-set-order" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (The order of the terms does not matter). </span>The order in which we list the elements of <span class="math inline">\(A\)</span> does not change the sum. The reason is that addition is commutative and associative: we can reorder and regroup the terms of a finite sum without changing the total. For example, if <span class="math inline">\(A = \mathopen{}\left\{1, 2, 3\right\}\mathclose{}\)</span> and <span class="math inline">\(f(x) = x^2\)</span>, listing <span class="math inline">\(A\)</span> as <span class="math inline">\(1, 2, 3\)</span> gives <span class="math inline">\(1 + 4 + 9 = 14\)</span>, and listing <span class="math inline">\(A\)</span> as <span class="math inline">\(3, 1, 2\)</span> gives <span class="math inline">\(9 + 1 + 4 = 14\)</span>. <a href="#/exr-sum-over-set-value" class="quarto-xref">Exercise&nbsp;5</a> and <a href="#/exr-sum-over-set-reorder-total" class="quarto-xref">Exercise&nbsp;7</a> show another example.</p>
 <p>When <span class="math inline">\(A = \mathopen{}\left\{m, m+1, \ldots, n\right\}\mathclose{}\)</span>, this sum is the same as <span class="math inline">\(\sum_{i=m}^{n} f(i)\)</span> from <a href="#/def-summation" class="quarto-xref">Definition&nbsp;9</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-sum-without-set" class="proof remark">
+</section><section class="slide level2"><div id="rem-sum-without-set" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Leaving the set out). </span>Some authors leave the set out and write <span class="math inline">\(\sum_{x} f(x)\)</span>. This shorthand means the sum over every value <span class="math inline">\(x\)</span> can take, <span class="math inline">\(\sum_{x \in \mathcal{R}(x)} f(x)\)</span>, where <span class="math inline">\(\mathcal{R}(x)\)</span> is the <a href="#/def-range-of-variable">range</a> of <span class="math inline">\(x\)</span>. For example, if <span class="math inline">\(x\)</span> is the outcome of one roll of a six-sided die, <span class="math inline">\(\sum_{x} f(x)\)</span> means <span class="math inline">\(\sum_{x \in \mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} f(x)\)</span>. In these notes, we write the set out in full (see <a href="#/sec-notational-shorthands">Limits of sums and notational shorthands</a>).</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-sum-over-empty-set" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (A sum over the empty set)</strong></span> For example, <span class="math inline">\(\sum_{x \in \mathopen{}\left\{\right\}\mathclose{}} x^2 = 0\)</span>.</p>
+</section><section class="slide level2"><div id="exm-sum-over-empty-set" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (A sum over the empty set)</strong></span> For example, <span class="math inline">\(\sum_{x \in \mathopen{}\left\{\right\}\mathclose{}} x^2 = 0\)</span>.</p>
 </div>
-</section>
-<section id="quotients" class="slide level2" data-number="6">
-<h2><span class="header-section-number">6</span> Quotients</h2>
-</section>
-<section class="slide level2">
-
-<div id="def-quotient" class="theorem definition">
+</section><section id="quotients" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Quotients</h2>
+</section><section class="slide level2"><div id="def-quotient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Quotient)</strong></span> For real numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(b \neq 0\)</span>, the <strong>quotient</strong> of <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span> is the result of dividing <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span>:</p>
 <p><span id="eqn-a7487d7e" class="equation-anchor-auto"><span class="math display">\[\frac{a}{b}\]</span></span></p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-fraction" class="theorem definition">
+</section><section class="slide level2"><div id="def-fraction" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Fraction)</strong></span> A quotient <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#/def-quotient" class="quarto-xref">Definition&nbsp;13</a>) is also called a <strong>fraction</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-numerator" class="theorem definition">
+</section><section class="slide level2"><div id="def-numerator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Numerator)</strong></span> In a fraction <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#/def-fraction" class="quarto-xref">Definition&nbsp;14</a>), <span class="math inline">\(a\)</span> is its <strong>numerator</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-denominator" class="theorem definition">
+</section><section class="slide level2"><div id="def-denominator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Denominator)</strong></span> In a fraction <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#/def-fraction" class="quarto-xref">Definition&nbsp;14</a>), <span class="math inline">\(b\)</span> is its <strong>denominator</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-fraction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Numerator and denominator of a fraction)</strong></span> The fraction <span class="math inline">\(\frac{6}{4}\)</span> has numerator <span class="math inline">\(6\)</span> and denominator <span class="math inline">\(4\)</span>.</p>
+</section><section class="slide level2"><div id="exm-fraction" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Numerator and denominator of a fraction)</strong></span> The fraction <span class="math inline">\(\frac{6}{4}\)</span> has numerator <span class="math inline">\(6\)</span> and denominator <span class="math inline">\(4\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-quotient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A quotient)</strong></span> The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(4\)</span> is <span class="math inline">\(\frac{6}{4} = 1.5\)</span>. The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(0\)</span> is undefined, because <a href="#/def-quotient" class="quarto-xref">Definition&nbsp;13</a> requires a nonzero denominator.</p>
+</section><section class="slide level2"><div id="exm-quotient" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (A quotient)</strong></span> The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(4\)</span> is <span class="math inline">\(\frac{6}{4} = 1.5\)</span>. The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(0\)</span> is undefined, because <a href="#/def-quotient" class="quarto-xref">Definition&nbsp;13</a> requires a nonzero denominator.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-follow-up" class="theorem definition">
+</section><section class="slide level2"><div id="def-follow-up" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Follow-up)</strong></span> In a study that observes participants over time, a participant’s <strong>follow-up</strong> is the length of time the study observes that participant.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-person-years" class="theorem definition">
+</section><section class="slide level2"><div id="def-person-years" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Person-years)</strong></span> In a study that observes participants over time, the study’s <strong>person-years</strong> are the sum of the follow-up times (<a href="#/def-follow-up" class="quarto-xref">Definition&nbsp;17</a>) of all participants, measured in years.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-person-years" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Counting person-years)</strong></span> If <span class="math inline">\(10\)</span> people are each followed for <span class="math inline">\(2\)</span> years, the study has <span class="math inline">\(10 \cdot 2 = 20\)</span> person-years. If one person is followed for <span class="math inline">\(3\)</span> years and another for <span class="math inline">\(\tfrac{1}{2}\)</span> year, the study has <span class="math inline">\(3 + \tfrac{1}{2} = 3.5\)</span> person-years.</p>
+</section><section class="slide level2"><div id="exm-person-years" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Counting person-years)</strong></span> If <span class="math inline">\(10\)</span> people are each followed for <span class="math inline">\(2\)</span> years, the study has <span class="math inline">\(10 \cdot 2 = 20\)</span> person-years. If one person is followed for <span class="math inline">\(3\)</span> years and another for <span class="math inline">\(\tfrac{1}{2}\)</span> year, the study has <span class="math inline">\(3 + \tfrac{1}{2} = 3.5\)</span> person-years.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-rate" class="theorem definition">
+</section><section class="slide level2"><div id="def-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 19 (Rate)</strong></span> A <strong>rate</strong> is a quotient of two quantities, usually with a denominator that measures time, such as weeks or person-years of follow-up (<a href="#/def-person-years" class="quarto-xref">Definition&nbsp;18</a>). For example, <span class="math inline">\(12\)</span> new cases in <span class="math inline">\(4\)</span> weeks is a rate of <span class="math inline">\(\frac{12}{4} = 3\)</span> new cases per week, and <span class="math inline">\(30\)</span> cases over <span class="math inline">\(10{,}000\)</span> person-years of follow-up is a rate of <span class="math inline">\(\frac{30}{10{,}000} = 0.003\)</span> cases per person-year.</p>
 </div>
-<aside class="notes">
-<p>cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Rate_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Rate_(mathematics)</a></p>
+<aside class="notes"><p>cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Rate_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Rate_(mathematics)</a></p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1020,14 +1028,9 @@ f(-1) + f(2) + f(5)
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside>
-</section>
-<section class="slide level2">
-
-<div id="def-ratio" class="theorem definition">
+      }</style></aside></section><section class="slide level2"><div id="def-ratio" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Ratios)</strong></span> A <strong>ratio</strong> is a quotient in which the numerator and denominator are measured using the same unit scales.</p>
-<aside class="notes">
-<p>cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Ratio" class="uri">https://en.wikipedia.org/wiki/Ratio</a></p>
+<aside class="notes"><p>cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Ratio" class="uri">https://en.wikipedia.org/wiki/Ratio</a></p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1040,23 +1043,16 @@ f(-1) + f(2) + f(5)
           display:block!important;
       }</style></aside>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-ratio" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (A ratio, and a quotient that is not one)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-ratio" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (A ratio, and a quotient that is not one)</strong></span> &nbsp;</p>
 <ul>
 <li>A board <span class="math inline">\(150\)</span> cm long and one <span class="math inline">\(75\)</span> cm long have length ratio <span class="math inline">\(\tfrac{150 \text{ cm}}{75 \text{ cm}} = 2\)</span>: both lengths are in centimeters, so the units cancel and the ratio has none.</li>
 <li>A sample of mass <span class="math inline">\(300\)</span> g and volume <span class="math inline">\(150\)</span> cm<span class="math inline">\(^3\)</span> gives the quotient <span class="math inline">\(\tfrac{300 \text{ g}}{150 \text{ cm}^3} = 2\)</span> g per cm<span class="math inline">\(^3\)</span>, its density. The numerator and denominator are in different units, so this quotient is not a ratio.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-proportion" class="theorem definition">
+</section><section class="slide level2"><div id="def-proportion" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 21 (Proportion)</strong></span> In statistics, a <strong>proportion</strong> typically means a ratio where the numerator represents a subset of the denominator.</p>
-<aside class="notes">
-<p>See <a href="https://en.wikipedia.org/wiki/Population_proportion" class="uri">https://en.wikipedia.org/wiki/Population_proportion</a>.</p>
+<aside class="notes"><p>See <a href="https://en.wikipedia.org/wiki/Population_proportion" class="uri">https://en.wikipedia.org/wiki/Population_proportion</a>.</p>
 <p>See also <a href="https://en.wikipedia.org/wiki/Proportion_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Proportion_(mathematics)</a> for other meanings.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1070,37 +1066,31 @@ f(-1) + f(2) + f(5)
           display:block!important;
       }</style></aside>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-proportion" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (A proportion, and a ratio that is not one)</strong></span> In a clinic with <span class="math inline">\(120\)</span> patients, <span class="math inline">\(30\)</span> of whom smoke:</p>
+</section><section class="slide level2"><div id="exm-proportion" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (A proportion, and a ratio that is not one)</strong></span> In a clinic with <span class="math inline">\(120\)</span> patients, <span class="math inline">\(30\)</span> of whom smoke:</p>
 <ul>
 <li>the proportion of patients who smoke is <span class="math inline">\(\tfrac{30}{120} = 0.25\)</span>: the <span class="math inline">\(30\)</span> smokers are a subset of the <span class="math inline">\(120\)</span> patients;</li>
 <li>the ratio of smokers to non-smokers is <span class="math inline">\(\tfrac{30}{90} = \tfrac{1}{3}\)</span>. Both counts are of patients, so this quotient is a ratio, but it is not a proportion: the <span class="math inline">\(30\)</span> smokers are not part of the <span class="math inline">\(90\)</span> non-smokers.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-proportional" class="theorem definition">
+</section><section class="slide level2"><div id="def-proportional" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 22 (Proportional)</strong></span> Two functions <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(g(x)\)</span> are <strong>proportional</strong> if their ratio <span class="math inline">\(\frac{f(x)}{g(x)}\)</span> does not depend on <span class="math inline">\(x\)</span>. (cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Proportionality_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Proportionality_(mathematics)</a>)</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-proportional" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Proportional and non-proportional functions)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-proportional" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Proportional and non-proportional functions)</strong></span> &nbsp;</p>
 <ul>
-<li><p><span class="math inline">\(f(x) = 6x^2\)</span> and <span class="math inline">\(g(x) = 2x^2\)</span> are proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
+<li>
+<p><span class="math inline">\(f(x) = 6x^2\)</span> and <span class="math inline">\(g(x) = 2x^2\)</span> are proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
 <p><span id="eqn-7629b837" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \tfrac{f(x)}{g(x)} &amp;= \tfrac{6x^2}{2x^2} \\
 &amp;= 3,
 \end{aligned}
 \]</span></span></p>
-<p>which does not depend on <span class="math inline">\(x\)</span>.</p></li>
-<li><p><span class="math inline">\(f(x) = x + 1\)</span> and <span class="math inline">\(g(x) = x\)</span> are not proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
+<p>which does not depend on <span class="math inline">\(x\)</span>.</p>
+</li>
+<li>
+<p><span class="math inline">\(f(x) = x + 1\)</span> and <span class="math inline">\(g(x) = x\)</span> are not proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
 <p><span id="eqn-027b253b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \tfrac{f(x)}{g(x)} &amp;= \tfrac{x + 1}{x} \\
@@ -1108,66 +1098,39 @@ f(-1) + f(2) + f(5)
 &amp;= 1 + \tfrac{1}{x},
 \end{aligned}
 \]</span></span></p>
-<p>which is <span class="math inline">\(2\)</span> at <span class="math inline">\(x = 1\)</span> and <span class="math inline">\(\tfrac{3}{2}\)</span> at <span class="math inline">\(x = 2\)</span>.</p></li>
+<p>which is <span class="math inline">\(2\)</span> at <span class="math inline">\(x = 1\)</span> and <span class="math inline">\(\tfrac{3}{2}\)</span> at <span class="math inline">\(x = 2\)</span>.</p>
+</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<p>Additional reference for elementary algebra: <a href="https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition" class="uri">https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition</a></p>
-</section>
-<section id="sec-notational-shorthands" class="slide level2" data-number="7">
-<h2><span class="header-section-number">7</span> Limits of sums and notational shorthands</h2>
-</section>
-<section class="slide level2">
-
-<div id="def-lower-upper-limits" class="theorem definition">
+</section><section class="slide level2"><p>Additional reference for elementary algebra: <a href="https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition" class="uri">https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition</a></p>
+</section><section id="sec-notational-shorthands" class="slide level2" data-number="7"><h2>
+<span class="header-section-number">7</span> Limits of sums and notational shorthands</h2>
+</section><section class="slide level2"><div id="def-lower-upper-limits" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 23 (Lower limit of a sum or integral)</strong></span> In a <a href="#/def-summation">sum</a> <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span>, the <strong>lower limit</strong> <span class="math inline">\(m\)</span> is the first value of the index <span class="math inline">\(i\)</span>. In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the <strong>lower limit</strong> <span class="math inline">\(a\)</span> is the left end of the interval of integration. In both, the lower limit is written below the symbol.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-upper-limit" class="theorem definition">
+</section><section class="slide level2"><div id="def-upper-limit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 24 (Upper limit of a sum or integral)</strong></span> In a <a href="#/def-summation">sum</a> <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span>, the <strong>upper limit</strong> <span class="math inline">\(n\)</span> is the last value of the index <span class="math inline">\(i\)</span>. In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the <strong>upper limit</strong> <span class="math inline">\(b\)</span> is the right end of the interval of integration. In both, the upper limit is written above the symbol.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-limits-of-integration" class="theorem definition">
+</section><section class="slide level2"><div id="def-limits-of-integration" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 25 (Limits of integration)</strong></span> In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the lower limit (<a href="#/def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a>) <span class="math inline">\(a\)</span> and the upper limit (<a href="#/def-upper-limit" class="quarto-xref">Definition&nbsp;24</a>) <span class="math inline">\(b\)</span> together are the <strong>limits of integration</strong>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-lower-upper-limits" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Reading off limits)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><div id="exm-lower-upper-limits" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Reading off limits)</strong></span> &nbsp;</p>
 <ul>
 <li>In <span class="math inline">\(\sum_{i=2}^{5} i^2\)</span>, the lower limit is <span class="math inline">\(2\)</span> and the upper limit is <span class="math inline">\(5\)</span>, so the sum is <span class="math inline">\(2^2 + 3^2 + 4^2 + 5^2 = 54\)</span>.</li>
 <li>In <span class="math inline">\(\int_0^3 x\,dx\)</span>, the lower limit is <span class="math inline">\(0\)</span> and the upper limit is <span class="math inline">\(3\)</span>.</li>
 </ul>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-limits-two-meanings" class="proof remark">
+</section><section class="slide level2"><div id="rem-limits-two-meanings" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (Two meanings of “limit”). </span>The lower and upper limits of a sum or integral (<a href="#/def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a>, <a href="#/def-upper-limit" class="quarto-xref">Definition&nbsp;24</a>) are not limits in the calculus sense, such as the <a href="./calculus-derivatives.html#def-limit">limit of a function</a> or the <a href="./algebra-polynomials.html#def-sequence-limit">limit of a sequence</a>. They are the ends of the values the index or variable runs over. The two meanings meet in an integral such as <span class="math inline">\(\int_0^{\infty} f(x)\,dx\)</span>, which means <span class="math inline">\(\lim_{b \to \infty} \int_0^b f(x)\,dx\)</span>: the upper limit <span class="math inline">\(b\)</span> is sent to infinity by a calculus limit.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-notational-shorthand" class="theorem definition">
+</section><section class="slide level2"><div id="def-notational-shorthand" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 26 (Notational shorthand)</strong></span> A <strong>notational shorthand</strong> is a way of writing an <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression">expression</a> that leaves part of the expression out, such as the set a sum runs over or the limits of an integral, and relies on the reader to supply the missing part from context.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-full-form" class="theorem definition">
+</section><section class="slide level2"><div id="def-full-form" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 27 (Full form)</strong></span> The <strong>full form</strong> of a notational shorthand (<a href="#/def-notational-shorthand" class="quarto-xref">Definition&nbsp;26</a>) is the expression with every part written out.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-default">
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -1179,37 +1142,29 @@ f(-1) + f(2) + f(5)
 <p>In these notes, we avoid notational shorthands in permanent writing and write the full form of each expression, even where a shorthand would be shorter. A reader who supplies the missing part of a shorthand from a different context than the writer intended reads a different expression than the one the writer meant. Handwritten board work is often less complete, but it should still write out ranges and limits where it can.</p>
 <p>We make one exception: writing two factors side by side means multiplying them, as in <span class="math inline">\(2x\)</span> for <span class="math inline">\(2 \cdot x\)</span> and <span class="math inline">\(ab\)</span> for <span class="math inline">\(a \cdot b\)</span>. We still write the multiplication sign when the side-by-side form could be misread:</p>
 <ul>
-<li><span class="math inline">\(2 \cdot 3\)</span>, not <span class="math inline">\(23\)</span>, which reads as twenty-three;</li>
-<li><span class="math inline">\(a \cdot(b + c)\)</span> when <span class="math inline">\(a\)</span> could be a function, since <span class="math inline">\(a(b + c)\)</span> could mean <span class="math inline">\(a\)</span> evaluated at <span class="math inline">\(b + c\)</span>.</li>
+<li>
+<span class="math inline">\(2 \cdot 3\)</span>, not <span class="math inline">\(23\)</span>, which reads as twenty-three;</li>
+<li>
+<span class="math inline">\(a \cdot(b + c)\)</span> when <span class="math inline">\(a\)</span> could be a function, since <span class="math inline">\(a(b + c)\)</span> could mean <span class="math inline">\(a\)</span> evaluated at <span class="math inline">\(b + c\)</span>.</li>
 </ul>
 </div>
 </div>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-range-of-variable" class="theorem definition">
+</section><section class="slide level2"><div id="def-range-of-variable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 28 (Range of a variable)</strong></span> The <strong>range</strong> of a variable <span class="math inline">\(x\)</span>, written <span class="math inline">\(\mathcal{R}(x)\)</span>, is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of values that <span class="math inline">\(x\)</span> can take.</p>
 </div>
 <p>For example, if <span class="math inline">\(x\)</span> is the number of heads in two tosses of a coin, then <span class="math inline">\(\mathcal{R}(x) = \mathopen{}\left\{0, 1, 2\right\}\mathclose{}\)</span>. A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> (defined in the Morrison Lab’s probability notes) is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a>, and the set of values <span class="math inline">\(X\)</span> can take, <span class="math inline">\(\mathcal{R}(X)\)</span>, is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-image">image</a> of <span class="math inline">\(X\)</span>. These notes use “range” only for variables: for a function, “range” can mean either the image or the codomain (<a href="https://morrison-lab.github.io/mcs/functions.html#def-range">Range</a>). In statistics, “the range” of a dataset can also mean its largest value minus its smallest value; <span class="math inline">\(\mathcal{R}(x)\)</span> is a set, not that difference.</p>
-</section>
-<section class="slide level2">
-
-<p><a href="#/tbl-notational-shorthands" class="quarto-xref">Table&nbsp;1</a> lists shorthands you may encounter in other sources, the full form each one abbreviates, and the part each one leaves out. In the table, <span class="math inline">\(x_1, \ldots, x_n\)</span> and <span class="math inline">\(a_1, \ldots, a_n\)</span> are <span class="math inline">\(n\)</span> numbers, <span class="math inline">\(b_{ij}\)</span> is the entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> of an <span class="math inline">\(m \times n\)</span> array, <span class="math inline">\(k\)</span> is an integer with <span class="math inline">\(1 \le k \le n\)</span>, <span class="math inline">\(f\)</span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> from <span class="math inline">\(\mathbb{R}\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, and, in the first row, <span class="math inline">\(\mathcal{R}(x)\)</span> is a finite set.</p>
+</section><section class="slide level2"><p><a href="#/tbl-notational-shorthands" class="quarto-xref">Table&nbsp;1</a> lists shorthands you may encounter in other sources, the full form each one abbreviates, and the part each one leaves out. In the table, <span class="math inline">\(x_1, \ldots, x_n\)</span> and <span class="math inline">\(a_1, \ldots, a_n\)</span> are <span class="math inline">\(n\)</span> numbers, <span class="math inline">\(b_{ij}\)</span> is the entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> of an <span class="math inline">\(m \times n\)</span> array, <span class="math inline">\(k\)</span> is an integer with <span class="math inline">\(1 \le k \le n\)</span>, <span class="math inline">\(f\)</span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> from <span class="math inline">\(\mathbb{R}\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, and, in the first row, <span class="math inline">\(\mathcal{R}(x)\)</span> is a finite set.</p>
 <div id="tbl-notational-shorthands" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Common notational shorthands and their full forms
-</figcaption>
-<div aria-describedby="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
-<thead>
-<tr class="header">
+<thead><tr class="header">
 <th style="text-align: left;">Shorthand</th>
 <th style="text-align: left;">Full form</th>
 <th style="text-align: left;">Part left out</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\sum_{x} f(x)\)</span></td>
@@ -1247,14 +1202,16 @@ Table&nbsp;1: Common notational shorthands and their full forms
 <td style="text-align: left;">the set <span class="math inline">\(\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span> of indices that <span class="math inline">\(k\)</span> is removed from</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\int f(x)\,dx\)</span>, used for a number</td>
+<td style="text-align: left;">
+<span class="math inline">\(\int f(x)\,dx\)</span>, used for a number</td>
 <td style="text-align: left;"><span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx\)</span></td>
 <td style="text-align: left;">the limits of integration</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\int f\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx\)</span></td>
-<td style="text-align: left;">the limits, the variable of integration, and the differential <span class="math inline">\(dx\)</span></td>
+<td style="text-align: left;">the limits, the variable of integration, and the differential <span class="math inline">\(dx\)</span>
+</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(x_{1:n}\)</span></td>
@@ -1271,17 +1228,11 @@ Table&nbsp;1: Common notational shorthands and their full forms
 </div>
 </figure>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-indefinite-integral-not-shorthand" class="proof remark">
+</section><section class="slide level2"><div id="rem-indefinite-integral-not-shorthand" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (<span class="math inline">\(\int f(x)\,dx\)</span> has two readings). </span>In calculus, <span class="math inline">\(\int f(x)\,dx\)</span> with no limits is not a shorthand: it is the <a href="./calculus-integration.html#def-indefinite-integral">indefinite integral</a> of <span class="math inline">\(f\)</span>, a family of functions rather than a number. Some sources, especially in probability, also write <span class="math inline">\(\int f(x)\,dx\)</span> for the number <span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx\)</span>. Writing the limits out tells the reader which of the two is meant.</p>
 </div>
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="exm-expand-index-shorthand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Writing out an index shorthand)</strong></span> Let <span class="math inline">\(n = 3\)</span> and <span class="math inline">\((x_1, x_2, x_3) = (2, 5, 1)\)</span>. A source that writes <span class="math inline">\(\sum_{i} x_i\)</span> means <span class="math inline">\(\sum_{i=1}^{3} x_i\)</span>:</p>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-expand-index-shorthand" class="theorem example">
+<p><span class="theorem-title"><strong>Example 21 (Writing out an index shorthand)</strong></span> Let <span class="math inline">\(n = 3\)</span> and <span class="math inline">\((x_1, x_2, x_3) = (2, 5, 1)\)</span>. A source that writes <span class="math inline">\(\sum_{i} x_i\)</span> means <span class="math inline">\(\sum_{i=1}^{3} x_i\)</span>:</p>
 <p><span id="eqn-d8ba9cdc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} x_i
@@ -1569,9 +1520,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1685,50 +1634,42 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_identity_element" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Identity element — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Identity_element">https://en.wikipedia.org/wiki/Identity_element</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Identity element — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Identity_element">https://en.wikipedia.org/wiki/Identity_element</a>
+</div>
 </div>
 <div id="ref-wikipedia_commutative_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Commutative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Commutative_property">https://en.wikipedia.org/wiki/Commutative_property</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Commutative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Commutative_property">https://en.wikipedia.org/wiki/Commutative_property</a>
+</div>
 </div>
 <div id="ref-wikipedia_associative_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Associative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Associative_property">https://en.wikipedia.org/wiki/Associative_property</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Associative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Associative_property">https://en.wikipedia.org/wiki/Associative_property</a>
+</div>
 </div>
 <div id="ref-wikipedia_distributive_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Distributive property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Distributive_property">https://en.wikipedia.org/wiki/Distributive_property</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Distributive property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Distributive_property">https://en.wikipedia.org/wiki/Distributive_property</a>
+</div>
 </div>
 <div id="ref-wikipedia_like_terms" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Like terms — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Like_terms">https://en.wikipedia.org/wiki/Like_terms</a></div>
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Like terms — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Like_terms">https://en.wikipedia.org/wiki/Like_terms</a>
+</div>
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1919,8 +1860,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1964,8 +1904,42 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -2195,7 +2169,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>

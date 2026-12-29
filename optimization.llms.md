@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 13:12:34 (PST)
+Last modified: 2026-12-28 18:19:58 (PST)
 
 This page moved to [Optimization](https://morrison-lab.github.io/vcods/optimization.html) in the Vector Calculus and Optimization for Data Science notes.
 

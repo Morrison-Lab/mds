@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 13:12:34 (PST)
+Last modified: 2026-12-28 18:19:58 (PST)
 
 # 1 Sums
 
@@ -307,6 +307,72 @@ Last modified: 2026-12-28 13:12:34 (PST)
 > &= 4.
 > \end{aligned}$$
 
+> **NOTE:**
+>
+> **Example 10 (The square of 3 + 4 as four areas)** By direct multiplication, $(3 + 4)^2 = 49$. The [expansion of a squared sum](#thm-square-of-a-sum) gives the same number:
+>
+> $$\begin{aligned}
+> 3^2 + 2 \cdot 3 \cdot 4 + 4^2
+> &= 9 + 24 + 16
+> && \text{(multiply)}
+> \\ &= 49
+> && \text{(add)}
+> \end{aligned}
+> \tag{1}$$
+>
+> [Figure 1](#fig-square-of-a-sum-area) shows each [term](#def-term) as an area. The two orange rectangles are the 24 that $3^2 + 4^2$ leaves out.
+>
+> > **NOTE:**
+> >
+> > Show the plotting code
+> >
+> > ``` downlit
+> > pieces <- tibble::tribble(
+> >   ~center_x, ~center_y, ~width, ~height, ~piece, ~area,
+> >   1.5, 1.5, 3, 3, "square", "3^2 == 9",
+> >   5, 5, 4, 4, "square", "4^2 == 16",
+> >   5, 1.5, 4, 3, "rectangle", "3 %.% 4 == 12",
+> >   1.5, 5, 3, 4, "rectangle", "3 %.% 4 == 12"
+> > )
+> >
+> > ends <- c(0, 3, 7)
+> > piece_colors <- c(square = "#9ecae1", rectangle = "#fdbe85")
+> >
+> > pieces |>
+> >   labelled::set_variable_labels(
+> >     center_x = "Length along one side",
+> >     center_y = "Length along the other side"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = center_x,
+> >     y = center_y,
+> >     width = width,
+> >     height = height,
+> >     fill = piece,
+> >     label = area
+> >   ) +
+> >   ggplot2::geom_tile(color = "black") +
+> >   ggplot2::geom_text(parse = TRUE, size = 5) +
+> >   ggplot2::scale_fill_manual(
+> >     values = piece_colors,
+> >     guide = "none"
+> >   ) +
+> >   # The axis labels sit at the cuts, as the caption says.
+> >   ggplot2::scale_x_continuous(
+> >     breaks = ends # check-unexplained-choices: allow
+> >   ) +
+> >   ggplot2::scale_y_continuous(
+> >     breaks = ends # check-unexplained-choices: allow
+> >   ) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::theme_minimal()
+> > ```
+> >
+> > [![A square with sides of length 7, cut at 3 along both sides. The pieces are a blue 3 by 3 square of area 9, a blue 4 by 4 square of area 16, and two orange 3 by 4 rectangles of area 12 each.](algebra-sums_files/figure-html/square-of-a-sum-area-1.png)](algebra-sums_files/figure-html/square-of-a-sum-area-1.png "Figure 1: A region of width and height 3 + 4, cut into the terms of 3^2 + 2 \cdot 3 \cdot 4 + 4^2. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.")
+> >
+> > Figure 1: A region of width and height $3 + 4$, cut into the terms of $3^2 + 2 \cdot 3 \cdot 4 + 4^2$. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.
+
 # 5 Summation notation
 
 > **NOTE:**
@@ -417,7 +483,42 @@ Last modified: 2026-12-28 13:12:34 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 3](#sol-sum-rules), part 1.
+> *Proof*. $$\begin{aligned}
+> \sum_{i=m}^{n} c\, a_i
+> &= c\, a_m + \cdots + c\, a_n
+> && \text{(expand)}
+> \\ &= c \mathopen{}\left(a_m + \cdots + a_n\right)\mathclose{}
+> && \text{(distribute)}
+> \\ &= c \sum_{i=m}^{n} a_i
+> && \text{(collect)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The first and last steps apply the [definition of a sum](#def-summation). The second step uses the [distributive law](#thm-mult-distr) once for each term after the first.
+
+> **NOTE:**
+>
+> **Example 11 (Twice the first three positive integers)** Doubling each [term](#def-term) of $1 + 2 + 3$ first gives
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{3} 2 i
+> &= 2 + 4 + 6
+> && \text{(expand)}
+> \\ &= 12
+> && \text{(add)}
+> \end{aligned}
+> \tag{3}$$
+>
+> Doubling the [sum](#def-summation) gives the same number:
+>
+> $$\begin{aligned}
+> 2 \sum_{i=1}^{3} i
+> &= 2 \cdot 6
+> && \text{(add the first three)}
+> \\ &= 12
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -427,7 +528,42 @@ Last modified: 2026-12-28 13:12:34 (PST)
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 3](#sol-sum-rules), part 2.
+> *Proof*. $$\begin{aligned}
+> &\sum_{i=m}^{n} \mathopen{}\left(a_i + b_i\right)\mathclose{}
+> \\ &= \mathopen{}\left(a_m + b_m\right)\mathclose{} + \cdots + \mathopen{}\left(a_n + b_n\right)\mathclose{}
+> && \text{(expand)}
+> \\ &= \mathopen{}\left(a_m + \cdots + a_n\right)\mathclose{} + \mathopen{}\left(b_m + \cdots + b_n\right)\mathclose{}
+> && \text{(regroup)}
+> \\ &= \sum_{i=m}^{n} a_i + \sum_{i=m}^{n} b_i
+> && \text{(collect)}
+> \end{aligned}
+> \tag{5}$$
+>
+> The first and last steps apply the [definition of a sum](#def-summation). The second step reorders the terms by the [commutative law](#thm-sum-symmetric) and regroups them by the [associative law](#thm-sum-assoc).
+
+> **NOTE:**
+>
+> **Example 12 (Integers plus their squares)** Adding each of the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) 1, 2, and 3 to its [square](algebra-basics.llms.md#def-square) first gives
+>
+> $$\begin{aligned}
+> {\sum_{i=1}^{3} \mathopen{}\left(i + i^2\right)\mathclose{}}
+> &= 2 + 6 + 12
+> && \text{(expand)}
+> \\ &= 20
+> && \text{(add)}
+> \end{aligned}
+> \tag{6}$$
+>
+> Two separate [sums](#def-summation) give the same number:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{3} i + \sum_{i=1}^{3} i^2
+> &= 6 + 14
+> && \text{(add each sum)}
+> \\ &= 20
+> && \text{(add)}
+> \end{aligned}
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -500,7 +636,7 @@ Last modified: 2026-12-28 13:12:34 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (A sum over the empty set)** For example, $\sum_{x \in \mathopen{}\left\{\right\}\mathclose{}} x^2 = 0$.
+> **Example 13 (A sum over the empty set)** For example, $\sum_{x \in \mathopen{}\left\{\right\}\mathclose{}} x^2 = 0$.
 
 # 6 Quotients
 
@@ -524,11 +660,11 @@ Last modified: 2026-12-28 13:12:34 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Numerator and denominator of a fraction)** The fraction $\frac{6}{4}$ has numerator $6$ and denominator $4$.
+> **Example 14 (Numerator and denominator of a fraction)** The fraction $\frac{6}{4}$ has numerator $6$ and denominator $4$.
 
 > **NOTE:**
 >
-> **Example 12 (A quotient)** The quotient of $6$ by $4$ is $\frac{6}{4} = 1.5$. The quotient of $6$ by $0$ is undefined, because [Definition 13](#def-quotient) requires a nonzero denominator.
+> **Example 15 (A quotient)** The quotient of $6$ by $4$ is $\frac{6}{4} = 1.5$. The quotient of $6$ by $0$ is undefined, because [Definition 13](#def-quotient) requires a nonzero denominator.
 
 > **NOTE:**
 >
@@ -540,7 +676,7 @@ Last modified: 2026-12-28 13:12:34 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Counting person-years)** If $10$ people are each followed for $2$ years, the study has $10 \cdot 2 = 20$ person-years. If one person is followed for $3$ years and another for $\tfrac{1}{2}$ year, the study has $3 + \tfrac{1}{2} = 3.5$ person-years.
+> **Example 16 (Counting person-years)** If $10$ people are each followed for $2$ years, the study has $10 \cdot 2 = 20$ person-years. If one person is followed for $3$ years and another for $\tfrac{1}{2}$ year, the study has $3 + \tfrac{1}{2} = 3.5$ person-years.
 
 > **NOTE:**
 >
@@ -556,7 +692,7 @@ cf. <https://en.wikipedia.org/wiki/Rate_(mathematics)>
 
 > **NOTE:**
 >
-> **Example 14 (A ratio, and a quotient that is not one)**
+> **Example 17 (A ratio, and a quotient that is not one)**
 >
 > - A board $150$ cm long and one $75$ cm long have length ratio $\tfrac{150 \text{ cm}}{75 \text{ cm}} = 2$: both lengths are in centimeters, so the units cancel and the ratio has none.
 > - A sample of mass $300$ g and volume $150$ cm$^3$ gives the quotient $\tfrac{300 \text{ g}}{150 \text{ cm}^3} = 2$ g per cm$^3$, its density. The numerator and denominator are in different units, so this quotient is not a ratio.
@@ -571,7 +707,7 @@ cf. <https://en.wikipedia.org/wiki/Rate_(mathematics)>
 
 > **NOTE:**
 >
-> **Example 15 (A proportion, and a ratio that is not one)** In a clinic with $120$ patients, $30$ of whom smoke:
+> **Example 18 (A proportion, and a ratio that is not one)** In a clinic with $120$ patients, $30$ of whom smoke:
 >
 > - the proportion of patients who smoke is $\tfrac{30}{120} = 0.25$: the $30$ smokers are a subset of the $120$ patients;
 > - the ratio of smokers to non-smokers is $\tfrac{30}{90} = \tfrac{1}{3}$. Both counts are of patients, so this quotient is a ratio, but it is not a proportion: the $30$ smokers are not part of the $90$ non-smokers.
@@ -582,7 +718,7 @@ cf. <https://en.wikipedia.org/wiki/Rate_(mathematics)>
 
 > **NOTE:**
 >
-> **Example 16 (Proportional and non-proportional functions)**
+> **Example 19 (Proportional and non-proportional functions)**
 >
 > - $f(x) = 6x^2$ and $g(x) = 2x^2$ are proportional: for $x \ne 0$,
 >
@@ -621,7 +757,7 @@ Additional reference for elementary algebra: <https://en.wikipedia.org/wiki/Popu
 
 > **NOTE:**
 >
-> **Example 17 (Reading off limits)**
+> **Example 20 (Reading off limits)**
 >
 > - In $\sum_{i=2}^{5} i^2$, the lower limit is $2$ and the upper limit is $5$, so the sum is $2^2 + 3^2 + 4^2 + 5^2 = 54$.
 > - In $\int_0^3 x\,dx$, the lower limit is $0$ and the upper limit is $3$.
@@ -679,7 +815,7 @@ For example, if $x$ is the number of heads in two tosses of a coin, then $\mathc
 
 > **NOTE:**
 >
-> **Example 18 (Writing out an index shorthand)** Let $n = 3$ and $(x_1, x_2, x_3) = (2, 5, 1)$. A source that writes $\sum_{i} x_i$ means $\sum_{i=1}^{3} x_i$:
+> **Example 21 (Writing out an index shorthand)** Let $n = 3$ and $(x_1, x_2, x_3) = (2, 5, 1)$. A source that writes $\sum_{i} x_i$ means $\sum_{i=1}^{3} x_i$:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^{3} x_i

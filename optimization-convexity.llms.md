@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 13:12:34 (PST)
+Last modified: 2026-12-28 18:19:58 (PST)
 
 This page moved to [Convexity in Several Variables](https://morrison-lab.github.io/vcods/optimization-convexity.html) in the Vector Calculus and Optimization for Data Science notes.
 

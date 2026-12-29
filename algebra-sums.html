@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
 <title>Sums, Products and Quotients – Math for Data Science</title>
 <style>
 /* Default styles provided by pandoc.
@@ -83,7 +79,6 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
-
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -113,7 +108,9 @@ div.csl-indent {
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -136,18 +133,13 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script>
-
-<script type="text/plain" cookie-consent="tracking">
+}</script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VLDZY2T3JF"></script><script type="text/plain" cookie-consent="tracking">
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-VLDZY2T3JF', { 'anonymize_ip': true});
-</script>
-
-<script type="text/javascript" charset="UTF-8">
+</script><script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -162,9 +154,7 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script> 
-  
-<script>
+</script><script>
 // Theme dropdown: Light, Off-white, Parchment, Dark. Quarto's own toggle
 // handles light/dark and remembers it; the two tinted palettes are a
 // data-palette attribute on <html>. The choice is kept under "lds-theme"
@@ -227,57 +217,17 @@ cookieconsent.run({
     apply(choice, false);
   });
 })();
-</script>
-<style>
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+</script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -289,35 +239,35 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -339,22 +289,58 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-exr.callout {
+  border-left-color: #FFA500;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -379,11 +365,8 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="styles.css">
+</script><link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -557,9 +540,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Math for Data Science</span>
@@ -570,7 +551,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link active" href="./notation.html" aria-current="page"> 
 <span class="menu-text">Notation</span></a>
   </li>  
@@ -578,8 +559,8 @@ window.Quarto = {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sets-and-functions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Sets and Functions</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sets-and-functions">
+<li>
     <a class="dropdown-item" href="./sets-functions.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -588,13 +569,13 @@ window.Quarto = {
  <span class="dropdown-text">Indicator Functions</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-algebra" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Algebra</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-algebra">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-algebra">
+<li>
     <a class="dropdown-item" href="./algebra.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -627,13 +608,13 @@ window.Quarto = {
  <span class="dropdown-text">Complex Numbers</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-measures" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Measures</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-measures">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-measures">
+<li>
     <a class="dropdown-item" href="./measures.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -662,13 +643,13 @@ window.Quarto = {
  <span class="dropdown-text">Product Measures</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-calculus" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Calculus</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-calculus">    
-        <li>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-calculus">
+<li>
     <a class="dropdown-item" href="./calculus.html">
  <span class="dropdown-text">Overview</span></a>
   </li>  
@@ -697,7 +678,7 @@ window.Quarto = {
  <span class="dropdown-text">Double Integrals and Fubini’s Theorem</span></a>
   </li>  
     </ul>
-  </li>
+</li>
   <li class="nav-item">
     <a class="nav-link" href="./learning-math.html"> 
 <span class="menu-text">Learning Math</span></a>
@@ -707,14 +688,14 @@ window.Quarto = {
 <span class="menu-text">Dependency Tree</span></a>
   </li>  
 </ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Morrison-Lab/mds"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -725,9 +706,7 @@ window.Quarto = {
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -735,15 +714,11 @@ window.Quarto = {
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Home</span></a>
@@ -763,15 +738,15 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./indicator-functions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indicator Functions</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./algebra.html" class="sidebar-item-text sidebar-link">
@@ -780,8 +755,8 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./algebra-basics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Equalities, Inequalities and Minimizers</span></a>
@@ -824,7 +799,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./measures.html" class="sidebar-item-text sidebar-link">
@@ -833,8 +808,8 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./measures-sigma-algebras.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Sigma-Algebras</span></a>
@@ -871,7 +846,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./calculus.html" class="sidebar-item-text sidebar-link">
@@ -880,8 +855,8 @@ window.Quarto = {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./calculus-derivatives.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Derivatives</span></a>
@@ -918,7 +893,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-  </li>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./learning-math.html" class="sidebar-item-text sidebar-link">
@@ -932,16 +907,14 @@ window.Quarto = {
   </div>
 </li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sums" id="toc-sums" class="nav-link active" data-scroll-target="#sums"><span class="header-section-number">1</span> Sums</a></li>
+<li><a href="#sums" id="toc-sums" class="nav-link active" data-scroll-target="#sums"><span class="header-section-number">1</span> Sums</a></li>
   <li><a href="#products" id="toc-products" class="nav-link" data-scroll-target="#products"><span class="header-section-number">2</span> Products</a></li>
   <li><a href="#division" id="toc-division" class="nav-link" data-scroll-target="#division"><span class="header-section-number">3</span> Division</a></li>
   <li><a href="#sums-and-products-together" id="toc-sums-and-products-together" class="nav-link" data-scroll-target="#sums-and-products-together"><span class="header-section-number">4</span> Sums and products together</a></li>
@@ -949,15 +922,10 @@ window.Quarto = {
   <li><a href="#quotients" id="toc-quotients" class="nav-link" data-scroll-target="#quotients"><span class="header-section-number">6</span> Quotients</a></li>
   <li><a href="#sec-notational-shorthands" id="toc-sec-notational-shorthands" class="nav-link" data-scroll-target="#sec-notational-shorthands"><span class="header-section-number">7</span> Limits of sums and notational shorthands</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/algebra-sums.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/algebra-sums.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="algebra-sums-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="algebra-sums-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="algebra-sums.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/algebra-sums.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/algebra-sums.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="algebra-sums-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="algebra-sums-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="algebra-sums.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
-
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./algebra.html">Algebra</a></li><li class="breadcrumb-item"><a href="./algebra-sums.html">Sums, Products and Quotients</a></li></ol></nav>
-<div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./algebra.html">Algebra</a></li><li class="breadcrumb-item"><a href="./algebra-sums.html">Sums, Products and Quotients</a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Sums, Products and Quotients</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
@@ -969,7 +937,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-28 13:12:34 (PST)</p>
+      <p class="date">Last modified: 2026-12-28 18:19:58 (PST)</p>
     </div>
   </div>
   
@@ -978,11 +946,8 @@ window.Quarto = {
   
 
 
-</header>
-
-
-<section id="sums" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Sums</h1>
+</header><section id="sums" class="level1" data-number="1"><h1 data-number="1">
+<span class="header-section-number">1</span> Sums</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1056,9 +1021,12 @@ window.Quarto = {
 <div id="exm-identity-element" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Identity elements for addition and multiplication)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
-<li><span class="math inline">\(0\)</span> is the identity element for addition: for example, <span class="math inline">\(5 + 0 = 5\)</span> and <span class="math inline">\(0 + 5 = 5\)</span> (<a href="#thm-add-ident" class="quarto-xref">Theorem&nbsp;1</a>).</li>
-<li><span class="math inline">\(1\)</span> is the identity element for multiplication: for example, <span class="math inline">\(5 \times 1 = 5\)</span> and <span class="math inline">\(1 \times 5 = 5\)</span> (<a href="#thm-mult-one" class="quarto-xref">Theorem&nbsp;4</a>).</li>
-<li><span class="math inline">\(0\)</span> is not an identity element for subtraction: <span class="math inline">\(5 - 0 = 5\)</span>, but <span class="math inline">\(0 - 5 = -5 \ne 5\)</span>.</li>
+<li>
+<span class="math inline">\(0\)</span> is the identity element for addition: for example, <span class="math inline">\(5 + 0 = 5\)</span> and <span class="math inline">\(0 + 5 = 5\)</span> (<a href="#thm-add-ident" class="quarto-xref">Theorem&nbsp;1</a>).</li>
+<li>
+<span class="math inline">\(1\)</span> is the identity element for multiplication: for example, <span class="math inline">\(5 \times 1 = 5\)</span> and <span class="math inline">\(1 \times 5 = 5\)</span> (<a href="#thm-mult-one" class="quarto-xref">Theorem&nbsp;4</a>).</li>
+<li>
+<span class="math inline">\(0\)</span> is not an identity element for subtraction: <span class="math inline">\(5 - 0 = 5\)</span>, but <span class="math inline">\(0 - 5 = -5 \ne 5\)</span>.</li>
 </ul>
 </div>
 </div>
@@ -1097,13 +1065,15 @@ window.Quarto = {
 <div id="exm-commutative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A commutative operation, and one that is not)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
-<li><p>Addition is commutative: for example,</p>
+<li>
+<p>Addition is commutative: for example,</p>
 <p><span id="eqn-9f546be4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 2 + 5 &amp;= 7 \\
 &amp;= 5 + 2.
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 <li><p>Subtraction is not commutative: <span class="math inline">\(5 - 3 = 2\)</span>, but <span class="math inline">\(3 - 5 = -2\)</span>.</p></li>
 </ul>
 </div>
@@ -1143,7 +1113,8 @@ window.Quarto = {
 <div id="exm-associative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (An associative operation, and one that is not)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
-<li><p>Multiplication is associative: for example,</p>
+<li>
+<p>Multiplication is associative: for example,</p>
 <p><span id="eqn-6cc80563" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (2 \times 3) \times 4 &amp;= 6 \times 4 \\
@@ -1156,8 +1127,10 @@ window.Quarto = {
 2 \times (3 \times 4) &amp;= 2 \times 12 \\
 &amp;= 24.
 \end{aligned}
-\]</span></span></p></li>
-<li><p>Subtraction is not associative:</p>
+\]</span></span></p>
+</li>
+<li>
+<p>Subtraction is not associative:</p>
 <p><span id="eqn-d7481b66" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 (8 - 4) - 2 &amp;= 4 - 2 \\
@@ -1170,7 +1143,8 @@ window.Quarto = {
 8 - (4 - 2) &amp;= 8 - 2 \\
 &amp;= 6.
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ul>
 </div>
 </div>
@@ -1261,9 +1235,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="products" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Products</h1>
+</section><section id="products" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Products</h1>
 <!-- heading shares the slide; do not re-flag -->
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
@@ -1319,9 +1292,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="division" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Division</h1>
+</section><section id="division" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Division</h1>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1341,9 +1313,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="sums-and-products-together" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Sums and products together</h1>
+</section><section id="sums-and-products-together" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Sums and products together</h1>
 <!-- heading shares the slide; do not re-flag -->
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
@@ -1513,13 +1484,15 @@ window.Quarto = {
 <div id="exm-like-terms" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Like and unlike terms)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
-<li><p><span class="math inline">\(3ab\)</span> and <span class="math inline">\(-5ab\)</span> are like terms; collecting them gives</p>
+<li>
+<p><span class="math inline">\(3ab\)</span> and <span class="math inline">\(-5ab\)</span> are like terms; collecting them gives</p>
 <p><span id="eqn-cb5c923e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 3ab + (-5ab) &amp;= (3 - 5) ab \\
 &amp;= -2ab.
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 <li><p><span class="math inline">\(2x\)</span> and <span class="math inline">\(2x^2\)</span> are not like terms: <span class="math inline">\(x\)</span> appears to different powers.</p></li>
 </ul>
 </div>
@@ -1745,11 +1718,102 @@ window.Quarto = {
 </div>
 </div>
 </div>
-</section>
-<section id="sec-summation" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Summation notation</h1>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-square-of-a-sum-area" class="quarto-xref">Example&nbsp;10</a> (The square of 3 + 4 as four areas)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-square-of-a-sum-area" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The square of 3 + 4 as four areas)</strong></span> By direct multiplication, <span class="math inline">\((3 + 4)^2 = 49\)</span>. The <a href="#thm-square-of-a-sum">expansion of a squared sum</a> gives the same number:</p>
+<p><span id="eq-square-of-a-sum-area"><span class="math display">\[
+\begin{aligned}
+3^2 + 2 \cdot 3 \cdot 4 + 4^2
+&amp;= 9 + 24 + 16
+&amp;&amp; \text{(multiply)}
+\\ &amp;= 49
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p><a href="#fig-square-of-a-sum-area" class="quarto-xref">Figure&nbsp;1</a> shows each <a href="#def-term">term</a> as an area. The two orange rectangles are the 24 that <span class="math inline">\(3^2 + 4^2\)</span> leaves out.</p>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pieces</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">center_x</span>, <span class="op">~</span><span class="va">center_y</span>, <span class="op">~</span><span class="va">width</span>, <span class="op">~</span><span class="va">height</span>, <span class="op">~</span><span class="va">piece</span>, <span class="op">~</span><span class="va">area</span>,</span>
+<span>  <span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="fl">3</span>, <span class="fl">3</span>, <span class="st">"square"</span>, <span class="st">"3^2 == 9"</span>,</span>
+<span>  <span class="fl">5</span>, <span class="fl">5</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="st">"square"</span>, <span class="st">"4^2 == 16"</span>,</span>
+<span>  <span class="fl">5</span>, <span class="fl">1.5</span>, <span class="fl">4</span>, <span class="fl">3</span>, <span class="st">"rectangle"</span>, <span class="st">"3 %.% 4 == 12"</span>,</span>
+<span>  <span class="fl">1.5</span>, <span class="fl">5</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="st">"rectangle"</span>, <span class="st">"3 %.% 4 == 12"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ends</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">7</span><span class="op">)</span></span>
+<span><span class="va">piece_colors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>square <span class="op">=</span> <span class="st">"#9ecae1"</span>, rectangle <span class="op">=</span> <span class="st">"#fdbe85"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">pieces</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://larmarange.github.io/labelled/reference/var_label.html">set_variable_labels</a></span><span class="op">(</span></span>
+<span>    center_x <span class="op">=</span> <span class="st">"Length along one side"</span>,</span>
+<span>    center_y <span class="op">=</span> <span class="st">"Length along the other side"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="va">center_x</span>,</span>
+<span>    y <span class="op">=</span> <span class="va">center_y</span>,</span>
+<span>    width <span class="op">=</span> <span class="va">width</span>,</span>
+<span>    height <span class="op">=</span> <span class="va">height</span>,</span>
+<span>    fill <span class="op">=</span> <span class="va">piece</span>,</span>
+<span>    label <span class="op">=</span> <span class="va">area</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span>parse <span class="op">=</span> <span class="cn">TRUE</span>, size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span></span>
+<span>    values <span class="op">=</span> <span class="va">piece_colors</span>,</span>
+<span>    guide <span class="op">=</span> <span class="st">"none"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># The axis labels sit at the cuts, as the caption says.</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span></span>
+<span>    breaks <span class="op">=</span> <span class="va">ends</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span></span>
+<span>    breaks <span class="op">=</span> <span class="va">ends</span> <span class="co"># check-unexplained-choices: allow</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-square-of-a-sum-area" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-square-of-a-sum-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A region of width and height <span class="math inline">\(3 + 4\)</span>, cut into the terms of <span class="math inline">\(3^2 + 2 \cdot 3 \cdot 4 + 4^2\)</span>. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts.
+</figcaption><div aria-describedby="fig-square-of-a-sum-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="algebra-sums_files/figure-html/square-of-a-sum-area-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A region of width and height 3 + 4, cut into the terms of 3^2 + 2 \cdot 3 \cdot 4 + 4^2. The axis labels 0, 3, and 7 mark the ends of the sides and the cuts."><img src="algebra-sums_files/figure-html/square-of-a-sum-area-1.png" class="img-fluid figure-img" alt="A square with sides of length 7, cut at 3 along both sides. The pieces are a blue 3 by 3 square of area 9, a blue 4 by 4 square of area 16, and two orange 3 by 4 rectangles of area 12 each." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section id="sec-summation" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> Summation notation</h1>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1758,7 +1822,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse show">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-expand-a-sum" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Expand a sum)</strong></span> The expression <span class="math inline">\(\sum_{i=1}^{4} i^2\)</span> is shorthand for a sum of four terms.</p>
@@ -1771,7 +1835,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1780,12 +1844,13 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-expand-a-sum" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span><span class="callouty-title-only"></span></p>
 <ol type="1">
-<li><p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3, 4\)</span> in turn, and add the results:</p>
+<li>
+<p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3, 4\)</span> in turn, and add the results:</p>
 <p><span id="eqn-72885605" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{4} i^2
@@ -1793,8 +1858,10 @@ window.Quarto = {
 \\ &amp;= 1 + 4 + 9 + 16
 \\ &amp;= 30
 \end{aligned}
-\]</span></span></p></li>
-<li><p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3\)</span> in turn inside the parentheses, add the three squares, and multiply the total by <span class="math inline">\(\frac{1}{3}\)</span>:</p>
+\]</span></span></p>
+</li>
+<li>
+<p>Replace <span class="math inline">\(i\)</span> by each of <span class="math inline">\(1, 2, 3\)</span> in turn inside the parentheses, add the three squares, and multiply the total by <span class="math inline">\(\frac{1}{3}\)</span>:</p>
 <p><span id="eqn-45a27f5b" class="equation-anchor-auto"><span class="math display">\[
 \frac{1}{3} \sum_{i=1}^{3} \mathopen{}\left(y_i - \hat y_i\right)\mathclose{}^2
 = \frac{1}{3} \mathopen{}\left[
@@ -1802,14 +1869,15 @@ window.Quarto = {
   + \mathopen{}\left(y_2 - \hat y_2\right)\mathclose{}^2
   + \mathopen{}\left(y_3 - \hat y_3\right)\mathclose{}^2
 \right]\mathclose{}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ol>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1818,7 +1886,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse show">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-summation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Summation notation)</strong></span> Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be integers with <span class="math inline">\(m \le n\)</span>, and let <span class="math inline">\(a_m, a_{m+1}, \ldots, a_n\)</span> be numbers. The <strong>sum</strong> of <span class="math inline">\(a_m\)</span> through <span class="math inline">\(a_n\)</span> is</p>
@@ -1831,7 +1899,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1840,7 +1908,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-36" class="callout-36-contents callout-collapse collapse show">
+<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-summation-index" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Index of a sum)</strong></span> The variable <span class="math inline">\(i\)</span> in <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span> (<a href="#def-summation" class="quarto-xref">Definition&nbsp;9</a>) is the <strong>index</strong> of the sum.</p>
@@ -1849,7 +1917,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1858,7 +1926,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-37" class="callout-37-contents callout-collapse collapse show">
+<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-summation-index" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (The index is a placeholder). </span>The name of the index does not change the sum: <span class="math inline">\(\sum_{i=1}^na_i\)</span> and <span class="math inline">\(\sum_{j=1}^na_j\)</span> are the same number. For example,</p>
@@ -1880,7 +1948,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1889,7 +1957,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-38" class="callout-38-contents callout-collapse collapse show">
+<div id="callout-39" class="callout-39-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-empty-sum" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Empty sum)</strong></span> When the upper limit is less than the lower limit (<span class="math inline">\(n &lt; m\)</span>), the sum <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span> has no terms. By convention, such an <strong>empty sum</strong> equals <span class="math inline">\(0\)</span>. For example, <span class="math inline">\(\sum_{i=1}^{0} a_i = 0\)</span>.</p>
@@ -1898,7 +1966,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1907,13 +1975,15 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse show">
+<div id="callout-40" class="callout-40-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-sum-rules" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Rearrange a sum)</strong></span> Let <span class="math inline">\(c\)</span> be a number, and let <span class="math inline">\(a_1, a_2, a_3\)</span> and <span class="math inline">\(b_1, b_2, b_3\)</span> be numbers. Using <a href="#def-summation" class="quarto-xref">Definition&nbsp;9</a> and the rules of algebra above, show that:</p>
 <ol type="1">
-<li><span class="math inline">\(\sum_{i=1}^{3} c\, a_i = c \sum_{i=1}^{3} a_i\)</span>;</li>
-<li><span class="math inline">\(\sum_{i=1}^{3} \mathopen{}\left(a_i + b_i\right)\mathclose{} = \sum_{i=1}^{3} a_i + \sum_{i=1}^{3} b_i\)</span>.</li>
+<li>
+<span class="math inline">\(\sum_{i=1}^{3} c\, a_i = c \sum_{i=1}^{3} a_i\)</span>;</li>
+<li>
+<span class="math inline">\(\sum_{i=1}^{3} \mathopen{}\left(a_i + b_i\right)\mathclose{} = \sum_{i=1}^{3} a_i + \sum_{i=1}^{3} b_i\)</span>.</li>
 </ol>
 <p>Does either argument depend on there being exactly three terms?</p>
 </div>
@@ -1921,7 +1991,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1930,12 +2000,13 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-sum-rules" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Each step below applies <a href="#def-summation" class="quarto-xref">Definition&nbsp;9</a>, the distributive law (<a href="#thm-mult-distr" class="quarto-xref">Theorem&nbsp;8</a>), or the commutative and associative laws of addition (<a href="#thm-sum-symmetric" class="quarto-xref">Theorem&nbsp;2</a> and <a href="#thm-sum-assoc" class="quarto-xref">Theorem&nbsp;3</a>).</p>
 <ol type="1">
-<li><p>Expand the sum, then factor out <span class="math inline">\(c\)</span>:</p>
+<li>
+<p>Expand the sum, then factor out <span class="math inline">\(c\)</span>:</p>
 <p><span id="eqn-a2c34fd2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} c\, a_i
@@ -1946,8 +2017,10 @@ window.Quarto = {
 \\ &amp;= c \sum_{i=1}^{3} a_i
 &amp;&amp; \text{(collect the sum)}
 \end{aligned}
-\]</span></span></p></li>
-<li><p>Expand the sum, then regroup the terms:</p>
+\]</span></span></p>
+</li>
+<li>
+<p>Expand the sum, then regroup the terms:</p>
 <p><span id="eqn-fe181f06" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} \mathopen{}\left(a_i + b_i\right)\mathclose{}
@@ -1958,7 +2031,8 @@ window.Quarto = {
 \\ &amp;= \sum_{i=1}^{3} a_i + \sum_{i=1}^{3} b_i
 &amp;&amp; \text{(collect the sum)}
 \end{aligned}
-\]</span></span></p></li>
+\]</span></span></p>
+</li>
 </ol>
 <p>Neither argument uses the number of terms: the same steps work for any lower and upper limits.</p>
 </div>
@@ -1966,7 +2040,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1975,7 +2049,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
+<div id="callout-42" class="callout-42-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-sum-constant-factor" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (A constant factor comes out of a sum)</strong></span> For any number <span class="math inline">\(c\)</span> and numbers <span class="math inline">\(a_m, \ldots, a_n\)</span>,</p>
@@ -1987,7 +2061,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1996,16 +2070,67 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#sol-sum-rules" class="quarto-xref">Solution&nbsp;3</a>, part 1.</p>
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-sum-constant-factor-proof"><span class="math display">\[
+\begin{aligned}
+\sum_{i=m}^{n} c\, a_i
+&amp;= c\, a_m + \cdots + c\, a_n
+&amp;&amp; \text{(expand)}
+\\ &amp;= c \mathopen{}\left(a_m + \cdots + a_n\right)\mathclose{}
+&amp;&amp; \text{(distribute)}
+\\ &amp;= c \sum_{i=m}^{n} a_i
+&amp;&amp; \text{(collect)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>The first and last steps apply the <a href="#def-summation">definition of a sum</a>. The second step uses the <a href="#thm-mult-distr">distributive law</a> once for each term after the first.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: a and c are any numbers, and m and n are the limits that the definition of a sum uses -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-sum-constant-factor" class="quarto-xref">Example&nbsp;11</a> (Twice the first three positive integers)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-sum-constant-factor" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Twice the first three positive integers)</strong></span> Doubling each <a href="#def-term">term</a> of <span class="math inline">\(1 + 2 + 3\)</span> first gives</p>
+<p><span id="eq-exm-sum-constant-factor-terms"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{3} 2 i
+&amp;= 2 + 4 + 6
+&amp;&amp; \text{(expand)}
+\\ &amp;= 12
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>Doubling the <a href="#def-summation">sum</a> gives the same number:</p>
+<p><span id="eq-exm-sum-constant-factor-total"><span class="math display">\[
+\begin{aligned}
+2 \sum_{i=1}^{3} i
+&amp;= 2 \cdot 6
+&amp;&amp; \text{(add the first three)}
+\\ &amp;= 12
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<!-- check-literal-math-letters: ignore-file: i is the index that the definition of a sum uses -->
+<!-- no-figure: a check of the rule on three small numbers -->
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2014,7 +2139,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-43" class="callout-43-contents callout-collapse collapse show">
+<div id="callout-45" class="callout-45-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-sum-of-sums" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (A sum of sums splits)</strong></span> For any numbers <span class="math inline">\(a_m, \ldots, a_n\)</span> and <span class="math inline">\(b_m, \ldots, b_n\)</span>,</p>
@@ -2026,7 +2151,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2035,16 +2160,67 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div id="callout-46" class="callout-46-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#sol-sum-rules" class="quarto-xref">Solution&nbsp;3</a>, part 2.</p>
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-sum-of-sums-proof"><span class="math display">\[
+\begin{aligned}
+&amp;\sum_{i=m}^{n} \mathopen{}\left(a_i + b_i\right)\mathclose{}
+\\ &amp;= \mathopen{}\left(a_m + b_m\right)\mathclose{} + \cdots + \mathopen{}\left(a_n + b_n\right)\mathclose{}
+&amp;&amp; \text{(expand)}
+\\ &amp;= \mathopen{}\left(a_m + \cdots + a_n\right)\mathclose{} + \mathopen{}\left(b_m + \cdots + b_n\right)\mathclose{}
+&amp;&amp; \text{(regroup)}
+\\ &amp;= \sum_{i=m}^{n} a_i + \sum_{i=m}^{n} b_i
+&amp;&amp; \text{(collect)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>The first and last steps apply the <a href="#def-summation">definition of a sum</a>. The second step reorders the terms by the <a href="#thm-sum-symmetric">commutative law</a> and regroups them by the <a href="#thm-sum-assoc">associative law</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: a and b are any numbers, and m and n are the limits that the definition of a sum uses -->
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-sum-of-sums" class="quarto-xref">Example&nbsp;12</a> (Integers plus their squares)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-sum-of-sums" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Integers plus their squares)</strong></span> Adding each of the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers" class="cross-site-xref">integers</a> 1, 2, and 3 to its <a href="./algebra-basics.html#def-square">square</a> first gives</p>
+<p><span id="eq-exm-sum-of-sums-terms"><span class="math display">\[
+\begin{aligned}
+{\sum_{i=1}^{3} \mathopen{}\left(i + i^2\right)\mathclose{}}
+&amp;= 2 + 6 + 12
+&amp;&amp; \text{(expand)}
+\\ &amp;= 20
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>Two separate <a href="#def-summation">sums</a> give the same number:</p>
+<p><span id="eq-exm-sum-of-sums-totals"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{3} i + \sum_{i=1}^{3} i^2
+&amp;= 6 + 14
+&amp;&amp; \text{(add each sum)}
+\\ &amp;= 20
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<!-- check-literal-math-letters: ignore-file: i is the index that the definition of a sum uses -->
+<!-- no-figure: a check of the rule on three small numbers -->
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2053,7 +2229,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-45" class="callout-45-contents callout-collapse collapse show">
+<div id="callout-48" class="callout-48-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-sum-over-set" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Sum over a set)</strong></span> Let <span class="math inline">\(A = \mathopen{}\left\{-1, 2, 5\right\}\mathclose{}\)</span> and let <span class="math inline">\(f(x) = x^2\)</span>. The expression <span class="math inline">\(\sum_{x \in A} f(x)\)</span> means: add up <span class="math inline">\(f(x)\)</span> for each element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>.</p>
@@ -2063,7 +2239,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2072,7 +2248,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-46" class="callout-46-contents callout-collapse collapse">
+<div id="callout-49" class="callout-49-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-sum-over-set" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>Replace <span class="math inline">\(x\)</span> by each element of <span class="math inline">\(A\)</span> in turn, and add:</p>
@@ -2082,7 +2258,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2091,7 +2267,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
+<div id="callout-50" class="callout-50-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-sum-over-set-value" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Value of a sum over a set)</strong></span> In the setting of <a href="#exr-sum-over-set" class="quarto-xref">Exercise&nbsp;4</a>, find the <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> of <span class="math inline">\(\sum_{x \in A} f(x)\)</span>.</p>
@@ -2100,7 +2276,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2109,7 +2285,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-48" class="callout-48-contents callout-collapse collapse">
+<div id="callout-51" class="callout-51-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-sum-over-set-value" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span>Evaluate each <a href="#def-term">term</a> and add:</p>
@@ -2126,7 +2302,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2135,7 +2311,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-49" class="callout-49-contents callout-collapse collapse show">
+<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-sum-over-set-reorder" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (List the terms in a different order)</strong></span> In the setting of <a href="#exr-sum-over-set" class="quarto-xref">Exercise&nbsp;4</a>, list the elements of <span class="math inline">\(A\)</span> in a different order, and write the <a href="#def-term">term</a> for each element in that order.</p>
@@ -2144,7 +2320,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2153,7 +2329,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-50" class="callout-50-contents callout-collapse collapse">
+<div id="callout-53" class="callout-53-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-sum-over-set-reorder" class="proof solution">
 <p><span class="proof-title"><em>Solution 6</em>. </span>In the order <span class="math inline">\(5, -1, 2\)</span>, the <a href="#def-term">terms</a> are <span class="math inline">\(25\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(4\)</span>.</p>
@@ -2162,7 +2338,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2171,7 +2347,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-51" class="callout-51-contents callout-collapse collapse show">
+<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-sum-over-set-reorder-total" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Add the terms in the new order)</strong></span> In the setting of <a href="#exr-sum-over-set-reorder" class="quarto-xref">Exercise&nbsp;6</a>, add up the <a href="#def-term">terms</a>.</p>
@@ -2180,7 +2356,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2189,7 +2365,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse">
+<div id="callout-55" class="callout-55-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-sum-over-set-reorder-total" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span>The total is <span class="math inline">\(25 + 1 + 4 = 30\)</span>.</p>
@@ -2198,7 +2374,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2207,7 +2383,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-53" class="callout-53-contents callout-collapse collapse show">
+<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-sum-over-set-order-total" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Does the order change the total?)</strong></span> Say whether the total in <a href="#exr-sum-over-set-reorder-total" class="quarto-xref">Exercise&nbsp;7</a> is the same as the total in <a href="#exr-sum-over-set-value" class="quarto-xref">Exercise&nbsp;5</a>.</p>
@@ -2216,7 +2392,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2225,7 +2401,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-54" class="callout-54-contents callout-collapse collapse">
+<div id="callout-57" class="callout-57-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-sum-over-set-order-total" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span>The total is the same, because addition does not depend on the order of the terms.</p>
@@ -2234,7 +2410,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2243,7 +2419,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse show">
+<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-sum-over-set" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Sum over a finite set)</strong></span> Let <span class="math inline">\(A = \mathopen{}\left\{x_1, x_2, \ldots, x_k\right\}\mathclose{}\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-finite-set">finite set</a> with <span class="math inline">\(k \ge 1\)</span> different elements. Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> that gives a number <span class="math inline">\(f(x)\)</span> for each element <span class="math inline">\(x\)</span> of <span class="math inline">\(A\)</span>. The <strong>sum of <span class="math inline">\(f\)</span> over <span class="math inline">\(A\)</span></strong> is</p>
@@ -2256,7 +2432,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2265,7 +2441,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
+<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-sum-over-set-order" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (The order of the terms does not matter). </span>The order in which we list the elements of <span class="math inline">\(A\)</span> does not change the sum. The reason is that addition is commutative and associative: we can reorder and regroup the terms of a finite sum without changing the total. For example, if <span class="math inline">\(A = \mathopen{}\left\{1, 2, 3\right\}\mathclose{}\)</span> and <span class="math inline">\(f(x) = x^2\)</span>, listing <span class="math inline">\(A\)</span> as <span class="math inline">\(1, 2, 3\)</span> gives <span class="math inline">\(1 + 4 + 9 = 14\)</span>, and listing <span class="math inline">\(A\)</span> as <span class="math inline">\(3, 1, 2\)</span> gives <span class="math inline">\(9 + 1 + 4 = 14\)</span>. <a href="#exr-sum-over-set-value" class="quarto-xref">Exercise&nbsp;5</a> and <a href="#exr-sum-over-set-reorder-total" class="quarto-xref">Exercise&nbsp;7</a> show another example.</p>
@@ -2275,7 +2451,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2284,7 +2460,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
+<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-sum-without-set" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Leaving the set out). </span>Some authors leave the set out and write <span class="math inline">\(\sum_{x} f(x)\)</span>. This shorthand means the sum over every value <span class="math inline">\(x\)</span> can take, <span class="math inline">\(\sum_{x \in \mathcal{R}(x)} f(x)\)</span>, where <span class="math inline">\(\mathcal{R}(x)\)</span> is the <a href="#def-range-of-variable">range</a> of <span class="math inline">\(x\)</span>. For example, if <span class="math inline">\(x\)</span> is the outcome of one roll of a six-sided die, <span class="math inline">\(\sum_{x} f(x)\)</span> means <span class="math inline">\(\sum_{x \in \mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}} f(x)\)</span>. In these notes, we write the set out in full (see <a href="#sec-notational-shorthands">Limits of sums and notational shorthands</a>).</p>
@@ -2293,28 +2469,27 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-sum-over-empty-set" class="quarto-xref">Example&nbsp;10</a> (A sum over the empty set)
+<span class="screen-reader-only">Exm</span><a href="#exm-sum-over-empty-set" class="quarto-xref">Example&nbsp;13</a> (A sum over the empty set)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
+<div id="callout-61" class="callout-61-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-sum-over-empty-set" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (A sum over the empty set)</strong></span> For example, <span class="math inline">\(\sum_{x \in \mathopen{}\left\{\right\}\mathclose{}} x^2 = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 13 (A sum over the empty set)</strong></span> For example, <span class="math inline">\(\sum_{x \in \mathopen{}\left\{\right\}\mathclose{}} x^2 = 0\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-</section>
-<section id="quotients" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Quotients</h1>
+</section><section id="quotients" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> Quotients</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2323,7 +2498,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
+<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-quotient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Quotient)</strong></span> For real numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> with <span class="math inline">\(b \neq 0\)</span>, the <strong>quotient</strong> of <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span> is the result of dividing <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span>:</p>
@@ -2333,7 +2508,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2342,7 +2517,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
+<div id="callout-63" class="callout-63-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-fraction" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Fraction)</strong></span> A quotient <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#def-quotient" class="quarto-xref">Definition&nbsp;13</a>) is also called a <strong>fraction</strong>.</p>
@@ -2351,7 +2526,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2360,64 +2535,10 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-61" class="callout-61-contents callout-collapse collapse show">
+<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-numerator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Numerator)</strong></span> In a fraction <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#def-fraction" class="quarto-xref">Definition&nbsp;14</a>), <span class="math inline">\(a\)</span> is its <strong>numerator</strong>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-denominator" class="quarto-xref">Definition&nbsp;16</a> (Denominator)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-denominator" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Denominator)</strong></span> In a fraction <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#def-fraction" class="quarto-xref">Definition&nbsp;14</a>), <span class="math inline">\(b\)</span> is its <strong>denominator</strong>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-fraction" class="quarto-xref">Example&nbsp;11</a> (Numerator and denominator of a fraction)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-63" class="callout-63-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-fraction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Numerator and denominator of a fraction)</strong></span> The fraction <span class="math inline">\(\frac{6}{4}\)</span> has numerator <span class="math inline">\(6\)</span> and denominator <span class="math inline">\(4\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-quotient" class="quarto-xref">Example&nbsp;12</a> (A quotient)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-quotient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A quotient)</strong></span> The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(4\)</span> is <span class="math inline">\(\frac{6}{4} = 1.5\)</span>. The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(0\)</span> is undefined, because <a href="#def-quotient" class="quarto-xref">Definition&nbsp;13</a> requires a nonzero denominator.</p>
 </div>
 </div>
 </div>
@@ -2428,32 +2549,32 @@ f(-1) + f(2) + f(5)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-follow-up" class="quarto-xref">Definition&nbsp;17</a> (Follow-up)
+<span class="screen-reader-only">Def</span><a href="#def-denominator" class="quarto-xref">Definition&nbsp;16</a> (Denominator)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-65" class="callout-65-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="def-follow-up" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Follow-up)</strong></span> In a study that observes participants over time, a participant’s <strong>follow-up</strong> is the length of time the study observes that participant.</p>
+<div id="def-denominator" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Denominator)</strong></span> In a fraction <span class="math inline">\(\frac{a}{b}\)</span> (<a href="#def-fraction" class="quarto-xref">Definition&nbsp;14</a>), <span class="math inline">\(b\)</span> is its <strong>denominator</strong>.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-person-years" class="quarto-xref">Definition&nbsp;18</a> (Person-years)
+<span class="screen-reader-only">Exm</span><a href="#exm-fraction" class="quarto-xref">Example&nbsp;14</a> (Numerator and denominator of a fraction)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-66" class="callout-66-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="def-person-years" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (Person-years)</strong></span> In a study that observes participants over time, the study’s <strong>person-years</strong> are the sum of the follow-up times (<a href="#def-follow-up" class="quarto-xref">Definition&nbsp;17</a>) of all participants, measured in years.</p>
+<div id="exm-fraction" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Numerator and denominator of a fraction)</strong></span> The fraction <span class="math inline">\(\frac{6}{4}\)</span> has numerator <span class="math inline">\(6\)</span> and denominator <span class="math inline">\(4\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2464,14 +2585,14 @@ f(-1) + f(2) + f(5)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-person-years" class="quarto-xref">Example&nbsp;13</a> (Counting person-years)
+<span class="screen-reader-only">Exm</span><a href="#exm-quotient" class="quarto-xref">Example&nbsp;15</a> (A quotient)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-67" class="callout-67-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exm-person-years" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Counting person-years)</strong></span> If <span class="math inline">\(10\)</span> people are each followed for <span class="math inline">\(2\)</span> years, the study has <span class="math inline">\(10 \cdot 2 = 20\)</span> person-years. If one person is followed for <span class="math inline">\(3\)</span> years and another for <span class="math inline">\(\tfrac{1}{2}\)</span> year, the study has <span class="math inline">\(3 + \tfrac{1}{2} = 3.5\)</span> person-years.</p>
+<div id="exm-quotient" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (A quotient)</strong></span> The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(4\)</span> is <span class="math inline">\(\frac{6}{4} = 1.5\)</span>. The quotient of <span class="math inline">\(6\)</span> by <span class="math inline">\(0\)</span> is undefined, because <a href="#def-quotient" class="quarto-xref">Definition&nbsp;13</a> requires a nonzero denominator.</p>
 </div>
 </div>
 </div>
@@ -2482,11 +2603,65 @@ f(-1) + f(2) + f(5)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-rate" class="quarto-xref">Definition&nbsp;19</a> (Rate)
+<span class="screen-reader-only">Def</span><a href="#def-follow-up" class="quarto-xref">Definition&nbsp;17</a> (Follow-up)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-68" class="callout-68-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-follow-up" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Follow-up)</strong></span> In a study that observes participants over time, a participant’s <strong>follow-up</strong> is the length of time the study observes that participant.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-person-years" class="quarto-xref">Definition&nbsp;18</a> (Person-years)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-69" class="callout-69-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-person-years" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 18 (Person-years)</strong></span> In a study that observes participants over time, the study’s <strong>person-years</strong> are the sum of the follow-up times (<a href="#def-follow-up" class="quarto-xref">Definition&nbsp;17</a>) of all participants, measured in years.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-person-years" class="quarto-xref">Example&nbsp;16</a> (Counting person-years)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-70" class="callout-70-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-person-years" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Counting person-years)</strong></span> If <span class="math inline">\(10\)</span> people are each followed for <span class="math inline">\(2\)</span> years, the study has <span class="math inline">\(10 \cdot 2 = 20\)</span> person-years. If one person is followed for <span class="math inline">\(3\)</span> years and another for <span class="math inline">\(\tfrac{1}{2}\)</span> year, the study has <span class="math inline">\(3 + \tfrac{1}{2} = 3.5\)</span> person-years.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-71-contents" aria-controls="callout-71" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-rate" class="quarto-xref">Definition&nbsp;19</a> (Rate)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-71" class="callout-71-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 19 (Rate)</strong></span> A <strong>rate</strong> is a quotient of two quantities, usually with a denominator that measures time, such as weeks or person-years of follow-up (<a href="#def-person-years" class="quarto-xref">Definition&nbsp;18</a>). For example, <span class="math inline">\(12\)</span> new cases in <span class="math inline">\(4\)</span> weeks is a rate of <span class="math inline">\(\frac{12}{4} = 3\)</span> new cases per week, and <span class="math inline">\(30\)</span> cases over <span class="math inline">\(10{,}000\)</span> person-years of follow-up is a rate of <span class="math inline">\(\frac{30}{10{,}000} = 0.003\)</span> cases per person-year.</p>
@@ -2498,7 +2673,7 @@ f(-1) + f(2) + f(5)
 <p>cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Rate_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Rate_(mathematics)</a></p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-72-contents" aria-controls="callout-72" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2507,7 +2682,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-69" class="callout-69-contents callout-collapse collapse show">
+<div id="callout-72" class="callout-72-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-ratio" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Ratios)</strong></span> A <strong>ratio</strong> is a quotient in which the numerator and denominator are measured using the same unit scales.</p>
@@ -2519,19 +2694,19 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-ratio" class="quarto-xref">Example&nbsp;14</a> (A ratio, and a quotient that is not one)
+<span class="screen-reader-only">Exm</span><a href="#exm-ratio" class="quarto-xref">Example&nbsp;17</a> (A ratio, and a quotient that is not one)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-70" class="callout-70-contents callout-collapse collapse show">
+<div id="callout-73" class="callout-73-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-ratio" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (A ratio, and a quotient that is not one)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 17 (A ratio, and a quotient that is not one)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
 <li>A board <span class="math inline">\(150\)</span> cm long and one <span class="math inline">\(75\)</span> cm long have length ratio <span class="math inline">\(\tfrac{150 \text{ cm}}{75 \text{ cm}} = 2\)</span>: both lengths are in centimeters, so the units cancel and the ratio has none.</li>
 <li>A sample of mass <span class="math inline">\(300\)</span> g and volume <span class="math inline">\(150\)</span> cm<span class="math inline">\(^3\)</span> gives the quotient <span class="math inline">\(\tfrac{300 \text{ g}}{150 \text{ cm}^3} = 2\)</span> g per cm<span class="math inline">\(^3\)</span>, its density. The numerator and denominator are in different units, so this quotient is not a ratio.</li>
@@ -2541,7 +2716,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-71-contents" aria-controls="callout-71" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-74-contents" aria-controls="callout-74" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2550,7 +2725,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-71" class="callout-71-contents callout-collapse collapse show">
+<div id="callout-74" class="callout-74-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-proportion" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 21 (Proportion)</strong></span> In statistics, a <strong>proportion</strong> typically means a ratio where the numerator represents a subset of the denominator.</p>
@@ -2563,100 +2738,23 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-72-contents" aria-controls="callout-72" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-proportion" class="quarto-xref">Example&nbsp;15</a> (A proportion, and a ratio that is not one)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-72" class="callout-72-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-proportion" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (A proportion, and a ratio that is not one)</strong></span> In a clinic with <span class="math inline">\(120\)</span> patients, <span class="math inline">\(30\)</span> of whom smoke:</p>
-<ul>
-<li>the proportion of patients who smoke is <span class="math inline">\(\tfrac{30}{120} = 0.25\)</span>: the <span class="math inline">\(30\)</span> smokers are a subset of the <span class="math inline">\(120\)</span> patients;</li>
-<li>the ratio of smokers to non-smokers is <span class="math inline">\(\tfrac{30}{90} = \tfrac{1}{3}\)</span>. Both counts are of patients, so this quotient is a ratio, but it is not a proportion: the <span class="math inline">\(30\)</span> smokers are not part of the <span class="math inline">\(90\)</span> non-smokers.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-proportional" class="quarto-xref">Definition&nbsp;22</a> (Proportional)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-73" class="callout-73-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-proportional" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 22 (Proportional)</strong></span> Two functions <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(g(x)\)</span> are <strong>proportional</strong> if their ratio <span class="math inline">\(\frac{f(x)}{g(x)}\)</span> does not depend on <span class="math inline">\(x\)</span>. (cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Proportionality_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Proportionality_(mathematics)</a>)</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-74-contents" aria-controls="callout-74" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-proportional" class="quarto-xref">Example&nbsp;16</a> (Proportional and non-proportional functions)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-74" class="callout-74-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exm-proportional" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Proportional and non-proportional functions)</strong></span> <span class="callouty-title-only"></span></p>
-<ul>
-<li><p><span class="math inline">\(f(x) = 6x^2\)</span> and <span class="math inline">\(g(x) = 2x^2\)</span> are proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
-<p><span id="eqn-7629b837" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\tfrac{f(x)}{g(x)} &amp;= \tfrac{6x^2}{2x^2} \\
-&amp;= 3,
-\end{aligned}
-\]</span></span></p>
-<p>which does not depend on <span class="math inline">\(x\)</span>.</p></li>
-<li><p><span class="math inline">\(f(x) = x + 1\)</span> and <span class="math inline">\(g(x) = x\)</span> are not proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
-<p><span id="eqn-027b253b" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\tfrac{f(x)}{g(x)} &amp;= \tfrac{x + 1}{x} \\
-&amp;= \tfrac{x}{x} + \tfrac{1}{x} \\
-&amp;= 1 + \tfrac{1}{x},
-\end{aligned}
-\]</span></span></p>
-<p>which is <span class="math inline">\(2\)</span> at <span class="math inline">\(x = 1\)</span> and <span class="math inline">\(\tfrac{3}{2}\)</span> at <span class="math inline">\(x = 2\)</span>.</p></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<p>Additional reference for elementary algebra: <a href="https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition" class="uri">https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition</a></p>
-</section>
-<section id="sec-notational-shorthands" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Limits of sums and notational shorthands</h1>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-75-contents" aria-controls="callout-75" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a> (Lower limit of a sum or integral)
+<span class="screen-reader-only">Exm</span><a href="#exm-proportion" class="quarto-xref">Example&nbsp;18</a> (A proportion, and a ratio that is not one)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-75" class="callout-75-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="def-lower-upper-limits" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 23 (Lower limit of a sum or integral)</strong></span> In a <a href="#def-summation">sum</a> <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span>, the <strong>lower limit</strong> <span class="math inline">\(m\)</span> is the first value of the index <span class="math inline">\(i\)</span>. In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the <strong>lower limit</strong> <span class="math inline">\(a\)</span> is the left end of the interval of integration. In both, the lower limit is written below the symbol.</p>
+<div id="exm-proportion" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (A proportion, and a ratio that is not one)</strong></span> In a clinic with <span class="math inline">\(120\)</span> patients, <span class="math inline">\(30\)</span> of whom smoke:</p>
+<ul>
+<li>the proportion of patients who smoke is <span class="math inline">\(\tfrac{30}{120} = 0.25\)</span>: the <span class="math inline">\(30\)</span> smokers are a subset of the <span class="math inline">\(120\)</span> patients;</li>
+<li>the ratio of smokers to non-smokers is <span class="math inline">\(\tfrac{30}{90} = \tfrac{1}{3}\)</span>. Both counts are of patients, so this quotient is a ratio, but it is not a proportion: the <span class="math inline">\(30\)</span> smokers are not part of the <span class="math inline">\(90\)</span> non-smokers.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -2667,72 +2765,94 @@ f(-1) + f(2) + f(5)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-upper-limit" class="quarto-xref">Definition&nbsp;24</a> (Upper limit of a sum or integral)
+<span class="screen-reader-only">Def</span><a href="#def-proportional" class="quarto-xref">Definition&nbsp;22</a> (Proportional)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-76" class="callout-76-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="def-upper-limit" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 24 (Upper limit of a sum or integral)</strong></span> In a <a href="#def-summation">sum</a> <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span>, the <strong>upper limit</strong> <span class="math inline">\(n\)</span> is the last value of the index <span class="math inline">\(i\)</span>. In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the <strong>upper limit</strong> <span class="math inline">\(b\)</span> is the right end of the interval of integration. In both, the upper limit is written above the symbol.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-limits-of-integration" class="quarto-xref">Definition&nbsp;25</a> (Limits of integration)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-77" class="callout-77-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-limits-of-integration" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 25 (Limits of integration)</strong></span> In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the lower limit (<a href="#def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a>) <span class="math inline">\(a\)</span> and the upper limit (<a href="#def-upper-limit" class="quarto-xref">Definition&nbsp;24</a>) <span class="math inline">\(b\)</span> together are the <strong>limits of integration</strong>.</p>
+<div id="def-proportional" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22 (Proportional)</strong></span> Two functions <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(g(x)\)</span> are <strong>proportional</strong> if their ratio <span class="math inline">\(\frac{f(x)}{g(x)}\)</span> does not depend on <span class="math inline">\(x\)</span>. (cf.&nbsp;<a href="https://en.wikipedia.org/wiki/Proportionality_(mathematics)" class="uri">https://en.wikipedia.org/wiki/Proportionality_(mathematics)</a>)</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-lower-upper-limits" class="quarto-xref">Example&nbsp;17</a> (Reading off limits)
+<span class="screen-reader-only">Exm</span><a href="#exm-proportional" class="quarto-xref">Example&nbsp;19</a> (Proportional and non-proportional functions)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-78" class="callout-78-contents callout-collapse collapse show">
+<div id="callout-77" class="callout-77-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exm-lower-upper-limits" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Reading off limits)</strong></span> <span class="callouty-title-only"></span></p>
+<div id="exm-proportional" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Proportional and non-proportional functions)</strong></span> <span class="callouty-title-only"></span></p>
 <ul>
-<li>In <span class="math inline">\(\sum_{i=2}^{5} i^2\)</span>, the lower limit is <span class="math inline">\(2\)</span> and the upper limit is <span class="math inline">\(5\)</span>, so the sum is <span class="math inline">\(2^2 + 3^2 + 4^2 + 5^2 = 54\)</span>.</li>
-<li>In <span class="math inline">\(\int_0^3 x\,dx\)</span>, the lower limit is <span class="math inline">\(0\)</span> and the upper limit is <span class="math inline">\(3\)</span>.</li>
+<li>
+<p><span class="math inline">\(f(x) = 6x^2\)</span> and <span class="math inline">\(g(x) = 2x^2\)</span> are proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
+<p><span id="eqn-7629b837" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\tfrac{f(x)}{g(x)} &amp;= \tfrac{6x^2}{2x^2} \\
+&amp;= 3,
+\end{aligned}
+\]</span></span></p>
+<p>which does not depend on <span class="math inline">\(x\)</span>.</p>
+</li>
+<li>
+<p><span class="math inline">\(f(x) = x + 1\)</span> and <span class="math inline">\(g(x) = x\)</span> are not proportional: for <span class="math inline">\(x \ne 0\)</span>,</p>
+<p><span id="eqn-027b253b" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\tfrac{f(x)}{g(x)} &amp;= \tfrac{x + 1}{x} \\
+&amp;= \tfrac{x}{x} + \tfrac{1}{x} \\
+&amp;= 1 + \tfrac{1}{x},
+\end{aligned}
+\]</span></span></p>
+<p>which is <span class="math inline">\(2\)</span> at <span class="math inline">\(x = 1\)</span> and <span class="math inline">\(\tfrac{3}{2}\)</span> at <span class="math inline">\(x = 2\)</span>.</p>
+</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<p>Additional reference for elementary algebra: <a href="https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition" class="uri">https://en.wikipedia.org/wiki/Population_proportion#Mathematical_definition</a></p>
+</section><section id="sec-notational-shorthands" class="level1" data-number="7"><h1 data-number="7">
+<span class="header-section-number">7</span> Limits of sums and notational shorthands</h1>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a> (Lower limit of a sum or integral)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-78" class="callout-78-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-lower-upper-limits" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 23 (Lower limit of a sum or integral)</strong></span> In a <a href="#def-summation">sum</a> <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span>, the <strong>lower limit</strong> <span class="math inline">\(m\)</span> is the first value of the index <span class="math inline">\(i\)</span>. In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the <strong>lower limit</strong> <span class="math inline">\(a\)</span> is the left end of the interval of integration. In both, the lower limit is written below the symbol.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-limits-two-meanings" class="quarto-xref">Remark&nbsp;5</a> (Two meanings of “limit”)
+<span class="screen-reader-only">Def</span><a href="#def-upper-limit" class="quarto-xref">Definition&nbsp;24</a> (Upper limit of a sum or integral)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-79" class="callout-79-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="rem-limits-two-meanings" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Two meanings of “limit”). </span>The lower and upper limits of a sum or integral (<a href="#def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a>, <a href="#def-upper-limit" class="quarto-xref">Definition&nbsp;24</a>) are not limits in the calculus sense, such as the <a href="./calculus-derivatives.html#def-limit">limit of a function</a> or the <a href="./algebra-polynomials.html#def-sequence-limit">limit of a sequence</a>. They are the ends of the values the index or variable runs over. The two meanings meet in an integral such as <span class="math inline">\(\int_0^{\infty} f(x)\,dx\)</span>, which means <span class="math inline">\(\lim_{b \to \infty} \int_0^b f(x)\,dx\)</span>: the upper limit <span class="math inline">\(b\)</span> is sent to infinity by a calculus limit.</p>
+<div id="def-upper-limit" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 24 (Upper limit of a sum or integral)</strong></span> In a <a href="#def-summation">sum</a> <span class="math inline">\(\sum_{i=m}^{n} a_i\)</span>, the <strong>upper limit</strong> <span class="math inline">\(n\)</span> is the last value of the index <span class="math inline">\(i\)</span>. In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the <strong>upper limit</strong> <span class="math inline">\(b\)</span> is the right end of the interval of integration. In both, the upper limit is written above the symbol.</p>
 </div>
 </div>
 </div>
@@ -2743,11 +2863,69 @@ f(-1) + f(2) + f(5)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-notational-shorthand" class="quarto-xref">Definition&nbsp;26</a> (Notational shorthand)
+<span class="screen-reader-only">Def</span><a href="#def-limits-of-integration" class="quarto-xref">Definition&nbsp;25</a> (Limits of integration)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-80" class="callout-80-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-limits-of-integration" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 25 (Limits of integration)</strong></span> In an <a href="./calculus-integration.html#def-riemann-integral">integral</a> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>, the lower limit (<a href="#def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a>) <span class="math inline">\(a\)</span> and the upper limit (<a href="#def-upper-limit" class="quarto-xref">Definition&nbsp;24</a>) <span class="math inline">\(b\)</span> together are the <strong>limits of integration</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-lower-upper-limits" class="quarto-xref">Example&nbsp;20</a> (Reading off limits)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-81" class="callout-81-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-lower-upper-limits" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Reading off limits)</strong></span> <span class="callouty-title-only"></span></p>
+<ul>
+<li>In <span class="math inline">\(\sum_{i=2}^{5} i^2\)</span>, the lower limit is <span class="math inline">\(2\)</span> and the upper limit is <span class="math inline">\(5\)</span>, so the sum is <span class="math inline">\(2^2 + 3^2 + 4^2 + 5^2 = 54\)</span>.</li>
+<li>In <span class="math inline">\(\int_0^3 x\,dx\)</span>, the lower limit is <span class="math inline">\(0\)</span> and the upper limit is <span class="math inline">\(3\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Remark</span><a href="#rem-limits-two-meanings" class="quarto-xref">Remark&nbsp;5</a> (Two meanings of “limit”)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-82" class="callout-82-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="rem-limits-two-meanings" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Two meanings of “limit”). </span>The lower and upper limits of a sum or integral (<a href="#def-lower-upper-limits" class="quarto-xref">Definition&nbsp;23</a>, <a href="#def-upper-limit" class="quarto-xref">Definition&nbsp;24</a>) are not limits in the calculus sense, such as the <a href="./calculus-derivatives.html#def-limit">limit of a function</a> or the <a href="./algebra-polynomials.html#def-sequence-limit">limit of a sequence</a>. They are the ends of the values the index or variable runs over. The two meanings meet in an integral such as <span class="math inline">\(\int_0^{\infty} f(x)\,dx\)</span>, which means <span class="math inline">\(\lim_{b \to \infty} \int_0^b f(x)\,dx\)</span>: the upper limit <span class="math inline">\(b\)</span> is sent to infinity by a calculus limit.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-notational-shorthand" class="quarto-xref">Definition&nbsp;26</a> (Notational shorthand)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-83" class="callout-83-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-notational-shorthand" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 26 (Notational shorthand)</strong></span> A <strong>notational shorthand</strong> is a way of writing an <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression">expression</a> that leaves part of the expression out, such as the set a sum runs over or the limits of an integral, and relies on the reader to supply the missing part from context.</p>
@@ -2756,7 +2934,7 @@ f(-1) + f(2) + f(5)
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-84-contents" aria-controls="callout-84" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2765,7 +2943,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-81" class="callout-81-contents callout-collapse collapse show">
+<div id="callout-84" class="callout-84-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-full-form" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 27 (Full form)</strong></span> The <strong>full form</strong> of a notational shorthand (<a href="#def-notational-shorthand" class="quarto-xref">Definition&nbsp;26</a>) is the expression with every part written out.</p>
@@ -2786,13 +2964,15 @@ f(-1) + f(2) + f(5)
 <p>In these notes, we avoid notational shorthands in permanent writing and write the full form of each expression, even where a shorthand would be shorter. A reader who supplies the missing part of a shorthand from a different context than the writer intended reads a different expression than the one the writer meant. Handwritten board work is often less complete, but it should still write out ranges and limits where it can.</p>
 <p>We make one exception: writing two factors side by side means multiplying them, as in <span class="math inline">\(2x\)</span> for <span class="math inline">\(2 \cdot x\)</span> and <span class="math inline">\(ab\)</span> for <span class="math inline">\(a \cdot b\)</span>. We still write the multiplication sign when the side-by-side form could be misread:</p>
 <ul>
-<li><span class="math inline">\(2 \cdot 3\)</span>, not <span class="math inline">\(23\)</span>, which reads as twenty-three;</li>
-<li><span class="math inline">\(a \cdot(b + c)\)</span> when <span class="math inline">\(a\)</span> could be a function, since <span class="math inline">\(a(b + c)\)</span> could mean <span class="math inline">\(a\)</span> evaluated at <span class="math inline">\(b + c\)</span>.</li>
+<li>
+<span class="math inline">\(2 \cdot 3\)</span>, not <span class="math inline">\(23\)</span>, which reads as twenty-three;</li>
+<li>
+<span class="math inline">\(a \cdot(b + c)\)</span> when <span class="math inline">\(a\)</span> could be a function, since <span class="math inline">\(a(b + c)\)</span> could mean <span class="math inline">\(a\)</span> evaluated at <span class="math inline">\(b + c\)</span>.</li>
 </ul>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-86-contents" aria-controls="callout-86" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2801,7 +2981,7 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-83" class="callout-83-contents callout-collapse collapse show">
+<div id="callout-86" class="callout-86-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-range-of-variable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 28 (Range of a variable)</strong></span> The <strong>range</strong> of a variable <span class="math inline">\(x\)</span>, written <span class="math inline">\(\mathcal{R}(x)\)</span>, is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of values that <span class="math inline">\(x\)</span> can take.</p>
@@ -2818,19 +2998,15 @@ f(-1) + f(2) + f(5)
 </div>
 <div class="callout-body-container">
 <div id="tbl-notational-shorthands" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Common notational shorthands and their full forms
-</figcaption>
-<div aria-describedby="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="tbl-notational-shorthands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<thead>
-<tr class="header">
+<thead><tr class="header">
 <th style="text-align: left;">Shorthand</th>
 <th style="text-align: left;">Full form</th>
 <th style="text-align: left;">Part left out</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\sum_{x} f(x)\)</span></td>
@@ -2868,14 +3044,16 @@ Table&nbsp;1: Common notational shorthands and their full forms
 <td style="text-align: left;">the set <span class="math inline">\(\mathopen{}\left\{1, \ldots, n\right\}\mathclose{}\)</span> of indices that <span class="math inline">\(k\)</span> is removed from</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\int f(x)\,dx\)</span>, used for a number</td>
+<td style="text-align: left;">
+<span class="math inline">\(\int f(x)\,dx\)</span>, used for a number</td>
 <td style="text-align: left;"><span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx\)</span></td>
 <td style="text-align: left;">the limits of integration</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\int f\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx\)</span></td>
-<td style="text-align: left;">the limits, the variable of integration, and the differential <span class="math inline">\(dx\)</span></td>
+<td style="text-align: left;">the limits, the variable of integration, and the differential <span class="math inline">\(dx\)</span>
+</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(x_{1:n}\)</span></td>
@@ -2896,7 +3074,7 @@ Table&nbsp;1: Common notational shorthands and their full forms
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-84-contents" aria-controls="callout-84" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-87-contents" aria-controls="callout-87" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2905,7 +3083,7 @@ Table&nbsp;1: Common notational shorthands and their full forms
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-84" class="callout-84-contents callout-collapse collapse show">
+<div id="callout-87" class="callout-87-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-indefinite-integral-not-shorthand" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (<span class="math inline">\(\int f(x)\,dx\)</span> has two readings). </span>In calculus, <span class="math inline">\(\int f(x)\,dx\)</span> with no limits is not a shorthand: it is the <a href="./calculus-integration.html#def-indefinite-integral">indefinite integral</a> of <span class="math inline">\(f\)</span>, a family of functions rather than a number. Some sources, especially in probability, also write <span class="math inline">\(\int f(x)\,dx\)</span> for the number <span class="math inline">\(\int_{-\infty}^{\infty} f(x)\,dx\)</span>. Writing the limits out tells the reader which of the two is meant.</p>
@@ -2914,19 +3092,19 @@ Table&nbsp;1: Common notational shorthands and their full forms
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-85-contents" aria-controls="callout-85" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-expand-index-shorthand" class="quarto-xref">Example&nbsp;18</a> (Writing out an index shorthand)
+<span class="screen-reader-only">Exm</span><a href="#exm-expand-index-shorthand" class="quarto-xref">Example&nbsp;21</a> (Writing out an index shorthand)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-85" class="callout-85-contents callout-collapse collapse show">
+<div id="callout-88" class="callout-88-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-expand-index-shorthand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Writing out an index shorthand)</strong></span> Let <span class="math inline">\(n = 3\)</span> and <span class="math inline">\((x_1, x_2, x_3) = (2, 5, 1)\)</span>. A source that writes <span class="math inline">\(\sum_{i} x_i\)</span> means <span class="math inline">\(\sum_{i=1}^{3} x_i\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 21 (Writing out an index shorthand)</strong></span> Let <span class="math inline">\(n = 3\)</span> and <span class="math inline">\((x_1, x_2, x_3) = (2, 5, 1)\)</span>. A source that writes <span class="math inline">\(\sum_{i} x_i\)</span> means <span class="math inline">\(\sum_{i=1}^{3} x_i\)</span>:</p>
 <p><span id="eqn-d8ba9cdc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^{3} x_i
@@ -3122,9 +3300,7 @@ window.addEventListener("load", () => {
   normalizeInternalAnchorLinkIcons();
   moveTheoremDivAnchorsInlineWithRetry();
 });
-</script>
-
-<script>
+</script><script>
 function getQuartoHeadingAnchorIcon() {
   const afterBodyScript = document.getElementById("quarto-html-after-body");
   if (!afterBodyScript) {
@@ -3397,9 +3573,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var moved = {"a-chord-of-x2":"algebra-convexity.html","a-convex-and-a-non-convex-function":"algebra-convexity.html","a-function-that-is-not-convex":"algebra-convexity.html","a-line-segment-in-reals":"algebra-convexity.html","a-value-compared-with-an-average-of-values":"algebra-convexity.html","bounded":"algebra-convexity.html","bounded-above":"algebra-convexity.html","bounded-and-unbounded-sets":"algebra-convexity.html","bounded-below":"algebra-convexity.html","chord":"algebra-convexity.html","chords-lie-on-or-above-the-graph":"algebra-convexity.html","completeness-for-an-interval":"algebra-convexity.html","completeness-of-the-real-numbers":"algebra-convexity.html","concave-function":"algebra-convexity.html","convex-function":"algebra-convexity.html","def-bounded":"algebra-convexity.html","def-bounded-above":"algebra-convexity.html","def-bounded-below":"algebra-convexity.html","def-chord":"algebra-convexity.html","def-concave":"algebra-convexity.html","def-convex-function":"algebra-convexity.html","def-infimum":"algebra-convexity.html","def-line-segment":"algebra-convexity.html","def-lower-bound":"algebra-convexity.html","def-strictly-concave":"algebra-convexity.html","def-strictly-convex":"algebra-convexity.html","def-supremum":"algebra-convexity.html","def-upper-bound":"algebra-convexity.html","eq-affine-not-strictly-convex":"algebra-convexity.html","eq-strictly-convex-square":"algebra-convexity.html","existence-of-the-infimum-and-when-it-is-a-minimum":"algebra-convexity.html","existence-of-the-supremum-and-when-it-is-a-maximum":"algebra-convexity.html","exm-bounded":"algebra-convexity.html","exm-chord":"algebra-convexity.html","exm-completeness":"algebra-convexity.html","exm-convex-local-global":"algebra-convexity.html","exm-cubic-not-convex":"algebra-convexity.html","exm-infimum":"algebra-convexity.html","exm-jensen":"algebra-convexity.html","exm-line-segment":"algebra-convexity.html","exm-strictly-convex":"algebra-convexity.html","exm-supremum":"algebra-convexity.html","exr-convex-chord":"algebra-convexity.html","infimum-and-supremum":"algebra-convexity.html","infimum-greatest-lower-bound":"algebra-convexity.html","jensens-inequality-for-a-weighted-average":"algebra-convexity.html","line-segment":"algebra-convexity.html","local-minimizers-of-convex-functions-are-global":"algebra-convexity.html","numerical-examples-of-infimum":"algebra-convexity.html","numerical-examples-of-supremum":"algebra-convexity.html","rem-concave-direction":"algebra-convexity.html","rem-convex-chord-above-graph":"algebra-convexity.html","rem-convex-direction":"algebra-convexity.html","rem-infimum-exists":"algebra-convexity.html","rem-jensen-concave":"algebra-convexity.html","rem-supremum-exists":"algebra-convexity.html","sec-convexity":"algebra-convexity.html","sol-convex-chord":"algebra-convexity.html","strictly-concave-function":"algebra-convexity.html","strictly-convex-and-convex-but-not-strictly":"algebra-convexity.html","strictly-convex-function":"algebra-convexity.html","supremum-least-upper-bound":"algebra-convexity.html","the-average-of-the-squares-is-at-least-the-square-of-the-average":"algebra-convexity.html","the-inequality-reverses-for-concave-functions":"algebra-convexity.html","thm-completeness":"algebra-convexity.html","thm-convex-local-global":"algebra-convexity.html","thm-jensen":"algebra-convexity.html","which-way-a-concave-function-bends":"algebra-convexity.html","which-way-a-convex-function-bends":"algebra-convexity.html"};
   function follow() {
@@ -3411,10 +3585,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
   follow();
   window.addEventListener('hashchange', follow);
 })();
-</script>
-</section>
-<section id="def-list-section" class="level1 unnumbered">
-<h1 class="unnumbered">Definitions on this page</h1>
+</script></section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-term"><span class="quarto-xref">Definition&nbsp;1</span> (Term of a sum)</a></li>
 <li><a href="#def-identity-element"><span class="quarto-xref">Definition&nbsp;2</span> (Identity element)</a></li>
@@ -3446,26 +3617,33 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <li><a href="#def-range-of-variable"><span class="quarto-xref">Definition&nbsp;28</span> (Range of a variable)</a></li>
 </ul>
 
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_identity_element" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Identity element — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Identity_element">https://en.wikipedia.org/wiki/Identity_element</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Identity element — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Identity_element">https://en.wikipedia.org/wiki/Identity_element</a>
+</div>
 </div>
 <div id="ref-wikipedia_commutative_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Commutative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Commutative_property">https://en.wikipedia.org/wiki/Commutative_property</a></div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Commutative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Commutative_property">https://en.wikipedia.org/wiki/Commutative_property</a>
+</div>
 </div>
 <div id="ref-wikipedia_associative_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Associative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Associative_property">https://en.wikipedia.org/wiki/Associative_property</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Associative property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Associative_property">https://en.wikipedia.org/wiki/Associative_property</a>
+</div>
 </div>
 <div id="ref-wikipedia_distributive_property" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Distributive property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Distributive_property">https://en.wikipedia.org/wiki/Distributive_property</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Distributive property — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Distributive_property">https://en.wikipedia.org/wiki/Distributive_property</a>
+</div>
 </div>
 <div id="ref-wikipedia_like_terms" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Like terms — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Like_terms">https://en.wikipedia.org/wiki/Like_terms</a></div>
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Like terms — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Like_terms">https://en.wikipedia.org/wiki/Like_terms</a>
 </div>
-</div></section></div></main> <!-- /main -->
-<script>
+</div>
+</div></section></div></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
 // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -3509,8 +3687,7 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
     panes[index].insertBefore(fold, panes[index].firstChild);
   });
 });
-</script>
-<!--
+</script><!--
 Page-navigation helpers for the HTML format, included after the body of every
 page by _quarto-website.yml. Vendored from Morrison-Lab/lbt (a private repo), via Morrison-Lab/qwt.
 
@@ -3533,8 +3710,7 @@ the text, the sidebar, or the table of contents:
 
 Both are hidden below Bootstrap's large breakpoint, where the sidebar
 collapses and there is no gutter to put them in.
--->
-<style>
+--><style>
 .page-nav-arrow {
   position: fixed;
   top: 50%;
@@ -3657,8 +3833,7 @@ document.addEventListener("DOMContentLoaded", function () {
   place();
   window.addEventListener("resize", place);
 });
-</script>
-<script>
+</script><script>
 // A link to an id that has moved to another page of this site: when the page
 // holds no element with the link's #id, look the id up in anchor-index.json,
 // which the site's anchor-index.py post-render step writes at the site root,
@@ -3811,8 +3986,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "complete") afterMath();
   else window.addEventListener("load", afterMath);
 })();
-</script>
-<script>
+</script><script>
 // The table-fit rule makes a page table a block box so it can scroll.
 // Some browsers then drop the table role, so give each one back.
 document.querySelectorAll("main table").forEach(function (t) {
@@ -3820,8 +3994,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     t.setAttribute("role", "table");
   }
 });
-</script>
-<script>
+</script><script>
 // Vector-notation dropdown (mds#50). Every vector macro in latex-macros
 // (\vx, \vb, \v{...}, \vec{...}) expands to \vecf, which draws a tilde under
 // the letter. Pandoc expands those macros when it reads the page, so the
@@ -3978,8 +4151,7 @@ document.querySelectorAll("main table").forEach(function (t) {
     apply(known(choice) ? choice : "tilde", false);
   });
 })();
-</script>
-<script id="quarto-html-after-body" type="application/javascript">
+</script><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -4552,12 +4724,9 @@ document.querySelectorAll("main table").forEach(function (t) {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="./algebra-convexity.html" class="pagination-link" aria-label="Convexity, Infimum and Supremum">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Convexity, Infimum and Supremum</span>
       </a>          
@@ -4568,25 +4737,24 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Sums, Products and Quotients"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: algebra-sums-slides.html</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: algebra-sums-handout.pdf</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: algebra-sums.docx</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/algebra/_sec_algebra_sums.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Sums, Products and Quotients"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: algebra-sums-slides.html</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: algebra-sums-handout.pdf</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: algebra-sums.docx</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/algebra/_sec_algebra_sums.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -4597,10 +4765,38 @@ document.querySelectorAll("main table").forEach(function (t) {
       &nbsp;
     </div>
   </div>
-</footer>
-<script src="dependency-graph.js" defer=""></script>
-
-
+</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>
