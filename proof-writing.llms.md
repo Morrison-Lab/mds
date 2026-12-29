@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 19:27:54 (PST)
+Last modified: 2026-12-29 03:56:32 (PST)
 
 This page moved to [Proof Writing](https://morrison-lab.github.io/mcs/proof-writing.html) in the Math for Computer Science notes.
 

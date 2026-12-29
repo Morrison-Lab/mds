@@ -14,7 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-28 19:27:54 (PST)
+Last modified: 2026-12-29 03:56:32 (PST)
+
+# 1 The imaginary unit
 
 > **NOTE:**
 >
@@ -119,6 +121,8 @@ Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 makes this idea rigor
 > **NOTE:**
 >
 > *Remark 1* (The rule does not tell $i$ from $-i$). Because $-i$ obeys the same rule as $i$ ([Theorem 1](#thm-negative-imaginary-unit)), the rule $i^2 = -1$ does not single one of them out. The symbol $i$ names one of these two square roots of $-1$, chosen once and for all.
+
+# 2 Complex numbers and their arithmetic
 
 > **NOTE:**
 >
@@ -268,6 +272,8 @@ Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 takes these two formu
 > &= 5.
 > \end{aligned}$$
 
+# 3 Conjugates and absolute values
+
 > **NOTE:**
 >
 > **Definition 6 (Complex conjugate)** The **complex conjugate** [\[4\]](#ref-wikipedia_complex_conjugate) of a complex number $z = a + b\,i$ ([Definition 2](#def-complex-number)) is
@@ -385,6 +391,8 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > \end{aligned}$$
 >
 > which is $\mathopen{}\left|3 + 4\,i\right|\mathclose{}^2 = 5^2$ from [Example 8](#exm-complex-modulus), as [Theorem 4](#thm-conj-product) says.
+
+# 4 Polynomials with complex coefficients
 
 > **NOTE:**
 >
@@ -630,6 +638,8 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > > [![A plane with the real part on the horizontal axis and the imaginary part on the vertical axis. Two points lie on the vertical axis: the root i at height 1 and the root -i at height -1. Each is labeled "multiplicity 2".](algebra-complex_files/figure-html/fig-count-roots-1.png)](algebra-complex_files/figure-html/fig-count-roots-1.png "Figure 2: The two different roots, each labeled with its multiplicity")
 > >
 > > Figure 2: The two different roots, each labeled with its multiplicity
+
+# 5 Exponentials of imaginary numbers and polar form
 
 > **NOTE:**
 >
@@ -883,7 +893,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > >
 > > ``` downlit
 > > angles_ef <- pi * c(0, 1 / 4, 1 / 2, 1)
-> > labels_ef <- c("0", "\u03c0/4", "\u03c0/2", "\u03c0")
+> > labels_ef <- c("0", "pi/4", "pi/2", "pi")
 > > points_ef <- tibble::tibble(turn = angles_ef, label = labels_ef)
 > > points_ef <- dplyr::mutate(points_ef, re = cos(turn), im = sin(turn))
 > > turn_ef <- seq(0, 2 * pi, length.out = 201)
@@ -900,7 +910,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > >   ggplot2::aes(x = re, y = im) +
 > >   ggplot2::geom_path(data = circle_ef, colour = "grey50") +
 > >   ggplot2::geom_point(colour = "#0072B2", size = 3) +
-> >   ggplot2::geom_text(label_ef) +
+> >   ggplot2::geom_text(label_ef, parse = TRUE) +
 > >   ggplot2::coord_equal()
 > > ```
 > >

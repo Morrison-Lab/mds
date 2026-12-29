@@ -357,8 +357,10 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 19:27:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 03:56:33 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
+</section><section id="sec-imaginary-unit" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> The imaginary unit</h2>
 </section><section class="slide level2"><div id="def-imaginary-unit" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Imaginary unit)</strong></span> The <strong>imaginary unit</strong> <span class="math inline">\(i\)</span> is a number whose square is <span class="math inline">\(-1\)</span> <span class="citation" data-cites="wikipedia_imaginary_unit"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
 <p><span id="eqn-7a67c81c" class="equation-anchor-auto"><span class="math display">\[i^2 \stackrel{\text{def}}{=}-1.\]</span></span></p>
@@ -466,6 +468,8 @@ i^5
 </section><section class="slide level2"><div id="rem-imaginary-unit-choice" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The rule does not tell <span class="math inline">\(i\)</span> from <span class="math inline">\(-i\)</span>). </span>Because <span class="math inline">\(-i\)</span> obeys the same rule as <span class="math inline">\(i\)</span> (<a href="#/thm-negative-imaginary-unit" class="quarto-xref">Theorem&nbsp;1</a>), the rule <span class="math inline">\(i^2 = -1\)</span> does not single one of them out. The symbol <span class="math inline">\(i\)</span> names one of these two square roots of <span class="math inline">\(-1\)</span>, chosen once and for all.</p>
 </div>
+</section><section id="sec-complex-arithmetic" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Complex numbers and their arithmetic</h2>
 </section><section class="slide level2"><div id="def-complex-number" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Complex number)</strong></span> A <strong>complex number</strong> <span class="citation" data-cites="wikipedia_complex_number"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is a number of the form</p>
 <p><span id="eqn-63b16e5d" class="equation-anchor-auto"><span class="math display">\[z = a + b\,i,\]</span></span></p>
@@ -624,6 +628,8 @@ ad + bc &amp;= -1 + 6 \\
 \end{aligned}
 \]</span></span></p>
 </div>
+</section><section id="sec-conjugate-modulus" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Conjugates and absolute values</h2>
 </section><section class="slide level2"><div id="def-complex-conjugate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Complex conjugate)</strong></span> The <strong>complex conjugate</strong> <span class="citation" data-cites="wikipedia_complex_conjugate"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> of a complex number <span class="math inline">\(z = a + b\,i\)</span> (<a href="#/def-complex-number" class="quarto-xref">Definition&nbsp;2</a>) is</p>
 <p><span id="eqn-7a8840f8" class="equation-anchor-auto"><span class="math display">\[\overline{z} \stackrel{\text{def}}{=}a - b\,i.\]</span></span></p>
@@ -770,6 +776,8 @@ z\,\overline{z}
 \]</span></span></p>
 <p>which is <span class="math inline">\(\mathopen{}\left|3 + 4\,i\right|\mathclose{}^2 = 5^2\)</span> from <a href="#/exm-complex-modulus" class="quarto-xref">Example&nbsp;8</a>, as <a href="#/thm-conj-product" class="quarto-xref">Theorem&nbsp;4</a> says.</p>
 </div>
+</section><section id="sec-complex-polynomials" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Polynomials with complex coefficients</h2>
 </section><section class="slide level2"><div id="def-complex-polynomial" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Complex polynomial)</strong></span> A <strong>complex polynomial</strong> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(g: \mathbb{C}\to \mathbb{C}\)</span> that can be written as</p>
 <p><span id="eq-complex-polynomial"><span class="math display">\[
@@ -1004,6 +1012,8 @@ Figure&nbsp;2: The two different roots, each labeled with its multiplicity
 </div>
 </div>
 </div>
+</section><section id="sec-imaginary-exponential" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Exponentials of imaginary numbers and polar form</h2>
 </section><section class="slide level2"><div id="exr-complex-limit" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (A sequence that approaches a complex number)</strong></span> For each <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer">positive integer</a> <span class="math inline">\(n\)</span>, let</p>
 <p><span id="eq-complex-limit-sequence"><span class="math display">\[
@@ -1256,7 +1266,7 @@ Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial 
 \tag{20}\]</span></span></p>
 <p>An <a href="./algebra-trigonometry.html#def-angle-unit-circle">angle</a> of <span class="math inline">\(\pi/4\)</span> has <a href="./algebra-trigonometry.html#def-cosine-sine">cosine</a> and <a href="./algebra-trigonometry.html#def-sine">sine</a> <span class="math inline">\(1/\sqrt{2}\)</span>, so <span class="math inline">\(\text{e}^{i\pi/4} = \tfrac{1}{\sqrt{2}} + \tfrac{1}{\sqrt{2}}\,i\)</span>. <a href="#/fig-euler-formula" class="quarto-xref">Figure&nbsp;5</a> shows both numbers on the <a href="./algebra-trigonometry.html#def-unit-circle">unit circle</a>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>angles_ef <span class="ot">&lt;-</span> pi <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>labels_ef <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"\u03c0/4"</span>, <span class="st">"\u03c0/2"</span>, <span class="st">"\u03c0"</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>labels_ef <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"pi/4"</span>, <span class="st">"pi/2"</span>, <span class="st">"pi"</span>)</span>
 <span id="cb9-3"><a aria-label="3"></a>points_ef <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">turn =</span> angles_ef, <span class="at">label =</span> labels_ef)</span>
 <span id="cb9-4"><a aria-label="4"></a>points_ef <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(points_ef, <span class="at">re =</span> <span class="fu">cos</span>(turn), <span class="at">im =</span> <span class="fu">sin</span>(turn))</span>
 <span id="cb9-5"><a aria-label="5"></a>turn_ef <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
@@ -1273,7 +1283,7 @@ Figure&nbsp;4: The <a href="./algebra-polynomials.html#def-partial-sum">partial 
 <span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> re, <span class="at">y =</span> im) <span class="sc">+</span></span>
 <span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">data =</span> circle_ef, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
 <span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(label_ef) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(label_ef, <span class="at">parse =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
 <span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
