@@ -284,6 +284,10 @@ format:
     def-list: true
   docx:
     filters:
+      # Word's math converter cannot read the tilde under a vector, and prints
+      # the whole formula as raw LaTeX: this draws the tilde over the letter
+      # (macros#337).
+      - latex-macros/docx-vecf.lua
       # A handout is read away from the site: this gives each link to another
       # page its published address. At post-quarto, after page-xrefs.lua.
       # References inside equations are not its job here: page-xrefs.lua resolves

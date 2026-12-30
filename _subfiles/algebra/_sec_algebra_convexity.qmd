@@ -48,6 +48,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/algebra/_exm-convex-braking.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/algebra/_rem-convex-direction.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,214 @@
+<!-- check-literal-math-letters: ignore-file: f is the letter of the definition this example applies, and s, d and b are named here -->
+
+:::{#exm-convex-braking}
+#### Braking distances predicted from speeds
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+car_speed <- datasets::cars$speed
+car_distance <- datasets::cars$dist
+square_term <- sum(car_speed^2)
+product_term <- sum(car_speed * car_distance)
+constant_term <- sum(car_distance^2)
+low_multiplier <- 1
+high_multiplier <- 5
+middle_multiplier <- (low_multiplier + high_multiplier) / 2
+low_error <- sum((car_distance - low_multiplier * car_speed)^2)
+high_error <- sum((car_distance - high_multiplier * car_speed)^2)
+middle_error <- sum((car_distance - middle_multiplier * car_speed)^2)
+chord_height <- (low_error + high_error) / 2
+chord_gap <- chord_height - middle_error
+expected_gap <- square_term * (high_multiplier - low_multiplier)^2 / 4
+same_gap <- all.equal(chord_gap, expected_gap)
+stopifnot(same_gap)
+# whole numbers with a comma, in text and in math
+square_text <- format(square_term, big.mark = "{,}")
+product_text <- format(2 * product_term, big.mark = "{,}")
+constant_text <- format(constant_term, big.mark = "{,}")
+chord_text <- format(chord_height, big.mark = ",")
+middle_text <- format(middle_error, big.mark = ",")
+gap_text <- format(chord_gap, big.mark = ",")
+```
+
+The [`cars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html) data in R give the speeds and stopping distances of `r nrow(datasets::cars)` cars in the 1920s.
+Let $n$ be this number of cars.
+Let $s_{\iobs}$ be the speed of car $\iobs$ in miles per hour,
+and let $d_{\iobs}$ be its stopping distance in feet.
+
+Predict each distance by $b s_{\iobs}$,
+for one number $b$ that all the cars share.
+Subtract each prediction from the distance.
+Let $f(b)$ be the [sum](algebra-sums.qmd#def-summation) of the [squares](algebra-basics.qmd#def-square) of these differences: <!-- check-forward-crossrefs: allow: a sum of numbers is familiar here; the later page adds the notation -->
+
+$$
+\ba
+f(b)
+&= \sumin \devof{d_{\iobs}}{b s_{\iobs}}^2 \\
+&\qquad \text{(definition)}
+\\
+&= \sumin d_{\iobs}^2 - 2 b \sumin s_{\iobs} d_{\iobs} + b^2 \sumin s_{\iobs}^2 \\
+&\qquad \text{(expand)}
+\\
+&= `r constant_text` - `r product_text` b + `r square_text` b^2 \\
+&\qquad \text{(the data)}
+\ea
+$$ {#eq-convex-braking-errors}
+
+The function $f$ is [strictly convex](#def-strictly-convex).
+To check, compare the [chord](#def-chord) of $f$ from $x$ to $y$ with the [graph](@mcs:def-graph) of $f$.
+As in @eq-affine-not-strictly-convex,
+the first two terms add the same height to the chord as to the graph.
+Only the $b^2$ term leaves a difference.
+By @eq-strictly-convex-square, that difference is
+
+$$
+\ba
+&t f(x) + (1 - t) f(y) - f(t x + (1 - t) y) \\
+&\quad = `r square_text` \, t (1 - t) (x - y)^2,
+\ea
+$$ {#eq-convex-braking-gap}
+
+which is positive when $x \ne y$ and $t \in (0, 1)$.
+
+@fig-convex-braking draws the chord from $b = `r low_multiplier`$ to $b = `r high_multiplier`$.
+Halfway along, at $b = `r middle_multiplier`$,
+the chord has height `r chord_text` square feet,
+and the graph has height `r middle_text` square feet.
+The difference is `r gap_text` square feet,
+as @eq-convex-braking-gap gives with $t = \frac{1}{2}$.
+
+::: {#fig-convex-braking}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: convex-braking-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   A U-shaped curve of the sum of squares
+#|   against the multiplier b, from 0 to 6.
+#|   The curve is lowest near b = 3.
+#|   A blue line joins the points of the curve at b = 1 and b = 5,
+#|   and it lies over the curve between them.
+#|   A dashed red vertical segment at b = 3
+#|   runs from the curve up to the blue line.
+multipliers <- seq(0, 6, by = 0.05)
+squared_sums <- datasets::cars |>
+  tibble::as_tibble() |>
+  tidyr::expand_grid(multiplier = multipliers) |>
+  dplyr::mutate(square = (dist - multiplier * speed)^2 / 1000) |>
+  dplyr::summarize(total = sum(square), .by = multiplier)
+chord_ends <- squared_sums |>
+  dplyr::filter(dplyr::near(multiplier, 1) | dplyr::near(multiplier, 5))
+lowest_total <- squared_sums |>
+  dplyr::filter(dplyr::near(multiplier, 3)) |>
+  dplyr::pull(total)
+chord_middle <- mean(chord_ends$total)
+multiplier_label <- "Multiplier, b (feet per mile per hour)"
+total_label <- "Sum of squares, f (1000 square feet)"
+
+squared_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = multiplier, y = total) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_line(
+    data = chord_ends,
+    colour = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = 3,
+    xend = 3,
+    y = lowest_total,
+    yend = chord_middle,
+    colour = "firebrick",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = chord_ends,
+    colour = "#0072B2",
+    size = 2.5
+  ) +
+  ggplot2::xlab(multiplier_label) +
+  ggplot2::ylab(total_label)
+```
+
+### Python
+
+```{python}
+#| label: convex-braking-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A U-shaped curve of the sum of squares
+#|   against the multiplier b, from 0 to 6.
+#|   The curve is lowest near b = 3.
+#|   A blue line joins the points of the curve at b = 1 and b = 5,
+#|   and it lies over the curve between them.
+#|   A dashed red vertical segment at b = 3
+#|   runs from the curve up to the blue line.
+import matplotlib.pyplot as plt
+
+# the speeds and stopping distances in R's cars data
+speed = [
+    4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13,
+    13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18,
+    18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25,
+]
+distance = [
+    2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34,
+    34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56,
+    76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85,
+]
+
+
+def sum_of_squares(b):
+    pairs = zip(speed, distance, strict=True)
+    squares = [(d - b * s) ** 2 for s, d in pairs]
+    return sum(squares) / 1000
+
+
+multipliers = [step / 20 for step in range(121)]
+totals = [sum_of_squares(b) for b in multipliers]
+ends = [1, 5]
+end_totals = [sum_of_squares(b) for b in ends]
+chord_middle = sum(end_totals) / 2
+lowest = sum_of_squares(3)
+
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+curve = ax.plot(multipliers, totals, color="black", linewidth=2)
+chord = ax.plot(
+    ends, end_totals,
+    color="#0072B2", linewidth=2, marker="o",
+)
+gap = ax.plot(
+    [3, 3], [lowest, chord_middle],
+    color="firebrick", linestyle="dashed",
+)
+ax.set_xlabel("Multiplier, b (feet per mile per hour)")
+ax.set_ylabel("Sum of squares, f (1000 square feet)")
+plt.show()
+```
+
+:::
+
+The [sum](algebra-sums.qmd#def-summation) of [squares](algebra-basics.qmd#def-square) $f(b)$ (black) with its [chord](#def-chord) from $b = 1$ to $b = 5$ (blue). <!-- check-forward-crossrefs: allow: a sum of numbers is familiar here; the later page adds the notation -->
+The dashed segment is the difference between the chord and the [graph](@mcs:def-graph) at $b = 3$.
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same cars.
+python_speed <- as.numeric(reticulate::py$speed)
+python_distance <- as.numeric(reticulate::py$distance)
+stopifnot(python_speed == car_speed, python_distance == car_distance)
+```
+
+:::
