@@ -49,7 +49,7 @@ $$ {#eq-pine-growth-first}
 So the [average rate of change](#def-difference-quotient) of the height from age 3 to age 5 was `r pine_text[1]` feet per year.
 @fig-pine-growth labels every step between neighboring ages with its difference quotient.
 The tree grew fastest from age 5 to age 10,
-and more slowly over each step after that.
+and more slowly over each later step.
 
 ::: {#fig-pine-growth}
 
