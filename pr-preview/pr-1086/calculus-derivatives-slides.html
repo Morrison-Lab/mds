@@ -358,7 +358,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 19:46:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 20:26:22 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-limits-derivatives" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Limits and derivatives</h2>
 </section><section class="slide level2"><div id="def-limit" class="theorem definition">
@@ -621,7 +621,7 @@ Figure&nbsp;2: The square function, and its forward difference with step 0.5. Th
 &amp;&amp; \text{(divide)}
 \end{aligned}
 \tag{7}\]</span></span></p>
-<p>So the <a href="#/def-difference-quotient">average rate of change</a> of the height from age 3 to age 5 was 3.19 feet per year. <a href="#/fig-pine-growth" class="quarto-xref">Figure&nbsp;3</a> labels every step between neighboring ages with its difference quotient. The tree grew fastest from age 5 to age 10, and more slowly over each step after that.</p>
+<p>So the <a href="#/def-difference-quotient">average rate of change</a> of the height from age 3 to age 5 was 3.19 feet per year. <a href="#/fig-pine-growth" class="quarto-xref">Figure&nbsp;3</a> labels every step between neighboring ages with its difference quotient. The tree grew fastest from age 5 to age 10, and more slowly over each later step.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>pine <span class="ot">&lt;-</span> datasets<span class="sc">::</span>Loblolly <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
 <span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Seed <span class="sc">==</span> <span class="st">"301"</span>) <span class="sc">|&gt;</span></span>

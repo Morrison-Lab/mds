@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:46:21 (PST)
+Last modified: 2026-12-29 20:26:22 (PST)
 
 This page moved to [Bases and Dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html) in the Linear Algebra for Data Science notes.
 

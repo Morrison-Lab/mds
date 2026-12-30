@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:46:21 (PST)
+Last modified: 2026-12-29 20:26:22 (PST)
 
 # 1 Limits and derivatives
 
@@ -281,7 +281,7 @@ Last modified: 2026-12-29 19:46:21 (PST)
 > \end{aligned}
 > \tag{7}$$
 >
-> So the [average rate of change](#def-difference-quotient) of the height from age 3 to age 5 was 3.19 feet per year. [Figure 3](#fig-pine-growth) labels every step between neighboring ages with its difference quotient. The tree grew fastest from age 5 to age 10, and more slowly over each step after that.
+> So the [average rate of change](#def-difference-quotient) of the height from age 3 to age 5 was 3.19 feet per year. [Figure 3](#fig-pine-growth) labels every step between neighboring ages with its difference quotient. The tree grew fastest from age 5 to age 10, and more slowly over each later step.
 >
 > > **NOTE:**
 > >
