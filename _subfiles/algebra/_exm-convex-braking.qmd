@@ -40,7 +40,7 @@ and let $d_{\iobs}$ be its stopping distance in feet.
 Predict each distance by $b s_{\iobs}$,
 for one number $b$ that all the cars share.
 Subtract each prediction from the distance.
-Let $f(b)$ be the [sum](algebra-sums.qmd#def-summation) of the [squares](algebra-basics.qmd#def-square) of these differences:
+Let $f(b)$ be the [sum](algebra-sums.qmd#def-summation) of the [squares](algebra-basics.qmd#def-square) of these differences: <!-- check-forward-crossrefs: allow: a sum of numbers is familiar here; the later page adds the notation -->
 
 $$
 \ba
@@ -74,9 +74,9 @@ which is positive when $x \ne y$ and $t \in (0, 1)$.
 
 @fig-convex-braking draws the chord from $b = `r low_multiplier`$ to $b = `r high_multiplier`$.
 Halfway along, at $b = `r middle_multiplier`$,
-the chord has height `r chord_text`,
-and the graph has height `r middle_text`.
-The difference is `r gap_text`,
+the chord has height `r chord_text` square feet,
+and the graph has height `r middle_text` square feet.
+The difference is `r gap_text` square feet,
 as @eq-convex-braking-gap gives with $t = \frac{1}{2}$.
 
 ::: {#fig-convex-braking}
@@ -198,7 +198,7 @@ plt.show()
 
 :::
 
-The [sum](algebra-sums.qmd#def-summation) of [squares](algebra-basics.qmd#def-square) $f(b)$ (black) with its [chord](#def-chord) from $b = 1$ to $b = 5$ (blue).
+The [sum](algebra-sums.qmd#def-summation) of [squares](algebra-basics.qmd#def-square) $f(b)$ (black) with its [chord](#def-chord) from $b = 1$ to $b = 5$ (blue). <!-- check-forward-crossrefs: allow: a sum of numbers is familiar here; the later page adds the notation -->
 The dashed segment is the difference between the chord and the [graph](@mcs:def-graph) at $b = 3$.
 
 :::
