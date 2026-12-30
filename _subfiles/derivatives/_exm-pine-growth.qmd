@@ -1,0 +1,163 @@
+<!-- check-literal-math-letters: ignore-file: f, t, c and h are the function, its input, the point and the step, as in the definition this example applies -->
+
+:::{#exm-pine-growth}
+#### The growth of a pine tree
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+is_pine <- datasets::Loblolly$Seed == "301"
+pine_age <- datasets::Loblolly$age[is_pine]
+pine_height <- datasets::Loblolly$height[is_pine]
+pine_steps <- diff(pine_age)
+pine_quotients <- diff(pine_height) / pine_steps
+pine_text <- sprintf("%.2f", pine_quotients)
+pine_low <- sprintf("%.2f", pine_height)
+pine_first_gain <- sprintf("%.2f", pine_height[2] - pine_height[1])
+# The text says that the tree grows fastest from age 5 to age 10,
+# and more slowly over each later step.
+fastest_step <- which.max(pine_quotients)
+later_changes <- diff(pine_quotients[2:5])
+stopifnot(
+  pine_age == c(3, 5, 10, 15, 20, 25),
+  fastest_step == 2,
+  later_changes < 0
+)
+```
+
+The [`Loblolly`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Loblolly.html) data in R give the heights of pine trees at six ages.
+Let $f(t)$ be the height in feet, at age $t$ years, of the tree grown from seed source 301.
+At age 3 its height was $f(3) = `r pine_low[1]`$,
+and at age 5 its height was $f(5) = `r pine_low[2]`$.
+The [difference quotient](#def-difference-quotient) at $c = 3$ with step $h = 2$ is
+
+$$
+\ba
+\diffquot{f}{3}{2}
+&= \frac{`r pine_low[2]` - `r pine_low[1]`}{2}
+&& \text{(the data)}
+\\
+&= \frac{`r pine_first_gain`}{2}
+&& \text{(subtract)}
+\\
+&= `r pine_text[1]`.
+&& \text{(divide)}
+\ea
+$$ {#eq-pine-growth-first}
+
+So the [average rate of change](#def-difference-quotient) of the height from age 3 to age 5 was `r pine_text[1]` feet per year.
+@fig-pine-growth labels every step between neighboring ages with its difference quotient.
+The tree grew fastest from age 5 to age 10,
+and more slowly over each step after that.
+
+::: {#fig-pine-growth}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: pine-growth-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Six dots show a height that rises from about 5 feet at age 3
+#|   to about 61 feet at age 25.
+#|   Five line segments join neighboring dots.
+#|   Their labels, from left to right, are 3.19, 3.57, 2.60, 2.19 and 1.64.
+pine <- datasets::Loblolly |>
+  tibble::as_tibble() |>
+  dplyr::filter(Seed == "301") |>
+  dplyr::mutate(
+    next_age = dplyr::lead(age),
+    next_height = dplyr::lead(height),
+    slope = (next_height - height) / (next_age - age)
+  ) |>
+  labelled::set_variable_labels(
+    age = "Age (years), t",
+    height = "Height (feet), f(t)"
+  )
+steps <- pine |>
+  dplyr::filter(age < 25) |>
+  dplyr::mutate(
+    slope_text = sprintf("%.2f", slope),
+    middle_age = (age + next_age) / 2,
+    middle_height = (height + next_height) / 2
+  )
+
+pine |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = height) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::geom_text(
+    data = steps,
+    ggplot2::aes(
+      x = middle_age,
+      y = middle_height,
+      label = slope_text
+    ),
+    hjust = -0.3,
+    vjust = 1.2
+  ) +
+  ggplot2::expand_limits(x = 0, y = 0)
+```
+
+### Python
+
+```{python}
+#| label: pine-growth-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Six dots show a height that rises from about 5 feet at age 3
+#|   to about 61 feet at age 25.
+#|   Five line segments join neighboring dots.
+#|   Their labels, from left to right, are 3.19, 3.57, 2.60, 2.19 and 1.64.
+import matplotlib.pyplot as plt
+
+# the tree from seed source 301 in R's Loblolly data
+age = [3, 5, 10, 15, 20, 25]
+height = [4.51, 10.89, 28.72, 41.74, 52.70, 60.92]
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.plot(age, height, color="#0072B2")
+ax.plot(age, height, "o", color="black")
+for step in range(5):
+    gain = height[step + 1] - height[step]
+    slope = gain / (age[step + 1] - age[step])
+    middle_age = (age[step] + age[step + 1]) / 2
+    middle_height = (height[step] + height[step + 1]) / 2
+    ax.annotate(
+        f"{slope:.2f}",
+        xy=(middle_age, middle_height),
+        xytext=(8, -8),
+        textcoords="offset points",
+        verticalalignment="top",
+    )
+limits = ax.set_xlim(left=0)
+limits = ax.set_ylim(bottom=0)
+ax.set_xlabel("Age (years), t")
+ax.set_ylabel("Height (feet), f(t)")
+plt.show()
+```
+
+:::
+
+The height of a loblolly pine at six ages (dots).
+Each label is the [difference quotient](#def-difference-quotient) between two neighboring ages,
+in feet per year.
+It is the [slope](#def-slope) of the segment beside it.
+
+:::
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same tree.
+pine_python <- as.numeric(reticulate::py$height)
+pine_differences <- abs(pine_python - pine_height)
+stopifnot(pine_differences < 1e-9)
+```
