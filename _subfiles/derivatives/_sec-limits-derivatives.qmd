@@ -46,6 +46,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_exm-pine-growth.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_def-differentiable.qmd >}}
 
 {{< slidebreak >}}
