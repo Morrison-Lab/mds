@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:20 (PST)
+Last modified: 2026-12-30 14:13:25 (PST)
 
 # 1 Sums
 
@@ -543,7 +543,7 @@ Last modified: 2026-12-30 09:21:20 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Integers plus their squares)** Adding each of the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) 1, 2, and 3 to its [square](algebra-basics.llms.md#def-square) first gives
+> **Example 12 (Integers plus their squares)** Adding each of the [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) 1, 2, and 3 to its [square](algebra-basics.llms.md#def-square) first gives
 >
 > $$\begin{aligned}
 > {\sum_{i=1}^{3} \mathopen{}\left(i + i^2\right)\mathclose{}}
