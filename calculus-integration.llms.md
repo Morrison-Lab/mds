@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:40:10 (PST)
+Last modified: 2026-12-30 08:13:57 (PST)
 
 # 1 Integration
 
@@ -163,8 +163,8 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > **Example 3 (Differentiable on one interval but not another)**
 >
-> - $f(x) = x^2$ is [differentiable on](#def-differentiable-on) $[0, 1]$: the computation of [Example 6 in Derivatives](calculus-derivatives.llms.md#exm-differentiable), with $3$ replaced by any $c$, gives ${\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} = 2c + h$. Its [limit](calculus-derivatives.llms.md#def-limit) as $h \to 0$ is $2c$, including the one-sided limits at the endpoints $0$ and $1$.
-> - $g(x) = \sqrt[3]{x}$ is differentiable on $[1, 2]$ but not on $[-1, 1]$. The input $0$ is in $[-1, 1]$ and is not an endpoint, and [Example 6 in Derivatives](calculus-derivatives.llms.md#exm-differentiable) shows that $g$ is not [differentiable](calculus-derivatives.llms.md#def-differentiable) there. In [Figure 2](#fig-cube-root), the curve is vertical at $0$.
+> - $f(x) = x^2$ is [differentiable on](#def-differentiable-on) $[0, 1]$: the computation of [Example 7 in Derivatives](calculus-derivatives.llms.md#exm-differentiable), with $3$ replaced by any $c$, gives ${\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} = 2c + h$. Its [limit](calculus-derivatives.llms.md#def-limit) as $h \to 0$ is $2c$, including the one-sided limits at the endpoints $0$ and $1$.
+> - $g(x) = \sqrt[3]{x}$ is differentiable on $[1, 2]$ but not on $[-1, 1]$. The input $0$ is in $[-1, 1]$ and is not an endpoint, and [Example 7 in Derivatives](calculus-derivatives.llms.md#exm-differentiable) shows that $g$ is not [differentiable](calculus-derivatives.llms.md#def-differentiable) there. In [Figure 2](#fig-cube-root), the curve is vertical at $0$.
 >
 > Show code
 >
@@ -551,7 +551,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > &= \mathopen{}\left|0\right|\mathclose{},
 > \end{aligned}$$
 >
-> but it is not differentiable at $x = 0$: its left-hand derivative there is $-1$ and its right-hand derivative is $+1$ ([Example 8 in Derivatives](calculus-derivatives.llms.md#exm-one-sided-derivative)).
+> but it is not differentiable at $x = 0$: its left-hand derivative there is $-1$ and its right-hand derivative is $+1$ ([Example 9 in Derivatives](calculus-derivatives.llms.md#exm-one-sided-derivative)).
 >
 > This [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample) shows that the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 2](#thm-diff-implies-cont) fails: continuity does not imply differentiability. See [Figure 5](#fig-abs-value).
 >

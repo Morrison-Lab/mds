@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:40:10 (PST)
+Last modified: 2026-12-30 08:13:57 (PST)
 
 # 1 Limits and derivatives
 
@@ -266,11 +266,114 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
+> **Example 6 (The growth of a pine tree)** The [`Loblolly`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Loblolly.html) data in R give the heights of pine trees at six ages. Let $f(t)$ be the height in feet, at age $t$ years, of the tree grown from seed source 301. At age 3 its height was $f(3) = 4.51$, and at age 5 its height was $f(5) = 10.89$. The [difference quotient](#def-difference-quotient) at $c = 3$ with step $h = 2$ is
+>
+> $$\begin{aligned}
+> {\frac{f\mathopen{}\left(3 + 2\right)\mathclose{} - f\mathopen{}\left(3\right)\mathclose{}}{2}}
+> &= \frac{10.89 - 4.51}{2}
+> && \text{(the data)}
+> \\
+> &= \frac{6.38}{2}
+> && \text{(subtract)}
+> \\
+> &= 3.19.
+> && \text{(divide)}
+> \end{aligned}
+> \tag{7}$$
+>
+> So the [average rate of change](#def-difference-quotient) of the height from age 3 to age 5 was 3.19 feet per year. [Figure 3](#fig-pine-growth) labels every step between neighboring ages with its difference quotient. The tree grew fastest from age 5 to age 10, and more slowly over each later step.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > pine <- datasets::Loblolly |>
+> >   tibble::as_tibble() |>
+> >   dplyr::filter(Seed == "301") |>
+> >   dplyr::mutate(
+> >     next_age = dplyr::lead(age),
+> >     next_height = dplyr::lead(height),
+> >     slope = (next_height - height) / (next_age - age)
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     age = "Age (years), t",
+> >     height = "Height (feet), f(t)"
+> >   )
+> > steps <- pine |>
+> >   dplyr::filter(age < 25) |>
+> >   dplyr::mutate(
+> >     slope_text = sprintf("%.2f", slope),
+> >     middle_age = (age + next_age) / 2,
+> >     middle_height = (height + next_height) / 2
+> >   )
+> >
+> > pine |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = height) +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::geom_point(size = 2) +
+> >   ggplot2::geom_text(
+> >     data = steps,
+> >     ggplot2::aes(
+> >       x = middle_age,
+> >       y = middle_height,
+> >       label = slope_text
+> >     ),
+> >     hjust = -0.3,
+> >     vjust = 1.2
+> >   ) +
+> >   ggplot2::expand_limits(x = 0, y = 0)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the tree from seed source 301 in R's Loblolly data
+> > age = [3, 5, 10, 15, 20, 25]
+> > height = [4.51, 10.89, 28.72, 41.74, 52.70, 60.92]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+> > ax.plot(age, height, color="#0072B2")
+> > ax.plot(age, height, "o", color="black")
+> > for step in range(5):
+> >     gain = height[step + 1] - height[step]
+> >     slope = gain / (age[step + 1] - age[step])
+> >     middle_age = (age[step] + age[step + 1]) / 2
+> >     middle_height = (height[step] + height[step + 1]) / 2
+> >     ax.annotate(
+> >         f"{slope:.2f}",
+> >         xy=(middle_age, middle_height),
+> >         xytext=(8, -8),
+> >         textcoords="offset points",
+> >         verticalalignment="top",
+> >     )
+> > limits = ax.set_xlim(left=0)
+> > limits = ax.set_ylim(bottom=0)
+> > ax.set_xlabel("Age (years), t")
+> > ax.set_ylabel("Height (feet), f(t)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Six dots show a height that rises from about 5 feet at age 3 to about 61 feet at age 25. Five line segments join neighboring dots. Their labels, from left to right, are 3.19, 3.57, 2.60, 2.19 and 1.64.](calculus-derivatives_files/figure-html/pine-growth-r-1.png)](calculus-derivatives_files/figure-html/pine-growth-r-1.png "Figure 3: The height of a loblolly pine at six ages (dots). Each label is the difference quotient between two neighboring ages, in feet per year. It is the slope of the segment beside it.")
+> >
+> > ## Python
+> >
+> > [![Six dots show a height that rises from about 5 feet at age 3 to about 61 feet at age 25. Five line segments join neighboring dots. Their labels, from left to right, are 3.19, 3.57, 2.60, 2.19 and 1.64.](calculus-derivatives_files/figure-html/pine-growth-python-1.png)](calculus-derivatives_files/figure-html/pine-growth-python-1.png "Figure 3: The height of a loblolly pine at six ages (dots). Each label is the difference quotient between two neighboring ages, in feet per year. It is the slope of the segment beside it.")
+> >
+> > Figure 3: The height of a loblolly pine at six ages (dots). Each label is the [difference quotient](#def-difference-quotient) between two neighboring ages, in feet per year. It is the [slope](algebra-polynomials.llms.md#def-slope) of the segment beside it.
+
+> **NOTE:**
+>
 > **Definition 8 (Differentiable function)**
 >
 > A function $f$ is **differentiable at** $x = c$ [\[5\]](#ref-wikipedia_differentiable_function) if the [limit](#def-limit) of the [difference quotient](#def-difference-quotient) as $h \to 0$,
 >
-> $$f'(c) \stackrel{\text{def}}{=}\lim_{h \to 0} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} \tag{7}$$
+> $$f'(c) \stackrel{\text{def}}{=}\lim_{h \to 0} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} \tag{8}$$
 >
 > exists and is finite. The value of this limit is denoted $f'(c)$.
 >
@@ -278,7 +381,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (A differentiable function, and a limit that is not finite)**
+> **Example 7 (A differentiable function, and a limit that is not finite)**
 >
 > - $f(x) = x^2$ is differentiable at $c = 3$:
 >
@@ -322,9 +425,9 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The derivative of** $x^2$)
+> **Example 8 (The derivative of** $x^2$)
 >
-> For $f(x) = x^2$, the computation in [Example 6](#exm-differentiable), with $3$ replaced by any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $c$, gives ${\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} = 2c + h$. The [limit](#def-limit) of $2c + h$ as $h \to 0$ is $2c$, so the [derivative](#def-derivative) of $f$ is $f'(x) = 2x$. For example, $f'(3) = 6$ and $f'(-1) = -2$, the [slopes](algebra-polynomials.llms.md#def-slope) of the two dashed lines in [Figure 3](#fig-derivative-square).
+> For $f(x) = x^2$, the computation in [Example 7](#exm-differentiable), with $3$ replaced by any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $c$, gives ${\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}} = 2c + h$. The [limit](#def-limit) of $2c + h$ as $h \to 0$ is $2c$, so the [derivative](#def-derivative) of $f$ is $f'(x) = 2x$. For example, $f'(3) = 6$ and $f'(-1) = -2$, the [slopes](algebra-polynomials.llms.md#def-slope) of the two dashed lines in [Figure 4](#fig-derivative-square).
 >
 > Show code
 >
@@ -358,9 +461,9 @@ Last modified: 2026-12-29 19:40:10 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A U-shaped curve with its lowest point at (0, 0), and dots at (-1, 1) and (3, 9). A dashed line falls gently through the first dot, and another rises steeply through the second. Each touches the curve only at its dot.](calculus-derivatives_files/figure-html/fig-derivative-square-1.png)](calculus-derivatives_files/figure-html/fig-derivative-square-1.png "Figure 3: The square function and its slope at two points. Each dashed line touches the curve at a dot, and its slope is the derivative there: -2 at x = -1, and 6 at x = 3.")
+> > [![A U-shaped curve with its lowest point at (0, 0), and dots at (-1, 1) and (3, 9). A dashed line falls gently through the first dot, and another rises steeply through the second. Each touches the curve only at its dot.](calculus-derivatives_files/figure-html/fig-derivative-square-1.png)](calculus-derivatives_files/figure-html/fig-derivative-square-1.png "Figure 4: The square function and its slope at two points. Each dashed line touches the curve at a dot, and its slope is the derivative there: -2 at x = -1, and 6 at x = 3.")
 > >
-> > Figure 3: The square function and its slope at two points. Each dashed line touches the curve at a dot, and its slope is the derivative there: -2 at x = -1, and 6 at x = 3.
+> > Figure 4: The square function and its slope at two points. Each dashed line touches the curve at a dot, and its slope is the derivative there: -2 at x = -1, and 6 at x = 3.
 
 > **NOTE:**
 >
@@ -369,7 +472,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 > Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values, defined at $c$. The **right-hand derivative** of $f$ at $c$, denoted $f'_+(c)$, is the [right-hand limit](#def-right-hand-limit) of the [difference quotient](#def-difference-quotient) at step $0$ [\[9\]](#ref-wikipedia_semi_differentiability), [\[10\]](#ref-wiktionary_right-hand), [\[11\]](#ref-wiktionary_derivative):
 >
 > $$f'_+(c) \stackrel{\text{def}}{=}\lim_{h \to 0^+} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}
-> \tag{8}$$
+> \tag{9}$$
 >
 > The right-hand derivative $f'_+(c)$ [exists](#def-limit) when the right-hand limit does.
 
@@ -380,7 +483,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 > Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values, defined at $c$. The **left-hand derivative** of $f$ at $c$, denoted $f'_-(c)$, is the [left-hand limit](#def-left-hand-limit) of the [difference quotient](#def-difference-quotient) at step $0$ [\[9\]](#ref-wikipedia_semi_differentiability), [\[11\]](#ref-wiktionary_derivative), [\[12\]](#ref-wiktionary_left-hand):
 >
 > $$f'_-(c) \stackrel{\text{def}}{=}\lim_{h \to 0^-} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}
-> \tag{9}$$
+> \tag{10}$$
 >
 > The left-hand derivative $f'_-(c)$ [exists](#def-limit) when the left-hand limit does.
 
@@ -392,7 +495,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (One-sided derivatives of** $\mathopen{}\left|x\right|\mathclose{}$ at $0$) Let $f(x) = \mathopen{}\left|x\right|\mathclose{}$, the [absolute value](algebra-basics.llms.md#def-absolute-value), and $c = 0$.
+> **Example 9 (One-sided derivatives of** $\mathopen{}\left|x\right|\mathclose{}$ at $0$) Let $f(x) = \mathopen{}\left|x\right|\mathclose{}$, the [absolute value](algebra-basics.llms.md#def-absolute-value), and $c = 0$.
 >
 > - For $h > 0$, $\mathopen{}\left|h\right|\mathclose{} = h$, so
 >
@@ -420,7 +523,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The second derivative of** $x^3$) For $f(x) = x^3$, the power rule ([Theorem 3](#thm-deriv-polynomial)) gives $f'(x) = 3x^2$ at every $x$, and differentiating again, with the constant multiple rule ([Theorem 2](#thm-deriv-const-factor)), gives
+> **Example 10 (The second derivative of** $x^3$) For $f(x) = x^3$, the power rule ([Theorem 3](#thm-deriv-polynomial)) gives $f'(x) = 3x^2$ at every $x$, and differentiating again, with the constant multiple rule ([Theorem 2](#thm-deriv-const-factor)), gives
 >
 > $$\begin{aligned}
 > f''(x) &= 3 \cdot 2x \\
@@ -435,9 +538,9 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (A smooth function and one that is not)** $f(x) = x^3$ is smooth on $\mathbb{R}$. By the [power rule](#thm-deriv-polynomial), later on this page, its [derivatives](#def-derivative) are $f'(x) = 3x^2$, $f''(x) = 6x$, $f'''(x) = 6$, and $0$ from then on, and each of them is [differentiable at](#def-differentiable) every $x$.
+> **Example 11 (A smooth function and one that is not)** $f(x) = x^3$ is smooth on $\mathbb{R}$. By the [power rule](#thm-deriv-polynomial), later on this page, its [derivatives](#def-derivative) are $f'(x) = 3x^2$, $f''(x) = 6x$, $f'''(x) = 6$, and $0$ from then on, and each of them is [differentiable at](#def-differentiable) every $x$.
 >
-> $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ is not smooth on any [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $0$. Its derivative is $g'(x) = 2 \mathopen{}\left|x\right|\mathclose{}$ at every $x$, and $2 \mathopen{}\left|x\right|\mathclose{}$ is not differentiable at $0$, so $g''(0)$ does not exist. [Figure 4](#fig-smooth-function) shows $g$ and $g'$.
+> $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ is not smooth on any [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $0$. Its derivative is $g'(x) = 2 \mathopen{}\left|x\right|\mathclose{}$ at every $x$, and $2 \mathopen{}\left|x\right|\mathclose{}$ is not differentiable at $0$, so $g''(0)$ does not exist. [Figure 5](#fig-smooth-function) shows $g$ and $g'$.
 >
 > > **NOTE:**
 > >
@@ -488,13 +591,13 @@ Last modified: 2026-12-29 19:40:10 (PST)
 > >
 > > ## R
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-r-1.png)](calculus-derivatives_files/figure-html/smooth-function-r-1.png "Figure 4: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 10 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-r-1.png)](calculus-derivatives_files/figure-html/smooth-function-r-1.png "Figure 5: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 11 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
 > > ## Python
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-python-1.png)](calculus-derivatives_files/figure-html/smooth-function-python-1.png "Figure 4: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 10 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-python-1.png)](calculus-derivatives_files/figure-html/smooth-function-python-1.png "Figure 5: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 11 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
-> > Figure 4: The function $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ of [Example 10](#exm-smooth-function) looks smooth, but its [derivative](#def-derivative) $2 \mathopen{}\left|x\right|\mathclose{}$ has a corner at $0$, where it has no derivative.
+> > Figure 5: The function $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ of [Example 11](#exm-smooth-function) looks smooth, but its [derivative](#def-derivative) $2 \mathopen{}\left|x\right|\mathclose{}$ has a corner at $0$, where it has no derivative.
 
 > **NOTE:**
 >
@@ -1047,7 +1150,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The profile of the logistic function)** The **logistic function** (also called $\operatorname{expit}$ or the sigmoid) is
+> **Example 12 (The profile of the logistic function)** The **logistic function** (also called $\operatorname{expit}$ or the sigmoid) is
 >
 > $$f(x) = \frac{1}{1 + e^{-x}}.$$
 >
@@ -1120,7 +1223,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 > key_values <- c(f(0), f(1), f(10), f(-10))
 > ```
 >
-> Each entry of `checks` is the largest discrepancy between a formula above and a numerical computation; every one is below $10^{-14}$ (the chunk stops with an error otherwise), which is rounding error. The key values are $f(0) =$ 0.5 and $f(1) \approx$ 0.7311. At $x = 10$ and $x = -10$ the function is already close to its limits, $f(10) \approx$ 0.99995 and $f(-10) \approx$ 0.0000454. [Figure 5](#fig-function-profile-logistic) graphs $f$, $f'$ and ${\operatorname{log}\mathopen{}\left\{f\right\}\mathclose{}}$.
+> Each entry of `checks` is the largest discrepancy between a formula above and a numerical computation; every one is below $10^{-14}$ (the chunk stops with an error otherwise), which is rounding error. The key values are $f(0) =$ 0.5 and $f(1) \approx$ 0.7311. At $x = 10$ and $x = -10$ the function is already close to its limits, $f(10) \approx$ 0.99995 and $f(-10) \approx$ 0.0000454. [Figure 6](#fig-function-profile-logistic) graphs $f$, $f'$ and ${\operatorname{log}\mathopen{}\left\{f\right\}\mathclose{}}$.
 >
 > Show code
 >
@@ -1143,9 +1246,9 @@ Last modified: 2026-12-29 19:40:10 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png "Figure 5: The logistic function, its derivative and its logarithm")
+> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png "Figure 6: The logistic function, its derivative and its logarithm")
 > >
-> > Figure 5: The logistic function, its derivative and its logarithm
+> > Figure 6: The logistic function, its derivative and its logarithm
 
 # 4 Tangent lines
 
@@ -1159,7 +1262,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The tangent line to** $x^2$ at $1$) For $f(x) = x^2$ at $c = 1$, $f(1) = 1$ and $f'(1) = 2$ ([Example 7](#exm-derivative)), so the tangent line is the graph of
+> **Example 13 (The tangent line to** $x^2$ at $1$) For $f(x) = x^2$ at $c = 1$, $f(1) = 1$ and $f'(1) = 2$ ([Example 8](#exm-derivative)), so the tangent line is the graph of
 >
 > $$\begin{aligned}
 > x
@@ -1176,7 +1279,7 @@ Last modified: 2026-12-29 19:40:10 (PST)
 
 For a [differentiable function](#def-differentiable) $f$ and a small step $\varepsilon$,
 
-$$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{10}$$
+$$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{11}$$
 
 > **NOTE:**
 >
@@ -1184,7 +1287,7 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{10}$$
 >
 > $$\hat{f}_w(\varepsilon) = f(w) + \varepsilon\,\frac{d }{d w}f(w)$$
 >
-> so [Equation 10](#eq-linear-approx) says $f(w + \varepsilon) \approx \hat{f}_w(\varepsilon)$ for small $\varepsilon$. [Figure 6](#fig-linear-approx) illustrates this approximation interactively for a [quadratic function](algebra-polynomials.llms.md#def-quadratic-polynomial).
+> so [Equation 11](#eq-linear-approx) says $f(w + \varepsilon) \approx \hat{f}_w(\varepsilon)$ for small $\varepsilon$. [Figure 7](#fig-linear-approx) illustrates this approximation interactively for a [quadratic function](algebra-polynomials.llms.md#def-quadratic-polynomial).
 
 > **NOTE:**
 >
@@ -1248,7 +1351,7 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{10}$$
 >
 > The dashed blue line is the tangent line ([Definition 19](#def-tangent-line)) at $w$; the red segment is the error of the prediction.
 >
-> Figure 6: The linear approximation [Equation 10](#eq-linear-approx) for $f(w) = w^2 - 4w + 7$, at any $w$ and step $\varepsilon$.
+> Figure 7: The linear approximation [Equation 11](#eq-linear-approx) for $f(w) = w^2 - 4w + 7$, at any $w$ and step $\varepsilon$.
 
 > **NOTE:**
 >
@@ -1295,7 +1398,7 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{10}$$
 
 > **NOTE:**
 >
-> *Solution 15*. At $x = \pi/4 + 0.01$, the [linear approximation](#def-linear-approximation) ([Equation 10](#eq-linear-approx)) gives:
+> *Solution 15*. At $x = \pi/4 + 0.01$, the [linear approximation](#def-linear-approximation) ([Equation 11](#eq-linear-approx)) gives:
 >
 > $$f(\pi/4 + 0.01) \approx (\pi + 1) + 3(0.01) = \pi + 1.03 \approx 4.171593$$
 

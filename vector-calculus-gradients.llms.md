@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:40:10 (PST)
+Last modified: 2026-12-30 08:13:57 (PST)
 
 This page moved to [Partial Derivatives and Gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html) in the Vector Calculus and Optimization for Data Science notes.
 
