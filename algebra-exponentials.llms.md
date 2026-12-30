@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:17:46 (PST)
+Last modified: 2026-12-29 15:45:14 (PST)
 
 # 1 Exponentials and Logarithms
 
@@ -303,6 +303,116 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
+> **Example 8 (The vapor pressure of mercury)** The [`pressure`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/pressure.html) data in R give the vapor pressure of mercury, in millimeters of mercury (mm), at 19 temperatures. The pressure is $b = 32.1$ mm at 220 °C, and $a = 247$ mm at 300 °C.
+>
+> The [ratio](algebra-sums.llms.md#def-ratio) of the two pressures is $\frac{a}{b} \approx 7.69$. The [logarithm](#def-natural-log) of that ratio is the difference of the two logarithms:
+>
+> $$\begin{aligned}
+> {\operatorname{log}\mathopen{}\left\{\frac{a}{b}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}
+> && \text{(quotient)}
+> \\
+> &\approx 5.51 - 3.47
+> && \text{(both logs)}
+> \\
+> &= 2.04
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The first step applies [the logarithm of a quotient](#cor-log-quot).
+>
+> In [Figure 2](#fig-log-quot-mercury), the marked dot at 300 °C is higher than the marked dot at 220 °C by that difference. The dashed segment marks that gap.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > marked_temperatures <- c(220, 300)
+> > mercury <- datasets::pressure |>
+> >   tibble::as_tibble() |>
+> >   dplyr::mutate(log_pressure = log(pressure))
+> > marked <- mercury |>
+> >   dplyr::filter(temperature %in% marked_temperatures)
+> > marked_heights <- marked |>
+> >   dplyr::pull(log_pressure)
+> > temperature_label <- "Temperature (degrees Celsius)"
+> > log_label <- "Logarithm of the pressure in mm"
+> >
+> > mercury |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = temperature, y = log_pressure) +
+> >   ggplot2::geom_point(colour = "#0072B2") +
+> >   ggplot2::annotate(
+> >     "segment",
+> >     x = marked_temperatures[[1]],
+> >     xend = marked_temperatures[[2]],
+> >     y = marked_heights[[1]],
+> >     yend = marked_heights[[1]],
+> >     colour = "grey60"
+> >   ) +
+> >   ggplot2::annotate(
+> >     "segment",
+> >     x = marked_temperatures[[2]],
+> >     xend = marked_temperatures[[2]],
+> >     y = marked_heights[[1]],
+> >     yend = marked_heights[[2]],
+> >     colour = "firebrick",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(data = marked, colour = "firebrick", size = 2.5) +
+> >   ggplot2::xlab(temperature_label) +
+> >   ggplot2::ylab(log_label)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import math
+> >
+> > import matplotlib.pyplot as plt
+> >
+> > # the temperatures and pressures in R's pressure data
+> > temperature = [20 * step for step in range(19)]
+> > vapor_pressure = [
+> >     0.0002, 0.0012, 0.006, 0.03, 0.09, 0.27, 0.75, 1.85, 4.2, 8.8,
+> >     17.3, 32.1, 57, 96, 157, 247, 376, 558, 806,
+> > ]
+> > log_pressure = [math.log(value) for value in vapor_pressure]
+> >
+> > marked_temperature = [220, 300]
+> > marked_rows = [temperature.index(value) for value in marked_temperature]
+> > low, high = [log_pressure[row] for row in marked_rows]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > dots = ax.scatter(temperature, log_pressure, color="#0072B2")
+> > level = ax.plot(marked_temperature, [low, low], color="0.6")
+> > gap = ax.plot(
+> >     [300, 300], [low, high],
+> >     color="firebrick", linestyle="dashed",
+> > )
+> > marks = ax.scatter(
+> >     marked_temperature, [low, high],
+> >     color="firebrick", zorder=3,
+> > )
+> > ax.set_xlabel("Temperature (degrees Celsius)")
+> > ax.set_ylabel("Logarithm of the pressure in mm")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Dots for the logarithm of mercury's vapor pressure at 19 temperatures from 0 to 360 degrees Celsius. The dots rise from about -8.5 to about 6.7, less and less steeply. The dots at 220 and 300 degrees are red, and a dashed red vertical segment at 300 degrees joins their two heights, about 3.5 and 5.5.](algebra-exponentials_files/figure-html/log-quot-mercury-r-1.png)](algebra-exponentials_files/figure-html/log-quot-mercury-r-1.png "Figure 2: The logarithm of the vapor pressure of mercury at each temperature. The dashed segment shows the logarithm of the ratio of the two marked pressures.")
+> >
+> > ## Python
+> >
+> > [![Dots for the logarithm of mercury's vapor pressure at 19 temperatures from 0 to 360 degrees Celsius. The dots rise from about -8.5 to about 6.7, less and less steeply. The dots at 220 and 300 degrees are red, and a dashed red vertical segment at 300 degrees joins their two heights, about 3.5 and 5.5.](algebra-exponentials_files/figure-html/log-quot-mercury-python-1.png)](algebra-exponentials_files/figure-html/log-quot-mercury-python-1.png "Figure 2: The logarithm of the vapor pressure of mercury at each temperature. The dashed segment shows the logarithm of the ratio of the two marked pressures.")
+> >
+> > Figure 2: The [logarithm](#def-natural-log) of the vapor pressure of mercury at each temperature. The dashed segment shows the logarithm of the [ratio](algebra-sums.llms.md#def-ratio) of the two marked pressures.
+
+> **NOTE:**
+>
 > **Corollary 2 (Logarithm of a reciprocal)** If $a > 0$, then the [natural logarithm](#def-natural-log) of $\frac{1}{a}$ is the negative of the natural logarithm of $a$:
 >
 > $${\operatorname{log}\mathopen{}\left\{\frac{1}{a}\right\}\mathclose{}} = -{\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}$$
@@ -327,7 +437,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The logarithm of** $\frac{1}{\text{e}}$) $$\begin{aligned}
+> **Example 9 (The logarithm of** $\frac{1}{\text{e}}$) $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\frac{1}{\text{e}}\right\}\mathclose{}}
 > &= -{\operatorname{log}\mathopen{}\left\{\text{e}\right\}\mathclose{}}
 > && \text{(logarithm of a reciprocal)}
@@ -371,7 +481,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 > recip_plot
 > ```
 >
-> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-3-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-3-1.png)
+> [![Two curves for x from 0.1 to 5. The solid curve, the natural logarithm of x, rises from below the horizontal axis, crosses it at x = 1 and passes through a dot at (e, 1). The dashed curve, the natural logarithm of 1 over x, is its mirror image across the horizontal axis: it falls, crosses the axis at x = 1 and passes through a dot at (e, -1).](algebra-exponentials_files/figure-html/unnamed-chunk-5-1.png)](algebra-exponentials_files/figure-html/unnamed-chunk-5-1.png)
 
 > **NOTE:**
 >
@@ -402,7 +512,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 > &= 3 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} + 2 {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}
 > && \text{(logarithm of a power)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > The last two steps are [Theorem 3](#thm-log-prod) and [Theorem 4](#thm-log-exp).
 
@@ -414,7 +524,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Expanding** ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$) [Equation 4](#eq-expand-logarithm) [expands the logarithm](#def-expand-logarithm) ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$ into $3 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} + 2 {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$. [Figure 2](#fig-expand-logarithm) lays three copies of ${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}$ and two of ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$ end to end, and they reach exactly as far as ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$.
+> **Example 10 (Expanding** ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$) [Equation 5](#eq-expand-logarithm) [expands the logarithm](#def-expand-logarithm) ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$ into $3 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} + 2 {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$. [Figure 3](#fig-expand-logarithm) lays three copies of ${\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}$ and two of ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$ end to end, and they reach exactly as far as ${\operatorname{log}\mathopen{}\left\{72\right\}\mathclose{}}$.
 >
 > Show code
 >
@@ -464,9 +574,9 @@ Last modified: 2026-12-29 12:17:46 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Two horizontal bars that start at 0 and end at the same place, about 4.28. The top bar is one piece, labeled log(72). The bottom bar is five pieces, three labeled log(2), each about 0.69 long, and two labeled log(3), each about 1.10 long.](algebra-exponentials_files/figure-html/fig-expand-logarithm-1.png)](algebra-exponentials_files/figure-html/fig-expand-logarithm-1.png "Figure 2: One bar for log(72), and three bars for log(2) and two for log(3) laid end to end")
+> > [![Two horizontal bars that start at 0 and end at the same place, about 4.28. The top bar is one piece, labeled log(72). The bottom bar is five pieces, three labeled log(2), each about 0.69 long, and two labeled log(3), each about 1.10 long.](algebra-exponentials_files/figure-html/fig-expand-logarithm-1.png)](algebra-exponentials_files/figure-html/fig-expand-logarithm-1.png "Figure 3: One bar for log(72), and three bars for log(2) and two for log(3) laid end to end")
 > >
-> > Figure 2: One bar for log(72), and three bars for log(2) and two for log(3) laid end to end
+> > Figure 3: One bar for log(72), and three bars for log(2) and two for log(3) laid end to end
 
 > **NOTE:**
 >
@@ -490,7 +600,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 > &= {\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}
 > && \text{(logarithm of a product)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > The two steps are [Theorem 4](#thm-log-exp) and [Theorem 3](#thm-log-prod). By [Theorem 1](#thm-exp-log-inverse), two positive numbers with the same logarithm are the same number, so $5 x^2 = 45$ and $x^2 = 9$. Since $x> 0$, $x= 3$.
 
@@ -502,7 +612,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Condensing** $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$) [Equation 5](#eq-condense-logarithm) [condenses the logarithms](#def-condense-logarithm) in $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ into ${\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}$. Condensing undoes [expanding a logarithm](#def-expand-logarithm): from right to left, the same equation starts from the single [logarithm](#def-natural-log) ${\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}$. [Figure 3](#fig-condense-logarithm) shows the [solution](algebra-polynomials.llms.md#def-equation-solution) $x= 3$ from [Exercise 2](#exr-condense-logarithm).
+> **Example 11 (Condensing** $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$) [Equation 6](#eq-condense-logarithm) [condenses the logarithms](#def-condense-logarithm) in $2 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ into ${\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}$. Condensing undoes [expanding a logarithm](#def-expand-logarithm): from right to left, the same equation starts from the single [logarithm](#def-natural-log) ${\operatorname{log}\mathopen{}\left\{5 x^2\right\}\mathclose{}}$. [Figure 4](#fig-condense-logarithm) shows the [solution](algebra-polynomials.llms.md#def-equation-solution) $x= 3$ from [Exercise 2](#exr-condense-logarithm).
 >
 > Show code
 >
@@ -524,9 +634,9 @@ Last modified: 2026-12-29 12:17:46 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A curve that rises quickly and then more slowly, for x from 0.5 to 5. A dashed horizontal line at log(45), about 3.81, meets it at a dot where x = 3.](algebra-exponentials_files/figure-html/fig-condense-logarithm-1.png)](algebra-exponentials_files/figure-html/fig-condense-logarithm-1.png "Figure 3: The curve of log(5x²), which reaches the height log(45) at x = 3")
+> > [![A curve that rises quickly and then more slowly, for x from 0.5 to 5. A dashed horizontal line at log(45), about 3.81, meets it at a dot where x = 3.](algebra-exponentials_files/figure-html/fig-condense-logarithm-1.png)](algebra-exponentials_files/figure-html/fig-condense-logarithm-1.png "Figure 4: The curve of log(5x²), which reaches the height log(45) at x = 3")
 > >
-> > Figure 3: The curve of log(5x²), which reaches the height log(45) at x = 3
+> > Figure 4: The curve of log(5x²), which reaches the height log(45) at x = 3
 
 # 5 Rules of exponents
 
@@ -538,7 +648,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Exponential of a sum)** With $a = 2$ and $b = 3$, ${\operatorname{exp}\mathopen{}\left\{2 + 3\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}} \approx 148.41$, and ${\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 7.3891 \cdot 20.0855 \approx 148.41$.
+> **Example 12 (Exponential of a sum)** With $a = 2$ and $b = 3$, ${\operatorname{exp}\mathopen{}\left\{2 + 3\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}} \approx 148.41$, and ${\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 7.3891 \cdot 20.0855 \approx 148.41$.
 
 > **NOTE:**
 >
@@ -548,7 +658,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Exponential of a difference)** With $a = 5$ and $b = 2$, ${\operatorname{exp}\mathopen{}\left\{5 - 2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 20.09$, and $\frac{{\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}}} \approx \frac{148.4132}{7.3891} \approx 20.09$.
+> **Example 13 (Exponential of a difference)** With $a = 5$ and $b = 2$, ${\operatorname{exp}\mathopen{}\left\{5 - 2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{3\right\}\mathclose{}} \approx 20.09$, and $\frac{{\operatorname{exp}\mathopen{}\left\{5\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{2\right\}\mathclose{}}} \approx \frac{148.4132}{7.3891} \approx 20.09$.
 
 > **NOTE:**
 >
@@ -568,7 +678,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Power of a sum)** With $a = 2$, $b = 3$, and $c = 4$,
+> **Example 14 (Power of a sum)** With $a = 2$, $b = 3$, and $c = 4$,
 >
 > $$\begin{aligned}
 > 2^{3+4} &= 2^7 \\
@@ -592,7 +702,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Power of a product)** With $a = 2$, $b = 3$, and $c = 2$,
+> **Example 15 (Power of a product)** With $a = 2$, $b = 3$, and $c = 2$,
 >
 > $$\begin{aligned}
 > (2 \cdot 3)^2 &= 6^2 \\
@@ -618,7 +728,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 15 (A negative base)** With $a = -1$, $b = 2$, and $c = \frac{1}{2}$:
+> **Example 16 (A negative base)** With $a = -1$, $b = 2$, and $c = \frac{1}{2}$:
 >
 > $$\begin{aligned}
 > a^{bc}
@@ -672,7 +782,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Contour lines of a bowl)** For $g(b, c) = b^2 + c^2$, the contour line at height $k = 4$ is $\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}$, the circle of radius $2$ around $(0, 0)$: for example,
+> **Example 17 (Contour lines of a bowl)** For $g(b, c) = b^2 + c^2$, the contour line at height $k = 4$ is $\mathopen{}\left\{(b, c) : b^2 + c^2 = 4\right\}\mathclose{}$, the circle of radius $2$ around $(0, 0)$: for example,
 >
 > $$\begin{aligned}
 > g(2, 0) &= 4 + 0 \\
@@ -730,7 +840,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 > > }
 > > ```
 > >
-> > Figure 4: The contour lines of $g(b, c) = b^2 + c^2$ at heights $1$, $4$ and $9$. The dots mark the points $(2, 0)$ and $(0, -2)$ of the example on the circle at height $4$.
+> > Figure 5: The contour lines of $g(b, c) = b^2 + c^2$ at heights $1$, $4$ and $9$. The dots mark the points $(2, 0)$ and $(0, -2)$ of the example on the circle at height $4$.
 
 > **NOTE:**
 >
@@ -864,7 +974,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 >
 > ## Python
 >
-> Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 4](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 16](#exm-contour-line) on the one at height $4$.
+> Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $g(b, c) = b^2 + c^2$, the surface whose [contour lines](#def-contour-line) are in [Figure 5](#fig-contour-line). The red circles are the contour lines at heights $1$, $4$ and $9$, and the dots are the points $(2, 0)$ and $(0, -2)$ of [Example 17](#exm-contour-line) on the one at height $4$.
 
 > **NOTE:**
 >
@@ -912,7 +1022,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 >
 > For $b < 0$, cases 4 and 5 come from $b^{c-1} = c$ as well: when $c - 1$ is even, $b^{c-1} > 0$, so $c$ must be positive; when $c - 1$ is odd, $b^{c-1} < 0$, so $c$ must be negative.
 >
-> See the red contours in [Figure 7](#fig-double-exponential2) for a visualization of the $b \ge 0$ cases.
+> See the red contours in [Figure 8](#fig-double-exponential2) for a visualization of the $b \ge 0$ cases.
 
 > **NOTE:**
 >
@@ -986,7 +1096,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 >   )
 > ```
 >
-> Figure 6: Graph of $b*c$ and $b^c$
+> Figure 7: Graph of $b*c$ and $b^c$
 
 > **NOTE:**
 >
@@ -1037,7 +1147,7 @@ Last modified: 2026-12-29 12:17:46 (PST)
 >   )
 > ```
 >
-> Figure 7: **Graph of** $b^c - b*c$. The red [contour lines](#def-contour-line) are at heights $0$ and $1$; the ones at height $0$ show where $b^c = b*c$.
+> Figure 8: **Graph of** $b^c - b*c$. The red [contour lines](#def-contour-line) are at heights $0$ and $1$; the ones at height $0$ show where $b^c = b*c$.
 
 > **NOTE:**
 >
@@ -1076,9 +1186,9 @@ Last modified: 2026-12-29 12:17:46 (PST)
 > bc \cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} &= b^c\cdot {\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}}
 > && \text{(logarithm of a power)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
-> The last line of [Equation 6](#eq-double-exp-log-scale) holds exactly when
+> The last line of [Equation 7](#eq-double-exp-log-scale) holds exactly when
 >
 > 1.  $a = 1$ (so that ${\operatorname{log}\mathopen{}\left\{a\right\}\mathclose{}} = 0$), or
 > 2.  $bc = b^c$ (see [Theorem 10](#thm-exp-vs-mult)).
