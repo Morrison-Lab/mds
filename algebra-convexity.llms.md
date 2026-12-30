@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 15:45:14 (PST)
+Last modified: 2026-12-29 19:40:10 (PST)
 
 # 1 Convex functions
 
@@ -128,6 +128,140 @@ Last modified: 2026-12-29 15:45:14 (PST)
 
 > **NOTE:**
 >
+> **Example 4 (Braking distances predicted from speeds)** The [`cars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html) data in R give the speeds and stopping distances of 50 cars in the 1920s. Let $n$ be this number of cars. Let $s_{i}$ be the speed of car $i$ in miles per hour, and let $d_{i}$ be its stopping distance in feet.
+>
+> Predict each distance by $b s_{i}$, for one number $b$ that all the cars share. Subtract each prediction from the distance. Let $f(b)$ be the [sum](algebra-sums.llms.md#def-summation) of the [squares](algebra-basics.llms.md#def-square) of these differences:
+>
+> $$\begin{aligned}
+> f(b)
+> &= \sum_{i=1}^n{\mathopen{}\left(d_{i} - b s_{i}\right)\mathclose{}}^2 \\
+> &\qquad \text{(definition)}
+> \\
+> &= \sum_{i=1}^nd_{i}^2 - 2 b \sum_{i=1}^ns_{i} d_{i} + b^2 \sum_{i=1}^ns_{i}^2 \\
+> &\qquad \text{(expand)}
+> \\
+> &= 124{,}903 - 76{,}964 b + 13{,}228 b^2 \\
+> &\qquad \text{(the data)}
+> \end{aligned}
+> \tag{3}$$
+>
+> The function $f$ is [strictly convex](#def-strictly-convex). To check, compare the [chord](#def-chord) of $f$ from $x$ to $y$ with the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $f$. As in [Equation 2](#eq-affine-not-strictly-convex), the first two terms add the same height to the chord as to the graph. Only the $b^2$ term leaves a difference. By [Equation 1](#eq-strictly-convex-square), that difference is
+>
+> $$\begin{aligned}
+> &t f(x) + (1 - t) f(y) - f(t x + (1 - t) y) \\
+> &\quad = 13{,}228 \, t (1 - t) (x - y)^2,
+> \end{aligned}
+> \tag{4}$$
+>
+> which is positive when $x \ne y$ and $t \in (0, 1)$.
+>
+> [Figure 1](#fig-convex-braking) draws the chord from $b = 1$ to $b = 5$. Halfway along, at $b = 3$, the chord has height 65,975 square feet, and the graph has height 13,063 square feet. The difference is 52,912 square feet, as [Equation 4](#eq-convex-braking-gap) gives with $t = \frac{1}{2}$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > multipliers <- seq(0, 6, by = 0.05)
+> > squared_sums <- datasets::cars |>
+> >   tibble::as_tibble() |>
+> >   tidyr::expand_grid(multiplier = multipliers) |>
+> >   dplyr::mutate(square = (dist - multiplier * speed)^2 / 1000) |>
+> >   dplyr::summarize(total = sum(square), .by = multiplier)
+> > chord_ends <- squared_sums |>
+> >   dplyr::filter(dplyr::near(multiplier, 1) | dplyr::near(multiplier, 5))
+> > lowest_total <- squared_sums |>
+> >   dplyr::filter(dplyr::near(multiplier, 3)) |>
+> >   dplyr::pull(total)
+> > chord_middle <- mean(chord_ends$total)
+> > multiplier_label <- "Multiplier, b (feet per mile per hour)"
+> > total_label <- "Sum of squares, f (1000 square feet)"
+> >
+> > squared_sums |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = multiplier, y = total) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::geom_line(
+> >     data = chord_ends,
+> >     colour = "#0072B2",
+> >     linewidth = 1
+> >   ) +
+> >   ggplot2::annotate(
+> >     "segment",
+> >     x = 3,
+> >     xend = 3,
+> >     y = lowest_total,
+> >     yend = chord_middle,
+> >     colour = "firebrick",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = chord_ends,
+> >     colour = "#0072B2",
+> >     size = 2.5
+> >   ) +
+> >   ggplot2::xlab(multiplier_label) +
+> >   ggplot2::ylab(total_label)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the speeds and stopping distances in R's cars data
+> > speed = [
+> >     4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13,
+> >     13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18,
+> >     18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25,
+> > ]
+> > distance = [
+> >     2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34,
+> >     34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56,
+> >     76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85,
+> > ]
+> >
+> >
+> > def sum_of_squares(b):
+> >     pairs = zip(speed, distance, strict=True)
+> >     squares = [(d - b * s) ** 2 for s, d in pairs]
+> >     return sum(squares) / 1000
+> >
+> >
+> > multipliers = [step / 20 for step in range(121)]
+> > totals = [sum_of_squares(b) for b in multipliers]
+> > ends = [1, 5]
+> > end_totals = [sum_of_squares(b) for b in ends]
+> > chord_middle = sum(end_totals) / 2
+> > lowest = sum_of_squares(3)
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+> > curve = ax.plot(multipliers, totals, color="black", linewidth=2)
+> > chord = ax.plot(
+> >     ends, end_totals,
+> >     color="#0072B2", linewidth=2, marker="o",
+> > )
+> > gap = ax.plot(
+> >     [3, 3], [lowest, chord_middle],
+> >     color="firebrick", linestyle="dashed",
+> > )
+> > ax.set_xlabel("Multiplier, b (feet per mile per hour)")
+> > ax.set_ylabel("Sum of squares, f (1000 square feet)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![A U-shaped curve of the sum of squares against the multiplier b, from 0 to 6. The curve is lowest near b = 3. A blue line joins the points of the curve at b = 1 and b = 5, and it lies over the curve between them. A dashed red vertical segment at b = 3 runs from the curve up to the blue line.](algebra-convexity_files/figure-html/convex-braking-r-1.png)](algebra-convexity_files/figure-html/convex-braking-r-1.png "Figure 1: The sum of squares f(b) (black) with its chord from b = 1 to b = 5 (blue).  The dashed segment is the difference between the chord and the graph at b = 3.")
+> >
+> > ## Python
+> >
+> > [![A U-shaped curve of the sum of squares against the multiplier b, from 0 to 6. The curve is lowest near b = 3. A blue line joins the points of the curve at b = 1 and b = 5, and it lies over the curve between them. A dashed red vertical segment at b = 3 runs from the curve up to the blue line.](algebra-convexity_files/figure-html/convex-braking-python-1.png)](algebra-convexity_files/figure-html/convex-braking-python-1.png "Figure 1: The sum of squares f(b) (black) with its chord from b = 1 to b = 5 (blue).  The dashed segment is the difference between the chord and the graph at b = 3.")
+> >
+> > Figure 1: The [sum](algebra-sums.llms.md#def-summation) of [squares](algebra-basics.llms.md#def-square) $f(b)$ (black) with its [chord](#def-chord) from $b = 1$ to $b = 5$ (blue). The dashed segment is the difference between the chord and the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) at $b = 3$.
+
+> **NOTE:**
+>
 > *Remark 2* (Which way a convex function bends). Every [chord](#def-chord) lies on or above the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [convex function](#def-convex-function), so the graph opens upward, like the graph of $x^2$ in [Remark 1](#rem-convex-chord-above-graph). Calculus courses call such a function “concave up”, and call a [concave function](#def-concave) “concave down” [\[3\]](#ref-wikipedia_convex_function). Some other texts call a convex function “convex down” and a concave function “convex up” [\[3\]](#ref-wikipedia_convex_function). So in those texts “convex up” describes a graph that opens downward, like the graph of $-x^2$.
 
 > **NOTE:**
@@ -136,7 +270,7 @@ Last modified: 2026-12-29 15:45:14 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (A function that is not convex)** The function in [Exercise 5 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min), $f(x) = x^3 - 3x$, is not convex. Take $x = -2$, $y = 0$, $t = \tfrac{1}{2}$. The point is $\tfrac{1}{2} \cdot (-2) + \tfrac{1}{2} \cdot 0 = -1$, where the graph has height
+> **Example 5 (A function that is not convex)** The function in [Exercise 5 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min), $f(x) = x^3 - 3x$, is not convex. Take $x = -2$, $y = 0$, $t = \tfrac{1}{2}$. The point is $\tfrac{1}{2} \cdot (-2) + \tfrac{1}{2} \cdot 0 = -1$, where the graph has height
 >
 > $$\begin{aligned}
 > f(-1) &= -1 + 3 \\
@@ -154,7 +288,7 @@ Last modified: 2026-12-29 15:45:14 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (A convex and a non-convex function)** $f(x) = (x - 2)^2$ is convex ([Definition 3](#def-convex-function)): by expanding the square, $f(t x + (1 - t) y) - t f(x) - (1 - t) f(y) = -t (1 - t) (x - y)^2 \le 0$. Its local minimizer $x^* = 2$ is also a global minimizer, since
+> **Example 6 (A convex and a non-convex function)** $f(x) = (x - 2)^2$ is convex ([Definition 3](#def-convex-function)): by expanding the square, $f(t x + (1 - t) y) - t f(x) - (1 - t) f(y) = -t (1 - t) (x - y)^2 \le 0$. Its local minimizer $x^* = 2$ is also a global minimizer, since
 >
 > $$\begin{aligned}
 > f(x) &= (x - 2)^2 \\
@@ -164,7 +298,7 @@ Last modified: 2026-12-29 15:45:14 (PST)
 >
 > for every $x$.
 >
-> Without convexity, a local minimizer need not be global: $f(x) = x^3 - 3x$ is not convex ([Example 4](#exm-cubic-not-convex)), and it has a local minimizer at $x^* = 1$ that is not global ([Exercise 5 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min)).
+> Without convexity, a local minimizer need not be global: $f(x) = x^3 - 3x$ is not convex ([Example 5](#exm-cubic-not-convex)), and it has a local minimizer at $x^* = 1$ that is not global ([Exercise 5 in Equalities, Inequalities and Minimizers](algebra-basics.llms.md#exr-local-vs-global-min)).
 
 > **NOTE:**
 >
@@ -204,7 +338,7 @@ Last modified: 2026-12-29 15:45:14 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (The average of the squares is at least the square of the average)** Take $f(x) = x^2$. It is convex by [Definition 3](#def-convex-function): for $t \in [0, 1]$, $$t x^2 + (1 - t) y^2 - \mathopen{}\left(t x + (1 - t) y\right)\mathclose{}^2 = t (1 - t) (x - y)^2 \ge 0.$$ Take the three points $x_1 = 1$, $x_2 = 2$, $x_3 = 6$, and the equal weights
+> **Example 7 (The average of the squares is at least the square of the average)** Take $f(x) = x^2$. It is convex by [Definition 3](#def-convex-function): for $t \in [0, 1]$, $$t x^2 + (1 - t) y^2 - \mathopen{}\left(t x + (1 - t) y\right)\mathclose{}^2 = t (1 - t) (x - y)^2 \ge 0.$$ Take the three points $x_1 = 1$, $x_2 = 2$, $x_3 = 6$, and the equal weights
 >
 > $$\begin{aligned}
 > w_1 &= w_2 \\
@@ -218,7 +352,7 @@ Last modified: 2026-12-29 15:45:14 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (The inequality reverses for concave functions). If $f$ is [concave](#def-concave), then $-f$ is convex, and applying [Theorem 2](#thm-jensen) to $-f$ reverses the inequality: $f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)$. For $f(x) = -x^2$ and the points in [Example 6](#exm-jensen), $f(3) = -9 \ge -\tfrac{41}{3}$.
+> *Remark 4* (The inequality reverses for concave functions). If $f$ is [concave](#def-concave), then $-f$ is convex, and applying [Theorem 2](#thm-jensen) to $-f$ reverses the inequality: $f\mathopen{}\left(\sum_i w_i x_i\right)\mathclose{} \ge \sum_i w_i f(x_i)$. For $f(x) = -x^2$ and the points in [Example 7](#exm-jensen), $f(3) = -9 \ge -\tfrac{41}{3}$.
 
 # 2 Infimum and supremum
 
@@ -238,7 +372,7 @@ mcs defines an [upper bound and a lower bound](https://morrison-lab.github.io/mc
 
 > **NOTE:**
 >
-> **Example 7 (Bounded and unbounded sets)**
+> **Example 8 (Bounded and unbounded sets)**
 >
 > - For $A = (0, 1]$, $1$, $2$, and $100$ are upper bounds, and $0$ and $-5$ are lower bounds, so $A$ is bounded. $0.5$ is not an upper bound, because $0.6 \in A$ and $0.6 > 0.5$.
 > - The natural numbers $\mathbb{N}= \mathopen{}\left\{1, 2, 3, \ldots\right\}\mathclose{}$ are bounded below, by $1$, but not bounded above: for any real number $u$, some natural number $n$ satisfies $n > u$.
@@ -256,7 +390,7 @@ mcs defines an [upper bound and a lower bound](https://morrison-lab.github.io/mc
 
 > **NOTE:**
 >
-> **Example 8 (Completeness for an interval)** For $A = (1, 2]$, the lower bounds of $A$ are the numbers $\ell\le 1$, and the largest of them is $1$. The upper bounds of $A$ are the numbers $u\ge 2$, and the smallest of them is $2$.
+> **Example 9 (Completeness for an interval)** For $A = (1, 2]$, the lower bounds of $A$ are the numbers $\ell\le 1$, and the largest of them is $1$. The upper bounds of $A$ are the numbers $u\ge 2$, and the smallest of them is $2$.
 
 > **NOTE:**
 >
@@ -281,7 +415,7 @@ mcs defines an [upper bound and a lower bound](https://morrison-lab.github.io/mc
 
 > **NOTE:**
 >
-> **Example 9 (Numerical examples of infimum)**
+> **Example 10 (Numerical examples of infimum)**
 >
 > - $\inf\{1, 2, 3\} = 1$, since $1$ is the smallest element.
 >
@@ -326,7 +460,7 @@ mcs defines an [upper bound and a lower bound](https://morrison-lab.github.io/mc
 
 > **NOTE:**
 >
-> **Example 10 (Numerical examples of supremum)**
+> **Example 11 (Numerical examples of supremum)**
 >
 > - $\sup\{1, 2, 3\} = 3$, since $3$ is the largest element.
 > - $\sup\{t \ge 0 : t < 0.5\} = 0.5$, even though $0.5$ itself is not in the set.
