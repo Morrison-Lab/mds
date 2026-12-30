@@ -33,6 +33,7 @@ gap_text <- format(chord_gap, big.mark = ",")
 ```
 
 The [`cars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html) data in R give the speeds and stopping distances of `r nrow(datasets::cars)` cars in the 1920s.
+Let $n$ be this number of cars.
 Let $s_{\iobs}$ be the speed of car $\iobs$ in miles per hour,
 and let $d_{\iobs}$ be its stopping distance in feet.
 
