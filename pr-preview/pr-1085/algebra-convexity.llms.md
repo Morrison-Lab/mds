@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 17:13:19 (PST)
+Last modified: 2026-12-29 17:40:23 (PST)
 
 # 1 Convex functions
 
@@ -155,7 +155,7 @@ Last modified: 2026-12-29 17:13:19 (PST)
 >
 > which is positive when $x \ne y$ and $t \in (0, 1)$.
 >
-> [Figure 1](#fig-convex-braking) draws the chord from $b = 1$ to $b = 5$. Halfway along, at $b = 3$, the chord has height 65,975, and the graph has height 13,063. The difference is 52,912, as [Equation 4](#eq-convex-braking-gap) gives with $t = \frac{1}{2}$.
+> [Figure 1](#fig-convex-braking) draws the chord from $b = 1$ to $b = 5$. Halfway along, at $b = 3$, the chord has height 65,975 square feet, and the graph has height 13,063 square feet. The difference is 52,912 square feet, as [Equation 4](#eq-convex-braking-gap) gives with $t = \frac{1}{2}$.
 >
 > > **NOTE:**
 > >
@@ -252,11 +252,11 @@ Last modified: 2026-12-29 17:13:19 (PST)
 > >
 > > ## R
 > >
-> > [![A U-shaped curve of the sum of squares against the multiplier b, from 0 to 6. The curve is lowest near b = 3. A blue line joins the points of the curve at b = 1 and b = 5, and it lies over the curve between them. A dashed red vertical segment at b = 3 runs from the curve up to the blue line.](algebra-convexity_files/figure-html/convex-braking-r-1.png)](algebra-convexity_files/figure-html/convex-braking-r-1.png "Figure 1: The sum of squares f(b) (black) with its chord from b = 1 to b = 5 (blue). The dashed segment is the difference between the chord and the graph at b = 3.")
+> > [![A U-shaped curve of the sum of squares against the multiplier b, from 0 to 6. The curve is lowest near b = 3. A blue line joins the points of the curve at b = 1 and b = 5, and it lies over the curve between them. A dashed red vertical segment at b = 3 runs from the curve up to the blue line.](algebra-convexity_files/figure-html/convex-braking-r-1.png)](algebra-convexity_files/figure-html/convex-braking-r-1.png "Figure 1: The sum of squares f(b) (black) with its chord from b = 1 to b = 5 (blue).  The dashed segment is the difference between the chord and the graph at b = 3.")
 > >
 > > ## Python
 > >
-> > [![A U-shaped curve of the sum of squares against the multiplier b, from 0 to 6. The curve is lowest near b = 3. A blue line joins the points of the curve at b = 1 and b = 5, and it lies over the curve between them. A dashed red vertical segment at b = 3 runs from the curve up to the blue line.](algebra-convexity_files/figure-html/convex-braking-python-1.png)](algebra-convexity_files/figure-html/convex-braking-python-1.png "Figure 1: The sum of squares f(b) (black) with its chord from b = 1 to b = 5 (blue). The dashed segment is the difference between the chord and the graph at b = 3.")
+> > [![A U-shaped curve of the sum of squares against the multiplier b, from 0 to 6. The curve is lowest near b = 3. A blue line joins the points of the curve at b = 1 and b = 5, and it lies over the curve between them. A dashed red vertical segment at b = 3 runs from the curve up to the blue line.](algebra-convexity_files/figure-html/convex-braking-python-1.png)](algebra-convexity_files/figure-html/convex-braking-python-1.png "Figure 1: The sum of squares f(b) (black) with its chord from b = 1 to b = 5 (blue).  The dashed segment is the difference between the chord and the graph at b = 3.")
 > >
 > > Figure 1: The [sum](algebra-sums.llms.md#def-summation) of [squares](algebra-basics.llms.md#def-square) $f(b)$ (black) with its [chord](#def-chord) from $b = 1$ to $b = 5$ (blue). The dashed segment is the difference between the chord and the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) at $b = 3$.
 
