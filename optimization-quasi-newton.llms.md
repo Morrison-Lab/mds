@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:26:42 (PST)
+Last modified: 2026-12-31 11:59:58 (PST)
 
 This page moved to [Quasi-Newton Methods](https://morrison-lab.github.io/vcods/optimization-quasi-newton.html) in the Vector Calculus and Optimization for Data Science notes.
 

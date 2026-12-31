@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:26:42 (PST)
+Last modified: 2026-12-31 11:59:58 (PST)
 
 # 1 Equalities
 
@@ -590,6 +590,129 @@ You are welcome to switch between decimal and percent notation freely; just make
 >
 > **Example 16 (The negative part of the identity function)** For $f(x) = x$ on $\mathbb{R}$, the [negative part](#def-negative-part) is $f^{-}(x) = \max\mathopen{}\left\{-x, 0\right\}\mathclose{}$. At $x = 3$, $f^{-}(3) = \max\mathopen{}\left\{-3, 0\right\}\mathclose{} = 0$, and at $x = -2$, $f^{-}(-2) = \max\mathopen{}\left\{2, 0\right\}\mathclose{} = 2$.
 
+> **NOTE:**
+>
+> **Example 17 (The rises and falls of Lake Huron)** The [`LakeHuron`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/LakeHuron.html) data in R give the level of Lake Huron, in feet, once a year from 1875 to 1972. Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of years from 1876 to 1972. For a year $s$ in $S$, let $f(s)$ be the level in year $s$ minus the level in the year before.
+>
+> The [positive part](#def-positive-negative-parts) $f^{+}(s)$ is how far the lake rose in year $s$, and the [negative part](#def-negative-part) $f^{-}(s)$ is how far it fell:
+>
+> - The largest rise was in 1960, with $f(1960) = 1.97$. So $f^{+}(1960) = 1.97$ and $f^{-}(1960) = 0$.
+> - The largest fall was in 1931, with $f(1931) = -2.1$. So $f^{+}(1931) = 0$ and $f^{-}(1931) = 2.1$.
+>
+> The change in each year is the positive part minus the negative part:
+>
+> - If the lake rose or stayed level, the negative part is zero, and the change equals the positive part.
+> - If the lake fell, the positive part is zero, and the change is the negative part with a minus sign.
+>
+> Add up the changes of all the years, in feet:
+>
+> $$\begin{aligned}
+> \sum_{s \in S} f(s)
+> &= \sum_{s \in S} f^{+}(s) - \sum_{s \in S} f^{-}(s)
+> && \text{(positive and negative parts)}
+> \\
+> &= 28.19 - 28.61
+> && \text{(add each kind)}
+> \\
+> &= -0.42.
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The lake rose by 28.19 feet in all and fell by 28.61 feet in all. It ended only 0.42 feet below its first level, going from 580.38 feet in 1875 to 579.96 feet in 1972. [Figure 4](#fig-parts-lake-huron) shows the change in each year.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > level_changes <- diff(datasets::LakeHuron) |>
+> >   as.numeric()
+> > direction_names <- c("rise", "fall")
+> > directions <- ifelse(level_changes > 0, "rise", "fall") |>
+> >   factor(levels = direction_names)
+> > lake_changes <- tibble::tibble(
+> >   year = 1876:1972,
+> >   change = level_changes,
+> >   direction = directions
+> > )
+> > direction_colors <- c(
+> >   rise = "steelblue",
+> >   fall = "darkorange"
+> > )
+> > year_label <- "Year"
+> > change_label <- "Change in level (feet)"
+> >
+> > lake_changes |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = year,
+> >     y = change,
+> >     fill = direction
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::geom_hline(yintercept = 0) +
+> >   ggplot2::scale_fill_manual(values = direction_colors) +
+> >   ggplot2::labs(fill = NULL) +
+> >   ggplot2::xlab(year_label) +
+> >   ggplot2::ylab(change_label) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the level of Lake Huron in each year from 1875 to 1972, in feet
+> > levels = [
+> >     580.38, 581.86, 580.97, 580.80, 579.79, 580.39, 580.42, 580.82,
+> >     581.40, 581.32, 581.44, 581.68, 581.17, 580.53, 580.01, 579.91,
+> >     579.14, 579.16, 579.55, 579.67, 578.44, 578.24, 579.10, 579.09,
+> >     579.35, 578.82, 579.32, 579.01, 579.00, 579.80, 579.83, 579.72,
+> >     579.89, 580.01, 579.37, 578.69, 578.19, 578.67, 579.55, 578.92,
+> >     578.09, 579.37, 580.13, 580.14, 579.51, 579.24, 578.66, 578.86,
+> >     578.05, 577.79, 576.75, 576.75, 577.82, 578.64, 580.58, 579.48,
+> >     577.38, 576.90, 576.94, 576.24, 576.84, 576.85, 576.90, 577.79,
+> >     578.18, 577.51, 577.23, 578.42, 579.61, 579.05, 579.26, 579.22,
+> >     579.38, 579.10, 577.95, 578.12, 579.75, 580.85, 580.41, 579.96,
+> >     579.61, 578.76, 578.18, 577.21, 577.13, 579.10, 578.25, 577.91,
+> >     576.89, 575.96, 576.80, 577.68, 578.38, 578.52, 579.74, 579.31,
+> >     579.89, 579.96,
+> > ]
+> > years = range(1876, 1973)
+> > later_levels = levels[1:]
+> > earlier_levels = levels[:-1]
+> > changes = [
+> >     later - earlier
+> >     for later, earlier in zip(later_levels, earlier_levels, strict=True)
+> > ]
+> > rises = [max(change, 0) for change in changes]
+> > falls = [max(-change, 0) for change in changes]
+> > falls_below = [-fall for fall in falls]
+> >
+> > fig, ax = plt.subplots(figsize=(7, 3.8), layout="constrained")
+> > rise_bars = ax.bar(years, rises, color="steelblue", label="rise")
+> > fall_bars = ax.bar(
+> >     years, falls_below, color="darkorange", label="fall"
+> > )
+> > zero_line = ax.axhline(0, color="black", linewidth=1)
+> > ax.set_xlabel("Year")
+> > ax.set_ylabel("Change in level (feet)")
+> > legend = fig.legend(loc="outside lower center", ncols=2)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Bars for the years 1876 to 1972 on a horizontal line at 0. Blue bars above the line are rises and orange bars below it are falls. Rises and falls alternate in short runs. The tallest blue bar is about 2 feet, in 1960, and the longest orange bar is about 2.1 feet, in 1931.](algebra-basics_files/figure-html/parts-lake-huron-r-1.png)](algebra-basics_files/figure-html/parts-lake-huron-r-1.png "Figure 4: The change in the level of Lake Huron in each year. A bar above 0 is f^{+}(s), and a bar below 0 reaches down to -f^{-}(s).")
+> >
+> > ## Python
+> >
+> > [![Bars for the years 1876 to 1972 on a horizontal line at 0. Blue bars above the line are rises and orange bars below it are falls. Rises and falls alternate in short runs. The tallest blue bar is about 2 feet, in 1960, and the longest orange bar is about 2.1 feet, in 1931.](algebra-basics_files/figure-html/parts-lake-huron-python-1.png)](algebra-basics_files/figure-html/parts-lake-huron-python-1.png "Figure 4: The change in the level of Lake Huron in each year. A bar above 0 is f^{+}(s), and a bar below 0 reaches down to -f^{-}(s).")
+> >
+> > Figure 4: The change in the level of Lake Huron in each year. A bar above $0$ is $f^{+}(s)$, and a bar below $0$ reaches down to $-f^{-}(s)$.
+
 # 7 Global and local minimizers
 
 > **NOTE:**
@@ -662,7 +785,7 @@ You are welcome to switch between decimal and percent notation freely; just make
 
 > **NOTE:**
 >
-> **Example 17 (A point that is not a local minimizer)** For $f(x) = x^3 - 3x$, the point $x = -1$ is not a local minimizer. For any $t$,
+> **Example 18 (A point that is not a local minimizer)** For $f(x) = x^3 - 3x$, the point $x = -1$ is not a local minimizer. For any $t$,
 >
 > $$\begin{aligned}
 > f(-1 + t)

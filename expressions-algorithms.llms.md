@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:26:42 (PST)
+Last modified: 2026-12-31 11:59:58 (PST)
 
 This page moved to [Expressions and Algorithms](https://morrison-lab.github.io/mcs/expressions-algorithms.html) in the Math for Computer Science notes.
 

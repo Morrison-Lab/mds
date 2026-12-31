@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:26:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 11:59:55 (PST)</p>
 </section><section class="slide level2"></section><section id="equalities" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Equalities</h2>
 </section><section class="slide level2"><aside class="notes"><p>Mastery of <a href="https://en.wikipedia.org/wiki/Elementary_algebra">Elementary Algebra</a> (a.k.a. “College Algebra”) is a prerequisite for calculus, which is in turn a prerequisite for most statistics and data science courses. Nevertheless, each year, some students are still uncomfortable with algebraic manipulations of mathematical formulas. Therefore, I include this section as a quick reference.</p>
@@ -924,6 +924,139 @@ f^{-}(s) \stackrel{\text{def}}{=}\max\mathopen{}\left\{-f(s), 0\right\}\mathclos
 </section><section class="slide level2"><div id="exm-negative-part" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (The negative part of the identity function)</strong></span> For <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\(\mathbb{R}\)</span>, the <a href="#/def-negative-part">negative part</a> is <span class="math inline">\(f^{-}(x) = \max\mathopen{}\left\{-x, 0\right\}\mathclose{}\)</span>. At <span class="math inline">\(x = 3\)</span>, <span class="math inline">\(f^{-}(3) = \max\mathopen{}\left\{-3, 0\right\}\mathclose{} = 0\)</span>, and at <span class="math inline">\(x = -2\)</span>, <span class="math inline">\(f^{-}(-2) = \max\mathopen{}\left\{2, 0\right\}\mathclose{} = 2\)</span>.</p>
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f, s and S are the letters of the two definitions that the example applies, and the example says what each one stands for --><div id="exm-parts-lake-huron" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (The rises and falls of Lake Huron)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/LakeHuron.html"><code>LakeHuron</code></a> data in R give the level of Lake Huron, in feet, once a year from 1875 to 1972. Let <span class="math inline">\(S\)</span> be the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of years from 1876 to 1972. For a year <span class="math inline">\(s\)</span> in <span class="math inline">\(S\)</span>, let <span class="math inline">\(f(s)\)</span> be the level in year <span class="math inline">\(s\)</span> minus the level in the year before.</p>
+<p>The <a href="#/def-positive-negative-parts">positive part</a> <span class="math inline">\(f^{+}(s)\)</span> is how far the lake rose in year <span class="math inline">\(s\)</span>, and the <a href="#/def-negative-part">negative part</a> <span class="math inline">\(f^{-}(s)\)</span> is how far it fell:</p>
+<ul>
+<li>The largest rise was in 1960, with <span class="math inline">\(f(1960) = 1.97\)</span>. So <span class="math inline">\(f^{+}(1960) = 1.97\)</span> and <span class="math inline">\(f^{-}(1960) = 0\)</span>.</li>
+<li>The largest fall was in 1931, with <span class="math inline">\(f(1931) = -2.1\)</span>. So <span class="math inline">\(f^{+}(1931) = 0\)</span> and <span class="math inline">\(f^{-}(1931) = 2.1\)</span>.</li>
+</ul>
+<p>The change in each year is the positive part minus the negative part:</p>
+<ul>
+<li>If the lake rose or stayed level, the negative part is zero, and the change equals the positive part.</li>
+<li>If the lake fell, the positive part is zero, and the change is the negative part with a minus sign.</li>
+</ul>
+<p>Add up the changes of all the years, in feet:</p>
+<p><span id="eq-lake-huron-net-change"><span class="math display">\[
+\begin{aligned}
+\sum_{s \in S} f(s)
+&amp;= \sum_{s \in S} f^{+}(s) - \sum_{s \in S} f^{-}(s)
+&amp;&amp; \text{(positive and negative parts)}
+\\
+&amp;= 28.19 - 28.61
+&amp;&amp; \text{(add each kind)}
+\\
+&amp;= -0.42.
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>The lake rose by 28.19 feet in all and fell by 28.61 feet in all. It ended only 0.42 feet below its first level, going from 580.38 feet in 1875 to 579.96 feet in 1972. <a href="#/fig-parts-lake-huron" class="quarto-xref">Figure&nbsp;4</a> shows the change in each year.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>level_changes <span class="ot">&lt;-</span> <span class="fu">diff</span>(datasets<span class="sc">::</span>LakeHuron) <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="fu">as.numeric</span>()</span>
+<span id="cb4-3"><a aria-label="3"></a>direction_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"rise"</span>, <span class="st">"fall"</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>directions <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(level_changes <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"rise"</span>, <span class="st">"fall"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">factor</span>(<span class="at">levels =</span> direction_names)</span>
+<span id="cb4-6"><a aria-label="6"></a>lake_changes <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="at">year =</span> <span class="dv">1876</span><span class="sc">:</span><span class="dv">1972</span>,</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="at">change =</span> level_changes,</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="at">direction =</span> directions</span>
+<span id="cb4-10"><a aria-label="10"></a>)</span>
+<span id="cb4-11"><a aria-label="11"></a>direction_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">rise =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">fall =</span> <span class="st">"darkorange"</span></span>
+<span id="cb4-14"><a aria-label="14"></a>)</span>
+<span id="cb4-15"><a aria-label="15"></a>year_label <span class="ot">&lt;-</span> <span class="st">"Year"</span></span>
+<span id="cb4-16"><a aria-label="16"></a>change_label <span class="ot">&lt;-</span> <span class="st">"Change in level (feet)"</span></span>
+<span id="cb4-17"><a aria-label="17"></a></span>
+<span id="cb4-18"><a aria-label="18"></a>lake_changes <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-21"><a aria-label="21"></a>    <span class="at">x =</span> year,</span>
+<span id="cb4-22"><a aria-label="22"></a>    <span class="at">y =</span> change,</span>
+<span id="cb4-23"><a aria-label="23"></a>    <span class="at">fill =</span> direction</span>
+<span id="cb4-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> direction_colors) <span class="sc">+</span></span>
+<span id="cb4-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb4-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(year_label) <span class="sc">+</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(change_label) <span class="sc">+</span></span>
+<span id="cb4-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="co"># the level of Lake Huron in each year from 1875 to 1972, in feet</span></span>
+<span id="cb5-4"><a aria-label="4"></a>levels <span class="op">=</span> [</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="fl">580.38</span>, <span class="fl">581.86</span>, <span class="fl">580.97</span>, <span class="fl">580.80</span>, <span class="fl">579.79</span>, <span class="fl">580.39</span>, <span class="fl">580.42</span>, <span class="fl">580.82</span>,</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="fl">581.40</span>, <span class="fl">581.32</span>, <span class="fl">581.44</span>, <span class="fl">581.68</span>, <span class="fl">581.17</span>, <span class="fl">580.53</span>, <span class="fl">580.01</span>, <span class="fl">579.91</span>,</span>
+<span id="cb5-7"><a aria-label="7"></a>    <span class="fl">579.14</span>, <span class="fl">579.16</span>, <span class="fl">579.55</span>, <span class="fl">579.67</span>, <span class="fl">578.44</span>, <span class="fl">578.24</span>, <span class="fl">579.10</span>, <span class="fl">579.09</span>,</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="fl">579.35</span>, <span class="fl">578.82</span>, <span class="fl">579.32</span>, <span class="fl">579.01</span>, <span class="fl">579.00</span>, <span class="fl">579.80</span>, <span class="fl">579.83</span>, <span class="fl">579.72</span>,</span>
+<span id="cb5-9"><a aria-label="9"></a>    <span class="fl">579.89</span>, <span class="fl">580.01</span>, <span class="fl">579.37</span>, <span class="fl">578.69</span>, <span class="fl">578.19</span>, <span class="fl">578.67</span>, <span class="fl">579.55</span>, <span class="fl">578.92</span>,</span>
+<span id="cb5-10"><a aria-label="10"></a>    <span class="fl">578.09</span>, <span class="fl">579.37</span>, <span class="fl">580.13</span>, <span class="fl">580.14</span>, <span class="fl">579.51</span>, <span class="fl">579.24</span>, <span class="fl">578.66</span>, <span class="fl">578.86</span>,</span>
+<span id="cb5-11"><a aria-label="11"></a>    <span class="fl">578.05</span>, <span class="fl">577.79</span>, <span class="fl">576.75</span>, <span class="fl">576.75</span>, <span class="fl">577.82</span>, <span class="fl">578.64</span>, <span class="fl">580.58</span>, <span class="fl">579.48</span>,</span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="fl">577.38</span>, <span class="fl">576.90</span>, <span class="fl">576.94</span>, <span class="fl">576.24</span>, <span class="fl">576.84</span>, <span class="fl">576.85</span>, <span class="fl">576.90</span>, <span class="fl">577.79</span>,</span>
+<span id="cb5-13"><a aria-label="13"></a>    <span class="fl">578.18</span>, <span class="fl">577.51</span>, <span class="fl">577.23</span>, <span class="fl">578.42</span>, <span class="fl">579.61</span>, <span class="fl">579.05</span>, <span class="fl">579.26</span>, <span class="fl">579.22</span>,</span>
+<span id="cb5-14"><a aria-label="14"></a>    <span class="fl">579.38</span>, <span class="fl">579.10</span>, <span class="fl">577.95</span>, <span class="fl">578.12</span>, <span class="fl">579.75</span>, <span class="fl">580.85</span>, <span class="fl">580.41</span>, <span class="fl">579.96</span>,</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="fl">579.61</span>, <span class="fl">578.76</span>, <span class="fl">578.18</span>, <span class="fl">577.21</span>, <span class="fl">577.13</span>, <span class="fl">579.10</span>, <span class="fl">578.25</span>, <span class="fl">577.91</span>,</span>
+<span id="cb5-16"><a aria-label="16"></a>    <span class="fl">576.89</span>, <span class="fl">575.96</span>, <span class="fl">576.80</span>, <span class="fl">577.68</span>, <span class="fl">578.38</span>, <span class="fl">578.52</span>, <span class="fl">579.74</span>, <span class="fl">579.31</span>,</span>
+<span id="cb5-17"><a aria-label="17"></a>    <span class="fl">579.89</span>, <span class="fl">579.96</span>,</span>
+<span id="cb5-18"><a aria-label="18"></a>]</span>
+<span id="cb5-19"><a aria-label="19"></a>years <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1876</span>, <span class="dv">1973</span>)</span>
+<span id="cb5-20"><a aria-label="20"></a>later_levels <span class="op">=</span> levels[<span class="dv">1</span>:]</span>
+<span id="cb5-21"><a aria-label="21"></a>earlier_levels <span class="op">=</span> levels[:<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb5-22"><a aria-label="22"></a>changes <span class="op">=</span> [</span>
+<span id="cb5-23"><a aria-label="23"></a>    later <span class="op">-</span> earlier</span>
+<span id="cb5-24"><a aria-label="24"></a>    <span class="cf">for</span> later, earlier <span class="kw">in</span> <span class="bu">zip</span>(later_levels, earlier_levels, strict<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-25"><a aria-label="25"></a>]</span>
+<span id="cb5-26"><a aria-label="26"></a>rises <span class="op">=</span> [<span class="bu">max</span>(change, <span class="dv">0</span>) <span class="cf">for</span> change <span class="kw">in</span> changes]</span>
+<span id="cb5-27"><a aria-label="27"></a>falls <span class="op">=</span> [<span class="bu">max</span>(<span class="op">-</span>change, <span class="dv">0</span>) <span class="cf">for</span> change <span class="kw">in</span> changes]</span>
+<span id="cb5-28"><a aria-label="28"></a>falls_below <span class="op">=</span> [<span class="op">-</span>fall <span class="cf">for</span> fall <span class="kw">in</span> falls]</span>
+<span id="cb5-29"><a aria-label="29"></a></span>
+<span id="cb5-30"><a aria-label="30"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb5-31"><a aria-label="31"></a>rise_bars <span class="op">=</span> ax.bar(years, rises, color<span class="op">=</span><span class="st">"steelblue"</span>, label<span class="op">=</span><span class="st">"rise"</span>)</span>
+<span id="cb5-32"><a aria-label="32"></a>fall_bars <span class="op">=</span> ax.bar(</span>
+<span id="cb5-33"><a aria-label="33"></a>    years, falls_below, color<span class="op">=</span><span class="st">"darkorange"</span>, label<span class="op">=</span><span class="st">"fall"</span></span>
+<span id="cb5-34"><a aria-label="34"></a>)</span>
+<span id="cb5-35"><a aria-label="35"></a>zero_line <span class="op">=</span> ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-36"><a aria-label="36"></a>ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb5-37"><a aria-label="37"></a>ax.set_ylabel(<span class="st">"Change in level (feet)"</span>)</span>
+<span id="cb5-38"><a aria-label="38"></a>legend <span class="op">=</span> fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb5-39"><a aria-label="39"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-parts-lake-huron" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-parts-lake-huron-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The change in the level of Lake Huron in each year. A bar above <span class="math inline">\(0\)</span> is <span class="math inline">\(f^{+}(s)\)</span>, and a bar below <span class="math inline">\(0\)</span> reaches down to <span class="math inline">\(-f^{-}(s)\)</span>.
+</figcaption><div aria-describedby="fig-parts-lake-huron-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-basics_files/figure-revealjs/parts-lake-huron-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The change in the level of Lake Huron in each year. A bar above 0 is f^{+}(s), and a bar below 0 reaches down to -f^{-}(s)."><img data-src="algebra-basics_files/figure-revealjs/parts-lake-huron-r-1.png" alt="Bars for the years 1876 to 1972 on a horizontal line at 0. Blue bars above the line are rises and orange bars below it are falls. Rises and falls alternate in short runs. The tallest blue bar is about 2 feet, in 1960, and the longest orange bar is about 2.1 feet, in 1931." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-basics_files/figure-revealjs/parts-lake-huron-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: The change in the level of Lake Huron in each year. A bar above 0 is f^{+}(s), and a bar below 0 reaches down to -f^{-}(s)."><img data-src="algebra-basics_files/figure-revealjs/parts-lake-huron-python-1.png" alt="Bars for the years 1876 to 1972 on a horizontal line at 0. Blue bars above the line are rises and orange bars below it are falls. Rises and falls alternate in short runs. The tallest blue bar is about 2 feet, in 1960, and the longest orange bar is about 2.1 feet, in 1931." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section id="sec-minimizers" class="slide level2" data-number="7"><h2>
 <span class="header-section-number">7</span> Global and local minimizers</h2>
 </section><section class="slide level2 scrollable"><div id="exr-local-vs-global-min" class="theorem exercise">
@@ -999,7 +1132,7 @@ f(-n) &amp;= -n^3 + 3n \\
 <p>The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> fails. In <a href="#/exr-local-vs-global-min" class="quarto-xref">Exercise&nbsp;5</a>, <span class="math inline">\(x^* = 1\)</span> is a local minimizer of <span class="math inline">\(f(x) = x^3 - 3x\)</span> (take <span class="math inline">\(\delta= 1\)</span>), but not a global one.</p>
 </div>
 </section><section class="slide level2"><div id="exm-not-local-minimizer" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (A point that is not a local minimizer)</strong></span> For <span class="math inline">\(f(x) = x^3 - 3x\)</span>, the point <span class="math inline">\(x = -1\)</span> is not a local minimizer. For any <span class="math inline">\(t\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 18 (A point that is not a local minimizer)</strong></span> For <span class="math inline">\(f(x) = x^3 - 3x\)</span>, the point <span class="math inline">\(x = -1\)</span> is not a local minimizer. For any <span class="math inline">\(t\)</span>,</p>
 <p><span id="eqn-6e054e17" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 f(-1 + t)
