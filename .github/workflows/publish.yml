@@ -57,5 +57,11 @@ jobs:
       parallel-formats: true
       per-file-shards: 4
       timeout-minutes: 180
+      # Quarto prints this warning for pages whose {ojs} chunks come in through
+      # includes; it only says that line numbers in an OJS error message may be
+      # off, and the pages render correctly. gha turns each render warning not
+      # listed here into an annotation, which fails the annotation gate
+      # (mds#1095). Keep in step with preview.yml.
+      allow-render-warnings: 'OJS block count mismatch\. Line number reporting is likely to be wrong'
       freeze-cache: true
       checkout-submodules: true
