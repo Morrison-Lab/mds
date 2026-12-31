@@ -1,0 +1,101 @@
+::: {#fig-lynx-powers}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lynx-powers-r
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 4.5
+#| fig-alt: >-
+#|   Eleven points of the complex plane, joined in order and numbered 0 to 10.
+#|   They start at 1 on the horizontal axis and spiral counterclockwise around
+#|   0, closer to it each time. Point 10 has gone around once and lies a
+#|   little above the horizontal axis, at about 0.23 on that axis.
+exponents <- 0:10
+powers <- lynx_root^exponents
+spiral <- tibble::tibble(
+  exponent = exponents,
+  power = powers
+)
+spiral <- spiral |>
+  dplyr::mutate(
+    real_part = Re(power),
+    imaginary_part = Im(power)
+  )
+spiral <- labelled::set_variable_labels(
+  spiral,
+  real_part = "Real part",
+  imaginary_part = "Imaginary part"
+)
+
+spiral |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = real_part,
+    y = imaginary_part
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 0,
+    colour = "grey60"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 0,
+    colour = "grey60"
+  ) +
+  ggplot2::geom_path(colour = "#0072B2") +
+  ggplot2::geom_point(
+    colour = "#0072B2",
+    size = 2
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = exponent),
+    nudge_x = 0.05,
+    nudge_y = 0.04
+  ) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: lynx-powers-python
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 4.5
+#| fig-alt: >-
+#|   Eleven points of the complex plane, joined in order and numbered 0 to 10.
+#|   They start at 1 on the horizontal axis and spiral counterclockwise around
+#|   0, closer to it each time. Point 10 has gone around once and lies a
+#|   little above the horizontal axis, at about 0.23 on that axis.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# 0.69 is half of 1.38, and the powers use the root before rounding
+half_last = 1.38 / 2
+root_imaginary = np.sqrt(0.75 - half_last**2)
+lynx_root = half_last + 1j * root_imaginary
+exponents = np.arange(11)
+powers = lynx_root**exponents
+
+fig, ax = plt.subplots(figsize=(5, 4.5), layout="constrained")
+ax.axhline(0, color="darkgrey", linewidth=1)
+ax.axvline(0, color="darkgrey", linewidth=1)
+spiral = ax.plot(powers.real, powers.imag, marker="o", color="#0072B2")
+for exponent in exponents:
+    label_x = powers.real[exponent] + 0.03
+    label_y = powers.imag[exponent] + 0.03
+    number = ax.text(label_x, label_y, f"{exponent}")
+ax.set_aspect("equal")
+x_title = ax.set_xlabel("Real part")
+y_title = ax.set_ylabel("Imaginary part")
+plt.show()
+```
+
+:::
+
+The [powers](#def-power) $\polyroot^0, \polyroot^1, \ldots, \polyroot^{10}$ of the [root](#def-polynomial-root) $\polyroot$, numbered by their [exponents](#def-power-exponent).
+
+:::
