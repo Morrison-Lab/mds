@@ -1,0 +1,189 @@
+<!-- check-literal-math-letters: ignore-file: the letters are those of the Riemann sum definition, which the example cites -->
+
+:::{#exm-riemann-sum-theophylline}
+#### Two Riemann sums for a drug's concentration in the blood
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+one_person <- datasets::Theoph |>
+  tibble::as_tibble() |>
+  dplyr::filter(Subject == "1")
+sample_hours <- one_person$Time
+sample_conc <- one_person$conc
+sample_count <- nrow(one_person)
+part_count <- sample_count - 1
+part_widths <- diff(sample_hours)
+left_conc <- head(sample_conc, -1)
+right_conc <- tail(sample_conc, -1)
+left_areas <- left_conc * part_widths
+right_areas <- right_conc * part_widths
+left_sum <- sum(left_areas)
+right_sum <- sum(right_areas)
+sum_gap <- left_sum - right_sum
+last_gap <- left_areas[part_count] - right_areas[part_count]
+stopifnot(
+  part_widths[part_count] == max(part_widths),
+  which.max(sample_conc) == 4,
+  left_sum > right_sum
+)
+```
+
+The [`Theoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html) data in R come from a study of the asthma drug theophylline.
+One person took a dose and then gave `r sample_count` blood samples in about a day.
+Let $f(x)$ be the concentration of the drug in the blood, in milligrams per liter, $x$ hours after the dose.
+The [definite integral](#def-riemann-integral) of $f$ is the area under the concentration curve.
+
+The hours of the samples, $x_0$ to $x_{`r part_count`}$,
+form a [partition](#def-partition) of $[0, `r sample_hours[sample_count]`]$ into `r part_count` subintervals.
+The value of $f$ is known only at those hours,
+so each [sample point](#def-sample-point) is an end of its subinterval.
+The left ends and the right ends give two [Riemann sums](#def-riemann-sum):
+
+$$
+\ba
+\sumto{i}{`r part_count`} f(x_{i-1})\,\change x_i &\approx `r round(left_sum, 1)`
+\\
+\sumto{i}{`r part_count`} f(x_i)\,\change x_i &\approx `r round(right_sum, 1)`
+\ea
+$$ {#eq-riemann-sum-theophylline}
+
+Their unit is milligrams per liter times hours.
+@fig-riemann-sum-theophylline draws each [sum](algebra-sums.qmd#def-summation) as the total area of its rectangles.
+
+The two sums differ by about `r round(sum_gap, 1)`,
+and the last subinterval accounts for about `r round(last_gap, 1)` of that.
+It is `r part_widths[part_count]` hours wide,
+which is the [mesh](#def-mesh) of the partition.
+If the concentration kept falling in those hours,
+more samples there would bring the two sums closer together.
+
+::: {#fig-riemann-sum-theophylline}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: riemann-sum-theophylline-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   Two panels with the same 11 points.
+#|   The concentration starts below 1, rises to 10.5 after about an hour,
+#|   and falls to about 3.3 at the last sample.
+#|   In the left panel each rectangle is as high as the point at its left end,
+#|   and in the right panel as high as the point at its right end.
+#|   The last rectangle covers half of the time axis
+#|   and is much higher in the left panel.
+end_names <- c("left ends", "right ends")
+left_hours <- head(sample_hours, -1)
+right_hours <- tail(sample_hours, -1)
+all_starts <- c(left_hours, left_hours)
+all_ends <- c(right_hours, right_hours)
+heights <- c(left_conc, right_conc)
+panels <- rep(end_names, each = part_count)
+rectangles <- tibble::tibble(
+  start = all_starts,
+  end = all_ends,
+  height = heights,
+  sample_point = panels
+)
+hours_label <- "Hours after the dose"
+concentration_label <- "Concentration (mg/L)"
+
+rectangles |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    xmin = start,
+    xmax = end,
+    ymin = 0,
+    ymax = height
+  ) +
+  ggplot2::geom_rect(
+    fill = "grey80",
+    colour = "grey40"
+  ) +
+  ggplot2::geom_point(
+    data = one_person,
+    mapping = ggplot2::aes(
+      x = Time,
+      y = conc
+    ),
+    inherit.aes = FALSE,
+    colour = "firebrick"
+  ) +
+  ggplot2::facet_wrap("sample_point") +
+  ggplot2::xlab(hours_label) +
+  ggplot2::ylab(concentration_label)
+```
+
+### Python
+
+```{python}
+#| label: riemann-sum-theophylline-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels with the same 11 points.
+#|   The concentration starts below 1, rises to 10.5 after about an hour,
+#|   and falls to about 3.3 at the last sample.
+#|   In the left panel each rectangle is as high as the point at its left end,
+#|   and in the right panel as high as the point at its right end.
+#|   The last rectangle covers half of the time axis
+#|   and is much higher in the left panel.
+import matplotlib.pyplot as plt
+
+# the first person in R's Theoph data
+hours = [
+    0, 0.25, 0.57, 1.12, 2.02, 3.82, 5.1, 7.03, 9.05, 12.12, 24.37,
+]
+concentration = [
+    0.74, 2.84, 6.57, 10.5, 9.66, 8.58, 8.36, 7.47, 6.89, 5.94, 3.28,
+]
+starts, ends = hours[:-1], hours[1:]
+widths = [end - start for start, end in zip(starts, ends, strict=True)]
+
+fig, (left, right) = plt.subplots(
+    1, 2, figsize=(7, 3.6), sharey=True, layout="constrained"
+)
+left_bars = left.bar(
+    starts, concentration[:-1], width=widths, align="edge",
+    color="0.8", edgecolor="0.4",
+)
+right_bars = right.bar(
+    starts, concentration[1:], width=widths, align="edge",
+    color="0.8", edgecolor="0.4",
+)
+left_points = left.scatter(
+    hours, concentration, color="firebrick", zorder=3
+)
+right_points = right.scatter(
+    hours, concentration, color="firebrick", zorder=3
+)
+left_title = left.set_title("left ends")
+right_title = right.set_title("right ends")
+time_label = fig.supxlabel("Hours after the dose")
+height_label = left.set_ylabel("Concentration (mg/L)")
+plt.show()
+```
+
+:::
+
+The `r sample_count` samples (red) and the rectangles of the two [Riemann sums](#def-riemann-sum) in @eq-riemann-sum-theophylline.
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same samples.
+python_hours <- as.numeric(reticulate::py$hours)
+python_conc <- as.numeric(reticulate::py$concentration)
+stopifnot(
+  python_hours == sample_hours,
+  python_conc == sample_conc
+)
+```
+
+:::
