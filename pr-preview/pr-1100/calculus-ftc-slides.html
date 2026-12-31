@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 08:57:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:14:19 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-accumulation-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The accumulation function</h2>
 </section><section class="slide level2"><div id="def-accumulation-function" class="theorem definition">
@@ -802,7 +802,7 @@ Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand
 <p><span class="proof-title"><em>Remark 4</em> (The evaluation bracket and the Fundamental Theorem of Calculus). </span>With the <a href="./calculus-ftc.html#thm-ftc-part2">evaluation theorem</a>, if <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span>, any <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> <span class="math inline">\(G\)</span> of <span class="math inline">\(g\)</span> on <span class="math inline">\([\alpha, \beta]\)</span> gives</p>
 <p><span id="eq-evaluation-bracket-ftc"><span class="math display">\[\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{19}\]</span></span></p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the example uses the letters of the evaluation theorem, which it cites --><div id="exm-ftc-theophylline" class="theorem example">
+</section><section class="slide level2"><div id="exm-ftc-theophylline" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The area under a fitted concentration curve)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html"><code>Theoph</code></a> data in R hold the concentration of the drug theophylline in the blood of 12 people, in milligrams per liter. For the first person, the concentration was highest in the sample at hour 1.12, and it fell in every later sample until the last one, at hour 24.37. R’s <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function fits a line to the <a href="./algebra-exponentials.html#def-natural-log">natural logarithms</a> of those 8 concentrations. The <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a> of that line is a curve of <a href="./calculus-exponential-growth.html#def-exponential-decay">exponential decay</a>. With its numbers rounded, the concentration <span class="math inline">\(x\)</span> hours after the dose is about</p>
 <p><span id="eq-theophylline-decay"><span class="math display">\[
 {g\mathopen{}\left(x\right)\mathclose{}} = 10.7 \, {\operatorname{exp}\mathopen{}\left\{-0.05 x\right\}\mathclose{}}.
