@@ -23,8 +23,8 @@ degree_three <- degree_two + growth^3 / 3
 gap_one <- abs(growth - log_growth)
 gap_two <- abs(degree_two - log_growth)
 gap_three <- abs(degree_three - log_growth)
-log1p_growth <- log1p(growth)
-log_check <- all.equal(log_growth, log1p_growth)
+direct_log <- log1p(growth)
+log_check <- all.equal(log_growth, direct_log)
 four_digits <- "%.4f"
 shown_growth <- sprintf(four_digits, growth)
 shown_log <- sprintf(four_digits, log_growth)
