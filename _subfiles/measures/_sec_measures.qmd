@@ -1,6 +1,6 @@
 {{< include /latex-macros/macros.qmd >}}
 
-<!-- check-submodule-includes: allow: _measures.qmd includes this file, and the home page lists _measures.qmd for other sites to include -->
+<!-- check-submodule-includes: allow-orphan: _measures.qmd includes this file, and the home page lists _measures.qmd for other sites to include -->
 
 # $\sigma$-algebras
 
