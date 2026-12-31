@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 10:09:16 (PST)
+Last modified: 2026-12-31 11:26:42 (PST)
 
 # 1 Double Integrals
 
@@ -497,6 +497,74 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 
 > **NOTE:**
 >
+> **Example 6 (The volume of a hill, sliced in two directions)** The [`volcano`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/volcano.html) data in R hold the height, in meters, of the hill Maunga Whau (Mount Eden) in Auckland. The heights were read off a map at the crossings of a grid of lines 10 meters apart, with 87 heights from south to north and 61 heights from east to west. The help page of the data warns that they are not accurate.
+>
+> Each height stands for a patch of ground 10 meters long and 10 meters wide, so the map is 870 meters long and 610 meters wide.
+>
+> At the place $x$ meters north and $y$ meters west of the southeast corner of the map, let $f(x, y)$ be the height of the ground above the lowest height in the data. The volume of the hill above that height is the [double integral](#def-double-integral) of $f$ over the mapped rectangle. Suppose that the ground between the grid lines has no jumps in height. Then $f$ is continuous, and [Corollary 1](#cor-fubini-rect) gives the volume $V$ in two ways:
+>
+> $$\begin{aligned}
+> V
+> &= \int_0^{870} \mathopen{}\left(\int_0^{610} f(x, y)\,dy\right)\mathclose{}\,dx \\
+> &= \int_0^{610} \mathopen{}\left(\int_0^{870} f(x, y)\,dx\right)\mathclose{}\,dy.
+> \end{aligned}
+> \tag{2}$$
+>
+> Each inner [integral](calculus-integration.llms.md#def-riemann-integral) is the area of one vertical slice through the hill:
+>
+> - With $x$ fixed, the slice runs from east to west.
+> - With $y$ fixed, the slice runs from south to north.
+>
+> The outer integral then adds up the slices. [Figure 6](#fig-fubini-volcano) shows the areas of both kinds of slices, each estimated with a [Riemann sum](calculus-integration.llms.md#def-riemann-sum) of the heights along the slice.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > north_meters <- (seq_len(north_count) - 0.5) * spacing
+> > west_meters <- (seq_len(west_count) - 0.5) * spacing
+> > panel_names <- c("Slices east to west", "Slices south to north")
+> > panel_counts <- c(north_count, west_count)
+> > panel_column <- rep(panel_names, times = panel_counts)
+> > all_meters <- c(north_meters, west_meters)
+> > all_areas <- c(slice_by_north, slice_by_west)
+> > slices <- tibble::tibble(
+> >   panel = panel_column,
+> >   meters = all_meters,
+> >   area = all_areas
+> > )
+> > meters_label <- "Position of the slice (m north, left; m west, right)"
+> > area_label <- "Area of the slice (square meters)"
+> >
+> > slices |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = meters,
+> >     y = area
+> >   ) +
+> >   ggplot2::geom_area(
+> >     fill = "steelblue",
+> >     alpha = 0.5
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::facet_grid(
+> >     . ~ panel,
+> >     scales = "free_x",
+> >     space = "free_x"
+> >   ) +
+> >   ggplot2::xlab(meters_label) +
+> >   ggplot2::ylab(area_label)
+> > ```
+> >
+> > [![Two panels of shaded curves. The left panel shows the areas of the slices from east to west, for 0 to 870 meters north. It rises to about 40000 square meters near 215 meters north, and then falls. The right panel shows the areas of the slices from south to north, for 0 to 610 meters west. It rises to about 50000 square meters near 255 meters west, and then falls. The curve in the right panel spans fewer meters and rises higher.](calculus-double-integrals_files/figure-html/unnamed-chunk-10-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-10-1.png "Figure 6: The areas of the slices through Maunga Whau, from east to west and from south to north. Each shaded area estimates the volume of the hill above its lowest mapped height.")
+> >
+> > Figure 6: The areas of the slices through Maunga Whau, from east to west and from south to north. Each shaded area estimates the volume of the hill above its lowest mapped height.
+>
+> A Riemann sum over the slices estimates the volume. Both orders give the same volume, about 19.2 million cubic meters.
+
+> **NOTE:**
+>
 > **Exercise 3 (Double integral of a polynomial over a rectangle)** Adapted from Miller [\[6\]](#ref-problifesavercalc), Question 1.1.47.
 >
 > Evaluate the double integral:
@@ -728,7 +796,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > &= \int_{\Omega_1} \mathopen{}\left(\int_{\Omega_2} f(\omega_1, \omega_2)\,d\mu_2(\omega_2)\right)\mathclose{}\,d\mu_1(\omega_1)\\
 > &= \int_{\Omega_2} \mathopen{}\left(\int_{\Omega_1} f(\omega_1, \omega_2)\,d\mu_1(\omega_1)\right)\mathclose{}\,d\mu_2(\omega_2).
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > [\[7\]](#ref-billingsley1995probability), Theorem 18.3, [\[8\]](#ref-gut2013), Theorem 9.1, p. 65, [\[5\]](#ref-wp:fubini), [\[9\]](#ref-fubini1907)
 
@@ -740,7 +808,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 
 > **NOTE:**
 >
-> **Example 6 (Positive application of [Theorem 4](#thm-tonelli-measure))**
+> **Example 7 (Positive application of [Theorem 4](#thm-tonelli-measure))**
 >
 > Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) $\operatorname{Exponential}(1)$ [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $f(x, y) = e^{-(x+y)}$ for $x, y \ge 0$.
 >
@@ -766,7 +834,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > \\&= (1 - e^{-1})^2
 > && \text{(evaluate at the limits)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > Integrating $x$ first, then $y$:
 >
@@ -788,13 +856,13 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > \\&= (1 - e^{-1})^2
 > && \text{(evaluate at the limits)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > Both iterated integrals equal $(1 - e^{-1})^2 \approx 0.400$, as [Theorem 4](#thm-tonelli-measure) guarantees.
 
 > **NOTE:**
 >
-> **Example 7 (When neither Tonelli’s nor Fubini’s condition is satisfied)** The same function $f(x, y) = (x^2 - y^2)/(x^2 + y^2)^2$ from [Example 4](#exm-fubini-fail) illustrates a case where neither the hypothesis of [Theorem 4](#thm-tonelli-measure) nor that of [Theorem 5](#thm-fubini-measure) is satisfied.
+> **Example 8 (When neither Tonelli’s nor Fubini’s condition is satisfied)** The same function $f(x, y) = (x^2 - y^2)/(x^2 + y^2)^2$ from [Example 4](#exm-fubini-fail) illustrates a case where neither the hypothesis of [Theorem 4](#thm-tonelli-measure) nor that of [Theorem 5](#thm-fubini-measure) is satisfied.
 >
 > **Why the hypotheses fail:** $\iint_R |f|\,dA = \infty$, which violates the absolute-integrability hypothesis of [Theorem 5](#thm-fubini-measure). Switching to polar coordinates $(r, \theta)$ near the origin, the integrand satisfies
 >
