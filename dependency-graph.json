@@ -157,6 +157,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "lads/linear-algebra-inner-products#def-norm",
