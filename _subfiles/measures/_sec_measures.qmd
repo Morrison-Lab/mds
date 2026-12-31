@@ -4,7 +4,13 @@
 
 # $\sigma$-algebras
 
+## Definition and properties {#sec-sigma-algebra-properties}
+
 {{< include /mds/_subfiles/measures/_sec_measures_sigma_algebras.qmd >}}
+
+## Generated and Borel sigma-algebras {#sec-generated-sigma-algebras}
+
+{{< include /mds/_subfiles/measures/_sec_measures_generated_sigma_algebras.qmd >}}
 
 # Additivity
 
