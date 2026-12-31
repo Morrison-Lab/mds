@@ -1,0 +1,119 @@
+<!-- check-literal-math-letters: ignore-file: A is the set that the example introduces -->
+
+::: {#fig-probability-measure-age}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: probability-measure-age-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two panels of six bars, one bar for each age group. In the panel for the
+#|   cases, the bars rise from almost 0 at ages 25 to 34 to a peak of 0.38 at
+#|   ages 55 to 64, then fall. In the panel for the controls, the bars for the
+#|   four groups from 35 to 74 are between 0.13 and 0.25. The bars for ages 55
+#|   and over are dark, and their total is larger for the cases.
+age_label <- "Age group"
+share_label <- "Share of the panel's people"
+bar_colors <- c("#9ecae1", "#08519c")
+age_totals <- datasets::esoph |>
+  dplyr::summarize(
+    Cases = sum(ncases),
+    Controls = sum(ncontrols),
+    .by = agegp
+  )
+age_shares <- age_totals |>
+  tidyr::pivot_longer(
+    cols = !agegp,
+    names_to = "group",
+    values_to = "people"
+  ) |>
+  dplyr::mutate(
+    share = people / sum(people),
+    in_set = agegp >= "55-64",
+    .by = group
+  )
+
+age_shares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = agegp,
+    y = share,
+    fill = in_set
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::facet_wrap("group") +
+  ggplot2::scale_fill_manual(values = bar_colors) +
+  ggplot2::labs(
+    x = age_label,
+    y = share_label
+  ) +
+  ggplot2::theme(legend.position = "none")
+```
+
+### Python
+
+```{python}
+#| label: probability-measure-age-python
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two panels of six bars, one bar for each age group. In the panel for the
+#|   cases, the bars rise from almost 0 at ages 25 to 34 to a peak of 0.38 at
+#|   ages 55 to 64, then fall. In the panel for the controls, the bars for the
+#|   four groups from 35 to 74 are between 0.13 and 0.25. The bars for ages 55
+#|   and over are dark, and their total is larger for the cases.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# R's esoph data, summed over alcohol and tobacco use
+age_groups = ["25-34", "35-44", "45-54", "55-64", "65-74", "75+"]
+people = {
+    "Cases": np.array([1, 9, 46, 76, 55, 13]),
+    "Controls": np.array([115, 190, 167, 166, 106, 31]),
+}
+bar_colors = ["#9ecae1"] * 3 + ["#08519c"] * 3
+
+fig, axes = plt.subplots(
+    ncols=2, figsize=(7, 3.5), sharey=True, layout="constrained"
+)
+for ax, group in zip(axes, people, strict=True):
+    shares = people[group] / people[group].sum()
+    bars = ax.bar(age_groups, shares, color=bar_colors)
+    panel_title = ax.set_title(group)
+    age_title = ax.set_xlabel("Age group")
+    ax.tick_params(axis="x", labelsize=8)
+share_title = axes[0].set_ylabel("Share of the panel's people")
+plt.show()
+```
+
+:::
+
+The share of the cases and the share of the controls in each age group.
+Each panel is a [probability measure](#def-probability-measure) on the [sets](@mcs:def-set) of age groups:
+the value of a set is the total height of its bars.
+The dark bars make up the set $A$ of ages 55 and over.
+
+:::
+
+```{r}
+#| include: false
+python_cases <- as.numeric(reticulate::py$people$Cases)
+python_controls <- as.numeric(reticulate::py$people$Controls)
+case_shares <- age_counts$cases / n_cases
+control_shares <- age_counts$controls / n_controls
+stopifnot(
+  python_cases == age_counts$cases,
+  python_controls == age_counts$controls,
+  case_shares[1] < 0.01,
+  which.max(case_shares) == 4,
+  round(case_shares[4], 2) == 0.38,
+  control_shares[2:5] > 0.13,
+  control_shares[2:5] < 0.25
+)
+```

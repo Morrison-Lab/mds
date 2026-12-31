@@ -1,5 +1,3 @@
-# Measures
-
 ```{r}
 #| include: false
 py_packages <- c("numpy", "matplotlib")
@@ -85,19 +83,3 @@ reticulate::py_require(py_packages)
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/measures/_exm-sigma-finite.qmd >}}
-
-# Probability measures
-
-{{< include /mds/_subfiles/measures/_def-probability-measure.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-probability-measure.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_def-probability-space.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_rem-mutually-exclusive.qmd >}}
