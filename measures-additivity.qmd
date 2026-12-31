@@ -12,4 +12,10 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+# Finite additivity {#sec-finite-additivity}
+
 {{< include mds/_subfiles/measures/_sec_measures_additivity.qmd >}}
+
+# Countable additivity {#sec-countable-additivity}
+
+{{< include mds/_subfiles/measures/_sec_measures_countable_additivity.qmd >}}

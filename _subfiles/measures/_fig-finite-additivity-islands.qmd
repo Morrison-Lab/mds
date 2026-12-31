@@ -1,0 +1,168 @@
+::: {#fig-finite-additivity-islands}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: finite-additivity-islands-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two panels, each with two stacked horizontal bars. In the top panel, for
+#|   the disjoint sets, both bars are made of Asia, Europe and Africa and have
+#|   the same length, about 32,000. In the bottom panel, for the overlapping
+#|   sets, the bar for the union is the same as before. The bar for the sum
+#|   has a second Europe block, so it is longer, about 36,000.
+island_areas <- datasets::islands
+disjoint_label <- "Asia and Europe, with Africa"
+overlap_label <- "Asia and Europe, with Europe and Africa"
+union_label <- "Value of the union"
+sum_label <- "Sum of the two values"
+blocks <- tibble::tribble(
+  ~sets, ~bar, ~landmass, ~place,
+  disjoint_label, union_label, "Asia", 1,
+  disjoint_label, union_label, "Europe", 2,
+  disjoint_label, union_label, "Africa", 3,
+  disjoint_label, sum_label, "Asia", 1,
+  disjoint_label, sum_label, "Europe", 2,
+  disjoint_label, sum_label, "Africa", 3,
+  overlap_label, union_label, "Asia", 1,
+  overlap_label, union_label, "Europe", 2,
+  overlap_label, union_label, "Africa", 3,
+  overlap_label, sum_label, "Asia", 1,
+  overlap_label, sum_label, "Europe", 2,
+  overlap_label, sum_label, "Europe", 3,
+  overlap_label, sum_label, "Africa", 4
+) |>
+  dplyr::mutate(area = island_areas[landmass]) |>
+  dplyr::mutate(
+    right = cumsum(area),
+    middle = right - area / 2,
+    .by = c(sets, bar)
+  )
+land_colors <- c(
+  Asia = "#a6cee3",
+  Europe = "#fdbf6f",
+  Africa = "#b2df8a"
+)
+area_label <- "Area (thousands of square miles)"
+
+blocks |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = middle,
+    y = bar
+  ) +
+  ggplot2::geom_tile(
+    ggplot2::aes(
+      width = area,
+      fill = landmass
+    ),
+    height = 0.7,
+    color = "white"
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = landmass),
+    size = 3
+  ) +
+  ggplot2::facet_wrap(
+    "sets",
+    ncol = 1
+  ) +
+  ggplot2::scale_fill_manual(values = land_colors) +
+  ggplot2::labs(
+    x = area_label,
+    y = NULL
+  ) +
+  ggplot2::theme(legend.position = "none")
+```
+
+### Python
+
+```{python}
+#| label: finite-additivity-islands-python
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two panels, each with two stacked horizontal bars. In the top panel, for
+#|   the disjoint sets, both bars are made of Asia, Europe and Africa and have
+#|   the same length, about 32,000. In the bottom panel, for the overlapping
+#|   sets, the bar for the union is the same as before. The bar for the sum
+#|   has a second Europe block, so it is longer, about 36,000.
+import matplotlib.pyplot as plt
+
+# From R's islands data, in thousands of square miles
+areas = {"Asia": 16988, "Europe": 3745, "Africa": 11506}
+land_colors = {
+    "Asia": "#a6cee3",
+    "Europe": "#fdbf6f",
+    "Africa": "#b2df8a",
+}
+union_blocks = ["Asia", "Europe", "Africa"]
+overlap_blocks = ["Asia", "Europe", "Europe", "Africa"]
+panels = {
+    "Asia and Europe, with Africa": union_blocks,
+    "Asia and Europe, with Europe and Africa": overlap_blocks,
+}
+
+fig, axes = plt.subplots(
+    nrows=2, figsize=(7, 4), sharex=True, layout="constrained"
+)
+for ax, sets in zip(axes, panels, strict=True):
+    bars = {
+        "Sum of the two values": panels[sets],
+        "Value of the union": union_blocks,
+    }
+    for name, blocks in bars.items():
+        left = 0
+        for landmass in blocks:
+            area = areas[landmass]
+            block = ax.barh(
+                name,
+                area,
+                left=left,
+                height=0.7,
+                color=land_colors[landmass],
+                edgecolor="white",
+            )
+            label = ax.text(
+                left + area / 2,
+                name,
+                landmass,
+                ha="center",
+                va="center",
+                fontsize=9,
+            )
+            left += area
+    panel_title = ax.set_title(sets, fontsize=10)
+x_title = axes[1].set_xlabel("Area (thousands of square miles)")
+plt.show()
+```
+
+:::
+
+The value of the [union](@mcs:def-union) of two [sets](@mcs:def-set) of landmasses,
+and the [sum](#def-summation) of their values.
+The two are equal for the [disjoint](@mcs:def-pairwise-disjoint) sets in the top panel.
+In the bottom panel both sets contain Europe,
+so the sum counts it twice.
+
+:::
+
+```{r}
+#| include: false
+python_areas <- as.numeric(reticulate::py$areas)
+r_areas <- c(
+  asia_area,
+  europe_area,
+  africa_area
+)
+stopifnot(
+  python_areas == r_areas,
+  round(union_area / 1000) == 32,
+  round(overlap_sum / 1000) == 36
+)
+```

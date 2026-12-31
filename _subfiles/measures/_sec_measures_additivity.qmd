@@ -1,3 +1,9 @@
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
 {{< include /mds/_subfiles/measures/_def-finite-additivity.qmd >}}
 
 {{< slidebreak >}}
@@ -10,40 +16,4 @@
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/measures/_def-countable-additivity.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-countable-additivity.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_rem-countable-additivity-sum-exists.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_lem-countable-additivity-empty.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-empty-set-zero.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-empty-set-infinity.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_rem-empty-set-requirement.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_thm-countable-implies-finite.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-finite-not-countable.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_rem-finite-not-countable-converse.qmd >}}
+{{< include /mds/_subfiles/measures/_exm-finite-additivity-islands.qmd >}}

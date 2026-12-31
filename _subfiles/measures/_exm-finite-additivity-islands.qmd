@@ -1,0 +1,75 @@
+<!-- check-literal-math-letters: ignore-file: S and A are the letters of the definition that the example applies, and the example introduces each one -->
+
+:::{#exm-finite-additivity-islands}
+#### Land area is finitely additive
+
+```{r}
+#| include: false
+asia_area <- datasets::islands[["Asia"]]
+europe_area <- datasets::islands[["Europe"]]
+africa_area <- datasets::islands[["Africa"]]
+n_landmasses <- length(datasets::islands)
+asia_europe <- asia_area + europe_area
+europe_africa <- europe_area + africa_area
+union_area <- asia_area + europe_area + africa_area
+overlap_sum <- asia_europe + europe_africa
+# A comma inside math needs braces, or TeX adds a space after it
+with_commas <- c(
+  asia_area,
+  europe_area,
+  africa_area,
+  asia_europe
+) |>
+  formatC(
+    format = "d",
+    big.mark = "{,}"
+  )
+asia_text <- with_commas[[1]]
+europe_text <- with_commas[[2]]
+africa_text <- with_commas[[3]]
+asia_europe_text <- with_commas[[4]]
+stopifnot(
+  n_landmasses == 48,
+  overlap_sum - union_area == europe_area
+)
+```
+
+The [`islands`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/islands.html) data in R
+give the area of each of the world's `r n_landmasses` landmasses larger than 10,000 square miles. <!-- check-term-links: allow: "square miles" is a unit of area here -->
+Let $S$ be the [set](@mcs:def-set) of these landmasses,
+with the [$\sigma$-algebra](#def-sigma-algebra) of all its [subsets](@mcs:def-subset).
+For each $A \subseteq S$, let $\measure(A)$ be the total area of the landmasses in $A$,
+in thousands of square miles. <!-- check-term-links: allow: "square miles" is a unit of area here -->
+
+The sets $\set{\text{Asia}, \text{Europe}}$ and $\set{\text{Africa}}$ are [disjoint](@mcs:def-pairwise-disjoint), and:
+
+$$
+\ba
+&\measure(\set{\text{Asia}, \text{Europe}} \cup \set{\text{Africa}}) \\
+&\quad= \measure(\set{\text{Asia}, \text{Europe}, \text{Africa}})
+&& \text{(take the union)} \\
+&\quad= `r asia_text` + `r europe_text` + `r africa_text`
+&& \text{(add the areas)} \\
+&\quad= `r asia_europe_text` + `r africa_text`
+&& \text{(add the first two)} \\
+&\quad= \measure(\set{\text{Asia}, \text{Europe}}) + \measure(\set{\text{Africa}}).
+&& \text{(total area of each set)}
+\ea
+$$ {#eq-islands-additive}
+
+The same holds for any pairwise disjoint sets,
+because each landmass is in at most one of them,
+so its area is added once.
+So $\measure$ is [finitely additive](#def-finite-additivity).
+
+The definition states this equation only for disjoint sets.
+The sets $\set{\text{Asia}, \text{Europe}}$ and $\set{\text{Europe}, \text{Africa}}$ share Europe.
+Their values add up to `r format(overlap_sum, big.mark = ",")`,
+but their [union](@mcs:def-union) has the value `r format(union_area, big.mark = ",")`.
+The difference is `r format(europe_area, big.mark = ",")`, the area of Europe,
+which the [sum](#def-summation) counts twice.
+@fig-finite-additivity-islands shows both cases.
+
+{{< include /mds/_subfiles/measures/_fig-finite-additivity-islands.qmd >}}
+
+:::
