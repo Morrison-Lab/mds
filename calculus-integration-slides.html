@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 06:32:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 07:12:33 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-integration" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Integration</h2>
 </section><section class="slide level2"><p>Integration is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse</a> operation of differentiation: it recovers a function from its <a href="./calculus-derivatives.html#def-derivative">derivative</a> and accumulates quantities such as areas, totals, and <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>. We begin with <a href="#/def-antiderivative">antiderivatives</a>, then state basic integration rules. The <a href="./calculus-ftc.html#thm-ftc">Fundamental Theorem of Calculus</a>, with an example from probability, builds on these antiderivatives.</p>
@@ -845,12 +845,134 @@ a &amp;= x_0 \\
 <p>when that limit exists and has the same value for every choice of the partitions and of the sample points <span class="math inline">\(x_i^*\)</span>.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.3]</a>, p.&nbsp;272</span></p>
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters are those of the Riemann sum definition, which the example cites --><div id="exm-riemann-sum-theophylline" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Two Riemann sums for a drug’s concentration in the blood)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html"><code>Theoph</code></a> data in R come from a study of the asthma drug theophylline. One person took a dose and then gave 11 blood samples in about a day. Let <span class="math inline">\(f(x)\)</span> be the concentration of the drug in the blood, in milligrams per liter, <span class="math inline">\(x\)</span> hours after the dose. The <a href="#/def-riemann-integral">definite integral</a> of <span class="math inline">\(f\)</span> is the area under the concentration curve.</p>
+<p>The hours of the samples, <span class="math inline">\(x_0\)</span> to <span class="math inline">\(x_{10}\)</span>, form a <a href="#/def-partition">partition</a> of <span class="math inline">\([0, 24.37]\)</span> into 10 subintervals. The value of <span class="math inline">\(f\)</span> is known only at those hours, so each <a href="#/def-sample-point">sample point</a> is an end of its subinterval. The left ends and the right ends give two <a href="#/def-riemann-sum">Riemann sums</a>:</p>
+<p><span id="eq-riemann-sum-theophylline"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^{10} f(x_{i-1})\,\Delta x_i &amp;\approx 167.7
+\\
+\sum_{i=1}^{10} f(x_i)\,\Delta x_i &amp;\approx 130.2
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>Their unit is milligrams per liter times hours. <a href="#/fig-riemann-sum-theophylline" class="quarto-xref">Figure&nbsp;5</a> draws each <a href="./algebra-sums.html#def-summation">sum</a> as the total area of its rectangles.</p>
+<p>The two sums differ by about 37.5, and the last subinterval accounts for about 32.6 of that difference. It is 12.25 hours wide, which is the <a href="#/def-mesh">mesh</a> of the partition. If the concentration kept falling in those hours, more samples there would bring the two sums closer together.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>end_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"left ends"</span>, <span class="st">"right ends"</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>left_hours <span class="ot">&lt;-</span> <span class="fu">head</span>(sample_hours, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>right_hours <span class="ot">&lt;-</span> <span class="fu">tail</span>(sample_hours, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>all_starts <span class="ot">&lt;-</span> <span class="fu">c</span>(left_hours, left_hours)</span>
+<span id="cb6-5"><a aria-label="5"></a>all_ends <span class="ot">&lt;-</span> <span class="fu">c</span>(right_hours, right_hours)</span>
+<span id="cb6-6"><a aria-label="6"></a>heights <span class="ot">&lt;-</span> <span class="fu">c</span>(left_conc, right_conc)</span>
+<span id="cb6-7"><a aria-label="7"></a>panels <span class="ot">&lt;-</span> <span class="fu">rep</span>(end_names, <span class="at">each =</span> part_count)</span>
+<span id="cb6-8"><a aria-label="8"></a>rectangles <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb6-9"><a aria-label="9"></a>  <span class="at">start =</span> all_starts,</span>
+<span id="cb6-10"><a aria-label="10"></a>  <span class="at">end =</span> all_ends,</span>
+<span id="cb6-11"><a aria-label="11"></a>  <span class="at">height =</span> heights,</span>
+<span id="cb6-12"><a aria-label="12"></a>  <span class="at">sample_point =</span> panels</span>
+<span id="cb6-13"><a aria-label="13"></a>)</span>
+<span id="cb6-14"><a aria-label="14"></a>hours_label <span class="ot">&lt;-</span> <span class="st">"Hours after the dose"</span></span>
+<span id="cb6-15"><a aria-label="15"></a>concentration_label <span class="ot">&lt;-</span> <span class="st">"Concentration (mg/L)"</span></span>
+<span id="cb6-16"><a aria-label="16"></a></span>
+<span id="cb6-17"><a aria-label="17"></a>rectangles <span class="sc">|&gt;</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-20"><a aria-label="20"></a>    <span class="at">xmin =</span> start,</span>
+<span id="cb6-21"><a aria-label="21"></a>    <span class="at">xmax =</span> end,</span>
+<span id="cb6-22"><a aria-label="22"></a>    <span class="at">ymin =</span> <span class="dv">0</span>,</span>
+<span id="cb6-23"><a aria-label="23"></a>    <span class="at">ymax =</span> height</span>
+<span id="cb6-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
+<span id="cb6-26"><a aria-label="26"></a>    <span class="at">fill =</span> <span class="st">"grey80"</span>,</span>
+<span id="cb6-27"><a aria-label="27"></a>    <span class="at">colour =</span> <span class="st">"grey40"</span></span>
+<span id="cb6-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-30"><a aria-label="30"></a>    <span class="at">data =</span> one_person,</span>
+<span id="cb6-31"><a aria-label="31"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-32"><a aria-label="32"></a>      <span class="at">x =</span> Time,</span>
+<span id="cb6-33"><a aria-label="33"></a>      <span class="at">y =</span> conc</span>
+<span id="cb6-34"><a aria-label="34"></a>    ),</span>
+<span id="cb6-35"><a aria-label="35"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb6-36"><a aria-label="36"></a>    <span class="at">colour =</span> <span class="st">"firebrick"</span></span>
+<span id="cb6-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"sample_point"</span>) <span class="sc">+</span></span>
+<span id="cb6-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(hours_label) <span class="sc">+</span></span>
+<span id="cb6-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(concentration_label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a aria-label="2"></a></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co"># the first person in R's Theoph data</span></span>
+<span id="cb7-4"><a aria-label="4"></a>hours <span class="op">=</span> [</span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="dv">0</span>, <span class="fl">0.25</span>, <span class="fl">0.57</span>, <span class="fl">1.12</span>, <span class="fl">2.02</span>, <span class="fl">3.82</span>, <span class="fl">5.1</span>, <span class="fl">7.03</span>, <span class="fl">9.05</span>, <span class="fl">12.12</span>, <span class="fl">24.37</span>,</span>
+<span id="cb7-6"><a aria-label="6"></a>]</span>
+<span id="cb7-7"><a aria-label="7"></a>concentration <span class="op">=</span> [</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="fl">0.74</span>, <span class="fl">2.84</span>, <span class="fl">6.57</span>, <span class="fl">10.5</span>, <span class="fl">9.66</span>, <span class="fl">8.58</span>, <span class="fl">8.36</span>, <span class="fl">7.47</span>, <span class="fl">6.89</span>, <span class="fl">5.94</span>, <span class="fl">3.28</span>,</span>
+<span id="cb7-9"><a aria-label="9"></a>]</span>
+<span id="cb7-10"><a aria-label="10"></a>starts, ends <span class="op">=</span> hours[:<span class="op">-</span><span class="dv">1</span>], hours[<span class="dv">1</span>:]</span>
+<span id="cb7-11"><a aria-label="11"></a>widths <span class="op">=</span> [end <span class="op">-</span> start <span class="cf">for</span> start, end <span class="kw">in</span> <span class="bu">zip</span>(starts, ends, strict<span class="op">=</span><span class="va">True</span>)]</span>
+<span id="cb7-12"><a aria-label="12"></a></span>
+<span id="cb7-13"><a aria-label="13"></a>fig, (left, right) <span class="op">=</span> plt.subplots(</span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb7-15"><a aria-label="15"></a>)</span>
+<span id="cb7-16"><a aria-label="16"></a>left_bars <span class="op">=</span> left.bar(</span>
+<span id="cb7-17"><a aria-label="17"></a>    starts, concentration[:<span class="op">-</span><span class="dv">1</span>], width<span class="op">=</span>widths, align<span class="op">=</span><span class="st">"edge"</span>,</span>
+<span id="cb7-18"><a aria-label="18"></a>    color<span class="op">=</span><span class="st">"0.8"</span>, edgecolor<span class="op">=</span><span class="st">"0.4"</span>,</span>
+<span id="cb7-19"><a aria-label="19"></a>)</span>
+<span id="cb7-20"><a aria-label="20"></a>right_bars <span class="op">=</span> right.bar(</span>
+<span id="cb7-21"><a aria-label="21"></a>    starts, concentration[<span class="dv">1</span>:], width<span class="op">=</span>widths, align<span class="op">=</span><span class="st">"edge"</span>,</span>
+<span id="cb7-22"><a aria-label="22"></a>    color<span class="op">=</span><span class="st">"0.8"</span>, edgecolor<span class="op">=</span><span class="st">"0.4"</span>,</span>
+<span id="cb7-23"><a aria-label="23"></a>)</span>
+<span id="cb7-24"><a aria-label="24"></a>left_points <span class="op">=</span> left.scatter(</span>
+<span id="cb7-25"><a aria-label="25"></a>    hours, concentration, color<span class="op">=</span><span class="st">"firebrick"</span>, zorder<span class="op">=</span><span class="dv">3</span></span>
+<span id="cb7-26"><a aria-label="26"></a>)</span>
+<span id="cb7-27"><a aria-label="27"></a>right_points <span class="op">=</span> right.scatter(</span>
+<span id="cb7-28"><a aria-label="28"></a>    hours, concentration, color<span class="op">=</span><span class="st">"firebrick"</span>, zorder<span class="op">=</span><span class="dv">3</span></span>
+<span id="cb7-29"><a aria-label="29"></a>)</span>
+<span id="cb7-30"><a aria-label="30"></a>left_title <span class="op">=</span> left.set_title(<span class="st">"left ends"</span>)</span>
+<span id="cb7-31"><a aria-label="31"></a>right_title <span class="op">=</span> right.set_title(<span class="st">"right ends"</span>)</span>
+<span id="cb7-32"><a aria-label="32"></a>time_label <span class="op">=</span> fig.supxlabel(<span class="st">"Hours after the dose"</span>)</span>
+<span id="cb7-33"><a aria-label="33"></a>height_label <span class="op">=</span> left.set_ylabel(<span class="st">"Concentration (mg/L)"</span>)</span>
+<span id="cb7-34"><a aria-label="34"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-riemann-sum-theophylline" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-riemann-sum-theophylline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The 11 samples (red) and the rectangles of the two <a href="#/def-riemann-sum">Riemann sums</a> in <a href="#/eq-riemann-sum-theophylline" class="quarto-xref">Equation&nbsp;1</a>.
+</figcaption><div aria-describedby="fig-riemann-sum-theophylline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="calculus-integration_files/figure-revealjs/riemann-sum-theophylline-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: The 11 samples (red) and the rectangles of the two Riemann sums in Equation&nbsp;1."><img data-src="calculus-integration_files/figure-revealjs/riemann-sum-theophylline-r-1.png" alt="Two panels with the same 11 points. The concentration starts below 1, rises to 10.5 after about an hour, and falls to about 3.3 at the last sample. In the left panel each rectangle is as high as the point at its left end, and in the right panel as high as the point at its right end. The last rectangle covers half of the time axis and is much higher in the left panel." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="calculus-integration_files/figure-revealjs/riemann-sum-theophylline-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;5: The 11 samples (red) and the rectangles of the two Riemann sums in Equation&nbsp;1."><img data-src="calculus-integration_files/figure-revealjs/riemann-sum-theophylline-python-1.png" alt="Two panels with the same 11 points. The concentration starts below 1, rises to 10.5 after about an hour, and falls to about 3.3 at the last sample. In the left panel each rectangle is as high as the point at its left end, and in the right panel as high as the point at its right end. The last rectangle covers half of the time axis and is much higher in the left panel." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="def-integrable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Riemann integrable)</strong></span> A bounded function <span class="math inline">\(f\)</span> is <strong>Riemann integrable on</strong> <span class="math inline">\([a, b]\)</span> if the Riemann sums (<a href="#/def-riemann-sum" class="quarto-xref">Definition&nbsp;11</a>) <span class="math inline">\(\sum_{i=1}^nf(x_i^*)\,\Delta x_i\)</span>, over partitions <span class="math inline">\(\mathcal{P}\)</span> of <span class="math inline">\([a, b]\)</span> (<a href="#/def-partition" class="quarto-xref">Definition&nbsp;8</a>) with a sample point <span class="math inline">\(x_i^*\)</span> in each subinterval <span class="math inline">\([x_{i-1}, x_i]\)</span>, approach a real-number limit as the mesh <span class="math inline">\(\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{}\)</span> (<a href="#/def-mesh" class="quarto-xref">Definition&nbsp;9</a>) shrinks to zero, and that limit is the same for every choice of the partitions and of the sample points.</p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 4.3]</a>, p.&nbsp;272</span></p>
 </div>
 </section><section class="slide level2"><div id="exm-integrable-constant" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (A constant function is integrable)</strong></span> Let <span class="math inline">\(f(x) = 2\)</span> on <span class="math inline">\([0, 3]\)</span>. For every partition and every choice of sample points,</p>
+<p><span class="theorem-title"><strong>Example 13 (A constant function is integrable)</strong></span> Let <span class="math inline">\(f(x) = 2\)</span> on <span class="math inline">\([0, 3]\)</span>. For every partition and every choice of sample points,</p>
 <p><span id="eqn-11e0ad8a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^nf(x_i^*)\,\Delta x_i
@@ -873,9 +995,9 @@ a &amp;= x_0 \\
 <p><span class="theorem-title"><strong>Definition 14 (Integrand)</strong></span> In an integral such as <span class="math inline">\(\int_a^b f(x)\,dx\)</span> (<a href="#/def-riemann-integral" class="quarto-xref">Definition&nbsp;12</a>) or <span class="math inline">\(\int f(x)\,dx\)</span> (<a href="#/def-indefinite-integral" class="quarto-xref">Definition&nbsp;2</a>), the function <span class="math inline">\(f\)</span> being integrated is the <strong>integrand</strong>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-integrand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Integrands)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (Integrands)</strong></span> &nbsp;</p>
 <ul>
-<li>In <span class="math inline">\(\int_0^3 2\,dx = 6\)</span> (<a href="#/exm-integrable-constant" class="quarto-xref">Example&nbsp;12</a>), the <a href="#/def-integrand">integrand</a> is the <a href="./algebra-polynomials.html#def-constant-function">constant function</a> <span class="math inline">\(f(x) = 2\)</span>, and the <a href="./algebra-sums.html#def-limits-of-integration">limits of integration</a> are <span class="math inline">\(0\)</span> and <span class="math inline">\(3\)</span>.</li>
+<li>In <span class="math inline">\(\int_0^3 2\,dx = 6\)</span> (<a href="#/exm-integrable-constant" class="quarto-xref">Example&nbsp;13</a>), the <a href="#/def-integrand">integrand</a> is the <a href="./algebra-polynomials.html#def-constant-function">constant function</a> <span class="math inline">\(f(x) = 2\)</span>, and the <a href="./algebra-sums.html#def-limits-of-integration">limits of integration</a> are <span class="math inline">\(0\)</span> and <span class="math inline">\(3\)</span>.</li>
 <li>In <span class="math inline">\(\int \mathopen{}\left(3x^2 - 1\right)\mathclose{}\,dx = x^3 - x + C\)</span> (<a href="#/exm-integral-rules-quadratic" class="quarto-xref">Example&nbsp;2</a>), the integrand is <span class="math inline">\(f(x) = 3x^2 - 1\)</span>; its value at <span class="math inline">\(x = 2\)</span> is <span class="math inline">\(3 \cdot 4 - 1 = 11\)</span>.</li>
 </ul>
 </div>
@@ -887,7 +1009,7 @@ a &amp;= x_0 \\
 <p><span id="eqn-4aaf6a86" class="equation-anchor-auto"><span class="math display">\[S_n \stackrel{\text{def}}{=}\sum_{i=1}^nf(x_i^*)\,\Delta x.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-equal-width-sum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (An equal-width Riemann sum)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> on <span class="math inline">\([0, 1]\)</span>, with <span class="math inline">\(n = 2\)</span>, so <span class="math inline">\(\Delta x = 1/2\)</span>, and take each sample point at the right end of its subinterval: <span class="math inline">\(x_1^* = \frac{1}{2}\)</span> and <span class="math inline">\(x_2^* = 1\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Example 15 (An equal-width Riemann sum)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> on <span class="math inline">\([0, 1]\)</span>, with <span class="math inline">\(n = 2\)</span>, so <span class="math inline">\(\Delta x = 1/2\)</span>, and take each sample point at the right end of its subinterval: <span class="math inline">\(x_1^* = \frac{1}{2}\)</span> and <span class="math inline">\(x_2^* = 1\)</span>. Then</p>
 <p><span id="eqn-92ef2db2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 S_2
@@ -943,14 +1065,14 @@ S_2
 &amp;= 0
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{1}\]</span></span></p>
+\tag{2}\]</span></span></p>
 <p>So <span class="math inline">\(\lim_{h \to 0} f(c + h) = f(c)\)</span>, which is <span class="math inline">\(\lim_{x \to c} f(x) = f(c)\)</span> with <span class="math inline">\(x = c + h\)</span>; all three conditions of <a href="#/def-continuous" class="quarto-xref">Definition&nbsp;4</a> hold.</p>
 </div>
 <div id="exm-diff-implies-cont" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Differentiable, hence continuous: <span class="math inline">\(x^3 - x\)</span>)</strong></span> <span class="math inline">\(f(x) = x^3 - x\)</span> is differentiable everywhere (with derivative <span class="math inline">\(f'(x) = 3x^2 - 1\)</span>), so by <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> it is continuous everywhere.</p>
+<p><span class="theorem-title"><strong>Example 16 (Differentiable, hence continuous: <span class="math inline">\(x^3 - x\)</span>)</strong></span> <span class="math inline">\(f(x) = x^3 - x\)</span> is differentiable everywhere (with derivative <span class="math inline">\(f'(x) = 3x^2 - 1\)</span>), so by <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> it is continuous everywhere.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cont-not-diff" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Continuous but not differentiable: <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span>)</strong></span> The absolute-value function <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> is continuous at <span class="math inline">\(x = 0\)</span>, since</p>
+<p><span class="theorem-title"><strong>Example 17 (Continuous but not differentiable: <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span>)</strong></span> The absolute-value function <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> is continuous at <span class="math inline">\(x = 0\)</span>, since</p>
 <p><span id="eqn-0d71abf4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \lim_{x \to 0}\mathopen{}\left|x\right|\mathclose{} &amp;= 0 \\
@@ -958,21 +1080,21 @@ S_2
 \end{aligned}
 \]</span></span></p>
 <p>but it is not differentiable at <span class="math inline">\(x = 0\)</span>: its left-hand derivative there is <span class="math inline">\(-1\)</span> and its right-hand derivative is <span class="math inline">\(+1\)</span> (<a href="./calculus-derivatives.html#exm-one-sided-derivative">Example&nbsp;9 in Derivatives</a>).</p>
-<p>This <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample">counterexample</a> shows that the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> of <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> fails: continuity does not imply differentiability. See <a href="#/fig-abs-value" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<p>This <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample">counterexample</a> shows that the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-converse">converse</a> of <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> fails: continuity does not imply differentiability. See <a href="#/fig-abs-value" class="quarto-xref">Figure&nbsp;6</a>.</p>
 <hr>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> abs, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb6-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb6-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Input, x"</span>, <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Output, "</span> <span class="sc">*</span> <span class="fu">f</span>(x) <span class="sc">==</span> <span class="fu">abs</span>(x))) <span class="sc">+</span></span>
-<span id="cb6-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> abs, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb8-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Input, x"</span>, <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Output, "</span> <span class="sc">*</span> <span class="fu">f</span>(x) <span class="sc">==</span> <span class="fu">abs</span>(x))) <span class="sc">+</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-abs-value" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-abs-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> has a sharp corner at <span class="math inline">\(x = 0\)</span> (not differentiable there) but is continuous everywhere: no gaps or jumps.
+Figure&nbsp;6: <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> has a sharp corner at <span class="math inline">\(x = 0\)</span> (not differentiable there) but is continuous everywhere: no gaps or jumps.
 </figcaption><div aria-describedby="fig-abs-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-revealjs/abs-value-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps."><img data-src="calculus-integration_files/figure-revealjs/abs-value-code-1.png" width="672"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/abs-value-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;6: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps."><img data-src="calculus-integration_files/figure-revealjs/abs-value-code-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -986,10 +1108,10 @@ Figure&nbsp;5: <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\math
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, Theorem 4.4, p.&nbsp;272</span></p>
 </div>
 <div id="exm-cont-implies-int" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (Continuous, hence integrable: polynomials)</strong></span> Every <a href="./algebra-polynomials.html#def-polynomial">polynomial</a> is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\(\mathbb{R}\)</span>, so by <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> every polynomial is integrable on every closed interval <span class="math inline">\([a, b]\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 18 (Continuous, hence integrable: polynomials)</strong></span> Every <a href="./algebra-polynomials.html#def-polynomial">polynomial</a> is <a href="#/def-continuous-on-interval">continuous on</a> <span class="math inline">\(\mathbb{R}\)</span>, so by <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> every polynomial is integrable on every closed interval <span class="math inline">\([a, b]\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-int-not-cont" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Integrable but not continuous: a step function)</strong></span> Let <span class="math inline">\(f(x) = 0\)</span> for <span class="math inline">\(x &lt; \tfrac{1}{2}\)</span> and <span class="math inline">\(f(x) = 1\)</span> for <span class="math inline">\(x \ge \tfrac{1}{2}\)</span>. Then <span class="math inline">\(f\)</span> has a jump discontinuity (<a href="#/def-jump-discontinuity" class="quarto-xref">Definition&nbsp;6</a>) at <span class="math inline">\(x = \tfrac{1}{2}\)</span>, but it is integrable on <span class="math inline">\([0, 1]\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 19 (Integrable but not continuous: a step function)</strong></span> Let <span class="math inline">\(f(x) = 0\)</span> for <span class="math inline">\(x &lt; \tfrac{1}{2}\)</span> and <span class="math inline">\(f(x) = 1\)</span> for <span class="math inline">\(x \ge \tfrac{1}{2}\)</span>. Then <span class="math inline">\(f\)</span> has a jump discontinuity (<a href="#/def-jump-discontinuity" class="quarto-xref">Definition&nbsp;6</a>) at <span class="math inline">\(x = \tfrac{1}{2}\)</span>, but it is integrable on <span class="math inline">\([0, 1]\)</span>:</p>
 <p><span id="eqn-e8b23351" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \int_0^1 f(x)\,dx
@@ -998,41 +1120,41 @@ Figure&nbsp;5: <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\math
 &amp;= \tfrac{1}{2}.
 \end{aligned}
 \]</span></span></p>
-<p>This counterexample shows that the converse of <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> fails: integrability does not imply continuity. See <a href="#/fig-step" class="quarto-xref">Figure&nbsp;6</a>.</p>
+<p>This counterexample shows that the converse of <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> fails: integrability does not imply continuity. See <a href="#/fig-step" class="quarto-xref">Figure&nbsp;7</a>.</p>
 <hr>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>step_df <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="dv">1</span>),</span>
-<span id="cb7-3"><a aria-label="3"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>),</span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="at">segment =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"left"</span>, <span class="st">"right"</span>, <span class="st">"right"</span>)</span>
-<span id="cb7-5"><a aria-label="5"></a>)</span>
-<span id="cb7-6"><a aria-label="6"></a></span>
-<span id="cb7-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
-<span id="cb7-9"><a aria-label="9"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> <span class="dv">1</span>, <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> <span class="dv">1</span>),</span>
-<span id="cb7-10"><a aria-label="10"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span></span>
-<span id="cb7-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb7-13"><a aria-label="13"></a>    <span class="at">data =</span> step_df,</span>
-<span id="cb7-14"><a aria-label="14"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">group =</span> segment),</span>
-<span id="cb7-15"><a aria-label="15"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb7-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="dv">0</span>), <span class="at">shape =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="dv">1</span>), <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
-<span id="cb7-20"><a aria-label="20"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>),</span>
-<span id="cb7-21"><a aria-label="21"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"1/2"</span>, <span class="st">"1"</span>)</span>
-<span id="cb7-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.2</span>)) <span class="sc">+</span></span>
-<span id="cb7-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Input, x"</span>, <span class="at">y =</span> <span class="st">"Output, f(x)"</span>) <span class="sc">+</span></span>
-<span id="cb7-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>step_df <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="dv">1</span>),</span>
+<span id="cb9-3"><a aria-label="3"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="at">segment =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"left"</span>, <span class="st">"right"</span>, <span class="st">"right"</span>)</span>
+<span id="cb9-5"><a aria-label="5"></a>)</span>
+<span id="cb9-6"><a aria-label="6"></a></span>
+<span id="cb9-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_rect</span>(</span>
+<span id="cb9-9"><a aria-label="9"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> <span class="dv">1</span>, <span class="at">ymin =</span> <span class="dv">0</span>, <span class="at">ymax =</span> <span class="dv">1</span>),</span>
+<span id="cb9-10"><a aria-label="10"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb9-13"><a aria-label="13"></a>    <span class="at">data =</span> step_df,</span>
+<span id="cb9-14"><a aria-label="14"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">group =</span> segment),</span>
+<span id="cb9-15"><a aria-label="15"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb9-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="dv">0</span>), <span class="at">shape =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="dv">1</span>), <span class="at">shape =</span> <span class="dv">16</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb9-20"><a aria-label="20"></a>    <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>),</span>
+<span id="cb9-21"><a aria-label="21"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"1/2"</span>, <span class="st">"1"</span>)</span>
+<span id="cb9-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.2</span>)) <span class="sc">+</span></span>
+<span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Input, x"</span>, <span class="at">y =</span> <span class="st">"Output, f(x)"</span>) <span class="sc">+</span></span>
+<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-step" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Step function: <span class="math inline">\(f(x) = 0\)</span> on <span class="math inline">\([0, \tfrac{1}{2})\)</span> (open circle at the jump) and <span class="math inline">\(f(x) = 1\)</span> on <span class="math inline">\([\tfrac{1}{2}, 1]\)</span> (filled circle). The shaded rectangle has area <span class="math inline">\(\tfrac{1}{2}\)</span>, matching the integral computed in <a href="#/exm-int-not-cont" class="quarto-xref">Example&nbsp;18</a>.
+Figure&nbsp;7: Step function: <span class="math inline">\(f(x) = 0\)</span> on <span class="math inline">\([0, \tfrac{1}{2})\)</span> (open circle at the jump) and <span class="math inline">\(f(x) = 1\)</span> on <span class="math inline">\([\tfrac{1}{2}, 1]\)</span> (filled circle). The shaded rectangle has area <span class="math inline">\(\tfrac{1}{2}\)</span>, matching the integral computed in <a href="#/exm-int-not-cont" class="quarto-xref">Example&nbsp;19</a>.
 </figcaption><div aria-describedby="fig-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-integration_files/figure-revealjs/step-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;6: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example&nbsp;18."><img data-src="calculus-integration_files/figure-revealjs/step-code-1.png" width="672"></a></p>
+<figure><p><a href="calculus-integration_files/figure-revealjs/step-code-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;7: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example&nbsp;19."><img data-src="calculus-integration_files/figure-revealjs/step-code-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1043,7 +1165,7 @@ Figure&nbsp;6: Step function: <span class="math inline">\(f(x) = 0\)</span> on <
 </div>
 </section><section class="slide level2"><p>Together, <a href="#/thm-diff-implies-cont" class="quarto-xref">Theorem&nbsp;2</a> and <a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a> establish the chain:</p>
 <p><span id="eqn-0bd6620f" class="equation-anchor-auto"><span class="math display">\[\text{differentiable on } [a, b] \;\Rightarrow\; \text{continuous on } [a, b] \;\Rightarrow\; \text{integrable on } [a, b]\]</span></span></p>
-<p><a href="#/exm-cont-not-diff" class="quarto-xref">Example&nbsp;16</a> and <a href="#/exm-int-not-cont" class="quarto-xref">Example&nbsp;18</a> show that neither implication reverses in general.</p>
+<p><a href="#/exm-cont-not-diff" class="quarto-xref">Example&nbsp;17</a> and <a href="#/exm-int-not-cont" class="quarto-xref">Example&nbsp;19</a> show that neither implication reverses in general.</p>
 </section><section class="slide level2"><div id="thm-riemann-general" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Equal-width Riemann sums converge to the integral)</strong></span> If <span class="math inline">\(f\)</span> is Riemann integrable on <span class="math inline">\([a, b]\)</span> (<a href="#/def-integrable" class="quarto-xref">Definition&nbsp;13</a>), then for every choice of the sample points <span class="math inline">\(x_i^*\)</span>, the equal-width Riemann sums (<a href="#/def-riemann-sum-equal-width" class="quarto-xref">Definition&nbsp;15</a>) converge to the integral:</p>
 <p><span id="eqn-03c0607f" class="equation-anchor-auto"><span class="math display">\[\lim_{n \to \infty} S_n = \int_a^b f(x)\,dx.\]</span></span></p>
@@ -1052,7 +1174,7 @@ Figure&nbsp;6: Step function: <span class="math inline">\(f(x) = 0\)</span> on <
 <p><span class="proof-title"><em>Proof</em>. </span>The <span class="math inline">\(n\)</span> equal-width subintervals form a partition of <span class="math inline">\([a, b]\)</span> whose mesh (<a href="#/def-mesh" class="quarto-xref">Definition&nbsp;9</a>) is <span class="math inline">\((b - a)/n\)</span>, which goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(n \to \infty\)</span>. So <span class="math inline">\(S_n\)</span> is one of the sums in the limit that defines the integral (<a href="#/def-riemann-integral" class="quarto-xref">Definition&nbsp;12</a>), along a sequence of partitions whose mesh goes to <span class="math inline">\(0\)</span>, and a limit that has the same value for every choice of partitions has that value along this sequence too.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-riemann-equal-width" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Equal-width sums for <span class="math inline">\(\int_0^1 x\,dx\)</span>)</strong></span> Let <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([0, 1]\)</span>, which is continuous and so Riemann integrable (<a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a>), and take each sample point at the right end of its subinterval, <span class="math inline">\(x_i^* = i/n\)</span>. With <span class="math inline">\(\Delta x = 1/n\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 20 (Equal-width sums for <span class="math inline">\(\int_0^1 x\,dx\)</span>)</strong></span> Let <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([0, 1]\)</span>, which is continuous and so Riemann integrable (<a href="#/thm-cont-implies-int" class="quarto-xref">Theorem&nbsp;3</a>), and take each sample point at the right end of its subinterval, <span class="math inline">\(x_i^* = i/n\)</span>. With <span class="math inline">\(\Delta x = 1/n\)</span>:</p>
 <p><span id="eqn-fd233b02" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 S_n

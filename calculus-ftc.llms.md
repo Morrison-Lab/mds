@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 06:32:27 (PST)
+Last modified: 2026-12-31 07:12:17 (PST)
 
 # 1 The accumulation function
 
@@ -31,7 +31,7 @@ Last modified: 2026-12-31 06:32:27 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (The accumulation function of a constant)** Let ${g\mathopen{}\left(u\right)\mathclose{}} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.llms.md#def-integrable) ([Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant)). Let $G$ be its [accumulation function](#def-accumulation-function) from $0$. The first case of [Equation 1](#eq-accumulation-function) gives ${G\mathopen{}\left(0\right)\mathclose{}} = 0$. For $x\in (0, 3]$, the computation of [Example 12 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant), with the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[0, 3]$ replaced by $[0, x]$, gives
+> **Example 1 (The accumulation function of a constant)** Let ${g\mathopen{}\left(u\right)\mathclose{}} = 2$ on $[0, 3]$, which is [Riemann integrable](calculus-integration.llms.md#def-integrable) ([Example 13 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant)). Let $G$ be its [accumulation function](#def-accumulation-function) from $0$. The first case of [Equation 1](#eq-accumulation-function) gives ${G\mathopen{}\left(0\right)\mathclose{}} = 0$. For $x\in (0, 3]$, the computation of [Example 13 in Antiderivatives and Integrability](calculus-integration.llms.md#exm-integrable-constant), with the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[0, 3]$ replaced by $[0, x]$, gives
 >
 > $$\begin{aligned}
 > {G\mathopen{}\left(x\right)\mathclose{}}

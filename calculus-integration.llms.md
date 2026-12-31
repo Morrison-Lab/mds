@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 06:32:27 (PST)
+Last modified: 2026-12-31 07:12:17 (PST)
 
 # 1 Integration
 
@@ -437,13 +437,126 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 
 > **NOTE:**
 >
+> **Example 12 (Two Riemann sums for a drug’s concentration in the blood)** The [`Theoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html) data in R come from a study of the asthma drug theophylline. One person took a dose and then gave 11 blood samples in about a day. Let $f(x)$ be the concentration of the drug in the blood, in milligrams per liter, $x$ hours after the dose. The [definite integral](#def-riemann-integral) of $f$ is the area under the concentration curve.
+>
+> The hours of the samples, $x_0$ to $x_{10}$, form a [partition](#def-partition) of $[0, 24.37]$ into 10 subintervals. The value of $f$ is known only at those hours, so each [sample point](#def-sample-point) is an end of its subinterval. The left ends and the right ends give two [Riemann sums](#def-riemann-sum):
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{10} f(x_{i-1})\,\Delta x_i &\approx 167.7
+> \\
+> \sum_{i=1}^{10} f(x_i)\,\Delta x_i &\approx 130.2
+> \end{aligned}
+> \tag{1}$$
+>
+> Their unit is milligrams per liter times hours. [Figure 5](#fig-riemann-sum-theophylline) draws each [sum](algebra-sums.llms.md#def-summation) as the total area of its rectangles.
+>
+> The two sums differ by about 37.5, and the last subinterval accounts for about 32.6 of that difference. It is 12.25 hours wide, which is the [mesh](#def-mesh) of the partition. If the concentration kept falling in those hours, more samples there would bring the two sums closer together.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > end_names <- c("left ends", "right ends")
+> > left_hours <- head(sample_hours, -1)
+> > right_hours <- tail(sample_hours, -1)
+> > all_starts <- c(left_hours, left_hours)
+> > all_ends <- c(right_hours, right_hours)
+> > heights <- c(left_conc, right_conc)
+> > panels <- rep(end_names, each = part_count)
+> > rectangles <- tibble::tibble(
+> >   start = all_starts,
+> >   end = all_ends,
+> >   height = heights,
+> >   sample_point = panels
+> > )
+> > hours_label <- "Hours after the dose"
+> > concentration_label <- "Concentration (mg/L)"
+> >
+> > rectangles |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     xmin = start,
+> >     xmax = end,
+> >     ymin = 0,
+> >     ymax = height
+> >   ) +
+> >   ggplot2::geom_rect(
+> >     fill = "grey80",
+> >     colour = "grey40"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = one_person,
+> >     mapping = ggplot2::aes(
+> >       x = Time,
+> >       y = conc
+> >     ),
+> >     inherit.aes = FALSE,
+> >     colour = "firebrick"
+> >   ) +
+> >   ggplot2::facet_wrap("sample_point") +
+> >   ggplot2::xlab(hours_label) +
+> >   ggplot2::ylab(concentration_label)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the first person in R's Theoph data
+> > hours = [
+> >     0, 0.25, 0.57, 1.12, 2.02, 3.82, 5.1, 7.03, 9.05, 12.12, 24.37,
+> > ]
+> > concentration = [
+> >     0.74, 2.84, 6.57, 10.5, 9.66, 8.58, 8.36, 7.47, 6.89, 5.94, 3.28,
+> > ]
+> > starts, ends = hours[:-1], hours[1:]
+> > widths = [end - start for start, end in zip(starts, ends, strict=True)]
+> >
+> > fig, (left, right) = plt.subplots(
+> >     1, 2, figsize=(7, 3.6), sharey=True, layout="constrained"
+> > )
+> > left_bars = left.bar(
+> >     starts, concentration[:-1], width=widths, align="edge",
+> >     color="0.8", edgecolor="0.4",
+> > )
+> > right_bars = right.bar(
+> >     starts, concentration[1:], width=widths, align="edge",
+> >     color="0.8", edgecolor="0.4",
+> > )
+> > left_points = left.scatter(
+> >     hours, concentration, color="firebrick", zorder=3
+> > )
+> > right_points = right.scatter(
+> >     hours, concentration, color="firebrick", zorder=3
+> > )
+> > left_title = left.set_title("left ends")
+> > right_title = right.set_title("right ends")
+> > time_label = fig.supxlabel("Hours after the dose")
+> > height_label = left.set_ylabel("Concentration (mg/L)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels with the same 11 points. The concentration starts below 1, rises to 10.5 after about an hour, and falls to about 3.3 at the last sample. In the left panel each rectangle is as high as the point at its left end, and in the right panel as high as the point at its right end. The last rectangle covers half of the time axis and is much higher in the left panel.](calculus-integration_files/figure-html/riemann-sum-theophylline-r-1.png)](calculus-integration_files/figure-html/riemann-sum-theophylline-r-1.png "Figure 5: The 11 samples (red) and the rectangles of the two Riemann sums in Equation 1.")
+> >
+> > ## Python
+> >
+> > [![Two panels with the same 11 points. The concentration starts below 1, rises to 10.5 after about an hour, and falls to about 3.3 at the last sample. In the left panel each rectangle is as high as the point at its left end, and in the right panel as high as the point at its right end. The last rectangle covers half of the time axis and is much higher in the left panel.](calculus-integration_files/figure-html/riemann-sum-theophylline-python-1.png)](calculus-integration_files/figure-html/riemann-sum-theophylline-python-1.png "Figure 5: The 11 samples (red) and the rectangles of the two Riemann sums in Equation 1.")
+> >
+> > Figure 5: The 11 samples (red) and the rectangles of the two [Riemann sums](#def-riemann-sum) in [Equation 1](#eq-riemann-sum-theophylline).
+
+> **NOTE:**
+>
 > **Definition 13 (Riemann integrable)** A bounded function $f$ is **Riemann integrable on** $[a, b]$ if the Riemann sums ([Definition 11](#def-riemann-sum)) $\sum_{i=1}^nf(x_i^*)\,\Delta x_i$, over partitions $\mathcal{P}$ of $[a, b]$ ([Definition 8](#def-partition)) with a sample point $x_i^*$ in each subinterval $[x_{i-1}, x_i]$, approach a real-number limit as the mesh $\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{}$ ([Definition 9](#def-mesh)) shrinks to zero, and that limit is the same for every choice of the partitions and of the sample points.
 >
 > [\[2, Sec. 4.3\]](#ref-larsonCalc11e), p. 272
 
 > **NOTE:**
 >
-> **Example 12 (A constant function is integrable)** Let $f(x) = 2$ on $[0, 3]$. For every partition and every choice of sample points,
+> **Example 13 (A constant function is integrable)** Let $f(x) = 2$ on $[0, 3]$. For every partition and every choice of sample points,
 >
 > $$\begin{aligned}
 > \sum_{i=1}^nf(x_i^*)\,\Delta x_i
@@ -468,9 +581,9 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 
 > **NOTE:**
 >
-> **Example 13 (Integrands)**
+> **Example 14 (Integrands)**
 >
-> - In $\int_0^3 2\,dx = 6$ ([Example 12](#exm-integrable-constant)), the [integrand](#def-integrand) is the [constant function](algebra-polynomials.llms.md#def-constant-function) $f(x) = 2$, and the [limits of integration](algebra-sums.llms.md#def-limits-of-integration) are $0$ and $3$.
+> - In $\int_0^3 2\,dx = 6$ ([Example 13](#exm-integrable-constant)), the [integrand](#def-integrand) is the [constant function](algebra-polynomials.llms.md#def-constant-function) $f(x) = 2$, and the [limits of integration](algebra-sums.llms.md#def-limits-of-integration) are $0$ and $3$.
 > - In $\int \mathopen{}\left(3x^2 - 1\right)\mathclose{}\,dx = x^3 - x + C$ ([Example 2](#exm-integral-rules-quadratic)), the integrand is $f(x) = 3x^2 - 1$; its value at $x = 2$ is $3 \cdot 4 - 1 = 11$.
 
 > **NOTE:**
@@ -485,7 +598,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 
 > **NOTE:**
 >
-> **Example 14 (An equal-width Riemann sum)** Let $f(x) = x^2$ on $[0, 1]$, with $n = 2$, so $\Delta x = 1/2$, and take each sample point at the right end of its subinterval: $x_1^* = \frac{1}{2}$ and $x_2^* = 1$. Then
+> **Example 15 (An equal-width Riemann sum)** Let $f(x) = x^2$ on $[0, 1]$, with $n = 2$, so $\Delta x = 1/2$, and take each sample point at the right end of its subinterval: $x_1^* = \frac{1}{2}$ and $x_2^* = 1$. Then
 >
 > $$\begin{aligned}
 > S_2
@@ -534,17 +647,17 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > &= 0
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 >
 > So $\lim_{h \to 0} f(c + h) = f(c)$, which is $\lim_{x \to c} f(x) = f(c)$ with $x = c + h$; all three conditions of [Definition 4](#def-continuous) hold.
 
 > **NOTE:**
 >
-> **Example 15 (Differentiable, hence continuous:** $x^3 - x$) $f(x) = x^3 - x$ is differentiable everywhere (with derivative $f'(x) = 3x^2 - 1$), so by [Theorem 2](#thm-diff-implies-cont) it is continuous everywhere.
+> **Example 16 (Differentiable, hence continuous:** $x^3 - x$) $f(x) = x^3 - x$ is differentiable everywhere (with derivative $f'(x) = 3x^2 - 1$), so by [Theorem 2](#thm-diff-implies-cont) it is continuous everywhere.
 
 > **NOTE:**
 >
-> **Example 16 (Continuous but not differentiable:** $\mathopen{}\left|x\right|\mathclose{}$) The absolute-value function $f(x) = \mathopen{}\left|x\right|\mathclose{}$ is continuous at $x = 0$, since
+> **Example 17 (Continuous but not differentiable:** $\mathopen{}\left|x\right|\mathclose{}$) The absolute-value function $f(x) = \mathopen{}\left|x\right|\mathclose{}$ is continuous at $x = 0$, since
 >
 > $$\begin{aligned}
 > \lim_{x \to 0}\mathopen{}\left|x\right|\mathclose{} &= 0 \\
@@ -553,7 +666,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 >
 > but it is not differentiable at $x = 0$: its left-hand derivative there is $-1$ and its right-hand derivative is $+1$ ([Example 9 in Derivatives](calculus-derivatives.llms.md#exm-one-sided-derivative)).
 >
-> This [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample) shows that the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 2](#thm-diff-implies-cont) fails: continuity does not imply differentiability. See [Figure 5](#fig-abs-value).
+> This [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample) shows that the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 2](#thm-diff-implies-cont) fails: continuity does not imply differentiability. See [Figure 6](#fig-abs-value).
 >
 > > **NOTE:**
 > >
@@ -567,9 +680,9 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-html/abs-value-code-1.png)](calculus-integration_files/figure-html/abs-value-code-1.png "Figure 5: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps.")
+> > [![](calculus-integration_files/figure-html/abs-value-code-1.png)](calculus-integration_files/figure-html/abs-value-code-1.png "Figure 6: f(x) = \mathopen{}\left|x\right|\mathclose{} has a sharp corner at x = 0 (not differentiable there) but is continuous everywhere: no gaps or jumps.")
 > >
-> > Figure 5: $f(x) = \mathopen{}\left|x\right|\mathclose{}$ has a sharp corner at $x = 0$ (not differentiable there) but is continuous everywhere: no gaps or jumps.
+> > Figure 6: $f(x) = \mathopen{}\left|x\right|\mathclose{}$ has a sharp corner at $x = 0$ (not differentiable there) but is continuous everywhere: no gaps or jumps.
 
 > **NOTE:**
 >
@@ -579,11 +692,11 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 
 > **NOTE:**
 >
-> **Example 17 (Continuous, hence integrable: polynomials)** Every [polynomial](algebra-polynomials.llms.md#def-polynomial) is [continuous on](#def-continuous-on-interval) $\mathbb{R}$, so by [Theorem 3](#thm-cont-implies-int) every polynomial is integrable on every closed interval $[a, b]$.
+> **Example 18 (Continuous, hence integrable: polynomials)** Every [polynomial](algebra-polynomials.llms.md#def-polynomial) is [continuous on](#def-continuous-on-interval) $\mathbb{R}$, so by [Theorem 3](#thm-cont-implies-int) every polynomial is integrable on every closed interval $[a, b]$.
 
 > **NOTE:**
 >
-> **Example 18 (Integrable but not continuous: a step function)** Let $f(x) = 0$ for $x < \tfrac{1}{2}$ and $f(x) = 1$ for $x \ge \tfrac{1}{2}$. Then $f$ has a jump discontinuity ([Definition 6](#def-jump-discontinuity)) at $x = \tfrac{1}{2}$, but it is integrable on $[0, 1]$:
+> **Example 19 (Integrable but not continuous: a step function)** Let $f(x) = 0$ for $x < \tfrac{1}{2}$ and $f(x) = 1$ for $x \ge \tfrac{1}{2}$. Then $f$ has a jump discontinuity ([Definition 6](#def-jump-discontinuity)) at $x = \tfrac{1}{2}$, but it is integrable on $[0, 1]$:
 >
 > $$\begin{aligned}
 > \int_0^1 f(x)\,dx
@@ -592,7 +705,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > &= \tfrac{1}{2}.
 > \end{aligned}$$
 >
-> This counterexample shows that the converse of [Theorem 3](#thm-cont-implies-int) fails: integrability does not imply continuity. See [Figure 6](#fig-step).
+> This counterexample shows that the converse of [Theorem 3](#thm-cont-implies-int) fails: integrability does not imply continuity. See [Figure 7](#fig-step).
 >
 > > **NOTE:**
 > >
@@ -626,15 +739,15 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-integration_files/figure-html/step-code-1.png)](calculus-integration_files/figure-html/step-code-1.png "Figure 6: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example 18.")
+> > [![](calculus-integration_files/figure-html/step-code-1.png)](calculus-integration_files/figure-html/step-code-1.png "Figure 7: Step function: f(x) = 0 on [0, \tfrac{1}{2}) (open circle at the jump) and f(x) = 1 on [\tfrac{1}{2}, 1] (filled circle). The shaded rectangle has area \tfrac{1}{2}, matching the integral computed in Example 19.")
 > >
-> > Figure 6: Step function: $f(x) = 0$ on $[0, \tfrac{1}{2})$ (open circle at the jump) and $f(x) = 1$ on $[\tfrac{1}{2}, 1]$ (filled circle). The shaded rectangle has area $\tfrac{1}{2}$, matching the integral computed in [Example 18](#exm-int-not-cont).
+> > Figure 7: Step function: $f(x) = 0$ on $[0, \tfrac{1}{2})$ (open circle at the jump) and $f(x) = 1$ on $[\tfrac{1}{2}, 1]$ (filled circle). The shaded rectangle has area $\tfrac{1}{2}$, matching the integral computed in [Example 19](#exm-int-not-cont).
 
 Together, [Theorem 2](#thm-diff-implies-cont) and [Theorem 3](#thm-cont-implies-int) establish the chain:
 
 $$\text{differentiable on } [a, b] \;\Rightarrow\; \text{continuous on } [a, b] \;\Rightarrow\; \text{integrable on } [a, b]$$
 
-[Example 16](#exm-cont-not-diff) and [Example 18](#exm-int-not-cont) show that neither implication reverses in general.
+[Example 17](#exm-cont-not-diff) and [Example 19](#exm-int-not-cont) show that neither implication reverses in general.
 
 > **NOTE:**
 >
@@ -648,7 +761,7 @@ $$\text{differentiable on } [a, b] \;\Rightarrow\; \text{continuous on } [a, b] 
 
 > **NOTE:**
 >
-> **Example 19 (Equal-width sums for** $\int_0^1 x\,dx$) Let $f(x) = x$ on $[0, 1]$, which is continuous and so Riemann integrable ([Theorem 3](#thm-cont-implies-int)), and take each sample point at the right end of its subinterval, $x_i^* = i/n$. With $\Delta x = 1/n$:
+> **Example 20 (Equal-width sums for** $\int_0^1 x\,dx$) Let $f(x) = x$ on $[0, 1]$, which is continuous and so Riemann integrable ([Theorem 3](#thm-cont-implies-int)), and take each sample point at the right end of its subinterval, $x_i^* = i/n$. With $\Delta x = 1/n$:
 >
 > $$\begin{aligned}
 > S_n

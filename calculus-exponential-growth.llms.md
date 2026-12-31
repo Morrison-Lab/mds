@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 06:32:27 (PST)
+Last modified: 2026-12-31 07:12:17 (PST)
 
 # 1 Two shapes of exponential change
 
