@@ -238,6 +238,10 @@ just make sure you execute it correctly.
 
 {{< include /mds/_subfiles/algebra/_exm-negative-part.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-parts-lake-huron.qmd >}}
+
 # Global and local minimizers {#sec-minimizers}
 
 {{< include /mds/_subfiles/algebra/_exr-local-vs-global-min.qmd >}}
