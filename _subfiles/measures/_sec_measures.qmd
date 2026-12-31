@@ -40,4 +40,10 @@
 
 # Product measures
 
+## Measurable sets of pairs {#sec-measurable-pairs}
+
+{{< include /mds/_subfiles/measures/_sec_measures_product_sigma_algebras.qmd >}}
+
+## The product measure {#sec-product-measure}
+
 {{< include /mds/_subfiles/measures/_sec_measures_product.qmd >}}

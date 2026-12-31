@@ -1,17 +1,15 @@
-{{< include /mds/_subfiles/measures/_def-measurable-rectangle.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_def-product-sigma-algebra.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/measures/_exm-product-sigma-algebra.qmd >}}
-
-{{< slidebreak >}}
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
 
 {{< include /mds/_subfiles/measures/_def-product-measure.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/measures/_exm-product-measure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/measures/_exm-product-measure-hair-eye.qmd >}}
