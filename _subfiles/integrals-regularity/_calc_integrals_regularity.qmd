@@ -54,6 +54,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/integrals-regularity/_exm-riemann-sum-theophylline.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/integrals-regularity/_def-integrable.qmd >}}
 
 {{< slidebreak >}}
