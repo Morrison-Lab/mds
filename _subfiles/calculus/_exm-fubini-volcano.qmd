@@ -38,8 +38,8 @@ so the map is `r north_length` meters long and `r west_length` meters wide.
 At the place $x$ meters north and $y$ meters west of the southeast corner of the map,
 let $f(x, y)$ be the height of the ground above the lowest height in the data.
 The volume of the hill above that height is the [double integral](#def-double-integral) of $f$ over the mapped rectangle.
-The ground has no jumps in height,
-so $f$ is continuous, <!-- check-term-links: allow: "continuous" for two variables is part of the corollary that the next line cites -->
+Suppose that the ground between the grid lines has no jumps in height.
+Then $f$ is continuous, <!-- check-term-links: allow: "continuous" for two variables is part of the corollary that the next line cites -->
 and @cor-fubini-rect gives the volume $V$ in two ways:
 
 $$
@@ -103,8 +103,8 @@ slices |>
     alpha = 0.5
   ) +
   ggplot2::geom_line() +
-  ggplot2::facet_wrap(
-    "panel",
+  ggplot2::facet_grid(
+    . ~ panel,
     scales = "free_x",
     space = "free_x"
   ) +
