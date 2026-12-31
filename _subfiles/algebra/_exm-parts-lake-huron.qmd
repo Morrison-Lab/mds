@@ -1,0 +1,191 @@
+<!-- check-literal-math-letters: ignore-file: f, s and S are the letters of the two definitions that the example applies, and the example says what each one stands for -->
+
+:::{#exm-parts-lake-huron}
+#### The rises and falls of Lake Huron
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+lake_levels <- as.numeric(datasets::LakeHuron)
+level_years <- time(datasets::LakeHuron) |>
+  as.integer()
+change_years <- level_years[-1]
+level_changes <- diff(lake_levels) |>
+  round(2)
+rises <- pmax(level_changes, 0)
+falls <- pmax(-level_changes, 0)
+total_rise <- sum(rises)
+total_fall <- sum(falls)
+net_change <- total_rise - total_fall
+first_level <- lake_levels[1]
+last_level <- lake_levels[98]
+rise_year <- change_years[which.max(level_changes)]
+fall_year <- change_years[which.min(level_changes)]
+largest_rise <- max(rises)
+largest_fall <- max(falls)
+same_net <- all.equal(net_change, last_level - first_level)
+stopifnot(
+  length(lake_levels) == 98,
+  level_changes == round(rises - falls, 2),
+  same_net,
+  rise_year == 1960,
+  fall_year == 1931
+)
+```
+
+The [`LakeHuron`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/LakeHuron.html) data in R give the level of Lake Huron, in feet,
+once a year from 1875 to 1972.
+Let $S$ be the [set](@mcs:def-set) of years from 1876 to 1972.
+For a year $s$ in $S$,
+let $f(s)$ be the level in year $s$ minus the level in the year before.
+
+The [positive part](#def-positive-negative-parts) $f^{+}(s)$ is how far the lake rose in year $s$,
+and the [negative part](#def-negative-part) $f^{-}(s)$ is how far it fell:
+
+- The largest rise was in `r rise_year`, with $f(`r rise_year`) = `r largest_rise`$.
+  So $f^{+}(`r rise_year`) = `r largest_rise`$ and $f^{-}(`r rise_year`) = 0$.
+- The largest fall was in `r fall_year`, with $f(`r fall_year`) = `r -largest_fall`$.
+  So $f^{+}(`r fall_year`) = 0$ and $f^{-}(`r fall_year`) = `r largest_fall`$.
+
+The change in each year is the positive part minus the negative part:
+
+- If the lake rose or stayed level,
+  the negative part is zero, and the change equals the positive part.
+- If the lake fell,
+  the positive part is zero, and the change is the negative part with a minus sign.
+
+Add up the changes of all the years, in feet:
+
+$$
+\ba
+\text{total rise} - \text{total fall}
+&= `r total_rise` - `r total_fall`
+\\
+&= `r net_change`.
+\ea
+$$ {#eq-lake-huron-net-change}
+
+The lake rose by `r total_rise` feet in all and fell by `r total_fall` feet in all.
+It ended only `r -net_change` feet below its first level,
+going from `r first_level` feet in 1875 to `r last_level` feet in 1972.
+@fig-parts-lake-huron shows the change in each year.
+
+::: {#fig-parts-lake-huron}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: parts-lake-huron-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Bars for the years 1876 to 1972 on a horizontal line at 0.
+#|   Blue bars above the line are rises and orange bars below it are falls.
+#|   Rises and falls alternate in short runs.
+#|   The tallest blue bar is about 2 feet, in 1960,
+#|   and the longest orange bar is about 2.1 feet, in 1931.
+level_changes <- diff(datasets::LakeHuron) |>
+  as.numeric()
+direction_names <- c("rise", "fall")
+directions <- ifelse(level_changes > 0, "rise", "fall") |>
+  factor(levels = direction_names)
+lake_changes <- tibble::tibble(
+  year = 1876:1972,
+  change = level_changes,
+  direction = directions
+)
+direction_colors <- c(
+  rise = "steelblue",
+  fall = "darkorange"
+)
+year_label <- "Year"
+change_label <- "Change in level (feet)"
+
+lake_changes |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = year,
+    y = change,
+    fill = direction
+  ) +
+  ggplot2::geom_col() +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::scale_fill_manual(values = direction_colors) +
+  ggplot2::labs(fill = NULL) +
+  ggplot2::xlab(year_label) +
+  ggplot2::ylab(change_label) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: parts-lake-huron-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Bars for the years 1876 to 1972 on a horizontal line at 0.
+#|   Blue bars above the line are rises and orange bars below it are falls.
+#|   Rises and falls alternate in short runs.
+#|   The tallest blue bar is about 2 feet, in 1960,
+#|   and the longest orange bar is about 2.1 feet, in 1931.
+import matplotlib.pyplot as plt
+
+# the level of Lake Huron in each year from 1875 to 1972, in feet
+levels = [
+    580.38, 581.86, 580.97, 580.80, 579.79, 580.39, 580.42, 580.82,
+    581.40, 581.32, 581.44, 581.68, 581.17, 580.53, 580.01, 579.91,
+    579.14, 579.16, 579.55, 579.67, 578.44, 578.24, 579.10, 579.09,
+    579.35, 578.82, 579.32, 579.01, 579.00, 579.80, 579.83, 579.72,
+    579.89, 580.01, 579.37, 578.69, 578.19, 578.67, 579.55, 578.92,
+    578.09, 579.37, 580.13, 580.14, 579.51, 579.24, 578.66, 578.86,
+    578.05, 577.79, 576.75, 576.75, 577.82, 578.64, 580.58, 579.48,
+    577.38, 576.90, 576.94, 576.24, 576.84, 576.85, 576.90, 577.79,
+    578.18, 577.51, 577.23, 578.42, 579.61, 579.05, 579.26, 579.22,
+    579.38, 579.10, 577.95, 578.12, 579.75, 580.85, 580.41, 579.96,
+    579.61, 578.76, 578.18, 577.21, 577.13, 579.10, 578.25, 577.91,
+    576.89, 575.96, 576.80, 577.68, 578.38, 578.52, 579.74, 579.31,
+    579.89, 579.96,
+]
+years = range(1876, 1973)
+later_levels = levels[1:]
+earlier_levels = levels[:-1]
+changes = [
+    later - earlier
+    for later, earlier in zip(later_levels, earlier_levels, strict=True)
+]
+rises = [max(change, 0) for change in changes]
+falls = [max(-change, 0) for change in changes]
+falls_below = [-fall for fall in falls]
+
+fig, ax = plt.subplots(figsize=(7, 3.8), layout="constrained")
+rise_bars = ax.bar(years, rises, color="steelblue", label="rise")
+fall_bars = ax.bar(
+    years, falls_below, color="darkorange", label="fall"
+)
+zero_line = ax.axhline(0, color="black", linewidth=1)
+ax.set_xlabel("Year")
+ax.set_ylabel("Change in level (feet)")
+legend = fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+:::
+
+The change in the level of Lake Huron in each year.
+A bar above $0$ is $f^{+}(s)$,
+and a bar below $0$ reaches down to $-f^{-}(s)$.
+
+:::
+
+```{r}
+#| include: false
+# Both tabs use the same levels.
+python_levels <- as.numeric(reticulate::py$levels)
+stopifnot(python_levels == lake_levels)
+```
+
+:::
