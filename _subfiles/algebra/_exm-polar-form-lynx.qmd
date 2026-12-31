@@ -1,0 +1,120 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t and d before it uses them -->
+
+::: {#exm-polar-form-lynx}
+
+#### The ten-year cycle of the lynx
+
+```{r}
+#| include: false
+# The example's Python chunks use these packages; reticulate provisions them.
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+lynx_count <- as.numeric(datasets::lynx)
+lynx_year <- time(datasets::lynx) |> as.numeric()
+lynx_years <- length(lynx_count)
+lynx_log <- log10(lynx_count)
+lynx_deviation <- lynx_log - mean(lynx_log)
+this_year <- lynx_deviation[3:lynx_years]
+last_year <- lynx_deviation[2:(lynx_years - 1)]
+year_before <- lynx_deviation[1:(lynx_years - 2)]
+# lm() picks the coefficients; the text uses them rounded.
+lynx_fit <- lm(this_year ~ 0 + last_year + year_before)
+lynx_coefficients <- lynx_fit |>
+  coef() |>
+  unname()
+lynx_last <- 1.38
+lynx_before <- 0.75
+half_last <- lynx_last / 2
+minus_square <- lynx_before - half_last^2
+root_imaginary <- sqrt(minus_square)
+root_modulus <- sqrt(lynx_before)
+root_cosine <- half_last / root_modulus
+root_angle <- acos(root_cosine)
+lynx_root <- half_last + root_imaginary * 1i
+tenth_power <- lynx_root^10
+full_turn <- 2 * pi / root_angle
+stopifnot(
+  round(lynx_coefficients, 2) == c(lynx_last, -lynx_before),
+  Mod(lynx_root^2 - lynx_last * lynx_root + lynx_before) < 1e-12,
+  round(full_turn, 1) == 9.7,
+  10 * root_angle > 2 * pi,
+  9 * root_angle < 2 * pi
+)
+```
+
+The [`lynx`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/lynx.html) data in R give the number of lynx trapped in Canada in each year from `r min(lynx_year)` to `r max(lynx_year)`.
+@fig-lynx-series shows a high about every ten years.
+
+{{< include /mds/_subfiles/algebra/_fig-lynx-series.qmd >}}
+
+For the year $t$,
+let $d_t$ be the base-ten [logarithm](#def-logarithm) of the number trapped,
+minus the average of these logarithms over all the years. <!-- check-term-links: allow: the definition of an average is on a later site -->
+R's `lm()` function predicts $d_t$ from the two years before it.
+It picks the two [coefficients](#def-polynomial-coefficient) that make the [sum](#def-summation) of the [squares](#def-square) of the misses smallest.
+With rounded coefficients, the prediction is
+
+$$
+`r lynx_last` \, d_{t-1} - `r lynx_before` \, d_{t-2}.
+$$ {#eq-lynx-rule}
+
+Suppose that every year follows this rule exactly.
+The [powers](#def-power) $\polyroot^t$ of a nonzero [complex number](#def-complex-number) $\polyroot$ follow it when
+
+$$
+\polyroot^t = `r lynx_last` \, \polyroot^{t-1} - `r lynx_before` \, \polyroot^{t-2}.
+$$ {#eq-lynx-powers-rule}
+
+Divide both sides by $\polyroot^{t-2}$ and move every term to the left:
+
+$$
+\polyroot^2 - `r lynx_last` \, \polyroot + `r lynx_before` = 0.
+$$ {#eq-lynx-root}
+
+So $\polyroot$ is a [root](#def-polynomial-root) of the [complex polynomial](#def-complex-polynomial) $\cplxvar^2 - `r lynx_last` \cplxvar + `r lynx_before`$.
+[Complete the square](#def-completing-the-square) to find it:
+
+$$
+\paren{\polyroot - `r half_last`}^2 = -`r minus_square`.
+$$ {#eq-lynx-square}
+
+The two roots are $`r half_last` + `r round(root_imaginary, 3)` \, \imagunit$ and its [complex conjugate](#def-complex-conjugate), rounded to three decimals.
+Let $\polyroot$ be the first one.
+Its [absolute value](#def-complex-modulus) is
+
+$$
+\ba
+\abs{\polyroot}
+&= \sqrt{`r half_last`^2 + `r minus_square`}
+&& \text{(@def-complex-modulus)}
+\\
+&= \sqrt{`r lynx_before`}
+&& \text{(add)}
+\\
+&\approx `r round(root_modulus, 3)`.
+&& \text{(compute)}
+\ea
+$$ {#eq-lynx-modulus}
+
+The [angle](#def-angle-unit-circle) $\angpar$ of its [polar form](#def-polar-form) has a positive [sine](#def-sine).
+Its [cosine](#def-cosine-sine) is $`r half_last` / \abs{\polyroot} \approx `r round(root_cosine, 3)`$,
+so $\angpar \approx `r round(root_angle, 3)`$.
+The polar form of $\polyroot$ is then, with rounded numbers,
+
+$$
+\polyroot \approx `r round(root_modulus, 3)` \, \e{`r round(root_angle, 3)` \, \imagunit}.
+$$ {#eq-lynx-polar}
+
+@fig-lynx-powers draws the powers from $\polyroot^0 = 1$ to $\polyroot^{10} \approx `r round(Re(tenth_power), 2)` + `r round(Im(tenth_power), 2)` \, \imagunit$.
+They go around $0$ once in about ten years and move closer to it each year.
+
+{{< include /mds/_subfiles/algebra/_fig-lynx-powers.qmd >}}
+
+The [real parts](#def-real-part) of the powers follow @eq-lynx-rule too,
+because its coefficients are [real numbers](@mcs:def-real-numbers).
+So the rule by itself gives highs about ten years apart,
+and each high is smaller than the one before.
+The lynx of @fig-lynx-series do not follow the rule exactly,
+and their highs do not die out.
+
+:::

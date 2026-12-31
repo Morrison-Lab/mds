@@ -1,0 +1,96 @@
+::: {#fig-lynx-series}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lynx-series-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A jagged line of the number of lynx trapped in each year from 1821 to
+#|   1934. The number rises to a high and falls back below 1000 about every
+#|   ten years. The highs range from about 2300 to about 7000 lynx.
+lynx_series <- tibble::tibble(
+  year = lynx_year,
+  trapped = lynx_count
+)
+lynx_series <- labelled::set_variable_labels(
+  lynx_series,
+  year = "Year",
+  trapped = "Lynx trapped"
+)
+# One vertical line every ten years, to compare with the highs
+tens <- seq(1820, 1930, by = 10)
+
+lynx_series |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = year,
+    y = trapped
+  ) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::scale_x_continuous(
+    breaks = tens, # check-unexplained-choices: allow
+    minor_breaks = NULL
+  )
+```
+
+### Python
+
+```{python}
+#| label: lynx-series-python
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A jagged line of the number of lynx trapped in each year from 1821 to
+#|   1934. The number rises to a high and falls back below 1000 about every
+#|   ten years. The highs range from about 2300 to about 7000 lynx.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# R's lynx data: the number trapped in each year from 1821
+lynx_trapped = [
+    269, 321, 585, 871, 1475, 2821, 3928, 5943, 4950, 2577, 523,
+    98, 184, 279, 409, 2285, 2685, 3409, 1824, 409, 151, 45, 68,
+    213, 546, 1033, 2129, 2536, 957, 361, 377, 225, 360, 731,
+    1638, 2725, 2871, 2119, 684, 299, 236, 245, 552, 1623, 3311,
+    6721, 4254, 687, 255, 473, 358, 784, 1594, 1676, 2251, 1426,
+    756, 299, 201, 229, 469, 736, 2042, 2811, 4431, 2511, 389,
+    73, 39, 49, 59, 188, 377, 1292, 4031, 3495, 587, 105, 153,
+    387, 758, 1307, 3465, 6991, 6313, 3794, 1836, 345, 382, 808,
+    1388, 2713, 3800, 3091, 2985, 3790, 674, 81, 80, 108, 229,
+    399, 1132, 2432, 3574, 2935, 1537, 529, 485, 662, 1000, 1590,
+    2657, 3396,
+]
+lynx_total = len(lynx_trapped)
+lynx_years = 1821 + np.arange(lynx_total)
+# One vertical line every ten years, to compare with the highs
+tens = np.arange(1820, 1931, 10)
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+lynx_line = ax.plot(lynx_years, lynx_trapped, color="#0072B2")
+tick_marks = ax.set_xticks(tens)
+ax.grid(axis="x", color="lightgrey")
+x_title = ax.set_xlabel("Year")
+y_title = ax.set_ylabel("Lynx trapped")
+plt.show()
+```
+
+:::
+
+The number of lynx trapped in Canada in each year from 1821 to 1934.
+The vertical lines are ten years apart.
+
+:::
+
+```{r}
+#| include: false
+python_trapped <- as.numeric(reticulate::py$lynx_trapped)
+stopifnot(
+  python_trapped == lynx_count
+)
+```
