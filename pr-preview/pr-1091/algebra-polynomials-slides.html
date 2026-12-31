@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 20:05:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 20:29:07 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-polynomials" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Polynomials</h2>
 </section><section class="slide level2 scrollable"><div id="exr-polynomial-degree" class="theorem exercise">
@@ -1055,7 +1055,7 @@ Figure&nbsp;6: Three parabolas whose discriminants are positive, zero, and negat
 <p><span id="eq-stopping-distance"><span class="math display">\[
 0.1 x^2 + 0.91 x+ 2.5.
 \tag{19}\]</span></span></p>
-<p>To find the speed at which this distance is <span class="math inline">\(60\)</span> feet, write that the quadratic polynomial equals <span class="math inline">\(60\)</span>. Then subtract <span class="math inline">\(60\)</span> from both sides:</p>
+<p>To find the speed at which this distance is <span class="math inline">\(60\)</span> feet, make the quadratic polynomial equal to <span class="math inline">\(60\)</span>. Then subtract <span class="math inline">\(60\)</span> from both sides:</p>
 <p><span id="eq-stopping-distance-60"><span class="math display">\[
 0.1 x^2 + 0.91 x- 57.5 = 0.
 \tag{20}\]</span></span></p>
@@ -1071,7 +1071,7 @@ x
 \end{aligned}
 \tag{21}\]</span></span></p>
 <p>A car’s speed is not negative, so the answer is about <span class="math inline">\(19.9\)</span> miles per hour. In <a href="#/fig-quadratic-formula-stopping" class="quarto-xref">Figure&nbsp;7</a>, the <a href="#/def-parabola">parabola</a> meets the line at <span class="math inline">\(60\)</span> feet at both solutions, but the cars are only on the right side.</p>
-<p>The quadratic polynomial in <a href="#/eq-stopping-distance" class="quarto-xref">Equation&nbsp;19</a> is never <span class="math inline">\(0\)</span>. Its own discriminant is <span class="math inline">\(0.91^2 - 4 \cdot 0.1 \cdot 2.5 \approx -0.17\)</span>, which is negative.</p>
+<p>The model never predicts a stopping distance of <span class="math inline">\(0\)</span> feet, because the quadratic polynomial in <a href="#/eq-stopping-distance" class="quarto-xref">Equation&nbsp;19</a> is never <span class="math inline">\(0\)</span>. Its own discriminant is <span class="math inline">\(0.91^2 - 4 \cdot 0.1 \cdot 2.5 \approx -0.17\)</span>, which is negative, so <a href="#/thm-quadratic-formula" class="quarto-xref">Theorem&nbsp;2</a> gives no solution.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>curve_speeds <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">35</span>, <span class="dv">27</span>, <span class="at">by =</span> <span class="fl">0.25</span>)</span>
 <span id="cb7-2"><a aria-label="2"></a>curve_heights <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> curve_speeds<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.91</span> <span class="sc">*</span> curve_speeds <span class="sc">+</span> <span class="fl">2.5</span></span>
 <span id="cb7-3"><a aria-label="3"></a>predicted <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:05:15 (PST)
+Last modified: 2026-12-30 20:29:07 (PST)
 
 # 1 Polynomials
 
@@ -705,7 +705,7 @@ Last modified: 2026-12-30 20:05:15 (PST)
 > $$0.1 x^2 + 0.91 x+ 2.5.
 > \tag{19}$$
 >
-> To find the speed at which this distance is $60$ feet, write that the quadratic polynomial equals $60$. Then subtract $60$ from both sides:
+> To find the speed at which this distance is $60$ feet, make the quadratic polynomial equal to $60$. Then subtract $60$ from both sides:
 >
 > $$0.1 x^2 + 0.91 x- 57.5 = 0.
 > \tag{20}$$
@@ -724,7 +724,7 @@ Last modified: 2026-12-30 20:05:15 (PST)
 >
 > A car’s speed is not negative, so the answer is about $19.9$ miles per hour. In [Figure 7](#fig-quadratic-formula-stopping), the [parabola](#def-parabola) meets the line at $60$ feet at both solutions, but the cars are only on the right side.
 >
-> The quadratic polynomial in [Equation 19](#eq-stopping-distance) is never $0$. Its own discriminant is $0.91^2 - 4 \cdot 0.1 \cdot 2.5 \approx -0.17$, which is negative.
+> The model never predicts a stopping distance of $0$ feet, because the quadratic polynomial in [Equation 19](#eq-stopping-distance) is never $0$. Its own discriminant is $0.91^2 - 4 \cdot 0.1 \cdot 2.5 \approx -0.17$, which is negative, so [Theorem 2](#thm-quadratic-formula) gives no solution.
 >
 > > **NOTE:**
 > >
