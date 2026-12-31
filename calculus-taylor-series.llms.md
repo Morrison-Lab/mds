@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:52:37 (PST)
+Last modified: 2026-12-31 10:09:16 (PST)
 
 # 1 Taylor polynomials and series
 
@@ -507,6 +507,110 @@ Last modified: 2026-12-31 09:52:37 (PST)
 > **NOTE:**
 >
 > *Proof*. This is the solution to [Exercise 11](#exr-miller-taylor-log-one-plus-x), worked in [Solution 11](#sol-miller-taylor-log-one-plus-x).
+
+> **NOTE:**
+>
+> **Example 4 (Yearly growth of airline travel as a difference of logarithms)** The [`AirPassengers`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html) data in R hold the number of international airline passengers, in thousands, in each month from 1949 to 1960. Suppose that a year’s total is $1 + x$ times the total of the year before, so $x$ is the growth as a [fraction](algebra-sums.llms.md#def-quotient) of the earlier total. The [logarithm](algebra-exponentials.llms.md#def-natural-log) of the later total then exceeds the logarithm of the earlier total by ${\operatorname{log}\mathopen{}\left\{1 + x\right\}\mathclose{}}$.
+>
+> The [Maclaurin polynomials](#def-maclaurin-polynomial) of [degrees](algebra-polynomials.llms.md#def-polynomial-degree) 1, 2, and 3 from [Theorem 2](#thm-taylor-log-one-plus-x) approximate ${\operatorname{log}\mathopen{}\left\{1 + x\right\}\mathclose{}}$:
+>
+> - The year of fastest growth was 1951, with $x\approx 0.2184$ and ${\operatorname{log}\mathopen{}\left\{1 + x\right\}\mathclose{}} \approx 0.1975$. The [polynomials](algebra-polynomials.llms.md#def-polynomial) give 0.2184, 0.1945, and 0.1980.
+> - The year of slowest growth was 1958, with $x\approx 0.0342$ and ${\operatorname{log}\mathopen{}\left\{1 + x\right\}\mathclose{}} \approx 0.0336$. The polynomials give 0.0342, 0.0336, and 0.0336.
+>
+> The polynomial of degree 1 is $x$ itself, so a small growth and the difference of the two logarithms are nearly equal. The approximation is worst for the fastest growth, and each higher degree brings it closer. [Figure 2](#fig-taylor-log-passengers) shows all 11 years.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > x_values <- seq(0, 0.25, length.out = 101)
+> > curve_names <- c("log(1 + x)", "degree 1", "degree 2")
+> > log_heights <- log1p(x_values)
+> > square_heights <- x_values - x_values^2 / 2
+> > all_x <- rep(x_values, times = 3)
+> > all_heights <- c(log_heights, x_values, square_heights)
+> > name_column <- rep(curve_names, each = 101)
+> > curve_factor <- factor(name_column, levels = curve_names)
+> > curves <- tibble::tibble(
+> >   x = all_x,
+> >   height = all_heights,
+> >   curve = curve_factor
+> > )
+> > years <- tibble::tibble(
+> >   x = growth,
+> >   height = log_growth
+> > )
+> > growth_label <- "Growth, x"
+> > height_label <- "Height"
+> > line_types <- c("solid", "dashed", "dotted")
+> >
+> > curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = x,
+> >     y = height
+> >   ) +
+> >   ggplot2::geom_line(
+> >     mapping = ggplot2::aes(linetype = curve)
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = years,
+> >     colour = "firebrick"
+> >   ) +
+> >   ggplot2::scale_linetype_manual(
+> >     values = line_types
+> >   ) +
+> >   ggplot2::xlab(growth_label) +
+> >   ggplot2::ylab(height_label) +
+> >   ggplot2::labs(linetype = NULL)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # yearly totals of R's AirPassengers data, in thousands
+> > totals = np.array([
+> >     1520, 1676, 2042, 2364, 2700, 2867,
+> >     3408, 3939, 4421, 4572, 5140, 5714,
+> > ])
+> > growth = totals[1:] / totals[:-1] - 1
+> > log_totals = np.log(totals)
+> > log_growth = np.diff(log_totals)
+> >
+> > x_values = np.linspace(0, 0.25, 101)
+> > log_heights = np.log1p(x_values)
+> > square_heights = x_values - x_values**2 / 2
+> >
+> > fig, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
+> > log_line = ax.plot(
+> >     x_values, log_heights, color="black", label="log(1 + x)"
+> > )
+> > degree_one = ax.plot(
+> >     x_values, x_values, color="black", ls="--", label="degree 1"
+> > )
+> > degree_two = ax.plot(
+> >     x_values, square_heights, color="black", ls=":", label="degree 2"
+> > )
+> > points = ax.scatter(growth, log_growth, color="firebrick", zorder=3)
+> > growth_name = ax.set_xlabel("Growth, x")
+> > height_name = ax.set_ylabel("Height")
+> > legend = fig.legend(loc="outside lower center", ncols=3)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Three curves that all start at the origin. The straight line of the degree 1 polynomial is the highest, the logarithm is a little lower, and the degree 2 polynomial is slightly lower still. Eleven points lie on the curve of the logarithm, most of them at a growth between 0.10 and 0.19. The curves are hard to tell apart below a growth of 0.05.](calculus-taylor-series_files/figure-html/taylor-log-passengers-r-1.png)](calculus-taylor-series_files/figure-html/taylor-log-passengers-r-1.png "Figure 2: The logarithm (solid), its Maclaurin polynomials of degree 1 (dashed) and degree 2 (dotted), and the yearly growth of airline travel (red).")
+> >
+> > ## Python
+> >
+> > [![Three curves that all start at the origin. The straight line of the degree 1 polynomial is the highest, the logarithm is a little lower, and the degree 2 polynomial is slightly lower still. Eleven points lie on the curve of the logarithm, most of them at a growth between 0.10 and 0.19. The curves are hard to tell apart below a growth of 0.05.](calculus-taylor-series_files/figure-html/taylor-log-passengers-python-1.png)](calculus-taylor-series_files/figure-html/taylor-log-passengers-python-1.png "Figure 2: The logarithm (solid), its Maclaurin polynomials of degree 1 (dashed) and degree 2 (dotted), and the yearly growth of airline travel (red).")
+> >
+> > Figure 2: The [logarithm](algebra-exponentials.llms.md#def-natural-log) (solid), its [Maclaurin polynomials](#def-maclaurin-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) 1 (dashed) and degree 2 (dotted), and the yearly growth of airline travel (red).
 
 > **NOTE:**
 >
