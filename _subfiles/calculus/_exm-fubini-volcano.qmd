@@ -77,7 +77,7 @@ each estimated with a [Riemann sum](#def-riemann-sum) of the heights along the s
 #|     "south to north, for 0 to ", west_length, " meters west. ",
 #|     "It rises to about ", peak_area_west,
 #|     " square meters near ", west_at_peak, " meters west, and then falls. ",
-#|     "The right panel is narrower and taller."
+#|     "The curve in the right panel spans fewer meters and rises higher."
 #|   )
 north_meters <- (seq_len(north_count) - 0.5) * spacing
 west_meters <- (seq_len(west_count) - 0.5) * spacing
