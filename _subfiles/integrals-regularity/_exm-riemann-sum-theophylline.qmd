@@ -50,10 +50,10 @@ $$
 $$ {#eq-riemann-sum-theophylline}
 
 Their unit is milligrams per liter times hours.
-@fig-riemann-sum-theophylline draws each [sum](algebra-sums.qmd#def-summation) as the total area of its rectangles.
+@fig-riemann-sum-theophylline draws each [sum](#def-summation) as the total area of its rectangles.
 
 The two sums differ by about `r round(sum_gap, 1)`,
-and the last subinterval accounts for about `r round(last_gap, 1)` of that.
+and the last subinterval accounts for about `r round(last_gap, 1)` of that difference.
 It is `r part_widths[part_count]` hours wide,
 which is the [mesh](#def-mesh) of the partition.
 If the concentration kept falling in those hours,
