@@ -24,6 +24,8 @@ peak_north <- which.max(slice_by_north)
 peak_west <- which.max(slice_by_west)
 north_at_peak <- (peak_north - 0.5) * spacing
 west_at_peak <- (peak_west - 0.5) * spacing
+peak_area_north <- max(slice_by_north) |> round(-3)
+peak_area_west <- max(slice_by_west) |> round(-3)
 stopifnot(volume_north == volume_west)
 ```
 
@@ -69,11 +71,11 @@ each estimated with a [Riemann sum](#def-riemann-sum) of the heights along the s
 #|   paste0(
 #|     "Two panels of shaded curves. The left panel shows the areas of the ",
 #|     "slices from east to west, for 0 to ", north_length, " meters north. ",
-#|     "It rises to about ", round(max(slice_by_north), -3),
+#|     "It rises to about ", peak_area_north,
 #|     " square meters near ", north_at_peak, " meters north, ",
 #|     "and then falls. The right panel shows the areas of the slices from ",
 #|     "south to north, for 0 to ", west_length, " meters west. ",
-#|     "It rises to about ", round(max(slice_by_west), -3),
+#|     "It rises to about ", peak_area_west,
 #|     " square meters near ", west_at_peak, " meters west, and then falls. ",
 #|     "The right panel is narrower and taller."
 #|   )
