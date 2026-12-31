@@ -27,11 +27,14 @@ stopifnot(
 
 The [`HairEyeColor`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html) data in R
 give the hair color and the eye color of `r n_students` statistics students.
-Let $S$ be the [set](@mcs:def-set) of the four hair colors, and let $T$ be the set of the four eye colors.
+Let $S$ be the [set](@mcs:def-set) of the four hair colors,
+and let $T$ be the set of the four eye colors.
 Give each set the [$\sigma$-algebra](#def-sigma-algebra) of all its [subsets](@mcs:def-subset).
 
-- For a set $A$ of hair colors, let $\measure(A)$ be the share of the students whose hair color is in $A$.
-- For a set $B$ of eye colors, let $\measureb(B)$ be the share of the students whose eye color is in $B$.
+- For a set $A$ of hair colors,
+  let $\measure(A)$ be the share of the students whose hair color is in $A$.
+- For a set $B$ of eye colors,
+  let $\measureb(B)$ be the share of the students whose eye color is in $B$.
 
 Both are [measures](#def-measure).
 Both are [$\sigma$-finite](#def-sigma-finite),
@@ -51,8 +54,9 @@ In the data, `r both_count` of the `r n_students` students have both blond hair 
 Their share is about $`r round(both_share, 3)`$,
 which is more than twice the product.
 
-The share of the students whose pair of colors is in a set is also a measure on $S \times T$.
-It gives $A \times T$ the value $\measure(A)$ and $S \times B$ the value $\measureb(B)$,
+The share of the students whose pair of colors is in a set is also a [measure](#def-measure) on $S \times T$.
+It gives $A \times T$ the value $\measure(A)$
+and $S \times B$ the value $\measureb(B)$,
 as the product measure does.
 The two measures still differ,
 as @fig-product-measure-hair-eye shows.
