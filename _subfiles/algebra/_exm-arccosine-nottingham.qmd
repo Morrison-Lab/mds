@@ -52,8 +52,9 @@ stopifnot(
 The [`nottem`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/nottem.html) data in R give the air temperature at Nottingham Castle in England,
 in degrees Fahrenheit (°F), <!-- check-term-links: allow: "degrees" are units of temperature here -->
 for every month from 1920 to 1939.
-@fig-arccosine-nottingham shows the [mean](@lads:def-mean) over the 20 years for each month of the year,
-with a [cosine](#def-cosine-sine) curve fitted to the 12 means by R's `lm()` function.
+The mean temperature of a month of the year is the [sum](#def-summation) of its 20 temperatures divided by 20. <!-- check-term-links: allow: this sentence says what "mean" is here -->
+@fig-arccosine-nottingham shows the 12 means, <!-- check-term-links: allow: the sentence before says what "mean" is here -->
+with a [cosine](#def-cosine-sine) curve fitted to them by R's `lm()` function.
 With its numbers rounded,
 the curve is highest at month `r peak`, in July.
 At $\realvar$ months after that peak,
@@ -62,10 +63,11 @@ when $\realvar < 0$,
 its height is
 
 $$
-`r middle` + `r height` \cos\paren{\frac{\circconst \realvar}{6}}.
+`r middle` + `r height` \, \cosf{\frac{\circconst \realvar}{6}}.
 $$ {#eq-nottingham-temperature}
 
-One year is $12$ months and one full turn is $2\circconst$,
+One year is $12$ months,
+and one full turn is $2\circconst$,
 so each month is an [angle](#def-angle-unit-circle) of $2\circconst / 12 = \circconst / 6$.
 
 To find when the curve is at `r threshold`°F,
@@ -74,7 +76,7 @@ Then subtract $`r middle`$ from both sides and divide by $`r height`$:
 
 $$
 \ba
-\cos\paren{\frac{\circconst \realvar}{6}}
+\cosf{\frac{\circconst \realvar}{6}}
 &= \frac{`r threshold` - `r middle`}{`r height`}
 \\
 &\approx `r round(cosine_needed, 2)`.
@@ -96,13 +98,16 @@ $$
 \ea
 $$ {#eq-nottingham-months}
 
-The cosine decreases from $0$ to $\circconst$ (@thm-cosine-bijection),
+@thm-cosine-bijection shows that the cosine decreases from $0$ to $\circconst$,
 so the curve is above `r threshold`°F until about two months after the peak.
-Moving the same distance clockwise reaches a [point](@lads:def-real-coordinate-space) with the same first coordinate,
-so the curve also passes `r threshold`°F about two months before the peak.
+The angles $\circconst \realvar / 6$ and $-\circconst \realvar / 6$ have the same cosine,
+because moving the same distance along the [unit circle](#def-unit-circle),
+clockwise instead of counterclockwise,
+reaches the same first coordinate.
+So the curve also passes `r threshold`°F about two months before the peak.
 The curve is therefore above `r threshold`°F from about month `r round(crossing_low, 1)` to month `r round(crossing_high, 1)`.
 The months between those two times are June, July, August, and September,
-and they are the four months whose means are above `r threshold`°F.
+and they are the four months whose mean temperatures are above `r threshold`°F. <!-- check-term-links: allow: the first paragraph says what "mean" is here -->
 
 ::: {#fig-arccosine-nottingham}
 
@@ -217,7 +222,7 @@ plt.show()
 
 :::
 
-The [mean](@lads:def-mean) temperature at Nottingham Castle in each month (gray), the curve in @eq-nottingham-temperature, and the two times when the curve is at `r threshold`°F (red).
+The mean temperature at Nottingham Castle in each month (gray), the curve in @eq-nottingham-temperature, and the two times when the curve is at `r threshold`°F (red). <!-- check-term-links: allow: the text above says what "mean" is here -->
 
 :::
 

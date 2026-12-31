@@ -1,0 +1,13 @@
+{{< include /mds/_subfiles/algebra/_def-cosine-sine.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_def-sine.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_thm-cosine-sine-identity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-cosine-sine-unit-circle.qmd >}}
