@@ -1,0 +1,167 @@
+<!-- check-literal-math-letters: ignore-file: the only letter in this file's math is the L of the space's name, from the definition that the caption links -->
+
+::: {#fig-lp-norms-theophylline}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lp-norms-theophylline-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two panels, one for each person, with the area under each concentration
+#|   curve shaded and a dashed line at its peak. Both curves rise within about
+#|   an hour of the dose and then fall until hour 24. The first person's curve
+#|   peaks at 10.5 and falls slowly, to 3.4 at hour 24. The fifth person's
+#|   curve peaks at 11.4 and falls faster, to 1.6 at hour 24.
+curves <- datasets::Theoph |>
+  tibble::as_tibble() |>
+  dplyr::filter(Subject %in% c("1", "5")) |>
+  dplyr::mutate(
+    person = dplyr::if_else(
+      condition = Subject == "1",
+      true = "First person",
+      false = "Fifth person"
+    ),
+    person = factor(
+      x = person,
+      levels = c("First person", "Fifth person")
+    )
+  )
+peaks <- curves |>
+  dplyr::summarize(
+    peak = max(conc),
+    .by = person
+  )
+# Cut the last sample's hour off at 24, where the integrals end
+hour_limits <- c(0, 24)
+conc_limits <- c(0, 12)
+# Room between the 24 of one panel and the 0 of the next
+panel_gap <- grid::unit(1.5, units = "lines")
+# One tick every six hours, because the day has 24
+hour_ticks <- seq(0, 24, by = 6)
+hour_label <- "Hours since the dose"
+conc_label <- "Concentration (mg/L)"
+
+curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = Time) +
+  ggplot2::geom_area(
+    ggplot2::aes(y = conc),
+    fill = "lightblue"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = conc),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_hline(
+    ggplot2::aes(yintercept = peak),
+    data = peaks,
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap("person") +
+  ggplot2::scale_x_continuous(
+    breaks = hour_ticks # check-unexplained-choices: allow
+  ) +
+  ggplot2::coord_cartesian(
+    xlim = hour_limits,
+    ylim = conc_limits,
+    expand = FALSE
+  ) +
+  ggplot2::labs(
+    x = hour_label,
+    y = conc_label
+  ) +
+  ggplot2::theme(panel.spacing.x = panel_gap)
+```
+
+### Python
+
+```{python}
+#| label: lp-norms-theophylline-python
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Two panels, one for each person, with the area under each concentration
+#|   curve shaded and a dashed line at its peak. Both curves rise within about
+#|   an hour of the dose and then fall until hour 24. The first person's curve
+#|   peaks at 10.5 and falls slowly, to 3.4 at hour 24. The fifth person's
+#|   curve peaks at 11.4 and falls faster, to 1.6 at hour 24.
+import matplotlib.pyplot as plt
+
+# R's Theoph data for the first and the fifth person
+first_hours = [
+    0.00, 0.25, 0.57, 1.12, 2.02, 3.82,
+    5.10, 7.03, 9.05, 12.12, 24.37,
+]
+first_concs = [
+    0.74, 2.84, 6.57, 10.50, 9.66, 8.58,
+    8.36, 7.47, 6.89, 5.94, 3.28,
+]
+fifth_hours = [
+    0.00, 0.30, 0.52, 1.00, 2.02, 3.50,
+    5.02, 7.02, 9.10, 12.00, 24.35,
+]
+fifth_concs = [
+    0.00, 2.02, 5.63, 11.40, 9.33, 8.74,
+    7.56, 7.09, 5.90, 4.37, 1.57,
+]
+
+fig, axes = plt.subplots(
+    1, 2, figsize=(7, 3.8), sharey=True, layout="constrained"
+)
+panels = [
+    ("First person", first_hours, first_concs),
+    ("Fifth person", fifth_hours, fifth_concs),
+]
+for ax, panel in zip(axes, panels, strict=True):
+    name, hours, concs = panel
+    peak = max(concs)
+    shading = ax.fill_between(hours, concs, color="lightblue")
+    curve = ax.plot(hours, concs, color="#0072B2")
+    peak_line = ax.axhline(peak, linestyle="dashed", color="black")
+    limits = ax.set_xlim(0, 24)
+    # One tick every six hours, because the day has 24
+    ticks = ax.set_xticks([0, 6, 12, 18, 24])
+    panel_title = ax.set_title(name)
+    x_title = ax.set_xlabel("Hours since the dose")
+y_title = axes[0].set_ylabel("Concentration (mg/L)")
+plt.show()
+```
+
+:::
+
+Theophylline concentrations in two people.
+Each shaded area is an [$L^1$ norm](#def-lp-norm),
+and each dashed line is at the height of an [$L^\infty$ norm](#def-essential-supremum-norm).
+
+:::
+
+```{r}
+#| include: false
+first_samples <- datasets::Theoph |>
+  tibble::as_tibble() |>
+  dplyr::filter(Subject == "1")
+fifth_samples <- datasets::Theoph |>
+  tibble::as_tibble() |>
+  dplyr::filter(Subject == "5")
+python_first_hours <- as.numeric(reticulate::py$first_hours)
+python_first_concs <- as.numeric(reticulate::py$first_concs)
+python_fifth_hours <- as.numeric(reticulate::py$fifth_hours)
+python_fifth_concs <- as.numeric(reticulate::py$fifth_concs)
+first_end <- tail(curve_list[["1"]]$concentration, 1)
+fifth_end <- tail(curve_list[["5"]]$concentration, 1)
+end_concs <- c(first_end, fifth_end)
+stopifnot(
+  python_first_hours == first_samples$Time,
+  python_first_concs == first_samples$conc,
+  python_fifth_hours == fifth_samples$Time,
+  python_fifth_concs == fifth_samples$conc,
+  peak_of == c(10.5, 11.4),
+  round(end_concs, 1) == c(3.4, 1.6)
+)
+```

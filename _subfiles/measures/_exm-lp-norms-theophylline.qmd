@@ -1,0 +1,91 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t, f, g and C before it uses them, and S is the letter of the definitions that the example applies -->
+
+:::{#exm-lp-norms-theophylline}
+#### Total exposure and peak concentration of a drug
+
+```{r}
+#| include: false
+# The first and fifth people, each up to hour 24
+people <- c("1", "5")
+last_hour <- 24
+exposure_of <- c(0, 0)
+names(exposure_of) <- people
+peak_of <- exposure_of
+curve_list <- list()
+for (person in people) {
+  samples <- datasets::Theoph |>
+    tibble::as_tibble() |>
+    dplyr::filter(Subject == person)
+  end_value <- stats::approx(
+    x = samples$Time,
+    y = samples$conc,
+    xout = last_hour
+  )
+  early <- samples |>
+    dplyr::filter(Time < last_hour)
+  curve_hours <- c(early$Time, last_hour)
+  curve_concs <- c(early$conc, end_value$y)
+  left_concs <- head(curve_concs, -1)
+  right_concs <- tail(curve_concs, -1)
+  widths <- diff(curve_hours)
+  # The area under a line segment is a trapezoid
+  areas <- widths * (left_concs + right_concs) / 2
+  exposure_of[person] <- sum(areas)
+  peak_of[person] <- max(curve_concs)
+  curve_list[[person]] <- tibble::tibble(
+    hour = curve_hours,
+    concentration = curve_concs,
+    person = person
+  )
+}
+exposure_text <- round(exposure_of) |>
+  as.character()
+peak_text <- as.character(peak_of)
+stopifnot(
+  exposure_of[1] > exposure_of[2],
+  peak_of[1] < peak_of[2],
+  curve_list[["1"]]$hour[1] == 0,
+  curve_list[["5"]]$hour[1] == 0
+)
+```
+
+The [`Theoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html) data in R hold the concentration of the drug theophylline in the blood of 12 people,
+in milligrams per liter.
+Let $S = [0, `r last_hour`]$ be the first `r last_hour` hours after the dose,
+with the [Lebesgue measure](#def-lebesgue-measure) $\measure$.
+Let $f(t)$ be the concentration in the first person at hour $t$,
+and let $g(t)$ be the concentration in the fifth person.
+Between samples, we join the measured values by [line segments](#def-line-segment).
+
+- **Total exposure:** neither [function](@mcs:def-function) is ever negative,
+  so its [$L^1$ norm](#def-lp-norm) is the area under its curve,
+  in milligram-hours per liter:
+
+  $$
+  \ba
+  \norm{f}_1 &\approx `r exposure_text[1]` \\
+  \norm{g}_1 &\approx `r exposure_text[2]`
+  \ea
+  $$ {#eq-theophylline-l1}
+
+- **Peak:** the curve of $f$ has no jumps.
+  So for each $C$ less than the highest value of $f$,
+  the times with $f(t) > C$ include an [interval](@mcs:def-interval) of positive [measure](#def-measure).
+  The [$L^\infty$ norm](#def-essential-supremum-norm) of $f$ is therefore its highest value,
+  and the same holds for $g$:
+
+  $$
+  \ba
+  \norm{f}_\infty &= `r peak_text[1]` \\
+  \norm{g}_\infty &= `r peak_text[2]`
+  \ea
+  $$ {#eq-theophylline-linf}
+
+The two norms put the two people in opposite orders.
+The first person had the larger total exposure,
+and the fifth person had the higher peak.
+@fig-lp-norms-theophylline shows both curves.
+
+{{< include /mds/_subfiles/measures/_fig-lp-norms-theophylline.qmd >}}
+
+:::

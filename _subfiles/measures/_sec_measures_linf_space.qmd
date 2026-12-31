@@ -8,6 +8,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/measures/_exm-lp-norms-theophylline.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/measures/_def-linf-function-space.qmd >}}
 
 {{< slidebreak >}}
