@@ -1,0 +1,125 @@
+<!-- check-literal-math-letters: ignore-file: f, x and y are the letters of the corollary that the example applies, and the example says what each one measures -->
+
+:::{#exm-fubini-volcano}
+#### The volume of a hill, sliced in two directions
+
+```{r}
+#| include: false
+heights <- datasets::volcano
+lowest <- min(heights)
+spacing <- 10
+above <- heights - lowest
+north_count <- nrow(above)
+west_count <- ncol(above)
+north_length <- north_count * spacing
+west_length <- west_count * spacing
+row_totals <- rowSums(above)
+column_totals <- colSums(above)
+slice_by_north <- row_totals * spacing
+slice_by_west <- column_totals * spacing
+volume_north <- sum(slice_by_north) * spacing
+volume_west <- sum(slice_by_west) * spacing
+millions <- round(volume_north / 1e6, 1)
+peak_north <- which.max(slice_by_north)
+peak_west <- which.max(slice_by_west)
+north_at_peak <- (peak_north - 0.5) * spacing
+west_at_peak <- (peak_west - 0.5) * spacing
+peak_area_north <- max(slice_by_north) |> round(-3)
+peak_area_west <- max(slice_by_west) |> round(-3)
+stopifnot(volume_north == volume_west)
+```
+
+The [`volcano`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/volcano.html) data in R hold the height, in meters, of the hill Maunga Whau (Mount Eden) in Auckland.
+The heights were read off a map at the crossings of a grid of lines `r spacing` meters apart,
+with `r north_count` heights from south to north and `r west_count` heights from east to west.
+The help page of the data warns that they are not accurate.
+
+Each height stands for a patch of ground `r spacing` meters long and `r spacing` meters wide,
+so the map is `r north_length` meters long and `r west_length` meters wide.
+
+At the place $x$ meters north and $y$ meters west of the southeast corner of the map,
+let $f(x, y)$ be the height of the ground above the lowest height in the data.
+The volume of the hill above that height is the [double integral](#def-double-integral) of $f$ over the mapped rectangle.
+Suppose that the ground between the grid lines has no jumps in height.
+Then $f$ is continuous, <!-- check-term-links: allow: "continuous" for two variables is part of the corollary that the next line cites -->
+and @cor-fubini-rect gives the volume $V$ in two ways:
+
+$$
+\ba
+V
+&= \int_0^{`r north_length`} \paren{\int_0^{`r west_length`} f(x, y)\,dy}\,dx \\
+&= \int_0^{`r west_length`} \paren{\int_0^{`r north_length`} f(x, y)\,dx}\,dy.
+\ea
+$$ {#eq-fubini-volcano-orders}
+
+Each inner [integral](#def-riemann-integral) is the area of one vertical slice through the hill:
+
+- With $x$ fixed, the slice runs from east to west.
+- With $y$ fixed, the slice runs from south to north.
+
+The outer integral then adds up the slices.
+@fig-fubini-volcano shows the areas of both kinds of slices,
+each estimated with a [Riemann sum](#def-riemann-sum) of the heights along the slice.
+
+::: {#fig-fubini-volcano}
+
+```{r}
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: !expr |-
+#|   paste0(
+#|     "Two panels of shaded curves. The left panel shows the areas of the ",
+#|     "slices from east to west, for 0 to ", north_length, " meters north. ",
+#|     "It rises to about ", peak_area_north,
+#|     " square meters near ", north_at_peak, " meters north, ",
+#|     "and then falls. The right panel shows the areas of the slices from ",
+#|     "south to north, for 0 to ", west_length, " meters west. ",
+#|     "It rises to about ", peak_area_west,
+#|     " square meters near ", west_at_peak, " meters west, and then falls. ",
+#|     "The curve in the right panel spans fewer meters and rises higher."
+#|   )
+north_meters <- (seq_len(north_count) - 0.5) * spacing
+west_meters <- (seq_len(west_count) - 0.5) * spacing
+panel_names <- c("Slices east to west", "Slices south to north")
+panel_counts <- c(north_count, west_count)
+panel_column <- rep(panel_names, times = panel_counts)
+all_meters <- c(north_meters, west_meters)
+all_areas <- c(slice_by_north, slice_by_west)
+slices <- tibble::tibble(
+  panel = panel_column,
+  meters = all_meters,
+  area = all_areas
+)
+meters_label <- "Position of the slice (m north, left; m west, right)"
+area_label <- "Area of the slice (square meters)"
+
+slices |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = meters,
+    y = area
+  ) +
+  ggplot2::geom_area(
+    fill = "steelblue",
+    alpha = 0.5
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::facet_grid(
+    . ~ panel,
+    scales = "free_x",
+    space = "free_x"
+  ) +
+  ggplot2::xlab(meters_label) +
+  ggplot2::ylab(area_label)
+```
+
+The areas of the slices through Maunga Whau, from east to west and from south to north.
+Each shaded area estimates the volume of the hill above its lowest mapped height.
+
+:::
+
+A Riemann sum over the slices estimates the volume.
+Both orders give the same volume, about `r millions` million cubic meters. <!-- check-term-links: allow: "cubic" is part of a unit of volume here -->
+
+:::

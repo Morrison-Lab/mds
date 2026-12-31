@@ -28,6 +28,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/calculus/_exm-fubini-volcano.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus-review/_exr-miller-dint-polynomial-rectangle.qmd >}}
 
 {{< slidebreak >}}
