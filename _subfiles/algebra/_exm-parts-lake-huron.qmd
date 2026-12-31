@@ -59,10 +59,15 @@ Add up the changes of all the years, in feet:
 
 $$
 \ba
-\text{total rise} - \text{total fall}
+\sum_{s \in S} f(s)
+&= \sum_{s \in S} f^{+}(s) - \sum_{s \in S} f^{-}(s)
+&& \text{(positive and negative parts)}
+\\
 &= `r total_rise` - `r total_fall`
+&& \text{(add each kind)}
 \\
 &= `r net_change`.
+&& \text{(subtract)}
 \ea
 $$ {#eq-lake-huron-net-change}
 
