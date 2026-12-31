@@ -26,7 +26,7 @@ count_value <- names(value_table) |>
   as.integer()
 value_sum <- sum(count_value * year_count)
 products <- paste(count_value, "\\cdot", year_count)
-first_products <- paste(products[1:3], collapse = " + ")
+first_products <- paste(products[1:2], collapse = " + ")
 last_product <- tail(products, 1)
 largest_count <- max(discovery_counts)
 stopifnot(
