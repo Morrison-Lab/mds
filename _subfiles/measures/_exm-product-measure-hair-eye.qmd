@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: S, T, A and B are the letters of the definition that the example applies, and the example introduces each one -->
+
+:::{#exm-product-measure-hair-eye}
+#### Hair color and eye color
+
+```{r}
+#| include: false
+hair_eye_counts <- datasets::HairEyeColor |>
+  apply(
+    MARGIN = 1:2,
+    FUN = sum
+  )
+n_students <- sum(hair_eye_counts)
+hair_shares <- rowSums(hair_eye_counts) / n_students
+eye_shares <- colSums(hair_eye_counts) / n_students
+blond_share <- hair_shares[["Blond"]]
+blue_share <- eye_shares[["Blue"]]
+both_product <- blond_share * blue_share
+both_count <- hair_eye_counts["Blond", "Blue"]
+both_share <- both_count / n_students
+stopifnot(
+  n_students == 592,
+  both_share > 2 * both_product,
+  both_share < 2.1 * both_product
+)
+```
+
+The [`HairEyeColor`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html) data in R
+give the hair color and the eye color of `r n_students` statistics students.
+Let $S$ be the [set](@mcs:def-set) of the four hair colors,
+and let $T$ be the set of the four eye colors.
+Give each set the [$\sigma$-algebra](#def-sigma-algebra) of all its [subsets](@mcs:def-subset).
+
+- For a set $A$ of hair colors,
+  let $\measure(A)$ be the share of the students whose hair color is in $A$.
+- For a set $B$ of eye colors,
+  let $\measureb(B)$ be the share of the students whose eye color is in $B$.
+
+Both are [measures](#def-measure).
+Both are [$\sigma$-finite](#def-sigma-finite),
+because $\measure(S) = 1$ and $\measureb(T) = 1$.
+The [product measure](#def-product-measure) gives the pair of blond hair and blue eyes the value
+
+$$
+\ba
+(\measure \otimes \measureb)(\set{\text{blond}} \times \set{\text{blue}})
+&= \measure(\set{\text{blond}}) \cdot \measureb(\set{\text{blue}}) && \text{(product measure)} \\
+&\approx `r round(blond_share, 3)` \cdot `r round(blue_share, 3)` && \text{(shares in the data)} \\
+&\approx `r round(both_product, 3)`. && \text{(multiply)}
+\ea
+$$ {#eq-product-measure-blond-blue}
+
+In the data, `r both_count` of the `r n_students` students have both blond hair and blue eyes.
+Their share is about $`r round(both_share, 3)`$,
+which is more than twice the product.
+
+The share of the students whose pair of colors is in a set is also a [measure](#def-measure) on $S \times T$.
+It gives $A \times T$ the value $\measure(A)$
+and $S \times B$ the value $\measureb(B)$,
+as the product measure does.
+The two measures still differ,
+as @fig-product-measure-hair-eye shows.
+So the values $\measure(A)$ and $\measureb(B)$ alone do not determine a measure on $S \times T$:
+the product measure is one of several with those values.
+
+{{< include /mds/_subfiles/measures/_fig-product-measure-hair-eye.qmd >}}
+
+:::
