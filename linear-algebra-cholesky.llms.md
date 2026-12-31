@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:32:43 (PST)
+Last modified: 2026-12-31 09:35:33 (PST)
 
 This page moved to [Schur Complements and the Cholesky Factorization](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html) in the Linear Algebra for Data Science notes.
 

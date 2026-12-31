@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:32:43 (PST)
+Last modified: 2026-12-31 09:35:33 (PST)
 
 This page moved to [Functions](https://morrison-lab.github.io/mcs/functions.html) in the Math for Computer Science notes.
 

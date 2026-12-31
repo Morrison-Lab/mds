@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 08:32:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:35:33 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-accumulation-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The accumulation function</h2>
 </section><section class="slide level2"><div id="def-accumulation-function" class="theorem definition">
@@ -802,6 +802,126 @@ Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand
 <p><span class="proof-title"><em>Remark 4</em> (The evaluation bracket and the Fundamental Theorem of Calculus). </span>With the <a href="./calculus-ftc.html#thm-ftc-part2">evaluation theorem</a>, if <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span>, any <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> <span class="math inline">\(G\)</span> of <span class="math inline">\(g\)</span> on <span class="math inline">\([\alpha, \beta]\)</span> gives</p>
 <p><span id="eq-evaluation-bracket-ftc"><span class="math display">\[\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{19}\]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="exm-ftc-theophylline" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (The area under a fitted concentration curve)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html"><code>Theoph</code></a> data in R hold the concentration of the drug theophylline in the blood of 12 people, in milligrams per liter. For the first person, the concentration was highest in the sample at hour 1.12, and it fell in every later sample until the last one, at hour 24.37. R’s <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function fits a line to the <a href="./algebra-exponentials.html#def-natural-log">natural logarithms</a> of those 8 concentrations. The <a href="./algebra-exponentials.html#def-exponential-function">exponential function</a> of that line is a curve of <a href="./calculus-exponential-growth.html#def-exponential-decay">exponential decay</a>. With its numbers rounded, the concentration <span class="math inline">\(x\)</span> hours after the dose is about</p>
+<p><span id="eq-theophylline-decay"><span class="math display">\[
+{g\mathopen{}\left(x\right)\mathclose{}} = 10.7 \, {\operatorname{exp}\mathopen{}\left\{-0.05 x\right\}\mathclose{}}.
+\tag{20}\]</span></span></p>
+<p>The area under this curve is the <a href="./calculus-integration.html#def-riemann-integral">definite integral</a> of <span class="math inline">\(g\)</span>. <a href="./calculus-exponential-growth.html#thm-exponential-rate">Theorem&nbsp;1 in Exponential Growth and Decay</a> shows that the <a href="./calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(g\)</span> is <span class="math inline">\(-0.05\)</span> times <span class="math inline">\(g\)</span>, so dividing <span class="math inline">\(g\)</span> by <span class="math inline">\(-0.05\)</span> gives an <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> of <span class="math inline">\(g\)</span>:</p>
+<p><span id="eq-theophylline-antiderivative"><span class="math display">\[
+{G\mathopen{}\left(x\right)\mathclose{}} = -\frac{10.7}{0.05} \, {\operatorname{exp}\mathopen{}\left\{-0.05 x\right\}\mathclose{}}.
+\tag{21}\]</span></span></p>
+<p>The <a href="#/thm-ftc-part2">evaluation theorem</a> then gives the area from hour 1.12 to hour 24.37:</p>
+<p><span id="eq-theophylline-area"><span class="math display">\[
+\begin{aligned}
+&amp;\int_{1.12}^{24.37} {g\mathopen{}\left(x\right)\mathclose{}} \, dx
+\\
+&amp;\quad= \mathopen{}\left[{G\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}_{1.12}^{24.37}
+&amp;&amp; \text{(FTC)}
+\\
+&amp;\quad= {G\mathopen{}\left(24.37\right)\mathclose{}} - {G\mathopen{}\left(1.12\right)\mathclose{}}
+&amp;&amp; \text{(evaluate)}
+\\
+&amp;\quad\approx -63.3 - (-202.3)
+&amp;&amp; \text{(substitute)}
+\\
+&amp;\quad\approx 139
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{22}\]</span></span></p>
+<p>The unit of this area is milligrams per liter times hours. <a href="#/fig-ftc-theophylline" class="quarto-xref">Figure&nbsp;5</a> shades the area.</p>
+<p>The samples alone give only <a href="./calculus-integration.html#def-riemann-sum">Riemann sums</a> over the same hours, such as 163 from the left ends and 122 from the right ends. The area under the curve is between those two Riemann sums.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>curve_hours <span class="ot">&lt;-</span> <span class="fu">seq</span>(start_hour, end_hour, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>curve_heights <span class="ot">&lt;-</span> height <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>rate <span class="sc">*</span> curve_hours)</span>
+<span id="cb6-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="at">hours =</span> curve_hours,</span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="at">concentration =</span> curve_heights</span>
+<span id="cb6-6"><a aria-label="6"></a>)</span>
+<span id="cb6-7"><a aria-label="7"></a>hours_label <span class="ot">&lt;-</span> <span class="st">"Hours after the dose"</span></span>
+<span id="cb6-8"><a aria-label="8"></a>concentration_label <span class="ot">&lt;-</span> <span class="st">"Concentration (mg/L)"</span></span>
+<span id="cb6-9"><a aria-label="9"></a></span>
+<span id="cb6-10"><a aria-label="10"></a>curve <span class="sc">|&gt;</span></span>
+<span id="cb6-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="at">x =</span> hours,</span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="at">y =</span> concentration</span>
+<span id="cb6-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_area</span>(<span class="at">fill =</span> <span class="st">"grey80"</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb6-19"><a aria-label="19"></a>    <span class="at">data =</span> falling,</span>
+<span id="cb6-20"><a aria-label="20"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-21"><a aria-label="21"></a>      <span class="at">x =</span> Time,</span>
+<span id="cb6-22"><a aria-label="22"></a>      <span class="at">y =</span> conc</span>
+<span id="cb6-23"><a aria-label="23"></a>    ),</span>
+<span id="cb6-24"><a aria-label="24"></a>    <span class="at">colour =</span> <span class="st">"firebrick"</span></span>
+<span id="cb6-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(hours_label) <span class="sc">+</span></span>
+<span id="cb6-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(concentration_label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="co"># the first person in R's Theoph data, from the highest sample on</span></span>
+<span id="cb7-5"><a aria-label="5"></a>hours <span class="op">=</span> np.array([<span class="fl">1.12</span>, <span class="fl">2.02</span>, <span class="fl">3.82</span>, <span class="fl">5.1</span>, <span class="fl">7.03</span>, <span class="fl">9.05</span>, <span class="fl">12.12</span>, <span class="fl">24.37</span>])</span>
+<span id="cb7-6"><a aria-label="6"></a>concentration <span class="op">=</span> np.array(</span>
+<span id="cb7-7"><a aria-label="7"></a>    [<span class="fl">10.5</span>, <span class="fl">9.66</span>, <span class="fl">8.58</span>, <span class="fl">8.36</span>, <span class="fl">7.47</span>, <span class="fl">6.89</span>, <span class="fl">5.94</span>, <span class="fl">3.28</span>]</span>
+<span id="cb7-8"><a aria-label="8"></a>)</span>
+<span id="cb7-9"><a aria-label="9"></a></span>
+<span id="cb7-10"><a aria-label="10"></a><span class="co"># fit a line to the logarithm of the concentration</span></span>
+<span id="cb7-11"><a aria-label="11"></a>log_concentration <span class="op">=</span> np.log(concentration)</span>
+<span id="cb7-12"><a aria-label="12"></a>slope, intercept <span class="op">=</span> np.polyfit(hours, log_concentration, <span class="dv">1</span>)</span>
+<span id="cb7-13"><a aria-label="13"></a>fitted_height <span class="op">=</span> np.exp(intercept)</span>
+<span id="cb7-14"><a aria-label="14"></a>height <span class="op">=</span> <span class="bu">round</span>(fitted_height, <span class="dv">1</span>)</span>
+<span id="cb7-15"><a aria-label="15"></a>rate <span class="op">=</span> <span class="op">-</span><span class="bu">round</span>(slope, <span class="dv">2</span>)</span>
+<span id="cb7-16"><a aria-label="16"></a></span>
+<span id="cb7-17"><a aria-label="17"></a>curve_hours <span class="op">=</span> np.linspace(hours[<span class="dv">0</span>], hours[<span class="op">-</span><span class="dv">1</span>], <span class="dv">201</span>)</span>
+<span id="cb7-18"><a aria-label="18"></a>curve_heights <span class="op">=</span> height <span class="op">*</span> np.exp(<span class="op">-</span>rate <span class="op">*</span> curve_hours)</span>
+<span id="cb7-19"><a aria-label="19"></a></span>
+<span id="cb7-20"><a aria-label="20"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.6</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb7-21"><a aria-label="21"></a>area <span class="op">=</span> ax.fill_between(curve_hours, curve_heights, color<span class="op">=</span><span class="st">"0.8"</span>)</span>
+<span id="cb7-22"><a aria-label="22"></a>curve <span class="op">=</span> ax.plot(curve_hours, curve_heights, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb7-23"><a aria-label="23"></a>points <span class="op">=</span> ax.scatter(</span>
+<span id="cb7-24"><a aria-label="24"></a>    hours, concentration, color<span class="op">=</span><span class="st">"firebrick"</span>, zorder<span class="op">=</span><span class="dv">3</span></span>
+<span id="cb7-25"><a aria-label="25"></a>)</span>
+<span id="cb7-26"><a aria-label="26"></a>hours_name <span class="op">=</span> ax.set_xlabel(<span class="st">"Hours after the dose"</span>)</span>
+<span id="cb7-27"><a aria-label="27"></a>concentration_name <span class="op">=</span> ax.set_ylabel(<span class="st">"Concentration (mg/L)"</span>)</span>
+<span id="cb7-28"><a aria-label="28"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-ftc-theophylline" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ftc-theophylline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The 8 samples (red), the curve in <a href="#/eq-theophylline-decay" class="quarto-xref">Equation&nbsp;20</a>, and the area under it (gray).
+</figcaption><div aria-describedby="fig-ftc-theophylline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="calculus-ftc_files/figure-revealjs/ftc-theophylline-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5: The 8 samples (red), the curve in Equation&nbsp;20, and the area under it (gray)."><img data-src="calculus-ftc_files/figure-revealjs/ftc-theophylline-r-1.png" alt="Eight points that fall from 10.5 at about hour 1 to about 3.3 at about hour 24. A curve passes close to all of them, and the region between the curve and the horizontal axis is shaded." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="calculus-ftc_files/figure-revealjs/ftc-theophylline-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;5: The 8 samples (red), the curve in Equation&nbsp;20, and the area under it (gray)."><img data-src="calculus-ftc_files/figure-revealjs/ftc-theophylline-python-1.png" alt="Eight points that fall from 10.5 at about hour 1 to about 3.3 at about hour 24. A curve passes close to all of them, and the region between the curve and the horizontal axis is shaded." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="exr-miller-int-polynomial" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Definite integral of a polynomial)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, Question 1.1.31.</p>
 <p>Evaluate the integral:</p>
@@ -892,7 +1012,7 @@ Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand
 <p><span class="theorem-title"><strong>Theorem 4 (The integral of an odd function over a symmetric interval is zero)</strong></span> Let <span class="math inline">\(a\)</span> be a positive number, and let <span class="math inline">\(f\)</span> be an <a href="./algebra-polynomials.html#def-odd-function">odd function</a> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([-a, a]\)</span>. Then the <a href="./calculus-integration.html#def-riemann-integral">integral</a> of <span class="math inline">\(f\)</span> over <span class="math inline">\([-a, a]\)</span> is zero:</p>
 <p><span id="eq-integral-odd-function"><span class="math display">\[
 \int_{-a}^{a} f(x)\,dx = 0.
-\tag{20}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p><span class="citation" data-cites="wikipedia_even_odd_functions"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span></p>
 </div>
 <div class="proof">
@@ -903,8 +1023,8 @@ G'(x) &amp;= -F'(-x) \\
 &amp;= -f(-x) \\
 &amp;= f(x),
 \end{aligned}
-\tag{21}\]</span></span></p>
-<p>where the last step uses <a href="./algebra-polynomials.html#eq-odd-function">Equation&nbsp;24 in Polynomials, Affine Functions and Series</a>. So <span class="math inline">\(G\)</span> is also an antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([-a, a]\)</span>. Let <span class="math inline">\(I\)</span> denote the <a href="./calculus-integration.html#def-riemann-integral">integral</a> in <a href="#/eq-integral-odd-function" class="quarto-xref">Equation&nbsp;20</a>. Applying <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> once with <span class="math inline">\(F\)</span> and once with <span class="math inline">\(G\)</span> gives</p>
+\tag{24}\]</span></span></p>
+<p>where the last step uses <a href="./algebra-polynomials.html#eq-odd-function">Equation&nbsp;24 in Polynomials, Affine Functions and Series</a>. So <span class="math inline">\(G\)</span> is also an antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([-a, a]\)</span>. Let <span class="math inline">\(I\)</span> denote the <a href="./calculus-integration.html#def-riemann-integral">integral</a> in <a href="#/eq-integral-odd-function" class="quarto-xref">Equation&nbsp;23</a>. Applying <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> once with <span class="math inline">\(F\)</span> and once with <span class="math inline">\(G\)</span> gives</p>
 <p><span id="eq-integral-odd-function-negation"><span class="math display">\[
 \begin{aligned}
 I &amp;= G(a) - G(-a) \\
@@ -912,25 +1032,25 @@ I &amp;= G(a) - G(-a) \\
 &amp;= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
 &amp;= -I.
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>So <span class="math inline">\(2I = 0\)</span>, and <span class="math inline">\(I = 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-integral-odd-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The integral of <span class="math inline">\(x^3\)</span> over <span class="math inline">\({\mathopen{}\left[-2, 2\right]\mathclose{}}\)</span>)</strong></span> The cube function <span class="math inline">\(f(x) = x^3\)</span> is an <a href="./algebra-polynomials.html#def-odd-function">odd function</a>, as <a href="./algebra-polynomials.html#exm-odd-function">the example on the polynomials page</a> shows, and is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([-2, 2]\)</span>, so <a href="#/thm-integral-odd-function" class="quarto-xref">Theorem&nbsp;4</a> gives <span class="math inline">\(\int_{-2}^{2} x^3\,dx = 0\)</span> without computing an <a href="./calculus-integration.html#def-antiderivative">antiderivative</a>. <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> confirms the value, with the antiderivative <span class="math inline">\(x^4 / 4\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 8 (The integral of <span class="math inline">\(x^3\)</span> over <span class="math inline">\({\mathopen{}\left[-2, 2\right]\mathclose{}}\)</span>)</strong></span> The cube function <span class="math inline">\(f(x) = x^3\)</span> is an <a href="./algebra-polynomials.html#def-odd-function">odd function</a>, as <a href="./algebra-polynomials.html#exm-odd-function">the example on the polynomials page</a> shows, and is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([-2, 2]\)</span>, so <a href="#/thm-integral-odd-function" class="quarto-xref">Theorem&nbsp;4</a> gives <span class="math inline">\(\int_{-2}^{2} x^3\,dx = 0\)</span> without computing an <a href="./calculus-integration.html#def-antiderivative">antiderivative</a>. <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> confirms the value, with the antiderivative <span class="math inline">\(x^4 / 4\)</span>:</p>
 <p><span id="eq-exm-integral-odd-function"><span class="math display">\[
 \begin{aligned}
 \int_{-2}^{2} x^3\,dx &amp;= \mathopen{}\left[\frac{x^4}{4}\right]\mathclose{}_{-2}^{2} \\
 &amp;= \frac{16}{4} - \frac{16}{4} \\
 &amp;= 0.
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <!-- no-figure: the even and odd examples on the polynomials page draw the symmetry -->
 </div>
 </section><section class="slide level2"><div id="thm-integral-even-function" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The integral of an even function over a symmetric interval is twice its integral over the right half)</strong></span> Let <span class="math inline">\(a\)</span> be a positive number, and let <span class="math inline">\(f\)</span> be an <a href="./algebra-polynomials.html#def-even-function">even function</a> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([-a, a]\)</span>. Then the <a href="./calculus-integration.html#def-riemann-integral">integral</a> of <span class="math inline">\(f\)</span> over <span class="math inline">\([-a, a]\)</span> is twice its integral over <span class="math inline">\([0, a]\)</span>:</p>
 <p><span id="eq-integral-even-function"><span class="math display">\[
 \int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
-\tag{24}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p><span class="citation" data-cites="wikipedia_even_odd_functions"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span></p>
 </div>
 <div class="proof">
@@ -941,7 +1061,7 @@ G'(x) &amp;= F'(-x) \\
 &amp;= f(-x) \\
 &amp;= f(x),
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>where the last step uses <a href="./algebra-polynomials.html#eq-even-function">Equation&nbsp;22 in Polynomials, Affine Functions and Series</a>. So <span class="math inline">\(G\)</span> is also an antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([-a, a]\)</span>. Applying <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> on <span class="math inline">\([-a, 0]\)</span> once with <span class="math inline">\(F\)</span> and once with <span class="math inline">\(G\)</span> gives</p>
 <p><span id="eq-integral-even-function-halves"><span class="math display">\[
 \begin{aligned}
@@ -949,7 +1069,7 @@ F(0) - F(-a) &amp;= G(0) - G(-a) \\
 &amp;= -F(0) + F(a) \\
 &amp;= F(a) - F(0).
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>Then, by <a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> on <span class="math inline">\([-a, a]\)</span> and on <span class="math inline">\([0, a]\)</span>,</p>
 <p><span id="eq-integral-even-function-proof"><span class="math display">\[
 \begin{aligned}
@@ -958,11 +1078,11 @@ F(0) - F(-a) &amp;= G(0) - G(-a) \\
 &amp;= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
 &amp;= 2 \int_{0}^{a} f(x)\,dx,
 \end{aligned}
-\tag{27}\]</span></span></p>
-<p>where the third line uses <a href="#/eq-integral-even-function-halves" class="quarto-xref">Equation&nbsp;26</a>.</p>
+\tag{30}\]</span></span></p>
+<p>where the third line uses <a href="#/eq-integral-even-function-halves" class="quarto-xref">Equation&nbsp;29</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-integral-even-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (The integral of <span class="math inline">\(x^2\)</span> over <span class="math inline">\({\mathopen{}\left[-1, 1\right]\mathclose{}}\)</span>)</strong></span> The <a href="./algebra-basics.html#def-square">square</a> function <span class="math inline">\(f(x) = x^2\)</span> is an <a href="./algebra-polynomials.html#def-even-function">even function</a>, as <a href="./algebra-polynomials.html#exm-even-function">the example on the polynomials page</a> shows, and is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([-1, 1]\)</span>, so <a href="#/thm-integral-even-function" class="quarto-xref">Theorem&nbsp;5</a> gives</p>
+<p><span class="theorem-title"><strong>Example 9 (The integral of <span class="math inline">\(x^2\)</span> over <span class="math inline">\({\mathopen{}\left[-1, 1\right]\mathclose{}}\)</span>)</strong></span> The <a href="./algebra-basics.html#def-square">square</a> function <span class="math inline">\(f(x) = x^2\)</span> is an <a href="./algebra-polynomials.html#def-even-function">even function</a>, as <a href="./algebra-polynomials.html#exm-even-function">the example on the polynomials page</a> shows, and is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([-1, 1]\)</span>, so <a href="#/thm-integral-even-function" class="quarto-xref">Theorem&nbsp;5</a> gives</p>
 <p><span id="eq-exm-integral-even-function"><span class="math display">\[
 \begin{aligned}
 \int_{-1}^{1} x^2\,dx &amp;= 2 \int_{0}^{1} x^2\,dx \\
@@ -970,7 +1090,7 @@ F(0) - F(-a) &amp;= G(0) - G(-a) \\
 &amp;= 2 \cdot\frac{1}{3} \\
 &amp;= \frac{2}{3}.
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p><a href="#/thm-ftc-part2" class="quarto-xref">Theorem&nbsp;3</a> on the whole <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> gives the same value: <span class="math inline">\(\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3\)</span>.</p>
 <!-- no-figure: the even and odd examples on the polynomials page draw the symmetry -->
 </div>
@@ -1175,7 +1295,7 @@ u &amp;= 3(2^2) \\
 </section><section id="sec-ftc-densities" class="slide level2" data-number="6"><h2>
 <span class="header-section-number">6</span> Densities and distribution functions</h2>
 </section><section class="slide level2"><div id="exm-ftc-cdf-pdf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (CDF and PDF of the exponential distribution)</strong></span> In what follows, <span class="math inline">\(f\)</span> denotes the PDF and <span class="math inline">\(F\)</span> the CDF — the same letters as the antiderivative pair in <a href="./calculus-integration.html#def-antiderivative">Definition&nbsp;1 in Antiderivatives and Integrability</a>, because the FTC will show <span class="math inline">\(F\)</span> is exactly an antiderivative of <span class="math inline">\(f\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 10 (CDF and PDF of the exponential distribution)</strong></span> In what follows, <span class="math inline">\(f\)</span> denotes the PDF and <span class="math inline">\(F\)</span> the CDF — the same letters as the antiderivative pair in <a href="./calculus-integration.html#def-antiderivative">Definition&nbsp;1 in Antiderivatives and Integrability</a>, because the FTC will show <span class="math inline">\(F\)</span> is exactly an antiderivative of <span class="math inline">\(f\)</span>.</p>
 <p>Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\({\lambda}&gt; 0\)</span>. Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">probability density function (PDF)</a> is <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. II]</a>, p.&nbsp;295, “Survival and Hazard Functions for Selected Distributions”</span>:</p>
 <p><span id="eqn-5ae2de71" class="equation-anchor-auto"><span class="math display">\[f(t) = {\lambda}\text{e}^{-{\lambda}t}, \quad t \ge 0\]</span></span></p>
 <p><strong>FTC Part 2</strong> gives the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">cumulative distribution function (CDF)</a>, <span class="math inline">\(F(t) = P(T \le t)\)</span>, from the PDF. Apply the <span class="math inline">\(\text{e}^{cx}\)</span> rule from <a href="./calculus-integration.html#thm-integral-rules">Theorem&nbsp;1 in Antiderivatives and Integrability</a> with <span class="math inline">\(c = -{\lambda}\)</span> to antidifferentiate the integrand:</p>
@@ -1240,26 +1360,26 @@ F(2)
 &amp;= 0.865
 \end{aligned}
 \]</span></span></p>
-<p>See <a href="#/fig-exp-pdf-cdf" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<p>See <a href="#/fig-exp-pdf-cdf" class="quarto-xref">Figure&nbsp;6</a>.</p>
 <hr>
 <div id="fig-exp-pdf-cdf" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-pdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Exponential distribution with <span class="math inline">\({\lambda}= 1\)</span>. Left: the PDF <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span>; the shaded area under the curve from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> equals <span class="math inline">\(F(2) \approx 0.865\)</span>. Right: the CDF <span class="math inline">\(F(t) = 1 - \text{e}^{-{\lambda}t}\)</span>; the dashed lines mark the value <span class="math inline">\(F(2)\)</span> computed via FTC Part 2.
+Figure&nbsp;6: Exponential distribution with <span class="math inline">\({\lambda}= 1\)</span>. Left: the PDF <span class="math inline">\(f(t) = {\lambda}\text{e}^{-{\lambda}t}\)</span>; the shaded area under the curve from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> equals <span class="math inline">\(F(2) \approx 0.865\)</span>. Right: the CDF <span class="math inline">\(F(t) = 1 - \text{e}^{-{\lambda}t}\)</span>; the dashed lines mark the value <span class="math inline">\(F(2)\)</span> computed via FTC Part 2.
 </figcaption><div aria-describedby="fig-exp-pdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-exp-pdf-cdf" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_area</span>(</span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="at">data =</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> <span class="fu">seq</span>(<span class="dv">0</span>, t_focus, <span class="at">length.out =</span> <span class="dv">300</span>)),</span>
-<span id="cb6-4"><a aria-label="4"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> lambda <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t)),</span>
-<span id="cb6-5"><a aria-label="5"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span></span>
-<span id="cb6-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
-<span id="cb6-8"><a aria-label="8"></a>    <span class="at">fun =</span> \(t) lambda <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t),</span>
-<span id="cb6-9"><a aria-label="9"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, t_max), <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb6-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Density, f(t)"</span>) <span class="sc">+</span></span>
-<span id="cb6-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_area</span>(</span>
+<span id="cb8-3"><a aria-label="3"></a>    <span class="at">data =</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> <span class="fu">seq</span>(<span class="dv">0</span>, t_focus, <span class="at">length.out =</span> <span class="dv">300</span>)),</span>
+<span id="cb8-4"><a aria-label="4"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> lambda <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t)),</span>
+<span id="cb8-5"><a aria-label="5"></a>    <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.4</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="at">fun =</span> \(t) lambda <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t),</span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, t_max), <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Density, f(t)"</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exp-pdf-cdf-pdf" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-exp-pdf-cdf-pdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) PDF with <span class="math inline">\({\lambda}= 1\)</span>; shaded area equals <span class="math inline">\(F(2) \approx 0.865\)</span>.
@@ -1267,7 +1387,7 @@ Figure&nbsp;5: Exponential distribution with <span class="math inline">\({\lambd
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-pdf-code-1.png" class="lightbox" data-gallery="fig-exp-pdf-cdf" title="Figure&nbsp;5&nbsp;(a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865."><img data-src="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-pdf-code-1.png" data-ref-parent="fig-exp-pdf-cdf" width="672"></a></p>
+<figure><p><a href="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-pdf-code-1.png" class="lightbox" data-gallery="fig-exp-pdf-cdf" title="Figure&nbsp;6&nbsp;(a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865."><img data-src="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-pdf-code-1.png" data-ref-parent="fig-exp-pdf-cdf" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1277,25 +1397,25 @@ Figure&nbsp;5: Exponential distribution with <span class="math inline">\({\lambd
 </div>
 </div>
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-exp-pdf-cdf" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="at">fun =</span> \(t) <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t),</span>
-<span id="cb7-4"><a aria-label="4"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, t_max), <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb7-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb7-7"><a aria-label="7"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t_focus, <span class="at">y =</span> F_at_focus),</span>
-<span id="cb7-8"><a aria-label="8"></a>    <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
-<span id="cb7-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb7-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t_focus, <span class="at">xend =</span> t_focus, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> F_at_focus),</span>
-<span id="cb7-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
-<span id="cb7-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb7-15"><a aria-label="15"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> t_focus, <span class="at">y =</span> F_at_focus, <span class="at">yend =</span> F_at_focus),</span>
-<span id="cb7-16"><a aria-label="16"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
-<span id="cb7-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Cumulative probability, F(t)"</span>) <span class="sc">+</span></span>
-<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="at">fun =</span> \(t) <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>lambda <span class="sc">*</span> t),</span>
+<span id="cb9-4"><a aria-label="4"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, t_max), <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb9-7"><a aria-label="7"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t_focus, <span class="at">y =</span> F_at_focus),</span>
+<span id="cb9-8"><a aria-label="8"></a>    <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb9-11"><a aria-label="11"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> t_focus, <span class="at">xend =</span> t_focus, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> F_at_focus),</span>
+<span id="cb9-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
+<span id="cb9-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb9-15"><a aria-label="15"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> t_focus, <span class="at">y =</span> F_at_focus, <span class="at">yend =</span> F_at_focus),</span>
+<span id="cb9-16"><a aria-label="16"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"steelblue"</span></span>
+<span id="cb9-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Cumulative probability, F(t)"</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exp-pdf-cdf-cdf" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-exp-pdf-cdf-cdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) CDF with <span class="math inline">\({\lambda}= 1\)</span>; point marks <span class="math inline">\(F(2) \approx 0.865\)</span>.
@@ -1303,7 +1423,7 @@ Figure&nbsp;5: Exponential distribution with <span class="math inline">\({\lambd
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-cdf-code-1.png" class="lightbox" data-gallery="fig-exp-pdf-cdf" title="Figure&nbsp;5&nbsp;(b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865."><img data-src="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-cdf-code-1.png" data-ref-parent="fig-exp-pdf-cdf" width="672"></a></p>
+<figure><p><a href="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-cdf-code-1.png" class="lightbox" data-gallery="fig-exp-pdf-cdf" title="Figure&nbsp;6&nbsp;(b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865."><img data-src="calculus-ftc_files/figure-revealjs/exp-pdf-cdf-cdf-code-1.png" data-ref-parent="fig-exp-pdf-cdf" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1382,24 +1502,24 @@ x &amp; \text{if } 0 \le x \le 1 \\
 <span class="header-section-number">7</span> The gamma function</h2>
 </section><section class="slide level2"><div id="def-gamma-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Gamma function)</strong></span> The <strong>gamma function</strong> <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined for each <span class="math inline">\(s &gt; 0\)</span> by:</p>
-<p><span id="eq-gamma-function"><span class="math display">\[\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{29}\]</span></span></p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>s_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.2</span>, <span class="fl">4.5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>gamma_values <span class="ot">&lt;-</span> <span class="fu">gamma</span>(s_values)</span>
-<span id="cb8-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> s_values, <span class="at">gamma =</span> gamma_values)</span>
-<span id="cb8-4"><a aria-label="4"></a></span>
-<span id="cb8-5"><a aria-label="5"></a>curve <span class="sc">|&gt;</span></span>
-<span id="cb8-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb8-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> s, <span class="at">y =</span> gamma) <span class="sc">+</span></span>
-<span id="cb8-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb8-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span id="eq-gamma-function"><span class="math display">\[\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{32}\]</span></span></p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>s_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.2</span>, <span class="fl">4.5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a>gamma_values <span class="ot">&lt;-</span> <span class="fu">gamma</span>(s_values)</span>
+<span id="cb10-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> s_values, <span class="at">gamma =</span> gamma_values)</span>
+<span id="cb10-4"><a aria-label="4"></a></span>
+<span id="cb10-5"><a aria-label="5"></a>curve <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> s, <span class="at">y =</span> gamma) <span class="sc">+</span></span>
+<span id="cb10-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb10-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-function" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-gamma-function">gamma function</a> <span class="math inline">\(\Gamma\)</span> on <span class="math inline">\([0.2, 4.5]\)</span>.
+Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-gamma-function">gamma function</a> <span class="math inline">\(\Gamma\)</span> on <span class="math inline">\([0.2, 4.5]\)</span>.
 </figcaption><div aria-describedby="fig-gamma-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;6: The graph of the gamma function \Gamma on [0.2, 4.5]."><img data-src="calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png" alt="The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4." width="432"></a></p>
+<figure><p><a href="calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;7: The graph of the gamma function \Gamma on [0.2, 4.5]."><img data-src="calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png" alt="The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -1409,12 +1529,12 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-gamma-function-one" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The gamma function at 1)</strong></span> At <span class="math inline">\(s = 1\)</span>, the <a href="#/def-gamma-function">gamma function</a> is <span class="math inline">\(1\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 11 (The gamma function at 1)</strong></span> At <span class="math inline">\(s = 1\)</span>, the <a href="#/def-gamma-function">gamma function</a> is <span class="math inline">\(1\)</span>:</p>
 <p><span id="eq-gamma-function-one"><span class="math display">\[
 \begin{aligned}
 \Gamma(1)
 &amp;= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-&amp;&amp; (\text{}\href{#eq-gamma-function}{\text{Equation~29}}\text{ at } s = 1) \\
+&amp;&amp; (\text{}\href{#eq-gamma-function}{\text{Equation~32}}\text{ at } s = 1) \\
 &amp;= \int_0^\infty u^{0} \text{e}^{-u} \, du
 &amp;&amp; (1 - 1 = 0) \\
 &amp;= \int_0^\infty \text{e}^{-u} \, du
@@ -1430,8 +1550,8 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 &amp;= 1
 &amp;&amp; (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
 \end{aligned}
-\tag{30}\]</span></span></p>
-<p><a href="#/fig-gamma-function" class="quarto-xref">Figure&nbsp;6</a> shows this value: the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(\Gamma\)</span> passes through <span class="math inline">\((1, 1)\)</span>.</p>
+\tag{33}\]</span></span></p>
+<p><a href="#/fig-gamma-function" class="quarto-xref">Figure&nbsp;7</a> shows this value: the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(\Gamma\)</span> passes through <span class="math inline">\((1, 1)\)</span>.</p>
 <!-- no-figure: the definition's figure, @fig-gamma-function, graphs the gamma function through this point -->
 </div>
 

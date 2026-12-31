@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 08:32:43 (PST)
+Last modified: 2026-12-31 09:35:33 (PST)
 
 # 1 The accumulation function
 
@@ -476,6 +476,118 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
+> **Example 7 (The area under a fitted concentration curve)** The [`Theoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html) data in R hold the concentration of the drug theophylline in the blood of 12 people, in milligrams per liter. For the first person, the concentration was highest in the sample at hour 1.12, and it fell in every later sample until the last one, at hour 24.37. R’s [`lm()`](https://rdrr.io/r/stats/lm.html) function fits a line to the [natural logarithms](algebra-exponentials.llms.md#def-natural-log) of those 8 concentrations. The [exponential function](algebra-exponentials.llms.md#def-exponential-function) of that line is a curve of [exponential decay](calculus-exponential-growth.llms.md#def-exponential-decay). With its numbers rounded, the concentration $x$ hours after the dose is about
+>
+> $${g\mathopen{}\left(x\right)\mathclose{}} = 10.7 \, {\operatorname{exp}\mathopen{}\left\{-0.05 x\right\}\mathclose{}}.
+> \tag{20}$$
+>
+> The area under this curve is the [definite integral](calculus-integration.llms.md#def-riemann-integral) of $g$. [Theorem 1 in Exponential Growth and Decay](calculus-exponential-growth.llms.md#thm-exponential-rate) shows that the [derivative](calculus-derivatives.llms.md#def-derivative) of $g$ is $-0.05$ times $g$, so dividing $g$ by $-0.05$ gives an [antiderivative](calculus-integration.llms.md#def-antiderivative) of $g$:
+>
+> $${G\mathopen{}\left(x\right)\mathclose{}} = -\frac{10.7}{0.05} \, {\operatorname{exp}\mathopen{}\left\{-0.05 x\right\}\mathclose{}}.
+> \tag{21}$$
+>
+> The [evaluation theorem](#thm-ftc-part2) then gives the area from hour 1.12 to hour 24.37:
+>
+> $$\begin{aligned}
+> &\int_{1.12}^{24.37} {g\mathopen{}\left(x\right)\mathclose{}} \, dx
+> \\
+> &\quad= \mathopen{}\left[{G\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}_{1.12}^{24.37}
+> && \text{(FTC)}
+> \\
+> &\quad= {G\mathopen{}\left(24.37\right)\mathclose{}} - {G\mathopen{}\left(1.12\right)\mathclose{}}
+> && \text{(evaluate)}
+> \\
+> &\quad\approx -63.3 - (-202.3)
+> && \text{(substitute)}
+> \\
+> &\quad\approx 139
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{22}$$
+>
+> The unit of this area is milligrams per liter times hours. [Figure 5](#fig-ftc-theophylline) shades the area.
+>
+> The samples alone give only [Riemann sums](calculus-integration.llms.md#def-riemann-sum) over the same hours, such as 163 from the left ends and 122 from the right ends. The area under the curve is between those two Riemann sums.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > curve_hours <- seq(start_hour, end_hour, length.out = 201)
+> > curve_heights <- height * exp(-rate * curve_hours)
+> > curve <- tibble::tibble(
+> >   hours = curve_hours,
+> >   concentration = curve_heights
+> > )
+> > hours_label <- "Hours after the dose"
+> > concentration_label <- "Concentration (mg/L)"
+> >
+> > curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = hours,
+> >     y = concentration
+> >   ) +
+> >   ggplot2::geom_area(fill = "grey80") +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(
+> >     data = falling,
+> >     mapping = ggplot2::aes(
+> >       x = Time,
+> >       y = conc
+> >     ),
+> >     colour = "firebrick"
+> >   ) +
+> >   ggplot2::xlab(hours_label) +
+> >   ggplot2::ylab(concentration_label)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # the first person in R's Theoph data, from the highest sample on
+> > hours = np.array([1.12, 2.02, 3.82, 5.1, 7.03, 9.05, 12.12, 24.37])
+> > concentration = np.array(
+> >     [10.5, 9.66, 8.58, 8.36, 7.47, 6.89, 5.94, 3.28]
+> > )
+> >
+> > # fit a line to the logarithm of the concentration
+> > log_concentration = np.log(concentration)
+> > slope, intercept = np.polyfit(hours, log_concentration, 1)
+> > fitted_height = np.exp(intercept)
+> > height = round(fitted_height, 1)
+> > rate = -round(slope, 2)
+> >
+> > curve_hours = np.linspace(hours[0], hours[-1], 201)
+> > curve_heights = height * np.exp(-rate * curve_hours)
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.6), layout="constrained")
+> > area = ax.fill_between(curve_hours, curve_heights, color="0.8")
+> > curve = ax.plot(curve_hours, curve_heights, color="black")
+> > points = ax.scatter(
+> >     hours, concentration, color="firebrick", zorder=3
+> > )
+> > hours_name = ax.set_xlabel("Hours after the dose")
+> > concentration_name = ax.set_ylabel("Concentration (mg/L)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Eight points that fall from 10.5 at about hour 1 to about 3.3 at about hour 24. A curve passes close to all of them, and the region between the curve and the horizontal axis is shaded.](calculus-ftc_files/figure-html/ftc-theophylline-r-1.png)](calculus-ftc_files/figure-html/ftc-theophylline-r-1.png "Figure 5: The 8 samples (red), the curve in Equation 20, and the area under it (gray).")
+> >
+> > ## Python
+> >
+> > [![Eight points that fall from 10.5 at about hour 1 to about 3.3 at about hour 24. A curve passes close to all of them, and the region between the curve and the horizontal axis is shaded.](calculus-ftc_files/figure-html/ftc-theophylline-python-1.png)](calculus-ftc_files/figure-html/ftc-theophylline-python-1.png "Figure 5: The 8 samples (red), the curve in Equation 20, and the area under it (gray).")
+> >
+> > Figure 5: The 8 samples (red), the curve in [Equation 20](#eq-theophylline-decay), and the area under it (gray).
+
+> **NOTE:**
+>
 > **Exercise 1 (Definite integral of a polynomial)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.31.
 >
 > Evaluate the integral:
@@ -568,7 +680,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > **Theorem 4 (The integral of an odd function over a symmetric interval is zero)** Let $a$ be a positive number, and let $f$ be an [odd function](algebra-polynomials.llms.md#def-odd-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is zero:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 0.
-> \tag{20}$$
+> \tag{23}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -581,9 +693,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{21}$$
+> \tag{24}$$
 >
-> where the last step uses [Equation 24 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 20](#eq-integral-odd-function). Applying [Theorem 3](#thm-ftc-part2) once with $F$ and once with $G$ gives
+> where the last step uses [Equation 24 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-odd-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Let $I$ denote the [integral](calculus-integration.llms.md#def-riemann-integral) in [Equation 23](#eq-integral-odd-function). Applying [Theorem 3](#thm-ftc-part2) once with $F$ and once with $G$ gives
 >
 > $$\begin{aligned}
 > I &= G(a) - G(-a) \\
@@ -591,27 +703,27 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -\mathopen{}\left(F(a) - F(-a)\right)\mathclose{} \\
 > &= -I.
 > \end{aligned}
-> \tag{22}$$
+> \tag{25}$$
 >
 > So $2I = 0$, and $I = 0$.
 
 > **NOTE:**
 >
-> **Example 7 (The integral of** $x^3$ over ${\mathopen{}\left[-2, 2\right]\mathclose{}}$) The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.llms.md#def-odd-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-odd-function) shows, and is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-2, 2]$, so [Theorem 4](#thm-integral-odd-function) gives $\int_{-2}^{2} x^3\,dx = 0$ without computing an [antiderivative](calculus-integration.llms.md#def-antiderivative). [Theorem 3](#thm-ftc-part2) confirms the value, with the antiderivative $x^4 / 4$:
+> **Example 8 (The integral of** $x^3$ over ${\mathopen{}\left[-2, 2\right]\mathclose{}}$) The cube function $f(x) = x^3$ is an [odd function](algebra-polynomials.llms.md#def-odd-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-odd-function) shows, and is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-2, 2]$, so [Theorem 4](#thm-integral-odd-function) gives $\int_{-2}^{2} x^3\,dx = 0$ without computing an [antiderivative](calculus-integration.llms.md#def-antiderivative). [Theorem 3](#thm-ftc-part2) confirms the value, with the antiderivative $x^4 / 4$:
 >
 > $$\begin{aligned}
 > \int_{-2}^{2} x^3\,dx &= \mathopen{}\left[\frac{x^4}{4}\right]\mathclose{}_{-2}^{2} \\
 > &= \frac{16}{4} - \frac{16}{4} \\
 > &= 0.
 > \end{aligned}
-> \tag{23}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
 > **Theorem 5 (The integral of an even function over a symmetric interval is twice its integral over the right half)** Let $a$ be a positive number, and let $f$ be an [even function](algebra-polynomials.llms.md#def-even-function) that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-a, a]$. Then the [integral](calculus-integration.llms.md#def-riemann-integral) of $f$ over $[-a, a]$ is twice its integral over $[0, a]$:
 >
 > $$\int_{-a}^{a} f(x)\,dx = 2 \int_{0}^{a} f(x)\,dx.
-> \tag{24}$$
+> \tag{27}$$
 >
 > [\[5\]](#ref-wikipedia_even_odd_functions)
 
@@ -624,7 +736,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= f(-x) \\
 > &= f(x),
 > \end{aligned}
-> \tag{25}$$
+> \tag{28}$$
 >
 > where the last step uses [Equation 22 in Polynomials, Affine Functions and Series](algebra-polynomials.llms.md#eq-even-function). So $G$ is also an antiderivative of $f$ on $[-a, a]$. Applying [Theorem 3](#thm-ftc-part2) on $[-a, 0]$ once with $F$ and once with $G$ gives
 >
@@ -633,7 +745,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= -F(0) + F(a) \\
 > &= F(a) - F(0).
 > \end{aligned}
-> \tag{26}$$
+> \tag{29}$$
 >
 > Then, by [Theorem 3](#thm-ftc-part2) on $[-a, a]$ and on $[0, a]$,
 >
@@ -643,13 +755,13 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \mathopen{}\left(F(a) - F(0)\right)\mathclose{} \\
 > &= 2 \int_{0}^{a} f(x)\,dx,
 > \end{aligned}
-> \tag{27}$$
+> \tag{30}$$
 >
-> where the third line uses [Equation 26](#eq-integral-even-function-halves).
+> where the third line uses [Equation 29](#eq-integral-even-function-halves).
 
 > **NOTE:**
 >
-> **Example 8 (The integral of** $x^2$ over ${\mathopen{}\left[-1, 1\right]\mathclose{}}$) The [square](algebra-basics.llms.md#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.llms.md#def-even-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-even-function) shows, and is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-1, 1]$, so [Theorem 5](#thm-integral-even-function) gives
+> **Example 9 (The integral of** $x^2$ over ${\mathopen{}\left[-1, 1\right]\mathclose{}}$) The [square](algebra-basics.llms.md#def-square) function $f(x) = x^2$ is an [even function](algebra-polynomials.llms.md#def-even-function), as [the example on the polynomials page](algebra-polynomials.llms.md#exm-even-function) shows, and is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[-1, 1]$, so [Theorem 5](#thm-integral-even-function) gives
 >
 > $$\begin{aligned}
 > \int_{-1}^{1} x^2\,dx &= 2 \int_{0}^{1} x^2\,dx \\
@@ -657,7 +769,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 2 \cdot\frac{1}{3} \\
 > &= \frac{2}{3}.
 > \end{aligned}
-> \tag{28}$$
+> \tag{31}$$
 >
 > [Theorem 3](#thm-ftc-part2) on the whole [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) gives the same value: $\mathopen{}\left[x^3 / 3\right]\mathclose{}_{-1}^{1} = 1/3 - (-1/3) = 2/3$.
 
@@ -891,7 +1003,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> **Example 9 (CDF and PDF of the exponential distribution)** In what follows, $f$ denotes the PDF and $F$ the CDF — the same letters as the antiderivative pair in [Definition 1 in Antiderivatives and Integrability](calculus-integration.llms.md#def-antiderivative), because the FTC will show $F$ is exactly an antiderivative of $f$.
+> **Example 10 (CDF and PDF of the exponential distribution)** In what follows, $f$ denotes the PDF and $F$ the CDF — the same letters as the antiderivative pair in [Definition 1 in Antiderivatives and Integrability](calculus-integration.llms.md#def-antiderivative), because the FTC will show $F$ is exactly an antiderivative of $f$.
 >
 > Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[6, Sec. II\]](#ref-kleinbaum2012survival), p. 295, “Survival and Hazard Functions for Selected Distributions”:
 >
@@ -959,7 +1071,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 0.865
 > \end{aligned}$$
 >
-> See [Figure 5](#fig-exp-pdf-cdf).
+> See [Figure 6](#fig-exp-pdf-cdf).
 >
 > > **NOTE:**
 > >
@@ -980,7 +1092,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png "Figure 5 (a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865.")
+> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-pdf-code-1.png "Figure 6 (a): PDF with {\lambda}= 1; shaded area equals F(2) \approx 0.865.")
 > >
 > > \(a\) PDF with ${\lambda}= 1$; shaded area equals $F(2) \approx 0.865$.
 > >
@@ -1008,11 +1120,11 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png "Figure 5 (b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865.")
+> > [![](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png)](calculus-ftc_files/figure-html/exp-pdf-cdf-cdf-code-1.png "Figure 6 (b): CDF with {\lambda}= 1; point marks F(2) \approx 0.865.")
 > >
 > > \(b\) CDF with ${\lambda}= 1$; point marks $F(2) \approx 0.865$.
 > >
-> > Figure 5: Exponential distribution with ${\lambda}= 1$. Left: the PDF $f(t) = {\lambda}\text{e}^{-{\lambda}t}$; the shaded area under the curve from $0$ to $2$ equals $F(2) \approx 0.865$. Right: the CDF $F(t) = 1 - \text{e}^{-{\lambda}t}$; the dashed lines mark the value $F(2)$ computed via FTC Part 2.
+> > Figure 6: Exponential distribution with ${\lambda}= 1$. Left: the PDF $f(t) = {\lambda}\text{e}^{-{\lambda}t}$; the shaded area under the curve from $0$ to $2$ equals $F(2) \approx 0.865$. Right: the CDF $F(t) = 1 - \text{e}^{-{\lambda}t}$; the dashed lines mark the value $F(2)$ computed via FTC Part 2.
 
 > **NOTE:**
 >
@@ -1090,7 +1202,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 >
 > **Definition 3 (Gamma function)** The **gamma function** $\Gamma$ is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined for each $s > 0$ by:
 >
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{29}$$
+> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{32}$$
 >
 > > **NOTE:**
 > >
@@ -1108,18 +1220,18 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-html/gamma-function-plot-1.png)](calculus-ftc_files/figure-html/gamma-function-plot-1.png "Figure 6: The graph of the gamma function \Gamma on [0.2, 4.5].")
+> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-html/gamma-function-plot-1.png)](calculus-ftc_files/figure-html/gamma-function-plot-1.png "Figure 7: The graph of the gamma function \Gamma on [0.2, 4.5].")
 > >
-> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [gamma function](#def-gamma-function) $\Gamma$ on $[0.2, 4.5]$.
+> > Figure 7: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [gamma function](#def-gamma-function) $\Gamma$ on $[0.2, 4.5]$.
 
 > **NOTE:**
 >
-> **Example 10 (The gamma function at 1)** At $s = 1$, the [gamma function](#def-gamma-function) is $1$:
+> **Example 11 (The gamma function at 1)** At $s = 1$, the [gamma function](#def-gamma-function) is $1$:
 >
 > $$\begin{aligned}
 > \Gamma(1)
 > &= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-> && (\text{}\href{#eq-gamma-function}{\text{Equation~29}}\text{ at } s = 1) \\
+> && (\text{}\href{#eq-gamma-function}{\text{Equation~32}}\text{ at } s = 1) \\
 > &= \int_0^\infty u^{0} \text{e}^{-u} \, du
 > && (1 - 1 = 0) \\
 > &= \int_0^\infty \text{e}^{-u} \, du
@@ -1135,9 +1247,9 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 1
 > && (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
 > \end{aligned}
-> \tag{30}$$
+> \tag{33}$$
 >
-> [Figure 6](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
+> [Figure 7](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
 
 # Definitions on this page
 
