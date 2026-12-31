@@ -32,7 +32,7 @@ The heights were read off a map at the crossings of a grid of lines `r spacing` 
 with `r north_count` heights from south to north and `r west_count` heights from east to west.
 The help page of the data warns that they are not accurate.
 
-Each height stands for a square `r spacing` meters wide,
+Each height stands for a patch of ground `r spacing` meters long and `r spacing` meters wide,
 so the map is `r north_length` meters long and `r west_length` meters wide.
 
 At the place $x$ meters north and $y$ meters west of the southeast corner of the map,
