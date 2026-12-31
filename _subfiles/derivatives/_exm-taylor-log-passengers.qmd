@@ -119,7 +119,8 @@ curves |>
     values = line_types
   ) +
   ggplot2::xlab(growth_label) +
-  ggplot2::ylab(height_label)
+  ggplot2::ylab(height_label) +
+  ggplot2::labs(linetype = NULL)
 ```
 
 ### Python
