@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-31 07:46:15 (PST)
+Last modified: 2026-12-31 08:10:15 (PST)
+
+# 1 Angles on the unit circle
 
 > **NOTE:**
 >
@@ -127,6 +129,8 @@ Last modified: 2026-12-31 07:46:15 (PST)
 >
 > *Proof*. The whole circle has length $2\pi$ ([Definition 2](#def-pi)). Going the short way round covers at most half of the circle, which is $\pi$. A distance along the circle is at least $0$.
 
+# 2 Cosine and sine
+
 > **NOTE:**
 >
 > **Definition 5 (Cosine)** For a real number $\theta$, start at the point $(1, 0)$ of the unit circle ([Definition 1](#def-unit-circle)) and move a distance $\mathopen{}\left|\theta\right|\mathclose{}$ along the circle, counterclockwise if $\theta\ge 0$ and clockwise if $\theta< 0$. The first coordinate of the point reached is the **cosine** of $\theta$ [\[5\]](#ref-wikipedia_sine_and_cosine), written $\cos\theta$.
@@ -233,6 +237,8 @@ Last modified: 2026-12-31 07:46:15 (PST)
 > >
 > > Figure 2: The unit circle with the point at angle $\pi/3$. Its horizontal coordinate is the cosine and its vertical coordinate is the sine.
 
+# 3 Arccosine
+
 > **NOTE:**
 >
 > **Theorem 2 (Cosine takes each value from** $-1$ to $1$ exactly once between $0$ and $\pi$) The function $\cos : [0, \pi] \to [-1, 1]$ is decreasing, with $\cos 0 = 1$ and $\cos\pi = -1$, and takes each value in $[-1, 1]$ exactly once. On $[0, \pi]$, $\sin\theta\ge 0$.
@@ -255,17 +261,17 @@ Last modified: 2026-12-31 07:46:15 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The months when Nottingham was warmer than 55°F)** The [`nottem`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/nottem.html) data in R give the air temperature at Nottingham Castle in England, in degrees Fahrenheit (°F), for every month from 1920 to 1939. [Figure 3](#fig-arccosine-nottingham) shows the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over the 20 years for each month of the year, with a [cosine](#def-cosine-sine) curve fitted to the 12 means by R’s [`lm()`](https://rdrr.io/r/stats/lm.html) function. With its numbers rounded, the curve is highest at month 7.2, in July. At $x$ months after that peak, or $\mathopen{}\left|x\right|\mathclose{}$ months before it when $x< 0$, its height is
+> **Example 9 (The months when Nottingham was warmer than 55°F)** The [`nottem`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/nottem.html) data in R give the air temperature at Nottingham Castle in England, in degrees Fahrenheit (°F), for every month from 1920 to 1939. The mean temperature of a month of the year is the [sum](algebra-sums.llms.md#def-summation) of its 20 temperatures divided by 20. [Figure 3](#fig-arccosine-nottingham) shows the 12 means, with a [cosine](#def-cosine-sine) curve fitted to them by R’s [`lm()`](https://rdrr.io/r/stats/lm.html) function. With its numbers rounded, the curve is highest at month 7.2, in July. At $x$ months after that peak, or $\mathopen{}\left|x\right|\mathclose{}$ months before it when $x< 0$, its height is
 >
-> $$49 + 11.6 \cos\mathopen{}\left(\frac{\pi x}{6}\right)\mathclose{}.
+> $$49 + 11.6 \, {\cos\mathopen{}\left(\frac{\pi x}{6}\right)\mathclose{}}.
 > \tag{1}$$
 >
-> One year is $12$ months and one full turn is $2\pi$, so each month is an [angle](#def-angle-unit-circle) of $2\pi/ 12 = \pi/ 6$.
+> One year is $12$ months, and one full turn is $2\pi$, so each month is an [angle](#def-angle-unit-circle) of $2\pi/ 12 = \pi/ 6$.
 >
 > To find when the curve is at 55°F, make the height equal to $55$. Then subtract $49$ from both sides and divide by $11.6$:
 >
 > $$\begin{aligned}
-> \cos\mathopen{}\left(\frac{\pi x}{6}\right)\mathclose{}
+> {\cos\mathopen{}\left(\frac{\pi x}{6}\right)\mathclose{}}
 > &= \frac{55 - 49}{11.6}
 > \\
 > &\approx 0.52.
@@ -282,7 +288,7 @@ Last modified: 2026-12-31 07:46:15 (PST)
 > \end{aligned}
 > \tag{3}$$
 >
-> The cosine decreases from $0$ to $\pi$ ([Theorem 2](#thm-cosine-bijection)), so the curve is above 55°F until about two months after the peak. Moving the same distance clockwise reaches a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) with the same first coordinate, so the curve also passes 55°F about two months before the peak. The curve is therefore above 55°F from about month 5.2 to month 9.2. The months between those two times are June, July, August, and September, and they are the four months whose means are above 55°F.
+> [Theorem 2](#thm-cosine-bijection) shows that the cosine decreases from $0$ to $\pi$, so the curve is above 55°F until about two months after the peak. The angles $\pi x/ 6$ and $-\pi x/ 6$ have the same cosine, because moving the same distance along the [unit circle](#def-unit-circle), clockwise instead of counterclockwise, reaches the same first coordinate. So the curve also passes 55°F about two months before the peak. The curve is therefore above 55°F from about month 5.2 to month 9.2. The months between those two times are June, July, August, and September, and they are the four months whose mean temperatures are above 55°F.
 >
 > > **NOTE:**
 > >
@@ -373,13 +379,13 @@ Last modified: 2026-12-31 07:46:15 (PST)
 > >
 > > ## R
 > >
-> > [![Twelve gray points, one for each month, rise from about 39 degrees in February to about 62 degrees in July and fall to about 40 in December. A cosine curve passes near them. It crosses a dashed horizontal line at 55 degrees twice, at red points near month 5.2 and month 9.2. The points for months 6 to 9 are above the line.](algebra-trigonometry_files/figure-html/arccosine-nottingham-r-1.png)](algebra-trigonometry_files/figure-html/arccosine-nottingham-r-1.png "Figure 3: The mean temperature at Nottingham Castle in each month (gray), the curve in Equation 1, and the two times when the curve is at 55°F (red).")
+> > [![Twelve gray points, one for each month, rise from about 39 degrees in February to about 62 degrees in July and fall to about 40 in December. A cosine curve passes near them. It crosses a dashed horizontal line at 55 degrees twice, at red points near month 5.2 and month 9.2. The points for months 6 to 9 are above the line.](algebra-trigonometry_files/figure-html/arccosine-nottingham-r-1.png)](algebra-trigonometry_files/figure-html/arccosine-nottingham-r-1.png "Figure 3: The mean temperature at Nottingham Castle in each month (gray), the curve in Equation 1, and the two times when the curve is at 55°F (red). ")
 > >
 > > ## Python
 > >
-> > [![Twelve gray points, one for each month, rise from about 39 degrees in February to about 62 degrees in July and fall to about 40 in December. A cosine curve passes near them. It crosses a dashed horizontal line at 55 degrees twice, at red points near month 5.2 and month 9.2. The points for months 6 to 9 are above the line.](algebra-trigonometry_files/figure-html/arccosine-nottingham-python-1.png)](algebra-trigonometry_files/figure-html/arccosine-nottingham-python-1.png "Figure 3: The mean temperature at Nottingham Castle in each month (gray), the curve in Equation 1, and the two times when the curve is at 55°F (red).")
+> > [![Twelve gray points, one for each month, rise from about 39 degrees in February to about 62 degrees in July and fall to about 40 in December. A cosine curve passes near them. It crosses a dashed horizontal line at 55 degrees twice, at red points near month 5.2 and month 9.2. The points for months 6 to 9 are above the line.](algebra-trigonometry_files/figure-html/arccosine-nottingham-python-1.png)](algebra-trigonometry_files/figure-html/arccosine-nottingham-python-1.png "Figure 3: The mean temperature at Nottingham Castle in each month (gray), the curve in Equation 1, and the two times when the curve is at 55°F (red). ")
 > >
-> > Figure 3: The [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) temperature at Nottingham Castle in each month (gray), the curve in [Equation 1](#eq-nottingham-temperature), and the two times when the curve is at 55°F (red).
+> > Figure 3: The mean temperature at Nottingham Castle in each month (gray), the curve in [Equation 1](#eq-nottingham-temperature), and the two times when the curve is at 55°F (red).
 
 # Further reading
 
