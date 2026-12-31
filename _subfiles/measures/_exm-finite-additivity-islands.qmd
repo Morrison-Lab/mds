@@ -38,7 +38,8 @@ The [`islands`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/isla
 give the area of each of the world's `r n_landmasses` landmasses larger than 10,000 square miles. <!-- check-term-links: allow: "square miles" is a unit of area here -->
 Let $S$ be the [set](@mcs:def-set) of these landmasses,
 with the [$\sigma$-algebra](#def-sigma-algebra) of all its [subsets](@mcs:def-subset).
-For each $A \subseteq S$, let $\measure(A)$ be the total area of the landmasses in $A$,
+For each $A \subseteq S$,
+let $\measure(A)$ be the total area of the landmasses in $A$,
 in thousands of square miles. <!-- check-term-links: allow: "square miles" is a unit of area here -->
 
 The sets $\set{\text{Asia}, \text{Europe}}$ and $\set{\text{Africa}}$ are [disjoint](@mcs:def-pairwise-disjoint), and:
