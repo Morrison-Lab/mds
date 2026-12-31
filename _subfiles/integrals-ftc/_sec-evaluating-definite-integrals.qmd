@@ -10,6 +10,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/integrals-ftc/_exm-ftc-theophylline.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus-review/_exr-miller-int-polynomial.qmd >}}
 
 {{< slidebreak >}}

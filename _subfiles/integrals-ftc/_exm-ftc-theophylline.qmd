@@ -1,0 +1,206 @@
+<!-- check-literal-math-letters: ignore-file: the example uses the letters of the evaluation theorem, which it cites -->
+
+:::{#exm-ftc-theophylline}
+#### The area under a fitted concentration curve
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+one_person <- datasets::Theoph |>
+  tibble::as_tibble() |>
+  dplyr::filter(Subject == "1")
+falling <- one_person |>
+  dplyr::filter(Time > 1)
+falling_count <- nrow(falling)
+start_hour <- min(falling$Time)
+end_hour <- max(falling$Time)
+log_fit <- lm(log(conc) ~ Time, data = falling)
+log_coefs <- coef(log_fit)
+fitted_height <- exp(log_coefs[["(Intercept)"]])
+height <- round(fitted_height, 1)
+fitted_rate <- log_coefs[["Time"]]
+rate <- -round(fitted_rate, 2)
+antiderivative_end <- -height / rate * exp(-rate * end_hour)
+antiderivative_start <- -height / rate * exp(-rate * start_hour)
+shown_end <- round(antiderivative_end, 1)
+shown_start <- round(antiderivative_start, 1)
+curve_area <- antiderivative_end - antiderivative_start
+shown_area <- shown_end - shown_start
+hour_widths <- diff(falling$Time)
+left_conc <- head(falling$conc, -1)
+right_conc <- tail(falling$conc, -1)
+left_sum <- sum(left_conc * hour_widths)
+right_sum <- sum(right_conc * hour_widths)
+people <- unique(datasets::Theoph$Subject)
+stopifnot(
+  length(people) == 12,
+  falling$conc[1] == max(one_person$conc),
+  diff(falling$conc) < 0,
+  round(shown_area) == round(curve_area),
+  right_sum < curve_area,
+  curve_area < left_sum
+)
+```
+
+The [`Theoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html) data in R hold the concentration of the drug theophylline in the blood of 12 people,
+in milligrams per liter.
+For the first person,
+the concentration was highest in the sample at hour `r start_hour`,
+and it fell in every later sample until the last one, at hour `r end_hour`.
+R's `lm()` function fits a line to the [natural logarithms](#def-natural-log) of those `r falling_count` concentrations.
+The [exponential function](#def-exponential-function) of that line is a curve of [exponential decay](#def-exponential-decay).
+With its numbers rounded,
+the concentration $\realvar$ hours after the dose is about
+
+$$
+\genfnf{\realvar} = `r height` \, \expf{-`r rate` \realvar}.
+$$ {#eq-theophylline-decay}
+
+The area under this curve is the [definite integral](#def-riemann-integral) of $\genfn$.
+@thm-exponential-rate shows that the [derivative](#def-derivative) of $\genfn$ is $-`r rate`$ times $\genfn$,
+so dividing $\genfn$ by $-`r rate`$ gives an [antiderivative](#def-antiderivative) of $\genfn$:
+
+$$
+\antiderivf{\realvar} = -\frac{`r height`}{`r rate`} \, \expf{-`r rate` \realvar}.
+$$ {#eq-theophylline-antiderivative}
+
+The [evaluation theorem](#thm-ftc-part2) then gives the area from hour `r start_hour` to hour `r end_hour`:
+
+$$
+\ba
+&\int_{`r start_hour`}^{`r end_hour`} \genfnf{\realvar} \, \diffl\realvar
+\\
+&\quad= \sb{\antiderivf{\realvar}}_{`r start_hour`}^{`r end_hour`}
+&& \text{(FTC)}
+\\
+&\quad= \antiderivf{`r end_hour`} - \antiderivf{`r start_hour`}
+&& \text{(evaluate)}
+\\
+&\quad\approx `r shown_end` - (`r shown_start`)
+&& \text{(substitute)}
+\\
+&\quad\approx `r round(curve_area)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-theophylline-area}
+
+The unit of this area is milligrams per liter times hours.
+@fig-ftc-theophylline shades the area.
+
+The samples alone give only [Riemann sums](#def-riemann-sum) over the same hours,
+such as `r round(left_sum)` from the left ends and `r round(right_sum)` from the right ends.
+The area under the curve is between those two Riemann sums.
+
+::: {#fig-ftc-theophylline}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: ftc-theophylline-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   Eight points that fall from 10.5 at about hour 1
+#|   to about 3.3 at about hour 24.
+#|   A curve passes close to all of them,
+#|   and the region between the curve and the horizontal axis is shaded.
+curve_hours <- seq(start_hour, end_hour, length.out = 201)
+curve_heights <- height * exp(-rate * curve_hours)
+curve <- tibble::tibble(
+  hours = curve_hours,
+  concentration = curve_heights
+)
+hours_label <- "Hours after the dose"
+concentration_label <- "Concentration (mg/L)"
+
+curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = hours,
+    y = concentration
+  ) +
+  ggplot2::geom_area(fill = "grey80") +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = falling,
+    mapping = ggplot2::aes(
+      x = Time,
+      y = conc
+    ),
+    colour = "firebrick"
+  ) +
+  ggplot2::xlab(hours_label) +
+  ggplot2::ylab(concentration_label)
+```
+
+### Python
+
+```{python}
+#| label: ftc-theophylline-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Eight points that fall from 10.5 at about hour 1
+#|   to about 3.3 at about hour 24.
+#|   A curve passes close to all of them,
+#|   and the region between the curve and the horizontal axis is shaded.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# the first person in R's Theoph data, from the highest sample on
+hours = np.array([1.12, 2.02, 3.82, 5.1, 7.03, 9.05, 12.12, 24.37])
+concentration = np.array(
+    [10.5, 9.66, 8.58, 8.36, 7.47, 6.89, 5.94, 3.28]
+)
+
+# fit a line to the logarithm of the concentration
+log_concentration = np.log(concentration)
+slope, intercept = np.polyfit(hours, log_concentration, 1)
+fitted_height = np.exp(intercept)
+height = round(fitted_height, 1)
+rate = -round(slope, 2)
+
+curve_hours = np.linspace(hours[0], hours[-1], 201)
+curve_heights = height * np.exp(-rate * curve_hours)
+
+fig, ax = plt.subplots(figsize=(6, 3.6), layout="constrained")
+area = ax.fill_between(curve_hours, curve_heights, color="0.8")
+curve = ax.plot(curve_hours, curve_heights, color="black")
+points = ax.scatter(
+    hours, concentration, color="firebrick", zorder=3
+)
+hours_name = ax.set_xlabel("Hours after the dose")
+concentration_name = ax.set_ylabel("Concentration (mg/L)")
+plt.show()
+```
+
+:::
+
+The `r falling_count` samples (red), the curve in @eq-theophylline-decay, and the area under it (gray).
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same samples and the same curve.
+python_hours <- as.numeric(reticulate::py$hours)
+python_conc <- as.numeric(reticulate::py$concentration)
+python_height <- as.numeric(reticulate::py$height)
+python_rate <- as.numeric(reticulate::py$rate)
+curve_at_samples <- height * exp(-rate * falling$Time)
+curve_gap <- abs(curve_at_samples - falling$conc)
+same_height <- all.equal(python_height, height)
+same_rate <- all.equal(python_rate, rate)
+stopifnot(
+  python_hours == falling$Time,
+  python_conc == falling$conc,
+  same_height,
+  same_rate,
+  curve_gap < 0.7
+)
+```
+
+:::
