@@ -1,5 +1,7 @@
 {{< include /latex-macros/macros.qmd >}}
 
+<!-- check-submodule-includes: allow: _measures.qmd includes this file, and the home page lists _measures.qmd for other sites to include -->
+
 # $\sigma$-algebras
 
 {{< include /mds/_subfiles/measures/_sec_measures_sigma_algebras.qmd >}}
