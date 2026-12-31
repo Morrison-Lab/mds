@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:04:58 (PST)
+Last modified: 2026-12-31 14:48:11 (PST)
 
 # 1 $L^p$ spaces for finite $p$
 
@@ -158,13 +158,13 @@ Last modified: 2026-12-31 14:04:58 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f147b9d5590>
-> #> [<matplotlib.lines.Line2D object at 0x7f147b9d56d0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fdd848616d0>
+> #> [<matplotlib.lines.Line2D object at 0x7fdd84861810>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f147b9d5810>
-> #> [<matplotlib.lines.Line2D object at 0x7f147b9d5950>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fdd84861950>
+> #> [<matplotlib.lines.Line2D object at 0x7fdd84861a90>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -261,11 +261,154 @@ Last modified: 2026-12-31 14:04:58 (PST)
 
 > **NOTE:**
 >
+> **Example 6 (Total exposure and peak concentration of a drug)** The [`Theoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html) data in R hold the concentration of the drug theophylline in the blood of 12 people, in milligrams per liter. Let $S = [0, 24]$ be the first 24 hours after the dose, with the [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) $\mu$. Let $f(t)$ be the concentration in the first person at hour $t$, and let $g(t)$ be the concentration in the fifth person. Between samples, we join the measured values by [line segments](algebra-convexity.llms.md#def-line-segment).
+>
+> - **Total exposure:** neither [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is ever negative, so its $L^1$ norm is the area under its curve, in milligram-hours per liter:
+>
+>   $$\begin{aligned}
+>   \mathopen{}\left\lVert f\right\rVert\mathclose{}_1 &\approx 148 \\
+>   \mathopen{}\left\lVert g\right\rVert\mathclose{}_1 &\approx 121
+>   \end{aligned}
+>   \tag{1}$$
+>
+> - **Peak:** the curve of $f$ has no jumps. So for each $C$ less than the highest value of $f$, the times with $f(t) > C$ include an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive [measure](measures-measure-spaces.llms.md#def-measure). The $L^\infty$ norm of $f$ is therefore its highest value, and the same holds for $g$:
+>
+>   $$\begin{aligned}
+>   \mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty &= 10.5 \\
+>   \mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty &= 11.4
+>   \end{aligned}
+>   \tag{2}$$
+>
+> The two norms put the two people in opposite orders. The first person had the larger total exposure, and the fifth person had the higher peak. [Figure 4](#fig-lp-norms-theophylline) shows both curves.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > curves <- datasets::Theoph |>
+> >   tibble::as_tibble() |>
+> >   dplyr::filter(Subject %in% c("1", "5")) |>
+> >   dplyr::mutate(
+> >     person = dplyr::if_else(
+> >       condition = Subject == "1",
+> >       true = "First person",
+> >       false = "Fifth person"
+> >     ),
+> >     person = factor(
+> >       x = person,
+> >       levels = c("First person", "Fifth person")
+> >     )
+> >   )
+> > peaks <- curves |>
+> >   dplyr::summarize(
+> >     peak = max(conc),
+> >     .by = person
+> >   )
+> > # Cut the last sample's hour off at 24, where the integrals end
+> > hour_limits <- c(0, 24)
+> > conc_limits <- c(0, 12)
+> > # Room between the 24 of one panel and the 0 of the next
+> > panel_gap <- grid::unit(1.5, units = "lines")
+> > # One tick every six hours, because the day has 24
+> > hour_ticks <- seq(0, 24, by = 6)
+> > hour_label <- "Hours since the dose"
+> > conc_label <- "Concentration (mg/L)"
+> >
+> > curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = Time) +
+> >   ggplot2::geom_area(
+> >     ggplot2::aes(y = conc),
+> >     fill = "lightblue"
+> >   ) +
+> >   ggplot2::geom_line(
+> >     ggplot2::aes(y = conc),
+> >     colour = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     ggplot2::aes(yintercept = peak),
+> >     data = peaks,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::facet_wrap("person") +
+> >   ggplot2::scale_x_continuous(
+> >     breaks = hour_ticks # check-unexplained-choices: allow
+> >   ) +
+> >   ggplot2::coord_cartesian(
+> >     xlim = hour_limits,
+> >     ylim = conc_limits,
+> >     expand = FALSE
+> >   ) +
+> >   ggplot2::labs(
+> >     x = hour_label,
+> >     y = conc_label
+> >   ) +
+> >   ggplot2::theme(panel.spacing.x = panel_gap)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # R's Theoph data for the first and the fifth person
+> > first_hours = [
+> >     0.00, 0.25, 0.57, 1.12, 2.02, 3.82,
+> >     5.10, 7.03, 9.05, 12.12, 24.37,
+> > ]
+> > first_concs = [
+> >     0.74, 2.84, 6.57, 10.50, 9.66, 8.58,
+> >     8.36, 7.47, 6.89, 5.94, 3.28,
+> > ]
+> > fifth_hours = [
+> >     0.00, 0.30, 0.52, 1.00, 2.02, 3.50,
+> >     5.02, 7.02, 9.10, 12.00, 24.35,
+> > ]
+> > fifth_concs = [
+> >     0.00, 2.02, 5.63, 11.40, 9.33, 8.74,
+> >     7.56, 7.09, 5.90, 4.37, 1.57,
+> > ]
+> >
+> > fig, axes = plt.subplots(
+> >     1, 2, figsize=(7, 3.8), sharey=True, layout="constrained"
+> > )
+> > panels = [
+> >     ("First person", first_hours, first_concs),
+> >     ("Fifth person", fifth_hours, fifth_concs),
+> > ]
+> > for ax, panel in zip(axes, panels, strict=True):
+> >     name, hours, concs = panel
+> >     peak = max(concs)
+> >     shading = ax.fill_between(hours, concs, color="lightblue")
+> >     curve = ax.plot(hours, concs, color="#0072B2")
+> >     peak_line = ax.axhline(peak, linestyle="dashed", color="black")
+> >     limits = ax.set_xlim(0, 24)
+> >     # One tick every six hours, because the day has 24
+> >     ticks = ax.set_xticks([0, 6, 12, 18, 24])
+> >     panel_title = ax.set_title(name)
+> >     x_title = ax.set_xlabel("Hours since the dose")
+> > y_title = axes[0].set_ylabel("Concentration (mg/L)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels, one for each person, with the area under each concentration curve shaded and a dashed line at its peak. Both curves rise within about an hour of the dose and then fall until hour 24. The first person's curve peaks at 10.5 and falls slowly, to 3.4 at hour 24. The fifth person's curve peaks at 11.4 and falls faster, to 1.6 at hour 24.](measures-lp-spaces_files/figure-html/lp-norms-theophylline-r-1.png)](measures-lp-spaces_files/figure-html/lp-norms-theophylline-r-1.png "Figure 4: Theophylline concentrations in two people. Each shaded area is an L^1 norm, and each dashed line is at the height of an L^\infty norm.")
+> >
+> > ## Python
+> >
+> > [![Two panels, one for each person, with the area under each concentration curve shaded and a dashed line at its peak. Both curves rise within about an hour of the dose and then fall until hour 24. The first person's curve peaks at 10.5 and falls slowly, to 3.4 at hour 24. The fifth person's curve peaks at 11.4 and falls faster, to 1.6 at hour 24.](measures-lp-spaces_files/figure-html/lp-norms-theophylline-python-1.png)](measures-lp-spaces_files/figure-html/lp-norms-theophylline-python-1.png "Figure 4: Theophylline concentrations in two people. Each shaded area is an L^1 norm, and each dashed line is at the height of an L^\infty norm.")
+> >
+> > Figure 4: Theophylline concentrations in two people. Each shaded area is an $L^1$ norm, and each dashed line is at the height of an $L^\infty$ norm.
+
+> **NOTE:**
+>
 > **Definition 6 (**$\mathcal{L}^\infty$ space ($\mathcal{L}^\infty(S, \mathcal{S}, \mu)$)) Let $(S, \mathcal{S}, \mu)$ be a [measure space](measures-measure-spaces.llms.md#def-measure-space). The $\mathcal{L}^\infty$ space $\mathcal{L}^\infty(S, \mathcal{S}, \mu)$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of all [measurable functions](measures-integrals.llms.md#def-measurable-function) $f : S \to \mathbb{R}$ whose [essential supremum norm](#def-essential-supremum-norm) is less than $\infty$: $\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty < \infty$.
 
 > **NOTE:**
 >
-> **Example 6 (Bounded and unbounded functions)** Let $S = (0, 1)$ with the [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) $\mu$. The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(s) = s$ has $\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty = 1 < \infty$, so $f \in \mathcal{L}^\infty(S, \mathcal{S}, \mu)$ by [Definition 6](#def-linf-function-space). The function $g(s) = 1/s$ exceeds every $C$ on the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $(0, 1/C)$ of positive [measure](measures-measure-spaces.llms.md#def-measure), so $\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty = \infty$ and $g \notin \mathcal{L}^\infty(S, \mathcal{S}, \mu)$.
+> **Example 7 (Bounded and unbounded functions)** Let $S = (0, 1)$ with the [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) $\mu$. The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(s) = s$ has $\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty = 1 < \infty$, so $f \in \mathcal{L}^\infty(S, \mathcal{S}, \mu)$ by [Definition 6](#def-linf-function-space). The function $g(s) = 1/s$ exceeds every $C$ on the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $(0, 1/C)$ of positive [measure](measures-measure-spaces.llms.md#def-measure), so $\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty = \infty$ and $g \notin \mathcal{L}^\infty(S, \mathcal{S}, \mu)$.
 
 > **NOTE:**
 >
@@ -273,7 +416,7 @@ Last modified: 2026-12-31 14:04:58 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Bounded functions equal almost everywhere)** Let $f$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 5](#exm-essential-supremum-norm) and $h(s) = s$ on $[0, 1]$. Then $f = h$ almost everywhere ([Definition 3](#def-equal-almost-everywhere)), so $[f] = [h]$ in $L^\infty(\mu)$, and $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty = \mathopen{}\left\lVert h\right\rVert\mathclose{}_\infty = 1$.
+> **Example 8 (Bounded functions equal almost everywhere)** Let $f$ be the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 5](#exm-essential-supremum-norm) and $h(s) = s$ on $[0, 1]$. Then $f = h$ almost everywhere ([Definition 3](#def-equal-almost-everywhere)), so $[f] = [h]$ in $L^\infty(\mu)$, and $\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty = \mathopen{}\left\lVert h\right\rVert\mathclose{}_\infty = 1$.
 
 # 3 Inequalities and applications
 
@@ -302,7 +445,7 @@ Last modified: 2026-12-31 14:04:58 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Applying Holder’s inequality to finite sums and expectations)**
+> **Example 9 (Applying Holder’s inequality to finite sums and expectations)**
 >
 > 1.  **Finite vectors (Cauchy-Schwarz and taxicab bounds)**: Equipping a finite set with the [counting measure](measures-measure-spaces.llms.md#def-counting-measure), Holder’s inequality for conjugate exponents $p, q$ gives: $$\sum_{i=1}^n\mathopen{}\left|x_i y_i\right|\mathclose{} \le \mathopen{}\left(\sum_{i=1}^n\mathopen{}\left|x_i\right|\mathclose{}^p\right)\mathclose{}^{1/p} \mathopen{}\left(\sum_{i=1}^n\mathopen{}\left|y_i\right|\mathclose{}^q\right)\mathclose{}^{1/q}.$$ Setting $p = 1$, $q = \infty$ gives $\sum_{i=1}^n\mathopen{}\left|x_i y_i\right|\mathclose{} \le \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{}_1\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right\rVert\mathclose{}_\infty$. Setting
 >
