@@ -1,0 +1,146 @@
+::: {#fig-integral-nonneg-discoveries}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: integral-nonneg-discoveries-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   One light bar for each year from 1860 to 1959, as tall as the number of
+#|   discoveries in that year. The tallest bar, in 1885, reaches 12. Dark
+#|   boxes, one per decade, are as tall as the shortest bar of the decade.
+#|   Six decades have a year with no discoveries, so they have no dark box.
+#|   The other four boxes have heights 1, 2, 2 and 1.
+yearly_counts <- as.numeric(datasets::discoveries)
+yearly <- tibble::tibble(
+  year = 1860:1959,
+  discoveries = yearly_counts,
+  decade = 10 * (year %/% 10)
+) |>
+  dplyr::mutate(
+    smallest = min(discoveries),
+    .by = decade
+  )
+bar_colors <- c(
+  "each year" = "lightblue",
+  "decade minimum" = "#0072B2"
+)
+bar_order <- names(bar_colors)
+# Whole numbers, because each value is a count
+count_ticks <- seq(0, 12, by = 2)
+year_label <- "Year"
+count_label <- "Discoveries in the year"
+
+yearly |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = year) +
+  ggplot2::geom_col(
+    ggplot2::aes(
+      y = discoveries,
+      fill = "each year"
+    ),
+    width = 1
+  ) +
+  ggplot2::geom_col(
+    ggplot2::aes(
+      y = smallest,
+      fill = "decade minimum"
+    ),
+    width = 1
+  ) +
+  ggplot2::scale_fill_manual(
+    values = bar_colors,
+    breaks = bar_order # check-unexplained-choices: allow
+  ) +
+  ggplot2::scale_y_continuous(
+    breaks = count_ticks # check-unexplained-choices: allow
+  ) +
+  ggplot2::labs(
+    x = year_label,
+    y = count_label,
+    fill = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: integral-nonneg-discoveries-python
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   One light bar for each year from 1860 to 1959, as tall as the number of
+#|   discoveries in that year. The tallest bar, in 1885, reaches 12. Dark
+#|   boxes, one per decade, are as tall as the shortest bar of the decade.
+#|   Six decades have a year with no discoveries, so they have no dark box.
+#|   The other four boxes have heights 1, 2, 2 and 1.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# R's discoveries data: one row per decade, from 1860
+yearly_counts = np.array([
+    [5, 3, 0, 2, 0, 3, 2, 3, 6, 1],
+    [2, 1, 2, 1, 3, 3, 3, 5, 2, 4],
+    [4, 0, 2, 3, 7, 12, 3, 10, 9, 2],
+    [3, 7, 7, 2, 3, 3, 6, 2, 4, 3],
+    [5, 2, 2, 4, 0, 4, 2, 5, 2, 3],
+    [3, 6, 5, 8, 3, 6, 6, 0, 5, 2],
+    [2, 2, 6, 3, 4, 4, 2, 2, 4, 7],
+    [5, 3, 3, 0, 2, 2, 2, 1, 3, 4],
+    [2, 2, 1, 1, 1, 2, 1, 4, 4, 3],
+    [2, 1, 4, 1, 1, 1, 0, 0, 2, 0],
+])
+decade_smallest = yearly_counts.min(axis=1)
+bar_heights = yearly_counts.ravel()
+box_heights = np.repeat(decade_smallest, 10)
+years = np.arange(1860, 1960)
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+light_bars = ax.bar(
+    years,
+    bar_heights,
+    width=1,
+    color="lightblue",
+    label="each year",
+)
+dark_bars = ax.bar(
+    years,
+    box_heights,
+    width=1,
+    color="#0072B2",
+    label="decade minimum",
+)
+x_title = ax.set_xlabel("Year")
+y_title = ax.set_ylabel("Discoveries in the year")
+key = fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+:::
+
+The number of discoveries in each year.
+The light bars have total area `r total_count`, which is the [integral](#def-integral-nonneg).
+The dark boxes have total area `r decade_sum`, which is the [sum](#def-summation) for the ten decades.
+
+:::
+
+```{r}
+#| include: false
+python_counts <- reticulate::py$yearly_counts |>
+  t() |>
+  as.vector()
+tallest_year <- discovery_years[which.max(discovery_counts)]
+positive_minima <- decade_minima[decade_minima > 0]
+stopifnot(
+  python_counts == discovery_counts,
+  tallest_year == 1885,
+  largest_count == 12,
+  positive_minima == c(1, 2, 2, 1)
+)
+```

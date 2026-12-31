@@ -1,5 +1,7 @@
 {{< include /latex-macros/macros.qmd >}}
 
+<!-- check-submodule-includes: allow-orphan: _measures.qmd includes this file, and the home page lists _measures.qmd for other sites to include -->
+
 # $\sigma$-algebras
 
 {{< include /mds/_subfiles/measures/_sec_measures_sigma_algebras.qmd >}}
@@ -12,7 +14,17 @@
 
 # Measurable functions and integrals
 
-{{< include /mds/_subfiles/measures/_sec_measures_integrals.qmd >}}
+## Measurable functions {#sec-measurable-functions}
+
+{{< include /mds/_subfiles/measures/_sec_measurable_functions.qmd >}}
+
+## Integrals of non-negative functions {#sec-integrals-nonnegative}
+
+{{< include /mds/_subfiles/measures/_sec_integrals_nonnegative.qmd >}}
+
+## Integrals of real-valued functions {#sec-integrals-real-valued}
+
+{{< include /mds/_subfiles/measures/_sec_integrals_real_valued.qmd >}}
 
 # $L^p$ spaces
 

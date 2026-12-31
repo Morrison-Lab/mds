@@ -12,4 +12,14 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-{{< include mds/_subfiles/measures/_sec_measures_integrals.qmd >}}
+# Measurable functions {#sec-measurable-functions}
+
+{{< include mds/_subfiles/measures/_sec_measurable_functions.qmd >}}
+
+# Integrals of non-negative functions {#sec-integrals-nonnegative}
+
+{{< include mds/_subfiles/measures/_sec_integrals_nonnegative.qmd >}}
+
+# Integrals of real-valued functions {#sec-integrals-real-valued}
+
+{{< include mds/_subfiles/measures/_sec_integrals_real_valued.qmd >}}
