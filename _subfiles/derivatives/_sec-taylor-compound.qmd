@@ -26,6 +26,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_exm-taylor-log-passengers.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus-review/_exr-miller-taylor-log-one-minus-x.qmd >}}
 
 {{< slidebreak >}}

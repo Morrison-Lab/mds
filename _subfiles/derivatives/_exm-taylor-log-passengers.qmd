@@ -1,0 +1,188 @@
+:::{#exm-taylor-log-passengers}
+#### Yearly growth of airline travel as a difference of logarithms
+
+```{r}
+#| include: false
+# The Python chunk uses these packages; reticulate provisions them.
+python_packages <- c("matplotlib", "numpy")
+reticulate::py_require(python_packages)
+by_year <- stats::aggregate(datasets::AirPassengers, FUN = sum)
+yearly_total <- as.numeric(by_year)
+first_year <- stats::start(by_year)[1]
+year_count <- length(yearly_total)
+before <- head(yearly_total, -1)
+after <- tail(yearly_total, -1)
+growth <- after / before - 1
+log_growth <- log(after) - log(before)
+fast <- which.max(growth)
+slow <- which.min(growth)
+fast_year <- first_year + fast
+slow_year <- first_year + slow
+degree_two <- growth - growth^2 / 2
+degree_three <- degree_two + growth^3 / 3
+gap_one <- abs(growth - log_growth)
+gap_two <- abs(degree_two - log_growth)
+gap_three <- abs(degree_three - log_growth)
+log1p_growth <- log1p(growth)
+log_check <- all.equal(log_growth, log1p_growth)
+four_digits <- "%.4f"
+shown_growth <- sprintf(four_digits, growth)
+shown_log <- sprintf(four_digits, log_growth)
+shown_two <- sprintf(four_digits, degree_two)
+shown_three <- sprintf(four_digits, degree_three)
+stopifnot(
+  log_check,
+  growth > 0,
+  gap_two < gap_one,
+  gap_three < gap_two,
+  which.max(gap_one) == fast,
+  which.min(gap_one) == slow
+)
+```
+
+The [`AirPassengers`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html) data in R hold the number of international airline passengers,
+in thousands,
+in each month from `r first_year` to `r first_year + year_count - 1`.
+Suppose that a year's total is $1 + \realvar$ times the total of the year before,
+so $\realvar$ is the growth as a [fraction](#def-quotient) of the earlier total.
+The [logarithm](#def-natural-log) of the later total then exceeds the logarithm of the earlier total by $\logf{1 + \realvar}$.
+
+The [Maclaurin polynomials](#def-maclaurin-polynomial) of [degrees](#def-polynomial-degree) 1, 2, and 3 from @thm-taylor-log-one-plus-x approximate $\logf{1 + \realvar}$:
+
+- The year of fastest growth was `r fast_year`,
+  with $\realvar \approx `r shown_growth[fast]`$ and $\logf{1 + \realvar} \approx `r shown_log[fast]`$.
+  The [polynomials](#def-polynomial) give `r shown_growth[fast]`, `r shown_two[fast]`, and `r shown_three[fast]`.
+- The year of slowest growth was `r slow_year`,
+  with $\realvar \approx `r shown_growth[slow]`$ and $\logf{1 + \realvar} \approx `r shown_log[slow]`$.
+  The polynomials give `r shown_growth[slow]`, `r shown_two[slow]`, and `r shown_three[slow]`.
+
+The polynomial of degree 1 is $\realvar$ itself,
+so a small growth and the difference of the two logarithms are nearly equal.
+The approximation is worst for the fastest growth,
+and each higher degree brings it closer.
+@fig-taylor-log-passengers shows all `r year_count - 1` years.
+
+::: {#fig-taylor-log-passengers}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: taylor-log-passengers-r
+#| code-fold: true
+#| fig-width: 6.5
+#| fig-height: 4
+#| fig-alt: >-
+#|   Three curves that all start at the origin.
+#|   The straight line of the degree 1 polynomial is the highest,
+#|   the logarithm is a little lower, and the degree 2 polynomial is
+#|   slightly lower still.
+#|   Eleven points lie on the curve of the logarithm,
+#|   most of them at a growth between 0.10 and 0.19.
+#|   The curves are hard to tell apart below a growth of 0.05.
+x_values <- seq(0, 0.25, length.out = 101)
+curve_names <- c("log(1 + x)", "degree 1", "degree 2")
+log_heights <- log1p(x_values)
+square_heights <- x_values - x_values^2 / 2
+all_x <- rep(x_values, times = 3)
+all_heights <- c(log_heights, x_values, square_heights)
+name_column <- rep(curve_names, each = 101)
+curve_factor <- factor(name_column, levels = curve_names)
+curves <- tibble::tibble(
+  x = all_x,
+  height = all_heights,
+  curve = curve_factor
+)
+years <- tibble::tibble(
+  x = growth,
+  height = log_growth
+)
+growth_label <- "Growth, x"
+height_label <- "Height"
+line_types <- c("solid", "dashed", "dotted")
+
+curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(linetype = curve)
+  ) +
+  ggplot2::geom_point(
+    data = years,
+    colour = "firebrick"
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = line_types
+  ) +
+  ggplot2::xlab(growth_label) +
+  ggplot2::ylab(height_label)
+```
+
+### Python
+
+```{python}
+#| label: taylor-log-passengers-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Three curves that all start at the origin.
+#|   The straight line of the degree 1 polynomial is the highest,
+#|   the logarithm is a little lower, and the degree 2 polynomial is
+#|   slightly lower still.
+#|   Eleven points lie on the curve of the logarithm,
+#|   most of them at a growth between 0.10 and 0.19.
+#|   The curves are hard to tell apart below a growth of 0.05.
+import matplotlib.pyplot as plt
+import numpy as np
+
+# yearly totals of R's AirPassengers data, in thousands
+totals = np.array([
+    1520, 1676, 2042, 2364, 2700, 2867,
+    3408, 3939, 4421, 4572, 5140, 5714,
+])
+growth = totals[1:] / totals[:-1] - 1
+log_totals = np.log(totals)
+log_growth = np.diff(log_totals)
+
+x_values = np.linspace(0, 0.25, 101)
+log_heights = np.log1p(x_values)
+square_heights = x_values - x_values**2 / 2
+
+fig, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
+log_line = ax.plot(
+    x_values, log_heights, color="black", label="log(1 + x)"
+)
+degree_one = ax.plot(
+    x_values, x_values, color="black", ls="--", label="degree 1"
+)
+degree_two = ax.plot(
+    x_values, square_heights, color="black", ls=":", label="degree 2"
+)
+points = ax.scatter(growth, log_growth, color="firebrick", zorder=3)
+growth_name = ax.set_xlabel("Growth, x")
+height_name = ax.set_ylabel("Height")
+legend = fig.legend(loc="outside lower center", ncols=3)
+plt.show()
+```
+
+:::
+
+The [logarithm](#def-natural-log) (solid), its [Maclaurin polynomials](#def-maclaurin-polynomial) of [degree](#def-polynomial-degree) 1 (dashed) and degree 2 (dotted), and the yearly growth of airline travel (red).
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same years.
+python_totals <- as.numeric(reticulate::py$totals)
+in_band <- growth > 0.1 & growth < 0.19
+stopifnot(
+  python_totals == yearly_total,
+  sum(in_band) == 8
+)
+```
+
+:::
