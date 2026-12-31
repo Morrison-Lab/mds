@@ -154,6 +154,10 @@
 
 {{< include /mds/_subfiles/algebra/_exm-quadratic-formula.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-quadratic-formula-stopping.qmd >}}
+
 # Even and odd functions {#sec-even-odd-functions}
 
 {{< include /mds/_subfiles/algebra/_def-even-function.qmd >}}

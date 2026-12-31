@@ -1,0 +1,204 @@
+:::{#exm-quadratic-formula-stopping}
+#### The speed at which cars needed 60 feet to stop
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+car_speed <- datasets::cars$speed
+car_distance <- datasets::cars$dist
+# lm() picks the quadratic polynomial; the text uses its rounded coefficients.
+stopping_fit <- lm(car_distance ~ car_speed + I(car_speed^2))
+stopping_coefficients <- stopping_fit |>
+  coef() |>
+  unname()
+a0 <- 2.5
+a1 <- 0.91
+a2 <- 0.1
+middle_term <- a1^2 - 4 * a2 * (a0 - 60)
+speeds_at_60 <- (-a1 + c(1, -1) * sqrt(middle_term)) / (2 * a2)
+never_zero <- a1^2 - 4 * a2 * a0
+stopifnot(
+  signif(stopping_coefficients, 2) == c(a0, a1, a2),
+  round(middle_term, 2) == 23.83,
+  round(speeds_at_60, 1) == c(19.9, -29),
+  round(never_zero, 2) == -0.17
+)
+```
+
+The [`cars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html) data in R give the speeds and stopping distances of `r nrow(datasets::cars)` cars in the 1920s.
+R's `lm()` function fits a [quadratic polynomial](#def-quadratic-polynomial) to them.
+With rounded [coefficients](#def-polynomial-coefficient),
+the predicted stopping distance in feet at $\realvar$ miles per hour is
+
+$$
+`r a2` \realvar^2 + `r a1` \realvar + `r a0`.
+$$ {#eq-stopping-distance}
+
+To find the speed at which this distance is $60$ feet,
+write that the quadratic polynomial equals $60$.
+Then subtract $60$ from both sides:
+
+$$
+`r a2` \realvar^2 + `r a1` \realvar - `r 60 - a0` = 0.
+$$ {#eq-stopping-distance-60}
+
+The [discriminant](#def-discriminant) is $`r a1`^2 - 4 \cd `r a2` \cd \paren{-`r 60 - a0`} \approx `r round(middle_term, 2)`$.
+It is positive,
+so the [quadratic formula](#thm-quadratic-formula) gives two [solutions](#def-equation-solution):
+
+$$
+\ba
+\realvar
+&\approx \frac{-`r a1` \pm \sqrt{`r round(middle_term, 2)`}}{2 \cd `r a2`}
+&& \text{(substitute)}
+\\
+&\approx 19.9 \text{ or } -29.0.
+&& \text{(compute)}
+\ea
+$$ {#eq-stopping-distance-solutions}
+
+A car's speed is not negative,
+so the answer is about $19.9$ miles per hour.
+In @fig-quadratic-formula-stopping, the [parabola](#def-parabola) meets the line at $60$ feet at both solutions,
+but the cars are only on the right side.
+
+The quadratic polynomial in @eq-stopping-distance is never $0$.
+Its own discriminant is $`r a1`^2 - 4 \cd `r a2` \cd `r a0` \approx `r round(never_zero, 2)`$,
+which is negative.
+
+::: {#fig-quadratic-formula-stopping}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: quadratic-formula-stopping-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   A parabola of the predicted stopping distance against the speed,
+#|   from -35 to 27 miles per hour.
+#|   It meets a dashed horizontal line at 60 feet twice,
+#|   at a hollow point near -29 and at a filled red point near 19.9.
+#|   The 50 cars are gray points around the right side of the parabola,
+#|   from 4 to 25 miles per hour.
+curve_speeds <- seq(-35, 27, by = 0.25)
+curve_heights <- 0.1 * curve_speeds^2 + 0.91 * curve_speeds + 2.5
+predicted <- tibble::tibble(
+  speed = curve_speeds,
+  dist = curve_heights
+)
+crossing_speeds <- c(19.9, -29)
+crossing_names <- c("a speed", "not a speed")
+crossings <- tibble::tibble(
+  speed = crossing_speeds,
+  dist = 60,
+  answer = crossing_names
+)
+# a filled circle for the answer, a hollow one for the other solution
+answer_shapes <- c(16, 1)
+names(answer_shapes) <- crossing_names
+solution_label <- "Solution"
+speed_label <- "Speed (miles per hour)"
+distance_label <- "Stopping distance (feet)"
+
+predicted |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = speed,
+    y = dist
+  ) +
+  ggplot2::geom_point(
+    data = datasets::cars,
+    colour = "grey60"
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_hline(
+    yintercept = 60,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = crossings,
+    mapping = ggplot2::aes(shape = answer),
+    colour = "firebrick",
+    size = 3
+  ) +
+  ggplot2::scale_shape_manual(
+    name = solution_label,
+    values = answer_shapes
+  ) +
+  ggplot2::xlab(speed_label) +
+  ggplot2::ylab(distance_label) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: quadratic-formula-stopping-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A parabola of the predicted stopping distance against the speed,
+#|   from -35 to 27 miles per hour.
+#|   It meets a dashed horizontal line at 60 feet twice,
+#|   at a hollow point near -29 and at a filled red point near 19.9.
+#|   The 50 cars are gray points around the right side of the parabola,
+#|   from 4 to 25 miles per hour.
+import matplotlib.pyplot as plt
+
+# the speeds and stopping distances in R's cars data
+speed = [
+    4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13,
+    13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18,
+    18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25,
+]
+distance = [
+    2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34,
+    34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56,
+    76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85,
+]
+curve_speeds = [step / 4 for step in range(-140, 109)]
+predicted = [0.1 * s**2 + 0.91 * s + 2.5 for s in curve_speeds]
+
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+cars = ax.scatter(speed, distance, color="0.6")
+curve = ax.plot(curve_speeds, predicted, color="black", linewidth=2)
+level = ax.axhline(60, color="black", linestyle="dashed", linewidth=1)
+answer = ax.scatter(
+    [19.9], [60],
+    color="firebrick", zorder=3, label="a speed",
+)
+other = ax.scatter(
+    [-29], [60],
+    facecolors="none", edgecolors="firebrick", zorder=3,
+    label="not a speed",
+)
+ax.set_xlabel("Speed (miles per hour)")
+ax.set_ylabel("Stopping distance (feet)")
+legend = fig.legend(
+    title="Solution", loc="outside lower center", ncol=2
+)
+plt.show()
+```
+
+:::
+
+The predicted stopping distance (curve), the `r nrow(datasets::cars)` cars (gray), and the two [solutions](#def-equation-solution) of @eq-stopping-distance-60 (red).
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same cars.
+python_speed <- as.numeric(reticulate::py$speed)
+python_distance <- as.numeric(reticulate::py$distance)
+stopifnot(
+  python_speed == car_speed,
+  python_distance == car_distance
+)
+```
+
+:::
