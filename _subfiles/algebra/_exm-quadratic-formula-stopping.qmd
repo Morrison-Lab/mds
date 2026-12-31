@@ -12,16 +12,18 @@ stopping_fit <- lm(car_distance ~ car_speed + I(car_speed^2))
 stopping_coefficients <- stopping_fit |>
   coef() |>
   unname()
-a0 <- 2.5
-a1 <- 0.91
-a2 <- 0.1
-middle_term <- a1^2 - 4 * a2 * (a0 - 60)
-speeds_at_60 <- (-a1 + c(1, -1) * sqrt(middle_term)) / (2 * a2)
-never_zero <- a1^2 - 4 * a2 * a0
+constant_coef <- 2.5
+linear_coef <- 0.91
+squared_coef <- 0.1
+middle_term <- linear_coef^2 - 4 * squared_coef * (constant_coef - 60)
+speeds_sixty <- (-linear_coef + c(1, -1) * sqrt(middle_term)) /
+  (2 * squared_coef)
+never_zero <- linear_coef^2 - 4 * squared_coef * constant_coef
 stopifnot(
-  signif(stopping_coefficients, 2) == c(a0, a1, a2),
+  signif(stopping_coefficients, 2) ==
+    c(constant_coef, linear_coef, squared_coef),
   round(middle_term, 2) == 23.83,
-  round(speeds_at_60, 1) == c(19.9, -29),
+  round(speeds_sixty, 1) == c(19.9, -29),
   round(never_zero, 2) == -0.17
 )
 ```
@@ -32,25 +34,25 @@ With rounded [coefficients](#def-polynomial-coefficient),
 the predicted stopping distance in feet at $\realvar$ miles per hour is
 
 $$
-`r a2` \realvar^2 + `r a1` \realvar + `r a0`.
+`r squared_coef` \realvar^2 + `r linear_coef` \realvar + `r constant_coef`.
 $$ {#eq-stopping-distance}
 
 To find the speed at which this distance is $60$ feet,
-write that the quadratic polynomial equals $60$.
+make the quadratic polynomial equal to $60$.
 Then subtract $60$ from both sides:
 
 $$
-`r a2` \realvar^2 + `r a1` \realvar - `r 60 - a0` = 0.
+`r squared_coef` \realvar^2 + `r linear_coef` \realvar - `r 60 - constant_coef` = 0.
 $$ {#eq-stopping-distance-60}
 
-The [discriminant](#def-discriminant) is $`r a1`^2 - 4 \cd `r a2` \cd \paren{-`r 60 - a0`} \approx `r round(middle_term, 2)`$.
+The [discriminant](#def-discriminant) is $`r linear_coef`^2 - 4 \cd `r squared_coef` \cd \paren{-`r 60 - constant_coef`} \approx `r round(middle_term, 2)`$.
 It is positive,
 so the [quadratic formula](#thm-quadratic-formula) gives two [solutions](#def-equation-solution):
 
 $$
 \ba
 \realvar
-&\approx \frac{-`r a1` \pm \sqrt{`r round(middle_term, 2)`}}{2 \cd `r a2`}
+&\approx \frac{-`r linear_coef` \pm \sqrt{`r round(middle_term, 2)`}}{2 \cd `r squared_coef`}
 && \text{(substitute)}
 \\
 &\approx 19.9 \text{ or } -29.0.
@@ -63,9 +65,11 @@ so the answer is about $19.9$ miles per hour.
 In @fig-quadratic-formula-stopping, the [parabola](#def-parabola) meets the line at $60$ feet at both solutions,
 but the cars are only on the right side.
 
-The quadratic polynomial in @eq-stopping-distance is never $0$.
-Its own discriminant is $`r a1`^2 - 4 \cd `r a2` \cd `r a0` \approx `r round(never_zero, 2)`$,
-which is negative.
+The model never predicts a stopping distance of $0$ feet,
+because the quadratic polynomial in @eq-stopping-distance is never $0$.
+Its own discriminant is $`r linear_coef`^2 - 4 \cd `r squared_coef` \cd `r constant_coef` \approx `r round(never_zero, 2)`$,
+which is negative,
+so @thm-quadratic-formula gives no solution.
 
 ::: {#fig-quadratic-formula-stopping}
 
