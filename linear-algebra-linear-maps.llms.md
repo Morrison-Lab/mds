@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:17:55 (PST)
+Last modified: 2026-12-31 05:21:55 (PST)
 
 This page moved to [Linear and Affine Maps](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html) in the Linear Algebra for Data Science notes.
 
