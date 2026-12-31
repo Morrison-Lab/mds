@@ -12,9 +12,17 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-[]{#sec-cosine-sine}
+# Angles on the unit circle {#sec-unit-circle-angles}
 
-{{< include mds/_subfiles/algebra/_sec_algebra_trigonometry.qmd >}}
+{{< include mds/_subfiles/algebra/_sec-angles.qmd >}}
+
+# Cosine and sine {#sec-cosine-sine}
+
+{{< include mds/_subfiles/algebra/_sec-cosine-sine.qmd >}}
+
+# Arccosine {#sec-arccosine}
+
+{{< include mds/_subfiles/algebra/_sec-arccosine.qmd >}}
 
 # Further reading {.unnumbered}
 

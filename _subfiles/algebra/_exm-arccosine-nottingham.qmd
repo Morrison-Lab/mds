@@ -1,0 +1,240 @@
+:::{#exm-arccosine-nottingham}
+#### The months when Nottingham was warmer than 55°F
+
+```{r}
+#| include: false
+# The example's Python chunk uses matplotlib; reticulate provisions it.
+reticulate::py_require("matplotlib")
+month_of_year <- cycle(datasets::nottem) |>
+  as.integer()
+temperatures <- as.numeric(datasets::nottem)
+monthly_means <- temperatures |>
+  tapply(month_of_year, mean) |>
+  as.numeric()
+month_numbers <- 1:12
+month_angles <- pi * month_numbers / 6
+cosine_term <- cos(month_angles)
+sine_term <- sin(month_angles)
+# lm() picks the cosine curve; the text uses its rounded constants.
+season_fit <- lm(monthly_means ~ cosine_term + sine_term) |>
+  coef() |>
+  unname()
+fitted_middle <- season_fit[1]
+fitted_height <- sqrt(season_fit[2]^2 + season_fit[3]^2)
+# the peak's angle, made positive by adding one full turn
+peak_angle <- atan2(season_fit[3], season_fit[2]) + 2 * pi
+fitted_peak <- 6 * peak_angle / pi
+middle <- 49
+height <- 11.6
+peak <- 7.2
+threshold <- 55
+cosine_needed <- (threshold - middle) / height
+angle_needed <- acos(cosine_needed)
+months_from_peak <- 6 * angle_needed / pi
+crossing_low <- peak - months_from_peak
+crossing_high <- peak + months_from_peak
+warm_months <- which(monthly_means > threshold)
+stopifnot(
+  round(fitted_middle) == middle,
+  round(fitted_height, 1) == height,
+  round(fitted_peak, 1) == peak,
+  round(cosine_needed, 2) == 0.52,
+  round(angle_needed, 2) == 1.03,
+  round(months_from_peak, 1) == 2,
+  warm_months == 6:9,
+  warm_months > crossing_low,
+  warm_months < crossing_high,
+  crossing_low > 5,
+  crossing_high < 10
+)
+```
+
+The [`nottem`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/nottem.html) data in R give the air temperature at Nottingham Castle in England,
+in degrees Fahrenheit (°F), <!-- check-term-links: allow: "degrees" are units of temperature here -->
+for every month from 1920 to 1939.
+The mean temperature of a month of the year is the [sum](#def-summation) of its 20 temperatures divided by 20. <!-- check-term-links: allow: this sentence says what "mean" is here -->
+@fig-arccosine-nottingham shows the 12 means, <!-- check-term-links: allow: the sentence before says what "mean" is here -->
+with a [cosine](#def-cosine-sine) curve fitted to them by R's `lm()` function.
+With its numbers rounded,
+the curve is highest at month `r peak`, in July.
+At $\realvar$ months after that peak,
+or $\abs{\realvar}$ months before it
+when $\realvar < 0$,
+its height is
+
+$$
+`r middle` + `r height` \, \cosf{\frac{\circconst \realvar}{6}}.
+$$ {#eq-nottingham-temperature}
+
+One year is $12$ months,
+and one full turn is $2\circconst$,
+so each month is an [angle](#def-angle-unit-circle) of $2\circconst / 12 = \circconst / 6$.
+
+To find when the curve is at `r threshold`°F,
+make the height equal to $`r threshold`$.
+Then subtract $`r middle`$ from both sides and divide by $`r height`$:
+
+$$
+\ba
+\cosf{\frac{\circconst \realvar}{6}}
+&= \frac{`r threshold` - `r middle`}{`r height`}
+\\
+&\approx `r round(cosine_needed, 2)`.
+\ea
+$$ {#eq-nottingham-cosine}
+
+During the six months after the peak,
+the angle $\circconst \realvar / 6$ is between $0$ and $\circconst$,
+so it is the [arccosine](#def-arccosine) of the [fraction](#def-quotient) in @eq-nottingham-cosine.
+The arccosine is about `r round(angle_needed, 2)` [radians](#def-radian).
+Multiply it by $6 / \circconst$ to get the number of months:
+
+$$
+\ba
+\realvar
+&= \frac{6}{\circconst} \arccos\paren{\frac{`r threshold` - `r middle`}{`r height`}}
+\\
+&\approx `r format(round(months_from_peak, 1), nsmall = 1)`.
+\ea
+$$ {#eq-nottingham-months}
+
+@thm-cosine-bijection shows that the cosine decreases from $0$ to $\circconst$,
+so the curve is above `r threshold`°F until about two months after the peak.
+The angles $\circconst \realvar / 6$ and $-\circconst \realvar / 6$ have the same cosine,
+because moving the same distance along the [unit circle](#def-unit-circle),
+clockwise instead of counterclockwise,
+reaches the same first coordinate.
+So the curve also passes `r threshold`°F about two months before the peak.
+The curve is therefore above `r threshold`°F from about month `r round(crossing_low, 1)` to month `r round(crossing_high, 1)`.
+The months between those two times are June, July, August, and September,
+and they are the four months whose mean temperatures are above `r threshold`°F. <!-- check-term-links: allow: the first paragraph says what "mean" is here -->
+
+::: {#fig-arccosine-nottingham}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: arccosine-nottingham-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   Twelve gray points, one for each month,
+#|   rise from about 39 degrees in February
+#|   to about 62 degrees in July and fall to about 40 in December.
+#|   A cosine curve passes near them.
+#|   It crosses a dashed horizontal line at 55 degrees twice,
+#|   at red points near month 5.2 and month 9.2.
+#|   The points for months 6 to 9 are above the line.
+curve_months <- seq(1, 12, by = 0.1)
+curve_angles <- pi * (curve_months - 7.2) / 6
+curve_temperatures <- 49 + 11.6 * cos(curve_angles)
+season_curve <- tibble::tibble(
+  month = curve_months,
+  temperature = curve_temperatures
+)
+month_means <- tibble::tibble(
+  month = month_numbers,
+  temperature = monthly_means
+)
+crossing_months <- c(5.24, 9.16)
+season_crossings <- tibble::tibble(
+  month = crossing_months,
+  temperature = 55
+)
+month_label <- "Month of the year"
+temperature_label <- "Temperature (degrees Fahrenheit)"
+
+season_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = month,
+    y = temperature
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 55,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(
+    data = month_means,
+    colour = "grey50",
+    size = 2
+  ) +
+  ggplot2::geom_point(
+    data = season_crossings,
+    colour = "firebrick",
+    size = 3
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = month_numbers # check-unexplained-choices: allow
+  ) +
+  ggplot2::xlab(month_label) +
+  ggplot2::ylab(temperature_label)
+```
+
+### Python
+
+```{python}
+#| label: arccosine-nottingham-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Twelve gray points, one for each month,
+#|   rise from about 39 degrees in February
+#|   to about 62 degrees in July and fall to about 40 in December.
+#|   A cosine curve passes near them.
+#|   It crosses a dashed horizontal line at 55 degrees twice,
+#|   at red points near month 5.2 and month 9.2.
+#|   The points for months 6 to 9 are above the line.
+import math
+
+import matplotlib.pyplot as plt
+
+month_range = range(1, 13)
+months = list(month_range)
+# the mean of each month in R's nottem data, to two decimals
+means = [
+    39.70, 39.19, 42.20, 46.29, 52.56, 58.04,
+    61.90, 60.52, 56.48, 49.50, 42.58, 39.53,
+]
+curve_months = [step / 10 for step in range(10, 121)]
+curve_temperatures = [
+    49 + 11.6 * math.cos(math.pi * (month - 7.2) / 6)
+    for month in curve_months
+]
+
+fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+level = ax.axhline(55, color="black", linestyle="dashed", linewidth=1)
+curve = ax.plot(
+    curve_months, curve_temperatures, color="black", linewidth=2
+)
+points = ax.scatter(months, means, color="0.5", zorder=3)
+crossings = ax.scatter(
+    [5.24, 9.16], [55, 55], color="firebrick", s=50, zorder=3
+)
+month_ticks = ax.set_xticks(months)
+ax.set_xlabel("Month of the year")
+ax.set_ylabel("Temperature (degrees Fahrenheit)")
+plt.show()
+```
+
+:::
+
+The mean temperature at Nottingham Castle in each month (gray), the curve in @eq-nottingham-temperature, and the two times when the curve is at `r threshold`°F (red). <!-- check-term-links: allow: the text above says what "mean" is here -->
+
+:::
+
+```{r}
+#| include: false
+# Both tabs plot the same means and the same crossings.
+both_crossings <- c(crossing_low, crossing_high)
+python_means <- as.numeric(reticulate::py$means)
+stopifnot(
+  python_means == round(monthly_means, 2),
+  crossing_months == round(both_crossings, 2)
+)
+```
+
+:::
