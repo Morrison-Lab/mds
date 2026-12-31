@@ -1,12 +1,11 @@
-<!-- check-literal-math-letters: ignore-file: the example uses the letters of the evaluation theorem, which it cites -->
-
 :::{#exm-ftc-theophylline}
 #### The area under a fitted concentration curve
 
 ```{r}
 #| include: false
-# The example's Python chunk uses matplotlib; reticulate provisions it.
-reticulate::py_require("matplotlib")
+# The Python chunk uses these packages; reticulate provisions them.
+python_packages <- c("matplotlib", "numpy")
+reticulate::py_require(python_packages)
 one_person <- datasets::Theoph |>
   tibble::as_tibble() |>
   dplyr::filter(Subject == "1")
