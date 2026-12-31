@@ -57,3 +57,7 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/algebra/_exm-arccosine.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/algebra/_exm-arccosine-nottingham.qmd >}}
