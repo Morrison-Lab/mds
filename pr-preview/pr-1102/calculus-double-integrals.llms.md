@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 10:39:57 (PST)
+Last modified: 2026-12-31 11:04:50 (PST)
 
 # 1 Double Integrals
 
@@ -557,7 +557,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > >   ggplot2::ylab(area_label)
 > > ```
 > >
-> > [![Two panels of shaded curves. The left panel shows the areas of the slices from east to west, for 0 to 870 meters north. It rises to about 40000 square meters near 215 meters north, and then falls. The right panel shows the areas of the slices from south to north, for 0 to 610 meters west. It rises to about 50000 square meters near 255 meters west, and then falls. The right panel is narrower and taller.](calculus-double-integrals_files/figure-html/unnamed-chunk-10-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-10-1.png "Figure 6: The areas of the slices through Maunga Whau, from east to west and from south to north. Each shaded area estimates the volume of the hill above its lowest mapped height.")
+> > [![Two panels of shaded curves. The left panel shows the areas of the slices from east to west, for 0 to 870 meters north. It rises to about 40000 square meters near 215 meters north, and then falls. The right panel shows the areas of the slices from south to north, for 0 to 610 meters west. It rises to about 50000 square meters near 255 meters west, and then falls. The curve in the right panel spans fewer meters and rises higher.](calculus-double-integrals_files/figure-html/unnamed-chunk-10-1.png)](calculus-double-integrals_files/figure-html/unnamed-chunk-10-1.png "Figure 6: The areas of the slices through Maunga Whau, from east to west and from south to north. Each shaded area estimates the volume of the hill above its lowest mapped height.")
 > >
 > > Figure 6: The areas of the slices through Maunga Whau, from east to west and from south to north. Each shaded area estimates the volume of the hill above its lowest mapped height.
 >
