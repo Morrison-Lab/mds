@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 19:53:30 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 21:25:52 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-polynomials" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Polynomials</h2>
 </section><section class="slide level2 scrollable"><div id="exr-polynomial-degree" class="theorem exercise">
@@ -1050,49 +1050,190 @@ Figure&nbsp;6: Three parabolas whose discriminants are positive, zero, and negat
 </div>
 </div>
 </div>
+</section><section class="slide level2"><div id="exm-quadratic-formula-stopping" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (The speed at which cars needed 60 feet to stop)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html"><code>cars</code></a> data in R give the speeds and stopping distances of 50 cars in the 1920s. R’s <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function fits a <a href="#/def-quadratic-polynomial">quadratic polynomial</a> to them. With rounded <a href="#/def-polynomial-coefficient">coefficients</a>, the predicted stopping distance in feet at <span class="math inline">\(x\)</span> miles per hour is</p>
+<p><span id="eq-stopping-distance"><span class="math display">\[
+0.1 x^2 + 0.91 x+ 2.5.
+\tag{19}\]</span></span></p>
+<p>To find the speed at which this distance is <span class="math inline">\(60\)</span> feet, make the quadratic polynomial equal to <span class="math inline">\(60\)</span>. Then subtract <span class="math inline">\(60\)</span> from both sides:</p>
+<p><span id="eq-stopping-distance-60"><span class="math display">\[
+0.1 x^2 + 0.91 x- 57.5 = 0.
+\tag{20}\]</span></span></p>
+<p>The <a href="#/def-discriminant">discriminant</a> is <span class="math inline">\(0.91^2 - 4 \cdot 0.1 \cdot\mathopen{}\left(-57.5\right)\mathclose{} \approx 23.83\)</span>. It is positive, so the <a href="#/thm-quadratic-formula">quadratic formula</a> gives two <a href="#/def-equation-solution">solutions</a>:</p>
+<p><span id="eq-stopping-distance-solutions"><span class="math display">\[
+\begin{aligned}
+x
+&amp;\approx \frac{-0.91 \pm \sqrt{23.83}}{2 \cdot 0.1}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;\approx 19.9 \text{ or } -29.0.
+&amp;&amp; \text{(compute)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>A car’s speed is not negative, so the answer is about <span class="math inline">\(19.9\)</span> miles per hour. In <a href="#/fig-quadratic-formula-stopping" class="quarto-xref">Figure&nbsp;7</a>, the <a href="#/def-parabola">parabola</a> meets the line at <span class="math inline">\(60\)</span> feet at both solutions, but the cars are only on the right side.</p>
+<p>The model never predicts a stopping distance of <span class="math inline">\(0\)</span> feet, because the quadratic polynomial in <a href="#/eq-stopping-distance" class="quarto-xref">Equation&nbsp;19</a> is never <span class="math inline">\(0\)</span>. Its own discriminant is <span class="math inline">\(0.91^2 - 4 \cdot 0.1 \cdot 2.5 \approx -0.17\)</span>, which is negative, so <a href="#/thm-quadratic-formula" class="quarto-xref">Theorem&nbsp;2</a> gives no solution.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>curve_speeds <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">35</span>, <span class="dv">27</span>, <span class="at">by =</span> <span class="fl">0.25</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>curve_heights <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> curve_speeds<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.91</span> <span class="sc">*</span> curve_speeds <span class="sc">+</span> <span class="fl">2.5</span></span>
+<span id="cb7-3"><a aria-label="3"></a>predicted <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="at">speed =</span> curve_speeds,</span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="at">dist =</span> curve_heights</span>
+<span id="cb7-6"><a aria-label="6"></a>)</span>
+<span id="cb7-7"><a aria-label="7"></a>crossing_speeds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">19.9</span>, <span class="sc">-</span><span class="dv">29</span>)</span>
+<span id="cb7-8"><a aria-label="8"></a>crossing_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"a speed"</span>, <span class="st">"not a speed"</span>)</span>
+<span id="cb7-9"><a aria-label="9"></a>crossings <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-10"><a aria-label="10"></a>  <span class="at">speed =</span> crossing_speeds,</span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="at">dist =</span> <span class="dv">60</span>,</span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="at">answer =</span> crossing_names</span>
+<span id="cb7-13"><a aria-label="13"></a>)</span>
+<span id="cb7-14"><a aria-label="14"></a><span class="co"># a filled circle for the answer, a hollow one for the other solution</span></span>
+<span id="cb7-15"><a aria-label="15"></a>answer_shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">1</span>)</span>
+<span id="cb7-16"><a aria-label="16"></a><span class="fu">names</span>(answer_shapes) <span class="ot">&lt;-</span> crossing_names</span>
+<span id="cb7-17"><a aria-label="17"></a>solution_label <span class="ot">&lt;-</span> <span class="st">"Solution"</span></span>
+<span id="cb7-18"><a aria-label="18"></a>speed_label <span class="ot">&lt;-</span> <span class="st">"Speed (miles per hour)"</span></span>
+<span id="cb7-19"><a aria-label="19"></a>distance_label <span class="ot">&lt;-</span> <span class="st">"Stopping distance (feet)"</span></span>
+<span id="cb7-20"><a aria-label="20"></a></span>
+<span id="cb7-21"><a aria-label="21"></a>predicted <span class="sc">|&gt;</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-24"><a aria-label="24"></a>    <span class="at">x =</span> speed,</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="at">y =</span> dist</span>
+<span id="cb7-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-28"><a aria-label="28"></a>    <span class="at">data =</span> datasets<span class="sc">::</span>cars,</span>
+<span id="cb7-29"><a aria-label="29"></a>    <span class="at">colour =</span> <span class="st">"grey60"</span></span>
+<span id="cb7-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb7-33"><a aria-label="33"></a>    <span class="at">yintercept =</span> <span class="dv">60</span>,</span>
+<span id="cb7-34"><a aria-label="34"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb7-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-37"><a aria-label="37"></a>    <span class="at">data =</span> crossings,</span>
+<span id="cb7-38"><a aria-label="38"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> answer),</span>
+<span id="cb7-39"><a aria-label="39"></a>    <span class="at">colour =</span> <span class="st">"firebrick"</span>,</span>
+<span id="cb7-40"><a aria-label="40"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb7-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(</span>
+<span id="cb7-43"><a aria-label="43"></a>    <span class="at">name =</span> solution_label,</span>
+<span id="cb7-44"><a aria-label="44"></a>    <span class="at">values =</span> answer_shapes</span>
+<span id="cb7-45"><a aria-label="45"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">xlab</span>(speed_label) <span class="sc">+</span></span>
+<span id="cb7-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(distance_label) <span class="sc">+</span></span>
+<span id="cb7-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co"># the speeds and stopping distances in R's cars data</span></span>
+<span id="cb8-4"><a aria-label="4"></a>speed <span class="op">=</span> [</span>
+<span id="cb8-5"><a aria-label="5"></a>    <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">13</span>,</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="dv">13</span>, <span class="dv">13</span>, <span class="dv">14</span>, <span class="dv">14</span>, <span class="dv">14</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">17</span>, <span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">18</span>,</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="dv">18</span>, <span class="dv">18</span>, <span class="dv">19</span>, <span class="dv">19</span>, <span class="dv">19</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">22</span>, <span class="dv">23</span>, <span class="dv">24</span>, <span class="dv">24</span>, <span class="dv">24</span>, <span class="dv">24</span>, <span class="dv">25</span>,</span>
+<span id="cb8-8"><a aria-label="8"></a>]</span>
+<span id="cb8-9"><a aria-label="9"></a>distance <span class="op">=</span> [</span>
+<span id="cb8-10"><a aria-label="10"></a>    <span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">4</span>, <span class="dv">22</span>, <span class="dv">16</span>, <span class="dv">10</span>, <span class="dv">18</span>, <span class="dv">26</span>, <span class="dv">34</span>, <span class="dv">17</span>, <span class="dv">28</span>, <span class="dv">14</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">28</span>, <span class="dv">26</span>, <span class="dv">34</span>,</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="dv">34</span>, <span class="dv">46</span>, <span class="dv">26</span>, <span class="dv">36</span>, <span class="dv">60</span>, <span class="dv">80</span>, <span class="dv">20</span>, <span class="dv">26</span>, <span class="dv">54</span>, <span class="dv">32</span>, <span class="dv">40</span>, <span class="dv">32</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">42</span>, <span class="dv">56</span>,</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="dv">76</span>, <span class="dv">84</span>, <span class="dv">36</span>, <span class="dv">46</span>, <span class="dv">68</span>, <span class="dv">32</span>, <span class="dv">48</span>, <span class="dv">52</span>, <span class="dv">56</span>, <span class="dv">64</span>, <span class="dv">66</span>, <span class="dv">54</span>, <span class="dv">70</span>, <span class="dv">92</span>, <span class="dv">93</span>, <span class="dv">120</span>, <span class="dv">85</span>,</span>
+<span id="cb8-13"><a aria-label="13"></a>]</span>
+<span id="cb8-14"><a aria-label="14"></a>curve_speeds <span class="op">=</span> [step <span class="op">/</span> <span class="dv">4</span> <span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">140</span>, <span class="dv">109</span>)]</span>
+<span id="cb8-15"><a aria-label="15"></a>predicted <span class="op">=</span> [<span class="fl">0.1</span> <span class="op">*</span> s<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="fl">0.91</span> <span class="op">*</span> s <span class="op">+</span> <span class="fl">2.5</span> <span class="cf">for</span> s <span class="kw">in</span> curve_speeds]</span>
+<span id="cb8-16"><a aria-label="16"></a></span>
+<span id="cb8-17"><a aria-label="17"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-18"><a aria-label="18"></a>cars <span class="op">=</span> ax.scatter(speed, distance, color<span class="op">=</span><span class="st">"0.6"</span>)</span>
+<span id="cb8-19"><a aria-label="19"></a>curve <span class="op">=</span> ax.plot(curve_speeds, predicted, color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb8-20"><a aria-label="20"></a>level <span class="op">=</span> ax.axhline(<span class="dv">60</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"dashed"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb8-21"><a aria-label="21"></a>answer <span class="op">=</span> ax.scatter(</span>
+<span id="cb8-22"><a aria-label="22"></a>    [<span class="fl">19.9</span>], [<span class="dv">60</span>],</span>
+<span id="cb8-23"><a aria-label="23"></a>    color<span class="op">=</span><span class="st">"firebrick"</span>, zorder<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"a speed"</span>,</span>
+<span id="cb8-24"><a aria-label="24"></a>)</span>
+<span id="cb8-25"><a aria-label="25"></a>other <span class="op">=</span> ax.scatter(</span>
+<span id="cb8-26"><a aria-label="26"></a>    [<span class="op">-</span><span class="dv">29</span>], [<span class="dv">60</span>],</span>
+<span id="cb8-27"><a aria-label="27"></a>    facecolors<span class="op">=</span><span class="st">"none"</span>, edgecolors<span class="op">=</span><span class="st">"firebrick"</span>, zorder<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb8-28"><a aria-label="28"></a>    label<span class="op">=</span><span class="st">"not a speed"</span>,</span>
+<span id="cb8-29"><a aria-label="29"></a>)</span>
+<span id="cb8-30"><a aria-label="30"></a>ax.set_xlabel(<span class="st">"Speed (miles per hour)"</span>)</span>
+<span id="cb8-31"><a aria-label="31"></a>ax.set_ylabel(<span class="st">"Stopping distance (feet)"</span>)</span>
+<span id="cb8-32"><a aria-label="32"></a>legend <span class="op">=</span> fig.legend(</span>
+<span id="cb8-33"><a aria-label="33"></a>    title<span class="op">=</span><span class="st">"Solution"</span>, loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb8-34"><a aria-label="34"></a>)</span>
+<span id="cb8-35"><a aria-label="35"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-quadratic-formula-stopping" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-quadratic-formula-stopping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The predicted stopping distance (curve), the 50 cars (gray), and the two <a href="#/def-equation-solution">solutions</a> of <a href="#/eq-stopping-distance-60" class="quarto-xref">Equation&nbsp;20</a> (red).
+</figcaption><div aria-describedby="fig-quadratic-formula-stopping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-polynomials_files/figure-revealjs/quadratic-formula-stopping-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The predicted stopping distance (curve), the 50 cars (gray), and the two solutions of Equation&nbsp;20 (red)."><img data-src="algebra-polynomials_files/figure-revealjs/quadratic-formula-stopping-r-1.png" alt="A parabola of the predicted stopping distance against the speed, from -35 to 27 miles per hour. It meets a dashed horizontal line at 60 feet twice, at a hollow point near -29 and at a filled red point near 19.9. The 50 cars are gray points around the right side of the parabola, from 4 to 25 miles per hour." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-polynomials_files/figure-revealjs/quadratic-formula-stopping-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;7: The predicted stopping distance (curve), the 50 cars (gray), and the two solutions of Equation&nbsp;20 (red)."><img data-src="algebra-polynomials_files/figure-revealjs/quadratic-formula-stopping-python-1.png" alt="A parabola of the predicted stopping distance against the speed, from -35 to 27 miles per hour. It meets a dashed horizontal line at 60 feet twice, at a hollow point near -29 and at a filled red point near 19.9. The 50 cars are gray points around the right side of the parabola, from 4 to 25 miles per hour." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section id="sec-even-odd-functions" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Even and odd functions</h2>
 </section><section class="slide level2"><div id="def-even-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Even function)</strong></span> Let <span class="math inline">\(D \subseteq \mathbb{R}\)</span> be a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> that contains <span class="math inline">\(-x\)</span> whenever it contains <span class="math inline">\(x\)</span>. An <strong><a href="https://en.wiktionary.org/wiki/even_function">even function</a></strong> <span class="citation" data-cites="wikipedia_even_odd_functions"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f : D \to \mathbb{R}\)</span> that satisfies</p>
 <p><span id="eq-even-function"><span class="math display">\[
 f(-x) = f(x)
-\tag{19}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>for every <span class="math inline">\(x \in D\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-even-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (The square function is even)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>. For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 15 (The square function is even)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>. For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>,</p>
 <p><span id="eq-exm-even-function-square"><span class="math display">\[
 \begin{aligned}
 f(-x) &amp;= (-x)^2 \\
 &amp;= x^2 \\
 &amp;= f(x),
 \end{aligned}
-\tag{20}\]</span></span></p>
-<p>so <span class="math inline">\(f\)</span> is an <a href="#/def-even-function">even function</a>. <a href="#/fig-even-function-square" class="quarto-xref">Figure&nbsp;7</a> shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f\)</span>, a <a href="#/def-parabola">parabola</a>. Each <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((x, f(x))\)</span> on the graph has a partner <span class="math inline">\((-x, f(x))\)</span> at the same height, so reflecting the graph across the vertical axis leaves it unchanged.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>x_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>square_values <span class="ot">&lt;-</span> x_values<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb7-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_values, <span class="at">y =</span> square_values)</span>
-<span id="cb7-4"><a aria-label="4"></a>mirror_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">2.25</span>,</span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="fl">1.5</span>, <span class="fl">2.25</span></span>
-<span id="cb7-8"><a aria-label="8"></a>)</span>
-<span id="cb7-9"><a aria-label="9"></a></span>
-<span id="cb7-10"><a aria-label="10"></a>curve <span class="sc">|&gt;</span></span>
-<span id="cb7-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
-<span id="cb7-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
-<span id="cb7-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb7-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">data =</span> mirror_points, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb7-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> mirror_points, <span class="at">size =</span> <span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\tag{23}\]</span></span></p>
+<p>so <span class="math inline">\(f\)</span> is an <a href="#/def-even-function">even function</a>. <a href="#/fig-even-function-square" class="quarto-xref">Figure&nbsp;8</a> shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f\)</span>, a <a href="#/def-parabola">parabola</a>. Each <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((x, f(x))\)</span> on the graph has a partner <span class="math inline">\((-x, f(x))\)</span> at the same height, so reflecting the graph across the vertical axis leaves it unchanged.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>x_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>square_values <span class="ot">&lt;-</span> x_values<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb9-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_values, <span class="at">y =</span> square_values)</span>
+<span id="cb9-4"><a aria-label="4"></a>mirror_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
+<span id="cb9-6"><a aria-label="6"></a>  <span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">2.25</span>,</span>
+<span id="cb9-7"><a aria-label="7"></a>  <span class="fl">1.5</span>, <span class="fl">2.25</span></span>
+<span id="cb9-8"><a aria-label="8"></a>)</span>
+<span id="cb9-9"><a aria-label="9"></a></span>
+<span id="cb9-10"><a aria-label="10"></a>curve <span class="sc">|&gt;</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
+<span id="cb9-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">data =</span> mirror_points, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> mirror_points, <span class="at">size =</span> <span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-even-function-square" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-even-function-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-even-function">even function</a> <span class="math inline">\(f(x) = x^2\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> at <span class="math inline">\(x = -1.5\)</span> and <span class="math inline">\(x = 1.5\)</span> have the same height, <span class="math inline">\(2.25\)</span>, so the vertical axis (dotted) is a mirror line of the graph.
+Figure&nbsp;8: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-even-function">even function</a> <span class="math inline">\(f(x) = x^2\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> at <span class="math inline">\(x = -1.5\)</span> and <span class="math inline">\(x = 1.5\)</span> have the same height, <span class="math inline">\(2.25\)</span>, so the vertical axis (dotted) is a mirror line of the graph.
 </figcaption><div aria-describedby="fig-even-function-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph."><img data-src="algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png" alt="The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph." width="432"></a></p>
+<figure><p><a href="algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;8: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph."><img data-src="algebra-polynomials_files/figure-revealjs/even-function-square-plot-1.png" alt="The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -1105,44 +1246,44 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <p><span class="theorem-title"><strong>Definition 18 (Odd function)</strong></span> Let <span class="math inline">\(D \subseteq \mathbb{R}\)</span> be a <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> that contains <span class="math inline">\(-x\)</span> whenever it contains <span class="math inline">\(x\)</span>. An <strong><a href="https://en.wiktionary.org/wiki/odd_function">odd function</a></strong> <span class="citation" data-cites="wikipedia_even_odd_functions"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f : D \to \mathbb{R}\)</span> that satisfies</p>
 <p><span id="eq-odd-function"><span class="math display">\[
 f(-x) = -f(x)
-\tag{21}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>for every <span class="math inline">\(x \in D\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-odd-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (The cube function is odd)</strong></span> Let <span class="math inline">\(f(x) = x^3\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>. For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 16 (The cube function is odd)</strong></span> Let <span class="math inline">\(f(x) = x^3\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>. For every <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real</a> <span class="math inline">\(x\)</span>,</p>
 <p><span id="eq-exm-odd-function-cube"><span class="math display">\[
 \begin{aligned}
 f(-x) &amp;= (-x)^3 \\
 &amp;= -x^3 \\
 &amp;= -f(x),
 \end{aligned}
-\tag{22}\]</span></span></p>
-<p>so <span class="math inline">\(f\)</span> is an <a href="#/def-odd-function">odd function</a>. <a href="#/fig-odd-function-cube" class="quarto-xref">Figure&nbsp;8</a> shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f\)</span>. Each <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((x, f(x))\)</span> on the graph has a partner <span class="math inline">\((-x, -f(x))\)</span>, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>x_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>cube_values <span class="ot">&lt;-</span> x_values<span class="sc">^</span><span class="dv">3</span></span>
-<span id="cb8-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_values, <span class="at">y =</span> cube_values)</span>
-<span id="cb8-4"><a aria-label="4"></a>partner_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb8-5"><a aria-label="5"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="sc">-</span><span class="fl">1.2</span>, <span class="sc">-</span><span class="fl">1.728</span>,</span>
-<span id="cb8-7"><a aria-label="7"></a>  <span class="fl">1.2</span>, <span class="fl">1.728</span></span>
-<span id="cb8-8"><a aria-label="8"></a>)</span>
-<span id="cb8-9"><a aria-label="9"></a>origin <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>)</span>
-<span id="cb8-10"><a aria-label="10"></a></span>
-<span id="cb8-11"><a aria-label="11"></a>curve <span class="sc">|&gt;</span></span>
-<span id="cb8-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb8-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
-<span id="cb8-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb8-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">data =</span> partner_points, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb8-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> partner_points, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb8-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> origin, <span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">shape =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\tag{25}\]</span></span></p>
+<p>so <span class="math inline">\(f\)</span> is an <a href="#/def-odd-function">odd function</a>. <a href="#/fig-odd-function-cube" class="quarto-xref">Figure&nbsp;9</a> shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f\)</span>. Each <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> <span class="math inline">\((x, f(x))\)</span> on the graph has a partner <span class="math inline">\((-x, -f(x))\)</span>, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>x_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a>cube_values <span class="ot">&lt;-</span> x_values<span class="sc">^</span><span class="dv">3</span></span>
+<span id="cb10-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_values, <span class="at">y =</span> cube_values)</span>
+<span id="cb10-4"><a aria-label="4"></a>partner_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb10-5"><a aria-label="5"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
+<span id="cb10-6"><a aria-label="6"></a>  <span class="sc">-</span><span class="fl">1.2</span>, <span class="sc">-</span><span class="fl">1.728</span>,</span>
+<span id="cb10-7"><a aria-label="7"></a>  <span class="fl">1.2</span>, <span class="fl">1.728</span></span>
+<span id="cb10-8"><a aria-label="8"></a>)</span>
+<span id="cb10-9"><a aria-label="9"></a>origin <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a></span>
+<span id="cb10-11"><a aria-label="11"></a>curve <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
+<span id="cb10-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb10-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">data =</span> partner_points, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb10-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> partner_points, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb10-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> origin, <span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">shape =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-odd-function-cube" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-odd-function-cube-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-odd-function">odd function</a> <span class="math inline">\(f(x) = x^3\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> at <span class="math inline">\(x = -1.2\)</span> and <span class="math inline">\(x = 1.2\)</span> have opposite heights, <span class="math inline">\(-1.728\)</span> and <span class="math inline">\(1.728\)</span>, and the dashed segment between them passes through the origin (open dot) at its midpoint.
+Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-odd-function">odd function</a> <span class="math inline">\(f(x) = x^3\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> at <span class="math inline">\(x = -1.2\)</span> and <span class="math inline">\(x = 1.2\)</span> have opposite heights, <span class="math inline">\(-1.728\)</span> and <span class="math inline">\(1.728\)</span>, and the dashed segment between them passes through the origin (open dot) at its midpoint.
 </figcaption><div aria-describedby="fig-odd-function-cube-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint."><img data-src="algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png" alt="The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin." width="432"></a></p>
+<figure><p><a href="algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;9: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint."><img data-src="algebra-polynomials_files/figure-revealjs/odd-function-cube-plot-1.png" alt="The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin." width="432"></a></p>
 </figure>
 </div>
 </div>
@@ -1152,13 +1293,13 @@ Figure&nbsp;8: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-neither-even-nor-odd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (A function that is neither even nor odd)</strong></span> Let <span class="math inline">\(f(x) = x^2 + x\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>. At <span class="math inline">\(x = 1\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 17 (A function that is neither even nor odd)</strong></span> Let <span class="math inline">\(f(x) = x^2 + x\)</span> for every <span class="math inline">\(x \in \mathbb{R}\)</span>. At <span class="math inline">\(x = 1\)</span>,</p>
 <p><span id="eq-exm-neither-even-nor-odd-minus"><span class="math display">\[
 \begin{aligned}
 f(-1) &amp;= (-1)^2 + (-1) \\
 &amp;= 0,
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>while <span class="math inline">\(f(1) = 2\)</span> and <span class="math inline">\(-f(1) = -2\)</span>. So <span class="math inline">\(f(-1)\)</span> equals neither <span class="math inline">\(f(1)\)</span> nor <span class="math inline">\(-f(1)\)</span>, <!-- check-term-links: allow: equality of numbers, not the matrix-equality term --> and <span class="math inline">\(f\)</span> is neither an <a href="#/def-even-function">even function</a> nor an <a href="#/def-odd-function">odd function</a>. One value of <span class="math inline">\(x\)</span> where the condition fails is enough, because each definition asks for its equation at every <span class="math inline">\(x\)</span> in the <a href="https://morrison-lab.github.io/mcs/functions.html#def-domain">domain</a>.</p>
 <!-- no-figure: the example checks one pair of values; the even and odd examples before it draw the two symmetries -->
 </div>
@@ -1294,7 +1435,7 @@ m &amp;= f(1) - f(0) \\
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-affine-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (An affine function, and a linear one)</strong></span> <span class="math inline">\(f(x) = 2x + 3\)</span> is affine with slope <span class="math inline">\(2\)</span> and intercept <span class="math inline">\(3\)</span>. By <a href="#/thm-affine-function-props" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\(f(0) = 3\)</span>, and each unit step in <span class="math inline">\(x\)</span> raises <span class="math inline">\(f\)</span> by <span class="math inline">\(2\)</span>: for example, <span class="math inline">\(f(1) = 5\)</span> and <span class="math inline">\(f(2) = 7\)</span>. Its intercept is not <span class="math inline">\(0\)</span>, so it is not linear.</p>
+<p><span class="theorem-title"><strong>Example 18 (An affine function, and a linear one)</strong></span> <span class="math inline">\(f(x) = 2x + 3\)</span> is affine with slope <span class="math inline">\(2\)</span> and intercept <span class="math inline">\(3\)</span>. By <a href="#/thm-affine-function-props" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\(f(0) = 3\)</span>, and each unit step in <span class="math inline">\(x\)</span> raises <span class="math inline">\(f\)</span> by <span class="math inline">\(2\)</span>: for example, <span class="math inline">\(f(1) = 5\)</span> and <span class="math inline">\(f(2) = 7\)</span>. Its intercept is not <span class="math inline">\(0\)</span>, so it is not linear.</p>
 <p><span class="math inline">\(g(x) = -\tfrac{1}{2} x\)</span> is affine with intercept <span class="math inline">\(0\)</span>, so it is linear: <span class="math inline">\(g(0) = 0\)</span>, and each unit step in <span class="math inline">\(x\)</span> lowers <span class="math inline">\(g\)</span> by <span class="math inline">\(\tfrac{1}{2}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-linear-function-terminology" class="proof remark">
@@ -1305,7 +1446,7 @@ m &amp;= f(1) - f(0) \\
 <p><span id="eq-affine-origin"><span class="math display">\[
 (0, 0) \in \text{graph of } f
 \iff b = 0
-\tag{24}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first step uses the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">definition of graph</a>:</p>
@@ -1317,10 +1458,10 @@ m &amp;= f(1) - f(0) \\
 \\&amp;\iff b = 0
 &amp;&amp; \text{(}\href{#thm-affine-function-props}{\text{Theorem~3}}\text{, part 1: } f(0) = b \text{)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-affine-origin" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Which of two lines passes through the origin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 19 (Which of two lines passes through the origin)</strong></span> &nbsp;</p>
 <!-- no-figure: @exm-affine-linear-same-slope, after the next theorem, plots a line through the origin and one above it -->
 <p>The <a href="#/def-affine-function">affine function</a> <span class="math inline">\(f(x) = -x\)</span> has <a href="#/def-intercept-term">intercept term</a> <span class="math inline">\(0\)</span>, so by <a href="#/thm-affine-origin" class="quarto-xref">Theorem&nbsp;4</a> its <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> passes through the origin: <span class="math inline">\(f(0) = 0\)</span>. The affine function <span class="math inline">\(g(x) = 3 - x\)</span> has intercept term <span class="math inline">\(3\)</span>, so its graph misses the origin: <span class="math inline">\(g(0) = 3\)</span>.</p>
 </div>
@@ -1328,7 +1469,7 @@ m &amp;= f(1) - f(0) \\
 <p><span class="theorem-title"><strong>Theorem 5 (Changing the intercept term adds a constant to every output)</strong></span> Let <span class="math inline">\(f(x) = m x + b\)</span> and <span class="math inline">\(g(x) = m x + (b + \delta)\)</span> be <a href="#/def-affine-function">affine functions</a> with the same <a href="#/def-slope">slope</a> <span class="math inline">\(m\)</span>, whose <a href="#/def-intercept-term">intercept terms</a> differ by <span class="math inline">\(\delta\)</span>. Then <span class="math inline">\(g\)</span> adds the constant <span class="math inline">\(\delta\)</span> to every output of <span class="math inline">\(f\)</span>, <!-- check-term-links: allow: "constant" here is the number delta, not a constant function --> that is, for every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
 <p><span id="eq-affine-intercept-shift"><span class="math display">\[
 g(x) = f(x) + \delta
-\tag{26}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For any <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
@@ -1342,40 +1483,40 @@ g(x)
 \\&amp;= f(x) + \delta
 &amp;&amp; \text{(definition of } f \text{)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-affine-linear-same-slope" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (A linear and an affine function with the same slope)</strong></span> Take the <a href="#/def-slope">slope</a> <span class="math inline">\(m = 2\)</span> and compare the <a href="#/def-linear-function">linear function</a> <span class="math inline">\(f(x) = 2x\)</span>, which has <a href="#/def-intercept-term">intercept term</a> <span class="math inline">\(0\)</span>, with the <a href="#/def-affine-function">affine function</a> <span class="math inline">\(g(x) = 2x + 1\)</span>, which has intercept term <span class="math inline">\(1\)</span>. <a href="#/fig-affine-linear-same-slope" class="quarto-xref">Figure&nbsp;9</a> plots both. The chunk computes the two <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.</p>
+<p><span class="theorem-title"><strong>Example 20 (A linear and an affine function with the same slope)</strong></span> Take the <a href="#/def-slope">slope</a> <span class="math inline">\(m = 2\)</span> and compare the <a href="#/def-linear-function">linear function</a> <span class="math inline">\(f(x) = 2x\)</span>, which has <a href="#/def-intercept-term">intercept term</a> <span class="math inline">\(0\)</span>, with the <a href="#/def-affine-function">affine function</a> <span class="math inline">\(g(x) = 2x + 1\)</span>, which has intercept term <span class="math inline">\(1\)</span>. <a href="#/fig-affine-linear-same-slope" class="quarto-xref">Figure&nbsp;10</a> plots both. The chunk computes the two <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb9-3"><a aria-label="3"></a></span>
-<span id="cb9-4"><a aria-label="4"></a><span class="co"># One slope, two intercept terms: the only difference between the two functions.</span></span>
-<span id="cb9-5"><a aria-label="5"></a>slope <span class="op">=</span> <span class="fl">2.0</span></span>
-<span id="cb9-6"><a aria-label="6"></a>intercept_lin, intercept_aff <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">1.0</span></span>
-<span id="cb9-7"><a aria-label="7"></a></span>
-<span id="cb9-8"><a aria-label="8"></a><span class="co"># Evaluate both on one grid of inputs; the plot and the text read these arrays.</span></span>
-<span id="cb9-9"><a aria-label="9"></a>x_grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">101</span>)</span>
-<span id="cb9-10"><a aria-label="10"></a>f_lin <span class="op">=</span> slope <span class="op">*</span> x_grid <span class="op">+</span> intercept_lin</span>
-<span id="cb9-11"><a aria-label="11"></a>g_aff <span class="op">=</span> slope <span class="op">*</span> x_grid <span class="op">+</span> intercept_aff</span>
-<span id="cb9-12"><a aria-label="12"></a></span>
-<span id="cb9-13"><a aria-label="13"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">4.5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb9-14"><a aria-label="14"></a>ax.plot(x_grid, f_lin, label<span class="op">=</span><span class="st">"linear: $f(x) = 2x$"</span>)<span class="op">;</span></span>
-<span id="cb9-15"><a aria-label="15"></a>ax.plot(x_grid, g_aff, label<span class="op">=</span><span class="st">"affine: $g(x) = 2x + 1$"</span>)<span class="op">;</span></span>
-<span id="cb9-16"><a aria-label="16"></a><span class="co"># Mark the output at x = 0, which is the intercept term by definition.</span></span>
-<span id="cb9-17"><a aria-label="17"></a>ax.plot([<span class="dv">0</span>], [intercept_aff], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"C1"</span>)<span class="op">;</span></span>
-<span id="cb9-18"><a aria-label="18"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)<span class="op">;</span></span>
-<span id="cb9-19"><a aria-label="19"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)<span class="op">;</span></span>
-<span id="cb9-20"><a aria-label="20"></a>ax.set_xlabel(<span class="st">"Input, $x$"</span>)<span class="op">;</span></span>
-<span id="cb9-21"><a aria-label="21"></a>ax.set_ylabel(<span class="st">"Output"</span>)<span class="op">;</span></span>
-<span id="cb9-22"><a aria-label="22"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">2</span>)<span class="op">;</span></span>
-<span id="cb9-23"><a aria-label="23"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb11-3"><a aria-label="3"></a></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="co"># One slope, two intercept terms: the only difference between the two functions.</span></span>
+<span id="cb11-5"><a aria-label="5"></a>slope <span class="op">=</span> <span class="fl">2.0</span></span>
+<span id="cb11-6"><a aria-label="6"></a>intercept_lin, intercept_aff <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">1.0</span></span>
+<span id="cb11-7"><a aria-label="7"></a></span>
+<span id="cb11-8"><a aria-label="8"></a><span class="co"># Evaluate both on one grid of inputs; the plot and the text read these arrays.</span></span>
+<span id="cb11-9"><a aria-label="9"></a>x_grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">101</span>)</span>
+<span id="cb11-10"><a aria-label="10"></a>f_lin <span class="op">=</span> slope <span class="op">*</span> x_grid <span class="op">+</span> intercept_lin</span>
+<span id="cb11-11"><a aria-label="11"></a>g_aff <span class="op">=</span> slope <span class="op">*</span> x_grid <span class="op">+</span> intercept_aff</span>
+<span id="cb11-12"><a aria-label="12"></a></span>
+<span id="cb11-13"><a aria-label="13"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">4.5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb11-14"><a aria-label="14"></a>ax.plot(x_grid, f_lin, label<span class="op">=</span><span class="st">"linear: $f(x) = 2x$"</span>)<span class="op">;</span></span>
+<span id="cb11-15"><a aria-label="15"></a>ax.plot(x_grid, g_aff, label<span class="op">=</span><span class="st">"affine: $g(x) = 2x + 1$"</span>)<span class="op">;</span></span>
+<span id="cb11-16"><a aria-label="16"></a><span class="co"># Mark the output at x = 0, which is the intercept term by definition.</span></span>
+<span id="cb11-17"><a aria-label="17"></a>ax.plot([<span class="dv">0</span>], [intercept_aff], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"C1"</span>)<span class="op">;</span></span>
+<span id="cb11-18"><a aria-label="18"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)<span class="op">;</span></span>
+<span id="cb11-19"><a aria-label="19"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)<span class="op">;</span></span>
+<span id="cb11-20"><a aria-label="20"></a>ax.set_xlabel(<span class="st">"Input, $x$"</span>)<span class="op">;</span></span>
+<span id="cb11-21"><a aria-label="21"></a>ax.set_ylabel(<span class="st">"Output"</span>)<span class="op">;</span></span>
+<span id="cb11-22"><a aria-label="22"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb11-23"><a aria-label="23"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-affine-linear-same-slope" class="quarto-float quarto-figure quarto-figure-center" alt="A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-affine-linear-same-slope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
+Figure&nbsp;10: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
 </figcaption><div aria-describedby="fig-affine-linear-same-slope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="algebra-polynomials_files/figure-revealjs/fig-affine-linear-same-slope-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1."><img data-src="algebra-polynomials_files/figure-revealjs/fig-affine-linear-same-slope-1.png" alt="A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot." width="432"></a>
+<a href="algebra-polynomials_files/figure-revealjs/fig-affine-linear-same-slope-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;10: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1."><img data-src="algebra-polynomials_files/figure-revealjs/fig-affine-linear-same-slope-1.png" alt="A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot." width="432"></a>
 </div>
 </figure>
 </div>
@@ -1383,18 +1524,18 @@ Figure&nbsp;9: A linear function (intercept term 0) and an affine function (inte
 </div>
 <p>The <a href="#/def-affine-function">affine</a> line is the linear line moved up by the intercept term. Doubling the input shows the other difference. The next chunk doubles <span class="math inline">\(x = 1\)</span> and compares the output at the doubled input with twice the original output.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Compare the output at 2x with twice the output at x, at x = 1, for each function.</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="co"># A linear function scales exactly; an affine one does not,</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="co"># because doubling the input doubles the slope term but leaves the intercept term alone.</span></span>
-<span id="cb10-4"><a aria-label="4"></a>x0 <span class="op">=</span> <span class="fl">1.0</span></span>
-<span id="cb10-5"><a aria-label="5"></a>gap <span class="op">=</span> {}</span>
-<span id="cb10-6"><a aria-label="6"></a><span class="cf">for</span> name, intercept <span class="kw">in</span> [(<span class="st">"linear"</span>, intercept_lin), (<span class="st">"affine"</span>, intercept_aff)]:</span>
-<span id="cb10-7"><a aria-label="7"></a>    out_of_double <span class="op">=</span> slope <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> x0) <span class="op">+</span> intercept</span>
-<span id="cb10-8"><a aria-label="8"></a>    double_of_out <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (slope <span class="op">*</span> x0 <span class="op">+</span> intercept)</span>
-<span id="cb10-9"><a aria-label="9"></a>    gap[name] <span class="op">=</span> double_of_out <span class="op">-</span> out_of_double</span>
-<span id="cb10-10"><a aria-label="10"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: output at 2x = </span><span class="sc">{</span>out_of_double<span class="sc">}</span><span class="ss">, twice the output at x = </span><span class="sc">{</span>double_of_out<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb10-11"><a aria-label="11"></a><span class="co">#&gt; linear: output at 2x = 4.0, twice the output at x = 4.0</span></span>
-<span id="cb10-12"><a aria-label="12"></a><span class="co">#&gt; affine: output at 2x = 5.0, twice the output at x = 6.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Compare the output at 2x with twice the output at x, at x = 1, for each function.</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co"># A linear function scales exactly; an affine one does not,</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="co"># because doubling the input doubles the slope term but leaves the intercept term alone.</span></span>
+<span id="cb12-4"><a aria-label="4"></a>x0 <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb12-5"><a aria-label="5"></a>gap <span class="op">=</span> {}</span>
+<span id="cb12-6"><a aria-label="6"></a><span class="cf">for</span> name, intercept <span class="kw">in</span> [(<span class="st">"linear"</span>, intercept_lin), (<span class="st">"affine"</span>, intercept_aff)]:</span>
+<span id="cb12-7"><a aria-label="7"></a>    out_of_double <span class="op">=</span> slope <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> x0) <span class="op">+</span> intercept</span>
+<span id="cb12-8"><a aria-label="8"></a>    double_of_out <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> (slope <span class="op">*</span> x0 <span class="op">+</span> intercept)</span>
+<span id="cb12-9"><a aria-label="9"></a>    gap[name] <span class="op">=</span> double_of_out <span class="op">-</span> out_of_double</span>
+<span id="cb12-10"><a aria-label="10"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: output at 2x = </span><span class="sc">{</span>out_of_double<span class="sc">}</span><span class="ss">, twice the output at x = </span><span class="sc">{</span>double_of_out<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-11"><a aria-label="11"></a><span class="co">#&gt; linear: output at 2x = 4.0, twice the output at x = 4.0</span></span>
+<span id="cb12-12"><a aria-label="12"></a><span class="co">#&gt; affine: output at 2x = 5.0, twice the output at x = 6.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>For the linear function <span class="math inline">\(f\)</span> the two numbers agree. For the affine function <span class="math inline">\(g\)</span> they differ by 1, which is its intercept term.</p>
@@ -1416,19 +1557,19 @@ Figure&nbsp;9: A linear function (intercept term 0) and an affine function (inte
 <p><span id="eqn-0132fd05" class="equation-anchor-auto"><span class="math display">\[\mathopen{}\left|a_n - L\right|\mathclose{} &lt; \varepsilon\quad \text{for every } n \ge N.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-sequence-limit" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (The limit of a sequence)</strong></span> <span class="math inline">\(a_n = \frac{1}{n}\)</span> has limit <span class="math inline">\(0\)</span>. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, take <span class="math inline">\(N\)</span> to be any natural number larger than <span class="math inline">\(\frac{1}{\varepsilon}\)</span>. For every <span class="math inline">\(n \ge N\)</span>, <span class="math inline">\(\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} &lt; \varepsilon\)</span>. For example, with <span class="math inline">\(\varepsilon= 0.01\)</span>, take <span class="math inline">\(N = 101\)</span>: every <span class="math inline">\(n \ge 101\)</span> has <span class="math inline">\(\frac{1}{n} \le \frac{1}{101} &lt; 0.01\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 21 (The limit of a sequence)</strong></span> <span class="math inline">\(a_n = \frac{1}{n}\)</span> has limit <span class="math inline">\(0\)</span>. Given <span class="math inline">\(\varepsilon&gt; 0\)</span>, take <span class="math inline">\(N\)</span> to be any natural number larger than <span class="math inline">\(\frac{1}{\varepsilon}\)</span>. For every <span class="math inline">\(n \ge N\)</span>, <span class="math inline">\(\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} &lt; \varepsilon\)</span>. For example, with <span class="math inline">\(\varepsilon= 0.01\)</span>, take <span class="math inline">\(N = 101\)</span>: every <span class="math inline">\(n \ge 101\)</span> has <span class="math inline">\(\frac{1}{n} \le \frac{1}{101} &lt; 0.01\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-convergent-sequence" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 26 (Convergent sequence (converges))</strong></span> A sequence <span class="math inline">\((a_n)\)</span> of real numbers <strong>converges</strong> to a real number <span class="math inline">\(L\)</span> if <span class="math inline">\(L\)</span> is its limit (<a href="#/def-sequence-limit" class="quarto-xref">Definition&nbsp;25</a>). A sequence that converges to some real number is <strong>convergent</strong>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-convergent-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (A convergent sequence)</strong></span> <span class="math inline">\(a_n = \frac{1}{n}\)</span> converges to <span class="math inline">\(0\)</span>, because <span class="math inline">\(0\)</span> is its limit (<a href="#/exm-sequence-limit" class="quarto-xref">Example&nbsp;20</a>), so <span class="math inline">\(a_n = \frac{1}{n}\)</span> is convergent.</p>
+<p><span class="theorem-title"><strong>Example 22 (A convergent sequence)</strong></span> <span class="math inline">\(a_n = \frac{1}{n}\)</span> converges to <span class="math inline">\(0\)</span>, because <span class="math inline">\(0\)</span> is its limit (<a href="#/exm-sequence-limit" class="quarto-xref">Example&nbsp;21</a>), so <span class="math inline">\(a_n = \frac{1}{n}\)</span> is convergent.</p>
 </div>
 </section><section class="slide level2"><div id="def-divergent-sequence" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 27 (Divergent sequence (diverges))</strong></span> A sequence that does not converge (<a href="#/def-convergent-sequence" class="quarto-xref">Definition&nbsp;26</a>) to any real number <strong>diverges</strong>, and a sequence that diverges is <strong>divergent</strong>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-divergent-sequence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (A divergent sequence)</strong></span> <span class="math inline">\(c_n = n\)</span> diverges. For any real number <span class="math inline">\(L\)</span> and <span class="math inline">\(\varepsilon= 1\)</span>, every <span class="math inline">\(n &gt; L + 1\)</span> has <span class="math inline">\(\mathopen{}\left|n - L\right|\mathclose{} &gt; 1\)</span>, so no <span class="math inline">\(N\)</span> works. For example, with <span class="math inline">\(L = 5\)</span>, every <span class="math inline">\(n \ge 7\)</span> has <span class="math inline">\(\mathopen{}\left|n - 5\right|\mathclose{} \ge 2\)</span>. It diverges to <span class="math inline">\(\infty\)</span>: for every real number <span class="math inline">\(M\)</span>, every <span class="math inline">\(n \ge N\)</span> has <span class="math inline">\(c_n = n &gt; M\)</span> when <span class="math inline">\(N\)</span> is a natural number larger than <span class="math inline">\(M\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 23 (A divergent sequence)</strong></span> <span class="math inline">\(c_n = n\)</span> diverges. For any real number <span class="math inline">\(L\)</span> and <span class="math inline">\(\varepsilon= 1\)</span>, every <span class="math inline">\(n &gt; L + 1\)</span> has <span class="math inline">\(\mathopen{}\left|n - L\right|\mathclose{} &gt; 1\)</span>, so no <span class="math inline">\(N\)</span> works. For example, with <span class="math inline">\(L = 5\)</span>, every <span class="math inline">\(n \ge 7\)</span> has <span class="math inline">\(\mathopen{}\left|n - 5\right|\mathclose{} \ge 2\)</span>. It diverges to <span class="math inline">\(\infty\)</span>: for every real number <span class="math inline">\(M\)</span>, every <span class="math inline">\(n \ge N\)</span> has <span class="math inline">\(c_n = n &gt; M\)</span> when <span class="math inline">\(N\)</span> is a natural number larger than <span class="math inline">\(M\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-diverges-to-infinity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 28 (Divergence of a sequence to infinity)</strong></span> A <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a> <span class="math inline">\((a_n)\)</span> of <a href="https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers">real numbers</a> <strong>diverges to <span class="math inline">\(\infty\)</span></strong>, written <span class="math inline">\(\lim_{n \to \infty} a_n = \infty\)</span>, if for every real number <span class="math inline">\(M\)</span> there is a natural number <span class="math inline">\(N\)</span> such that <span class="math inline">\(a_n &gt; M\)</span> for every <span class="math inline">\(n \ge N\)</span>.</p>
@@ -1440,7 +1581,7 @@ Figure&nbsp;9: A linear function (intercept term 0) and an affine function (inte
 <p><span id="eqn-4e15d579" class="equation-anchor-auto"><span class="math display">\[a_n \le a_{n+1} \quad \text{for every } n \in \mathbb{N}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-non-decreasing" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Non-decreasing and not)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 24 (Non-decreasing and not)</strong></span> &nbsp;</p>
 <ul>
 <li><p><span class="math inline">\(1, 2, 2, 3, 3, 3, \ldots\)</span> is non-decreasing: a term may equal the one before it.</p></li>
 <li><p><span class="math inline">\(1, 2, \infty, \infty, \ldots\)</span> is non-decreasing, because <span class="math inline">\(\infty\)</span> is greater than every real number.</p></li>
@@ -1464,7 +1605,7 @@ a_2 &amp;= \frac{1}{2} \\
 <p><span id="eqn-e61871f6" class="equation-anchor-auto"><span class="math display">\[s_n \stackrel{\text{def}}{=}\sum_{i=1}^na_i = a_1 + \cdots + a_n\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-partial-sum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Partial sums of halves)</strong></span> For <span class="math inline">\(a_i = 1/2^i\)</span>, the sequence <span class="math inline">\(\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots\)</span>, the first three partial sums are <span class="math inline">\(s_1 = \frac{1}{2}\)</span>,</p>
+<p><span class="theorem-title"><strong>Example 25 (Partial sums of halves)</strong></span> For <span class="math inline">\(a_i = 1/2^i\)</span>, the sequence <span class="math inline">\(\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots\)</span>, the first three partial sums are <span class="math inline">\(s_1 = \frac{1}{2}\)</span>,</p>
 <p><span id="eqn-039dbbc8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 s_2 &amp;= \frac{1}{2} + \frac{1}{4} \\
@@ -1486,9 +1627,9 @@ s_3 &amp;= \frac{3}{4} + \frac{1}{8} \\
 <p>Here the limit is a real number when the partial sums are real numbers that <a href="./algebra-polynomials.html#def-convergent-sequence">converge</a> to it, and it is <span class="math inline">\(\infty\)</span> when the partial sums <a href="./algebra-polynomials.html#def-diverges-to-infinity">diverge to <span class="math inline">\(\infty\)</span></a> or some partial sum is <span class="math inline">\(\infty\)</span>. <!-- check-term-links: allow --> Sums with other index ranges, such as <span class="math inline">\(\sum_{k=0}^{\infty} a_k\)</span>, are defined the same way.</p>
 </div>
 </section><section class="slide level2"><div id="exm-infinite-sum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (A finite and an infinite sum)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 26 (A finite and an infinite sum)</strong></span> &nbsp;</p>
 <ul>
-<li>For <span class="math inline">\(a_i = 1/2^i\)</span>, the partial sums <span class="math inline">\(s_n = 1 - 1/2^n\)</span> (<a href="#/exm-partial-sum" class="quarto-xref">Example&nbsp;24</a>) converge to <span class="math inline">\(1\)</span>, because <span class="math inline">\(1/2^n \to 0\)</span>. So <span class="math inline">\(\sum_{i=1}^{\infty} 1/2^i = 1\)</span>.</li>
+<li>For <span class="math inline">\(a_i = 1/2^i\)</span>, the partial sums <span class="math inline">\(s_n = 1 - 1/2^n\)</span> (<a href="#/exm-partial-sum" class="quarto-xref">Example&nbsp;25</a>) converge to <span class="math inline">\(1\)</span>, because <span class="math inline">\(1/2^n \to 0\)</span>. So <span class="math inline">\(\sum_{i=1}^{\infty} 1/2^i = 1\)</span>.</li>
 <li>For <span class="math inline">\(a_i = 1\)</span>, the partial sums are <span class="math inline">\(s_n = n\)</span>, which diverge to <span class="math inline">\(\infty\)</span>. So <span class="math inline">\(\sum_{i=1}^{\infty} 1 = \infty\)</span>.</li>
 </ul>
 </div>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:53:28 (PST)
+Last modified: 2026-12-30 21:25:52 (PST)
 
 # 1 Polynomials
 
@@ -698,6 +698,139 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > >
 > > Figure 6: Three parabolas whose discriminants are positive, zero, and negative, with the real solutions marked
 
+> **NOTE:**
+>
+> **Example 14 (The speed at which cars needed 60 feet to stop)** The [`cars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html) data in R give the speeds and stopping distances of 50 cars in the 1920s. R’s [`lm()`](https://rdrr.io/r/stats/lm.html) function fits a [quadratic polynomial](#def-quadratic-polynomial) to them. With rounded [coefficients](#def-polynomial-coefficient), the predicted stopping distance in feet at $x$ miles per hour is
+>
+> $$0.1 x^2 + 0.91 x+ 2.5.
+> \tag{19}$$
+>
+> To find the speed at which this distance is $60$ feet, make the quadratic polynomial equal to $60$. Then subtract $60$ from both sides:
+>
+> $$0.1 x^2 + 0.91 x- 57.5 = 0.
+> \tag{20}$$
+>
+> The [discriminant](#def-discriminant) is $0.91^2 - 4 \cdot 0.1 \cdot\mathopen{}\left(-57.5\right)\mathclose{} \approx 23.83$. It is positive, so the [quadratic formula](#thm-quadratic-formula) gives two [solutions](#def-equation-solution):
+>
+> $$\begin{aligned}
+> x
+> &\approx \frac{-0.91 \pm \sqrt{23.83}}{2 \cdot 0.1}
+> && \text{(substitute)}
+> \\
+> &\approx 19.9 \text{ or } -29.0.
+> && \text{(compute)}
+> \end{aligned}
+> \tag{21}$$
+>
+> A car’s speed is not negative, so the answer is about $19.9$ miles per hour. In [Figure 7](#fig-quadratic-formula-stopping), the [parabola](#def-parabola) meets the line at $60$ feet at both solutions, but the cars are only on the right side.
+>
+> The model never predicts a stopping distance of $0$ feet, because the quadratic polynomial in [Equation 19](#eq-stopping-distance) is never $0$. Its own discriminant is $0.91^2 - 4 \cdot 0.1 \cdot 2.5 \approx -0.17$, which is negative, so [Theorem 2](#thm-quadratic-formula) gives no solution.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > curve_speeds <- seq(-35, 27, by = 0.25)
+> > curve_heights <- 0.1 * curve_speeds^2 + 0.91 * curve_speeds + 2.5
+> > predicted <- tibble::tibble(
+> >   speed = curve_speeds,
+> >   dist = curve_heights
+> > )
+> > crossing_speeds <- c(19.9, -29)
+> > crossing_names <- c("a speed", "not a speed")
+> > crossings <- tibble::tibble(
+> >   speed = crossing_speeds,
+> >   dist = 60,
+> >   answer = crossing_names
+> > )
+> > # a filled circle for the answer, a hollow one for the other solution
+> > answer_shapes <- c(16, 1)
+> > names(answer_shapes) <- crossing_names
+> > solution_label <- "Solution"
+> > speed_label <- "Speed (miles per hour)"
+> > distance_label <- "Stopping distance (feet)"
+> >
+> > predicted |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = speed,
+> >     y = dist
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = datasets::cars,
+> >     colour = "grey60"
+> >   ) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::geom_hline(
+> >     yintercept = 60,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = crossings,
+> >     mapping = ggplot2::aes(shape = answer),
+> >     colour = "firebrick",
+> >     size = 3
+> >   ) +
+> >   ggplot2::scale_shape_manual(
+> >     name = solution_label,
+> >     values = answer_shapes
+> >   ) +
+> >   ggplot2::xlab(speed_label) +
+> >   ggplot2::ylab(distance_label) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > # the speeds and stopping distances in R's cars data
+> > speed = [
+> >     4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12, 12, 12, 12, 13, 13,
+> >     13, 13, 14, 14, 14, 14, 15, 15, 15, 16, 16, 17, 17, 17, 18, 18,
+> >     18, 18, 19, 19, 19, 20, 20, 20, 20, 20, 22, 23, 24, 24, 24, 24, 25,
+> > ]
+> > distance = [
+> >     2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14, 20, 24, 28, 26, 34,
+> >     34, 46, 26, 36, 60, 80, 20, 26, 54, 32, 40, 32, 40, 50, 42, 56,
+> >     76, 84, 36, 46, 68, 32, 48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85,
+> > ]
+> > curve_speeds = [step / 4 for step in range(-140, 109)]
+> > predicted = [0.1 * s**2 + 0.91 * s + 2.5 for s in curve_speeds]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.8), layout="constrained")
+> > cars = ax.scatter(speed, distance, color="0.6")
+> > curve = ax.plot(curve_speeds, predicted, color="black", linewidth=2)
+> > level = ax.axhline(60, color="black", linestyle="dashed", linewidth=1)
+> > answer = ax.scatter(
+> >     [19.9], [60],
+> >     color="firebrick", zorder=3, label="a speed",
+> > )
+> > other = ax.scatter(
+> >     [-29], [60],
+> >     facecolors="none", edgecolors="firebrick", zorder=3,
+> >     label="not a speed",
+> > )
+> > ax.set_xlabel("Speed (miles per hour)")
+> > ax.set_ylabel("Stopping distance (feet)")
+> > legend = fig.legend(
+> >     title="Solution", loc="outside lower center", ncol=2
+> > )
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![A parabola of the predicted stopping distance against the speed, from -35 to 27 miles per hour. It meets a dashed horizontal line at 60 feet twice, at a hollow point near -29 and at a filled red point near 19.9. The 50 cars are gray points around the right side of the parabola, from 4 to 25 miles per hour.](algebra-polynomials_files/figure-html/quadratic-formula-stopping-r-1.png)](algebra-polynomials_files/figure-html/quadratic-formula-stopping-r-1.png "Figure 7: The predicted stopping distance (curve), the 50 cars (gray), and the two solutions of Equation 20 (red).")
+> >
+> > ## Python
+> >
+> > [![A parabola of the predicted stopping distance against the speed, from -35 to 27 miles per hour. It meets a dashed horizontal line at 60 feet twice, at a hollow point near -29 and at a filled red point near 19.9. The 50 cars are gray points around the right side of the parabola, from 4 to 25 miles per hour.](algebra-polynomials_files/figure-html/quadratic-formula-stopping-python-1.png)](algebra-polynomials_files/figure-html/quadratic-formula-stopping-python-1.png "Figure 7: The predicted stopping distance (curve), the 50 cars (gray), and the two solutions of Equation 20 (red).")
+> >
+> > Figure 7: The predicted stopping distance (curve), the 50 cars (gray), and the two [solutions](#def-equation-solution) of [Equation 20](#eq-stopping-distance-60) (red).
+
 # 4 Even and odd functions
 
 > **NOTE:**
@@ -705,22 +838,22 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > **Definition 17 (Even function)** Let $D \subseteq \mathbb{R}$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$ whenever it contains $x$. An **[even function](https://en.wiktionary.org/wiki/even_function)** [\[18\]](#ref-wikipedia_even_odd_functions) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \mathbb{R}$ that satisfies
 >
 > $$f(-x) = f(x)
-> \tag{19}$$
+> \tag{22}$$
 >
 > for every $x \in D$.
 
 > **NOTE:**
 >
-> **Example 14 (The square function is even)** Let $f(x) = x^2$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+> **Example 15 (The square function is even)** Let $f(x) = x^2$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
 >
 > $$\begin{aligned}
 > f(-x) &= (-x)^2 \\
 > &= x^2 \\
 > &= f(x),
 > \end{aligned}
-> \tag{20}$$
+> \tag{23}$$
 >
-> so $f$ is an [even function](#def-even-function). [Figure 7](#fig-even-function-square) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$, a [parabola](#def-parabola). Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height, so reflecting the graph across the vertical axis leaves it unchanged.
+> so $f$ is an [even function](#def-even-function). [Figure 8](#fig-even-function-square) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$, a [parabola](#def-parabola). Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, f(x))$ at the same height, so reflecting the graph across the vertical axis leaves it unchanged.
 >
 > > **NOTE:**
 > >
@@ -745,31 +878,31 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > >   ggplot2::geom_point(data = mirror_points, size = 2.5)
 > > ```
 > >
-> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 7: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
+> > [![The parabola y equals x squared for x from -2 to 2. Two filled dots mark the points (-1.5, 2.25) and (1.5, 2.25), joined by a dashed horizontal segment that the vertical axis cuts in half. A dotted vertical line marks the vertical axis, the mirror line of the graph.](algebra-polynomials_files/figure-html/even-function-square-plot-1.png)](algebra-polynomials_files/figure-html/even-function-square-plot-1.png "Figure 8: The graph of the even function f(x) = x^2. The points at x = -1.5 and x = 1.5 have the same height, 2.25, so the vertical axis (dotted) is a mirror line of the graph.")
 > >
-> > Figure 7: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
+> > Figure 8: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [even function](#def-even-function) $f(x) = x^2$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.5$ and $x = 1.5$ have the same height, $2.25$, so the vertical axis (dotted) is a mirror line of the graph.
 
 > **NOTE:**
 >
 > **Definition 18 (Odd function)** Let $D \subseteq \mathbb{R}$ be a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) that contains $-x$ whenever it contains $x$. An **[odd function](https://en.wiktionary.org/wiki/odd_function)** [\[18\]](#ref-wikipedia_even_odd_functions) is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : D \to \mathbb{R}$ that satisfies
 >
 > $$f(-x) = -f(x)
-> \tag{21}$$
+> \tag{24}$$
 >
 > for every $x \in D$.
 
 > **NOTE:**
 >
-> **Example 15 (The cube function is odd)** Let $f(x) = x^3$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
+> **Example 16 (The cube function is odd)** Let $f(x) = x^3$ for every $x \in \mathbb{R}$. For every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $x$,
 >
 > $$\begin{aligned}
 > f(-x) &= (-x)^3 \\
 > &= -x^3 \\
 > &= -f(x),
 > \end{aligned}
-> \tag{22}$$
+> \tag{25}$$
 >
-> so $f$ is an [odd function](#def-odd-function). [Figure 8](#fig-odd-function-cube) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$. Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.
+> so $f$ is an [odd function](#def-odd-function). [Figure 9](#fig-odd-function-cube) shows the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$. Each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(x, f(x))$ on the graph has a partner $(-x, -f(x))$, on the other side of the origin and at the same distance from it, so rotating the graph half a turn about the origin leaves it unchanged.
 >
 > > **NOTE:**
 > >
@@ -795,19 +928,19 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > >   ggplot2::geom_point(data = origin, size = 2.5, shape = 1)
 > > ```
 > >
-> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 8: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
+> > [![The curve y equals x cubed for x from -1.5 to 1.5. Two filled dots mark the points (-1.2, -1.728) and (1.2, 1.728), joined by a dashed segment whose midpoint is the origin. An open dot marks the origin.](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png)](algebra-polynomials_files/figure-html/odd-function-cube-plot-1.png "Figure 9: The graph of the odd function f(x) = x^3. The points at x = -1.2 and x = 1.2 have opposite heights, -1.728 and 1.728, and the dashed segment between them passes through the origin (open dot) at its midpoint.")
 > >
-> > Figure 8: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
+> > Figure 9: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [odd function](#def-odd-function) $f(x) = x^3$. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at $x = -1.2$ and $x = 1.2$ have opposite heights, $-1.728$ and $1.728$, and the dashed segment between them passes through the origin (open dot) at its midpoint.
 
 > **NOTE:**
 >
-> **Example 16 (A function that is neither even nor odd)** Let $f(x) = x^2 + x$ for every $x \in \mathbb{R}$. At $x = 1$,
+> **Example 17 (A function that is neither even nor odd)** Let $f(x) = x^2 + x$ for every $x \in \mathbb{R}$. At $x = 1$,
 >
 > $$\begin{aligned}
 > f(-1) &= (-1)^2 + (-1) \\
 > &= 0,
 > \end{aligned}
-> \tag{23}$$
+> \tag{26}$$
 >
 > while $f(1) = 2$ and $-f(1) = -2$. So $f(-1)$ equals neither $f(1)$ nor $-f(1)$, and $f$ is neither an [even function](#def-even-function) nor an [odd function](#def-odd-function). One value of $x$ where the condition fails is enough, because each definition asks for its equation at every $x$ in the [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain).
 
@@ -945,7 +1078,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 17 (An affine function, and a linear one)** $f(x) = 2x + 3$ is affine with slope $2$ and intercept $3$. By [Theorem 3](#thm-affine-function-props), $f(0) = 3$, and each unit step in $x$ raises $f$ by $2$: for example, $f(1) = 5$ and $f(2) = 7$. Its intercept is not $0$, so it is not linear.
+> **Example 18 (An affine function, and a linear one)** $f(x) = 2x + 3$ is affine with slope $2$ and intercept $3$. By [Theorem 3](#thm-affine-function-props), $f(0) = 3$, and each unit step in $x$ raises $f$ by $2$: for example, $f(1) = 5$ and $f(2) = 7$. Its intercept is not $0$, so it is not linear.
 >
 > $g(x) = -\tfrac{1}{2} x$ is affine with intercept $0$, so it is linear: $g(0) = 0$, and each unit step in $x$ lowers $g$ by $\tfrac{1}{2}$.
 
@@ -959,7 +1092,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 >
 > $$(0, 0) \in \text{graph of } f
 > \iff b = 0
-> \tag{24}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -972,11 +1105,11 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > \\&\iff b = 0
 > && \text{(}\href{#thm-affine-function-props}{\text{Theorem~3}}\text{, part 1: } f(0) = b \text{)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
-> **Example 18 (Which of two lines passes through the origin)**
+> **Example 19 (Which of two lines passes through the origin)**
 >
 > The [affine function](#def-affine-function) $f(x) = -x$ has [intercept term](#def-intercept-term) $0$, so by [Theorem 4](#thm-affine-origin) its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) passes through the origin: $f(0) = 0$. The affine function $g(x) = 3 - x$ has intercept term $3$, so its graph misses the origin: $g(0) = 3$.
 
@@ -985,7 +1118,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > **Theorem 5 (Changing the intercept term adds a constant to every output)** Let $f(x) = m x + b$ and $g(x) = m x + (b + \delta)$ be [affine functions](#def-affine-function) with the same [slope](#def-slope) $m$, whose [intercept terms](#def-intercept-term) differ by $\delta$. Then $g$ adds the constant $\delta$ to every output of $f$, that is, for every $x \in \mathbb{R}$,
 >
 > $$g(x) = f(x) + \delta
-> \tag{26}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -1000,11 +1133,11 @@ Last modified: 2026-12-30 19:53:28 (PST)
 > \\&= f(x) + \delta
 > && \text{(definition of } f \text{)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> **Example 19 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 9](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
+> **Example 20 (A linear and an affine function with the same slope)** Take the [slope](#def-slope) $m = 2$ and compare the [linear function](#def-linear-function) $f(x) = 2x$, which has [intercept term](#def-intercept-term) $0$, with the [affine function](#def-affine-function) $g(x) = 2x + 1$, which has intercept term $1$. [Figure 10](#fig-affine-linear-same-slope) plots both. The chunk computes the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) on a grid of inputs, so the plot and the numbers quoted below come from the same arrays.
 >
 > Show code
 >
@@ -1036,9 +1169,9 @@ Last modified: 2026-12-30 19:53:28 (PST)
 >
 > > **NOTE:**
 > >
-> > [![A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot.](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png)](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png "Figure 9: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.")
+> > [![A plot of two parallel straight lines with slope 2. The lower line passes through the origin. The upper line is shifted up by one unit and crosses the vertical axis at 1, marked with a dot.](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png)](algebra-polynomials_files/figure-html/fig-affine-linear-same-slope-1.png "Figure 10: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.")
 > >
-> > Figure 9: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
+> > Figure 10: A linear function (intercept term 0) and an affine function (intercept term 1) with the same slope 2. The affine line is the linear one shifted up by its intercept term, so it crosses the vertical axis at 1.
 >
 > The [affine](#def-affine-function) line is the linear line moved up by the intercept term. Doubling the input shows the other difference. The next chunk doubles $x = 1$ and compares the output at the doubled input with twice the original output.
 >
@@ -1080,7 +1213,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 20 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
+> **Example 21 (The limit of a sequence)** $a_n = \frac{1}{n}$ has limit $0$. Given $\varepsilon> 0$, take $N$ to be any natural number larger than $\frac{1}{\varepsilon}$. For every $n \ge N$, $\mathopen{}\left|\frac{1}{n} - 0\right|\mathclose{} = \frac{1}{n} \le \frac{1}{N} < \varepsilon$. For example, with $\varepsilon= 0.01$, take $N = 101$: every $n \ge 101$ has $\frac{1}{n} \le \frac{1}{101} < 0.01$.
 
 > **NOTE:**
 >
@@ -1088,7 +1221,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 21 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 20](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
+> **Example 22 (A convergent sequence)** $a_n = \frac{1}{n}$ converges to $0$, because $0$ is its limit ([Example 21](#exm-sequence-limit)), so $a_n = \frac{1}{n}$ is convergent.
 
 > **NOTE:**
 >
@@ -1096,7 +1229,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
+> **Example 23 (A divergent sequence)** $c_n = n$ diverges. For any real number $L$ and $\varepsilon= 1$, every $n > L + 1$ has $\mathopen{}\left|n - L\right|\mathclose{} > 1$, so no $N$ works. For example, with $L = 5$, every $n \ge 7$ has $\mathopen{}\left|n - 5\right|\mathclose{} \ge 2$. It diverges to $\infty$: for every real number $M$, every $n \ge N$ has $c_n = n > M$ when $N$ is a natural number larger than $M$.
 
 > **NOTE:**
 >
@@ -1112,7 +1245,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (Non-decreasing and not)**
+> **Example 24 (Non-decreasing and not)**
 >
 > - $1, 2, 2, 3, 3, 3, \ldots$ is non-decreasing: a term may equal the one before it.
 >
@@ -1138,7 +1271,7 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 24 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
+> **Example 25 (Partial sums of halves)** For $a_i = 1/2^i$, the sequence $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots$, the first three partial sums are $s_1 = \frac{1}{2}$,
 >
 > $$\begin{aligned}
 > s_2 &= \frac{1}{2} + \frac{1}{4} \\
@@ -1164,9 +1297,9 @@ Last modified: 2026-12-30 19:53:28 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (A finite and an infinite sum)**
+> **Example 26 (A finite and an infinite sum)**
 >
-> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 24](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
+> - For $a_i = 1/2^i$, the partial sums $s_n = 1 - 1/2^n$ ([Example 25](#exm-partial-sum)) converge to $1$, because $1/2^n \to 0$. So $\sum_{i=1}^{\infty} 1/2^i = 1$.
 > - For $a_i = 1$, the partial sums are $s_n = n$, which diverge to $\infty$. So $\sum_{i=1}^{\infty} 1 = \infty$.
 
 > **NOTE:**
