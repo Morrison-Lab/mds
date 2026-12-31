@@ -89,7 +89,8 @@ The vertical lines are ten years apart.
 
 ```{r}
 #| include: false
+python_trapped <- as.numeric(reticulate::py$lynx_trapped)
 stopifnot(
-  reticulate::py$lynx_trapped == lynx_count
+  python_trapped == lynx_count
 )
 ```

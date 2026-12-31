@@ -51,7 +51,8 @@ For the year $t$,
 let $d_t$ be the base-ten [logarithm](#def-logarithm) of the number trapped,
 minus the average of these logarithms over all the years. <!-- check-term-links: allow: the definition of an average is on a later site -->
 R's `lm()` function predicts $d_t$ from the two years before it.
-With rounded [coefficients](#def-polynomial-coefficient), the prediction is
+It picks the two [coefficients](#def-polynomial-coefficient) that make the [sum](#def-summation) of the [squares](#def-square) of the misses smallest.
+With rounded coefficients, the prediction is
 
 $$
 `r lynx_last` \, d_{t-1} - `r lynx_before` \, d_{t-2}.
