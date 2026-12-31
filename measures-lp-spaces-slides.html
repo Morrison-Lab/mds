@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 13:28:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:11:57 (PST)</p>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the headings name the L^p and L^infinity function spaces and the exponent p --></section><section id="sec-lp-spaces-finite-p" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> <span class="math inline">\(L^p\)</span> spaces for finite <span class="math inline">\(p\)</span>
 </h2>
@@ -499,13 +499,13 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <span id="cb4-14"><a aria-label="14"></a>    ax.set_title(title)</span>
 <span id="cb4-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
 <span id="cb4-16"><a aria-label="16"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7fe3217cd590&gt;</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fe3217cd6d0&gt;]</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7fd6d93b1590&gt;</span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd6d93b16d0&gt;]</span></span>
 <span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 1: area = 2')</span></span>
 <span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7fe3217cd810&gt;</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fe3217cd950&gt;]</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7fd6d93b1810&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7fd6d93b1950&gt;]</span></span>
 <span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 2: area = infinity')</span></span>
 <span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-26"><a aria-label="26"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
@@ -630,17 +630,176 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 </figure>
 </div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: this file introduces t, f, g and C before it uses them, and S is the letter of the definitions that the example applies --><div id="exm-lp-norms-theophylline" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Total exposure and peak concentration of a drug)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Theoph.html"><code>Theoph</code></a> data in R hold the concentration of the drug theophylline in the blood of 12 people, in milligrams per liter. Let <span class="math inline">\(S = [0, 24]\)</span> be the first 24 hours after the dose, with the <a href="./measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\mu\)</span>. Let <span class="math inline">\(f(t)\)</span> be the concentration in the first person at hour <span class="math inline">\(t\)</span>, and let <span class="math inline">\(g(t)\)</span> be the concentration in the fifth person. Between samples, we join the measured values by <a href="./algebra-convexity.html#def-line-segment">line segments</a>.</p>
+<ul>
+<li>
+<p><strong>Total exposure:</strong> neither <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> is ever negative, so its <a href="#/def-lp-norm"><span class="math inline">\(L^1\)</span> norm</a> is the area under its curve, in milligram-hours per liter:</p>
+<p><span id="eq-theophylline-l1"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert f\right\rVert\mathclose{}_1 &amp;\approx 148 \\
+\mathopen{}\left\lVert g\right\rVert\mathclose{}_1 &amp;\approx 121
+\end{aligned}
+\tag{1}\]</span></span></p>
+</li>
+<li>
+<p><strong>Peak:</strong> the curve of <span class="math inline">\(f\)</span> has no jumps. So for each <span class="math inline">\(C\)</span> less than the highest value of <span class="math inline">\(f\)</span>, the times with <span class="math inline">\(f(t) &gt; C\)</span> include an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> of positive <a href="./measures-measure-spaces.html#def-measure">measure</a>. The <a href="#/def-essential-supremum-norm"><span class="math inline">\(L^\infty\)</span> norm</a> of <span class="math inline">\(f\)</span> is therefore its highest value, and the same holds for <span class="math inline">\(g\)</span>:</p>
+<p><span id="eq-theophylline-linf"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty &amp;= 10.5 \\
+\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty &amp;= 11.4
+\end{aligned}
+\tag{2}\]</span></span></p>
+</li>
+</ul>
+<p>The two norms put the two people in opposite orders. The first person had the larger total exposure, and the fifth person had the higher peak. <a href="#/fig-lp-norms-theophylline" class="quarto-xref">Figure&nbsp;4</a> shows both curves.</p>
+<!-- check-literal-math-letters: ignore-file: the only letter in this file's math is the L of the space's name, from the definition that the caption links -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>curves <span class="ot">&lt;-</span> datasets<span class="sc">::</span>Theoph <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Subject <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"5"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="at">person =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb7-6"><a aria-label="6"></a>      <span class="at">condition =</span> Subject <span class="sc">==</span> <span class="st">"1"</span>,</span>
+<span id="cb7-7"><a aria-label="7"></a>      <span class="at">true =</span> <span class="st">"First person"</span>,</span>
+<span id="cb7-8"><a aria-label="8"></a>      <span class="at">false =</span> <span class="st">"Fifth person"</span></span>
+<span id="cb7-9"><a aria-label="9"></a>    ),</span>
+<span id="cb7-10"><a aria-label="10"></a>    <span class="at">person =</span> <span class="fu">factor</span>(</span>
+<span id="cb7-11"><a aria-label="11"></a>      <span class="at">x =</span> person,</span>
+<span id="cb7-12"><a aria-label="12"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"First person"</span>, <span class="st">"Fifth person"</span>)</span>
+<span id="cb7-13"><a aria-label="13"></a>    )</span>
+<span id="cb7-14"><a aria-label="14"></a>  )</span>
+<span id="cb7-15"><a aria-label="15"></a>peaks <span class="ot">&lt;-</span> curves <span class="sc">|&gt;</span></span>
+<span id="cb7-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb7-17"><a aria-label="17"></a>    <span class="at">peak =</span> <span class="fu">max</span>(conc),</span>
+<span id="cb7-18"><a aria-label="18"></a>    <span class="at">.by =</span> person</span>
+<span id="cb7-19"><a aria-label="19"></a>  )</span>
+<span id="cb7-20"><a aria-label="20"></a><span class="co"># Cut the last sample's hour off at 24, where the integrals end</span></span>
+<span id="cb7-21"><a aria-label="21"></a>hour_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">24</span>)</span>
+<span id="cb7-22"><a aria-label="22"></a>conc_limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">12</span>)</span>
+<span id="cb7-23"><a aria-label="23"></a><span class="co"># Room between the 24 of one panel and the 0 of the next</span></span>
+<span id="cb7-24"><a aria-label="24"></a>panel_gap <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">1.5</span>, <span class="at">units =</span> <span class="st">"lines"</span>)</span>
+<span id="cb7-25"><a aria-label="25"></a><span class="co"># One tick every six hours, because the day has 24</span></span>
+<span id="cb7-26"><a aria-label="26"></a>hour_ticks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="at">by =</span> <span class="dv">6</span>)</span>
+<span id="cb7-27"><a aria-label="27"></a>hour_label <span class="ot">&lt;-</span> <span class="st">"Hours since the dose"</span></span>
+<span id="cb7-28"><a aria-label="28"></a>conc_label <span class="ot">&lt;-</span> <span class="st">"Concentration (mg/L)"</span></span>
+<span id="cb7-29"><a aria-label="29"></a></span>
+<span id="cb7-30"><a aria-label="30"></a>curves <span class="sc">|&gt;</span></span>
+<span id="cb7-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> Time) <span class="sc">+</span></span>
+<span id="cb7-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_area</span>(</span>
+<span id="cb7-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> conc),</span>
+<span id="cb7-35"><a aria-label="35"></a>    <span class="at">fill =</span> <span class="st">"lightblue"</span></span>
+<span id="cb7-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb7-38"><a aria-label="38"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> conc),</span>
+<span id="cb7-39"><a aria-label="39"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span></span>
+<span id="cb7-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb7-42"><a aria-label="42"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">yintercept =</span> peak),</span>
+<span id="cb7-43"><a aria-label="43"></a>    <span class="at">data =</span> peaks,</span>
+<span id="cb7-44"><a aria-label="44"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb7-45"><a aria-label="45"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"person"</span>) <span class="sc">+</span></span>
+<span id="cb7-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb7-48"><a aria-label="48"></a>    <span class="at">breaks =</span> hour_ticks <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb7-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(</span>
+<span id="cb7-51"><a aria-label="51"></a>    <span class="at">xlim =</span> hour_limits,</span>
+<span id="cb7-52"><a aria-label="52"></a>    <span class="at">ylim =</span> conc_limits,</span>
+<span id="cb7-53"><a aria-label="53"></a>    <span class="at">expand =</span> <span class="cn">FALSE</span></span>
+<span id="cb7-54"><a aria-label="54"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-55"><a aria-label="55"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb7-56"><a aria-label="56"></a>    <span class="at">x =</span> hour_label,</span>
+<span id="cb7-57"><a aria-label="57"></a>    <span class="at">y =</span> conc_label</span>
+<span id="cb7-58"><a aria-label="58"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-59"><a aria-label="59"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">panel.spacing.x =</span> panel_gap)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co"># R's Theoph data for the first and the fifth person</span></span>
+<span id="cb8-4"><a aria-label="4"></a>first_hours <span class="op">=</span> [</span>
+<span id="cb8-5"><a aria-label="5"></a>    <span class="fl">0.00</span>, <span class="fl">0.25</span>, <span class="fl">0.57</span>, <span class="fl">1.12</span>, <span class="fl">2.02</span>, <span class="fl">3.82</span>,</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="fl">5.10</span>, <span class="fl">7.03</span>, <span class="fl">9.05</span>, <span class="fl">12.12</span>, <span class="fl">24.37</span>,</span>
+<span id="cb8-7"><a aria-label="7"></a>]</span>
+<span id="cb8-8"><a aria-label="8"></a>first_concs <span class="op">=</span> [</span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="fl">0.74</span>, <span class="fl">2.84</span>, <span class="fl">6.57</span>, <span class="fl">10.50</span>, <span class="fl">9.66</span>, <span class="fl">8.58</span>,</span>
+<span id="cb8-10"><a aria-label="10"></a>    <span class="fl">8.36</span>, <span class="fl">7.47</span>, <span class="fl">6.89</span>, <span class="fl">5.94</span>, <span class="fl">3.28</span>,</span>
+<span id="cb8-11"><a aria-label="11"></a>]</span>
+<span id="cb8-12"><a aria-label="12"></a>fifth_hours <span class="op">=</span> [</span>
+<span id="cb8-13"><a aria-label="13"></a>    <span class="fl">0.00</span>, <span class="fl">0.30</span>, <span class="fl">0.52</span>, <span class="fl">1.00</span>, <span class="fl">2.02</span>, <span class="fl">3.50</span>,</span>
+<span id="cb8-14"><a aria-label="14"></a>    <span class="fl">5.02</span>, <span class="fl">7.02</span>, <span class="fl">9.10</span>, <span class="fl">12.00</span>, <span class="fl">24.35</span>,</span>
+<span id="cb8-15"><a aria-label="15"></a>]</span>
+<span id="cb8-16"><a aria-label="16"></a>fifth_concs <span class="op">=</span> [</span>
+<span id="cb8-17"><a aria-label="17"></a>    <span class="fl">0.00</span>, <span class="fl">2.02</span>, <span class="fl">5.63</span>, <span class="fl">11.40</span>, <span class="fl">9.33</span>, <span class="fl">8.74</span>,</span>
+<span id="cb8-18"><a aria-label="18"></a>    <span class="fl">7.56</span>, <span class="fl">7.09</span>, <span class="fl">5.90</span>, <span class="fl">4.37</span>, <span class="fl">1.57</span>,</span>
+<span id="cb8-19"><a aria-label="19"></a>]</span>
+<span id="cb8-20"><a aria-label="20"></a></span>
+<span id="cb8-21"><a aria-label="21"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb8-22"><a aria-label="22"></a>    <span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.8</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb8-23"><a aria-label="23"></a>)</span>
+<span id="cb8-24"><a aria-label="24"></a>panels <span class="op">=</span> [</span>
+<span id="cb8-25"><a aria-label="25"></a>    (<span class="st">"First person"</span>, first_hours, first_concs),</span>
+<span id="cb8-26"><a aria-label="26"></a>    (<span class="st">"Fifth person"</span>, fifth_hours, fifth_concs),</span>
+<span id="cb8-27"><a aria-label="27"></a>]</span>
+<span id="cb8-28"><a aria-label="28"></a><span class="cf">for</span> ax, panel <span class="kw">in</span> <span class="bu">zip</span>(axes, panels, strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb8-29"><a aria-label="29"></a>    name, hours, concs <span class="op">=</span> panel</span>
+<span id="cb8-30"><a aria-label="30"></a>    peak <span class="op">=</span> <span class="bu">max</span>(concs)</span>
+<span id="cb8-31"><a aria-label="31"></a>    shading <span class="op">=</span> ax.fill_between(hours, concs, color<span class="op">=</span><span class="st">"lightblue"</span>)</span>
+<span id="cb8-32"><a aria-label="32"></a>    curve <span class="op">=</span> ax.plot(hours, concs, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb8-33"><a aria-label="33"></a>    peak_line <span class="op">=</span> ax.axhline(peak, linestyle<span class="op">=</span><span class="st">"dashed"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb8-34"><a aria-label="34"></a>    limits <span class="op">=</span> ax.set_xlim(<span class="dv">0</span>, <span class="dv">24</span>)</span>
+<span id="cb8-35"><a aria-label="35"></a>    <span class="co"># One tick every six hours, because the day has 24</span></span>
+<span id="cb8-36"><a aria-label="36"></a>    ticks <span class="op">=</span> ax.set_xticks([<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">24</span>])</span>
+<span id="cb8-37"><a aria-label="37"></a>    panel_title <span class="op">=</span> ax.set_title(name)</span>
+<span id="cb8-38"><a aria-label="38"></a>    x_title <span class="op">=</span> ax.set_xlabel(<span class="st">"Hours since the dose"</span>)</span>
+<span id="cb8-39"><a aria-label="39"></a>y_title <span class="op">=</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Concentration (mg/L)"</span>)</span>
+<span id="cb8-40"><a aria-label="40"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-lp-norms-theophylline" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lp-norms-theophylline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Theophylline concentrations in two people. Each shaded area is an <a href="#/def-lp-norm"><span class="math inline">\(L^1\)</span> norm</a>, and each dashed line is at the height of an <a href="#/def-essential-supremum-norm"><span class="math inline">\(L^\infty\)</span> norm</a>.
+</figcaption><div aria-describedby="fig-lp-norms-theophylline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-lp-spaces_files/figure-revealjs/lp-norms-theophylline-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: Theophylline concentrations in two people. Each shaded area is an L^1 norm, and each dashed line is at the height of an L^\infty norm."><img data-src="measures-lp-spaces_files/figure-revealjs/lp-norms-theophylline-r-1.png" alt="Two panels, one for each person, with the area under each concentration curve shaded and a dashed line at its peak. Both curves rise within about an hour of the dose and then fall until hour 24. The first person's curve peaks at 10.5 and falls slowly, to 3.4 at hour 24. The fifth person's curve peaks at 11.4 and falls faster, to 1.6 at hour 24." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-lp-spaces_files/figure-revealjs/lp-norms-theophylline-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: Theophylline concentrations in two people. Each shaded area is an L^1 norm, and each dashed line is at the height of an L^\infty norm."><img data-src="measures-lp-spaces_files/figure-revealjs/lp-norms-theophylline-python-1.png" alt="Two panels, one for each person, with the area under each concentration curve shaded and a dashed line at its peak. Both curves rise within about an hour of the dose and then fall until hour 24. The first person's curve peaks at 10.5 and falls slowly, to 3.4 at hour 24. The fifth person's curve peaks at 11.4 and falls faster, to 1.6 at hour 24." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="def-linf-function-space" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (<span class="math inline">\(\mathcal{L}^\infty\)</span> space (<span class="math inline">\(\mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span>))</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. The <strong><span class="math inline">\(\mathcal{L}^\infty\)</span> space</strong> <span class="math inline">\(\mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all <a href="./measures-integrals.html#def-measurable-function">measurable functions</a> <span class="math inline">\(f : S \to \mathbb{R}\)</span> whose <a href="#/def-essential-supremum-norm">essential supremum norm</a> is less than <span class="math inline">\(\infty\)</span>: <span class="math inline">\(\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty &lt; \infty\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-linf-function-space" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Bounded and unbounded functions)</strong></span> Let <span class="math inline">\(S = (0, 1)\)</span> with the <a href="./measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\mu\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f(s) = s\)</span> has <span class="math inline">\(\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty = 1 &lt; \infty\)</span>, so <span class="math inline">\(f \in \mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> by <a href="#/def-linf-function-space" class="quarto-xref">Definition&nbsp;6</a>. The function <span class="math inline">\(g(s) = 1/s\)</span> exceeds every <span class="math inline">\(C\)</span> on the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> <span class="math inline">\((0, 1/C)\)</span> of positive <a href="./measures-measure-spaces.html#def-measure">measure</a>, so <span class="math inline">\(\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty = \infty\)</span> and <span class="math inline">\(g \notin \mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Bounded and unbounded functions)</strong></span> Let <span class="math inline">\(S = (0, 1)\)</span> with the <a href="./measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\mu\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f(s) = s\)</span> has <span class="math inline">\(\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty = 1 &lt; \infty\)</span>, so <span class="math inline">\(f \in \mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> by <a href="#/def-linf-function-space" class="quarto-xref">Definition&nbsp;6</a>. The function <span class="math inline">\(g(s) = 1/s\)</span> exceeds every <span class="math inline">\(C\)</span> on the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> <span class="math inline">\((0, 1/C)\)</span> of positive <a href="./measures-measure-spaces.html#def-measure">measure</a>, so <span class="math inline">\(\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty = \infty\)</span> and <span class="math inline">\(g \notin \mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-linf-space" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (<span class="math inline">\(L^\infty\)</span> space (<span class="math inline">\(L^\infty(S, \mathcal{S}, \mu)\)</span>, <span class="math inline">\(L^\infty(\mu)\)</span>))</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. For each <span class="math inline">\(f\)</span> in the <a href="#/def-linf-function-space"><span class="math inline">\(\mathcal{L}^\infty\)</span> space</a>, let <span class="math inline">\([f]\)</span> be the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> in <span class="math inline">\(\mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> that are <a href="#/def-equal-almost-everywhere">equal almost everywhere</a> to <span class="math inline">\(f\)</span>. The <strong><span class="math inline">\(L^\infty\)</span> space</strong> <span class="math inline">\(L^\infty(S, \mathcal{S}, \mu)\)</span> (or simply <strong><span class="math inline">\(L^\infty(\mu)\)</span></strong>) is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all such <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">sets</a> <span class="math inline">\([f]\)</span>, with the <a href="https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm">norm</a> <span class="math inline">\(\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty \stackrel{\text{def}}{=}\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty\)</span> (<a href="#/def-essential-supremum-norm">essential supremum norm</a>).</p>
 </div>
 </section><section class="slide level2"><div id="exm-linf-space" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Bounded functions equal almost everywhere)</strong></span> Let <span class="math inline">\(f\)</span> be the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> in <a href="#/exm-essential-supremum-norm" class="quarto-xref">Example&nbsp;5</a> and <span class="math inline">\(h(s) = s\)</span> on <span class="math inline">\([0, 1]\)</span>. Then <span class="math inline">\(f = h\)</span> almost everywhere (<a href="#/def-equal-almost-everywhere" class="quarto-xref">Definition&nbsp;3</a>), so <span class="math inline">\([f] = [h]\)</span> in <span class="math inline">\(L^\infty(\mu)\)</span>, and <span class="math inline">\(\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty = \mathopen{}\left\lVert h\right\rVert\mathclose{}_\infty = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 8 (Bounded functions equal almost everywhere)</strong></span> Let <span class="math inline">\(f\)</span> be the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> in <a href="#/exm-essential-supremum-norm" class="quarto-xref">Example&nbsp;5</a> and <span class="math inline">\(h(s) = s\)</span> on <span class="math inline">\([0, 1]\)</span>. Then <span class="math inline">\(f = h\)</span> almost everywhere (<a href="#/def-equal-almost-everywhere" class="quarto-xref">Definition&nbsp;3</a>), so <span class="math inline">\([f] = [h]\)</span> in <span class="math inline">\(L^\infty(\mu)\)</span>, and <span class="math inline">\(\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty = \mathopen{}\left\lVert h\right\rVert\mathclose{}_\infty = 1\)</span>.</p>
 </div>
 </section><section id="sec-lp-inequalities" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Inequalities and applications</h2>
@@ -666,7 +825,7 @@ p &amp;= q \\
 <p>Together with absolute homogeneity <span class="math inline">\(\mathopen{}\left\lVert c f\right\rVert\mathclose{}_p = \mathopen{}\left|c\right|\mathclose{}\,\mathopen{}\left\lVert f\right\rVert\mathclose{}_p\)</span> and definiteness, Minkowski’s <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> establishes that <span class="math inline">\(L^p(\mu)\)</span> satisfies all axioms of a <a href="https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm">normed vector space</a>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exm-holder-inequality" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Applying Holder’s inequality to finite sums and expectations)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Applying Holder’s inequality to finite sums and expectations)</strong></span> &nbsp;</p>
 <ol type="1">
 <li>
 <p><strong>Finite vectors (Cauchy-Schwarz and taxicab bounds)</strong>: Equipping a finite set with the <a href="./measures-measure-spaces.html#def-counting-measure">counting measure</a>, Holder’s inequality for conjugate exponents <span class="math inline">\(p, q\)</span> gives: <span id="eqn-492a2c97" class="equation-anchor-auto"><span class="math display">\[

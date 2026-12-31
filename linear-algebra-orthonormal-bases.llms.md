@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:28:34 (PST)
+Last modified: 2026-12-31 14:11:54 (PST)
 
 This page moved to [Orthonormal Bases, Outer Products and Hilbert Spaces](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html) in the Linear Algebra for Data Science notes.
 
