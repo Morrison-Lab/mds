@@ -4,6 +4,8 @@ py_packages <- c("numpy", "matplotlib")
 reticulate::py_require(py_packages)
 ```
 
+# Measurable functions {#sec-measurable-functions}
+
 {{< include /mds/_subfiles/measures/_def-measurable-function.qmd >}}
 
 {{< slidebreak >}}
@@ -14,7 +16,7 @@ reticulate::py_require(py_packages)
 
 {{< include /mds/_subfiles/measures/_exm-measurable-function.qmd >}}
 
-{{< slidebreak >}}
+# Integrals of non-negative functions {#sec-integrals-nonnegative}
 
 {{< include /mds/_subfiles/measures/_def-integral-nonneg.qmd >}}
 
@@ -27,6 +29,10 @@ reticulate::py_require(py_packages)
 {{< include /mds/_subfiles/measures/_exm-integral-nonneg.qmd >}}
 
 {{< slidebreak >}}
+
+{{< include /mds/_subfiles/measures/_exm-integral-nonneg-discoveries.qmd >}}
+
+# Integrals of real-valued functions {#sec-integrals-real-valued}
 
 {{< include /mds/_subfiles/measures/_rem-positive-negative-parts.qmd >}}
 

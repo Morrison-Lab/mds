@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces g, s, k and A_k before it uses them, and S is the letter of the definition that the example applies -->
+
+:::{#exm-integral-nonneg-discoveries}
+#### A century of discoveries
+
+```{r}
+#| include: false
+discovery_counts <- as.numeric(datasets::discoveries)
+discovery_years <- time(datasets::discoveries) |>
+  as.integer()
+total_count <- sum(discovery_counts)
+# Decade 1 is 1860 to 1869, and decade 10 is 1950 to 1959.
+decade_number <- rep(1:10, each = 10)
+decade_minima <- discovery_counts |>
+  tapply(
+    INDEX = decade_number,
+    FUN = min
+  ) |>
+  as.numeric()
+decade_sum <- sum(10 * decade_minima)
+minima_text <- paste(decade_minima, collapse = ", ")
+# How many years had each count
+value_table <- table(discovery_counts)
+year_count <- as.integer(value_table)
+count_value <- names(value_table) |>
+  as.integer()
+value_sum <- sum(count_value * year_count)
+products <- paste(count_value, "\\cdot", year_count)
+first_products <- paste(products[1:3], collapse = " + ")
+last_product <- tail(products, 1)
+largest_count <- max(discovery_counts)
+stopifnot(
+  length(discovery_counts) == 100,
+  discovery_years == 1860:1959,
+  value_sum == total_count,
+  decade_sum == 60,
+  total_count == 310,
+  decade_minima == c(0, 1, 0, 2, 0, 0, 2, 0, 1, 0)
+)
+```
+
+The [`discoveries`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/discoveries.html) data in R
+give the number of great inventions and scientific discoveries in each year from 1860 to 1959.
+Let $S$ be the [set](@mcs:def-set) of these 100 years,
+let $\measure$ be the [counting measure](#def-counting-measure) on $S$,
+and let $g(s)$ be the number of discoveries in year $s$.
+
+Each way to split $S$ gives one of the [sums](#def-summation) in @def-integral-nonneg:
+
+- *Split $S$ into ten decades.*
+  Each decade has [measure](#def-measure) $10$.
+  The smallest yearly counts in the decades are $`r minima_text`$.
+  The sum is $10$ times their total, which is $`r decade_sum`$.
+- *Split $S$ by the value of $g$.*
+  Let $A_k$ be the set of years with exactly $k$ discoveries.
+  On $A_k$, the smallest value of $g$ is $k$.
+  The sum over the values $k$ that occur is
+
+  $$
+  \ba
+  \sum_{k} k \cdot \measure(A_k)
+  &= `r first_products` + \cdots + `r last_product` \\
+  &= `r value_sum`.
+  \ea
+  $$ {#eq-discoveries-by-value}
+
+The second split puts equal values together,
+so replacing each value by the smallest one in its set loses nothing.
+Its sum is the number of discoveries in all 100 years.
+As in @exm-integral-nonneg,
+no split of $S$ gives a larger sum than the total of the values,
+so this total is the [integral](#def-integral-nonneg):
+
+$$\int_S g \, d\measure = `r total_count`.$$ {#eq-discoveries-integral}
+
+@fig-integral-nonneg-discoveries compares the sum for the ten decades with the integral.
+
+{{< include /mds/_subfiles/measures/_fig-integral-nonneg-discoveries.qmd >}}
+
+:::
