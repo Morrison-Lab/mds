@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 11:59:55 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 12:41:01 (PST)</p>
 </section><section class="slide level2"><p><span id="sec-complex-numbers"></span></p>
 </section><section id="sec-imaginary-unit" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The imaginary unit</h2>
@@ -1526,7 +1526,7 @@ z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 \tag{28}\]</span></span></p>
 <!-- no-figure: @exm-polar-form, just before this theorem, draws this circle and point for one number -->
 </div>
-</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-polar-form-negative" class="theorem example">
+</section><section class="slide level2"><div id="exm-polar-form-negative" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (Polar form of a negative number)</strong></span> Take <span class="math inline">\(z= -2\)</span>. Its <a href="#/def-complex-modulus">absolute value</a> is <span class="math inline">\(2\)</span>, and its <a href="#/def-polar-form">polar form</a> uses <a href="#/cor-euler-identity" class="quarto-xref">Corollary&nbsp;2</a>:</p>
 <p><span id="eq-polar-negative"><span class="math display">\[
 \begin{aligned}
@@ -1539,6 +1539,231 @@ z= \mathopen{}\left|z\right|\mathclose{} \, \text{e}^{i\theta}
 \end{aligned}
 \tag{29}\]</span></span></p>
 <!-- no-figure: the number is one point on the horizontal axis -->
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: this file introduces t and d before it uses them --><div id="exm-polar-form-lynx" class="theorem example">
+<p><span class="theorem-title"><strong>Example 21 (The ten-year cycle of the lynx)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/lynx.html"><code>lynx</code></a> data in R give the number of lynx trapped in Canada in each year from 1821 to 1934. <a href="#/fig-lynx-series" class="quarto-xref">Figure&nbsp;7</a> shows a high about every ten years.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>lynx_series <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="at">year =</span> lynx_year,</span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="at">trapped =</span> lynx_count</span>
+<span id="cb13-4"><a aria-label="4"></a>)</span>
+<span id="cb13-5"><a aria-label="5"></a>lynx_series <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb13-6"><a aria-label="6"></a>  lynx_series,</span>
+<span id="cb13-7"><a aria-label="7"></a>  <span class="at">year =</span> <span class="st">"Year"</span>,</span>
+<span id="cb13-8"><a aria-label="8"></a>  <span class="at">trapped =</span> <span class="st">"Lynx trapped"</span></span>
+<span id="cb13-9"><a aria-label="9"></a>)</span>
+<span id="cb13-10"><a aria-label="10"></a><span class="co"># One vertical line every ten years, to compare with the highs</span></span>
+<span id="cb13-11"><a aria-label="11"></a>tens <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1820</span>, <span class="dv">1930</span>, <span class="at">by =</span> <span class="dv">10</span>)</span>
+<span id="cb13-12"><a aria-label="12"></a></span>
+<span id="cb13-13"><a aria-label="13"></a>lynx_series <span class="sc">|&gt;</span></span>
+<span id="cb13-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb13-16"><a aria-label="16"></a>    <span class="at">x =</span> year,</span>
+<span id="cb13-17"><a aria-label="17"></a>    <span class="at">y =</span> trapped</span>
+<span id="cb13-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb13-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(</span>
+<span id="cb13-21"><a aria-label="21"></a>    <span class="at">breaks =</span> tens, <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb13-22"><a aria-label="22"></a>    <span class="at">minor_breaks =</span> <span class="cn">NULL</span></span>
+<span id="cb13-23"><a aria-label="23"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb14-3"><a aria-label="3"></a></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="co"># R's lynx data: the number trapped in each year from 1821</span></span>
+<span id="cb14-5"><a aria-label="5"></a>lynx_trapped <span class="op">=</span> [</span>
+<span id="cb14-6"><a aria-label="6"></a>    <span class="dv">269</span>, <span class="dv">321</span>, <span class="dv">585</span>, <span class="dv">871</span>, <span class="dv">1475</span>, <span class="dv">2821</span>, <span class="dv">3928</span>, <span class="dv">5943</span>, <span class="dv">4950</span>, <span class="dv">2577</span>, <span class="dv">523</span>,</span>
+<span id="cb14-7"><a aria-label="7"></a>    <span class="dv">98</span>, <span class="dv">184</span>, <span class="dv">279</span>, <span class="dv">409</span>, <span class="dv">2285</span>, <span class="dv">2685</span>, <span class="dv">3409</span>, <span class="dv">1824</span>, <span class="dv">409</span>, <span class="dv">151</span>, <span class="dv">45</span>, <span class="dv">68</span>,</span>
+<span id="cb14-8"><a aria-label="8"></a>    <span class="dv">213</span>, <span class="dv">546</span>, <span class="dv">1033</span>, <span class="dv">2129</span>, <span class="dv">2536</span>, <span class="dv">957</span>, <span class="dv">361</span>, <span class="dv">377</span>, <span class="dv">225</span>, <span class="dv">360</span>, <span class="dv">731</span>,</span>
+<span id="cb14-9"><a aria-label="9"></a>    <span class="dv">1638</span>, <span class="dv">2725</span>, <span class="dv">2871</span>, <span class="dv">2119</span>, <span class="dv">684</span>, <span class="dv">299</span>, <span class="dv">236</span>, <span class="dv">245</span>, <span class="dv">552</span>, <span class="dv">1623</span>, <span class="dv">3311</span>,</span>
+<span id="cb14-10"><a aria-label="10"></a>    <span class="dv">6721</span>, <span class="dv">4254</span>, <span class="dv">687</span>, <span class="dv">255</span>, <span class="dv">473</span>, <span class="dv">358</span>, <span class="dv">784</span>, <span class="dv">1594</span>, <span class="dv">1676</span>, <span class="dv">2251</span>, <span class="dv">1426</span>,</span>
+<span id="cb14-11"><a aria-label="11"></a>    <span class="dv">756</span>, <span class="dv">299</span>, <span class="dv">201</span>, <span class="dv">229</span>, <span class="dv">469</span>, <span class="dv">736</span>, <span class="dv">2042</span>, <span class="dv">2811</span>, <span class="dv">4431</span>, <span class="dv">2511</span>, <span class="dv">389</span>,</span>
+<span id="cb14-12"><a aria-label="12"></a>    <span class="dv">73</span>, <span class="dv">39</span>, <span class="dv">49</span>, <span class="dv">59</span>, <span class="dv">188</span>, <span class="dv">377</span>, <span class="dv">1292</span>, <span class="dv">4031</span>, <span class="dv">3495</span>, <span class="dv">587</span>, <span class="dv">105</span>, <span class="dv">153</span>,</span>
+<span id="cb14-13"><a aria-label="13"></a>    <span class="dv">387</span>, <span class="dv">758</span>, <span class="dv">1307</span>, <span class="dv">3465</span>, <span class="dv">6991</span>, <span class="dv">6313</span>, <span class="dv">3794</span>, <span class="dv">1836</span>, <span class="dv">345</span>, <span class="dv">382</span>, <span class="dv">808</span>,</span>
+<span id="cb14-14"><a aria-label="14"></a>    <span class="dv">1388</span>, <span class="dv">2713</span>, <span class="dv">3800</span>, <span class="dv">3091</span>, <span class="dv">2985</span>, <span class="dv">3790</span>, <span class="dv">674</span>, <span class="dv">81</span>, <span class="dv">80</span>, <span class="dv">108</span>, <span class="dv">229</span>,</span>
+<span id="cb14-15"><a aria-label="15"></a>    <span class="dv">399</span>, <span class="dv">1132</span>, <span class="dv">2432</span>, <span class="dv">3574</span>, <span class="dv">2935</span>, <span class="dv">1537</span>, <span class="dv">529</span>, <span class="dv">485</span>, <span class="dv">662</span>, <span class="dv">1000</span>, <span class="dv">1590</span>,</span>
+<span id="cb14-16"><a aria-label="16"></a>    <span class="dv">2657</span>, <span class="dv">3396</span>,</span>
+<span id="cb14-17"><a aria-label="17"></a>]</span>
+<span id="cb14-18"><a aria-label="18"></a>lynx_total <span class="op">=</span> <span class="bu">len</span>(lynx_trapped)</span>
+<span id="cb14-19"><a aria-label="19"></a>lynx_years <span class="op">=</span> <span class="dv">1821</span> <span class="op">+</span> np.arange(lynx_total)</span>
+<span id="cb14-20"><a aria-label="20"></a><span class="co"># One vertical line every ten years, to compare with the highs</span></span>
+<span id="cb14-21"><a aria-label="21"></a>tens <span class="op">=</span> np.arange(<span class="dv">1820</span>, <span class="dv">1931</span>, <span class="dv">10</span>)</span>
+<span id="cb14-22"><a aria-label="22"></a></span>
+<span id="cb14-23"><a aria-label="23"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb14-24"><a aria-label="24"></a>lynx_line <span class="op">=</span> ax.plot(lynx_years, lynx_trapped, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb14-25"><a aria-label="25"></a>tick_marks <span class="op">=</span> ax.set_xticks(tens)</span>
+<span id="cb14-26"><a aria-label="26"></a>ax.grid(axis<span class="op">=</span><span class="st">"x"</span>, color<span class="op">=</span><span class="st">"lightgrey"</span>)</span>
+<span id="cb14-27"><a aria-label="27"></a>x_title <span class="op">=</span> ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb14-28"><a aria-label="28"></a>y_title <span class="op">=</span> ax.set_ylabel(<span class="st">"Lynx trapped"</span>)</span>
+<span id="cb14-29"><a aria-label="29"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-lynx-series" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lynx-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The number of lynx trapped in Canada in each year from 1821 to 1934. The vertical lines are ten years apart.
+</figcaption><div aria-describedby="fig-lynx-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/lynx-series-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;7: The number of lynx trapped in Canada in each year from 1821 to 1934. The vertical lines are ten years apart."><img data-src="algebra-complex_files/figure-revealjs/lynx-series-r-1.png" alt="A jagged line of the number of lynx trapped in each year from 1821 to 1934. The number rises to a high and falls back below 1000 about every ten years. The highs range from about 2300 to about 7000 lynx." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/lynx-series-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;7: The number of lynx trapped in Canada in each year from 1821 to 1934. The vertical lines are ten years apart."><img data-src="algebra-complex_files/figure-revealjs/lynx-series-python-1.png" alt="A jagged line of the number of lynx trapped in each year from 1821 to 1934. The number rises to a high and falls back below 1000 about every ten years. The highs range from about 2300 to about 7000 lynx." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>For the year <span class="math inline">\(t\)</span>, let <span class="math inline">\(d_t\)</span> be the base-ten <a href="./algebra-exponentials.html#def-logarithm">logarithm</a> of the number trapped, minus the average of these logarithms over all the years. <!-- check-term-links: allow: the definition of an average is on a later site --> R’s <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function predicts <span class="math inline">\(d_t\)</span> from the two years before it. It picks the two <a href="./algebra-polynomials.html#def-polynomial-coefficient">coefficients</a> that make the <a href="./algebra-sums.html#def-summation">sum</a> of the <a href="./algebra-basics.html#def-square">squares</a> of the misses smallest. With rounded coefficients, the prediction is</p>
+<p><span id="eq-lynx-rule"><span class="math display">\[
+1.38 \, d_{t-1} - 0.75 \, d_{t-2}.
+\tag{30}\]</span></span></p>
+<p>Suppose that every year follows this rule exactly. The <a href="./algebra-basics.html#def-power">powers</a> <span class="math inline">\(r^t\)</span> of a nonzero <a href="#/def-complex-number">complex number</a> <span class="math inline">\(r\)</span> follow it when</p>
+<p><span id="eq-lynx-powers-rule"><span class="math display">\[
+r^t = 1.38 \, r^{t-1} - 0.75 \, r^{t-2}.
+\tag{31}\]</span></span></p>
+<p>Divide both sides by <span class="math inline">\(r^{t-2}\)</span> and move every term to the left:</p>
+<p><span id="eq-lynx-root"><span class="math display">\[
+r^2 - 1.38 \, r+ 0.75 = 0.
+\tag{32}\]</span></span></p>
+<p>So <span class="math inline">\(r\)</span> is a <a href="#/def-polynomial-root">root</a> of the <a href="#/def-complex-polynomial">complex polynomial</a> <span class="math inline">\(z^2 - 1.38 z+ 0.75\)</span>. <a href="./algebra-polynomials.html#def-completing-the-square">Complete the square</a> to find it:</p>
+<p><span id="eq-lynx-square"><span class="math display">\[
+\mathopen{}\left(r- 0.69\right)\mathclose{}^2 = -0.2739.
+\tag{33}\]</span></span></p>
+<p>The two roots are <span class="math inline">\(0.69 + 0.523 \, i\)</span> and its <a href="#/def-complex-conjugate">complex conjugate</a>, rounded to three decimals. Let <span class="math inline">\(r\)</span> be the first one. Its <a href="#/def-complex-modulus">absolute value</a> is</p>
+<p><span id="eq-lynx-modulus"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left|r\right|\mathclose{}
+&amp;= \sqrt{0.69^2 + 0.2739}
+&amp;&amp; \text{(}\href{#def-complex-modulus}{\text{Definition~7}}\text{)}
+\\
+&amp;= \sqrt{0.75}
+&amp;&amp; \text{(add)}
+\\
+&amp;\approx 0.866.
+&amp;&amp; \text{(compute)}
+\end{aligned}
+\tag{34}\]</span></span></p>
+<p>The <a href="./algebra-trigonometry.html#def-angle-unit-circle">angle</a> <span class="math inline">\(\theta\)</span> of its <a href="#/def-polar-form">polar form</a> has a positive <a href="./algebra-trigonometry.html#def-sine">sine</a>. Its <a href="./algebra-trigonometry.html#def-cosine-sine">cosine</a> is <span class="math inline">\(0.69 / \mathopen{}\left|r\right|\mathclose{} \approx 0.797\)</span>, so <span class="math inline">\(\theta\approx 0.649\)</span>. The polar form of <span class="math inline">\(r\)</span> is then, with rounded numbers,</p>
+<p><span id="eq-lynx-polar"><span class="math display">\[
+r\approx 0.866 \, \text{e}^{0.649 \, i}.
+\tag{35}\]</span></span></p>
+<p><a href="#/fig-lynx-powers" class="quarto-xref">Figure&nbsp;8</a> draws the powers from <span class="math inline">\(r^0 = 1\)</span> to <span class="math inline">\(r^{10} \approx 0.23 + 0.05 \, i\)</span>. They go around <span class="math inline">\(0\)</span> once in about ten years and move closer to it each year.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>exponents <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb15-2"><a aria-label="2"></a>powers <span class="ot">&lt;-</span> lynx_root<span class="sc">^</span>exponents</span>
+<span id="cb15-3"><a aria-label="3"></a>spiral <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="at">exponent =</span> exponents,</span>
+<span id="cb15-5"><a aria-label="5"></a>  <span class="at">power =</span> powers</span>
+<span id="cb15-6"><a aria-label="6"></a>)</span>
+<span id="cb15-7"><a aria-label="7"></a>spiral <span class="ot">&lt;-</span> spiral <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb15-9"><a aria-label="9"></a>    <span class="at">real_part =</span> <span class="fu">Re</span>(power),</span>
+<span id="cb15-10"><a aria-label="10"></a>    <span class="at">imaginary_part =</span> <span class="fu">Im</span>(power)</span>
+<span id="cb15-11"><a aria-label="11"></a>  )</span>
+<span id="cb15-12"><a aria-label="12"></a>spiral <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb15-13"><a aria-label="13"></a>  spiral,</span>
+<span id="cb15-14"><a aria-label="14"></a>  <span class="at">real_part =</span> <span class="st">"Real part"</span>,</span>
+<span id="cb15-15"><a aria-label="15"></a>  <span class="at">imaginary_part =</span> <span class="st">"Imaginary part"</span></span>
+<span id="cb15-16"><a aria-label="16"></a>)</span>
+<span id="cb15-17"><a aria-label="17"></a></span>
+<span id="cb15-18"><a aria-label="18"></a>spiral <span class="sc">|&gt;</span></span>
+<span id="cb15-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb15-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb15-21"><a aria-label="21"></a>    <span class="at">x =</span> real_part,</span>
+<span id="cb15-22"><a aria-label="22"></a>    <span class="at">y =</span> imaginary_part</span>
+<span id="cb15-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb15-25"><a aria-label="25"></a>    <span class="at">yintercept =</span> <span class="dv">0</span>,</span>
+<span id="cb15-26"><a aria-label="26"></a>    <span class="at">colour =</span> <span class="st">"grey60"</span></span>
+<span id="cb15-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb15-29"><a aria-label="29"></a>    <span class="at">xintercept =</span> <span class="dv">0</span>,</span>
+<span id="cb15-30"><a aria-label="30"></a>    <span class="at">colour =</span> <span class="st">"grey60"</span></span>
+<span id="cb15-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb15-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb15-34"><a aria-label="34"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb15-35"><a aria-label="35"></a>    <span class="at">size =</span> <span class="dv">2</span></span>
+<span id="cb15-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb15-38"><a aria-label="38"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> exponent),</span>
+<span id="cb15-39"><a aria-label="39"></a>    <span class="at">nudge_x =</span> <span class="fl">0.05</span>,</span>
+<span id="cb15-40"><a aria-label="40"></a>    <span class="at">nudge_y =</span> <span class="fl">0.04</span></span>
+<span id="cb15-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="co"># 0.69 is half of 1.38, and the powers use the root before rounding</span></span>
+<span id="cb16-5"><a aria-label="5"></a>half_last <span class="op">=</span> <span class="fl">1.38</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb16-6"><a aria-label="6"></a>root_imaginary <span class="op">=</span> np.sqrt(<span class="fl">0.75</span> <span class="op">-</span> half_last<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb16-7"><a aria-label="7"></a>lynx_root <span class="op">=</span> half_last <span class="op">+</span> <span class="ot">1j</span> <span class="op">*</span> root_imaginary</span>
+<span id="cb16-8"><a aria-label="8"></a>exponents <span class="op">=</span> np.arange(<span class="dv">11</span>)</span>
+<span id="cb16-9"><a aria-label="9"></a>powers <span class="op">=</span> lynx_root<span class="op">**</span>exponents</span>
+<span id="cb16-10"><a aria-label="10"></a></span>
+<span id="cb16-11"><a aria-label="11"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">4.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb16-12"><a aria-label="12"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"darkgrey"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-13"><a aria-label="13"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"darkgrey"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-14"><a aria-label="14"></a>spiral <span class="op">=</span> ax.plot(powers.real, powers.imag, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb16-15"><a aria-label="15"></a><span class="cf">for</span> exponent <span class="kw">in</span> exponents:</span>
+<span id="cb16-16"><a aria-label="16"></a>    label_x <span class="op">=</span> powers.real[exponent] <span class="op">+</span> <span class="fl">0.03</span></span>
+<span id="cb16-17"><a aria-label="17"></a>    label_y <span class="op">=</span> powers.imag[exponent] <span class="op">+</span> <span class="fl">0.03</span></span>
+<span id="cb16-18"><a aria-label="18"></a>    number <span class="op">=</span> ax.text(label_x, label_y, <span class="ss">f"</span><span class="sc">{</span>exponent<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb16-19"><a aria-label="19"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb16-20"><a aria-label="20"></a>x_title <span class="op">=</span> ax.set_xlabel(<span class="st">"Real part"</span>)</span>
+<span id="cb16-21"><a aria-label="21"></a>y_title <span class="op">=</span> ax.set_ylabel(<span class="st">"Imaginary part"</span>)</span>
+<span id="cb16-22"><a aria-label="22"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-lynx-powers" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lynx-powers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The <a href="./algebra-basics.html#def-power">powers</a> <span class="math inline">\(r^0, r^1, \ldots, r^{10}\)</span> of the <a href="#/def-polynomial-root">root</a> <span class="math inline">\(r\)</span>, numbered by their <a href="./algebra-basics.html#def-power-exponent">exponents</a>.
+</figcaption><div aria-describedby="fig-lynx-powers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
+<li><a href="#tabset-6-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-6-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/lynx-powers-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;8: The powers r^0, r^1, \ldots, r^{10} of the root r, numbered by their exponents."><img data-src="algebra-complex_files/figure-revealjs/lynx-powers-r-1.png" alt="Eleven points of the complex plane, joined in order and numbered 0 to 10. They start at 1 on the horizontal axis and spiral counterclockwise around 0, closer to it each time. Point 10 has gone around once and lies a little above the horizontal axis, at about 0.23 on that axis." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-6-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-complex_files/figure-revealjs/lynx-powers-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;8: The powers r^0, r^1, \ldots, r^{10} of the root r, numbered by their exponents."><img data-src="algebra-complex_files/figure-revealjs/lynx-powers-python-1.png" alt="Eleven points of the complex plane, joined in order and numbered 0 to 10. They start at 1 on the horizontal axis and spiral counterclockwise around 0, closer to it each time. Point 10 has gone around once and lies a little above the horizontal axis, at about 0.23 on that axis." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The <a href="#/def-real-part">real parts</a> of the powers follow <a href="#/eq-lynx-rule" class="quarto-xref">Equation&nbsp;30</a> too, because its coefficients are <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. So the rule by itself gives highs about ten years apart, and each high is smaller than the one before. The lynx of <a href="#/fig-lynx-series" class="quarto-xref">Figure&nbsp;7</a> do not follow the rule exactly, and their highs do not die out.</p>
 </div>
 
 

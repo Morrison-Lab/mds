@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:59:58 (PST)
+Last modified: 2026-12-31 12:41:02 (PST)
 
 # 1 Taylor polynomials and series
 

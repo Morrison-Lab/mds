@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:59:58 (PST)
+Last modified: 2026-12-31 12:41:02 (PST)
 
 # 1 The imaginary unit
 
@@ -1146,6 +1146,214 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > && \text{(}\href{#cor-euler-identity}{\text{Corollary~2}}\text{)}
 > \end{aligned}
 > \tag{29}$$
+
+> **NOTE:**
+>
+> **Example 21 (The ten-year cycle of the lynx)** The [`lynx`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/lynx.html) data in R give the number of lynx trapped in Canada in each year from 1821 to 1934. [Figure 7](#fig-lynx-series) shows a high about every ten years.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > lynx_series <- tibble::tibble(
+> >   year = lynx_year,
+> >   trapped = lynx_count
+> > )
+> > lynx_series <- labelled::set_variable_labels(
+> >   lynx_series,
+> >   year = "Year",
+> >   trapped = "Lynx trapped"
+> > )
+> > # One vertical line every ten years, to compare with the highs
+> > tens <- seq(1820, 1930, by = 10)
+> >
+> > lynx_series |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = year,
+> >     y = trapped
+> >   ) +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::scale_x_continuous(
+> >     breaks = tens, # check-unexplained-choices: allow
+> >     minor_breaks = NULL
+> >   )
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # R's lynx data: the number trapped in each year from 1821
+> > lynx_trapped = [
+> >     269, 321, 585, 871, 1475, 2821, 3928, 5943, 4950, 2577, 523,
+> >     98, 184, 279, 409, 2285, 2685, 3409, 1824, 409, 151, 45, 68,
+> >     213, 546, 1033, 2129, 2536, 957, 361, 377, 225, 360, 731,
+> >     1638, 2725, 2871, 2119, 684, 299, 236, 245, 552, 1623, 3311,
+> >     6721, 4254, 687, 255, 473, 358, 784, 1594, 1676, 2251, 1426,
+> >     756, 299, 201, 229, 469, 736, 2042, 2811, 4431, 2511, 389,
+> >     73, 39, 49, 59, 188, 377, 1292, 4031, 3495, 587, 105, 153,
+> >     387, 758, 1307, 3465, 6991, 6313, 3794, 1836, 345, 382, 808,
+> >     1388, 2713, 3800, 3091, 2985, 3790, 674, 81, 80, 108, 229,
+> >     399, 1132, 2432, 3574, 2935, 1537, 529, 485, 662, 1000, 1590,
+> >     2657, 3396,
+> > ]
+> > lynx_total = len(lynx_trapped)
+> > lynx_years = 1821 + np.arange(lynx_total)
+> > # One vertical line every ten years, to compare with the highs
+> > tens = np.arange(1820, 1931, 10)
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > lynx_line = ax.plot(lynx_years, lynx_trapped, color="#0072B2")
+> > tick_marks = ax.set_xticks(tens)
+> > ax.grid(axis="x", color="lightgrey")
+> > x_title = ax.set_xlabel("Year")
+> > y_title = ax.set_ylabel("Lynx trapped")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![A jagged line of the number of lynx trapped in each year from 1821 to 1934. The number rises to a high and falls back below 1000 about every ten years. The highs range from about 2300 to about 7000 lynx.](algebra-complex_files/figure-html/lynx-series-r-1.png)](algebra-complex_files/figure-html/lynx-series-r-1.png "Figure 7: The number of lynx trapped in Canada in each year from 1821 to 1934. The vertical lines are ten years apart.")
+> >
+> > ## Python
+> >
+> > [![A jagged line of the number of lynx trapped in each year from 1821 to 1934. The number rises to a high and falls back below 1000 about every ten years. The highs range from about 2300 to about 7000 lynx.](algebra-complex_files/figure-html/lynx-series-python-1.png)](algebra-complex_files/figure-html/lynx-series-python-1.png "Figure 7: The number of lynx trapped in Canada in each year from 1821 to 1934. The vertical lines are ten years apart.")
+> >
+> > Figure 7: The number of lynx trapped in Canada in each year from 1821 to 1934. The vertical lines are ten years apart.
+>
+> For the year $t$, let $d_t$ be the base-ten [logarithm](algebra-exponentials.llms.md#def-logarithm) of the number trapped, minus the average of these logarithms over all the years. R’s [`lm()`](https://rdrr.io/r/stats/lm.html) function predicts $d_t$ from the two years before it. It picks the two [coefficients](algebra-polynomials.llms.md#def-polynomial-coefficient) that make the [sum](algebra-sums.llms.md#def-summation) of the [squares](algebra-basics.llms.md#def-square) of the misses smallest. With rounded coefficients, the prediction is
+>
+> $$1.38 \, d_{t-1} - 0.75 \, d_{t-2}.
+> \tag{30}$$
+>
+> Suppose that every year follows this rule exactly. The [powers](algebra-basics.llms.md#def-power) $r^t$ of a nonzero [complex number](#def-complex-number) $r$ follow it when
+>
+> $$r^t = 1.38 \, r^{t-1} - 0.75 \, r^{t-2}.
+> \tag{31}$$
+>
+> Divide both sides by $r^{t-2}$ and move every term to the left:
+>
+> $$r^2 - 1.38 \, r+ 0.75 = 0.
+> \tag{32}$$
+>
+> So $r$ is a [root](#def-polynomial-root) of the [complex polynomial](#def-complex-polynomial) $z^2 - 1.38 z+ 0.75$. [Complete the square](algebra-polynomials.llms.md#def-completing-the-square) to find it:
+>
+> $$\mathopen{}\left(r- 0.69\right)\mathclose{}^2 = -0.2739.
+> \tag{33}$$
+>
+> The two roots are $0.69 + 0.523 \, i$ and its [complex conjugate](#def-complex-conjugate), rounded to three decimals. Let $r$ be the first one. Its [absolute value](#def-complex-modulus) is
+>
+> $$\begin{aligned}
+> \mathopen{}\left|r\right|\mathclose{}
+> &= \sqrt{0.69^2 + 0.2739}
+> && \text{(}\href{#def-complex-modulus}{\text{Definition~7}}\text{)}
+> \\
+> &= \sqrt{0.75}
+> && \text{(add)}
+> \\
+> &\approx 0.866.
+> && \text{(compute)}
+> \end{aligned}
+> \tag{34}$$
+>
+> The [angle](algebra-trigonometry.llms.md#def-angle-unit-circle) $\theta$ of its [polar form](#def-polar-form) has a positive [sine](algebra-trigonometry.llms.md#def-sine). Its [cosine](algebra-trigonometry.llms.md#def-cosine-sine) is $0.69 / \mathopen{}\left|r\right|\mathclose{} \approx 0.797$, so $\theta\approx 0.649$. The polar form of $r$ is then, with rounded numbers,
+>
+> $$r\approx 0.866 \, \text{e}^{0.649 \, i}.
+> \tag{35}$$
+>
+> [Figure 8](#fig-lynx-powers) draws the powers from $r^0 = 1$ to $r^{10} \approx 0.23 + 0.05 \, i$. They go around $0$ once in about ten years and move closer to it each year.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > exponents <- 0:10
+> > powers <- lynx_root^exponents
+> > spiral <- tibble::tibble(
+> >   exponent = exponents,
+> >   power = powers
+> > )
+> > spiral <- spiral |>
+> >   dplyr::mutate(
+> >     real_part = Re(power),
+> >     imaginary_part = Im(power)
+> >   )
+> > spiral <- labelled::set_variable_labels(
+> >   spiral,
+> >   real_part = "Real part",
+> >   imaginary_part = "Imaginary part"
+> > )
+> >
+> > spiral |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = real_part,
+> >     y = imaginary_part
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     yintercept = 0,
+> >     colour = "grey60"
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     xintercept = 0,
+> >     colour = "grey60"
+> >   ) +
+> >   ggplot2::geom_path(colour = "#0072B2") +
+> >   ggplot2::geom_point(
+> >     colour = "#0072B2",
+> >     size = 2
+> >   ) +
+> >   ggplot2::geom_text(
+> >     ggplot2::aes(label = exponent),
+> >     nudge_x = 0.05,
+> >     nudge_y = 0.04
+> >   ) +
+> >   ggplot2::coord_equal()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # 0.69 is half of 1.38, and the powers use the root before rounding
+> > half_last = 1.38 / 2
+> > root_imaginary = np.sqrt(0.75 - half_last**2)
+> > lynx_root = half_last + 1j * root_imaginary
+> > exponents = np.arange(11)
+> > powers = lynx_root**exponents
+> >
+> > fig, ax = plt.subplots(figsize=(5, 4.5), layout="constrained")
+> > ax.axhline(0, color="darkgrey", linewidth=1)
+> > ax.axvline(0, color="darkgrey", linewidth=1)
+> > spiral = ax.plot(powers.real, powers.imag, marker="o", color="#0072B2")
+> > for exponent in exponents:
+> >     label_x = powers.real[exponent] + 0.03
+> >     label_y = powers.imag[exponent] + 0.03
+> >     number = ax.text(label_x, label_y, f"{exponent}")
+> > ax.set_aspect("equal")
+> > x_title = ax.set_xlabel("Real part")
+> > y_title = ax.set_ylabel("Imaginary part")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Eleven points of the complex plane, joined in order and numbered 0 to 10. They start at 1 on the horizontal axis and spiral counterclockwise around 0, closer to it each time. Point 10 has gone around once and lies a little above the horizontal axis, at about 0.23 on that axis.](algebra-complex_files/figure-html/lynx-powers-r-1.png)](algebra-complex_files/figure-html/lynx-powers-r-1.png "Figure 8: The powers r^0, r^1, \ldots, r^{10} of the root r, numbered by their exponents.")
+> >
+> > ## Python
+> >
+> > [![Eleven points of the complex plane, joined in order and numbered 0 to 10. They start at 1 on the horizontal axis and spiral counterclockwise around 0, closer to it each time. Point 10 has gone around once and lies a little above the horizontal axis, at about 0.23 on that axis.](algebra-complex_files/figure-html/lynx-powers-python-1.png)](algebra-complex_files/figure-html/lynx-powers-python-1.png "Figure 8: The powers r^0, r^1, \ldots, r^{10} of the root r, numbered by their exponents.")
+> >
+> > Figure 8: The [powers](algebra-basics.llms.md#def-power) $r^0, r^1, \ldots, r^{10}$ of the [root](#def-polynomial-root) $r$, numbered by their [exponents](algebra-basics.llms.md#def-power-exponent).
+>
+> The [real parts](#def-real-part) of the powers follow [Equation 30](#eq-lynx-rule) too, because its coefficients are [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). So the rule by itself gives highs about ten years apart, and each high is smaller than the one before. The lynx of [Figure 7](#fig-lynx-series) do not follow the rule exactly, and their highs do not die out.
 
 # Definitions on this page
 

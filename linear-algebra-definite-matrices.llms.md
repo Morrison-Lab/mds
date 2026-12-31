@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 11:59:58 (PST)
+Last modified: 2026-12-31 12:41:02 (PST)
 
 This page moved to [Definite Matrices](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html) in the Linear Algebra for Data Science notes.
 
