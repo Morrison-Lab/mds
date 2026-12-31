@@ -12,7 +12,17 @@
 
 # Measurable functions and integrals
 
-{{< include /mds/_subfiles/measures/_sec_measures_integrals.qmd >}}
+## Measurable functions
+
+{{< include /mds/_subfiles/measures/_sec_measurable_functions.qmd >}}
+
+## Integrals of non-negative functions
+
+{{< include /mds/_subfiles/measures/_sec_integrals_nonnegative.qmd >}}
+
+## Integrals of real-valued functions
+
+{{< include /mds/_subfiles/measures/_sec_integrals_real_valued.qmd >}}
 
 # $L^p$ spaces
 
