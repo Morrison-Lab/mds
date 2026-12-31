@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:41:02 (PST)
+Last modified: 2026-12-31 13:28:34 (PST)
+
+# 1 Measurable functions
 
 > **NOTE:**
 >
@@ -24,6 +26,8 @@ Last modified: 2026-12-31 12:41:02 (PST)
 > - Let $g(x) = x$. Then ${\mathopen{}\left\{x \in D : g(x) \le 1\right\}\mathclose{}} = {\mathopen{}\left\{1\right\}\mathclose{}}$, which is not in $\mathcal{S}$, so $g$ is not measurable.
 >
 > With the $\sigma$-algebra of all subsets of $D$ instead, every set ${\mathopen{}\left\{x \in D : g(x) \le c\right\}\mathclose{}}$ is a subset of $D$, so every function $D \to \mathbb{R}$, including $g$, is measurable.
+
+# 2 Integrals of non-negative functions
 
 > **NOTE:**
 >
@@ -76,6 +80,143 @@ Last modified: 2026-12-31 12:41:02 (PST)
 
 > **NOTE:**
 >
+> **Example 3 (A century of discoveries)** The [`discoveries`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/discoveries.html) data in R give the number of great inventions and scientific discoveries in each year from 1860 to 1959. Let $S$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of these 100 years, let $\mu$ be the [counting measure](measures-measure-spaces.llms.md#def-counting-measure) on $S$, and let $g(s)$ be the number of discoveries in year $s$.
+>
+> Each way to split $S$ gives one of the [sums](algebra-sums.llms.md#def-summation) in [Definition 2](#def-integral-nonneg):
+>
+> - *Split* $S$ into ten decades. Each decade has [measure](measures-measure-spaces.llms.md#def-measure) $10$. The smallest yearly counts in the decades are $0, 1, 0, 2, 0, 0, 2, 0, 1, 0$. The sum is $10$ times their total, which is $60$.
+>
+> - *Split* $S$ by the value of $g$. Let $A_k$ be the set of years with exactly $k$ discoveries. On $A_k$, the smallest value of $g$ is $k$. The sum over the values $k$ that occur is
+>
+>   $$\begin{aligned}
+>   \sum_{k} k \cdot \mu(A_k)
+>   &= 0 \cdot 9 + 1 \cdot 12 + \cdots + 12 \cdot 1 \\
+>   &= 310.
+>   \end{aligned}
+>   \tag{1}$$
+>
+> The second split puts equal values together, so replacing each value by the smallest one in its set loses nothing. Its sum is the number of discoveries in all 100 years. As in [Example 2](#exm-integral-nonneg), no split of $S$ gives a larger sum than the total of the values, so this total is the [integral](#def-integral-nonneg):
+>
+> $$\int_S g \, d\mu= 310. \tag{2}$$
+>
+> [Figure 1](#fig-integral-nonneg-discoveries) compares the sum for the ten decades with the integral.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > yearly_counts <- as.numeric(datasets::discoveries)
+> > yearly <- tibble::tibble(
+> >   year = 1860:1959,
+> >   discoveries = yearly_counts,
+> >   decade = 10 * (year %/% 10)
+> > ) |>
+> >   dplyr::mutate(
+> >     smallest = min(discoveries),
+> >     .by = decade
+> >   )
+> > bar_colors <- c(
+> >   "each year" = "lightblue",
+> >   "decade minimum" = "#0072B2"
+> > )
+> > bar_order <- names(bar_colors)
+> > # Whole numbers, because each value is a count
+> > count_ticks <- seq(0, 12, by = 2)
+> > year_label <- "Year"
+> > count_label <- "Discoveries in the year"
+> >
+> > yearly |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = year) +
+> >   ggplot2::geom_col(
+> >     ggplot2::aes(
+> >       y = discoveries,
+> >       fill = "each year"
+> >     ),
+> >     width = 1
+> >   ) +
+> >   ggplot2::geom_col(
+> >     ggplot2::aes(
+> >       y = smallest,
+> >       fill = "decade minimum"
+> >     ),
+> >     width = 1
+> >   ) +
+> >   ggplot2::scale_fill_manual(
+> >     values = bar_colors,
+> >     breaks = bar_order # check-unexplained-choices: allow
+> >   ) +
+> >   ggplot2::scale_y_continuous(
+> >     breaks = count_ticks # check-unexplained-choices: allow
+> >   ) +
+> >   ggplot2::labs(
+> >     x = year_label,
+> >     y = count_label,
+> >     fill = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # R's discoveries data: one row per decade, from 1860
+> > yearly_counts = np.array([
+> >     [5, 3, 0, 2, 0, 3, 2, 3, 6, 1],
+> >     [2, 1, 2, 1, 3, 3, 3, 5, 2, 4],
+> >     [4, 0, 2, 3, 7, 12, 3, 10, 9, 2],
+> >     [3, 7, 7, 2, 3, 3, 6, 2, 4, 3],
+> >     [5, 2, 2, 4, 0, 4, 2, 5, 2, 3],
+> >     [3, 6, 5, 8, 3, 6, 6, 0, 5, 2],
+> >     [2, 2, 6, 3, 4, 4, 2, 2, 4, 7],
+> >     [5, 3, 3, 0, 2, 2, 2, 1, 3, 4],
+> >     [2, 2, 1, 1, 1, 2, 1, 4, 4, 3],
+> >     [2, 1, 4, 1, 1, 1, 0, 0, 2, 0],
+> > ])
+> > decade_smallest = yearly_counts.min(axis=1)
+> > bar_heights = yearly_counts.ravel()
+> > box_heights = np.repeat(decade_smallest, 10)
+> > years = np.arange(1860, 1960)
+> >
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > light_bars = ax.bar(
+> >     years,
+> >     bar_heights,
+> >     width=1,
+> >     color="lightblue",
+> >     label="each year",
+> > )
+> > dark_bars = ax.bar(
+> >     years,
+> >     box_heights,
+> >     width=1,
+> >     color="#0072B2",
+> >     label="decade minimum",
+> > )
+> > x_title = ax.set_xlabel("Year")
+> > y_title = ax.set_ylabel("Discoveries in the year")
+> > key = fig.legend(loc="outside lower center", ncols=2)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1.](measures-integrals_files/figure-html/integral-nonneg-discoveries-r-1.png)](measures-integrals_files/figure-html/integral-nonneg-discoveries-r-1.png "Figure 1: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades.")
+> >
+> > ## Python
+> >
+> > [![One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1.](measures-integrals_files/figure-html/integral-nonneg-discoveries-python-1.png)](measures-integrals_files/figure-html/integral-nonneg-discoveries-python-1.png "Figure 1: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades.")
+> >
+> > Figure 1: The number of discoveries in each year. The light bars have total area 310, which is the [integral](#def-integral-nonneg). The dark boxes have total area 60, which is the [sum](algebra-sums.llms.md#def-summation) for the ten decades.
+
+# 3 Integrals of real-valued functions
+
+> **NOTE:**
+>
 > *Remark 3* (A function in terms of its positive and negative parts). For a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : S \to \mathbb{R}$, with the [positive part](algebra-basics.llms.md#def-positive-negative-parts) and [negative part](algebra-basics.llms.md#def-negative-part), $f = f^{+} - f^{-}$ and $\mathopen{}\left|f\right|\mathclose{} = f^{+} + f^{-}$. ($f^{+}$, $f^{-}$, and $\mathopen{}\left|f\right|\mathclose{}$ are [measurable](#def-measurable-function) when $f$ is [\[3\]](#ref-billingsley1995probability), Theorem 13.3.)
 
 > **NOTE:**
@@ -90,7 +231,7 @@ Last modified: 2026-12-31 12:41:02 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (An integral with positive and negative parts)** For the counting measure $\mu$ on the die rolls $D$, let $f(x) = x - 3$. Its values at $1, \ldots, 6$ are $-2, -1, 0, 1, 2, 3$, so:
+> **Example 4 (An integral with positive and negative parts)** For the counting measure $\mu$ on the die rolls $D$, let $f(x) = x - 3$. Its values at $1, \ldots, 6$ are $-2, -1, 0, 1, 2, 3$, so:
 >
 > - $f^{+}$ has values $0, 0, 0, 1, 2, 3$, and $\int_D f^{+} \, d\mu= 6$ by [Example 2](#exm-integral-nonneg);
 >
@@ -163,13 +304,13 @@ Last modified: 2026-12-31 12:41:02 (PST)
 >
 > ## R
 >
-> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-r-1.png)](measures-integrals_files/figure-html/positive-negative-parts-r-1.png "Figure 1: Let D be the die rolls of Example 3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
+> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-r-1.png)](measures-integrals_files/figure-html/positive-negative-parts-r-1.png "Figure 2: Let D be the die rolls of Example 4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
 >
 > ## Python
 >
-> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-python-1.png)](measures-integrals_files/figure-html/positive-negative-parts-python-1.png "Figure 1: Let D be the die rolls of Example 3. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
+> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-python-1.png)](measures-integrals_files/figure-html/positive-negative-parts-python-1.png "Figure 2: Let D be the die rolls of Example 4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
 >
-> Figure 1: Let $D$ be the die rolls of [Example 3](#exm-integral). The plot shows the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(x) = x - 3$ on $D$, its [positive part](algebra-basics.llms.md#def-positive-negative-parts), and its [negative part](algebra-basics.llms.md#def-negative-part). With the [counting measure](measures-measure-spaces.llms.md#def-counting-measure), each [integral](#def-integral) is the [sum](algebra-sums.llms.md#def-summation) of the bar heights, and $6 - 3 = 3$ is the integral of $f$.
+> Figure 2: Let $D$ be the die rolls of [Example 4](#exm-integral). The plot shows the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(x) = x - 3$ on $D$, its [positive part](algebra-basics.llms.md#def-positive-negative-parts), and its [negative part](algebra-basics.llms.md#def-negative-part). With the [counting measure](measures-measure-spaces.llms.md#def-counting-measure), each [integral](#def-integral) is the [sum](algebra-sums.llms.md#def-summation) of the bar heights, and $6 - 3 = 3$ is the integral of $f$.
 
 > **NOTE:**
 >
@@ -185,9 +326,9 @@ Last modified: 2026-12-31 12:41:02 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Absolutely integrable and not)**
+> **Example 5 (Absolutely integrable and not)**
 >
-> - For the counting measure on the die rolls $D$, $f(x) = x - 3$ ([Example 3](#exm-integral)) is absolutely integrable:
+> - For the counting measure on the die rolls $D$, $f(x) = x - 3$ ([Example 4](#exm-integral)) is absolutely integrable:
 >
 >   $$\begin{aligned}
 >   \int_D \mathopen{}\left|f\right|\mathclose{} \, d\mu&= 2 + 1 + 0 + 1 + 2 + 3 \\

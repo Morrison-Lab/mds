@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 12:41:02 (PST)
+Last modified: 2026-12-31 13:28:34 (PST)
 
 This page moved to [Rank-Nullity and Rank Factorization](https://morrison-lab.github.io/lads/linear-algebra-rank-nullity.html) in the Linear Algebra for Data Science notes.
 
