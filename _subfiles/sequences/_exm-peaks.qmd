@@ -6,10 +6,12 @@
 Let $a_n = \frac{(-1)^n}{n}$.
 @fig-peaks marks the peaks from [the proof](#lem-monotone-subsequence):
 
-- When $n$ is even, $a_n = \frac{1}{n}$.
+- When $n$ is even,
+  $a_n = \frac{1}{n}$.
   Every later term is smaller,
   so $n$ is a peak.
-- When $n$ is odd, $a_n = -\frac{1}{n}$.
+- When $n$ is odd,
+  $a_n = -\frac{1}{n}$.
   The next term is positive,
   so $n$ is not a peak.
 

@@ -6,13 +6,15 @@
 Let $(a_n)$ be a [bounded](#def-bounded) [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers)
 [@wikipedia_monotone_convergence_theorem].
 
-- If $(a_n)$ is [non-decreasing](#def-non-decreasing), it [converges](#def-convergent-sequence) to the [supremum](#def-supremum) of its terms:
+- If $(a_n)$ is [non-decreasing](#def-non-decreasing),
+  it [converges](#def-convergent-sequence) to the [supremum](#def-supremum) of its terms:
 
   $$
   \lim_{n \to \infty} a_n = \sup \cb{a_n : n \in \posints}
   $$ {#eq-monotone-convergence-sup}
 
-- If $(a_n)$ is [non-increasing](#def-non-increasing), it converges to the [infimum](#def-infimum) of its terms:
+- If $(a_n)$ is [non-increasing](#def-non-increasing),
+  it converges to the [infimum](#def-infimum) of its terms:
 
   $$
   \lim_{n \to \infty} a_n = \inf \cb{a_n : n \in \posints}

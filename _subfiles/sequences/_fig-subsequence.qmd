@@ -80,6 +80,7 @@ plt.show()
 :::
 
 The first 16 terms of $\frac{1}{n}$.
-The round dots are the even-numbered terms, which form a [subsequence](#def-subsequence).
+The round dots are the even-numbered terms,
+which form a [subsequence](#def-subsequence).
 
 :::
