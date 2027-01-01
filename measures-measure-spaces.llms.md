@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 15:53:33 (PST)
+Last modified: 2026-12-31 16:18:37 (PST)
 
 # 1 Measures
 
@@ -17,7 +17,7 @@ Last modified: 2026-12-31 15:53:33 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Counting elements is a measure)** The counting function $\mu(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{}$ of [Example 1 in Additivity](measures-additivity.llms.md#exm-finite-additivity), defined on the $\sigma$-algebra of all subsets of $D$ ([Example 1 in Sigma-Algebras](measures-sigma-algebras.llms.md#exm-sigma-algebra)), takes values in $[0, \infty]$, is countably additive ([Example 3 in Additivity](measures-additivity.llms.md#exm-countable-additivity)), and gives $\mu(\emptyset) = 0$, so it is a measure.
+> **Example 1 (Counting elements is a measure)** The counting function $\mu(A) \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{}$ of [Example 1 in Additivity](measures-additivity.llms.md#exm-finite-additivity), defined on the $\sigma$-algebra of all subsets of $D$ ([Example 1 in Sigma-Algebras](measures-sigma-algebras.llms.md#exm-sigma-algebra)), takes values in $[0, \infty]$, is countably additive ([Example 4 in Additivity](measures-additivity.llms.md#exm-countable-additivity)), and gives $\mu(\emptyset) = 0$, so it is a measure.
 
 > **NOTE:**
 >
@@ -243,7 +243,7 @@ Last modified: 2026-12-31 15:53:33 (PST)
 >   &= {\mathopen{}\left\{1, 2, 3, 4, 5, 6\right\}\mathclose{}},
 >   \end{aligned}$$
 >
->   the events are all subsets of $D$, and ${\mathbb{P}\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$. $\mathbb{P}$ is the counting function $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ of [Example 1](#exm-measure) divided by $6$. So ${\mathbb{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = 0$, and $\mathbb{P}$ is countably additive, because each sum in [Example 3 in Additivity](measures-additivity.llms.md#exm-countable-additivity) has at most six nonzero terms, and dividing a finite sum by $6$ divides each term by $6$. It is a probability measure, since
+>   the events are all subsets of $D$, and ${\mathbb{P}\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}\mathopen{}\left|A\right|\mathclose{} / 6$. $\mathbb{P}$ is the counting function $\mu(A) = \mathopen{}\left|A\right|\mathclose{}$ of [Example 1](#exm-measure) divided by $6$. So ${\mathbb{P}\mathopen{}\left(\emptyset\right)\mathclose{}} = 0$, and $\mathbb{P}$ is countably additive, because each sum in [Example 4 in Additivity](measures-additivity.llms.md#exm-countable-additivity) has at most six nonzero terms, and dividing a finite sum by $6$ divides each term by $6$. It is a probability measure, since
 >
 >   $$\begin{aligned}
 >   {\mathbb{P}\mathopen{}\left(D\right)\mathclose{}} &= 6/6 \\
