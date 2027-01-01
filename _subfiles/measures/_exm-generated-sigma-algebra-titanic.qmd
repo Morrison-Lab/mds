@@ -22,6 +22,7 @@ stopifnot(
 The [`Titanic`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html) data in R
 give the number of people aboard the ship
 in first class, in second class, in third class and in the crew.
+These four numbers are a first record, by group.
 Let $S$ be the [set](@mcs:def-set) of these four groups:
 
 $$
@@ -52,7 +53,7 @@ The second record gives the number of people in the groups of each of these sets
 
 The set $\set{\text{1st}}$ is not in $\gensalg{\coll}$,
 and the second record cannot give its number.
-@fig-generated-sigma-algebra-titanic compares the two records.
+@fig-generated-sigma-algebra-titanic compares the first record with the second.
 
 {{< include /mds/_subfiles/measures/_fig-generated-sigma-algebra-titanic.qmd >}}
 
