@@ -1,0 +1,71 @@
+```{r}
+#| label: fig-differentiable-quotients
+#| fig-cap: >-
+#|   Two [difference quotients](#def-difference-quotient) as functions of the step.
+#|   Left: the square function at 3, whose quotient approaches 6.
+#|   Right: the cube root function at 0, whose quotient grows without bound.
+#|   The open circle marks the height that the left curve approaches
+#|   but does not reach at step 0, where the quotient is not defined.
+#| fig-alt: >-
+#|   Two panels with the step from minus 1 to 1 on the horizontal axis.
+#|   On the left, a straight line rises from 5 to 7,
+#|   with an open circle at step 0 and height 6.
+#|   On the right, two curves start at height 1 at steps minus 1 and 1
+#|   and rise steeply toward step 0, leaving the top of the panel.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+quotient_step_size <- 0.01
+quotient_steps <- seq(
+  from = quotient_step_size,
+  to = 1,
+  by = quotient_step_size
+)
+square_name <- "Square function at 3"
+root_name <- "Cube root function at 0"
+quotient_levels <- c(square_name, root_name)
+quotient_curves <- tidyr::expand_grid(
+  size = quotient_steps,
+  side = c(-1, 1),
+  panel = quotient_levels
+) |>
+  dplyr::mutate(
+    step = side * size,
+    quotient = dplyr::if_else(
+      condition = panel == square_name,
+      true = 6 + step,
+      false = size^(-2 / 3)
+    ),
+    panel = factor(
+      x = panel,
+      levels = quotient_levels
+    )
+  )
+quotient_gap <- tibble::tibble(
+  step = 0,
+  quotient = 6,
+  panel = factor(
+    x = square_name,
+    levels = quotient_levels
+  )
+)
+step_label <- "Step, h"
+quotient_label <- "Difference quotient"
+
+quotient_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = step, y = quotient, group = side) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(
+    data = quotient_gap,
+    mapping = ggplot2::aes(group = NULL),
+    shape = "circle filled",
+    fill = "white",
+    size = 3
+  ) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = step_label,
+    y = quotient_label
+  )
+```

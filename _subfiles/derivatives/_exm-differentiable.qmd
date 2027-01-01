@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, c and h are the functions, their input, the point and the step that every definition on this page uses -->
+
 :::{#exm-differentiable}
 #### A differentiable function, and a limit that is not finite
 
@@ -19,7 +21,7 @@
   &= 6 + h
   && \text{(divide by } h \ne 0 \text{)}
   \ea
-  $$
+  $$ {#eq-differentiable-square-at-3}
 
   which tends to the finite limit $f'(3) = 6$ as $h \to 0$.
 - $g(x) = \sqrt[3]{x}$ is not differentiable at $c = 0$:
@@ -34,5 +36,9 @@
 
   grows without bound as $h \to 0$,
   so the limit is not finite.
+
+@fig-differentiable-quotients draws both difference quotients.
+
+{{< include /mds/_subfiles/derivatives/_fig-differentiable-quotients.qmd >}}
 
 :::
