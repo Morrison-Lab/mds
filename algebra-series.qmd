@@ -1,0 +1,67 @@
+---
+title: "Convergence of Series"
+format:
+  html: default
+  revealjs:
+    output-file: algebra-series-slides.html
+  pdf:
+    output-file: algebra-series-handout.pdf
+  docx:
+    output-file: algebra-series.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Series of real numbers {#sec-convergent-series}
+
+{{< include /mds/_subfiles/series/_def-convergent-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_exm-convergent-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_lem-terms-vanish.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_exm-harmonic-series.qmd >}}
+
+# Comparison {#sec-comparison-test}
+
+{{< include /mds/_subfiles/series/_thm-comparison-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_exm-comparison-test.qmd >}}
+
+# Absolute convergence {#sec-absolute-convergence}
+
+{{< include /mds/_subfiles/series/_def-absolutely-convergent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_exm-absolutely-convergent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_thm-absolute-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_exm-absolute-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_def-conditionally-convergent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/series/_exm-conditionally-convergent.qmd >}}

@@ -70,6 +70,7 @@ website:
           - algebra-sums.qmd
           - algebra-polynomials.qmd
           - algebra-sequences.qmd
+          - algebra-series.qmd
           - algebra-exponentials.qmd
           - algebra-trigonometry.qmd
           - algebra-complex.qmd
@@ -129,6 +130,7 @@ website:
           - algebra-sums.qmd
           - algebra-polynomials.qmd
           - algebra-sequences.qmd
+          - algebra-series.qmd
           - algebra-exponentials.qmd
           - algebra-trigonometry.qmd
           - algebra-complex.qmd

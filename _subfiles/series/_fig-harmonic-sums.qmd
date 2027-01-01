@@ -1,0 +1,101 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+::: {#fig-harmonic-sums}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: harmonic-sums-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Round dots for the partial sums and triangles for the lower
+#|   bound, for 0 to 10 groups. Both rise in nearly straight lines.
+#|   The partial sums reach 7.5 after 1024 terms, and the lower
+#|   bound reaches 6.
+group_ticks <- c(0, 2, 4, 6, 8, 10)
+harmonic_sums <- tibble::tibble(index = 1:1024) |>
+  dplyr::mutate(
+    term = 1 / index,
+    partial_sum = cumsum(term),
+    groups = log2(index)
+  ) |>
+  dplyr::filter(groups %% 1 == 0)
+sum_rows <- harmonic_sums |>
+  dplyr::transmute(
+    groups,
+    height = partial_sum,
+    quantity = "partial sum"
+  )
+bound_rows <- harmonic_sums |>
+  dplyr::transmute(
+    groups,
+    height = 1 + groups / 2,
+    quantity = "lower bound"
+  )
+dot_colours <- c("#D55E00", "#0072B2")
+dot_shapes <- c(17, 16)
+sum_rows |>
+  dplyr::bind_rows(bound_rows) |>
+  labelled::set_variable_labels(
+    groups = "Number of groups, k",
+    height = "Sum",
+    quantity = "Dots"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = groups,
+    y = height,
+    colour = quantity,
+    shape = quantity
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_x_continuous(breaks = group_ticks) +
+  ggplot2::scale_colour_manual(values = dot_colours) +
+  ggplot2::scale_shape_manual(values = dot_shapes) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: harmonic-sums-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Round dots for the partial sums and triangles for the lower
+#|   bound, for 0 to 10 groups. Both rise in nearly straight lines.
+#|   The partial sums reach 7.5 after 1024 terms, and the lower
+#|   bound reaches 6.
+import itertools
+
+import matplotlib.pyplot as plt
+
+terms = [1 / i for i in range(1, 1025)]
+running_sums = itertools.accumulate(terms)
+partial_sums = list(running_sums)
+groups = range(11)
+grouped_sums = [partial_sums[2**k - 1] for k in groups]
+lower_bounds = [1 + k / 2 for k in groups]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(groups, lower_bounds, "^", color="#D55E00", label="lower bound")
+ax.plot(groups, grouped_sums, "o", color="#0072B2", label="partial sum")
+ax.set_xlabel("Number of groups, k")
+ax.set_ylabel("Sum")
+fig.legend(loc="outside lower center", ncols=2, title="Dots")
+plt.show()
+```
+
+:::
+
+The [partial sums](#def-partial-sum) of $\frac{1}{i}$ after $2^k$ terms (round dots)
+and their [lower bounds](#def-lower-bound) $1 + \frac{k}{2}$ (triangles).
+Each group has twice as many terms as the one before it,
+and the partial sum goes up by at least $\frac{1}{2}$ each time.
+The horizontal axis is labeled at every second number,
+because more labels would crowd it.
+
+:::

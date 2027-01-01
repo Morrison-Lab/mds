@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#thm-comparison-test}
+#### Comparison test: a series with smaller non-negative terms also converges
+
+Let $a_1, a_2, \ldots$ and $b_1, b_2, \ldots$ be [sequences](@mcs:def-sequence) of non-negative [real numbers](@mcs:def-real-numbers).
+Suppose that no $a_i$ is larger than $b_i$: $a_i \le b_i$ [for every](@mcs:def-universal-quantifier) $i$.
+If the [series](#def-infinite-sum) of the larger terms [converges](#def-convergent-series),
+then the series of the smaller terms converges to a [sum](#def-infinite-sum) that is no larger
+[@wikipedia_direct_comparison_test]:
+
+$$
+\sumto{i}{\infty} a_i \le \sumto{i}{\infty} b_i
+$$ {#eq-comparison-test}
+
+:::
+
+::: proof
+
+Let $s_n$ be the [partial sums](#def-partial-sum) of the smaller terms,
+and let $t_n$ be those of the larger terms.
+Let $T$ be the [sum](#def-infinite-sum) of the larger terms.
+No term is negative,
+so [the partial sums never go down](#lem-nonneg-series).
+A [non-decreasing sequence](#def-non-decreasing) never goes above its [limit](#def-sequence-limit).
+So
+
+$$
+\ba
+s_n
+&\le t_n
+\\
+&\le T.
+\ea
+$$ {#eq-prf-comparison-test}
+
+The [sequence](@mcs:def-sequence) $(s_n)$ is [non-decreasing](#def-non-decreasing) and [bounded](#def-bounded).
+So [it converges](#thm-monotone-convergence) to the [supremum](#def-supremum) of its terms.
+$T$ is an [upper bound](#def-upper-bound) of those terms,
+and the supremum is the smallest upper bound,
+so the supremum is at most $T$.
+
+:::

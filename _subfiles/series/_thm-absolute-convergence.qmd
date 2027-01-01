@@ -1,0 +1,50 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#thm-absolute-convergence}
+#### An absolutely convergent series converges
+
+Let $a_1, a_2, \ldots$ be a [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers) whose [series](#def-infinite-sum) is [absolutely convergent](#def-absolutely-convergent).
+Then the series itself [converges](#def-convergent-series)
+[@wikipedia_absolute_convergence]:
+there is a real number $L$ with
+
+$$
+\sumto{i}{\infty} a_i = L.
+$$ {#eq-absolute-convergence}
+
+:::
+
+::: proof
+
+Let $b_i \eqdef a_i + \abs{a_i}$.
+It is $0$ for a negative $a_i$.
+Otherwise it is $2 \abs{a_i}$.
+So $b_i$ lies between $0$ and $2 \abs{a_i}$:
+
+$$
+b_i \in [0, 2 \abs{a_i}]
+$$ {#eq-prf-absolute-terms}
+
+The [series](#def-infinite-sum) of the terms $2 \abs{a_i}$ [converges](#def-convergent-series),
+since each of its [partial sums](#def-partial-sum) is twice a partial sum of the series of [absolute values](#def-absolute-value).
+So [the series of the terms $b_i$ converges](#thm-comparison-test).
+
+Let $s_n$, $u_n$, and $v_n$ be the partial sums for the terms $a_i$, $b_i$, and $\abs{a_i}$.
+Each $a_i$ is $b_i - \abs{a_i}$.
+So each $s_n$ is $u_n - v_n$.
+Let $U$ and $V$ be the [limits](#def-sequence-limit) of $(u_n)$ and $(v_n)$, and let $\tolout > 0$.
+From some [index](@mcs:def-index-set) on, $u_n$ is within $\frac{\tolout}{2}$ of $U$,
+and $v_n$ is within $\frac{\tolout}{2}$ of $V$:
+
+$$
+\ba
+\abs{s_n - (U - V)}
+&\le \abs{u_n - U} + \abs{v_n - V}
+\\
+&< \tolout
+\ea
+$$ {#eq-prf-absolute-limit}
+
+So $(s_n)$ [converges](#def-convergent-sequence) to $U - V$.
+
+:::

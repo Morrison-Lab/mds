@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#exm-convergent-series}
+#### A series whose terms change sign
+
+Each term of the [sequence](@mcs:def-sequence) $1, -\frac{1}{2}, \frac{1}{4}, -\frac{1}{8}, \ldots$ is $-\frac{1}{2}$ times the term before it:
+
+$$
+a_i \eqdef \paren{-\frac{1}{2}}^{i-1}
+$$ {#eq-halving-terms}
+
+The terms of $-\frac{1}{2} s_n$ are those of the [partial sum](#def-partial-sum) $s_n$, moved one place along.
+So $s_n + \frac{1}{2} s_n$ keeps only the first term of $s_n$ and the last term of the moved copy:
+
+$$
+\frac{3}{2} s_n = 1 - \paren{-\frac{1}{2}}^{n}
+$$ {#eq-halving-shift}
+
+The [power](#def-power) goes to zero.
+So the [series](#def-infinite-sum) [converges](#def-convergent-series):
+
+$$
+\sumto{i}{\infty} \paren{-\frac{1}{2}}^{i-1} = \frac{2}{3}
+$$ {#eq-halving-sum}
+
+@fig-halving-sums shows the [partial sums](#def-partial-sum) on alternate sides of $\frac{2}{3}$.
+
+{{< include /mds/_subfiles/series/_fig-halving-sums.qmd >}}
+
+:::

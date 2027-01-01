@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#def-absolutely-convergent}
+#### Absolutely convergent series
+
+Let $a_1, a_2, \ldots$ be a [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers).
+Its [series](#def-infinite-sum) is **absolutely convergent**
+if the series of the [absolute values](#def-absolute-value) of the terms [converges](#def-convergent-series)
+[@wikipedia_absolute_convergence; @wiktionary_absolutely_convergent]:
+
+$$
+\sumto{i}{\infty} \abs{a_i} < \infty
+$$ {#eq-absolutely-convergent}
+
+<!-- def-prose-ok: the condition is an inequality, which the display states -->
+
+:::

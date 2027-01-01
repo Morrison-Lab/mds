@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#def-convergent-series}
+#### Convergent series
+
+Let $a_1, a_2, \ldots$ be a [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers),
+with [partial sums](#def-partial-sum) $s_n$.
+If the partial sums [converge](#def-convergent-sequence),
+then the [series](#def-infinite-sum) of the terms is a **convergent series**,
+and its [sum](#def-infinite-sum) is the [limit](#def-sequence-limit) of the partial sums
+[@wikipedia_convergent_series; @wiktionary_convergent_series]:
+
+$$
+\sumto{i}{\infty} a_i \eqdef \lim_{n \to \infty} s_n
+$$ {#eq-convergent-series}
+
+Otherwise, the series [diverges](#def-divergent-sequence).
+
+:::

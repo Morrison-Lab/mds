@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#exm-absolutely-convergent}
+#### Signs chosen by a coin
+
+Toss a coin once for each [positive integer](@mcs:def-positive-integer) $i$.
+Let $a_i$ be $\frac{1}{2^i}$ after a head and $-\frac{1}{2^i}$ after a tail.
+The [absolute values](#def-absolute-value) do not depend on the coin:
+
+$$
+\sumto{i}{\infty} \abs{a_i} = \sumto{i}{\infty} \frac{1}{2^i}
+$$ {#eq-coin-absolute}
+
+[The sum on the right is](#exm-comparison-test) $1$.
+So the [series](#def-infinite-sum) of the terms $a_i$ is [absolutely convergent](#def-absolutely-convergent),
+whatever the coin shows.
+@fig-coin-sums shows the [partial sums](#def-partial-sum) for five [sequences](@mcs:def-sequence) of tosses.
+
+{{< include /mds/_subfiles/series/_fig-coin-sums.qmd >}}
+
+:::

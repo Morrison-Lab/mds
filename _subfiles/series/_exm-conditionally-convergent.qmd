@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#exm-conditionally-convergent}
+#### The harmonic series with alternating signs
+
+Give the terms of the [harmonic series](#exm-harmonic-series) alternating signs:
+
+$$
+\sumto{i}{\infty} \frac{(-1)^{i+1}}{i} = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots
+$$ {#eq-alternating-harmonic}
+
+The [absolute values](#def-absolute-value) are the terms of the harmonic series, whose [series](#def-infinite-sum) [diverges](#def-divergent-sequence).
+So this series is not [absolutely convergent](#def-absolutely-convergent).
+@fig-alternating-sums shows that it still [converges](#def-convergent-series):
+
+- After an even number of terms, the [partial sum](#def-partial-sum) is a [sum](#def-summation) of pairs,
+  $\paren{1 - \frac{1}{2}} + \paren{\frac{1}{3} - \frac{1}{4}} + \cdots$.
+  Each pair is positive.
+  So these partial sums go up.
+- The same partial sums are $1 - \paren{\frac{1}{2} - \frac{1}{3}} - \paren{\frac{1}{4} - \frac{1}{5}} - \cdots$.
+  Every number subtracted from $1$ is positive.
+  So these partial sums stay below $1$.
+  So [they converge](#thm-monotone-convergence).
+- After an odd number $n$ of terms,
+  the partial sum is the one before it plus $\frac{1}{n}$.
+  The added term goes to zero.
+  So these partial sums have the same [limit](#def-sequence-limit).
+
+The limit is $\logf{2} \approx 0.693$ [@wikipedia_conditional_convergence].
+So the series is [conditionally convergent](#def-conditionally-convergent).
+
+{{< include /mds/_subfiles/series/_fig-alternating-sums.qmd >}}
+
+:::
