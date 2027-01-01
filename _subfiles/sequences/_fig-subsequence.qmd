@@ -30,6 +30,7 @@ marked_terms <- tibble::tibble(index = 1:16) |>
     kind = "Terms"
   )
 
+term_colours <- c("#0072B2", "#D55E00")
 marked_terms |>
   ggplot2::ggplot() +
   ggplot2::aes(
@@ -39,9 +40,7 @@ marked_terms |>
     shape = kind
   ) +
   ggplot2::geom_point(size = 2) +
-  ggplot2::scale_colour_manual(
-    values = c("#0072B2", "#D55E00")
-  ) +
+  ggplot2::scale_colour_manual(values = term_colours) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
@@ -62,8 +61,16 @@ even_terms = [1 / n for n in even_indices]
 odd_terms = [1 / n for n in odd_indices]
 
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
-ax.plot(even_indices, even_terms, "o", color="#0072B2", label="in the subsequence")
-ax.plot(odd_indices, odd_terms, "^", color="#D55E00", label="not in the subsequence")
+ax.plot(
+    even_indices, even_terms, "o", color="#0072B2", label="in the subsequence"
+)
+ax.plot(
+    odd_indices,
+    odd_terms,
+    "^",
+    color="#D55E00",
+    label="not in the subsequence",
+)
 ax.set_xlabel("Index, n")
 ax.set_ylabel("Term of the sequence")
 fig.legend(loc="outside lower center", ncols=2, title="Terms")

@@ -4,7 +4,7 @@
 #### The peaks of an alternating sequence
 
 Let $a_n = \frac{(-1)^n}{n}$.
-@fig-peaks marks the peaks from [the proof](#thm-monotone-subsequence):
+@fig-peaks marks the peaks from [the proof](#lem-monotone-subsequence):
 
 - When $n$ is even, $a_n = \frac{1}{n}$.
   Every later term is smaller,

@@ -73,7 +73,7 @@ plt.show()
 :::
 
 The first thirty [partial sums](#def-partial-sum) of $\frac{1}{i^2}$ (dots).
-They never go down and stay below the [upper bound](#def-upper-bound) $2$ (dotted [line](@lads:def-hyperplane)),
+They never go down and stay below the [upper bound](#def-upper-bound) $2$ (dotted [line](@lads:def-hyperplane)), <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
 so they [converge](#def-convergent-sequence).
 The dashed line is their [limit](#def-sequence-limit), $\frac{\pi^2}{6}$.
 

@@ -48,7 +48,7 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/sequences/_thm-monotone-subsequence.qmd >}}
+{{< include /mds/_subfiles/sequences/_lem-monotone-subsequence.qmd >}}
 
 {{< slidebreak >}}
 

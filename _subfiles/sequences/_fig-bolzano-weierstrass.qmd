@@ -31,6 +31,8 @@ jumping_terms <- tibble::tibble(index = 1:24) |>
     parity = "Terms"
   )
 
+limits <- c(-1, 1)
+term_colours <- c("#0072B2", "#D55E00")
 jumping_terms |>
   ggplot2::ggplot() +
   ggplot2::aes(
@@ -40,13 +42,11 @@ jumping_terms |>
     shape = parity
   ) +
   ggplot2::geom_hline(
-    yintercept = c(-1, 1),
+    yintercept = limits,
     linetype = "dashed"
   ) +
   ggplot2::geom_point(size = 2) +
-  ggplot2::scale_colour_manual(
-    values = c("#0072B2", "#D55E00")
-  ) +
+  ggplot2::scale_colour_manual(values = term_colours) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
@@ -86,6 +86,6 @@ The first 24 terms of $(-1)^n \paren{1 + \frac{1}{n}}$.
 The [sequence](@mcs:def-sequence) [diverges](#def-divergent-sequence),
 but its even-numbered terms (round dots) [converge](#def-convergent-sequence) to $1$
 and its odd-numbered terms (triangles) converge to $-1$.
-The dashed [lines](@lads:def-hyperplane) are the two [limits](#def-sequence-limit).
+The dashed [lines](@lads:def-hyperplane) are the two [limits](#def-sequence-limit). <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
 
 :::

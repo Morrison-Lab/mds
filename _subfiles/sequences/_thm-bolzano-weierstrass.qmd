@@ -15,7 +15,7 @@ $$ {#eq-bolzano-weierstrass}
 :::
 
 ::: proof
-[The sequence has a monotone subsequence](#thm-monotone-subsequence).
+[The sequence has a monotone subsequence](#lem-monotone-subsequence).
 The terms of that [subsequence](#def-subsequence) are terms of $(a_n)$,
 so the subsequence is [bounded](#def-bounded) too.
 [A bounded monotone sequence converges](#thm-monotone-convergence),

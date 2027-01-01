@@ -44,7 +44,7 @@ $$ {#eq-prf-monotone-convergence}
 
 <!-- check-ball-neighborhoods: allow: this is the condition in the definition of the limit of a sequence -->
 So $\abs{a_n - L} < \tolout$ for every $n \ge N$.
-By the definition of a [limit](#def-sequence-limit), the sequence converges to $L$.
+By the definition of a [limit](#def-sequence-limit), the [sequence](@mcs:def-sequence) [converges](#def-convergent-sequence) to $L$.
 
 Now suppose that $(a_n)$ is [non-increasing](#def-non-increasing).
 The [sequence](@mcs:def-sequence) $(-a_n)$ is non-decreasing and [bounded](#def-bounded),

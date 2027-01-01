@@ -39,7 +39,8 @@ $$
 s_n \le 1 + 1 - \frac{1}{n}
 $$ {#eq-reciprocal-squares-bound}
 
-Since $\frac{1}{n} > 0$, every $s_n$ is less than $2$.
+Since $\frac{1}{n} > 0$,
+every $s_n$ is less than $2$.
 So $(s_n)$ is [bounded](#def-bounded),
 and [it converges](#thm-monotone-convergence).
 [That theorem](#thm-monotone-convergence) does not give a [formula](@mcs:def-closed-form-expression) for the [limit](#def-sequence-limit).

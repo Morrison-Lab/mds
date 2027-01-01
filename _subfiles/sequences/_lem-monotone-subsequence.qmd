@@ -1,6 +1,6 @@
 <!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
 
-:::{#thm-monotone-subsequence}
+:::{#lem-monotone-subsequence}
 #### Every sequence of real numbers has a monotone subsequence
 
 Let $(a_n)$ be a [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers).
@@ -19,12 +19,14 @@ $$ {#eq-monotone-subsequence}
 :::
 
 ::: proof
-Say that the [index](@mcs:def-index-set) $n$ is a *peak* if no later term is larger:
+Say that the [index](@mcs:def-index-set) $n$ is a *peak*
+if no later term is larger:
 $a_n \ge a_m$ for every $m > n$.
 
 - **Infinitely many peaks.**
   Let $n_1, n_2, \ldots$ be the peaks in increasing order.
-  Each $n_k$ is a peak and $n_{k+1}$ comes later,
+  Each $n_k$ is a peak
+  and $n_{k+1}$ comes later,
   so the term $a_{n_{k+1}}$ is at most as large as $a_{n_k}$.
   The [subsequence](#def-subsequence) $(a_{n_k})$ is [non-increasing](#def-non-increasing).
 - **[Finitely many](@mcs:def-finite-set) peaks, or none.**

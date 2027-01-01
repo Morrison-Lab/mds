@@ -31,6 +31,7 @@ marked_terms <- tibble::tibble(index = 1:16) |>
     kind = "Terms"
   )
 
+term_colours <- c("#0072B2", "#D55E00")
 marked_terms |>
   ggplot2::ggplot() +
   ggplot2::aes(
@@ -40,9 +41,7 @@ marked_terms |>
     shape = kind
   ) +
   ggplot2::geom_point(size = 2) +
-  ggplot2::scale_colour_manual(
-    values = c("#0072B2", "#D55E00")
-  ) +
+  ggplot2::scale_colour_manual(values = term_colours) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
