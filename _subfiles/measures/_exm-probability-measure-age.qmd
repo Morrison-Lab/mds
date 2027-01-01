@@ -1,0 +1,76 @@
+<!-- check-literal-math-letters: ignore-file: A is the letter of the definition for a set, and the example introduces it -->
+
+:::{#exm-probability-measure-age}
+#### Shares of cases and of controls by age
+
+```{r}
+#| include: false
+age_counts <- datasets::esoph |>
+  dplyr::summarize(
+    cases = sum(ncases),
+    controls = sum(ncontrols),
+    .by = agegp
+  )
+older_counts <- age_counts |>
+  dplyr::filter(agegp >= "55-64")
+n_cases <- sum(age_counts$cases)
+n_controls <- sum(age_counts$controls)
+older_cases <- older_counts$cases
+older_controls <- older_counts$controls
+case_share <- sum(older_cases) / n_cases
+control_share <- sum(older_controls) / n_controls
+stopifnot(
+  nrow(age_counts) == 6,
+  abs(case_share - 0.72) < 1e-12,
+  nrow(older_counts) == 3
+)
+```
+
+The [`esoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/esoph.html) data in R
+come from a study of cancer of the esophagus.
+They give the age group of `r n_cases` people with the cancer, the cases,
+and of `r n_controls` people without it, the controls.
+Let $\samplespace$ be the [set](@mcs:def-set) of the six age groups,
+and let $\events$ hold all its [subsets](@mcs:def-subset).
+
+For a set $A$ of age groups:
+
+- let $\P_1\paren{A}$ be the share of the cases whose age group is in $A$;
+- let $\P_0\paren{A}$ be the share of the controls whose age group is in $A$.
+
+Both are [probability measures](#def-probability-measure) on the same [measurable space](#def-measurable-space).
+Each is a count divided by its total,
+so it is [countably additive](#def-countable-additivity)
+and gives $\samplespace$ the value 1.
+
+Let $A$ be the set of the three oldest groups.
+They cover ages 55 and up.
+The cases give it the value
+
+$$
+\ba
+\P_1\paren{A}
+&= \frac{`r older_cases[1]` + `r older_cases[2]` + `r older_cases[3]`}{`r n_cases`}
+&& \text{(count the cases)} \\
+&= `r formatC(case_share, format = "f", digits = 2)`.
+&& \text{(divide)}
+\ea
+$$ {#eq-age-cases}
+
+The controls give the same set the value
+
+$$
+\ba
+\P_0\paren{A}
+&= \frac{`r older_controls[1]` + `r older_controls[2]` + `r older_controls[3]`}{`r n_controls`}
+&& \text{(count the controls)} \\
+&\approx `r formatC(control_share, format = "f", digits = 2)`.
+&& \text{(divide)}
+\ea
+$$ {#eq-age-controls}
+
+@fig-probability-measure-age shows both [measures](#def-measure).
+
+{{< include /mds/_subfiles/measures/_fig-probability-measure-age.qmd >}}
+
+:::
