@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 15:28:33 (PST)
+Last modified: 2026-12-31 15:53:33 (PST)
 
 This page moved to [Matrix Multiplication](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html) in the Linear Algebra for Data Science notes.
 
