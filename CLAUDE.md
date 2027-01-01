@@ -117,6 +117,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   If yours cannot, say so in the PR.
 - **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`). Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
+  That check reads only `DESCRIPTION`, `man/`, `vignettes/`, and the Markdown files at the root.
+  `check-typos.yml` covers the pages: it flags known misspellings on the lines a pull request adds.
+  A word that it misreads goes in `_typos.toml`.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
 - **A book with no DOI**: add its key to `exclude-keys` in `.github/workflows/check-bibliography-dois.yml` in the same PR as its `references.bib` entry and citations (mds#635).
