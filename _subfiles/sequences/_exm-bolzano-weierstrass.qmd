@@ -12,9 +12,9 @@ because its terms keep jumping between numbers above $1$ and numbers below $-1$.
 [It still has a convergent subsequence](#thm-bolzano-weierstrass).
 @fig-bolzano-weierstrass shows two:
 
-- The even-numbered terms are $a_{2k} = 1 + \frac{1}{2k}$.
+- The even-numbered terms are the numbers $1 + \frac{1}{2k}$.
   They are [non-increasing](#def-non-increasing) and [converge](#def-convergent-sequence) to $1$.
-- The odd-numbered terms are $a_{2k-1} = -1 - \frac{1}{2k - 1}$.
+- The odd-numbered terms are the numbers $-1 - \frac{1}{2k - 1}$.
   They are [non-decreasing](#def-non-decreasing) and converge to $-1$.
 
 So different [subsequences](#def-subsequence) can have different [limits](#def-sequence-limit).

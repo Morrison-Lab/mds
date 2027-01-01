@@ -86,6 +86,6 @@ The first 24 terms of $(-1)^n \paren{1 + \frac{1}{n}}$.
 The [sequence](@mcs:def-sequence) [diverges](#def-divergent-sequence),
 but its even-numbered terms (round dots) [converge](#def-convergent-sequence) to $1$
 and its odd-numbered terms (triangles) converge to $-1$.
-The dashed lines are the two [limits](#def-sequence-limit).
+The dashed [lines](@lads:def-hyperplane) are the two [limits](#def-sequence-limit).
 
 :::

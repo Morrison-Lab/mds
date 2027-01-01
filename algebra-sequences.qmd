@@ -52,6 +52,10 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/sequences/_exm-peaks.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/sequences/_thm-bolzano-weierstrass.qmd >}}
 
 {{< slidebreak >}}

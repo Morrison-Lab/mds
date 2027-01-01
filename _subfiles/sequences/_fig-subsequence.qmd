@@ -1,0 +1,78 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+::: {#fig-subsequence}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: subsequence-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Terms 1/n for n from 1 to 16, falling from 1 toward 0.
+#|   The even-numbered terms, drawn as round dots, are the
+#|   subsequence. The odd-numbered terms are triangles.
+marked_terms <- tibble::tibble(index = 1:16) |>
+  dplyr::mutate(
+    term = 1 / index,
+    kind = dplyr::if_else(
+      index %% 2 == 0,
+      "in the subsequence",
+      "not in the subsequence"
+    )
+  ) |>
+  labelled::set_variable_labels(
+    index = "Index, n",
+    term = "Term of the sequence",
+    kind = "Terms"
+  )
+
+marked_terms |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = term,
+    colour = kind,
+    shape = kind
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_colour_manual(
+    values = c("#0072B2", "#D55E00")
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: subsequence-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Terms 1/n for n from 1 to 16, falling from 1 toward 0.
+#|   The even-numbered terms, drawn as round dots, are the
+#|   subsequence. The odd-numbered terms are triangles.
+import matplotlib.pyplot as plt
+
+even_indices = range(2, 17, 2)
+odd_indices = range(1, 16, 2)
+even_terms = [1 / n for n in even_indices]
+odd_terms = [1 / n for n in odd_indices]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(even_indices, even_terms, "o", color="#0072B2", label="in the subsequence")
+ax.plot(odd_indices, odd_terms, "^", color="#D55E00", label="not in the subsequence")
+ax.set_xlabel("Index, n")
+ax.set_ylabel("Term of the sequence")
+fig.legend(loc="outside lower center", ncols=2, title="Terms")
+plt.show()
+```
+
+:::
+
+The first 16 terms of $\frac{1}{n}$.
+The round dots are the even-numbered terms, which form a [subsequence](#def-subsequence).
+
+:::

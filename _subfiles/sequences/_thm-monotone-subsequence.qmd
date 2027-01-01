@@ -25,7 +25,7 @@ $a_n \ge a_m$ for every $m > n$.
 - **Infinitely many peaks.**
   Let $n_1, n_2, \ldots$ be the peaks in increasing order.
   Each $n_k$ is a peak and $n_{k+1}$ comes later,
-  so $a_{n_k} \ge a_{n_{k+1}}$.
+  so the term $a_{n_{k+1}}$ is at most as large as $a_{n_k}$.
   The [subsequence](#def-subsequence) $(a_{n_k})$ is [non-increasing](#def-non-increasing).
 - **[Finitely many](@mcs:def-finite-set) peaks, or none.**
   Let $n_1$ be an index after the last peak.
