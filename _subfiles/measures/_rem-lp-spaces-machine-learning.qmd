@@ -19,7 +19,7 @@ In probability, statistics, and machine learning, $L^p$ spaces structure the geo
    (all other $L^p$ spaces fail the parallelogram law).
    The completeness of $L^2$ makes it a Hilbert space.
    <!-- check-literal-math-letters: allow: L names the function space here -->
-   In regression, the conditional expectation $\condE{\Outvar}{\Predvar}$ is the orthogonal projection of $\Outvar \in L^2$
+   In regression, the conditional expectation $\condE{\Outvar}{\Predvar}$ is the [orthogonal projection](@lads:def-orthogonal-projection) of $\Outvar \in L^2$ <!-- check-forward-crossrefs: allow: this remark names uses of the spaces in later subjects -->
    onto the closed subspace of $L^2$ functions measurable with respect to $X$,
    minimizing the population mean squared error (pMSE) $\norm{Y - g(X)}_2^2$.
 
