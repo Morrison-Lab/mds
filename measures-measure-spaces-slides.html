@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:40:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 17:01:30 (PST)</p>
 </section><section class="slide level2"></section><section id="measures" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Measures</h2>
 </section><section class="slide level2"><div id="def-measure" class="theorem definition">
@@ -618,6 +618,130 @@ A_2 &amp;= A_3 \\
 <li><p>Lebesgue measure on <span class="math inline">\([0, 1]\)</span> is a probability measure, because <span class="math inline">\(\lambda([0, 1]) = 1\)</span> (<a href="#/exm-lebesgue-measure" class="quarto-xref">Example&nbsp;5</a>).</p></li>
 <li><p>The counting measure on <span class="math inline">\(D\)</span> is not a probability measure, because it gives <span class="math inline">\(D\)</span> the value <span class="math inline">\(6\)</span>.</p></li>
 </ul>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: A is the letter of the definition for a set, and the example introduces it --><div id="exm-probability-measure-age" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Shares of cases and of controls by age)</strong></span> The <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/esoph.html"><code>esoph</code></a> data in R come from a study of cancer of the esophagus. They give the age group of 200 people with the cancer, the cases, and of 775 people without it, the controls. Let <span class="math inline">\(\Omega\)</span> be the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of the six age groups, and let <span class="math inline">\(\mathcal{F}\)</span> hold all its <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset" class="cross-site-xref">subsets</a>.</p>
+<p>For a set <span class="math inline">\(A\)</span> of age groups:</p>
+<ul>
+<li>let <span class="math inline">\(\mathbb{P}_1\mathopen{}\left(A\right)\mathclose{}\)</span> be the share of the cases whose age group is in <span class="math inline">\(A\)</span>;</li>
+<li>let <span class="math inline">\(\mathbb{P}_0\mathopen{}\left(A\right)\mathclose{}\)</span> be the share of the controls whose age group is in <span class="math inline">\(A\)</span>.</li>
+</ul>
+<p>Both are <a href="#/def-probability-measure">probability measures</a> on the same <a href="#/def-measurable-space">measurable space</a>. Each is a count divided by its total, so it is <a href="./measures-additivity.html#def-countable-additivity">countably additive</a> and gives <span class="math inline">\(\Omega\)</span> the value 1.</p>
+<p>Let <span class="math inline">\(A\)</span> be the set of the three oldest groups. They cover ages 55 and up. The cases give it the value</p>
+<p><span id="eq-age-cases"><span class="math display">\[
+\begin{aligned}
+\mathbb{P}_1\mathopen{}\left(A\right)\mathclose{}
+&amp;= \frac{76 + 55 + 13}{200}
+&amp;&amp; \text{(count the cases)} \\
+&amp;= 0.72.
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>The controls give the same set the value</p>
+<p><span id="eq-age-controls"><span class="math display">\[
+\begin{aligned}
+\mathbb{P}_0\mathopen{}\left(A\right)\mathclose{}
+&amp;= \frac{166 + 106 + 31}{775}
+&amp;&amp; \text{(count the controls)} \\
+&amp;\approx 0.39.
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p><a href="#/fig-probability-measure-age" class="quarto-xref">Figure&nbsp;2</a> shows both <a href="#/def-measure">measures</a>.</p>
+<!-- check-literal-math-letters: ignore-file: A is the set that the example introduces -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>age_label <span class="ot">&lt;-</span> <span class="st">"Age group"</span></span>
+<span id="cb3-2"><a aria-label="2"></a>share_label <span class="ot">&lt;-</span> <span class="st">"Share of the panel's people"</span></span>
+<span id="cb3-3"><a aria-label="3"></a>bar_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#9ecae1"</span>, <span class="st">"#08519c"</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>age_totals <span class="ot">&lt;-</span> datasets<span class="sc">::</span>esoph <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="at">Cases =</span> <span class="fu">sum</span>(ncases),</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="at">Controls =</span> <span class="fu">sum</span>(ncontrols),</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">.by =</span> agegp</span>
+<span id="cb3-9"><a aria-label="9"></a>  )</span>
+<span id="cb3-10"><a aria-label="10"></a>age_shares <span class="ot">&lt;-</span> age_totals <span class="sc">|&gt;</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb3-12"><a aria-label="12"></a>    <span class="at">cols =</span> <span class="sc">!</span>agegp,</span>
+<span id="cb3-13"><a aria-label="13"></a>    <span class="at">names_to =</span> <span class="st">"group"</span>,</span>
+<span id="cb3-14"><a aria-label="14"></a>    <span class="at">values_to =</span> <span class="st">"people"</span></span>
+<span id="cb3-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="at">share =</span> people <span class="sc">/</span> <span class="fu">sum</span>(people),</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">in_set =</span> agegp <span class="sc">&gt;=</span> <span class="st">"55-64"</span>,</span>
+<span id="cb3-19"><a aria-label="19"></a>    <span class="at">.by =</span> group</span>
+<span id="cb3-20"><a aria-label="20"></a>  )</span>
+<span id="cb3-21"><a aria-label="21"></a></span>
+<span id="cb3-22"><a aria-label="22"></a>age_shares <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-25"><a aria-label="25"></a>    <span class="at">x =</span> agegp,</span>
+<span id="cb3-26"><a aria-label="26"></a>    <span class="at">y =</span> share,</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">fill =</span> in_set</span>
+<span id="cb3-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"group"</span>) <span class="sc">+</span></span>
+<span id="cb3-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> bar_colors) <span class="sc">+</span></span>
+<span id="cb3-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb3-33"><a aria-label="33"></a>    <span class="at">x =</span> age_label,</span>
+<span id="cb3-34"><a aria-label="34"></a>    <span class="at">y =</span> share_label</span>
+<span id="cb3-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co"># R's esoph data, summed over alcohol and tobacco use</span></span>
+<span id="cb4-5"><a aria-label="5"></a>age_groups <span class="op">=</span> [<span class="st">"25-34"</span>, <span class="st">"35-44"</span>, <span class="st">"45-54"</span>, <span class="st">"55-64"</span>, <span class="st">"65-74"</span>, <span class="st">"75+"</span>]</span>
+<span id="cb4-6"><a aria-label="6"></a>people <span class="op">=</span> {</span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="st">"Cases"</span>: np.array([<span class="dv">1</span>, <span class="dv">9</span>, <span class="dv">46</span>, <span class="dv">76</span>, <span class="dv">55</span>, <span class="dv">13</span>]),</span>
+<span id="cb4-8"><a aria-label="8"></a>    <span class="st">"Controls"</span>: np.array([<span class="dv">115</span>, <span class="dv">190</span>, <span class="dv">167</span>, <span class="dv">166</span>, <span class="dv">106</span>, <span class="dv">31</span>]),</span>
+<span id="cb4-9"><a aria-label="9"></a>}</span>
+<span id="cb4-10"><a aria-label="10"></a>bar_colors <span class="op">=</span> [<span class="st">"#9ecae1"</span>] <span class="op">*</span> <span class="dv">3</span> <span class="op">+</span> [<span class="st">"#08519c"</span>] <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb4-11"><a aria-label="11"></a></span>
+<span id="cb4-12"><a aria-label="12"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb4-13"><a aria-label="13"></a>    ncols<span class="op">=</span><span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb4-14"><a aria-label="14"></a>)</span>
+<span id="cb4-15"><a aria-label="15"></a><span class="cf">for</span> ax, group <span class="kw">in</span> <span class="bu">zip</span>(axes, people, strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb4-16"><a aria-label="16"></a>    shares <span class="op">=</span> people[group] <span class="op">/</span> people[group].<span class="bu">sum</span>()</span>
+<span id="cb4-17"><a aria-label="17"></a>    bars <span class="op">=</span> ax.bar(age_groups, shares, color<span class="op">=</span>bar_colors)</span>
+<span id="cb4-18"><a aria-label="18"></a>    panel_title <span class="op">=</span> ax.set_title(group)</span>
+<span id="cb4-19"><a aria-label="19"></a>    age_title <span class="op">=</span> ax.set_xlabel(<span class="st">"Age group"</span>)</span>
+<span id="cb4-20"><a aria-label="20"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">"x"</span>, labelsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb4-21"><a aria-label="21"></a>share_title <span class="op">=</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Share of the panel's people"</span>)</span>
+<span id="cb4-22"><a aria-label="22"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-probability-measure-age" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-probability-measure-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The share of the cases and the share of the controls in each age group. Each panel is a <a href="#/def-probability-measure">probability measure</a> on the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">sets</a> of age groups: the value of a set is the total height of its bars. The dark bars make up the set <span class="math inline">\(A\)</span> of ages 55 and over.
+</figcaption><div aria-describedby="fig-probability-measure-age-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-measure-spaces_files/figure-revealjs/probability-measure-age-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The share of the cases and the share of the controls in each age group. Each panel is a probability measure on the sets of age groups: the value of a set is the total height of its bars. The dark bars make up the set A of ages 55 and over."><img data-src="measures-measure-spaces_files/figure-revealjs/probability-measure-age-r-1.png" alt="Two panels of six bars, one bar for each age group. In the panel for the cases, the bars rise from almost 0 at ages 25 to 34 to a peak of 0.38 at ages 55 to 64, then fall. In the panel for the controls, the bars for the four groups from 35 to 74 are between 0.13 and 0.25. The bars for ages 55 and over are dark, and their total is larger for the cases." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-measure-spaces_files/figure-revealjs/probability-measure-age-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The share of the cases and the share of the controls in each age group. Each panel is a probability measure on the sets of age groups: the value of a set is the total height of its bars. The dark bars make up the set A of ages 55 and over."><img data-src="measures-measure-spaces_files/figure-revealjs/probability-measure-age-python-1.png" alt="Two panels of six bars, one bar for each age group. In the panel for the cases, the bars rise from almost 0 at ages 25 to 34 to a peak of 0.38 at ages 55 to 64, then fall. In the panel for the controls, the bars for the four groups from 35 to 74 are between 0.13 and 0.25. The bars for ages 55 and over are dark, and their total is larger for the cases." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-probability-space" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Probability space)</strong></span> For a probability measure <span class="math inline">\(\mathbb{P}\)</span> (<a href="#/def-probability-measure" class="quarto-xref">Definition&nbsp;12</a>) on a <a href="#/def-measurable-space">measurable space</a> <span class="math inline">\((\Omega, \mathcal{F})\)</span>, <span class="math inline">\((\Omega, \mathcal{F}, \mathbb{P})\)</span> is a <strong>probability space</strong>. <span class="citation" data-cites="wikipedia_probability_space"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span></p>

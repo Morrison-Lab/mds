@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:40:55 (PST)
+Last modified: 2026-12-31 17:01:31 (PST)
 
 # 1 Measures
 
@@ -260,6 +260,121 @@ Last modified: 2026-12-31 16:40:55 (PST)
 > - Lebesgue measure on $[0, 1]$ is a probability measure, because $\lambda([0, 1]) = 1$ ([Example 5](#exm-lebesgue-measure)).
 >
 > - The counting measure on $D$ is not a probability measure, because it gives $D$ the value $6$.
+
+> **NOTE:**
+>
+> **Example 10 (Shares of cases and of controls by age)** The [`esoph`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/esoph.html) data in R come from a study of cancer of the esophagus. They give the age group of 200 people with the cancer, the cases, and of 775 people without it, the controls. Let $\Omega$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of the six age groups, and let $\mathcal{F}$ hold all its [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset).
+>
+> For a set $A$ of age groups:
+>
+> - let $\mathbb{P}_1\mathopen{}\left(A\right)\mathclose{}$ be the share of the cases whose age group is in $A$;
+> - let $\mathbb{P}_0\mathopen{}\left(A\right)\mathclose{}$ be the share of the controls whose age group is in $A$.
+>
+> Both are [probability measures](#def-probability-measure) on the same [measurable space](#def-measurable-space). Each is a count divided by its total, so it is [countably additive](measures-additivity.llms.md#def-countable-additivity) and gives $\Omega$ the value 1.
+>
+> Let $A$ be the set of the three oldest groups. They cover ages 55 and up. The cases give it the value
+>
+> $$\begin{aligned}
+> \mathbb{P}_1\mathopen{}\left(A\right)\mathclose{}
+> &= \frac{76 + 55 + 13}{200}
+> && \text{(count the cases)} \\
+> &= 0.72.
+> && \text{(divide)}
+> \end{aligned}
+> \tag{1}$$
+>
+> The controls give the same set the value
+>
+> $$\begin{aligned}
+> \mathbb{P}_0\mathopen{}\left(A\right)\mathclose{}
+> &= \frac{166 + 106 + 31}{775}
+> && \text{(count the controls)} \\
+> &\approx 0.39.
+> && \text{(divide)}
+> \end{aligned}
+> \tag{2}$$
+>
+> [Figure 2](#fig-probability-measure-age) shows both [measures](#def-measure).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > age_label <- "Age group"
+> > share_label <- "Share of the panel's people"
+> > bar_colors <- c("#9ecae1", "#08519c")
+> > age_totals <- datasets::esoph |>
+> >   dplyr::summarize(
+> >     Cases = sum(ncases),
+> >     Controls = sum(ncontrols),
+> >     .by = agegp
+> >   )
+> > age_shares <- age_totals |>
+> >   tidyr::pivot_longer(
+> >     cols = !agegp,
+> >     names_to = "group",
+> >     values_to = "people"
+> >   ) |>
+> >   dplyr::mutate(
+> >     share = people / sum(people),
+> >     in_set = agegp >= "55-64",
+> >     .by = group
+> >   )
+> >
+> > age_shares |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = agegp,
+> >     y = share,
+> >     fill = in_set
+> >   ) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::facet_wrap("group") +
+> >   ggplot2::scale_fill_manual(values = bar_colors) +
+> >   ggplot2::labs(
+> >     x = age_label,
+> >     y = share_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "none")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # R's esoph data, summed over alcohol and tobacco use
+> > age_groups = ["25-34", "35-44", "45-54", "55-64", "65-74", "75+"]
+> > people = {
+> >     "Cases": np.array([1, 9, 46, 76, 55, 13]),
+> >     "Controls": np.array([115, 190, 167, 166, 106, 31]),
+> > }
+> > bar_colors = ["#9ecae1"] * 3 + ["#08519c"] * 3
+> >
+> > fig, axes = plt.subplots(
+> >     ncols=2, figsize=(7, 3.5), sharey=True, layout="constrained"
+> > )
+> > for ax, group in zip(axes, people, strict=True):
+> >     shares = people[group] / people[group].sum()
+> >     bars = ax.bar(age_groups, shares, color=bar_colors)
+> >     panel_title = ax.set_title(group)
+> >     age_title = ax.set_xlabel("Age group")
+> >     ax.tick_params(axis="x", labelsize=8)
+> > share_title = axes[0].set_ylabel("Share of the panel's people")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels of six bars, one bar for each age group. In the panel for the cases, the bars rise from almost 0 at ages 25 to 34 to a peak of 0.38 at ages 55 to 64, then fall. In the panel for the controls, the bars for the four groups from 35 to 74 are between 0.13 and 0.25. The bars for ages 55 and over are dark, and their total is larger for the cases.](measures-measure-spaces_files/figure-html/probability-measure-age-r-1.png)](measures-measure-spaces_files/figure-html/probability-measure-age-r-1.png "Figure 2: The share of the cases and the share of the controls in each age group. Each panel is a probability measure on the sets of age groups: the value of a set is the total height of its bars. The dark bars make up the set A of ages 55 and over.")
+> >
+> > ## Python
+> >
+> > [![Two panels of six bars, one bar for each age group. In the panel for the cases, the bars rise from almost 0 at ages 25 to 34 to a peak of 0.38 at ages 55 to 64, then fall. In the panel for the controls, the bars for the four groups from 35 to 74 are between 0.13 and 0.25. The bars for ages 55 and over are dark, and their total is larger for the cases.](measures-measure-spaces_files/figure-html/probability-measure-age-python-1.png)](measures-measure-spaces_files/figure-html/probability-measure-age-python-1.png "Figure 2: The share of the cases and the share of the controls in each age group. Each panel is a probability measure on the sets of age groups: the value of a set is the total height of its bars. The dark bars make up the set A of ages 55 and over.")
+> >
+> > Figure 2: The share of the cases and the share of the controls in each age group. Each panel is a [probability measure](#def-probability-measure) on the [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of age groups: the value of a set is the total height of its bars. The dark bars make up the set $A$ of ages 55 and over.
 
 > **NOTE:**
 >
