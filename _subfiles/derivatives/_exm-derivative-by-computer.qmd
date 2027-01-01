@@ -17,7 +17,7 @@ stopifnot(best_power == 8, last_quotient == 0)
 
 The [difference quotient](#def-difference-quotient) of $f(x) = x^2$ at $3$ is $6 + h$ (@eq-differentiable-square-at-3),
 and the [derivative](#def-derivative) there is $6$ (@exm-derivative).
-So in exact arithmetic the error of the difference quotient is the size of the step:
+So in exact arithmetic the error of the difference quotient is the size of the step: <!-- check-term-links: allow: "error" is the ordinary word here -->
 
 $$
 \ba
@@ -39,7 +39,7 @@ and few correct digits remain after the subtraction
 It shrinks with $h$ until $h = 10^{-`r best_power`}$.
 At every smaller step it is larger than that smallest error.
 At $h = 10^{-16}$ the computer rounds $3 + h$ to $3$,
-and the computed quotient is $`r last_quotient`$.
+and the computed [quotient](algebra-sums.qmd#def-quotient) is $`r last_quotient`$.
 
 {{< include /mds/_subfiles/derivatives/_fig-derivative-by-computer.qmd >}}
 
