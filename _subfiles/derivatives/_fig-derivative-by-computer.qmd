@@ -1,0 +1,77 @@
+::: {#fig-derivative-by-computer}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: derivative-by-computer-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Seventeen dots on axes that both use powers of ten.
+#|   From step 1 down to step 10 to the minus 7 the dots lie
+#|   on a dashed line along which the error equals the step.
+#|   At smaller steps they leave the line
+#|   and rise to an error of 6 at step 10 to the minus 16.
+power <- 0:16
+quotients <- tibble::tibble(step = 10^(-power)) |>
+  dplyr::mutate(
+    quotient = ((3 + step)^2 - 3^2) / step,
+    error = abs(quotient - 6)
+  ) |>
+  labelled::set_variable_labels(
+    step = "Step, h",
+    error = "Error of the difference quotient"
+  )
+
+quotients |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = step,
+    y = error
+  ) +
+  ggplot2::geom_abline(linetype = "dashed") +
+  ggplot2::geom_point(
+    colour = "#0072B2",
+    size = 2
+  ) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_log10()
+```
+
+### Python
+
+```{python}
+#| label: derivative-by-computer-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Seventeen dots on axes that both use powers of ten.
+#|   From step 1 down to step 10 to the minus 7 the dots lie
+#|   on a dashed line along which the error equals the step.
+#|   At smaller steps they leave the line
+#|   and rise to an error of 6 at step 10 to the minus 16.
+import matplotlib.pyplot as plt
+
+steps = [10.0**-power for power in range(17)]
+quotients = [((3 + step) ** 2 - 3**2) / step for step in steps]
+errors = [abs(quotient - 6) for quotient in quotients]
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.loglog(steps, steps, "--", color="black")
+ax.loglog(steps, errors, "o", color="#0072B2")
+ax.set_xlabel("Step, h")
+ax.set_ylabel("Error of the difference quotient")
+plt.show()
+```
+
+:::
+
+The error of the computed [difference quotient](#def-difference-quotient) of $x^2$ at $3$,
+for steps $h$ from $1$ down to $10^{-16}$ (dots).
+The dashed line is the error $\abs{h}$ of exact arithmetic.
+Both axes are on a log scale,
+so that every step has its own dot.
+
+:::

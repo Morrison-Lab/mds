@@ -1,0 +1,78 @@
+```{r}
+#| label: fig-chain-rule-three
+#| fig-cap: >-
+#|   The three functions of @exm-chain-rule-three, one arrow each.
+#|   The function is below its arrow,
+#|   and its [derivative](#def-derivative) is above.
+#|   The derivative of y with respect to x
+#|   is the product of the three derivatives above the arrows.
+#| fig-alt: >-
+#|   The letters x, u, v and y in a row, joined by arrows
+#|   that point right. Below the arrows are the functions
+#|   4x, u squared and sine of v. Above them are their derivatives
+#|   4, 2u and cosine of v.
+#| fig-width: 6
+#| fig-height: 1.8
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+chain_values <- tibble::tribble(
+  ~place, ~value,
+  1, "x",
+  2, "u",
+  3, "v",
+  4, "y"
+)
+chain_arrows <- tibble::tribble(
+  ~start, ~rule, ~derivative,
+  1, "u == 4*x", "du/dx == 4",
+  2, "v == u^2", "dv/du == 2*u",
+  3, "y == sin(v)", "dy/dv == cos(v)"
+) |>
+  dplyr::mutate(
+    from = start + 0.15,
+    to = start + 0.85,
+    middle = start + 0.5
+  )
+chain_arrow_length <- grid::unit(0.1, "inches")
+chain_arrow_head <- ggplot2::arrow(length = chain_arrow_length)
+
+chain_arrows |>
+  ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = from,
+      xend = to,
+      y = 0,
+      yend = 0
+    ),
+    arrow = chain_arrow_head
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(
+      x = middle,
+      y = 0.4,
+      label = derivative
+    ),
+    colour = "#0072B2",
+    parse = TRUE
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(
+      x = middle,
+      y = -0.4,
+      label = rule
+    ),
+    parse = TRUE
+  ) +
+  ggplot2::geom_text(
+    ggplot2::aes(
+      x = place,
+      y = 0,
+      label = value
+    ),
+    data = chain_values,
+    size = 6
+  ) +
+  ggplot2::ylim(-0.7, 0.7) +
+  ggplot2::theme_void()
+```
