@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:18:37 (PST)
+Last modified: 2026-12-31 16:40:55 (PST)
 
 # 1 Measures
 
@@ -107,7 +107,7 @@ Last modified: 2026-12-31 16:18:37 (PST)
 >   &= 0.
 >   \end{aligned}$$
 >
-> - The integers are the union of the pairwise disjoint single points ${\mathopen{}\left\{0\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{-1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{-2\right\}\mathclose{}}, \ldots$ ([Example 6 in Sigma-Algebras](measures-sigma-algebras.llms.md#exm-borel-sigma-algebra)), so countable additivity gives
+> - The integers are the union of the pairwise disjoint single points ${\mathopen{}\left\{0\right\}\mathclose{}}, {\mathopen{}\left\{1\right\}\mathclose{}}, {\mathopen{}\left\{-1\right\}\mathclose{}}, {\mathopen{}\left\{2\right\}\mathclose{}}, {\mathopen{}\left\{-2\right\}\mathclose{}}, \ldots$ ([Example 7 in Sigma-Algebras](measures-sigma-algebras.llms.md#exm-borel-sigma-algebra)), so countable additivity gives
 >
 >   $$\begin{aligned}
 >   \lambda(\mathbb{Z}) &= 0 + 0 + \cdots \\

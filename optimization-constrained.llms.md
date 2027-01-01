@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:18:37 (PST)
+Last modified: 2026-12-31 16:40:55 (PST)
 
 This page moved to [Quadratic Minimization under Linear Constraints](https://morrison-lab.github.io/vcods/optimization-constrained.html) in the Vector Calculus and Optimization for Data Science notes.
 
