@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, c and h are the functions, their input, the point and the step that every definition on this page uses -->
+
 :::{#exm-one-sided-derivative}
 #### One-sided derivatives of $\abs{x}$ at $0$
 
@@ -7,24 +9,27 @@ Let $f(x) = \abs{x}$, the [absolute value](algebra-basics.qmd#def-absolute-value
 
   $$
   \begin{aligned}
-  \frac{f(0 + h) - f(0)}{h} &= \frac{h - 0}{h} \\
+  \diffquot{f}{0}{h} &= \frac{h - 0}{h} \\
   &= 1.
   \end{aligned}
-  $$
+  $$ {#eq-abs-right-quotient}
 
   The right-hand derivative of $f$ at $0$ is $1$.
 - For $h < 0$, $\abs{h} = -h$, so
 
   $$
   \begin{aligned}
-  \frac{f(0 + h) - f(0)}{h} &= \frac{-h - 0}{h} \\
+  \diffquot{f}{0}{h} &= \frac{-h - 0}{h} \\
   &= -1.
   \end{aligned}
-  $$
+  $$ {#eq-abs-left-quotient}
 
   The left-hand derivative of $f$ at $0$ is $-1$.
 
 For example, $h = 0.5$ gives $\tfrac{0.5}{0.5} = 1$, and $h = -0.5$ gives $\tfrac{0.5}{-0.5} = -1$.
 The one-sided derivatives differ, since $1 \ne -1$.
+In @fig-one-sided-quotient, the two pieces approach different heights.
+
+{{< include /mds/_subfiles/derivatives/_fig-one-sided-quotient.qmd >}}
 
 :::

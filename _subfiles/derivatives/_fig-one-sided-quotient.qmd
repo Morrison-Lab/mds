@@ -1,0 +1,45 @@
+```{r}
+#| label: fig-one-sided-quotient
+#| fig-cap: >-
+#|   The [difference quotient](#def-difference-quotient) of the
+#|   [absolute value](algebra-basics.qmd#def-absolute-value) at 0,
+#|   as a function of the step.
+#|   It is 1 for every positive step and -1 for every negative step.
+#|   The open circles show that it has no value at step 0.
+#| fig-alt: >-
+#|   Two horizontal line segments.
+#|   The left one runs from step minus 1 to step 0 at height minus 1,
+#|   and the right one runs from step 0 to step 1 at height 1.
+#|   Each ends in an open circle at step 0.
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+abs_pieces <- tibble::tribble(
+  ~far_step, ~quotient,
+  -1, -1,
+  1, 1
+)
+abs_step_label <- "Step, h"
+abs_quotient_label <- "Difference quotient"
+
+abs_pieces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(y = quotient) +
+  ggplot2::geom_segment(
+    mapping = ggplot2::aes(
+      x = far_step,
+      xend = 0,
+      yend = quotient
+    ),
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(x = 0),
+    shape = "circle filled",
+    fill = "white",
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = abs_step_label,
+    y = abs_quotient_label
+  )
+```
