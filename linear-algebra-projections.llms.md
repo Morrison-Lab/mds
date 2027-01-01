@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:05:31 (PST)
+Last modified: 2027-01-01 09:38:48 (PST)
 
 This page moved to [Projections](https://morrison-lab.github.io/lads/linear-algebra-projections.html) in the Linear Algebra for Data Science notes.
 

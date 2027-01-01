@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:05:31 (PST)
+Last modified: 2027-01-01 09:38:48 (PST)
 
 This page moved to [Inner Products and the Cauchy-Schwarz Inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html) in the Linear Algebra for Data Science notes.
 
