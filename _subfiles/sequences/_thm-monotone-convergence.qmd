@@ -1,0 +1,57 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#thm-monotone-convergence}
+#### Monotone convergence theorem: a bounded monotone sequence converges
+
+Let $(a_n)$ be a [bounded](#def-bounded) [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers)
+[@wikipedia_monotone_convergence_theorem].
+
+- If $(a_n)$ is [non-decreasing](#def-non-decreasing), it [converges](#def-convergent-sequence) to the [supremum](#def-supremum) of its terms:
+
+  $$
+  \lim_{n \to \infty} a_n = \sup \cb{a_n : n \in \posints}
+  $$ {#eq-monotone-convergence-sup}
+
+- If $(a_n)$ is [non-increasing](#def-non-increasing), it converges to the [infimum](#def-infimum) of its terms:
+
+  $$
+  \lim_{n \to \infty} a_n = \inf \cb{a_n : n \in \posints}
+  $$ {#eq-monotone-convergence-inf}
+
+:::
+
+::: proof
+Suppose first that $(a_n)$ is [non-decreasing](#def-non-decreasing).
+Its terms form a nonempty [set](@mcs:def-set) that is [bounded above](#def-bounded-above),
+so they have a [supremum](#def-supremum) $L$.
+Let $\tolout > 0$.
+The supremum is the smallest [upper bound](#def-upper-bound) of the terms,
+so the smaller number $L - \tolout$ is not an upper bound,
+and some term $a_N$ is larger than $L - \tolout$.
+For every $n \ge N$:
+
+$$
+\ba
+L - \tolout
+&< a_N
+&& \text{(choice of } N \text{)} \\
+&\le a_n
+&& \text{(the terms never go down)} \\
+&\le L
+&& \text{(} L \text{ is an upper bound)}
+\ea
+$$ {#eq-prf-monotone-convergence}
+
+<!-- check-ball-neighborhoods: allow: this is the condition in the definition of the limit of a sequence -->
+So $\abs{a_n - L} < \tolout$ for every $n \ge N$,
+and $L$ is the [limit](#def-sequence-limit) of $(a_n)$.
+
+Now suppose that $(a_n)$ is [non-increasing](#def-non-increasing).
+The [sequence](@mcs:def-sequence) $(-a_n)$ is non-decreasing and [bounded](#def-bounded),
+so it [converges](#def-convergent-sequence) to the supremum $M$ of its terms.
+For every $n$, $\abs{a_n - (-M)} = \abs{(-a_n) - M}$,
+so $(a_n)$ converges to $-M$.
+[Negating both sides of an inequality reverses it](#thm-neg-ineq),
+so $-M$ is the largest [lower bound](#def-lower-bound) of the terms $a_n$,
+which is their [infimum](#def-infimum).
+:::

@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#exm-bolzano-weierstrass}
+#### A sequence with two limits inside it
+
+Let $a_n = (-1)^n \paren{1 + \frac{1}{n}}$.
+Every term lies between $-2$ and $2$,
+so the [sequence](@mcs:def-sequence) is [bounded](#def-bounded).
+It [diverges](#def-divergent-sequence),
+because its terms keep jumping between numbers above $1$ and numbers below $-1$.
+
+[It still has a convergent subsequence](#thm-bolzano-weierstrass).
+@fig-bolzano-weierstrass shows two:
+
+- The even-numbered terms are $a_{2k} = 1 + \frac{1}{2k}$.
+  They are [non-increasing](#def-non-increasing) and [converge](#def-convergent-sequence) to $1$.
+- The odd-numbered terms are $a_{2k-1} = -1 - \frac{1}{2k - 1}$.
+  They are [non-decreasing](#def-non-decreasing) and converge to $-1$.
+
+So different [subsequences](#def-subsequence) can have different [limits](#def-sequence-limit).
+
+{{< include /mds/_subfiles/sequences/_fig-bolzano-weierstrass.qmd >}}
+
+:::

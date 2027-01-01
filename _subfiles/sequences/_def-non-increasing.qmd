@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#def-non-increasing}
+#### Non-increasing sequence
+
+A [sequence](@mcs:def-sequence) $a_1, a_2, \ldots$ of [real numbers](@mcs:def-real-numbers)
+is **non-increasing**
+if each term is at most as large as the one before it
+[@wikipedia_sequence; @wiktionary_nonincreasing]:
+
+$$
+a_{n+1} \le a_n \quad \text{for every } n \in \posints
+$$ {#eq-non-increasing}
+
+:::

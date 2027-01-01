@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#exm-subsequence}
+#### The even-numbered terms
+
+<!-- no-figure: the example lists the first terms of two sequences -->
+
+Let $a_n = \frac{1}{n}$.
+The indices $n_k = 2k$ give the [subsequence](#def-subsequence) of its even-numbered terms:
+
+$$
+(a_{2k}) = \frac{1}{2}, \frac{1}{4}, \frac{1}{6}, \ldots
+$$ {#eq-exm-subsequence}
+
+The list $\frac{1}{4}, \frac{1}{2}, \frac{1}{6}, \ldots$ is not a subsequence of $(a_n)$,
+because its first two terms are in the opposite order.
+
+:::

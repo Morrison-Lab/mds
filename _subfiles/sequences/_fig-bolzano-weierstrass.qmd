@@ -1,0 +1,91 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+::: {#fig-bolzano-weierstrass}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: bolzano-weierstrass-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Terms for n from 1 to 24. The even-numbered terms, drawn as
+#|   round dots, fall from 1.5 toward a dashed line at 1. The
+#|   odd-numbered terms, drawn as triangles, rise from minus 2
+#|   toward a dashed line at minus 1.
+jumping_terms <- tibble::tibble(index = 1:24) |>
+  dplyr::mutate(
+    term = (-1)^index * (1 + 1 / index),
+    parity = dplyr::if_else(
+      index %% 2 == 0,
+      "even-numbered",
+      "odd-numbered"
+    )
+  ) |>
+  labelled::set_variable_labels(
+    index = "Index, n",
+    term = "Term of the sequence",
+    parity = "Terms"
+  )
+
+jumping_terms |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = term,
+    colour = parity,
+    shape = parity
+  ) +
+  ggplot2::geom_hline(
+    yintercept = c(-1, 1),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_colour_manual(
+    values = c("#0072B2", "#D55E00")
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: bolzano-weierstrass-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Terms for n from 1 to 24. The even-numbered terms, drawn as
+#|   round dots, fall from 1.5 toward a dashed line at 1. The
+#|   odd-numbered terms, drawn as triangles, rise from minus 2
+#|   toward a dashed line at minus 1.
+import matplotlib.pyplot as plt
+
+even_indices = range(2, 25, 2)
+odd_indices = range(1, 24, 2)
+even_terms = [1 + 1 / n for n in even_indices]
+odd_terms = [-1 - 1 / n for n in odd_indices]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.axhline(1, linestyle="--", color="black")
+ax.axhline(-1, linestyle="--", color="black")
+ax.plot(
+    even_indices, even_terms, "o", color="#0072B2", label="even-numbered"
+)
+ax.plot(odd_indices, odd_terms, "^", color="#D55E00", label="odd-numbered")
+ax.set_xlabel("Index, n")
+ax.set_ylabel("Term of the sequence")
+fig.legend(loc="outside lower center", ncols=2, title="Terms")
+plt.show()
+```
+
+:::
+
+The first 24 terms of $(-1)^n \paren{1 + \frac{1}{n}}$.
+The [sequence](@mcs:def-sequence) [diverges](#def-divergent-sequence),
+but its even-numbered terms (round dots) [converge](#def-convergent-sequence) to $1$
+and its odd-numbered terms (triangles) converge to $-1$.
+The dashed lines are the two [limits](#def-sequence-limit).
+
+:::

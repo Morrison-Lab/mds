@@ -1,0 +1,59 @@
+---
+title: "Monotone Sequences and Subsequences"
+format:
+  html: default
+  revealjs:
+    output-file: algebra-sequences-slides.html
+  pdf:
+    output-file: algebra-sequences-handout.pdf
+  docx:
+    output-file: algebra-sequences.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Monotone sequences {#sec-monotone-sequences}
+
+{{< include /mds/_subfiles/sequences/_def-non-increasing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_def-monotone-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_exm-monotone-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_thm-monotone-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_exm-monotone-convergence.qmd >}}
+
+# Convergent subsequences {#sec-subsequences}
+
+{{< include /mds/_subfiles/sequences/_def-subsequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_exm-subsequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_thm-monotone-subsequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_thm-bolzano-weierstrass.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/sequences/_exm-bolzano-weierstrass.qmd >}}

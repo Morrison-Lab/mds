@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#thm-monotone-subsequence}
+#### Every sequence of real numbers has a monotone subsequence
+
+Let $(a_n)$ be a [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers).
+Then there are [positive integers](@mcs:def-positive-integer) $n_1, n_2, \ldots$ with $n_k < n_{k+1}$ for every $k$,
+and whose [subsequence](#def-subsequence) is [monotone](#def-monotone-sequence)
+[@wikipedia_bolzano_weierstrass_theorem]:
+
+$$
+\ba
+a_{n_1} \ge a_{n_2} \ge a_{n_3} \ge \cdots
+&\quad \text{or} \\
+a_{n_1} \le a_{n_2} \le a_{n_3} \le \cdots
+\ea
+$$ {#eq-monotone-subsequence}
+
+:::
+
+::: proof
+Say that the index $n$ is a *peak* if no later term is larger:
+$a_n \ge a_m$ for every $m > n$.
+
+- **Infinitely many peaks.**
+  Let $n_1, n_2, \ldots$ be the peaks in increasing order.
+  Each $n_k$ is a peak and $n_{k+1}$ comes later,
+  so $a_{n_k} \ge a_{n_{k+1}}$.
+  The [subsequence](#def-subsequence) $(a_{n_k})$ is [non-increasing](#def-non-increasing).
+- **[Finitely many](@mcs:def-finite-set) peaks, or none.**
+  Let $n_1$ be an index after the last peak.
+  It is not a peak,
+  so a later index $n_2$ has $a_{n_2} > a_{n_1}$.
+  The index $n_2$ also comes after the last peak,
+  so a later index $n_3$ has $a_{n_3} > a_{n_2}$.
+  Going on in this way gives a [non-decreasing](#def-non-decreasing) subsequence.
+:::
