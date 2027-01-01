@@ -1,0 +1,52 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#exm-monotone-convergence}
+#### The sum of the reciprocals of the squares converges
+
+Let $s_n$ be the [partial sums](#def-partial-sum) of the [sequence](@mcs:def-sequence) $\frac{1}{i^2}$:
+
+$$
+s_n \eqdef \sumin \frac{1}{i^2}
+$$ {#eq-reciprocal-squares}
+
+Each step adds a positive term,
+so $(s_n)$ is [non-decreasing](#def-non-decreasing),
+and every $s_n$ is at least $s_1 = 1$.
+For $i \ge 2$, the term $\frac{1}{i^2}$ is less than $\frac{1}{i - 1} - \frac{1}{i}$:
+
+$$
+\ba
+\frac{1}{i^2}
+&< \frac{1}{i (i - 1)}
+&& \text{(smaller denominator)} \\
+&= \frac{i - (i - 1)}{i (i - 1)}
+&& \text{(} i - (i - 1) = 1 \text{)} \\
+&= \frac{1}{i - 1} - \frac{1}{i}
+&& \text{(split the fraction)}
+\ea
+$$ {#eq-reciprocal-squares-term}
+
+Putting $\frac{1}{i - 1} - \frac{1}{i}$ in place of each term after the first gives an [upper bound](#def-upper-bound):
+
+$$
+s_n \le 1 + \paren{\frac{1}{1} - \frac{1}{2}} + \cdots + \paren{\frac{1}{n - 1} - \frac{1}{n}}
+$$ {#eq-reciprocal-squares-telescope}
+
+The right-hand side adds each of $\frac{1}{2}, \ldots, \frac{1}{n - 1}$ once and subtracts it once,
+so only $\frac{1}{1}$ and $\frac{1}{n}$ remain:
+
+$$
+s_n \le 1 + 1 - \frac{1}{n}
+$$ {#eq-reciprocal-squares-bound}
+
+Since $\frac{1}{n} > 0$,
+every $s_n$ is less than $2$.
+So $(s_n)$ is [bounded](#def-bounded),
+and [it converges](#thm-monotone-convergence).
+[That theorem](#thm-monotone-convergence) does not give a [formula](@mcs:def-closed-form-expression) for the [limit](#def-sequence-limit).
+Euler found that it is $\frac{\pi^2}{6} \approx 1.645$ [@wikipedia_basel_problem].
+@fig-monotone-convergence shows the partial sums approaching it.
+
+{{< include /mds/_subfiles/sequences/_fig-monotone-convergence.qmd >}}
+
+:::

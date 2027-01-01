@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#exm-peaks}
+#### The peaks of an alternating sequence
+
+Let $a_n = \frac{(-1)^n}{n}$.
+@fig-peaks marks the peaks from [the proof](#lem-monotone-subsequence):
+
+- When $n$ is even,
+  $a_n = \frac{1}{n}$.
+  Every later term is smaller,
+  so $n$ is a peak.
+- When $n$ is odd,
+  $a_n = -\frac{1}{n}$.
+  The next term is positive,
+  so $n$ is not a peak.
+
+There are infinitely many peaks, $2, 4, 6, \ldots$,
+and the terms there are a [non-increasing](#def-non-increasing) [subsequence](#def-subsequence):
+
+$$
+(a_{n_k}) = \frac{1}{2}, \frac{1}{4}, \frac{1}{6}, \ldots
+$$ {#eq-exm-peaks}
+
+{{< include /mds/_subfiles/sequences/_fig-peaks.qmd >}}
+
+:::

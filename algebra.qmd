@@ -17,6 +17,8 @@ The algebra notes are split across these pages:
 - The [Polynomials, Affine Functions and Series](algebra-polynomials.qmd) page:
   polynomials, affine and linear functions of one variable,
   limits of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), and [series](algebra-polynomials.qmd#def-infinite-sum).
+- The [Monotone Sequences and Subsequences](algebra-sequences.qmd) page:
+  the [monotone convergence theorem](#thm-monotone-convergence) and the [Bolzano--Weierstrass theorem](#thm-bolzano-weierstrass). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Exponentials and Logarithms](algebra-exponentials.qmd) page:
   exponentials and logarithms.
 - The [Trigonometry](algebra-trigonometry.qmd) page:

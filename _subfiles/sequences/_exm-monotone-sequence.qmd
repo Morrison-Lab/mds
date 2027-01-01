@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+:::{#exm-monotone-sequence}
+#### Two monotone sequences and one that is not
+
+@fig-monotone-sequence shows three [sequences](@mcs:def-sequence):
+
+- $a_n = 1 - \frac{1}{n}$ is [non-decreasing](#def-non-decreasing).
+- $a_n = \frac{1}{n}$ is [non-increasing](#def-non-increasing).
+- $a_n = \frac{(-1)^n}{n}$ is not [monotone](#def-monotone-sequence).
+  Its first three terms are $-1$, $\frac{1}{2}$, and $-\frac{1}{3}$,
+  which go up and then down.
+
+{{< include /mds/_subfiles/sequences/_fig-monotone-sequence.qmd >}}
+
+:::

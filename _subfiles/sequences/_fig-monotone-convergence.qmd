@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+::: {#fig-monotone-convergence}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: monotone-convergence-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Dots for n from 1 to 30 rise from 1, quickly at first and
+#|   then slowly, and stay below a dashed line at 1.645.
+#|   A dotted line at 2 lies above both.
+partial_sums <- tibble::tibble(index = 1:30) |>
+  dplyr::mutate(
+    term = 1 / index^2,
+    partial_sum = cumsum(term)
+  ) |>
+  labelled::set_variable_labels(
+    index = "Number of terms, n",
+    partial_sum = "Partial sum"
+  )
+
+partial_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = partial_sum
+  ) +
+  ggplot2::geom_hline(
+    yintercept = pi^2 / 6,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 2,
+    linetype = "dotted"
+  ) +
+  ggplot2::geom_point(colour = "#0072B2")
+```
+
+### Python
+
+```{python}
+#| label: monotone-convergence-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Dots for n from 1 to 30 rise from 1, quickly at first and
+#|   then slowly, and stay below a dashed line at 1.645.
+#|   A dotted line at 2 lies above both.
+import itertools
+import math
+
+import matplotlib.pyplot as plt
+
+indices = range(1, 31)
+terms = [1 / i**2 for i in indices]
+running_sums = itertools.accumulate(terms)
+partial_sums = list(running_sums)
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.axhline(math.pi**2 / 6, linestyle="--", color="black")
+ax.axhline(2, linestyle=":", color="black")
+ax.plot(indices, partial_sums, "o", color="#0072B2")
+ax.set_xlabel("Number of terms, n")
+ax.set_ylabel("Partial sum")
+plt.show()
+```
+
+:::
+
+The first thirty [partial sums](#def-partial-sum) of $\frac{1}{i^2}$ (dots).
+They never go down and stay below the [upper bound](#def-upper-bound) $2$ (dotted [line](@lads:def-hyperplane)), <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
+so they [converge](#def-convergent-sequence).
+The dashed line is their [limit](#def-sequence-limit), $\frac{\pi^2}{6}$.
+
+:::

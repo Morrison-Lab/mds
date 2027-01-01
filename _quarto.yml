@@ -41,6 +41,7 @@ page-xrefs:
       - algebra-convexity.qmd
       - algebra-sums.qmd
       - algebra-polynomials.qmd
+      - algebra-sequences.qmd
       - algebra-exponentials.qmd
       - algebra-trigonometry.qmd
       - algebra-complex.qmd

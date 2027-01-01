@@ -1,0 +1,93 @@
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+
+::: {#fig-monotone-sequence}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: monotone-sequence-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: >-
+#|   Three panels of dots for n from 1 to 12. In the first,
+#|   the dots rise from 0 toward 1. In the second, they fall
+#|   from 1 toward 0. In the third, they jump between negative
+#|   and positive values that shrink toward 0.
+kinds <- c(
+  "non-decreasing",
+  "non-increasing",
+  "not monotone"
+)
+sequence_terms <- tidyr::expand_grid(
+  kind = kinds,
+  index = 1:12
+) |>
+  dplyr::mutate(
+    kind = factor(kind, levels = kinds),
+    term = dplyr::case_when(
+      kind == "non-decreasing" ~ 1 - 1 / index,
+      kind == "non-increasing" ~ 1 / index,
+      .default = (-1)^index / index
+    )
+  ) |>
+  labelled::set_variable_labels(
+    index = "Index, n",
+    term = "Term of the sequence"
+  )
+
+index_ticks <- c(4, 8, 12)
+sequence_terms |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = term
+  ) +
+  ggplot2::geom_point(colour = "#0072B2") +
+  ggplot2::scale_x_continuous(breaks = index_ticks) +
+  ggplot2::facet_wrap("kind")
+```
+
+### Python
+
+```{python}
+#| label: monotone-sequence-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Three panels of dots for n from 1 to 12. In the first,
+#|   the dots rise from 0 toward 1. In the second, they fall
+#|   from 1 toward 0. In the third, they jump between negative
+#|   and positive values that shrink toward 0.
+import matplotlib.pyplot as plt
+
+indices = range(1, 13)
+sequences = {
+    "non-decreasing": [1 - 1 / n for n in indices],
+    "non-increasing": [1 / n for n in indices],
+    "not monotone": [(-1) ** n / n for n in indices],
+}
+
+fig, axes = plt.subplots(
+    ncols=3, sharey=True, figsize=(7, 3), layout="constrained"
+)
+panels = sequences.items()
+for ax, (kind, terms) in zip(axes, panels, strict=True):
+    ax.plot(indices, terms, "o", color="#0072B2")
+    ax.set_title(kind)
+    ax.set_xlabel("Index, n")
+    ax.set_xticks([4, 8, 12])
+axes[0].set_ylabel("Term of the sequence")
+plt.show()
+```
+
+:::
+
+The first twelve terms of $1 - \frac{1}{n}$ (left), $\frac{1}{n}$ (middle), and $\frac{(-1)^n}{n}$ (right).
+The first two [sequences](@mcs:def-sequence) are [monotone](#def-monotone-sequence),
+and the third is not.
+The horizontal axis is labeled at every fourth [index](@mcs:def-index-set),
+because more labels would overlap.
+
+:::
