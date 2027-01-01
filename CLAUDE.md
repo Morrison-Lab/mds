@@ -101,6 +101,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 
   It needs clones of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) (pull it first) and `Morrison-Lab/lads` and `Morrison-Lab/vcods` (for `check-term-links`) beside this one,
   and the submodule checked out (`git submodule update --init latex-macros`).
+  Leave the `latex-macros` submodule of the lads and vcods clones empty, as CI does:
+  with it checked out, the local run can report an ordinary word as a defined term when CI does not.
   It checks the merge of `origin/main` and your branch, uncommitted changes included.
   Stage new files first, because it skips untracked files.
   At the end it lists the checks that run only in CI, such as `check-links`.
@@ -110,8 +112,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Put an exemption comment after a div's `####` title line, never before it,
   because Quarto reads that heading as the div's title only when it comes first.
   `check-term-links` treats a callout, such as a Hint, as its own div, so link a term again inside it.
-  The cloud proxy blocks en.wiktionary.org, so a cloud session cannot confirm the Wiktionary link that psw asks for on a defined term.
-  Say so in the PR.
+  Look up each new defined term in [Wiktionary](https://en.wiktionary.org/), because psw asks for a link to its entry.
+  A cloud session can open that site (checked 2026-12-31).
+  If yours cannot, say so in the PR.
 - **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`). Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
