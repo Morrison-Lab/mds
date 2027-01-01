@@ -7,7 +7,7 @@ Let $f(x) = \abs{x}$, the [absolute value](algebra-basics.qmd#def-absolute-value
 
   $$
   \begin{aligned}
-  \frac{f(0 + h) - f(0)}{h} &= \frac{h - 0}{h} \\
+  \diffquot{f}{0}{h} &= \frac{h - 0}{h} \\
   &= 1.
   \end{aligned}
   $$
@@ -17,7 +17,7 @@ Let $f(x) = \abs{x}$, the [absolute value](algebra-basics.qmd#def-absolute-value
 
   $$
   \begin{aligned}
-  \frac{f(0 + h) - f(0)}{h} &= \frac{-h - 0}{h} \\
+  \diffquot{f}{0}{h} &= \frac{-h - 0}{h} \\
   &= -1.
   \end{aligned}
   $$
