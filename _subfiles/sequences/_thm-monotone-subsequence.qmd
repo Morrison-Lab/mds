@@ -19,7 +19,7 @@ $$ {#eq-monotone-subsequence}
 :::
 
 ::: proof
-Say that the index $n$ is a *peak* if no later term is larger:
+Say that the [index](@mcs:def-index-set) $n$ is a *peak* if no later term is larger:
 $a_n \ge a_m$ for every $m > n$.
 
 - **Infinitely many peaks.**

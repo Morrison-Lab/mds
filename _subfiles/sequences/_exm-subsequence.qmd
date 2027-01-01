@@ -6,7 +6,7 @@
 <!-- no-figure: the example lists the first terms of two sequences -->
 
 Let $a_n = \frac{1}{n}$.
-The indices $n_k = 2k$ give the [subsequence](#def-subsequence) of its even-numbered terms:
+The [indices](@mcs:def-index-set) $n_k = 2k$ give the [subsequence](#def-subsequence) of its even-numbered terms:
 
 $$
 (a_{2k}) = \frac{1}{2}, \frac{1}{4}, \frac{1}{6}, \ldots

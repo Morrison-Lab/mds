@@ -5,7 +5,7 @@
 
 Let $a_1, a_2, \ldots$ be a [sequence](@mcs:def-sequence),
 and let $n_1, n_2, \ldots$ be [positive integers](@mcs:def-positive-integer) with $n_k < n_{k+1}$ for every $k$.
-The **subsequence** of $(a_n)$ with indices $n_1, n_2, \ldots$ is the sequence of the terms with those indices, in the same order
+The **subsequence** of $(a_n)$ with [indices](@mcs:def-index-set) $n_1, n_2, \ldots$ is the sequence of the terms with those indices, in the same order
 [@wikipedia_subsequence; @wiktionary_subsequence]:
 
 $$

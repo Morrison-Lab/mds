@@ -26,7 +26,7 @@ $$
 \ea
 $$ {#eq-reciprocal-squares-term}
 
-Replacing each term after the first by its bound gives:
+Putting $\frac{1}{i - 1} - \frac{1}{i}$ in place of each term after the first gives an [upper bound](#def-upper-bound):
 
 $$
 s_n \le 1 + \paren{\frac{1}{1} - \frac{1}{2}} + \cdots + \paren{\frac{1}{n - 1} - \frac{1}{n}}

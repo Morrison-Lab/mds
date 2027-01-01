@@ -86,7 +86,7 @@ plt.show()
 The first twelve terms of $1 - \frac{1}{n}$ (left), $\frac{1}{n}$ (middle) and $\frac{(-1)^n}{n}$ (right).
 The first two [sequences](@mcs:def-sequence) are [monotone](#def-monotone-sequence),
 and the third is not.
-The horizontal axis is labeled at every fourth index,
+The horizontal axis is labeled at every fourth [index](@mcs:def-index-set),
 because more labels would overlap.
 
 :::
