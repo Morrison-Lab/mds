@@ -30,6 +30,8 @@ For example, $h = 0.5$ gives $\tfrac{0.5}{0.5} = 1$, and $h = -0.5$ gives $\tfra
 The one-sided derivatives differ, since $1 \ne -1$.
 In @fig-one-sided-quotient, the two pieces approach different heights.
 
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_fig-one-sided-quotient.qmd >}}
 
 :::
