@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:05 (PST)
+Last modified: 2027-01-01 11:42:01 (PST)
 
 # 1 Limits and derivatives
 
@@ -533,12 +533,79 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
+> **Example 9 (A computed difference quotient of** $x^2$) The [difference quotient](#def-difference-quotient) of $f(x) = x^2$ at $3$ is $6 + h$ ([Equation 9](#eq-differentiable-square-at-3)), and the [derivative](#def-derivative) there is $6$ ([Example 8](#exm-derivative)). So in exact arithmetic the [error](https://en.wikipedia.org/wiki/Approximation_error) of the difference quotient is the size of the step:
+>
+> $$\mathopen{}\left|(6 + h) - 6\right|\mathclose{} = \mathopen{}\left|h\right|\mathclose{}
+> \tag{10}$$
+>
+> A computer keeps only about 16 digits of a number. When $h$ is small, $(3 + h)^2$ and $9$ share most of those digits, and few correct digits remain after the subtraction [\[9\]](#ref-wikipedia_numerical_differentiation). [Figure 6](#fig-derivative-by-computer) shows the computed error at steps from $1$ to $10^{-16}$. It shrinks with $h$ until $h = 10^{-8}$. At every smaller step it is larger than that smallest error. At $h = 10^{-16}$ the computer rounds $3 + h$ to $3$, and the computed [quotient](algebra-sums.llms.md#def-quotient) is $0$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > power <- 0:16
+> > quotients <- tibble::tibble(step = 10^(-power)) |>
+> >   dplyr::mutate(
+> >     quotient = ((3 + step)^2 - 3^2) / step,
+> >     error = abs(quotient - 6)
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     step = "Step, h",
+> >     error = "Error of the difference quotient"
+> >   )
+> >
+> > quotients |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = step,
+> >     y = error
+> >   ) +
+> >   ggplot2::geom_abline(linetype = "dashed") +
+> >   ggplot2::geom_point(
+> >     colour = "#0072B2",
+> >     size = 2
+> >   ) +
+> >   ggplot2::scale_x_log10() +
+> >   ggplot2::scale_y_log10()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > steps = [10.0**-power for power in range(17)]
+> > quotients = [((3 + step) ** 2 - 3**2) / step for step in steps]
+> > errors = [abs(quotient - 6) for quotient in quotients]
+> >
+> > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+> > ax.loglog(steps, steps, "--", color="black")
+> > ax.loglog(steps, errors, "o", color="#0072B2")
+> > ax.set_xlabel("Step, h")
+> > ax.set_ylabel("Error of the difference quotient")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Seventeen dots on axes that both use powers of ten. From step 1 down to step 10 to the minus 7 the dots lie on a dashed line along which the error equals the step. At smaller steps they leave the line and rise to an error of 6 at step 10 to the minus 16.](calculus-derivatives_files/figure-html/derivative-by-computer-r-1.png)](calculus-derivatives_files/figure-html/derivative-by-computer-r-1.png "Figure 6: The error of the computed difference quotient of x^2 at 3, for steps h from 1 down to 10^{-16} (dots). The dashed line is the error \mathopen{}\left|h\right|\mathclose{} of exact arithmetic. Both axes are on a log scale, so that every step has its own dot.")
+> >
+> > ## Python
+> >
+> > [![Seventeen dots on axes that both use powers of ten. From step 1 down to step 10 to the minus 7 the dots lie on a dashed line along which the error equals the step. At smaller steps they leave the line and rise to an error of 6 at step 10 to the minus 16.](calculus-derivatives_files/figure-html/derivative-by-computer-python-1.png)](calculus-derivatives_files/figure-html/derivative-by-computer-python-1.png "Figure 6: The error of the computed difference quotient of x^2 at 3, for steps h from 1 down to 10^{-16} (dots). The dashed line is the error \mathopen{}\left|h\right|\mathclose{} of exact arithmetic. Both axes are on a log scale, so that every step has its own dot.")
+> >
+> > Figure 6: The [error](https://en.wikipedia.org/wiki/Approximation_error) of the computed [difference quotient](#def-difference-quotient) of $x^2$ at $3$, for steps $h$ from $1$ down to $10^{-16}$ (dots). The dashed line is the error $\mathopen{}\left|h\right|\mathclose{}$ of exact arithmetic. Both axes are on a log scale, so that every step has its own dot.
+
+> **NOTE:**
+>
 > **Definition 12 (Right-hand derivative)**
 >
-> Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values, defined at $c$. The **right-hand derivative** of $f$ at $c$, denoted $f'_+(c)$, is the [right-hand limit](#def-right-hand-limit) of the [difference quotient](#def-difference-quotient) at step $0$ [\[9\]](#ref-wikipedia_semi_differentiability), [\[10\]](#ref-wiktionary_right-hand), [\[11\]](#ref-wiktionary_derivative):
+> Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values, defined at $c$. The **right-hand derivative** of $f$ at $c$, denoted $f'_+(c)$, is the [right-hand limit](#def-right-hand-limit) of the [difference quotient](#def-difference-quotient) at step $0$ [\[10\]](#ref-wikipedia_semi_differentiability), [\[11\]](#ref-wiktionary_right-hand), [\[12\]](#ref-wiktionary_derivative):
 >
 > $$f'_+(c) \stackrel{\text{def}}{=}\lim_{h \to 0^+} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}
-> \tag{10}$$
+> \tag{11}$$
 >
 > The right-hand derivative $f'_+(c)$ [exists](#def-limit) when the right-hand limit does.
 
@@ -546,10 +613,10 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >
 > **Definition 13 (Left-hand derivative)**
 >
-> Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values, defined at $c$. The **left-hand derivative** of $f$ at $c$, denoted $f'_-(c)$, is the [left-hand limit](#def-left-hand-limit) of the [difference quotient](#def-difference-quotient) at step $0$ [\[9\]](#ref-wikipedia_semi_differentiability), [\[11\]](#ref-wiktionary_derivative), [\[12\]](#ref-wiktionary_left-hand):
+> Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values, defined at $c$. The **left-hand derivative** of $f$ at $c$, denoted $f'_-(c)$, is the [left-hand limit](#def-left-hand-limit) of the [difference quotient](#def-difference-quotient) at step $0$ [\[10\]](#ref-wikipedia_semi_differentiability), [\[12\]](#ref-wiktionary_derivative), [\[13\]](#ref-wiktionary_left-hand):
 >
 > $$f'_-(c) \stackrel{\text{def}}{=}\lim_{h \to 0^-} {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}
-> \tag{11}$$
+> \tag{12}$$
 >
 > The left-hand derivative $f'_-(c)$ [exists](#def-limit) when the left-hand limit does.
 
@@ -557,11 +624,11 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >
 > **Definition 14 (One-sided derivatives)**
 >
-> The [right-hand derivative](#def-right-hand-derivative) and the [left-hand derivative](#def-left-hand-derivative) of $f$ at $c$ are the **one-sided derivatives** of $f$ at $c$ [\[9\]](#ref-wikipedia_semi_differentiability).
+> The [right-hand derivative](#def-right-hand-derivative) and the [left-hand derivative](#def-left-hand-derivative) of $f$ at $c$ are the **one-sided derivatives** of $f$ at $c$ [\[10\]](#ref-wikipedia_semi_differentiability).
 
 > **NOTE:**
 >
-> **Example 9 (One-sided derivatives of** $\mathopen{}\left|x\right|\mathclose{}$ at $0$) Let $f(x) = \mathopen{}\left|x\right|\mathclose{}$, the [absolute value](algebra-basics.llms.md#def-absolute-value), and $c = 0$.
+> **Example 10 (One-sided derivatives of** $\mathopen{}\left|x\right|\mathclose{}$ at $0$) Let $f(x) = \mathopen{}\left|x\right|\mathclose{}$, the [absolute value](algebra-basics.llms.md#def-absolute-value), and $c = 0$.
 >
 > - For $h > 0$, $\mathopen{}\left|h\right|\mathclose{} = h$, so
 >
@@ -569,7 +636,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >   {\frac{f\mathopen{}\left(0 + h\right)\mathclose{} - f\mathopen{}\left(0\right)\mathclose{}}{h}} &= \frac{h - 0}{h} \\
 >   &= 1.
 >   \end{aligned}
->   \tag{12}$$
+>   \tag{13}$$
 >
 >   The right-hand derivative of $f$ at $0$ is $1$.
 >
@@ -579,11 +646,11 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >   {\frac{f\mathopen{}\left(0 + h\right)\mathclose{} - f\mathopen{}\left(0\right)\mathclose{}}{h}} &= \frac{-h - 0}{h} \\
 >   &= -1.
 >   \end{aligned}
->   \tag{13}$$
+>   \tag{14}$$
 >
 >   The left-hand derivative of $f$ at $0$ is $-1$.
 >
-> For example, $h = 0.5$ gives $\tfrac{0.5}{0.5} = 1$, and $h = -0.5$ gives $\tfrac{0.5}{-0.5} = -1$. The one-sided derivatives differ, since $1 \ne -1$. In [Figure 6](#fig-one-sided-quotient), the two pieces approach different heights.
+> For example, $h = 0.5$ gives $\tfrac{0.5}{0.5} = 1$, and $h = -0.5$ gives $\tfrac{0.5}{-0.5} = -1$. The one-sided derivatives differ, since $1 \ne -1$. In [Figure 7](#fig-one-sided-quotient), the two pieces approach different heights.
 >
 > Show code
 >
@@ -621,17 +688,17 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Two horizontal line segments. The left one runs from step minus 1 to step 0 at height minus 1, and the right one runs from step 0 to step 1 at height 1. Each ends in an open circle at step 0.](calculus-derivatives_files/figure-html/fig-one-sided-quotient-1.png)](calculus-derivatives_files/figure-html/fig-one-sided-quotient-1.png "Figure 6: The difference quotient of the absolute value at 0, as a function of the step. It is 1 for every positive step and -1 for every negative step. The open circles show that it has no value at step 0.")
+> > [![Two horizontal line segments. The left one runs from step minus 1 to step 0 at height minus 1, and the right one runs from step 0 to step 1 at height 1. Each ends in an open circle at step 0.](calculus-derivatives_files/figure-html/fig-one-sided-quotient-3.png)](calculus-derivatives_files/figure-html/fig-one-sided-quotient-3.png "Figure 7: The difference quotient of the absolute value at 0, as a function of the step. It is 1 for every positive step and -1 for every negative step. The open circles show that it has no value at step 0.")
 > >
-> > Figure 6: The [difference quotient](#def-difference-quotient) of the [absolute value](algebra-basics.llms.md#def-absolute-value) at 0, as a function of the step. It is 1 for every positive step and -1 for every negative step. The open circles show that it has no value at step 0.
+> > Figure 7: The [difference quotient](#def-difference-quotient) of the [absolute value](algebra-basics.llms.md#def-absolute-value) at 0, as a function of the step. It is 1 for every positive step and -1 for every negative step. The open circles show that it has no value at step 0.
 
 > **NOTE:**
 >
-> **Definition 15 (Second derivative)** Let $f$ be a real-valued function of one variable whose derivative $f'$ ([Definition 9](#def-derivative)) exists at every point of an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$. If $f'$ is differentiable ([Definition 8](#def-differentiable)) at $c$, its derivative there, written $f''(c)$ or $\frac{d ^2 f}{d x^2}$, is the **second derivative** of $f$ at $c$ [\[13\]](#ref-wikipedia_second_derivative).
+> **Definition 15 (Second derivative)** Let $f$ be a real-valued function of one variable whose derivative $f'$ ([Definition 9](#def-derivative)) exists at every point of an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$. If $f'$ is differentiable ([Definition 8](#def-differentiable)) at $c$, its derivative there, written $f''(c)$ or $\frac{d ^2 f}{d x^2}$, is the **second derivative** of $f$ at $c$ [\[14\]](#ref-wikipedia_second_derivative).
 
 > **NOTE:**
 >
-> **Example 10 (The second derivative of** $x^3$) For $f(x) = x^3$, the power rule ([Theorem 3](#thm-deriv-polynomial)) gives $f'(x) = 3x^2$ at every $x$, and differentiating again, with the constant multiple rule ([Theorem 2](#thm-deriv-const-factor)), gives
+> **Example 11 (The second derivative of** $x^3$) For $f(x) = x^3$, the power rule ([Theorem 3](#thm-deriv-polynomial)) gives $f'(x) = 3x^2$ at every $x$, and differentiating again, with the constant multiple rule ([Theorem 2](#thm-deriv-const-factor)), gives
 >
 > $$\begin{aligned}
 > f''(x) &= 3 \cdot 2x \\
@@ -642,13 +709,13 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Definition 16 (Smooth function (infinitely differentiable function))** A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) $f$ of one variable is **smooth** on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) $I$, also called **infinitely differentiable** on $I$, if it has a [derivative](#def-derivative) of every order at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $I$: the first derivative $f'$ [exists](#def-limit) on $I$, so does the [second derivative](#def-second-derivative) $f''$, and so on, each derivative being [differentiable at](#def-differentiable) every point of $I$ [\[14\]](#ref-wikipedia_smoothness).
+> **Definition 16 (Smooth function (infinitely differentiable function))** A [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) $f$ of one variable is **smooth** on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) $I$, also called **infinitely differentiable** on $I$, if it has a [derivative](#def-derivative) of every order at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $I$: the first derivative $f'$ [exists](#def-limit) on $I$, so does the [second derivative](#def-second-derivative) $f''$, and so on, each derivative being [differentiable at](#def-differentiable) every point of $I$ [\[15\]](#ref-wikipedia_smoothness).
 
 > **NOTE:**
 >
-> **Example 11 (A smooth function and one that is not)** $f(x) = x^3$ is smooth on $\mathbb{R}$. By the [power rule](#thm-deriv-polynomial), later on this page, its [derivatives](#def-derivative) are $f'(x) = 3x^2$, $f''(x) = 6x$, $f'''(x) = 6$, and $0$ from then on, and each of them is [differentiable at](#def-differentiable) every $x$.
+> **Example 12 (A smooth function and one that is not)** $f(x) = x^3$ is smooth on $\mathbb{R}$. By the [power rule](#thm-deriv-polynomial), later on this page, its [derivatives](#def-derivative) are $f'(x) = 3x^2$, $f''(x) = 6x$, $f'''(x) = 6$, and $0$ from then on, and each of them is [differentiable at](#def-differentiable) every $x$.
 >
-> $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ is not smooth on any [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $0$. Its derivative is $g'(x) = 2 \mathopen{}\left|x\right|\mathclose{}$ at every $x$, and $2 \mathopen{}\left|x\right|\mathclose{}$ is not differentiable at $0$, so $g''(0)$ does not exist. [Figure 7](#fig-smooth-function) shows $g$ and $g'$.
+> $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ is not smooth on any [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $0$. Its derivative is $g'(x) = 2 \mathopen{}\left|x\right|\mathclose{}$ at every $x$, and $2 \mathopen{}\left|x\right|\mathclose{}$ is not differentiable at $0$, so $g''(0)$ does not exist. [Figure 8](#fig-smooth-function) shows $g$ and $g'$.
 >
 > > **NOTE:**
 > >
@@ -699,13 +766,13 @@ Last modified: 2027-01-01 11:07:05 (PST)
 > >
 > > ## R
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-r-1.png)](calculus-derivatives_files/figure-html/smooth-function-r-1.png "Figure 7: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 11 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-r-1.png)](calculus-derivatives_files/figure-html/smooth-function-r-1.png "Figure 8: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 12 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
 > > ## Python
 > >
-> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-python-1.png)](calculus-derivatives_files/figure-html/smooth-function-python-1.png "Figure 7: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 11 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
+> > [![Two side-by-side plots on x from -1 to 1, each with a vermilion circle at the origin. The first, g of x equals x times the absolute value of x, is a blue curve that looks smooth, falling below zero to the left of the origin and rising above it to the right. The second, its derivative 2 times the absolute value of x, is a blue V shape with a sharp corner at the origin.](calculus-derivatives_files/figure-html/smooth-function-python-1.png)](calculus-derivatives_files/figure-html/smooth-function-python-1.png "Figure 8: The function g(x) = x \mathopen{}\left|x\right|\mathclose{} of Example 12 looks smooth, but its derivative 2 \mathopen{}\left|x\right|\mathclose{} has a corner at 0, where it has no derivative.")
 > >
-> > Figure 7: The function $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ of [Example 11](#exm-smooth-function) looks smooth, but its [derivative](#def-derivative) $2 \mathopen{}\left|x\right|\mathclose{}$ has a corner at $0$, where it has no derivative.
+> > Figure 8: The function $g(x) = x \mathopen{}\left|x\right|\mathclose{}$ of [Example 12](#exm-smooth-function) looks smooth, but its [derivative](#def-derivative) $2 \mathopen{}\left|x\right|\mathclose{}$ has a corner at $0$, where it has no derivative.
 
 > **NOTE:**
 >
@@ -737,7 +804,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (Power rule)** For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $q$ and every $x > 0$ [\[15\]](#ref-wikipedia_power_rule), the [derivative](#def-derivative) of the [power](algebra-exponentials.llms.md#def-real-power) $x^q$ is:
+> **Theorem 3 (Power rule)** For every [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $q$ and every $x > 0$ [\[16\]](#ref-wikipedia_power_rule), the [derivative](#def-derivative) of the [power](algebra-exponentials.llms.md#def-real-power) $x^q$ is:
 >
 > $$\frac{\partial}{\partial x}x^q = qx^{q-1}$$
 >
@@ -753,7 +820,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Derivative of polynomial and power functions)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.1.
+> **Exercise 1 (Derivative of polynomial and power functions)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.1.
 >
 > Find the derivative of
 >
@@ -780,7 +847,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Finding points with a prescribed slope)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.14.
+> **Exercise 2 (Finding points with a prescribed slope)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.14.
 >
 > Let $f(x) = \frac{1}{3}x^3 + x^2 - x - 1$. Find all points on the graph of $f$ where the slope is:
 >
@@ -854,7 +921,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Derivative after logarithmic simplification)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.4.
+> **Exercise 3 (Derivative after logarithmic simplification)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.4.
 >
 > Find the derivative of
 >
@@ -906,7 +973,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Theorem 8 (Product rule)** If $a$ and $b$ are [differentiable functions](#def-differentiable) of $x$ [\[17\]](#ref-wikipedia_product_rule), then
+> **Theorem 8 (Product rule)** If $a$ and $b$ are [differentiable functions](#def-differentiable) of $x$ [\[18\]](#ref-wikipedia_product_rule), then
 >
 > $$(ab)' = ab' + ba'$$
 
@@ -918,7 +985,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Derivative of a product)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.2.
+> **Exercise 4 (Derivative of a product)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.2.
 >
 > Find the derivative of
 >
@@ -944,7 +1011,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Second derivative of a product)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.15.
+> **Exercise 5 (Second derivative of a product)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.15.
 >
 > Find the second derivative of
 >
@@ -974,7 +1041,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Theorem 9 (Quotient rule)** If $a$ and $b$ are [differentiable functions](#def-differentiable) of $x$ [\[18\]](#ref-wikipedia_quotient_rule) and $b \neq 0$, then
+> **Theorem 9 (Quotient rule)** If $a$ and $b$ are [differentiable functions](#def-differentiable) of $x$ [\[19\]](#ref-wikipedia_quotient_rule) and $b \neq 0$, then
 >
 > $$(a/b)' = a'/b - (a/b^2)b'$$
 
@@ -986,7 +1053,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (Derivative of a rational function)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.12.
+> **Exercise 6 (Derivative of a rational function)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.12.
 >
 > Find the derivative of
 >
@@ -1020,7 +1087,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Theorem 10 (Chain rule)** If $a$ is a [differentiable function](#def-differentiable) of $b$ [\[19\]](#ref-wikipedia_chain_rule), and $b$ is a differentiable function of $c$, then $a$ is a differentiable function of $c$, and
+> **Theorem 10 (Chain rule)** If $a$ is a [differentiable function](#def-differentiable) of $b$ [\[20\]](#ref-wikipedia_chain_rule), and $b$ is a differentiable function of $c$, then $a$ is a differentiable function of $c$, and
 >
 > $$\begin{aligned}
 > \frac{d a}{d c} &=
@@ -1035,7 +1102,109 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Derivative of the standard Gaussian kernel)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.5.
+> **Example 13 (The chain rule for three functions)** Adapted from the calculus page of the [ML Glossary](https://ml-cheatsheet.readthedocs.io/en/latest/calculus.html).
+>
+> To find the [derivative](#def-derivative) of $y = {\sin\mathopen{}\left((4x)^2\right)\mathclose{}}$, name the value after each step:
+>
+> - $u = 4x$
+> - $v = u^2$
+> - $y = {\sin\mathopen{}\left(v\right)\mathclose{}}$
+>
+> [Figure 9](#fig-chain-rule-three) draws the three [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in order, with the derivative of each above its arrow. Use the [chain rule](#thm-chain-rule) twice:
+>
+> $$\begin{aligned}
+> \frac{d y}{d x}
+> &= \frac{d y}{d v} \frac{d v}{d x}
+> && \text{(outer: sine)}
+> \\
+> &= \frac{d y}{d v} \frac{d v}{d u} \frac{d u}{d x}
+> && \text{(outer: square)}
+> \\
+> &= {\cos\mathopen{}\left(v\right)\mathclose{}} \cdot 2u \cdot 4
+> && \text{(derivatives)}
+> \\
+> &= {\cos\mathopen{}\left((4x)^2\right)\mathclose{}} \cdot 2(4x) \cdot 4
+> && \text{(substitute)}
+> \\
+> &= 32x {\cos\mathopen{}\left(16x^2\right)\mathclose{}}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{15}$$
+>
+> Show code
+>
+> ``` downlit
+> chain_values <- tibble::tribble(
+>   ~place, ~value,
+>   1, "x",
+>   2, "u",
+>   3, "v",
+>   4, "y"
+> )
+> chain_arrows <- tibble::tribble(
+>   ~start, ~rule, ~derivative,
+>   1, "u == 4*x", "du/dx == 4",
+>   2, "v == u^2", "dv/du == 2*u",
+>   3, "y == sin(v)", "dy/dv == cos(v)"
+> ) |>
+>   dplyr::mutate(
+>     from = start + 0.15,
+>     to = start + 0.85,
+>     middle = start + 0.5
+>   )
+> chain_arrow_length <- grid::unit(0.1, "inches")
+> chain_arrow_head <- ggplot2::arrow(length = chain_arrow_length)
+>
+> chain_arrows |>
+>   ggplot2::ggplot() +
+>   ggplot2::geom_segment(
+>     ggplot2::aes(
+>       x = from,
+>       xend = to,
+>       y = 0,
+>       yend = 0
+>     ),
+>     arrow = chain_arrow_head
+>   ) +
+>   ggplot2::geom_text(
+>     ggplot2::aes(
+>       x = middle,
+>       y = 0.4,
+>       label = derivative
+>     ),
+>     colour = "#0072B2",
+>     parse = TRUE
+>   ) +
+>   ggplot2::geom_text(
+>     ggplot2::aes(
+>       x = middle,
+>       y = -0.4,
+>       label = rule
+>     ),
+>     parse = TRUE
+>   ) +
+>   ggplot2::geom_text(
+>     ggplot2::aes(
+>       x = place,
+>       y = 0,
+>       label = value
+>     ),
+>     data = chain_values,
+>     size = 6
+>   ) +
+>   ggplot2::ylim(-0.7, 0.7) +
+>   ggplot2::theme_void()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![The letters x, u, v and y in a row, joined by arrows that point right. Below the arrows are the functions 4x, u squared and sine of v. Above them are their derivatives 4, 2u and cosine of v.](calculus-derivatives_files/figure-html/fig-chain-rule-three-3.png)](calculus-derivatives_files/figure-html/fig-chain-rule-three-3.png "Figure 9: The three functions of Example 13, one arrow each. The function is below its arrow, and its derivative is above. The derivative of y with respect to x is the product of the three derivatives above the arrows.")
+> >
+> > Figure 9: The three functions of [Example 13](#exm-chain-rule-three), one arrow each. The function is below its arrow, and its [derivative](#def-derivative) is above. The derivative of y with respect to x is the product of the three derivatives above the arrows.
+
+> **NOTE:**
+>
+> **Exercise 7 (Derivative of the standard Gaussian kernel)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.5.
 >
 > Find the derivative of
 >
@@ -1063,7 +1232,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 8 (Second derivative of the Gaussian kernel)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.6.
+> **Exercise 8 (Second derivative of the Gaussian kernel)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.6.
 >
 > Find the second derivative of
 >
@@ -1101,7 +1270,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 9 (Combining product and chain rules)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.7.
+> **Exercise 9 (Combining product and chain rules)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.7.
 >
 > Find the derivative of
 >
@@ -1131,7 +1300,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 10 (Generalized power rule)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.13.
+> **Exercise 10 (Generalized power rule)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.13.
 >
 > Find the derivative of
 >
@@ -1188,7 +1357,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 11 (Chain rule with logarithm)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.3.
+> **Exercise 11 (Chain rule with logarithm)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.3.
 >
 > Find the derivative of
 >
@@ -1210,7 +1379,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 12 (Second derivative with an added constant)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.9.
+> **Exercise 12 (Second derivative with an added constant)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.9.
 >
 > Find the second derivative of
 >
@@ -1258,7 +1427,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The profile of the logistic function)** The **logistic function** (also called $\operatorname{expit}$ or the sigmoid) is
+> **Example 14 (The profile of the logistic function)** The **logistic function** (also called $\operatorname{expit}$ or the sigmoid) is
 >
 > $$f(x) = \frac{1}{1 + e^{-x}}.$$
 >
@@ -1331,7 +1500,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 > key_values <- c(f(0), f(1), f(10), f(-10))
 > ```
 >
-> Each entry of `checks` is the largest discrepancy between a formula above and a numerical computation; every one is below $10^{-14}$ (the chunk stops with an error otherwise), which is rounding error. The key values are $f(0) =$ 0.5 and $f(1) \approx$ 0.7311. At $x = 10$ and $x = -10$ the function is already close to its limits, $f(10) \approx$ 0.99995 and $f(-10) \approx$ 0.0000454. [Figure 8](#fig-function-profile-logistic) graphs $f$, $f'$ and ${\operatorname{log}\mathopen{}\left\{f\right\}\mathclose{}}$.
+> Each entry of `checks` is the largest discrepancy between a formula above and a numerical computation; every one is below $10^{-14}$ (the chunk stops with an error otherwise), which is rounding error. The key values are $f(0) =$ 0.5 and $f(1) \approx$ 0.7311. At $x = 10$ and $x = -10$ the function is already close to its limits, $f(10) \approx$ 0.99995 and $f(-10) \approx$ 0.0000454. [Figure 10](#fig-function-profile-logistic) graphs $f$, $f'$ and ${\operatorname{log}\mathopen{}\left\{f\right\}\mathclose{}}$.
 >
 > Show code
 >
@@ -1354,9 +1523,9 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >
 > > **NOTE:**
 > >
-> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png "Figure 8: The logistic function, its derivative and its logarithm")
+> > [![Three panels over x from -6 to 6. The first, the logistic function, rises in an S shape from near 0 to near 1 and passes through 0.5 at x = 0. The second, its derivative, is a bell-shaped bump with maximum 0.25 at x = 0 and tails near 0. The third, the logarithm of the logistic function, increases from a steep line of slope 1 on the left and flattens toward 0 on the right.](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png)](calculus-derivatives_files/figure-html/fig-function-profile-logistic-1.png "Figure 10: The logistic function, its derivative and its logarithm")
 > >
-> > Figure 8: The logistic function, its derivative and its logarithm
+> > Figure 10: The logistic function, its derivative and its logarithm
 
 # 4 Tangent lines
 
@@ -1370,7 +1539,7 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The tangent line to** $x^2$ at $1$) For $f(x) = x^2$ at $c = 1$, $f(1) = 1$ and $f'(1) = 2$ ([Example 8](#exm-derivative)), so the tangent line is the graph of
+> **Example 15 (The tangent line to** $x^2$ at $1$) For $f(x) = x^2$ at $c = 1$, $f(1) = 1$ and $f'(1) = 2$ ([Example 8](#exm-derivative)), so the tangent line is the graph of
 >
 > $$\begin{aligned}
 > x
@@ -1387,19 +1556,19 @@ Last modified: 2027-01-01 11:07:05 (PST)
 
 For a [differentiable function](#def-differentiable) $f$ and a small step $\varepsilon$,
 
-$$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{14}$$
+$$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{16}$$
 
 > **NOTE:**
 >
-> **Definition 20 (Linear approximation (first-order Taylor approximation, first-order Taylor expansion))** For a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ that is [differentiable at](#def-differentiable) $w$, the **linear approximation** of $f$ at $w$ [\[20\]](#ref-wikipedia_linear_approximation) (also called the **first-order Taylor approximation** or the **first-order Taylor expansion**) is the function of the step $\varepsilon$
+> **Definition 20 (Linear approximation (first-order Taylor approximation, first-order Taylor expansion))** For a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ that is [differentiable at](#def-differentiable) $w$, the **linear approximation** of $f$ at $w$ [\[21\]](#ref-wikipedia_linear_approximation) (also called the **first-order Taylor approximation** or the **first-order Taylor expansion**) is the function of the step $\varepsilon$
 >
 > $$\hat{f}_w(\varepsilon) = f(w) + \varepsilon\,\frac{d }{d w}f(w)$$
 >
-> so [Equation 14](#eq-linear-approx) says $f(w + \varepsilon) \approx \hat{f}_w(\varepsilon)$ for small $\varepsilon$. [Figure 9](#fig-linear-approx) illustrates this approximation interactively for a [quadratic function](algebra-polynomials.llms.md#def-quadratic-polynomial).
+> so [Equation 16](#eq-linear-approx) says $f(w + \varepsilon) \approx \hat{f}_w(\varepsilon)$ for small $\varepsilon$. [Figure 11](#fig-linear-approx) illustrates this approximation interactively for a [quadratic function](algebra-polynomials.llms.md#def-quadratic-polynomial).
 
 > **NOTE:**
 >
-> *Remark 3* (The “linear” approximation is affine). The linear approximation $\hat{f}_w$ ([Definition 20](#def-linear-approximation)) is an [affine function](algebra-polynomials.llms.md#def-affine-function) of the step $\varepsilon$: its [slope](algebra-polynomials.llms.md#def-slope) is $\frac{d }{d w}f(w)$ and its [intercept](algebra-polynomials.llms.md#def-intercept) is $f(w)$. It is [linear](algebra-polynomials.llms.md#def-linear-function) in $\varepsilon$ only when $f(w) = 0$. The name “linear approximation” uses “linear” in the looser sense of elementary algebra ([remark](algebra-polynomials.llms.md#rem-linear-function-terminology)). Boyd and Vandenberghe [\[21\]](#ref-boyd2018vmls), section 2.2, treats the [first-order Taylor approximation](#def-linear-approximation) as an affine function for [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of several variables as well.
+> *Remark 3* (The “linear” approximation is affine). The linear approximation $\hat{f}_w$ ([Definition 20](#def-linear-approximation)) is an [affine function](algebra-polynomials.llms.md#def-affine-function) of the step $\varepsilon$: its [slope](algebra-polynomials.llms.md#def-slope) is $\frac{d }{d w}f(w)$ and its [intercept](algebra-polynomials.llms.md#def-intercept) is $f(w)$. It is [linear](algebra-polynomials.llms.md#def-linear-function) in $\varepsilon$ only when $f(w) = 0$. The name “linear approximation” uses “linear” in the looser sense of elementary algebra ([remark](algebra-polynomials.llms.md#rem-linear-function-terminology)). Boyd and Vandenberghe [\[22\]](#ref-boyd2018vmls), section 2.2, treats the [first-order Taylor approximation](#def-linear-approximation) as an affine function for [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of several variables as well.
 
 > **NOTE:**
 >
@@ -1459,11 +1628,11 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{14}$$
 >
 > The dashed blue line is the tangent line ([Definition 19](#def-tangent-line)) at $w$; the red segment is the error of the prediction.
 >
-> Figure 9: The linear approximation [Equation 14](#eq-linear-approx) for $f(w) = w^2 - 4w + 7$, at any $w$ and step $\varepsilon$.
+> Figure 11: The linear approximation [Equation 16](#eq-linear-approx) for $f(w) = w^2 - 4w + 7$, at any $w$ and step $\varepsilon$.
 
 > **NOTE:**
 >
-> **Exercise 13 (Tangent line approximation)** Adapted from Miller [\[16\]](#ref-problifesavercalc), Question 1.1.8.
+> **Exercise 13 (Tangent line approximation)** Adapted from Miller [\[17\]](#ref-problifesavercalc), Question 1.1.8.
 >
 > Let $f(x) = 4x + \sqrt{2}\cos x$.
 >
@@ -1506,7 +1675,7 @@ $$f(w + \varepsilon) \approx f(w) + \varepsilon\,\frac{d }{d w}f(w) \tag{14}$$
 
 > **NOTE:**
 >
-> *Solution 15*. At $x = \pi/4 + 0.01$, the [linear approximation](#def-linear-approximation) ([Equation 14](#eq-linear-approx)) gives:
+> *Solution 15*. At $x = \pi/4 + 0.01$, the [linear approximation](#def-linear-approximation) ([Equation 16](#eq-linear-approx)) gives:
 >
 > $$f(\pi/4 + 0.01) \approx (\pi + 1) + 3(0.01) = \pi + 1.03 \approx 4.171593$$
 
@@ -1583,52 +1752,56 @@ Wikipedia contributors, “Notation for differentiation — Wikipedia, the free 
 
 \[9\]
 
-Wikipedia contributors, “Semi-differentiability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Semi-differentiability>
+Wikipedia contributors, “Numerical differentiation — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Numerical_differentiation>
 
 \[10\]
 
-Wiktionary contributors, “Right-hand — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/right-hand>
+Wikipedia contributors, “Semi-differentiability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Semi-differentiability>
 
 \[11\]
 
-Wiktionary contributors, “Derivative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/derivative>
+Wiktionary contributors, “Right-hand — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/right-hand>
 
 \[12\]
 
-Wiktionary contributors, “Left-hand — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/left-hand>
+Wiktionary contributors, “Derivative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/derivative>
 
 \[13\]
 
-Wikipedia contributors, “Second derivative — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Second_derivative>
+Wiktionary contributors, “Left-hand — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/left-hand>
 
 \[14\]
 
-Wikipedia contributors, “Smoothness — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Smoothness>
+Wikipedia contributors, “Second derivative — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Second_derivative>
 
 \[15\]
 
-Wikipedia contributors, “Power rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Power_rule>
+Wikipedia contributors, “Smoothness — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Smoothness>
 
 \[16\]
 
-S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
+Wikipedia contributors, “Power rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Power_rule>
 
 \[17\]
 
-Wikipedia contributors, “Product rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Product_rule>
+S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
 
 \[18\]
 
-Wikipedia contributors, “Quotient rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quotient_rule>
+Wikipedia contributors, “Product rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Product_rule>
 
 \[19\]
 
-Wikipedia contributors, “Chain rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Chain_rule>
+Wikipedia contributors, “Quotient rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quotient_rule>
 
 \[20\]
 
-Wikipedia contributors, “Linear approximation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_approximation>
+Wikipedia contributors, “Chain rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Chain_rule>
 
 \[21\]
+
+Wikipedia contributors, “Linear approximation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_approximation>
+
+\[22\]
 
 S. Boyd and L. Vandenberghe, *Introduction to applied linear algebra: Vectors, matrices, and least squares*. Cambridge University Press, 2018. doi: [10.1017/9781108583664](https://doi.org/10.1017/9781108583664).

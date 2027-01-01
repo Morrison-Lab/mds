@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:05 (PST)
+Last modified: 2027-01-01 11:42:01 (PST)
 
 # 1 Integration
 
@@ -664,7 +664,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 > &= \mathopen{}\left|0\right|\mathclose{},
 > \end{aligned}$$
 >
-> but it is not differentiable at $x = 0$: its left-hand derivative there is $-1$ and its right-hand derivative is $+1$ ([Example 9 in Derivatives](calculus-derivatives.llms.md#exm-one-sided-derivative)).
+> but it is not differentiable at $x = 0$: its left-hand derivative there is $-1$ and its right-hand derivative is $+1$ ([Example 10 in Derivatives](calculus-derivatives.llms.md#exm-one-sided-derivative)).
 >
 > This [counterexample](https://morrison-lab.github.io/mcs/proof-writing.html#def-counterexample) shows that the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 2](#thm-diff-implies-cont) fails: continuity does not imply differentiability. See [Figure 6](#fig-abs-value).
 >

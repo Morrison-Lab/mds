@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:05 (PST)
+Last modified: 2027-01-01 11:42:01 (PST)
 
 # 1 $L^p$ spaces for finite $p$
 
@@ -158,13 +158,13 @@ Last modified: 2027-01-01 11:07:05 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fdba97d5590>
-> #> [<matplotlib.lines.Line2D object at 0x7fdba97d56d0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f3ee67c1590>
+> #> [<matplotlib.lines.Line2D object at 0x7f3ee67c16d0>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fdba97d5810>
-> #> [<matplotlib.lines.Line2D object at 0x7fdba97d5950>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f3ee67c1810>
+> #> [<matplotlib.lines.Line2D object at 0x7f3ee67c1950>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
