@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:33:19 (PST)
+Last modified: 2027-01-01 01:34:27 (PST)
 
 This page moved to [Sums and Direct Sums](https://morrison-lab.github.io/lads/linear-algebra-direct-sums.html) in the Linear Algebra for Data Science notes.
 
