@@ -20,16 +20,16 @@ $$
 \ba
 \dif{y}{x}
 &= \dif{y}{v} \dif{v}{x}
-&& \text{(outer function: sine)}
+&& \text{(outer: sine)}
 \\
 &= \dif{y}{v} \dif{v}{u} \dif{u}{x}
-&& \text{(outer function: square)}
+&& \text{(outer: square)}
 \\
 &= \cos v \cd 2u \cd 4
-&& \text{(each derivative)}
+&& \text{(derivatives)}
 \\
 &= \cosf{(4x)^2} \cd 2(4x) \cd 4
-&& \text{(} v = u^2 \text{ and } u = 4x \text{)}
+&& \text{(substitute)}
 \\
 &= 32x \cosf{16x^2}
 && \text{(multiply)}

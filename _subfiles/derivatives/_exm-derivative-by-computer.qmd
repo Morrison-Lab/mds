@@ -20,14 +20,7 @@ and the [derivative](#def-derivative) there is $6$ (@exm-derivative).
 So in exact arithmetic the error of the difference quotient is the size of the step:
 
 $$
-\ba
-\abs{\diffquot{f}{3}{h} - f'(3)}
-&= \abs{(6 + h) - 6}
-&& \text{(both values)}
-\\
-&= \abs{h}
-&& \text{(subtract)}
-\ea
+\abs{(6 + h) - 6} = \abs{h}
 $$ {#eq-difference-quotient-error-square}
 
 A computer keeps only about 16 digits of a number.
