@@ -21,9 +21,9 @@ In probability, statistics, and machine learning, $L^p$ spaces structure the geo
    <!-- check-literal-math-letters: allow: L names the function space here -->
    In regression, the conditional expectation $\condE{\Outvar}{\Predvar}$ is the [orthogonal projection](@lads:def-orthogonal-projection) of $\Outvar \in L^2$ <!-- check-forward-crossrefs: allow: this remark names uses of the spaces in later subjects -->
    <!-- check-literal-math-letters: allow: L names the function space here -->
-   onto the closed subspace of $L^2$ functions [measurable](#def-measurable-function) with respect to $\Predvar$,
+   onto the closed [subspace](@lads:def-subspace) of $L^2$ functions [measurable](#def-measurable-function) with respect to $\Predvar$, <!-- check-forward-crossrefs: allow: this remark names uses of the spaces in later subjects -->
    <!-- check-literal-math-letters: allow: g names any function in the subspace -->
-   minimizing the [population mean](@pds:def-expectation) squared error (pMSE) $\norm{\Outvar - g(\Predvar)}_2^2$. <!-- check-forward-crossrefs: allow: this remark names uses of the spaces in later subjects -->
+   minimizing the [population mean squared error](@pds:def-squared-error-risk) (pMSE) $\norm{\Outvar - g(\Predvar)}_2^2$. <!-- check-forward-crossrefs: allow: this remark names uses of the spaces in later subjects -->
 
 3. **Loss functions, estimation, and robustness**:
    The choice of $p$ in $L^p$ norms defines loss functions for optimization and regression:
