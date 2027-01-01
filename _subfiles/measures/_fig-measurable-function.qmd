@@ -1,0 +1,112 @@
+::: {#fig-measurable-function}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: measurable-function-r
+#| fig-alt: >-
+#|   Two side-by-side dot plots over the die rolls 1 to 6. In the left plot,
+#|   f is 0 at 1, 3, and 5 and is 1 at 2, 4, and 6. A dashed line at height
+#|   0.5 has the three odd rolls below it, as vermilion triangles. In the
+#|   right plot, g(x) is x, so the dots rise along a diagonal. A dashed line
+#|   at height 1 passes through the only vermilion triangle, at roll 1.
+#| fig-height: 3.5
+#| fig-width: 7
+mfd_rolls_pf <- 1:6
+mfd_even_pf <- as.numeric(mfd_rolls_pf %% 2 == 0)
+mfd_f_pf <- tibble::tibble(
+  x = mfd_rolls_pf,
+  y = mfd_even_pf,
+  cutoff = 0.5,
+  panel = "f, with c = 0.5"
+)
+mfd_g_pf <- tibble::tibble(
+  x = mfd_rolls_pf,
+  y = mfd_rolls_pf,
+  cutoff = 1,
+  panel = "g, with c = 1"
+)
+mfd_dots_pf <- mfd_f_pf |>
+  dplyr::bind_rows(mfd_g_pf) |>
+  dplyr::mutate(set = dplyr::if_else(y <= cutoff, "at most c", "above c"))
+mfd_aes_pf <- ggplot2::aes(
+  x = x,
+  y = y,
+  colour = set,
+  shape = set
+)
+mfd_x_label <- "Die roll"
+mfd_y_label <- "Value of the function"
+mfd_set_label <- "Value"
+mfd_colours_pf <- c(
+  "at most c" = "#D55E00",
+  "above c" = "#0072B2"
+)
+mfd_cutoff_pf <- ggplot2::aes(yintercept = cutoff)
+mfd_dots_pf |>
+  ggplot2::ggplot() +
+  mfd_aes_pf +
+  ggplot2::geom_hline(
+    mapping = mfd_cutoff_pf,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::facet_wrap("panel", scales = "free_y") +
+  ggplot2::scale_colour_manual(values = mfd_colours_pf) +
+  ggplot2::labs(
+    x = mfd_x_label,
+    y = mfd_y_label,
+    colour = mfd_set_label,
+    shape = mfd_set_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: measurable-function-python
+#| fig-alt: >-
+#|   Two side-by-side dot plots over the die rolls 1 to 6. In the left plot,
+#|   f is 0 at 1, 3, and 5 and is 1 at 2, 4, and 6. A dashed line at height
+#|   0.5 has the three odd rolls below it, as vermilion triangles. In the
+#|   right plot, g(x) is x, so the dots rise along a diagonal. A dashed line
+#|   at height 1 passes through the only vermilion triangle, at roll 1.
+#| fig-height: 3.5
+#| fig-width: 7
+import matplotlib.pyplot as plt
+import numpy as np
+
+mfd_rolls_pf = np.arange(1, 7)
+mfd_even_pf = (mfd_rolls_pf % 2 == 0).astype(float)
+mfd_panels_pf = [
+    ("f, with c = 0.5", mfd_even_pf, 0.5),
+    ("g, with c = 1", mfd_rolls_pf, 1),
+]
+fig, axes = plt.subplots(1, 2, figsize=(7, 3.5), layout="constrained")
+for ax, (title, y, cutoff) in zip(axes, mfd_panels_pf, strict=True):
+    low = y <= cutoff
+    above, = ax.plot(mfd_rolls_pf[~low], y[~low], "o", color="#0072B2")
+    at_most, = ax.plot(mfd_rolls_pf[low], y[low], "^", color="#D55E00")
+    line = ax.axhline(cutoff, linestyle="dashed", color="black", zorder=0)
+    title_text = ax.set_title(title)
+    x_label = ax.set_xlabel("Die roll")
+legend = fig.legend([above, at_most], ["above c", "at most c"],
+                    title="Value", loc="outside lower center", ncols=2)
+y_label = axes[0].set_ylabel("Value of the function")
+plt.show()
+```
+
+:::
+
+Two [functions](@mcs:def-function) on the die rolls, from @exm-measurable-function.
+The triangles mark the rolls where the function is at most the height of the dashed line.
+On the left they are the three odd rolls,
+which form a [measurable set](#def-measurable-space).
+On the right only the roll 1 is a triangle.
+The [set](@mcs:def-set) that holds this roll alone is not a [measurable set](#def-measurable-space),
+so the function on the right is not [measurable](#def-measurable-function).
+
+:::
