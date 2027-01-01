@@ -1,7 +1,7 @@
 :::{#exm-differentiable}
 #### A differentiable function, and a limit that is not finite
 
-- $f(x) = x^2$ is [differentiable](#def-differentiable) at $c = 3$.
+- $f(x) = x^2$ is [differentiable at](#def-differentiable) $c = 3$.
   Simplify the [difference quotient](#def-difference-quotient):
 
   $$
@@ -21,7 +21,7 @@
   \ea
   $$
 
-  As $h \to 0$, this tends to $6$, a finite [limit](#def-limit), so $f'(3) = 6$.
+  which tends to the finite limit $f'(3) = 6$ as $h \to 0$.
 - $g(x) = \sqrt[3]{x}$ is not differentiable at $c = 0$:
   the difference quotient
 
