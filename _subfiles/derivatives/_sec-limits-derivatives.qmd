@@ -74,6 +74,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_exm-derivative-by-computer.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_def-right-hand-derivative.qmd >}}
 
 {{< slidebreak >}}

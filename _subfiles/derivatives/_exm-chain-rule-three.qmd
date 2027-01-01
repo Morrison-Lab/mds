@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: x, u, v and y are the input, the two values in between and the output of this example -->
+
+:::{#exm-chain-rule-three}
+#### The chain rule for three functions
+
+Adapted from the calculus page of the [ML Glossary](https://ml-cheatsheet.readthedocs.io/en/latest/calculus.html).
+
+To find the [derivative](#def-derivative) of $y = \sinf{(4x)^2}$,
+name the value after each step:
+
+- $u = 4x$
+- $v = u^2$
+- $y = \sinf{v}$
+
+@fig-chain-rule-three draws the three [functions](@mcs:def-function) in order,
+with the derivative of each above its arrow.
+Use the [chain rule](#thm-chain-rule) twice:
+
+$$
+\ba
+\dif{y}{x}
+&= \dif{y}{v} \dif{v}{x}
+&& \text{(outer: sine)}
+\\
+&= \dif{y}{v} \dif{v}{u} \dif{u}{x}
+&& \text{(outer: square)}
+\\
+&= \cosf{v} \cd 2u \cd 4
+&& \text{(derivatives)}
+\\
+&= \cosf{(4x)^2} \cd 2(4x) \cd 4
+&& \text{(substitute)}
+\\
+&= 32x \cosf{16x^2}
+&& \text{(multiply)}
+\ea
+$$ {#eq-chain-rule-three}
+
+{{< include /mds/_subfiles/derivatives/_fig-chain-rule-three.qmd >}}
+
+:::

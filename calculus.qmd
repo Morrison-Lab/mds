@@ -52,6 +52,9 @@ goes on to the page that now holds it.
   It is optional:
   it teaches Lean along the way,
   and you can skip it without losing anything the notes need.
+- The [calculus page of the ML Glossary](https://ml-cheatsheet.readthedocs.io/en/latest/calculus.html)
+  is a one-page review for readers of machine learning books,
+  with short Python programs beside the [formulas](@mcs:def-closed-form-expression).
 - @nield2022essential
   is a short, code-driven review of the calculus used in data science (Chapter 1),
   with Python examples and little rigor.
