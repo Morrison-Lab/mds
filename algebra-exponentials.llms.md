@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:38:48 (PST)
+Last modified: 2027-01-01 11:07:05 (PST)
 
 # 1 Exponentials and Logarithms
 

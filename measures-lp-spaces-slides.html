@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:38:47 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:07:04 (PST)</p>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the headings name the L^p and L^infinity function spaces and the exponent p --></section><section id="sec-lp-spaces-finite-p" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> <span class="math inline">\(L^p\)</span> spaces for finite <span class="math inline">\(p\)</span>
 </h2>
@@ -499,13 +499,13 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <span id="cb4-14"><a aria-label="14"></a>    ax.set_title(title)</span>
 <span id="cb4-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
 <span id="cb4-16"><a aria-label="16"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f6f7a0d9590&gt;</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6f7a0d96d0&gt;]</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f13d77cd590&gt;</span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f13d77cd6d0&gt;]</span></span>
 <span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 1: area = 2')</span></span>
 <span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f6f7a0d9810&gt;</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f6f7a0d9950&gt;]</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f13d77cd810&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f13d77cd950&gt;]</span></span>
 <span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 2: area = infinity')</span></span>
 <span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-26"><a aria-label="26"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
@@ -1302,6 +1302,7 @@ p &amp;= q \\
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
     // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
     // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -1350,6 +1351,29 @@ p &amp;= q \\
           });
         });
         if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
           return;
         }
         groups.forEach(function (group, i) {

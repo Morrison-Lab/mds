@@ -165,7 +165,7 @@
    "page": "linear-algebra-inner-products",
    "div": "def-norm",
    "kind": "def",
-   "title": "norm",
+   "title": "Norm",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
   },
@@ -185,19 +185,49 @@
    "page": "linear-algebra-vectors",
    "div": "def-real-vector-valued",
    "kind": "def",
-   "title": "real vector valued",
+   "title": "Real-valued function, scalar-valued function",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued"
   },
   {
-   "id": "mcs/expressions-algorithms#def-closed-form-expression",
+   "id": "mcs/cardinality#def-finite-set",
    "site": "mcs",
-   "page": "expressions-algorithms",
-   "div": "def-closed-form-expression",
+   "page": "cardinality",
+   "div": "def-finite-set",
    "kind": "def",
-   "title": "closed form expression",
+   "title": "Finite set",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-closed-form-expression"
+   "url": "https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set"
+  },
+  {
+   "id": "mcs/cartesian-products#def-cartesian-product",
+   "site": "mcs",
+   "page": "cartesian-products",
+   "div": "def-cartesian-product",
+   "kind": "def",
+   "title": "Cartesian product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-cartesian-product"
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-proof-by-contradiction",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-proof-by-contradiction",
+   "kind": "def",
+   "title": "Proof by contradiction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-proof-by-contradiction"
+  },
+  {
+   "id": "mcs/divisibility#def-inequality",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-inequality",
+   "kind": "def",
+   "title": "Inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality"
   },
   {
    "id": "mcs/expressions-algorithms#def-expression",
@@ -205,9 +235,9 @@
    "page": "expressions-algorithms",
    "div": "def-expression",
    "kind": "def",
-   "title": "expression",
+   "title": "Expression",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression"
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression"
   },
   {
    "id": "mcs/functions#def-argument",
@@ -215,9 +245,9 @@
    "page": "functions",
    "div": "def-argument",
    "kind": "def",
-   "title": "argument",
+   "title": "Argument, input",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-argument"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument"
   },
   {
    "id": "mcs/functions#def-closed-under",
@@ -225,9 +255,9 @@
    "page": "functions",
    "div": "def-closed-under",
    "kind": "def",
-   "title": "closed under",
+   "title": "Closed under an operation",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-closed-under"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-closed-under"
   },
   {
    "id": "mcs/functions#def-composition",
@@ -235,9 +265,9 @@
    "page": "functions",
    "div": "def-composition",
    "kind": "def",
-   "title": "composition",
+   "title": "Composition",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-composition"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition"
   },
   {
    "id": "mcs/functions#def-domain",
@@ -245,19 +275,9 @@
    "page": "functions",
    "div": "def-domain",
    "kind": "def",
-   "title": "domain",
+   "title": "Domain",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-domain"
-  },
-  {
-   "id": "mcs/functions#def-finite-set",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-finite-set",
-   "kind": "def",
-   "title": "finite set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-finite-set"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-domain"
   },
   {
    "id": "mcs/functions#def-function",
@@ -265,9 +285,9 @@
    "page": "functions",
    "div": "def-function",
    "kind": "def",
-   "title": "function",
+   "title": "Function, map, mapping, transformation",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-function"
   },
   {
    "id": "mcs/functions#def-graph",
@@ -275,9 +295,9 @@
    "page": "functions",
    "div": "def-graph",
    "kind": "def",
-   "title": "graph",
+   "title": "Graph of a function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-graph"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph"
   },
   {
    "id": "mcs/functions#def-image",
@@ -285,9 +305,9 @@
    "page": "functions",
    "div": "def-image",
    "kind": "def",
-   "title": "image",
+   "title": "Image of an element",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-image"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-image"
   },
   {
    "id": "mcs/functions#def-inner-function",
@@ -295,9 +315,9 @@
    "page": "functions",
    "div": "def-inner-function",
    "kind": "def",
-   "title": "inner function",
+   "title": "Inner function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inner-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-inner-function"
   },
   {
    "id": "mcs/functions#def-inverse-function",
@@ -305,9 +325,9 @@
    "page": "functions",
    "div": "def-inverse-function",
    "kind": "def",
-   "title": "inverse function",
+   "title": "Inverse function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inverse-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function"
   },
   {
    "id": "mcs/functions#def-outer-function",
@@ -315,9 +335,9 @@
    "page": "functions",
    "div": "def-outer-function",
    "kind": "def",
-   "title": "outer function",
+   "title": "Outer function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-outer-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-outer-function"
   },
   {
    "id": "mcs/functions#def-sequence",
@@ -325,129 +345,129 @@
    "page": "functions",
    "div": "def-sequence",
    "kind": "def",
-   "title": "sequence",
+   "title": "Sequence",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence"
   },
   {
-   "id": "mcs/number-systems#def-integers",
+   "id": "mcs/growth-rates#def-logarithm",
    "site": "mcs",
-   "page": "number-systems",
-   "div": "def-integers",
+   "page": "growth-rates",
+   "div": "def-logarithm",
    "kind": "def",
-   "title": "integers",
+   "title": "Logarithm",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-integers"
+   "url": "https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm"
   },
   {
-   "id": "mcs/number-systems#def-natural-numbers",
+   "id": "mcs/predicates-quantifiers#def-universal-quantifier",
    "site": "mcs",
-   "page": "number-systems",
-   "div": "def-natural-numbers",
-   "kind": "def",
-   "title": "natural numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-natural-numbers"
-  },
-  {
-   "id": "mcs/number-systems#def-positive-integer",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-positive-integer",
-   "kind": "def",
-   "title": "positive integer",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer"
-  },
-  {
-   "id": "mcs/number-systems#def-real-numbers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-real-numbers",
-   "kind": "def",
-   "title": "real numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
-  },
-  {
-   "id": "mcs/proof-writing#def-iff",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-iff",
-   "kind": "def",
-   "title": "iff",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
-  },
-  {
-   "id": "mcs/proof-writing#def-inequality",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-inequality",
-   "kind": "def",
-   "title": "inequality",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality"
-  },
-  {
-   "id": "mcs/proof-writing#def-predicate",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-predicate",
-   "kind": "def",
-   "title": "predicate",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-predicate"
-  },
-  {
-   "id": "mcs/proof-writing#def-proof-by-contradiction",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-proof-by-contradiction",
-   "kind": "def",
-   "title": "proof by contradiction",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-contradiction"
-  },
-  {
-   "id": "mcs/proof-writing#def-universal-quantifier",
-   "site": "mcs",
-   "page": "proof-writing",
+   "page": "predicates-quantifiers",
    "div": "def-universal-quantifier",
    "kind": "def",
-   "title": "universal quantifier",
+   "title": "Universal quantifier",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier"
+   "url": "https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier"
   },
   {
-   "id": "mcs/sets#def-cartesian-product",
+   "id": "mcs/propositional-logic#def-iff",
    "site": "mcs",
-   "page": "sets",
-   "div": "def-cartesian-product",
+   "page": "propositional-logic",
+   "div": "def-iff",
    "kind": "def",
-   "title": "cartesian product",
+   "title": "If and only if, iff",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-cartesian-product"
+   "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff"
   },
   {
-   "id": "mcs/sets#def-collection",
+   "id": "mcs/propositional-logic#def-predicate",
    "site": "mcs",
-   "page": "sets",
-   "div": "def-collection",
+   "page": "propositional-logic",
+   "div": "def-predicate",
    "kind": "def",
-   "title": "collection",
+   "title": "Predicate, open sentence, propositional function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-collection"
+   "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-predicate"
   },
   {
-   "id": "mcs/sets#def-complement",
+   "id": "mcs/propositional-logic#def-proposition",
    "site": "mcs",
-   "page": "sets",
+   "page": "propositional-logic",
+   "div": "def-proposition",
+   "kind": "def",
+   "title": "Proposition, statement",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition"
+  },
+  {
+   "id": "mcs/recurrences-growth#def-closed-form-expression",
+   "site": "mcs",
+   "page": "recurrences-growth",
+   "div": "def-closed-form-expression",
+   "kind": "def",
+   "title": "Closed-form expression (formula)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression"
+  },
+  {
+   "id": "mcs/relations#def-transitive",
+   "site": "mcs",
+   "page": "relations",
+   "div": "def-transitive",
+   "kind": "def",
+   "title": "transitive",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/relations.html#def-transitive"
+  },
+  {
+   "id": "mcs/set-operations#def-complement",
+   "site": "mcs",
+   "page": "set-operations",
    "div": "def-complement",
    "kind": "def",
-   "title": "complement",
+   "title": "Complement",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-complement"
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-complement"
+  },
+  {
+   "id": "mcs/set-operations#def-intersection",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-intersection",
+   "kind": "def",
+   "title": "Intersection",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection"
+  },
+  {
+   "id": "mcs/set-operations#def-pairwise-disjoint",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-pairwise-disjoint",
+   "kind": "def",
+   "title": "Pairwise disjoint sets, mutually disjoint sets",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-pairwise-disjoint"
+  },
+  {
+   "id": "mcs/set-operations#def-union",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-union",
+   "kind": "def",
+   "title": "Union",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union"
+  },
+  {
+   "id": "mcs/set-proofs#thm-de-morgan",
+   "site": "mcs",
+   "page": "set-proofs",
+   "div": "thm-de-morgan",
+   "kind": "thm",
+   "title": "De Morgan\u2019s law for a union",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-proofs.html#thm-de-morgan"
   },
   {
    "id": "mcs/sets#def-empty-set",
@@ -455,59 +475,49 @@
    "page": "sets",
    "div": "def-empty-set",
    "kind": "def",
-   "title": "empty set",
+   "title": "Empty set",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-empty-set"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set"
   },
   {
-   "id": "mcs/sets#def-extended-nonneg-reals",
+   "id": "mcs/sets#def-integers",
    "site": "mcs",
    "page": "sets",
-   "div": "def-extended-nonneg-reals",
+   "div": "def-integers",
    "kind": "def",
-   "title": "extended nonneg reals",
+   "title": "Integers",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-extended-nonneg-reals"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers"
   },
   {
-   "id": "mcs/sets#def-intersection",
+   "id": "mcs/sets#def-natural-numbers",
    "site": "mcs",
    "page": "sets",
-   "div": "def-intersection",
+   "div": "def-natural-numbers",
    "kind": "def",
-   "title": "intersection",
+   "title": "Non-negative integers, natural numbers",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-intersection"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-natural-numbers"
   },
   {
-   "id": "mcs/sets#def-interval",
+   "id": "mcs/sets#def-positive-integer",
    "site": "mcs",
    "page": "sets",
-   "div": "def-interval",
+   "div": "def-positive-integer",
    "kind": "def",
-   "title": "interval",
+   "title": "Positive integers",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-interval"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer"
   },
   {
-   "id": "mcs/sets#def-open-interval",
+   "id": "mcs/sets#def-real-numbers",
    "site": "mcs",
    "page": "sets",
-   "div": "def-open-interval",
+   "div": "def-real-numbers",
    "kind": "def",
-   "title": "open interval",
+   "title": "Real numbers",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-open-interval"
-  },
-  {
-   "id": "mcs/sets#def-pairwise-disjoint",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-pairwise-disjoint",
-   "kind": "def",
-   "title": "pairwise disjoint",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-pairwise-disjoint"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers"
   },
   {
    "id": "mcs/sets#def-set",
@@ -515,39 +525,59 @@
    "page": "sets",
    "div": "def-set",
    "kind": "def",
-   "title": "set",
+   "title": "Set",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
   },
   {
-   "id": "mcs/sets#def-subset",
+   "id": "mcs/subsets#def-collection",
    "site": "mcs",
-   "page": "sets",
+   "page": "subsets",
+   "div": "def-collection",
+   "kind": "def",
+   "title": "Collection of sets, family of sets",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection"
+  },
+  {
+   "id": "mcs/subsets#def-extended-nonneg-reals",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-extended-nonneg-reals",
+   "kind": "def",
+   "title": "Extended non-negative real numbers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-extended-nonneg-reals"
+  },
+  {
+   "id": "mcs/subsets#def-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-interval",
+   "kind": "def",
+   "title": "Interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval"
+  },
+  {
+   "id": "mcs/subsets#def-open-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-open-interval",
+   "kind": "def",
+   "title": "Open interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval"
+  },
+  {
+   "id": "mcs/subsets#def-subset",
+   "site": "mcs",
+   "page": "subsets",
    "div": "def-subset",
    "kind": "def",
-   "title": "subset",
+   "title": "Subset",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
-  },
-  {
-   "id": "mcs/sets#def-union",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-union",
-   "kind": "def",
-   "title": "union",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-union"
-  },
-  {
-   "id": "mcs/sets#thm-de-morgan",
-   "site": "mcs",
-   "page": "sets",
-   "div": "thm-de-morgan",
-   "kind": "thm",
-   "title": "de morgan",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#thm-de-morgan"
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset"
   },
   {
    "id": "mds/algebra-basics#def-absolute-value",
@@ -3725,7 +3755,7 @@
    "page": "vector-calculus-derivative-rules",
    "div": "def-constant-wrt-vector",
    "kind": "def",
-   "title": "constant wrt vector",
+   "title": "Constant",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-constant-wrt-vector"
   },
@@ -3735,7 +3765,7 @@
    "page": "vector-calculus-hessian",
    "div": "def-ball",
    "kind": "def",
-   "title": "ball",
+   "title": "Open ball",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-ball"
   }
@@ -3755,7 +3785,7 @@
   ],
   [
    "mds/algebra-basics#def-identity",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-basics#def-identity",
@@ -3767,7 +3797,7 @@
   ],
   [
    "mds/algebra-basics#def-local-minimizer",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "mds/algebra-basics#def-local-minimizer",
@@ -3783,7 +3813,7 @@
   ],
   [
    "mds/algebra-basics#def-non-strict-inequality",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-basics#def-non-strict-inequality",
@@ -3799,7 +3829,7 @@
   ],
   [
    "mds/algebra-basics#def-power",
-   "mcs/number-systems#def-natural-numbers"
+   "mcs/sets#def-natural-numbers"
   ],
   [
    "mds/algebra-basics#def-power-base",
@@ -3811,11 +3841,15 @@
   ],
   [
    "mds/algebra-basics#def-power-integer",
-   "mcs/number-systems#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mds/algebra-basics#def-power-integer",
    "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "mds/algebra-basics#def-signed-difference",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-basics#def-square",
@@ -3827,7 +3861,11 @@
   ],
   [
    "mds/algebra-basics#def-strict-inequality",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-basics#def-unsigned-difference",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-basics#def-unsigned-difference",
@@ -3843,6 +3881,10 @@
   ],
   [
    "mds/algebra-basics#thm-difference-order",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-basics#thm-difference-order",
    "mds/algebra-basics#def-absolute-value"
   ],
   [
@@ -3852,6 +3894,18 @@
   [
    "mds/algebra-basics#thm-difference-order",
    "mds/algebra-basics#def-unsigned-difference"
+  ],
+  [
+   "mds/algebra-basics#thm-equal-trans",
+   "mcs/relations#def-transitive"
+  ],
+  [
+   "mds/algebra-basics#thm-trans-ineq",
+   "mcs/relations#def-transitive"
+  ],
+  [
+   "mds/algebra-basics#thm-trans-non-strict-ineq",
+   "mcs/relations#def-transitive"
   ],
   [
    "mds/algebra-complex#cor-count-roots",
@@ -3915,7 +3969,7 @@
   ],
   [
    "mds/algebra-complex#def-complex-limit",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-complex#def-complex-limit",
@@ -3947,11 +4001,15 @@
   ],
   [
    "mds/algebra-complex#def-complex-polynomial",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mds/algebra-complex#def-complex-polynomial",
    "mds/algebra-complex#def-complex-number"
   ],
   [
    "mds/algebra-complex#def-imaginary-exponential",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-complex#def-imaginary-exponential",
@@ -3975,7 +4033,7 @@
   ],
   [
    "mds/algebra-complex#def-polar-form",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-complex#def-polar-form",
@@ -4047,7 +4105,7 @@
   ],
   [
    "mds/algebra-complex#thm-euler-formula",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-complex#thm-euler-formula",
@@ -4111,7 +4169,7 @@
   ],
   [
    "mds/algebra-complex#thm-polar-form",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-complex#thm-polar-form",
@@ -4170,12 +4228,28 @@
    "mcs/functions#def-image"
   ],
   [
+   "mds/algebra-convexity#def-bounded-above",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-convexity#def-bounded-above",
+   "mcs/sets#def-set"
+  ],
+  [
    "mds/algebra-convexity#def-bounded-below",
    "lads/linear-algebra-vectors#def-real-vector-valued"
   ],
   [
    "mds/algebra-convexity#def-bounded-below",
    "mcs/functions#def-image"
+  ],
+  [
+   "mds/algebra-convexity#def-bounded-below",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-convexity#def-bounded-below",
+   "mcs/sets#def-set"
   ],
   [
    "mds/algebra-convexity#def-chord",
@@ -4207,7 +4281,7 @@
   ],
   [
    "mds/algebra-convexity#def-strictly-convex",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "mds/algebra-convexity#def-supremum",
@@ -4283,7 +4357,11 @@
   ],
   [
    "mds/algebra-exponentials#def-logarithm",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/growth-rates#def-logarithm"
+  ],
+  [
+   "mds/algebra-exponentials#def-logarithm",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-exponentials#def-logarithm",
@@ -4303,7 +4381,7 @@
   ],
   [
    "mds/algebra-exponentials#def-power-nonpositive-base",
-   "mcs/number-systems#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mds/algebra-exponentials#def-power-nonpositive-base",
@@ -4348,6 +4426,10 @@
   [
    "mds/algebra-polynomials#def-affine-function",
    "mcs/functions#def-function"
+  ],
+  [
+   "mds/algebra-polynomials#def-completing-the-square",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#def-completing-the-square",
@@ -4399,7 +4481,11 @@
   ],
   [
    "mds/algebra-polynomials#def-diverges-to-infinity",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-polynomials#def-equation-solution",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#def-even-function",
@@ -4471,7 +4557,7 @@
   ],
   [
    "mds/algebra-polynomials#def-monomial",
-   "mcs/number-systems#def-integers"
+   "mcs/sets#def-integers"
   ],
   [
    "mds/algebra-polynomials#def-monomial",
@@ -4503,11 +4589,11 @@
   ],
   [
    "mds/algebra-polynomials#def-non-decreasing",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#def-non-decreasing",
-   "mcs/sets#def-extended-nonneg-reals"
+   "mcs/subsets#def-extended-nonneg-reals"
   ],
   [
    "mds/algebra-polynomials#def-odd-function",
@@ -4531,11 +4617,11 @@
   ],
   [
    "mds/algebra-polynomials#def-partial-sum",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#def-partial-sum",
-   "mcs/sets#def-extended-nonneg-reals"
+   "mcs/subsets#def-extended-nonneg-reals"
   ],
   [
    "mds/algebra-polynomials#def-partial-sum",
@@ -4583,7 +4669,7 @@
   ],
   [
    "mds/algebra-polynomials#def-sequence-limit",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#def-slope",
@@ -4607,7 +4693,7 @@
   ],
   [
    "mds/algebra-polynomials#lem-nonneg-series",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#lem-nonneg-series",
@@ -4691,7 +4777,7 @@
   ],
   [
    "mds/algebra-polynomials#thm-affine-origin",
-   "mcs/proof-writing#def-iff"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "mds/algebra-polynomials#thm-affine-origin",
@@ -4704,6 +4790,10 @@
   [
    "mds/algebra-polynomials#thm-affine-origin",
    "mds/algebra-polynomials#thm-affine-function-props"
+  ],
+  [
+   "mds/algebra-polynomials#thm-complete-square",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#thm-complete-square",
@@ -4724,6 +4814,10 @@
   [
    "mds/algebra-polynomials#thm-complete-square",
    "mds/algebra-sums#thm-square-of-a-sum"
+  ],
+  [
+   "mds/algebra-polynomials#thm-quadratic-formula",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-polynomials#thm-quadratic-formula",
@@ -4830,12 +4924,16 @@
    "mds/algebra-sums#def-follow-up"
   ],
   [
+   "mds/algebra-sums#def-range-of-variable",
+   "mcs/sets#def-set"
+  ],
+  [
    "mds/algebra-sums#def-rate",
    "mds/algebra-sums#def-person-years"
   ],
   [
    "mds/algebra-sums#def-sum-over-set",
-   "mcs/functions#def-finite-set"
+   "mcs/cardinality#def-finite-set"
   ],
   [
    "mds/algebra-sums#def-sum-over-set",
@@ -4867,7 +4965,7 @@
   ],
   [
    "mds/algebra-trigonometry#def-arccosine",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/algebra-trigonometry#def-arccosine",
@@ -4923,6 +5021,14 @@
   ],
   [
    "mds/calculus-derivatives#def-derivative",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-derivatives#def-derivative",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mds/calculus-derivatives#def-derivative",
    "mds/calculus-derivatives#def-difference-quotient"
   ],
   [
@@ -4932,6 +5038,18 @@
   [
    "mds/calculus-derivatives#def-derivative",
    "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/calculus-derivatives#def-difference-quotient",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/calculus-derivatives#def-difference-quotient",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "mds/calculus-derivatives#def-difference-quotient",
+   "mcs/functions#def-domain"
   ],
   [
    "mds/calculus-derivatives#def-difference-quotient",
@@ -4948,6 +5066,18 @@
   [
    "mds/calculus-derivatives#def-differentiable",
    "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/calculus-derivatives#def-forward-difference",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "mds/calculus-derivatives#def-forward-difference",
+   "mcs/functions#def-domain"
+  ],
+  [
+   "mds/calculus-derivatives#def-forward-difference-operator",
+   "mcs/functions#def-function"
   ],
   [
    "mds/calculus-derivatives#def-forward-difference-operator",
@@ -4971,6 +5101,14 @@
   ],
   [
    "mds/calculus-derivatives#def-left-hand-derivative",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-derivatives#def-left-hand-derivative",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-derivatives#def-left-hand-derivative",
    "mds/calculus-derivatives#def-difference-quotient"
   ],
   [
@@ -4991,11 +5129,11 @@
   ],
   [
    "mds/calculus-derivatives#def-limit",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-derivatives#def-limit",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "mds/calculus-derivatives#def-limit",
@@ -5035,6 +5173,14 @@
   ],
   [
    "mds/calculus-derivatives#def-right-hand-derivative",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-derivatives#def-right-hand-derivative",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-derivatives#def-right-hand-derivative",
    "mds/calculus-derivatives#def-difference-quotient"
   ],
   [
@@ -5047,7 +5193,7 @@
   ],
   [
    "mds/calculus-derivatives#def-second-derivative",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "mds/calculus-derivatives#def-second-derivative",
@@ -5067,7 +5213,7 @@
   ],
   [
    "mds/calculus-derivatives#def-smooth-function",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "mds/calculus-derivatives#def-smooth-function",
@@ -5143,7 +5289,7 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-cos",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-cos",
@@ -5155,7 +5301,7 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-exp",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-exp",
@@ -5175,15 +5321,15 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-polynomial",
-   "mcs/expressions-algorithms#def-closed-form-expression"
+   "mcs/recurrences-growth#def-closed-form-expression"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-polynomial",
-   "mcs/number-systems#def-positive-integer"
+   "mcs/sets#def-positive-integer"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-polynomial",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-polynomial",
@@ -5199,7 +5345,7 @@
   ],
   [
    "mds/calculus-derivatives#thm-deriv-sin",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-derivatives#thm-deriv-sin",
@@ -5295,6 +5441,10 @@
   ],
   [
    "mds/calculus-exponential-growth#cor-exponential-relative-rate",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-exponential-growth#cor-exponential-relative-rate",
    "mds/algebra-exponentials#def-exponential-function"
   ],
   [
@@ -5307,7 +5457,23 @@
   ],
   [
    "mds/calculus-exponential-growth#def-doubling-time",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-doubling-time",
    "mds/calculus-exponential-growth#def-exponential-growth"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-exponential-decay",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-exponential-decay",
+   "mcs/recurrences-growth#def-closed-form-expression"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-exponential-decay",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-exponential-growth#def-exponential-decay",
@@ -5315,11 +5481,27 @@
   ],
   [
    "mds/calculus-exponential-growth#def-exponential-growth",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-exponential-growth",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-exponential-growth",
    "mds/algebra-exponentials#def-exponential-function"
   ],
   [
    "mds/calculus-exponential-growth#def-half-life",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-exponential-growth#def-half-life",
    "mds/calculus-exponential-growth#def-exponential-decay"
+  ],
+  [
+   "mds/calculus-exponential-growth#thm-doubling-time",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-exponential-growth#thm-doubling-time",
@@ -5340,6 +5522,14 @@
   [
    "mds/calculus-exponential-growth#thm-doubling-time",
    "mds/calculus-exponential-growth#def-exponential-growth"
+  ],
+  [
+   "mds/calculus-exponential-growth#thm-exponential-rate",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "mds/calculus-exponential-growth#thm-exponential-rate",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/calculus-exponential-growth#thm-exponential-rate",
@@ -5367,6 +5557,10 @@
   ],
   [
    "mds/calculus-exponential-growth#thm-half-life",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-exponential-growth#thm-half-life",
    "mds/algebra-exponentials#cor-log-recip"
   ],
   [
@@ -5388,6 +5582,10 @@
   [
    "mds/calculus-exponential-growth#thm-half-life",
    "mds/calculus-exponential-growth#thm-doubling-time"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-deriv-of-integral",
+   "mcs/functions#def-function"
   ],
   [
    "mds/calculus-ftc#cor-ftc-deriv-of-integral",
@@ -5419,6 +5617,14 @@
   ],
   [
    "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv",
    "mds/calculus-derivatives#def-derivative"
   ],
   [
@@ -5447,6 +5653,10 @@
   ],
   [
    "mds/calculus-ftc#def-accumulation-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-ftc#def-accumulation-function",
    "mds/calculus-integration#def-integrable"
   ],
   [
@@ -5464,6 +5674,14 @@
   [
    "mds/calculus-ftc#def-gamma-function",
    "mcs/functions#def-graph"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "mcs/subsets#def-interval"
   ],
   [
    "mds/calculus-ftc#thm-ftc-at-continuity-point",
@@ -5514,6 +5732,22 @@
    "mds/calculus-integration#def-riemann-integral"
   ],
   [
+   "mds/calculus-ftc#thm-ftc-at-continuity-point",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part1",
+   "mcs/subsets#def-interval"
+  ],
+  [
    "mds/calculus-ftc#thm-ftc-part1",
    "mds/calculus-derivatives#def-derivative"
   ],
@@ -5548,6 +5782,14 @@
   [
    "mds/calculus-ftc#thm-ftc-part1",
    "mds/calculus-integration#thm-cont-implies-int"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mcs/subsets#def-interval"
   ],
   [
    "mds/calculus-ftc#thm-ftc-part2",
@@ -5639,7 +5881,7 @@
   ],
   [
    "mds/calculus-integration#def-differentiable-on",
-   "mcs/sets#def-interval"
+   "mcs/subsets#def-interval"
   ],
   [
    "mds/calculus-integration#def-differentiable-on",
@@ -5770,8 +6012,32 @@
    "mcs/functions#def-domain"
   ],
   [
+   "mds/indicator-functions#def-indicator-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/indicator-functions#def-indicator-function",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mds/indicator-functions#def-indicator-function",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "mds/indicator-functions#def-iverson-bracket",
+   "mcs/propositional-logic#def-proposition"
+  ],
+  [
    "mds/indicator-functions#def-kronecker-delta",
    "mds/indicator-functions#def-iverson-bracket"
+  ],
+  [
+   "mds/indicator-functions#def-predicate-indicator",
+   "mcs/propositional-logic#def-predicate"
+  ],
+  [
+   "mds/indicator-functions#def-predicate-indicator",
+   "mcs/propositional-logic#def-proposition"
   ],
   [
    "mds/indicator-functions#def-predicate-notation",
@@ -5779,7 +6045,7 @@
   ],
   [
    "mds/indicator-functions#def-predicate-notation",
-   "mcs/proof-writing#def-predicate"
+   "mcs/propositional-logic#def-predicate"
   ],
   [
    "mds/indicator-functions#def-predicate-notation",
@@ -5791,7 +6057,7 @@
   ],
   [
    "mds/measures-additivity#def-countable-additivity",
-   "mcs/sets#def-pairwise-disjoint"
+   "mcs/set-operations#def-pairwise-disjoint"
   ],
   [
    "mds/measures-additivity#def-countable-additivity",
@@ -5807,11 +6073,7 @@
   ],
   [
    "mds/measures-additivity#def-finite-additivity",
-   "mcs/sets#def-extended-nonneg-reals"
-  ],
-  [
-   "mds/measures-additivity#def-finite-additivity",
-   "mcs/sets#def-pairwise-disjoint"
+   "mcs/set-operations#def-pairwise-disjoint"
   ],
   [
    "mds/measures-additivity#def-finite-additivity",
@@ -5819,11 +6081,15 @@
   ],
   [
    "mds/measures-additivity#def-finite-additivity",
+   "mcs/subsets#def-extended-nonneg-reals"
+  ],
+  [
+   "mds/measures-additivity#def-finite-additivity",
    "mds/measures-sigma-algebras#def-sigma-algebra"
   ],
   [
    "mds/measures-additivity#lem-countable-additivity-empty",
-   "mcs/proof-writing#def-proof-by-contradiction"
+   "mcs/contrapositive-contradiction#def-proof-by-contradiction"
   ],
   [
    "mds/measures-additivity#lem-countable-additivity-empty",
@@ -5883,7 +6149,7 @@
   ],
   [
    "mds/measures-integrals#def-integral-nonneg",
-   "mcs/sets#def-pairwise-disjoint"
+   "mcs/set-operations#def-pairwise-disjoint"
   ],
   [
    "mds/measures-integrals#def-integral-nonneg",
@@ -5983,7 +6249,7 @@
   ],
   [
    "mds/measures-lp-spaces#def-lp-function-space",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/measures-lp-spaces#def-lp-function-space",
@@ -6003,7 +6269,11 @@
   ],
   [
    "mds/measures-lp-spaces#def-lp-norm",
-   "mcs/number-systems#def-real-numbers"
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "mds/measures-lp-spaces#def-lp-norm",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/measures-lp-spaces#def-lp-norm",
@@ -6023,7 +6293,7 @@
   ],
   [
    "mds/measures-lp-spaces#def-lp-space",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "mds/measures-lp-spaces#def-lp-space",
@@ -6063,7 +6333,7 @@
   ],
   [
    "mds/measures-lp-spaces#thm-minkowski-inequality",
-   "mcs/proof-writing#def-inequality"
+   "mcs/divisibility#def-inequality"
   ],
   [
    "mds/measures-lp-spaces#thm-minkowski-inequality",
@@ -6087,7 +6357,7 @@
   ],
   [
    "mds/measures-measure-spaces#def-almost-everywhere",
-   "mcs/sets#def-subset"
+   "mcs/subsets#def-subset"
   ],
   [
    "mds/measures-measure-spaces#def-almost-everywhere",
@@ -6115,7 +6385,7 @@
   ],
   [
    "mds/measures-measure-spaces#def-lebesgue-measure",
-   "mcs/sets#def-interval"
+   "mcs/subsets#def-interval"
   ],
   [
    "mds/measures-measure-spaces#def-lebesgue-measure",
@@ -6191,7 +6461,7 @@
   ],
   [
    "mds/measures-product#def-measurable-rectangle",
-   "mcs/sets#def-cartesian-product"
+   "mcs/cartesian-products#def-cartesian-product"
   ],
   [
    "mds/measures-product#def-measurable-rectangle",
@@ -6223,11 +6493,11 @@
   ],
   [
    "mds/measures-sigma-algebras#def-borel-sigma-algebra",
-   "mcs/sets#def-collection"
+   "mcs/subsets#def-collection"
   ],
   [
    "mds/measures-sigma-algebras#def-borel-sigma-algebra",
-   "mcs/sets#def-interval"
+   "mcs/subsets#def-interval"
   ],
   [
    "mds/measures-sigma-algebras#def-borel-sigma-algebra",
@@ -6235,15 +6505,15 @@
   ],
   [
    "mds/measures-sigma-algebras#def-generated-sigma-algebra",
-   "mcs/sets#def-collection"
-  ],
-  [
-   "mds/measures-sigma-algebras#def-generated-sigma-algebra",
    "mcs/sets#def-set"
   ],
   [
    "mds/measures-sigma-algebras#def-generated-sigma-algebra",
-   "mcs/sets#def-subset"
+   "mcs/subsets#def-collection"
+  ],
+  [
+   "mds/measures-sigma-algebras#def-generated-sigma-algebra",
+   "mcs/subsets#def-subset"
   ],
   [
    "mds/measures-sigma-algebras#def-sigma-algebra",
@@ -6251,11 +6521,7 @@
   ],
   [
    "mds/measures-sigma-algebras#def-sigma-algebra",
-   "mcs/sets#def-collection"
-  ],
-  [
-   "mds/measures-sigma-algebras#def-sigma-algebra",
-   "mcs/sets#def-complement"
+   "mcs/set-operations#def-complement"
   ],
   [
    "mds/measures-sigma-algebras#def-sigma-algebra",
@@ -6263,7 +6529,11 @@
   ],
   [
    "mds/measures-sigma-algebras#def-sigma-algebra",
-   "mcs/sets#def-subset"
+   "mcs/subsets#def-collection"
+  ],
+  [
+   "mds/measures-sigma-algebras#def-sigma-algebra",
+   "mcs/subsets#def-subset"
   ],
   [
    "mds/measures-sigma-algebras#thm-power-set-sigma-algebra",
@@ -6271,11 +6541,19 @@
   ],
   [
    "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
    "mcs/functions#def-closed-under"
   ],
   [
    "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
-   "mcs/functions#def-finite-set"
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
+   "mcs/set-proofs#thm-de-morgan"
   ],
   [
    "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
@@ -6287,19 +6565,11 @@
   ],
   [
    "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
-   "mcs/sets#def-union"
-  ],
-  [
-   "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
-   "mcs/sets#thm-de-morgan"
-  ],
-  [
-   "mds/measures-sigma-algebras#thm-sigma-algebra-closure",
    "mds/measures-sigma-algebras#def-sigma-algebra"
   ],
   [
    "mds/measures-sigma-algebras#thm-sigma-algebra-intersection",
-   "mcs/sets#def-intersection"
+   "mcs/set-operations#def-intersection"
   ],
   [
    "mds/measures-sigma-algebras#thm-sigma-algebra-intersection",
