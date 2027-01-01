@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:58:38 (PST)
+Last modified: 2027-01-01 08:05:31 (PST)
 
 # 1 $L^p$ spaces for finite $p$
 
@@ -158,13 +158,13 @@ Last modified: 2027-01-01 03:58:38 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f9bac1d1590>
-> #> [<matplotlib.lines.Line2D object at 0x7f9bac1d16d0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f893dfa1590>
+> #> [<matplotlib.lines.Line2D object at 0x7f893dfa16d0>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f9bac1d1810>
-> #> [<matplotlib.lines.Line2D object at 0x7f9bac1d1950>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f893dfa1810>
+> #> [<matplotlib.lines.Line2D object at 0x7f893dfa1950>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -567,7 +567,7 @@ Last modified: 2027-01-01 03:58:38 (PST)
 >
 > 1.  **Random variables, moments, and inclusion of** $L^p$ spaces: When $\mu= \mathbb{P}$ is a probability measure ([Definition 12 in Measures and Probability Measures](measures-measure-spaces.llms.md#def-probability-measure)) with total measure ${\mathbb{P}\mathopen{}\left(S\right)\mathclose{}} = 1$, an $L^p$ function is a random variable $X$ with finite $p$-th moment: $$\mathopen{}\left\lVert X\right\rVert\mathclose{}_p = \mathopen{}\left({\mathbb{E}\mathopen{}\left[\mathopen{}\left|X\right|\mathclose{}^p\right]\mathclose{}}\right)\mathclose{}^{1/p}.$$ By [Jensen’s inequality](algebra-convexity.llms.md#thm-jensen), if $1 \le p \le q \le \infty$, then $\mathopen{}\left\lVert X\right\rVert\mathclose{}_p \le \mathopen{}\left\lVert X\right\rVert\mathclose{}_q$, so $L^q(P) \subseteq L^p(P)$. For instance, every random variable with finite variance ($X \in L^2$) has finite expectation ($X \in L^1$).
 >
-> 2.  **The unique Hilbert space** $L^2$ and conditional expectation: Among all $L^p$ spaces, only $L^2(\mu)$ is an [inner product space](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product-space), equipped with the inner product ${\mathopen{}\left\langle f, g\right\rangle\mathclose{}} \stackrel{\text{def}}{=}\int_S f g \, d\mu$ (all other $L^p$ spaces fail the parallelogram law). The completeness of $L^2$ makes it a Hilbert space. In regression, the conditional expectation ${\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}$ is the orthogonal projection of $Y \in L^2$ onto the closed subspace of $L^2$ functions measurable with respect to $X$, minimizing the population mean squared error (pMSE) $\mathopen{}\left\lVert Y - g(X)\right\rVert\mathclose{}_2^2$.
+> 2.  **The unique Hilbert space** $L^2$ and conditional expectation: Among all $L^p$ spaces, only $L^2(\mu)$ is an [inner product space](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-inner-product-space), equipped with the inner product ${\mathopen{}\left\langle f, g\right\rangle\mathclose{}} \stackrel{\text{def}}{=}\int_S f g \, d\mu$ (all other $L^p$ spaces fail the parallelogram law). The completeness of $L^2$ makes it a Hilbert space. In regression, the conditional expectation ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ is the [orthogonal projection](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-orthogonal-projection) of $Y\in L^2$ onto the closed [subspace](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-subspace) of $L^2$ functions [measurable](measures-integrals.llms.md#def-measurable-function) with respect to $X$, minimizing the [population mean squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-risk) (pMSE) $\mathopen{}\left\lVert Y- g(X)\right\rVert\mathclose{}_2^2$.
 >
 > 3.  **Loss functions, estimation, and robustness**: The choice of $p$ in $L^p$ norms defines loss functions for optimization and regression:
 >
