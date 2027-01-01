@@ -10,7 +10,7 @@ name the value after each step:
 
 - $u = 4x$
 - $v = u^2$
-- $y = \sin v$
+- $y = \sinf{v}$
 
 @fig-chain-rule-three draws the three [functions](@mcs:def-function) in order,
 with the derivative of each above its arrow.
@@ -25,7 +25,7 @@ $$
 &= \dif{y}{v} \dif{v}{u} \dif{u}{x}
 && \text{(outer: square)}
 \\
-&= \cos v \cd 2u \cd 4
+&= \cosf{v} \cd 2u \cd 4
 && \text{(derivatives)}
 \\
 &= \cosf{(4x)^2} \cd 2(4x) \cd 4
