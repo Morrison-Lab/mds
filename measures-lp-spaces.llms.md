@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:34:27 (PST)
+Last modified: 2027-01-01 03:58:38 (PST)
 
 # 1 $L^p$ spaces for finite $p$
 
@@ -158,13 +158,13 @@ Last modified: 2027-01-01 01:34:27 (PST)
 >     ax.set_title(title)
 >     ax.set_xlabel("x")
 >     ax.set_ylim(0, 10)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fc10c9b9590>
-> #> [<matplotlib.lines.Line2D object at 0x7fc10c9b96d0>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f9bac1d1590>
+> #> [<matplotlib.lines.Line2D object at 0x7f9bac1d16d0>]
 > #> Text(0.5, 1.0, 'p = 1: area = 2')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
-> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7fc10c9b9810>
-> #> [<matplotlib.lines.Line2D object at 0x7fc10c9b9950>]
+> #> <matplotlib.collections.FillBetweenPolyCollection object at 0x7f9bac1d1810>
+> #> [<matplotlib.lines.Line2D object at 0x7f9bac1d1950>]
 > #> Text(0.5, 1.0, 'p = 2: area = infinity')
 > #> Text(0.5, 0, 'x')
 > #> (0.0, 10.0)
@@ -409,6 +409,102 @@ Last modified: 2027-01-01 01:34:27 (PST)
 > **NOTE:**
 >
 > **Example 7 (Bounded and unbounded functions)** Let $S = (0, 1)$ with the [Lebesgue measure](measures-measure-spaces.llms.md#def-lebesgue-measure) $\mu$. The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(s) = s$ has $\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty = 1 < \infty$, so $f \in \mathcal{L}^\infty(S, \mathcal{S}, \mu)$ by [Definition 6](#def-linf-function-space). The function $g(s) = 1/s$ exceeds every $C$ on the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $(0, 1/C)$ of positive [measure](measures-measure-spaces.llms.md#def-measure), so $\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty = \infty$ and $g \notin \mathcal{L}^\infty(S, \mathcal{S}, \mu)$.
+>
+> [Figure 5](#fig-linf-function-space) draws $f$ and $g$, and marks the set for $C = 4$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > lif_s_pf <- seq(0.01, 1, length.out = 400)
+> > lif_inv_pf <- 1 / lif_s_pf
+> > lif_f_pf <- tibble::tibble(
+> >   s = lif_s_pf,
+> >   y = lif_s_pf,
+> >   curve = "f(s) = s"
+> > )
+> > lif_g_pf <- tibble::tibble(
+> >   s = lif_s_pf,
+> >   y = lif_inv_pf,
+> >   curve = "g(s) = 1/s"
+> > )
+> > lif_curves_pf <- dplyr::bind_rows(lif_f_pf, lif_g_pf)
+> > lif_bound_pf <- 4
+> > lif_end_pf <- 1 / lif_bound_pf
+> > lif_colours_pf <- c("#0072B2", "#D55E00")
+> > lif_types_pf <- c("solid", "dotdash")
+> > lif_ylim_pf <- c(0, 10)
+> > lif_aes_pf <- ggplot2::aes(
+> >   x = s,
+> >   y = y,
+> >   colour = curve,
+> >   linetype = curve
+> > )
+> > lif_x_label <- "Point, s"
+> > lif_y_label <- "Value of the function"
+> > lif_curve_label <- "Function"
+> > lif_curves_pf |>
+> >   ggplot2::ggplot() +
+> >   lif_aes_pf +
+> >   ggplot2::geom_hline(
+> >     yintercept = lif_bound_pf,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::annotate(
+> >     "segment",
+> >     x = 0,
+> >     xend = lif_end_pf,
+> >     y = 0,
+> >     yend = 0,
+> >     linewidth = 2
+> >   ) +
+> >   ggplot2::scale_colour_manual(values = lif_colours_pf) +
+> >   ggplot2::scale_linetype_manual(values = lif_types_pf) +
+> >   ggplot2::coord_cartesian(ylim = lif_ylim_pf) +
+> >   ggplot2::labs(
+> >     x = lif_x_label,
+> >     y = lif_y_label,
+> >     colour = lif_curve_label,
+> >     linetype = lif_curve_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > lif_s_pf = np.linspace(0.01, 1, 400)
+> > lif_bound_pf = 4
+> > lif_end_pf = 1 / lif_bound_pf
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.axhline(lif_bound_pf, linestyle="dashed", color="black")
+> > ax.plot(lif_s_pf, lif_s_pf, color="#0072B2", label="f(s) = s")
+> > ax.plot(lif_s_pf, 1 / lif_s_pf, color="#D55E00", linestyle="dashdot",
+> >         label="g(s) = 1/s")
+> > ax.plot([0, lif_end_pf], [0, 0], color="black", linewidth=5,
+> >         solid_capstyle="butt")
+> > ax.set_xlabel("Point, s")
+> > ax.set_ylabel("Value of the function")
+> > ax.set_ylim(0, 10)
+> > #> (0.0, 10.0)
+> > fig.legend(title="Function", loc="outside lower center", ncols=2)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two curves for s from 0 to 1, with the vertical axis cut off at 10. The blue line f(s) = s rises from 0 to 1. The vermilion dot-dashed curve g(s) = 1/s falls from the top of the plot to 1 at s of 1. A dashed horizontal line at height 4 crosses g at s of 0.25, and a thick black bar on the horizontal axis marks the values of s from 0 to 0.25.](measures-lp-spaces_files/figure-html/linf-function-space-r-1.png)](measures-lp-spaces_files/figure-html/linf-function-space-r-1.png "Figure 5: Two functions on the numbers between 0 and 1, from Example 7. Only the solid line has bounded values, which stay below 1. The dashed line is at height 4, and the thick segment marks the inputs where the dot-dashed curve is above it. That segment has positive measure. A higher dashed line gives a shorter segment, still of positive measure. The plot cuts the dot-dashed curve off at height 10.")
+> >
+> > ## Python
+> >
+> > [![Two curves for s from 0 to 1, with the vertical axis cut off at 10. The blue line f(s) = s rises from 0 to 1. The vermilion dot-dashed curve g(s) = 1/s falls from the top of the plot to 1 at s of 1. A dashed horizontal line at height 4 crosses g at s of 0.25, and a thick black bar on the horizontal axis marks the values of s from 0 to 0.25.](measures-lp-spaces_files/figure-html/linf-function-space-python-1.png)](measures-lp-spaces_files/figure-html/linf-function-space-python-1.png "Figure 5: Two functions on the numbers between 0 and 1, from Example 7. Only the solid line has bounded values, which stay below 1. The dashed line is at height 4, and the thick segment marks the inputs where the dot-dashed curve is above it. That segment has positive measure. A higher dashed line gives a shorter segment, still of positive measure. The plot cuts the dot-dashed curve off at height 10.")
+> >
+> > Figure 5: Two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on the numbers between $0$ and $1$, from [Example 7](#exm-linf-function-space). Only the solid line has [bounded](algebra-convexity.llms.md#def-bounded) values, which stay below $1$. The dashed line is at height $4$, and the thick segment marks the inputs where the dot-dashed curve is above it. That segment has positive [measure](measures-measure-spaces.llms.md#def-measure). A higher dashed line gives a shorter segment, still of positive measure. The plot cuts the dot-dashed curve off at height $10$.
 
 > **NOTE:**
 >

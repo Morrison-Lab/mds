@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:34:27 (PST)
+Last modified: 2027-01-01 03:58:38 (PST)
 
 # 1 Measurable functions
 
@@ -26,6 +26,99 @@ Last modified: 2027-01-01 01:34:27 (PST)
 > - Let $g(x) = x$. Then ${\mathopen{}\left\{x \in D : g(x) \le 1\right\}\mathclose{}} = {\mathopen{}\left\{1\right\}\mathclose{}}$, which is not in $\mathcal{S}$, so $g$ is not measurable.
 >
 > With the $\sigma$-algebra of all subsets of $D$ instead, every set ${\mathopen{}\left\{x \in D : g(x) \le c\right\}\mathclose{}}$ is a subset of $D$, so every function $D \to \mathbb{R}$, including $g$, is measurable.
+>
+> [Figure 1](#fig-measurable-function) draws $f$ and $g$, each with one value of $c$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mfd_rolls_pf <- 1:6
+> > mfd_even_pf <- as.numeric(mfd_rolls_pf %% 2 == 0)
+> > mfd_f_pf <- tibble::tibble(
+> >   x = mfd_rolls_pf,
+> >   y = mfd_even_pf,
+> >   cutoff = 0.5,
+> >   panel = "f, with c = 0.5"
+> > )
+> > mfd_g_pf <- tibble::tibble(
+> >   x = mfd_rolls_pf,
+> >   y = mfd_rolls_pf,
+> >   cutoff = 1,
+> >   panel = "g, with c = 1"
+> > )
+> > mfd_dots_pf <- mfd_f_pf |>
+> >   dplyr::bind_rows(mfd_g_pf) |>
+> >   dplyr::mutate(set = dplyr::if_else(y <= cutoff, "at most c", "above c"))
+> > mfd_aes_pf <- ggplot2::aes(
+> >   x = x,
+> >   y = y,
+> >   colour = set,
+> >   shape = set
+> > )
+> > mfd_x_label <- "Die roll"
+> > mfd_y_label <- "Value of the function"
+> > mfd_set_label <- "Value"
+> > mfd_colours_pf <- c(
+> >   "at most c" = "#D55E00",
+> >   "above c" = "#0072B2"
+> > )
+> > mfd_cutoff_pf <- ggplot2::aes(yintercept = cutoff)
+> > mfd_dots_pf |>
+> >   ggplot2::ggplot() +
+> >   mfd_aes_pf +
+> >   ggplot2::geom_hline(
+> >     mapping = mfd_cutoff_pf,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::facet_wrap("panel", scales = "free_y") +
+> >   ggplot2::scale_colour_manual(values = mfd_colours_pf) +
+> >   ggplot2::labs(
+> >     x = mfd_x_label,
+> >     y = mfd_y_label,
+> >     colour = mfd_set_label,
+> >     shape = mfd_set_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > mfd_rolls_pf = np.arange(1, 7)
+> > mfd_even_pf = (mfd_rolls_pf % 2 == 0).astype(float)
+> > mfd_panels_pf = [
+> >     ("f, with c = 0.5", mfd_even_pf, 0.5),
+> >     ("g, with c = 1", mfd_rolls_pf, 1),
+> > ]
+> > fig, axes = plt.subplots(1, 2, figsize=(7, 3.5), layout="constrained")
+> > for ax, (title, y, cutoff) in zip(axes, mfd_panels_pf, strict=True):
+> >     low = y <= cutoff
+> >     above, = ax.plot(mfd_rolls_pf[~low], y[~low], "o", color="#0072B2")
+> >     at_most, = ax.plot(mfd_rolls_pf[low], y[low], "^", color="#D55E00")
+> >     line = ax.axhline(cutoff, linestyle="dashed", color="black", zorder=0)
+> >     title_text = ax.set_title(title)
+> >     x_label = ax.set_xlabel("Die roll")
+> > legend = fig.legend([above, at_most], ["above c", "at most c"],
+> >                     title="Value", loc="outside lower center", ncols=2)
+> > y_label = axes[0].set_ylabel("Value of the function")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two side-by-side dot plots over the die rolls 1 to 6. In the left plot, f is 0 at 1, 3, and 5 and is 1 at 2, 4, and 6. A dashed line at height 0.5 has the three odd rolls below it, as vermilion triangles. In the right plot, g(x) is x, so the dots rise along a diagonal. A dashed line at height 1 passes through the only vermilion triangle, at roll 1.](measures-integrals_files/figure-html/measurable-function-r-1.png)](measures-integrals_files/figure-html/measurable-function-r-1.png "Figure 1: Two functions on the die rolls, from Example 1. The triangles mark the rolls where the function is at most the height of the dashed line. On the left they are the three odd rolls, which form a measurable set. On the right only the roll 1 is a triangle. The set that holds this roll alone is not a measurable set, so the function on the right is not measurable.")
+> >
+> > ## Python
+> >
+> > [![Two side-by-side dot plots over the die rolls 1 to 6. In the left plot, f is 0 at 1, 3, and 5 and is 1 at 2, 4, and 6. A dashed line at height 0.5 has the three odd rolls below it, as vermilion triangles. In the right plot, g(x) is x, so the dots rise along a diagonal. A dashed line at height 1 passes through the only vermilion triangle, at roll 1.](measures-integrals_files/figure-html/measurable-function-python-1.png)](measures-integrals_files/figure-html/measurable-function-python-1.png "Figure 1: Two functions on the die rolls, from Example 1. The triangles mark the rolls where the function is at most the height of the dashed line. On the left they are the three odd rolls, which form a measurable set. On the right only the roll 1 is a triangle. The set that holds this roll alone is not a measurable set, so the function on the right is not measurable.")
+> >
+> > Figure 1: Two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) on the die rolls, from [Example 1](#exm-measurable-function). The triangles mark the rolls where the function is at most the height of the dashed line. On the left they are the three odd rolls, which form a [measurable set](measures-measure-spaces.llms.md#def-measurable-space). On the right only the roll 1 is a triangle. The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) that holds this roll alone is not a [measurable set](measures-measure-spaces.llms.md#def-measurable-space), so the function on the right is not [measurable](#def-measurable-function).
 
 # 2 Integrals of non-negative functions
 
@@ -99,7 +192,7 @@ Last modified: 2027-01-01 01:34:27 (PST)
 >
 > $$\int_S g \, d\mu= 310. \tag{2}$$
 >
-> [Figure 1](#fig-integral-nonneg-discoveries) compares the sum for the ten decades with the integral.
+> [Figure 2](#fig-integral-nonneg-discoveries) compares the sum for the ten decades with the integral.
 >
 > > **NOTE:**
 > >
@@ -205,13 +298,13 @@ Last modified: 2027-01-01 01:34:27 (PST)
 > >
 > > ## R
 > >
-> > [![One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1.](measures-integrals_files/figure-html/integral-nonneg-discoveries-r-1.png)](measures-integrals_files/figure-html/integral-nonneg-discoveries-r-1.png "Figure 1: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades.")
+> > [![One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1.](measures-integrals_files/figure-html/integral-nonneg-discoveries-r-1.png)](measures-integrals_files/figure-html/integral-nonneg-discoveries-r-1.png "Figure 2: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades.")
 > >
 > > ## Python
 > >
-> > [![One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1.](measures-integrals_files/figure-html/integral-nonneg-discoveries-python-1.png)](measures-integrals_files/figure-html/integral-nonneg-discoveries-python-1.png "Figure 1: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades.")
+> > [![One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1.](measures-integrals_files/figure-html/integral-nonneg-discoveries-python-1.png)](measures-integrals_files/figure-html/integral-nonneg-discoveries-python-1.png "Figure 2: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades.")
 > >
-> > Figure 1: The number of discoveries in each year. The light bars have total area 310, which is the [integral](#def-integral-nonneg). The dark boxes have total area 60, which is the [sum](algebra-sums.llms.md#def-summation) for the ten decades.
+> > Figure 2: The number of discoveries in each year. The light bars have total area 310, which is the [integral](#def-integral-nonneg). The dark boxes have total area 60, which is the [sum](algebra-sums.llms.md#def-summation) for the ten decades.
 
 # 3 Integrals of real-valued functions
 
@@ -304,13 +397,13 @@ Last modified: 2027-01-01 01:34:27 (PST)
 >
 > ## R
 >
-> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-r-1.png)](measures-integrals_files/figure-html/positive-negative-parts-r-1.png "Figure 2: Let D be the die rolls of Example 4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
+> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-r-1.png)](measures-integrals_files/figure-html/positive-negative-parts-r-1.png "Figure 3: Let D be the die rolls of Example 4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
 >
 > ## Python
 >
-> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-python-1.png)](measures-integrals_files/figure-html/positive-negative-parts-python-1.png "Figure 2: Let D be the die rolls of Example 4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
+> [![Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3.](measures-integrals_files/figure-html/positive-negative-parts-python-1.png)](measures-integrals_files/figure-html/positive-negative-parts-python-1.png "Figure 3: Let D be the die rolls of Example 4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f.")
 >
-> Figure 2: Let $D$ be the die rolls of [Example 4](#exm-integral). The plot shows the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(x) = x - 3$ on $D$, its [positive part](algebra-basics.llms.md#def-positive-negative-parts), and its [negative part](algebra-basics.llms.md#def-negative-part). With the [counting measure](measures-measure-spaces.llms.md#def-counting-measure), each [integral](#def-integral) is the [sum](algebra-sums.llms.md#def-summation) of the bar heights, and $6 - 3 = 3$ is the integral of $f$.
+> Figure 3: Let $D$ be the die rolls of [Example 4](#exm-integral). The plot shows the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f(x) = x - 3$ on $D$, its [positive part](algebra-basics.llms.md#def-positive-negative-parts), and its [negative part](algebra-basics.llms.md#def-negative-part). With the [counting measure](measures-measure-spaces.llms.md#def-counting-measure), each [integral](#def-integral) is the [sum](algebra-sums.llms.md#def-summation) of the bar heights, and $6 - 3 = 3$ is the integral of $f$.
 
 > **NOTE:**
 >

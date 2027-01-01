@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:34:30 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 03:58:35 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-measurable-functions" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Measurable functions</h2>
 </section><section class="slide level2"><div id="def-measurable-function" class="theorem definition">
@@ -367,13 +367,118 @@
 </section><section class="slide level2"><div id="rem-measurable-function-general" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Measurable functions in general). </span>Other sources define a function <span class="math inline">\(f : S \to T\)</span> between measurable spaces <span class="math inline">\((S, \mathcal{S})\)</span> and <span class="math inline">\((T, \mathcal{T})\)</span> to be measurable when <span class="math inline">\({\mathopen{}\left\{s \in S : f(s) \in B\right\}\mathclose{}} \in \mathcal{S}\)</span> for every <span class="math inline">\(B \in \mathcal{T}\)</span>. For <span class="math inline">\(T = \mathbb{R}\)</span> with the <a href="./measures-sigma-algebras.html#def-borel-sigma-algebra">Borel <span class="math inline">\(\sigma\)</span>-algebra</a>, <a href="#/def-measurable-function" class="quarto-xref">Definition&nbsp;1</a> is equivalent to that definition <span class="citation" data-cites="wikipedia_measurable_function"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. For example, with <span class="math inline">\(B = (-\infty, c]\)</span>, the general definition requires <span class="math inline">\({\mathopen{}\left\{s \in S : f(s) \le c\right\}\mathclose{}} \in \mathcal{S}\)</span>, which is the condition in <a href="#/def-measurable-function" class="quarto-xref">Definition&nbsp;1</a>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-measurable-function" class="theorem example">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f and c are the letters of the definition this example applies, and g is a second function named here --><div id="exm-measurable-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Measurable and not measurable)</strong></span> On the die rolls <span class="math inline">\(D\)</span>, take the <span class="math inline">\(\sigma\)</span>-algebra <span class="math inline">\(\mathcal{S}= {\mathopen{}\left\{\emptyset, {\mathopen{}\left\{2, 4, 6\right\}\mathclose{}}, {\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}, D\right\}\mathclose{}}\)</span> of <a href="./measures-sigma-algebras.html#exm-sigma-algebra">Example&nbsp;1 in Sigma-Algebras</a>.</p>
 <ul>
 <li>Let <span class="math inline">\(f(x) = 1\)</span> for even <span class="math inline">\(x\)</span> and <span class="math inline">\(f(x) = 0\)</span> for odd <span class="math inline">\(x\)</span>. The set <span class="math inline">\({\mathopen{}\left\{x \in D : f(x) \le c\right\}\mathclose{}}\)</span> is <span class="math inline">\(\emptyset\)</span> when <span class="math inline">\(c &lt; 0\)</span>, <span class="math inline">\({\mathopen{}\left\{1, 3, 5\right\}\mathclose{}}\)</span> when <span class="math inline">\(0 \le c &lt; 1\)</span>, and <span class="math inline">\(D\)</span> when <span class="math inline">\(c \ge 1\)</span>. All three are in <span class="math inline">\(\mathcal{S}\)</span>, so <span class="math inline">\(f\)</span> is measurable.</li>
 <li>Let <span class="math inline">\(g(x) = x\)</span>. Then <span class="math inline">\({\mathopen{}\left\{x \in D : g(x) \le 1\right\}\mathclose{}} = {\mathopen{}\left\{1\right\}\mathclose{}}\)</span>, which is not in <span class="math inline">\(\mathcal{S}\)</span>, so <span class="math inline">\(g\)</span> is not measurable.</li>
 </ul>
 <p>With the <span class="math inline">\(\sigma\)</span>-algebra of all subsets of <span class="math inline">\(D\)</span> instead, every set <span class="math inline">\({\mathopen{}\left\{x \in D : g(x) \le c\right\}\mathclose{}}\)</span> is a subset of <span class="math inline">\(D\)</span>, so every function <span class="math inline">\(D \to \mathbb{R}\)</span>, including <span class="math inline">\(g\)</span>, is measurable.</p>
+<p><a href="#/fig-measurable-function" class="quarto-xref">Figure&nbsp;1</a> draws <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, each with one value of <span class="math inline">\(c\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>mfd_rolls_pf <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb1-2"><a aria-label="2"></a>mfd_even_pf <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(mfd_rolls_pf <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb1-3"><a aria-label="3"></a>mfd_f_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="at">x =</span> mfd_rolls_pf,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="at">y =</span> mfd_even_pf,</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="at">cutoff =</span> <span class="fl">0.5</span>,</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="at">panel =</span> <span class="st">"f, with c = 0.5"</span></span>
+<span id="cb1-8"><a aria-label="8"></a>)</span>
+<span id="cb1-9"><a aria-label="9"></a>mfd_g_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="at">x =</span> mfd_rolls_pf,</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="at">y =</span> mfd_rolls_pf,</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="at">cutoff =</span> <span class="dv">1</span>,</span>
+<span id="cb1-13"><a aria-label="13"></a>  <span class="at">panel =</span> <span class="st">"g, with c = 1"</span></span>
+<span id="cb1-14"><a aria-label="14"></a>)</span>
+<span id="cb1-15"><a aria-label="15"></a>mfd_dots_pf <span class="ot">&lt;-</span> mfd_f_pf <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(mfd_g_pf) <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">set =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(y <span class="sc">&lt;=</span> cutoff, <span class="st">"at most c"</span>, <span class="st">"above c"</span>))</span>
+<span id="cb1-18"><a aria-label="18"></a>mfd_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-19"><a aria-label="19"></a>  <span class="at">x =</span> x,</span>
+<span id="cb1-20"><a aria-label="20"></a>  <span class="at">y =</span> y,</span>
+<span id="cb1-21"><a aria-label="21"></a>  <span class="at">colour =</span> set,</span>
+<span id="cb1-22"><a aria-label="22"></a>  <span class="at">shape =</span> set</span>
+<span id="cb1-23"><a aria-label="23"></a>)</span>
+<span id="cb1-24"><a aria-label="24"></a>mfd_x_label <span class="ot">&lt;-</span> <span class="st">"Die roll"</span></span>
+<span id="cb1-25"><a aria-label="25"></a>mfd_y_label <span class="ot">&lt;-</span> <span class="st">"Value of the function"</span></span>
+<span id="cb1-26"><a aria-label="26"></a>mfd_set_label <span class="ot">&lt;-</span> <span class="st">"Value"</span></span>
+<span id="cb1-27"><a aria-label="27"></a>mfd_colours_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-28"><a aria-label="28"></a>  <span class="st">"at most c"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb1-29"><a aria-label="29"></a>  <span class="st">"above c"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span></span>
+<span id="cb1-30"><a aria-label="30"></a>)</span>
+<span id="cb1-31"><a aria-label="31"></a>mfd_cutoff_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">yintercept =</span> cutoff)</span>
+<span id="cb1-32"><a aria-label="32"></a>mfd_dots_pf <span class="sc">|&gt;</span></span>
+<span id="cb1-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-34"><a aria-label="34"></a>  mfd_aes_pf <span class="sc">+</span></span>
+<span id="cb1-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb1-36"><a aria-label="36"></a>    <span class="at">mapping =</span> mfd_cutoff_pf,</span>
+<span id="cb1-37"><a aria-label="37"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"panel"</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb1-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> mfd_colours_pf) <span class="sc">+</span></span>
+<span id="cb1-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb1-43"><a aria-label="43"></a>    <span class="at">x =</span> mfd_x_label,</span>
+<span id="cb1-44"><a aria-label="44"></a>    <span class="at">y =</span> mfd_y_label,</span>
+<span id="cb1-45"><a aria-label="45"></a>    <span class="at">colour =</span> mfd_set_label,</span>
+<span id="cb1-46"><a aria-label="46"></a>    <span class="at">shape =</span> mfd_set_label</span>
+<span id="cb1-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a>mfd_rolls_pf <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">7</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>mfd_even_pf <span class="op">=</span> (mfd_rolls_pf <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>).astype(<span class="bu">float</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>mfd_panels_pf <span class="op">=</span> [</span>
+<span id="cb2-7"><a aria-label="7"></a>    (<span class="st">"f, with c = 0.5"</span>, mfd_even_pf, <span class="fl">0.5</span>),</span>
+<span id="cb2-8"><a aria-label="8"></a>    (<span class="st">"g, with c = 1"</span>, mfd_rolls_pf, <span class="dv">1</span>),</span>
+<span id="cb2-9"><a aria-label="9"></a>]</span>
+<span id="cb2-10"><a aria-label="10"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a><span class="cf">for</span> ax, (title, y, cutoff) <span class="kw">in</span> <span class="bu">zip</span>(axes, mfd_panels_pf, strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb2-12"><a aria-label="12"></a>    low <span class="op">=</span> y <span class="op">&lt;=</span> cutoff</span>
+<span id="cb2-13"><a aria-label="13"></a>    above, <span class="op">=</span> ax.plot(mfd_rolls_pf[<span class="op">~</span>low], y[<span class="op">~</span>low], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb2-14"><a aria-label="14"></a>    at_most, <span class="op">=</span> ax.plot(mfd_rolls_pf[low], y[low], <span class="st">"^"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb2-15"><a aria-label="15"></a>    line <span class="op">=</span> ax.axhline(cutoff, linestyle<span class="op">=</span><span class="st">"dashed"</span>, color<span class="op">=</span><span class="st">"black"</span>, zorder<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a>    title_text <span class="op">=</span> ax.set_title(title)</span>
+<span id="cb2-17"><a aria-label="17"></a>    x_label <span class="op">=</span> ax.set_xlabel(<span class="st">"Die roll"</span>)</span>
+<span id="cb2-18"><a aria-label="18"></a>legend <span class="op">=</span> fig.legend([above, at_most], [<span class="st">"above c"</span>, <span class="st">"at most c"</span>],</span>
+<span id="cb2-19"><a aria-label="19"></a>                    title<span class="op">=</span><span class="st">"Value"</span>, loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>y_label <span class="op">=</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Value of the function"</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-measurable-function" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-measurable-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> on the die rolls, from <a href="#/exm-measurable-function" class="quarto-xref">Example&nbsp;1</a>. The triangles mark the rolls where the function is at most the height of the dashed line. On the left they are the three odd rolls, which form a <a href="./measures-measure-spaces.html#def-measurable-space">measurable set</a>. On the right only the roll 1 is a triangle. The <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> that holds this roll alone is not a <a href="./measures-measure-spaces.html#def-measurable-space">measurable set</a>, so the function on the right is not <a href="#/def-measurable-function">measurable</a>.
+</figcaption><div aria-describedby="fig-measurable-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-integrals_files/figure-revealjs/measurable-function-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Two functions on the die rolls, from Example&nbsp;1. The triangles mark the rolls where the function is at most the height of the dashed line. On the left they are the three odd rolls, which form a measurable set. On the right only the roll 1 is a triangle. The set that holds this roll alone is not a measurable set, so the function on the right is not measurable."><img data-src="measures-integrals_files/figure-revealjs/measurable-function-r-1.png" alt="Two side-by-side dot plots over the die rolls 1 to 6. In the left plot, f is 0 at 1, 3, and 5 and is 1 at 2, 4, and 6. A dashed line at height 0.5 has the three odd rolls below it, as vermilion triangles. In the right plot, g(x) is x, so the dots rise along a diagonal. A dashed line at height 1 passes through the only vermilion triangle, at roll 1." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-integrals_files/figure-revealjs/measurable-function-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Two functions on the die rolls, from Example&nbsp;1. The triangles mark the rolls where the function is at most the height of the dashed line. On the left they are the three odd rolls, which form a measurable set. On the right only the roll 1 is a triangle. The set that holds this roll alone is not a measurable set, so the function on the right is not measurable."><img data-src="measures-integrals_files/figure-revealjs/measurable-function-python-1.png" alt="Two side-by-side dot plots over the die rolls 1 to 6. In the left plot, f is 0 at 1, 3, and 5 and is 1 at 2, 4, and 6. A dashed line at height 0.5 has the three odd rolls below it, as vermilion triangles. In the right plot, g(x) is x, so the dots rise along a diagonal. A dashed line at height 1 passes through the only vermilion triangle, at roll 1." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section id="sec-integrals-nonnegative" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Integrals of non-negative functions</h2>
@@ -441,122 +546,122 @@
 </ul>
 <p>The second split puts equal values together, so replacing each value by the smallest one in its set loses nothing. Its sum is the number of discoveries in all 100 years. As in <a href="#/exm-integral-nonneg" class="quarto-xref">Example&nbsp;2</a>, no split of <span class="math inline">\(S\)</span> gives a larger sum than the total of the values, so this total is the <a href="#/def-integral-nonneg">integral</a>:</p>
 <p><span id="eq-discoveries-integral"><span class="math display">\[\int_S g \, d\mu= 310. \tag{2}\]</span></span></p>
-<p><a href="#/fig-integral-nonneg-discoveries" class="quarto-xref">Figure&nbsp;1</a> compares the sum for the ten decades with the integral.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>yearly_counts <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(datasets<span class="sc">::</span>discoveries)</span>
-<span id="cb1-2"><a aria-label="2"></a>yearly <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="at">year =</span> <span class="dv">1860</span><span class="sc">:</span><span class="dv">1959</span>,</span>
-<span id="cb1-4"><a aria-label="4"></a>  <span class="at">discoveries =</span> yearly_counts,</span>
-<span id="cb1-5"><a aria-label="5"></a>  <span class="at">decade =</span> <span class="dv">10</span> <span class="sc">*</span> (year <span class="sc">%/%</span> <span class="dv">10</span>)</span>
-<span id="cb1-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb1-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb1-8"><a aria-label="8"></a>    <span class="at">smallest =</span> <span class="fu">min</span>(discoveries),</span>
-<span id="cb1-9"><a aria-label="9"></a>    <span class="at">.by =</span> decade</span>
-<span id="cb1-10"><a aria-label="10"></a>  )</span>
-<span id="cb1-11"><a aria-label="11"></a>bar_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb1-12"><a aria-label="12"></a>  <span class="st">"each year"</span> <span class="ot">=</span> <span class="st">"lightblue"</span>,</span>
-<span id="cb1-13"><a aria-label="13"></a>  <span class="st">"decade minimum"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span></span>
-<span id="cb1-14"><a aria-label="14"></a>)</span>
-<span id="cb1-15"><a aria-label="15"></a>bar_order <span class="ot">&lt;-</span> <span class="fu">names</span>(bar_colors)</span>
-<span id="cb1-16"><a aria-label="16"></a><span class="co"># Whole numbers, because each value is a count</span></span>
-<span id="cb1-17"><a aria-label="17"></a>count_ticks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
-<span id="cb1-18"><a aria-label="18"></a>year_label <span class="ot">&lt;-</span> <span class="st">"Year"</span></span>
-<span id="cb1-19"><a aria-label="19"></a>count_label <span class="ot">&lt;-</span> <span class="st">"Discoveries in the year"</span></span>
-<span id="cb1-20"><a aria-label="20"></a></span>
-<span id="cb1-21"><a aria-label="21"></a>yearly <span class="sc">|&gt;</span></span>
-<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> year) <span class="sc">+</span></span>
-<span id="cb1-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(</span>
-<span id="cb1-25"><a aria-label="25"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb1-26"><a aria-label="26"></a>      <span class="at">y =</span> discoveries,</span>
-<span id="cb1-27"><a aria-label="27"></a>      <span class="at">fill =</span> <span class="st">"each year"</span></span>
-<span id="cb1-28"><a aria-label="28"></a>    ),</span>
-<span id="cb1-29"><a aria-label="29"></a>    <span class="at">width =</span> <span class="dv">1</span></span>
-<span id="cb1-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(</span>
-<span id="cb1-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb1-33"><a aria-label="33"></a>      <span class="at">y =</span> smallest,</span>
-<span id="cb1-34"><a aria-label="34"></a>      <span class="at">fill =</span> <span class="st">"decade minimum"</span></span>
-<span id="cb1-35"><a aria-label="35"></a>    ),</span>
-<span id="cb1-36"><a aria-label="36"></a>    <span class="at">width =</span> <span class="dv">1</span></span>
-<span id="cb1-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
-<span id="cb1-39"><a aria-label="39"></a>    <span class="at">values =</span> bar_colors,</span>
-<span id="cb1-40"><a aria-label="40"></a>    <span class="at">breaks =</span> bar_order <span class="co"># check-unexplained-choices: allow</span></span>
-<span id="cb1-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
-<span id="cb1-43"><a aria-label="43"></a>    <span class="at">breaks =</span> count_ticks <span class="co"># check-unexplained-choices: allow</span></span>
-<span id="cb1-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb1-46"><a aria-label="46"></a>    <span class="at">x =</span> year_label,</span>
-<span id="cb1-47"><a aria-label="47"></a>    <span class="at">y =</span> count_label,</span>
-<span id="cb1-48"><a aria-label="48"></a>    <span class="at">fill =</span> <span class="cn">NULL</span></span>
-<span id="cb1-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb2-3"><a aria-label="3"></a></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="co"># R's discoveries data: one row per decade, from 1860</span></span>
-<span id="cb2-5"><a aria-label="5"></a>yearly_counts <span class="op">=</span> np.array([</span>
-<span id="cb2-6"><a aria-label="6"></a>    [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">1</span>],</span>
-<span id="cb2-7"><a aria-label="7"></a>    [<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">4</span>],</span>
-<span id="cb2-8"><a aria-label="8"></a>    [<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">12</span>, <span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">2</span>],</span>
-<span id="cb2-9"><a aria-label="9"></a>    [<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">3</span>],</span>
-<span id="cb2-10"><a aria-label="10"></a>    [<span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
-<span id="cb2-11"><a aria-label="11"></a>    [<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">2</span>],</span>
-<span id="cb2-12"><a aria-label="12"></a>    [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>],</span>
-<span id="cb2-13"><a aria-label="13"></a>    [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>],</span>
-<span id="cb2-14"><a aria-label="14"></a>    [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>],</span>
-<span id="cb2-15"><a aria-label="15"></a>    [<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>],</span>
-<span id="cb2-16"><a aria-label="16"></a>])</span>
-<span id="cb2-17"><a aria-label="17"></a>decade_smallest <span class="op">=</span> yearly_counts.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb2-18"><a aria-label="18"></a>bar_heights <span class="op">=</span> yearly_counts.ravel()</span>
-<span id="cb2-19"><a aria-label="19"></a>box_heights <span class="op">=</span> np.repeat(decade_smallest, <span class="dv">10</span>)</span>
-<span id="cb2-20"><a aria-label="20"></a>years <span class="op">=</span> np.arange(<span class="dv">1860</span>, <span class="dv">1960</span>)</span>
-<span id="cb2-21"><a aria-label="21"></a></span>
-<span id="cb2-22"><a aria-label="22"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb2-23"><a aria-label="23"></a>light_bars <span class="op">=</span> ax.bar(</span>
-<span id="cb2-24"><a aria-label="24"></a>    years,</span>
-<span id="cb2-25"><a aria-label="25"></a>    bar_heights,</span>
-<span id="cb2-26"><a aria-label="26"></a>    width<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb2-27"><a aria-label="27"></a>    color<span class="op">=</span><span class="st">"lightblue"</span>,</span>
-<span id="cb2-28"><a aria-label="28"></a>    label<span class="op">=</span><span class="st">"each year"</span>,</span>
-<span id="cb2-29"><a aria-label="29"></a>)</span>
-<span id="cb2-30"><a aria-label="30"></a>dark_bars <span class="op">=</span> ax.bar(</span>
-<span id="cb2-31"><a aria-label="31"></a>    years,</span>
-<span id="cb2-32"><a aria-label="32"></a>    box_heights,</span>
-<span id="cb2-33"><a aria-label="33"></a>    width<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb2-34"><a aria-label="34"></a>    color<span class="op">=</span><span class="st">"#0072B2"</span>,</span>
-<span id="cb2-35"><a aria-label="35"></a>    label<span class="op">=</span><span class="st">"decade minimum"</span>,</span>
-<span id="cb2-36"><a aria-label="36"></a>)</span>
-<span id="cb2-37"><a aria-label="37"></a>x_title <span class="op">=</span> ax.set_xlabel(<span class="st">"Year"</span>)</span>
-<span id="cb2-38"><a aria-label="38"></a>y_title <span class="op">=</span> ax.set_ylabel(<span class="st">"Discoveries in the year"</span>)</span>
-<span id="cb2-39"><a aria-label="39"></a>key <span class="op">=</span> fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb2-40"><a aria-label="40"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-integral-nonneg-discoveries" class="quarto-xref">Figure&nbsp;2</a> compares the sum for the ten decades with the integral.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>yearly_counts <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(datasets<span class="sc">::</span>discoveries)</span>
+<span id="cb3-2"><a aria-label="2"></a>yearly <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="at">year =</span> <span class="dv">1860</span><span class="sc">:</span><span class="dv">1959</span>,</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="at">discoveries =</span> yearly_counts,</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="at">decade =</span> <span class="dv">10</span> <span class="sc">*</span> (year <span class="sc">%/%</span> <span class="dv">10</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">smallest =</span> <span class="fu">min</span>(discoveries),</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">.by =</span> decade</span>
+<span id="cb3-10"><a aria-label="10"></a>  )</span>
+<span id="cb3-11"><a aria-label="11"></a>bar_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="st">"each year"</span> <span class="ot">=</span> <span class="st">"lightblue"</span>,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="st">"decade minimum"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span></span>
+<span id="cb3-14"><a aria-label="14"></a>)</span>
+<span id="cb3-15"><a aria-label="15"></a>bar_order <span class="ot">&lt;-</span> <span class="fu">names</span>(bar_colors)</span>
+<span id="cb3-16"><a aria-label="16"></a><span class="co"># Whole numbers, because each value is a count</span></span>
+<span id="cb3-17"><a aria-label="17"></a>count_ticks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span id="cb3-18"><a aria-label="18"></a>year_label <span class="ot">&lt;-</span> <span class="st">"Year"</span></span>
+<span id="cb3-19"><a aria-label="19"></a>count_label <span class="ot">&lt;-</span> <span class="st">"Discoveries in the year"</span></span>
+<span id="cb3-20"><a aria-label="20"></a></span>
+<span id="cb3-21"><a aria-label="21"></a>yearly <span class="sc">|&gt;</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> year) <span class="sc">+</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(</span>
+<span id="cb3-25"><a aria-label="25"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-26"><a aria-label="26"></a>      <span class="at">y =</span> discoveries,</span>
+<span id="cb3-27"><a aria-label="27"></a>      <span class="at">fill =</span> <span class="st">"each year"</span></span>
+<span id="cb3-28"><a aria-label="28"></a>    ),</span>
+<span id="cb3-29"><a aria-label="29"></a>    <span class="at">width =</span> <span class="dv">1</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(</span>
+<span id="cb3-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-33"><a aria-label="33"></a>      <span class="at">y =</span> smallest,</span>
+<span id="cb3-34"><a aria-label="34"></a>      <span class="at">fill =</span> <span class="st">"decade minimum"</span></span>
+<span id="cb3-35"><a aria-label="35"></a>    ),</span>
+<span id="cb3-36"><a aria-label="36"></a>    <span class="at">width =</span> <span class="dv">1</span></span>
+<span id="cb3-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb3-39"><a aria-label="39"></a>    <span class="at">values =</span> bar_colors,</span>
+<span id="cb3-40"><a aria-label="40"></a>    <span class="at">breaks =</span> bar_order <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb3-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
+<span id="cb3-43"><a aria-label="43"></a>    <span class="at">breaks =</span> count_ticks <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb3-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb3-46"><a aria-label="46"></a>    <span class="at">x =</span> year_label,</span>
+<span id="cb3-47"><a aria-label="47"></a>    <span class="at">y =</span> count_label,</span>
+<span id="cb3-48"><a aria-label="48"></a>    <span class="at">fill =</span> <span class="cn">NULL</span></span>
+<span id="cb3-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co"># R's discoveries data: one row per decade, from 1860</span></span>
+<span id="cb4-5"><a aria-label="5"></a>yearly_counts <span class="op">=</span> np.array([</span>
+<span id="cb4-6"><a aria-label="6"></a>    [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">1</span>],</span>
+<span id="cb4-7"><a aria-label="7"></a>    [<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">4</span>],</span>
+<span id="cb4-8"><a aria-label="8"></a>    [<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">12</span>, <span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">2</span>],</span>
+<span id="cb4-9"><a aria-label="9"></a>    [<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">3</span>],</span>
+<span id="cb4-10"><a aria-label="10"></a>    [<span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb4-11"><a aria-label="11"></a>    [<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">2</span>],</span>
+<span id="cb4-12"><a aria-label="12"></a>    [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>],</span>
+<span id="cb4-13"><a aria-label="13"></a>    [<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>],</span>
+<span id="cb4-14"><a aria-label="14"></a>    [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>],</span>
+<span id="cb4-15"><a aria-label="15"></a>    [<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>],</span>
+<span id="cb4-16"><a aria-label="16"></a>])</span>
+<span id="cb4-17"><a aria-label="17"></a>decade_smallest <span class="op">=</span> yearly_counts.<span class="bu">min</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-18"><a aria-label="18"></a>bar_heights <span class="op">=</span> yearly_counts.ravel()</span>
+<span id="cb4-19"><a aria-label="19"></a>box_heights <span class="op">=</span> np.repeat(decade_smallest, <span class="dv">10</span>)</span>
+<span id="cb4-20"><a aria-label="20"></a>years <span class="op">=</span> np.arange(<span class="dv">1860</span>, <span class="dv">1960</span>)</span>
+<span id="cb4-21"><a aria-label="21"></a></span>
+<span id="cb4-22"><a aria-label="22"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-23"><a aria-label="23"></a>light_bars <span class="op">=</span> ax.bar(</span>
+<span id="cb4-24"><a aria-label="24"></a>    years,</span>
+<span id="cb4-25"><a aria-label="25"></a>    bar_heights,</span>
+<span id="cb4-26"><a aria-label="26"></a>    width<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb4-27"><a aria-label="27"></a>    color<span class="op">=</span><span class="st">"lightblue"</span>,</span>
+<span id="cb4-28"><a aria-label="28"></a>    label<span class="op">=</span><span class="st">"each year"</span>,</span>
+<span id="cb4-29"><a aria-label="29"></a>)</span>
+<span id="cb4-30"><a aria-label="30"></a>dark_bars <span class="op">=</span> ax.bar(</span>
+<span id="cb4-31"><a aria-label="31"></a>    years,</span>
+<span id="cb4-32"><a aria-label="32"></a>    box_heights,</span>
+<span id="cb4-33"><a aria-label="33"></a>    width<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb4-34"><a aria-label="34"></a>    color<span class="op">=</span><span class="st">"#0072B2"</span>,</span>
+<span id="cb4-35"><a aria-label="35"></a>    label<span class="op">=</span><span class="st">"decade minimum"</span>,</span>
+<span id="cb4-36"><a aria-label="36"></a>)</span>
+<span id="cb4-37"><a aria-label="37"></a>x_title <span class="op">=</span> ax.set_xlabel(<span class="st">"Year"</span>)</span>
+<span id="cb4-38"><a aria-label="38"></a>y_title <span class="op">=</span> ax.set_ylabel(<span class="st">"Discoveries in the year"</span>)</span>
+<span id="cb4-39"><a aria-label="39"></a>key <span class="op">=</span> fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb4-40"><a aria-label="40"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-integral-nonneg-discoveries" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-integral-nonneg-discoveries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The number of discoveries in each year. The light bars have total area 310, which is the <a href="#/def-integral-nonneg">integral</a>. The dark boxes have total area 60, which is the <a href="./algebra-sums.html#def-summation">sum</a> for the ten decades.
+Figure&nbsp;2: The number of discoveries in each year. The light bars have total area 310, which is the <a href="#/def-integral-nonneg">integral</a>. The dark boxes have total area 60, which is the <a href="./algebra-sums.html#def-summation">sum</a> for the ten decades.
 </figcaption><div aria-describedby="fig-integral-nonneg-discoveries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-1" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
-<li><a href="#tabset-1-2">Python</a></li>
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-1-1">
+<div id="tabset-2-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades."><img data-src="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-r-1.png" alt="One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1." width="576"></a></p>
+<figure><p><a href="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades."><img data-src="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-r-1.png" alt="One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1." width="576"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-1-2">
+<div id="tabset-2-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades."><img data-src="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-python-1.png" alt="One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1." width="576"></a></p>
+<figure><p><a href="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The number of discoveries in each year. The light bars have total area 310, which is the integral. The dark boxes have total area 60, which is the sum for the ten decades."><img data-src="measures-integrals_files/figure-revealjs/integral-nonneg-discoveries-python-1.png" alt="One light bar for each year from 1860 to 1959, as tall as the number of discoveries in that year. The tallest bar, in 1885, reaches 12. Dark boxes, one per decade, are as tall as the shortest bar of the decade. Six decades have a year with no discoveries, so they have no dark box. The other four boxes have heights 1, 2, 2 and 1." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -601,72 +706,72 @@ Figure&nbsp;1: The number of discoveries in each year. The light bars have total
 </li>
 </ul>
 </div>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>pnp_rolls_pf <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
-<span id="cb3-2"><a aria-label="2"></a>pnp_f_pf <span class="ot">&lt;-</span> pnp_rolls_pf <span class="sc">-</span> <span class="dv">3</span></span>
-<span id="cb3-3"><a aria-label="3"></a>pnp_plus_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(pnp_f_pf, <span class="dv">0</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>pnp_minus_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="sc">-</span>pnp_f_pf, <span class="dv">0</span>)</span>
-<span id="cb3-5"><a aria-label="5"></a>pnp_f_tbl_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="at">x =</span> pnp_rolls_pf, <span class="at">value =</span> pnp_f_pf, <span class="at">panel =</span> <span class="st">"f (sum = 3)"</span></span>
-<span id="cb3-7"><a aria-label="7"></a>)</span>
-<span id="cb3-8"><a aria-label="8"></a>pnp_plus_tbl_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="at">x =</span> pnp_rolls_pf, <span class="at">value =</span> pnp_plus_pf, <span class="at">panel =</span> <span class="st">"f+ (sum = 6)"</span></span>
-<span id="cb3-10"><a aria-label="10"></a>)</span>
-<span id="cb3-11"><a aria-label="11"></a>pnp_minus_tbl_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="at">x =</span> pnp_rolls_pf, <span class="at">value =</span> pnp_minus_pf, <span class="at">panel =</span> <span class="st">"f- (sum = 3)"</span></span>
-<span id="cb3-13"><a aria-label="13"></a>)</span>
-<span id="cb3-14"><a aria-label="14"></a>pnp_bars_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(pnp_f_tbl_pf, pnp_plus_tbl_pf, pnp_minus_tbl_pf)</span>
-<span id="cb3-15"><a aria-label="15"></a>pnp_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value, <span class="at">fill =</span> panel)</span>
-<span id="cb3-16"><a aria-label="16"></a>pnp_colours_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#009E73"</span>, <span class="st">"#D55E00"</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(pnp_bars_pf, pnp_aes_pf) <span class="sc">+</span></span>
-<span id="cb3-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb3-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel)) <span class="sc">+</span></span>
-<span id="cb3-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> pnp_colours_pf) <span class="sc">+</span></span>
-<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> pnp_rolls_pf) <span class="sc">+</span></span>
-<span id="cb3-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb3-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Die roll x"</span>, <span class="at">y =</span> <span class="st">"Value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a>pnp_rolls_pf <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">7</span>)</span>
-<span id="cb4-5"><a aria-label="5"></a>pnp_f_pf <span class="op">=</span> pnp_rolls_pf <span class="op">-</span> <span class="dv">3</span></span>
-<span id="cb4-6"><a aria-label="6"></a>pnp_panels_pf <span class="op">=</span> [</span>
-<span id="cb4-7"><a aria-label="7"></a>    (<span class="st">"f (sum = 3)"</span>, pnp_f_pf, <span class="st">"#0072B2"</span>),</span>
-<span id="cb4-8"><a aria-label="8"></a>    (<span class="st">"f+ (sum = 6)"</span>, np.maximum(pnp_f_pf, <span class="dv">0</span>), <span class="st">"#009E73"</span>),</span>
-<span id="cb4-9"><a aria-label="9"></a>    (<span class="st">"f- (sum = 3)"</span>, np.maximum(<span class="op">-</span>pnp_f_pf, <span class="dv">0</span>), <span class="st">"#D55E00"</span>),</span>
-<span id="cb4-10"><a aria-label="10"></a>]</span>
-<span id="cb4-11"><a aria-label="11"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb4-12"><a aria-label="12"></a>                         layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb4-13"><a aria-label="13"></a><span class="cf">for</span> ax, (title, values, colour) <span class="kw">in</span> <span class="bu">zip</span>(axes, pnp_panels_pf):</span>
-<span id="cb4-14"><a aria-label="14"></a>    ax.bar(pnp_rolls_pf, values, color<span class="op">=</span>colour)</span>
-<span id="cb4-15"><a aria-label="15"></a>    ax.set_title(title)</span>
-<span id="cb4-16"><a aria-label="16"></a>    ax.set_xlabel(<span class="st">"Die roll x"</span>)</span>
-<span id="cb4-17"><a aria-label="17"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Value"</span>)</span>
-<span id="cb4-18"><a aria-label="18"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>pnp_rolls_pf <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb5-2"><a aria-label="2"></a>pnp_f_pf <span class="ot">&lt;-</span> pnp_rolls_pf <span class="sc">-</span> <span class="dv">3</span></span>
+<span id="cb5-3"><a aria-label="3"></a>pnp_plus_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(pnp_f_pf, <span class="dv">0</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>pnp_minus_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="sc">-</span>pnp_f_pf, <span class="dv">0</span>)</span>
+<span id="cb5-5"><a aria-label="5"></a>pnp_f_tbl_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb5-6"><a aria-label="6"></a>  <span class="at">x =</span> pnp_rolls_pf, <span class="at">value =</span> pnp_f_pf, <span class="at">panel =</span> <span class="st">"f (sum = 3)"</span></span>
+<span id="cb5-7"><a aria-label="7"></a>)</span>
+<span id="cb5-8"><a aria-label="8"></a>pnp_plus_tbl_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb5-9"><a aria-label="9"></a>  <span class="at">x =</span> pnp_rolls_pf, <span class="at">value =</span> pnp_plus_pf, <span class="at">panel =</span> <span class="st">"f+ (sum = 6)"</span></span>
+<span id="cb5-10"><a aria-label="10"></a>)</span>
+<span id="cb5-11"><a aria-label="11"></a>pnp_minus_tbl_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb5-12"><a aria-label="12"></a>  <span class="at">x =</span> pnp_rolls_pf, <span class="at">value =</span> pnp_minus_pf, <span class="at">panel =</span> <span class="st">"f- (sum = 3)"</span></span>
+<span id="cb5-13"><a aria-label="13"></a>)</span>
+<span id="cb5-14"><a aria-label="14"></a>pnp_bars_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(pnp_f_tbl_pf, pnp_plus_tbl_pf, pnp_minus_tbl_pf)</span>
+<span id="cb5-15"><a aria-label="15"></a>pnp_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value, <span class="at">fill =</span> panel)</span>
+<span id="cb5-16"><a aria-label="16"></a>pnp_colours_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#009E73"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb5-17"><a aria-label="17"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(pnp_bars_pf, pnp_aes_pf) <span class="sc">+</span></span>
+<span id="cb5-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb5-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(panel)) <span class="sc">+</span></span>
+<span id="cb5-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> pnp_colours_pf) <span class="sc">+</span></span>
+<span id="cb5-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> pnp_rolls_pf) <span class="sc">+</span></span>
+<span id="cb5-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb5-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Die roll x"</span>, <span class="at">y =</span> <span class="st">"Value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>pnp_rolls_pf <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">7</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>pnp_f_pf <span class="op">=</span> pnp_rolls_pf <span class="op">-</span> <span class="dv">3</span></span>
+<span id="cb6-6"><a aria-label="6"></a>pnp_panels_pf <span class="op">=</span> [</span>
+<span id="cb6-7"><a aria-label="7"></a>    (<span class="st">"f (sum = 3)"</span>, pnp_f_pf, <span class="st">"#0072B2"</span>),</span>
+<span id="cb6-8"><a aria-label="8"></a>    (<span class="st">"f+ (sum = 6)"</span>, np.maximum(pnp_f_pf, <span class="dv">0</span>), <span class="st">"#009E73"</span>),</span>
+<span id="cb6-9"><a aria-label="9"></a>    (<span class="st">"f- (sum = 3)"</span>, np.maximum(<span class="op">-</span>pnp_f_pf, <span class="dv">0</span>), <span class="st">"#D55E00"</span>),</span>
+<span id="cb6-10"><a aria-label="10"></a>]</span>
+<span id="cb6-11"><a aria-label="11"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb6-12"><a aria-label="12"></a>                         layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-13"><a aria-label="13"></a><span class="cf">for</span> ax, (title, values, colour) <span class="kw">in</span> <span class="bu">zip</span>(axes, pnp_panels_pf):</span>
+<span id="cb6-14"><a aria-label="14"></a>    ax.bar(pnp_rolls_pf, values, color<span class="op">=</span>colour)</span>
+<span id="cb6-15"><a aria-label="15"></a>    ax.set_title(title)</span>
+<span id="cb6-16"><a aria-label="16"></a>    ax.set_xlabel(<span class="st">"Die roll x"</span>)</span>
+<span id="cb6-17"><a aria-label="17"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Value"</span>)</span>
+<span id="cb6-18"><a aria-label="18"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-positive-negative-parts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-positive-negative-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Let <span class="math inline">\(D\)</span> be the die rolls of <a href="#/exm-integral" class="quarto-xref">Example&nbsp;4</a>. The plot shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f(x) = x - 3\)</span> on <span class="math inline">\(D\)</span>, its <a href="./algebra-basics.html#def-positive-negative-parts">positive part</a>, and its <a href="./algebra-basics.html#def-negative-part">negative part</a>. With the <a href="./measures-measure-spaces.html#def-counting-measure">counting measure</a>, each <a href="#/def-integral">integral</a> is the <a href="./algebra-sums.html#def-summation">sum</a> of the bar heights, and <span class="math inline">\(6 - 3 = 3\)</span> is the integral of <span class="math inline">\(f\)</span>.
+Figure&nbsp;3: Let <span class="math inline">\(D\)</span> be the die rolls of <a href="#/exm-integral" class="quarto-xref">Example&nbsp;4</a>. The plot shows the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f(x) = x - 3\)</span> on <span class="math inline">\(D\)</span>, its <a href="./algebra-basics.html#def-positive-negative-parts">positive part</a>, and its <a href="./algebra-basics.html#def-negative-part">negative part</a>. With the <a href="./measures-measure-spaces.html#def-counting-measure">counting measure</a>, each <a href="#/def-integral">integral</a> is the <a href="./algebra-sums.html#def-summation">sum</a> of the bar heights, and <span class="math inline">\(6 - 3 = 3\)</span> is the integral of <span class="math inline">\(f\)</span>.
 </figcaption><div aria-describedby="fig-positive-negative-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-2" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
-<li><a href="#tabset-2-2">Python</a></li>
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-2-1">
+<div id="tabset-3-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Let D be the die rolls of Example&nbsp;4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
+<figure><p><a href="measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: Let D be the die rolls of Example&nbsp;4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-revealjs/positive-negative-parts-r-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-2-2">
+<div id="tabset-3-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: Let D be the die rolls of Example&nbsp;4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
+<figure><p><a href="measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: Let D be the die rolls of Example&nbsp;4. The plot shows the function f(x) = x - 3 on D, its positive part, and its negative part. With the counting measure, each integral is the sum of the bar heights, and 6 - 3 = 3 is the integral of f."><img data-src="measures-integrals_files/figure-revealjs/positive-negative-parts-python-1.png" alt="Three bar charts side by side, each with the die rolls 1 to 6 on the horizontal axis. The left chart, f, has bars of height minus 2, minus 1, 0, 1, 2 and 3, the first two below the axis. The middle chart, the positive part, has bars of height 0, 0, 0, 1, 2 and 3, which sum to 6. The right chart, the negative part, has bars of height 2, 1, 0, 0, 0 and 0, which sum to 3." width="672"></a></p>
 </figure>
 </div>
 </div>

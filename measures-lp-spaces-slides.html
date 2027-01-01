@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 01:34:30 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 03:58:35 (PST)</p>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the headings name the L^p and L^infinity function spaces and the exponent p --></section><section id="sec-lp-spaces-finite-p" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> <span class="math inline">\(L^p\)</span> spaces for finite <span class="math inline">\(p\)</span>
 </h2>
@@ -499,13 +499,13 @@ Figure&nbsp;1: The area under <span class="math inline">\(\mathopen{}\left|f\rig
 <span id="cb4-14"><a aria-label="14"></a>    ax.set_title(title)</span>
 <span id="cb4-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
 <span id="cb4-16"><a aria-label="16"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="dv">10</span>)</span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f05b4109590&gt;</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f05b41096d0&gt;]</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f168af95590&gt;</span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f168af956d0&gt;]</span></span>
 <span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 1: area = 2')</span></span>
 <span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f05b4109810&gt;</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f05b4109950&gt;]</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; &lt;matplotlib.collections.FillBetweenPolyCollection object at 0x7f168af95810&gt;</span></span>
+<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f168af95950&gt;]</span></span>
 <span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; Text(0.5, 1.0, 'p = 2: area = infinity')</span></span>
 <span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; Text(0.5, 0, 'x')</span></span>
 <span id="cb4-26"><a aria-label="26"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
@@ -792,8 +792,116 @@ Figure&nbsp;4: Theophylline concentrations in two people. Each shaded area is an
 </section><section class="slide level2"><div id="def-linf-function-space" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (<span class="math inline">\(\mathcal{L}^\infty\)</span> space (<span class="math inline">\(\mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span>))</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. The <strong><span class="math inline">\(\mathcal{L}^\infty\)</span> space</strong> <span class="math inline">\(\mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all <a href="./measures-integrals.html#def-measurable-function">measurable functions</a> <span class="math inline">\(f : S \to \mathbb{R}\)</span> whose <a href="#/def-essential-supremum-norm">essential supremum norm</a> is less than <span class="math inline">\(\infty\)</span>: <span class="math inline">\(\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty &lt; \infty\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-linf-function-space" class="theorem example">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f and C are the letters of the essential supremum norm, whose definition this example applies, and g is a second function named here --><div id="exm-linf-function-space" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Bounded and unbounded functions)</strong></span> Let <span class="math inline">\(S = (0, 1)\)</span> with the <a href="./measures-measure-spaces.html#def-lebesgue-measure">Lebesgue measure</a> <span class="math inline">\(\mu\)</span>. The <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> <span class="math inline">\(f(s) = s\)</span> has <span class="math inline">\(\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty = 1 &lt; \infty\)</span>, so <span class="math inline">\(f \in \mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> by <a href="#/def-linf-function-space" class="quarto-xref">Definition&nbsp;6</a>. The function <span class="math inline">\(g(s) = 1/s\)</span> exceeds every <span class="math inline">\(C\)</span> on the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> <span class="math inline">\((0, 1/C)\)</span> of positive <a href="./measures-measure-spaces.html#def-measure">measure</a>, so <span class="math inline">\(\mathopen{}\left\lVert g\right\rVert\mathclose{}_\infty = \infty\)</span> and <span class="math inline">\(g \notin \mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span>.</p>
+<p><a href="#/fig-linf-function-space" class="quarto-xref">Figure&nbsp;5</a> draws <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, and marks the set for <span class="math inline">\(C = 4\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>lif_s_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">400</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>lif_inv_pf <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> lif_s_pf</span>
+<span id="cb9-3"><a aria-label="3"></a>lif_f_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="at">s =</span> lif_s_pf,</span>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="at">y =</span> lif_s_pf,</span>
+<span id="cb9-6"><a aria-label="6"></a>  <span class="at">curve =</span> <span class="st">"f(s) = s"</span></span>
+<span id="cb9-7"><a aria-label="7"></a>)</span>
+<span id="cb9-8"><a aria-label="8"></a>lif_g_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="at">s =</span> lif_s_pf,</span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="at">y =</span> lif_inv_pf,</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="at">curve =</span> <span class="st">"g(s) = 1/s"</span></span>
+<span id="cb9-12"><a aria-label="12"></a>)</span>
+<span id="cb9-13"><a aria-label="13"></a>lif_curves_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(lif_f_pf, lif_g_pf)</span>
+<span id="cb9-14"><a aria-label="14"></a>lif_bound_pf <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb9-15"><a aria-label="15"></a>lif_end_pf <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> lif_bound_pf</span>
+<span id="cb9-16"><a aria-label="16"></a>lif_colours_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb9-17"><a aria-label="17"></a>lif_types_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"dotdash"</span>)</span>
+<span id="cb9-18"><a aria-label="18"></a>lif_ylim_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb9-19"><a aria-label="19"></a>lif_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-20"><a aria-label="20"></a>  <span class="at">x =</span> s,</span>
+<span id="cb9-21"><a aria-label="21"></a>  <span class="at">y =</span> y,</span>
+<span id="cb9-22"><a aria-label="22"></a>  <span class="at">colour =</span> curve,</span>
+<span id="cb9-23"><a aria-label="23"></a>  <span class="at">linetype =</span> curve</span>
+<span id="cb9-24"><a aria-label="24"></a>)</span>
+<span id="cb9-25"><a aria-label="25"></a>lif_x_label <span class="ot">&lt;-</span> <span class="st">"Point, s"</span></span>
+<span id="cb9-26"><a aria-label="26"></a>lif_y_label <span class="ot">&lt;-</span> <span class="st">"Value of the function"</span></span>
+<span id="cb9-27"><a aria-label="27"></a>lif_curve_label <span class="ot">&lt;-</span> <span class="st">"Function"</span></span>
+<span id="cb9-28"><a aria-label="28"></a>lif_curves_pf <span class="sc">|&gt;</span></span>
+<span id="cb9-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-30"><a aria-label="30"></a>  lif_aes_pf <span class="sc">+</span></span>
+<span id="cb9-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb9-32"><a aria-label="32"></a>    <span class="at">yintercept =</span> lif_bound_pf,</span>
+<span id="cb9-33"><a aria-label="33"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb9-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb9-37"><a aria-label="37"></a>    <span class="st">"segment"</span>,</span>
+<span id="cb9-38"><a aria-label="38"></a>    <span class="at">x =</span> <span class="dv">0</span>,</span>
+<span id="cb9-39"><a aria-label="39"></a>    <span class="at">xend =</span> lif_end_pf,</span>
+<span id="cb9-40"><a aria-label="40"></a>    <span class="at">y =</span> <span class="dv">0</span>,</span>
+<span id="cb9-41"><a aria-label="41"></a>    <span class="at">yend =</span> <span class="dv">0</span>,</span>
+<span id="cb9-42"><a aria-label="42"></a>    <span class="at">linewidth =</span> <span class="dv">2</span></span>
+<span id="cb9-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> lif_colours_pf) <span class="sc">+</span></span>
+<span id="cb9-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> lif_types_pf) <span class="sc">+</span></span>
+<span id="cb9-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> lif_ylim_pf) <span class="sc">+</span></span>
+<span id="cb9-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb9-48"><a aria-label="48"></a>    <span class="at">x =</span> lif_x_label,</span>
+<span id="cb9-49"><a aria-label="49"></a>    <span class="at">y =</span> lif_y_label,</span>
+<span id="cb9-50"><a aria-label="50"></a>    <span class="at">colour =</span> lif_curve_label,</span>
+<span id="cb9-51"><a aria-label="51"></a>    <span class="at">linetype =</span> lif_curve_label</span>
+<span id="cb9-52"><a aria-label="52"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-53"><a aria-label="53"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb10-3"><a aria-label="3"></a></span>
+<span id="cb10-4"><a aria-label="4"></a>lif_s_pf <span class="op">=</span> np.linspace(<span class="fl">0.01</span>, <span class="dv">1</span>, <span class="dv">400</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a>lif_bound_pf <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb10-6"><a aria-label="6"></a>lif_end_pf <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> lif_bound_pf</span>
+<span id="cb10-7"><a aria-label="7"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb10-8"><a aria-label="8"></a>ax.axhline(lif_bound_pf, linestyle<span class="op">=</span><span class="st">"dashed"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb10-9"><a aria-label="9"></a>ax.plot(lif_s_pf, lif_s_pf, color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"f(s) = s"</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a>ax.plot(lif_s_pf, <span class="dv">1</span> <span class="op">/</span> lif_s_pf, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"dashdot"</span>,</span>
+<span id="cb10-11"><a aria-label="11"></a>        label<span class="op">=</span><span class="st">"g(s) = 1/s"</span>)</span>
+<span id="cb10-12"><a aria-label="12"></a>ax.plot([<span class="dv">0</span>, lif_end_pf], [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb10-13"><a aria-label="13"></a>        solid_capstyle<span class="op">=</span><span class="st">"butt"</span>)</span>
+<span id="cb10-14"><a aria-label="14"></a>ax.set_xlabel(<span class="st">"Point, s"</span>)</span>
+<span id="cb10-15"><a aria-label="15"></a>ax.set_ylabel(<span class="st">"Value of the function"</span>)</span>
+<span id="cb10-16"><a aria-label="16"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb10-17"><a aria-label="17"></a><span class="co">#&gt; (0.0, 10.0)</span></span>
+<span id="cb10-18"><a aria-label="18"></a>fig.legend(title<span class="op">=</span><span class="st">"Function"</span>, loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb10-19"><a aria-label="19"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-linf-function-space" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-linf-function-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> on the numbers between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, from <a href="#/exm-linf-function-space" class="quarto-xref">Example&nbsp;7</a>. Only the solid line has <a href="./algebra-convexity.html#def-bounded">bounded</a> values, which stay below <span class="math inline">\(1\)</span>. The dashed line is at height <span class="math inline">\(4\)</span>, and the thick segment marks the inputs where the dot-dashed curve is above it. That segment has positive <a href="./measures-measure-spaces.html#def-measure">measure</a>. A higher dashed line gives a shorter segment, still of positive measure. The plot cuts the dot-dashed curve off at height <span class="math inline">\(10\)</span>.
+</figcaption><div aria-describedby="fig-linf-function-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-lp-spaces_files/figure-revealjs/linf-function-space-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: Two functions on the numbers between 0 and 1, from Example&nbsp;7. Only the solid line has bounded values, which stay below 1. The dashed line is at height 4, and the thick segment marks the inputs where the dot-dashed curve is above it. That segment has positive measure. A higher dashed line gives a shorter segment, still of positive measure. The plot cuts the dot-dashed curve off at height 10."><img data-src="measures-lp-spaces_files/figure-revealjs/linf-function-space-r-1.png" alt="Two curves for s from 0 to 1, with the vertical axis cut off at 10. The blue line f(s) = s rises from 0 to 1. The vermilion dot-dashed curve g(s) = 1/s falls from the top of the plot to 1 at s of 1. A dashed horizontal line at height 4 crosses g at s of 0.25, and a thick black bar on the horizontal axis marks the values of s from 0 to 0.25." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="measures-lp-spaces_files/figure-revealjs/linf-function-space-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: Two functions on the numbers between 0 and 1, from Example&nbsp;7. Only the solid line has bounded values, which stay below 1. The dashed line is at height 4, and the thick segment marks the inputs where the dot-dashed curve is above it. That segment has positive measure. A higher dashed line gives a shorter segment, still of positive measure. The plot cuts the dot-dashed curve off at height 10."><img data-src="measures-lp-spaces_files/figure-revealjs/linf-function-space-python-1.png" alt="Two curves for s from 0 to 1, with the vertical axis cut off at 10. The blue line f(s) = s rises from 0 to 1. The vermilion dot-dashed curve g(s) = 1/s falls from the top of the plot to 1 at s of 1. A dashed horizontal line at height 4 crosses g at s of 0.25, and a thick black bar on the horizontal axis marks the values of s from 0 to 0.25." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-linf-space" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (<span class="math inline">\(L^\infty\)</span> space (<span class="math inline">\(L^\infty(S, \mathcal{S}, \mu)\)</span>, <span class="math inline">\(L^\infty(\mu)\)</span>))</strong></span> Let <span class="math inline">\((S, \mathcal{S}, \mu)\)</span> be a <a href="./measures-measure-spaces.html#def-measure-space">measure space</a>. For each <span class="math inline">\(f\)</span> in the <a href="#/def-linf-function-space"><span class="math inline">\(\mathcal{L}^\infty\)</span> space</a>, let <span class="math inline">\([f]\)</span> be the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> in <span class="math inline">\(\mathcal{L}^\infty(S, \mathcal{S}, \mu)\)</span> that are <a href="#/def-equal-almost-everywhere">equal almost everywhere</a> to <span class="math inline">\(f\)</span>. The <strong><span class="math inline">\(L^\infty\)</span> space</strong> <span class="math inline">\(L^\infty(S, \mathcal{S}, \mu)\)</span> (or simply <strong><span class="math inline">\(L^\infty(\mu)\)</span></strong>) is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of all such <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">sets</a> <span class="math inline">\([f]\)</span>, with the <a href="https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm">norm</a> <span class="math inline">\(\mathopen{}\left\lVert[f]\right\rVert\mathclose{}_\infty \stackrel{\text{def}}{=}\mathopen{}\left\lVert f\right\rVert\mathclose{}_\infty\)</span> (<a href="#/def-essential-supremum-norm">essential supremum norm</a>).</p>
