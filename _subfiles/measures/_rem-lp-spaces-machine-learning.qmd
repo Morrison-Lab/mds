@@ -18,9 +18,10 @@ In probability, statistics, and machine learning, $L^p$ spaces structure the geo
    equipped with the inner product $\iprod{f}{g} \eqdef \int_S f g \, d\measure$
    (all other $L^p$ spaces fail the parallelogram law).
    The completeness of $L^2$ makes it a Hilbert space.
-   In regression, the conditional expectation $\condE{\Outvar}{\Predvar}$ is the orthogonal projection of $\Outvar \in L^2$ <!-- check-literal-math-letters: allow: L names the function space here -->
-   onto the closed subspace of $L^2$ functions measurable with respect to $\Predvar$,
-   minimizing the population mean squared error (pMSE) $\norm{\Outvar - g(\Predvar)}_2^2$.
+   <!-- check-literal-math-letters: allow: L names the function space here -->
+   In regression, the conditional expectation $\condE{\Outvar}{\Predvar}$ is the orthogonal projection of $\Outvar \in L^2$
+   onto the closed subspace of $L^2$ functions measurable with respect to $X$,
+   minimizing the population mean squared error (pMSE) $\norm{Y - g(X)}_2^2$.
 
 3. **Loss functions, estimation, and robustness**:
    The choice of $p$ in $L^p$ norms defines loss functions for optimization and regression:
