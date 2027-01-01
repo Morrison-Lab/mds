@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 Limits and derivatives
 
@@ -377,7 +377,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 >
 > exists and is finite. The value of this limit is denoted $f'(c)$.
 >
-> [\[6, Sec. 2.1\]](#ref-larsonCalc11e), p. 100
+> [\[6, Sec. 2.1, p. 100\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >

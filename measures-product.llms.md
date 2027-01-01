@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 Measurable sets of pairs
 
@@ -32,7 +32,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 > $$(\mu\otimes \nu)(A \times B) = \mu(A) \, \nu(B)
 > \quad \text{for all } A \in \mathcal{S}\text{ and } B \in \mathcal{T},$$
 >
-> with $0 \cdot \infty = \infty \cdot 0 \stackrel{\text{def}}{=}0$ and $x \cdot \infty = \infty \cdot x \stackrel{\text{def}}{=}\infty$ for $x > 0$. Exactly one measure has these values [\[1\]](#ref-billingsley1995probability), Theorem 18.2.
+> with $0 \cdot \infty = \infty \cdot 0 \stackrel{\text{def}}{=}0$ and $x \cdot \infty = \infty \cdot x \stackrel{\text{def}}{=}\infty$ for $x > 0$. Exactly one measure has these values [\[1, Theorem 18.2\]](#ref-billingsley1995probability).
 
 > **NOTE:**
 >

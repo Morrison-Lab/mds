@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 Double Integrals
 
@@ -88,11 +88,11 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 >
 > When $R$ can be described both ways, the two iterated integrals are equal — so the order of integration can be exchanged.
 >
-> [\[3\]](#ref-larsonCalc11e), Theorem 14.2, p. 982
+> [\[3, Theorem 14.2, p. 982\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
-> **Example 3 (Changing the order of integration for a non-rectangular region)** Adapted from [\[3, Sec. 14.2\]](#ref-larsonCalc11e), Example 4, pp. 984–985.
+> **Example 3 (Changing the order of integration for a non-rectangular region)** Adapted from [\[3, Sec. 14.2, Example 4, pp. 984–985\]](#ref-larsonCalc11e).
 >
 > Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) $\operatorname{Uniform}(0, 1)$ [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $f(x, y) = 1$ on the unit square $[0, 1]^2$. Define the function $g(x, y) = \text{e}^{-x^2}\,{\mathbb{1}\mathopen{}\left(y \le x\right)\mathclose{}}$, where $e$ is [Euler’s number](algebra-exponentials.llms.md#def-euler-number), and compute its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}$.
 >
@@ -390,7 +390,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > &= \iint_{[a,b]\times[c,d]} f(x, y)\,dA.
 > \end{aligned}$$
 >
-> [\[3\]](#ref-larsonCalc11e), Theorem 14.2, p. 982
+> [\[3, Theorem 14.2, p. 982\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -398,7 +398,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 
 > **NOTE:**
 >
-> **Example 5 (Evaluating a double integral on a rectangle)** Structure adapted from [\[3, Sec. 14.2\]](#ref-larsonCalc11e), Example 2, pp. 982–983; the integrand $x^2 + y^2$ is original, chosen so the integral equals ${\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}$ for $g(x, y) = x^2 + y^2$.
+> **Example 5 (Evaluating a double integral on a rectangle)** Structure adapted from [\[3, Sec. 14.2, Example 2, pp. 982–983\]](#ref-larsonCalc11e); the integrand $x^2 + y^2$ is original, chosen so the integral equals ${\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}$ for $g(x, y) = x^2 + y^2$.
 >
 > Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) $\operatorname{Uniform}(0, 1)$ [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $f(x, y) = 1$ on the unit square $R = \{(x, y) : x \in [0, 1],\; y \in [0, 1]\}$ ([Figure 4](#fig-fubini-rect-region)). Define the function $g(x, y) = x^2 + y^2$, and compute its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[g(X, Y)\right]\mathclose{}}$.
 >
@@ -785,7 +785,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > &= \int_{\Omega_2} \mathopen{}\left(\int_{\Omega_1} f(\omega_1, \omega_2)\,d\mu_1(\omega_1)\right)\mathclose{}\,d\mu_2(\omega_2).
 > \end{aligned}$$
 >
-> [\[7\]](#ref-billingsley1995probability), Theorem 18.3, [\[8\]](#ref-gut2013), Theorem 9.1, p. 65, [\[5\]](#ref-wp:fubini)
+> [\[5\]](#ref-wp:fubini), [\[7, Theorem 18.3\]](#ref-billingsley1995probability), [\[8, Theorem 9.1, p. 65\]](#ref-gut2013)
 
 > **NOTE:**
 >
@@ -798,7 +798,7 @@ The **Fubini–Tonelli theorem** states conditions under which the order of inte
 > \end{aligned}
 > \tag{3}$$
 >
-> [\[7\]](#ref-billingsley1995probability), Theorem 18.3, [\[8\]](#ref-gut2013), Theorem 9.1, p. 65, [\[5\]](#ref-wp:fubini), [\[9\]](#ref-fubini1907)
+> [\[5\]](#ref-wp:fubini), [\[7, Theorem 18.3\]](#ref-billingsley1995probability), [\[8, Theorem 9.1, p. 65\]](#ref-gut2013), [\[9\]](#ref-fubini1907)
 
 > **NOTE:**
 >

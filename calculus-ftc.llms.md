@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 The accumulation function
 
@@ -102,7 +102,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 >
 > $$G'\mathopen{}\left(x\right)\mathclose{} = {g\mathopen{}\left(x\right)\mathclose{}} \tag{4}$$
 >
-> [\[1\]](#ref-rudin1976principles), Theorem 6.20, p. 133
+> [\[1, Theorem 6.20, p. 133\]](#ref-rudin1976principles)
 
 > **NOTE:**
 >
@@ -129,7 +129,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 >
 > For a negative step $h$ with $\mathopen{}\left|h\right|\mathclose{} < \delta$ that keeps $x+ h$ in $[\alpha, \beta]$, the same steps on $[x+ h, x]$ lead to [Equation 7](#eq-ftc-at-continuity-point-bound) again. Since $\varepsilon$ can be any positive number, the [difference quotient](calculus-derivatives.llms.md#def-difference-quotient) has [limit](calculus-derivatives.llms.md#def-limit) ${g\mathopen{}\left(x\right)\mathclose{}}$ as $h$ approaches $0$.
 >
-> The proof uses three properties of the [Riemann integral](calculus-integration.llms.md#def-riemann-integral) [\[1\]](#ref-rudin1976principles), Theorem 6.12:
+> The proof uses three properties of the [Riemann integral](calculus-integration.llms.md#def-riemann-integral) [\[1, Theorem 6.12\]](#ref-rudin1976principles):
 >
 > - Integrals over adjacent intervals add.
 > - The integral of a [sum](algebra-sums.llms.md#def-summation) is the sum of the integrals.
@@ -137,7 +137,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The accumulation function of a step has a corner at the jump)** Let $g$ be the function on $[0, 2]$ with ${g\mathopen{}\left(u\right)\mathclose{}} = 0$ for $u< 1$ and ${g\mathopen{}\left(u\right)\mathclose{}} = 1$ for $u\ge 1$. It has a [jump discontinuity](calculus-integration.llms.md#def-jump-discontinuity) at $1$. It is [bounded](algebra-convexity.llms.md#def-bounded), and $1$ is its only discontinuity, so it is [integrable](calculus-integration.llms.md#def-integrable) [\[1\]](#ref-rudin1976principles), Theorem 6.10. Its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
+> **Example 2 (The accumulation function of a step has a corner at the jump)** Let $g$ be the function on $[0, 2]$ with ${g\mathopen{}\left(u\right)\mathclose{}} = 0$ for $u< 1$ and ${g\mathopen{}\left(u\right)\mathclose{}} = 1$ for $u\ge 1$. It has a [jump discontinuity](calculus-integration.llms.md#def-jump-discontinuity) at $1$. It is [bounded](algebra-convexity.llms.md#def-bounded), and $1$ is its only discontinuity, so it is [integrable](calculus-integration.llms.md#def-integrable) [\[1, Theorem 6.10\]](#ref-rudin1976principles). Its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
 >
 > $${G\mathopen{}\left(x\right)\mathclose{}} = \begin{cases}
 > 0 & \text{if } x\in [0, 1] \\
@@ -196,7 +196,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 > $$\frac{\partial}{\partial x}{G\mathopen{}\left(x\right)\mathclose{}} = {g\mathopen{}\left(x\right)\mathclose{}},
 > \quad \forall x\in [\alpha, \beta] \tag{9}$$
 >
-> [\[2\]](#ref-larsonCalc11e), Theorem 4.11, p. 288
+> [\[2, Theorem 4.11, p. 288\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -277,7 +277,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 >
 > $$\int_{\alpha}^{\beta} {g\mathopen{}\left(x\right)\mathclose{}}\,dx= {G\mathopen{}\left(\beta\right)\mathclose{}} - {G\mathopen{}\left(\alpha\right)\mathclose{}} \tag{13}$$
 >
-> [\[3, Ch. 18\]](#ref-calclifesaver), [\[2\]](#ref-larsonCalc11e), Theorem 4.9, p. 282
+> [\[2, Theorem 4.9, p. 282\]](#ref-larsonCalc11e), [\[3, Ch. 18\]](#ref-calclifesaver)
 
 > **NOTE:**
 >
@@ -430,7 +430,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](calculus-ftc.llms.md#thm-ftc-part1). So the first part here comes second in that book.
+> *Remark 3* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](calculus-ftc.llms.md#thm-ftc-part1). So the first part here comes second in that book.
 
 The two parts of the FTC together express that **differentiation and integration are inverse operations**:
 
@@ -1005,7 +1005,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 >
 > **Example 10 (CDF and PDF of the exponential distribution)** In what follows, $f$ denotes the PDF and $F$ the CDF — the same letters as the antiderivative pair in [Definition 1 in Antiderivatives and Integrability](calculus-integration.llms.md#def-antiderivative), because the FTC will show $F$ is exactly an antiderivative of $f$.
 >
-> Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[6, Sec. II\]](#ref-kleinbaum2012survival), p. 295, “Survival and Hazard Functions for Selected Distributions”:
+> Let $T$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate ${\lambda}> 0$. Its [probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [\[6, Sec. II, p. 295, “Survival and Hazard Functions for Selected Distributions”\]](#ref-kleinbaum2012survival):
 >
 > $$f(t) = {\lambda}\text{e}^{-{\lambda}t}, \quad t \ge 0$$
 >

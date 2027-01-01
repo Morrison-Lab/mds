@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 Definition and properties
 
 > **NOTE:**
 >
-> **Definition 1 (**$\sigma$-algebra ($\sigma$-field, Borel field)) A $\sigma$-algebra [\[1\]](#ref-wikipedia_sigma_algebra) (also called a $\sigma$-field [\[2\]](#ref-billingsley1995probability) or a **Borel field** [\[3\]](#ref-CaseBerg01), Definition 1.2.1) on a set $S$ is a [collection](https://morrison-lab.github.io/mcs/sets.html#def-collection) $\mathcal{S}$ of [subsets](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $S$ that satisfies:
+> **Definition 1 (**$\sigma$-algebra ($\sigma$-field, Borel field)) A $\sigma$-algebra [\[1\]](#ref-wikipedia_sigma_algebra) (also called a $\sigma$-field [\[2\]](#ref-billingsley1995probability) or a **Borel field** [\[3, Definition 1.2.1\]](#ref-CaseBerg01)) on a set $S$ is a [collection](https://morrison-lab.github.io/mcs/sets.html#def-collection) $\mathcal{S}$ of [subsets](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $S$ that satisfies:
 >
 > - $\mathcal{S}$ contains $S$ itself.
 > - For each set $A$ in $\mathcal{S}$, $\mathcal{S}$ contains its [complement](https://morrison-lab.github.io/mcs/sets.html#def-complement) $S \setminus A$.

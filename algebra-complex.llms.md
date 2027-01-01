@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 The imaginary unit
 
@@ -30,7 +30,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 > - sums and products with $i$ are [associative](algebra-sums.llms.md#def-associative);
 > - multiplication [distributes](algebra-sums.llms.md#def-distributive) over addition.
 
-Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 makes this idea rigorous: it defines a complex number as an ordered pair $(a, b)$ of real numbers, written $a + bi$, defines addition and multiplication of such pairs, writes $0 + 1i$ as $i$, and leaves it to the reader to verify that $i^2 = -1$.
+Axler [\[2, Definition 1.1, p. 2\]](#ref-axler2024linear) makes this idea rigorous: it defines a complex number as an ordered pair $(a, b)$ of real numbers, written $a + bi$, defines addition and multiplication of such pairs, writes $0 + 1i$ as $i$, and leaves it to the reader to verify that $i^2 = -1$.
 
 > **NOTE:**
 >
@@ -144,7 +144,7 @@ Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 makes this idea rigor
 >
 > **Definition 5 (Equal complex numbers)** Two complex numbers ([Definition 2](#def-complex-number)) are **equal** exactly when their real parts ([Definition 3](#def-real-part)) are equal and their imaginary parts ([Definition 4](#def-imaginary-part)) are equal.
 
-Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 defines $\mathbb{C}$ as the set of ordered pairs $(a, b)$ of real numbers, written $a + bi$, and Axler [\[2\]](#ref-axler2024linear), Definition 4.1, p. 120 defines the real and imaginary parts.
+Axler [\[2, Definition 1.1, p. 2\]](#ref-axler2024linear) defines $\mathbb{C}$ as the set of ordered pairs $(a, b)$ of real numbers, written $a + bi$, and Axler [\[2, Definition 4.1, p. 120\]](#ref-axler2024linear) defines the real and imaginary parts.
 
 > **NOTE:**
 >
@@ -223,7 +223,7 @@ Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 defines $\mathbb{C}$ 
 > && \text{(group the real terms and the terms with } i \text{)}
 > \end{aligned}$$
 
-Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 takes these two formulas as the definitions of addition and multiplication.
+Axler [\[2, Definition 1.1, p. 2\]](#ref-axler2024linear) takes these two formulas as the definitions of addition and multiplication.
 
 > **NOTE:**
 >
@@ -280,7 +280,7 @@ Axler [\[2\]](#ref-axler2024linear), Definition 1.1, p. 2 takes these two formu
 >
 > $$\overline{z} \stackrel{\text{def}}{=}a - b\,i.$$
 
-Axler [\[2\]](#ref-axler2024linear), Definition 4.2, p. 120 gives the same definition, as $\overline{z} = \operatorname{Re} z - (\operatorname{Im} z)\,i$.
+Axler [\[2, Definition 4.2, p. 120\]](#ref-axler2024linear) gives the same definition, as $\overline{z} = \operatorname{Re} z - (\operatorname{Im} z)\,i$.
 
 > **NOTE:**
 >
@@ -308,7 +308,7 @@ Axler [\[2\]](#ref-axler2024linear), Definition 4.2, p. 120 gives the same defi
 >
 > $$\mathopen{}\left|z\right|\mathclose{} \stackrel{\text{def}}{=}\sqrt{a^2 + b^2}.$$
 
-Axler [\[2\]](#ref-axler2024linear), Definition 4.2, p. 120 gives the same definition.
+Axler [\[2, Definition 4.2, p. 120\]](#ref-axler2024linear) gives the same definition.
 
 > **NOTE:**
 >
@@ -370,7 +370,7 @@ Axler [\[2\]](#ref-axler2024linear), Definition 4.2, p. 120 gives the same defi
 > && \text{(}\href{#def-complex-modulus}{\text{Definition~7}}\text{)}
 > \end{aligned}$$
 
-Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity among the properties of complex numbers.
+Axler [\[2, result 4.4, p. 121\]](#ref-axler2024linear) lists this identity among the properties of complex numbers.
 
 > **NOTE:**
 >
@@ -401,7 +401,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > $${g\mathopen{}\left(z\right)\mathclose{}} = {a_{d}} z^{d} + {a_{d- 1}} z^{d- 1} + \cdots + {a_{1}} z+ {a_{0}}
 > \tag{1}$$
 >
-> for some [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $d\ge 0$ and [complex numbers](#def-complex-number) ${a_{0}}, \ldots, {a_{d}}$ with ${a_{d}} \ne 0$ [\[2, Ch. 4\]](#ref-axler2024linear), p. 122, [\[5\]](#ref-wikipedia_complex_polynomial).
+> for some [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $d\ge 0$ and [complex numbers](#def-complex-number) ${a_{0}}, \ldots, {a_{d}}$ with ${a_{d}} \ne 0$ [\[2, Ch. 4, p. 122\]](#ref-axler2024linear), [\[5\]](#ref-wikipedia_complex_polynomial).
 
 > **NOTE:**
 >
@@ -422,7 +422,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> **Definition 9 (Root of a polynomial)** A **root** of a [complex polynomial](#def-complex-polynomial) is a [complex number](#def-complex-number) at which that [polynomial](algebra-polynomials.llms.md#def-polynomial) [equals](#def-complex-equality) $0$ [\[2\]](#ref-axler2024linear), Definition 4.5, p. 122, [\[6\]](#ref-wiktionary_root). In symbols, $r$ is a root of $g$ when
+> **Definition 9 (Root of a polynomial)** A **root** of a [complex polynomial](#def-complex-polynomial) is a [complex number](#def-complex-number) at which that [polynomial](algebra-polynomials.llms.md#def-polynomial) [equals](#def-complex-equality) $0$ [\[2, Definition 4.5, p. 122\]](#ref-axler2024linear), [\[6\]](#ref-wiktionary_root). In symbols, $r$ is a root of $g$ when
 >
 > $${g\mathopen{}\left(r\right)\mathclose{}} = 0.
 > \tag{3}$$
@@ -499,7 +499,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> **Theorem 5 (Fundamental theorem of algebra: every complex polynomial of degree at least one has a root)** Every [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) at least one has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number) [\[2\]](#ref-axler2024linear), Result 4.12, p. 125. In symbols, if $g$ is a complex polynomial of degree $d\ge 1$, then
+> **Theorem 5 (Fundamental theorem of algebra: every complex polynomial of degree at least one has a root)** Every [complex polynomial](#def-complex-polynomial) of [degree](algebra-polynomials.llms.md#def-polynomial-degree) at least one has a [root](#def-polynomial-root) among the [complex numbers](#def-complex-number) [\[2, Result 4.12, p. 125\]](#ref-axler2024linear). In symbols, if $g$ is a complex polynomial of degree $d\ge 1$, then
 >
 > $${g\mathopen{}\left(r\right)\mathclose{}} = 0 \text{ for some } r\in \mathbb{C}.
 > \tag{6}$$
@@ -532,7 +532,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 
 > **NOTE:**
 >
-> *Remark 3* (These notes do not prove the fundamental theorem of algebra). Axler [\[2\]](#ref-axler2024linear), Result 4.12, p. 125 proves the [fundamental theorem of algebra](#thm-fundamental-algebra), and says that every proof of it needs some analysis. The proof shows that there is a [root](#def-polynomial-root), but it does not give a way to find one.
+> *Remark 3* (These notes do not prove the fundamental theorem of algebra). Axler [\[2, Result 4.12, p. 125\]](#ref-axler2024linear) proves the [fundamental theorem of algebra](#thm-fundamental-algebra), and says that every proof of it needs some analysis. The proof shows that there is a [root](#def-polynomial-root), but it does not give a way to find one.
 
 > **NOTE:**
 >
@@ -542,7 +542,7 @@ Axler [\[2\]](#ref-axler2024linear), result 4.4, p. 121 lists this identity amo
 > \quad \text{for every } z\in \mathbb{C}.
 > \tag{8}$$
 >
-> The list $r_1, \ldots, r_{d}$ is unique except for its order [\[2\]](#ref-axler2024linear), Result 4.13, p. 126.
+> The list $r_1, \ldots, r_{d}$ is unique except for its order [\[2, Result 4.13, p. 126\]](#ref-axler2024linear).
 
 > **NOTE:**
 >

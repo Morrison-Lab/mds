@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 Learning a piece of mathematics has two parts: carrying out its steps correctly, and knowing what the steps and the answer say. You may wonder which part should come first. Mathematicians, teachers, and researchers have given different answers.
 
@@ -16,7 +16,7 @@ John von Neumann is said to have told a physicist who did not understand a metho
 
 One reading is that a new idea feels strange at first even when every step is clear, and that the feeling fades with use. Taken literally, though, the quotation denies that anyone understands mathematics, which the authors in the next section dispute.
 
-The quotation also reaches us indirectly. Gary Zukav reports it in a footnote, from a story that Felix Smith of the Stanford Research Institute told about a friend [\[1, p. 208\]](#ref-zukav1979dancing).
+The quotation also reaches us indirectly. Gary Zukav reports it in a footnote, from a story that Felix Smith of the Stanford Research Institute told about a friend [\[1, p. 208\]](#ref-zukav1979dancing).
 
 [David Root](https://mtt.org/profile/david-root/) once gave similar advice to Ezra Morrison, an author of these notes: don’t worry at first about the meaning of the math, work out how to do the math analytically, and the understanding will emerge later.
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 Integration
 
@@ -37,7 +37,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > Finding an antiderivative of $f$ is called **antidifferentiation**, or **antidifferentiating** $f$.
 >
-> [\[2, Sec. 4.1\]](#ref-larsonCalc11e), pp. 248–249
+> [\[2, Sec. 4.1, pp. 248–249\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -47,7 +47,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > where $F$ is any one antiderivative of $f$ and $C$ is an arbitrary constant of integration.
 >
-> [\[2, Sec. 4.1\]](#ref-larsonCalc11e), pp. 248–249
+> [\[2, Sec. 4.1, pp. 248–249\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -123,7 +123,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > | $c \cdot f(x)$ | $c \cdot F(x)$ | — |
 > | $f(x) + g(x)$ | $F(x) + G(x)$ | — |
 >
-> The first two rows, the trigonometric rows ($\sin x$, $\cos x$), and the bottom two rows (linearity) are from [\[2, Sec. 4.1\]](#ref-larsonCalc11e), p. 250 “Basic Integration Rules”; $1/x$ is from [\[2, Sec. 5.2\]](#ref-larsonCalc11e), Theorem 5.5, p. 324; $\text{e}^{x}$ and $\text{e}^{cx}$ are from [\[2, Sec. 5.4\]](#ref-larsonCalc11e), Theorem 5.12, p. 346.
+> The first two rows, the trigonometric rows ($\sin x$, $\cos x$), and the bottom two rows (linearity) are from [\[2, Sec. 4.1, p. 250 “Basic Integration Rules”\]](#ref-larsonCalc11e); $1/x$ is from [\[2, Sec. 5.2, Theorem 5.5, p. 324\]](#ref-larsonCalc11e); $\text{e}^{x}$ and $\text{e}^{cx}$ are from [\[2, Sec. 5.4, Theorem 5.12, p. 346\]](#ref-larsonCalc11e).
 
 > **NOTE:**
 >
@@ -157,7 +157,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > **Definition 3 (Differentiable on an interval)** A function $f$ is **differentiable on** an interval if it is differentiable ([Definition 8 in Derivatives](calculus-derivatives.llms.md#def-differentiable)) at every point of the interval other than its [endpoints](https://morrison-lab.github.io/mcs/sets.html#def-interval), and, at each endpoint that belongs to the interval, it has the one-sided derivative ([Definition 14 in Derivatives](calculus-derivatives.llms.md#def-one-sided-derivative)) from inside the interval: the right-hand derivative at the left endpoint and the left-hand derivative at the right endpoint.
 >
-> [\[2, Sec. 2.1\]](#ref-larsonCalc11e), p. 100
+> [\[2, Sec. 2.1, p. 100\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -199,13 +199,13 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > 2.  $\lim_{x \to c} f(x)$ exists, and
 > 3.  $\lim_{x \to c} f(x) = f(c)$.
 >
-> [\[2, Sec. 1.4\]](#ref-larsonCalc11e), p. 73
+> [\[2, Sec. 1.4, p. 73\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
 > **Definition 5 (Discontinuous function)** If any of the three conditions of [Definition 4](#def-continuous) fails, $f$ is **discontinuous** at $c$.
 >
-> [\[2, Sec. 1.4\]](#ref-larsonCalc11e), p. 73
+> [\[2, Sec. 1.4, p. 73\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -250,7 +250,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 > 2.  $\lim_{x \to a^+} f(x) = f(a)$, and
 > 3.  $\lim_{x \to b^-} f(x) = f(b)$.
 >
-> [\[2, Sec. 1.4\]](#ref-larsonCalc11e), p. 73
+> [\[2, Sec. 1.4, p. 73\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -433,7 +433,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > when that limit exists and has the same value for every choice of the partitions and of the sample points $x_i^*$.
 >
-> [\[2, Sec. 4.3\]](#ref-larsonCalc11e), p. 272
+> [\[2, Sec. 4.3, p. 272\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -552,7 +552,7 @@ Integration is the [inverse](https://morrison-lab.github.io/mcs/functions.html#d
 >
 > **Definition 13 (Riemann integrable)** A bounded function $f$ is **Riemann integrable on** $[a, b]$ if the Riemann sums ([Definition 11](#def-riemann-sum)) $\sum_{i=1}^nf(x_i^*)\,\Delta x_i$, over partitions $\mathcal{P}$ of $[a, b]$ ([Definition 8](#def-partition)) with a sample point $x_i^*$ in each subinterval $[x_{i-1}, x_i]$, approach a real-number limit as the mesh $\mathopen{}\left\lVert\mathcal{P}\right\rVert\mathclose{}$ ([Definition 9](#def-mesh)) shrinks to zero, and that limit is the same for every choice of the partitions and of the sample points.
 >
-> [\[2, Sec. 4.3\]](#ref-larsonCalc11e), p. 272
+> [\[2, Sec. 4.3, p. 272\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -625,7 +625,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 >
 > **Theorem 2 (Differentiability implies continuity)** If $f$ is differentiable at $x = c$, then $f$ is continuous at $x = c$.
 >
-> [\[2\]](#ref-larsonCalc11e), Theorem 2.1, p. 106
+> [\[2, Theorem 2.1, p. 106\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >
@@ -688,7 +688,7 @@ Before stating the Fundamental Theorem of Calculus, we record two prerequisite r
 >
 > **Theorem 3 (Continuity implies integrability)** If $f$ is continuous on the closed interval $[a, b]$, then $f$ is integrable on $[a, b]$ (i.e., the Riemann integral $\int_a^b f(x)\,dx$ exists and is finite).
 >
-> [\[2\]](#ref-larsonCalc11e), Theorem 4.4, p. 272
+> [\[2, Theorem 4.4, p. 272\]](#ref-larsonCalc11e)
 
 > **NOTE:**
 >

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:42:01 (PST)
+Last modified: 2027-01-01 12:02:36 (PST)
 
 # 1 Measurable functions
 
@@ -310,7 +310,7 @@ Last modified: 2027-01-01 11:42:01 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (A function in terms of its positive and negative parts). For a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : S \to \mathbb{R}$, with the [positive part](algebra-basics.llms.md#def-positive-negative-parts) and [negative part](algebra-basics.llms.md#def-negative-part), $f = f^{+} - f^{-}$ and $\mathopen{}\left|f\right|\mathclose{} = f^{+} + f^{-}$. ($f^{+}$, $f^{-}$, and $\mathopen{}\left|f\right|\mathclose{}$ are [measurable](#def-measurable-function) when $f$ is [\[3\]](#ref-billingsley1995probability), Theorem 13.3.)
+> *Remark 3* (A function in terms of its positive and negative parts). For a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f : S \to \mathbb{R}$, with the [positive part](algebra-basics.llms.md#def-positive-negative-parts) and [negative part](algebra-basics.llms.md#def-negative-part), $f = f^{+} - f^{-}$ and $\mathopen{}\left|f\right|\mathclose{} = f^{+} + f^{-}$. ($f^{+}$, $f^{-}$, and $\mathopen{}\left|f\right|\mathclose{}$ are [measurable](#def-measurable-function) when $f$ is [\[3, Theorem 13.3\]](#ref-billingsley1995probability).)
 
 > **NOTE:**
 >
