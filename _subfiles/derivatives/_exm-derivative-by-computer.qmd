@@ -17,7 +17,7 @@ stopifnot(best_power == 8, last_quotient == 0)
 
 The [difference quotient](#def-difference-quotient) of $f(x) = x^2$ at $3$ is $6 + h$ (@eq-differentiable-square-at-3),
 and the [derivative](#def-derivative) there is $6$ (@exm-derivative).
-So in exact arithmetic the error of the difference quotient is the size of the step: <!-- check-term-links: allow: "error" is the ordinary word here -->
+So in exact arithmetic the error of the difference quotient is the size of the step:
 
 $$
 \ba

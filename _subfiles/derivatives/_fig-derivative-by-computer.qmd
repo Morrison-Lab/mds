@@ -70,7 +70,7 @@ plt.show()
 
 :::
 
-The error of the computed [difference quotient](#def-difference-quotient) of $x^2$ at $3$, <!-- check-term-links: allow: "error" is the ordinary word here -->
+The error of the computed [difference quotient](#def-difference-quotient) of $x^2$ at $3$,
 for steps $h$ from $1$ down to $10^{-16}$ (dots).
 The dashed line is the error $\abs{h}$ of exact arithmetic.
 Both axes are on a log scale,

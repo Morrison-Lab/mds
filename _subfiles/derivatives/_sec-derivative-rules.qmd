@@ -82,6 +82,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_exm-chain-rule-three.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus-review/_exr-miller-deriv-gaussian-kernel.qmd >}}
 
 {{< slidebreak >}}
