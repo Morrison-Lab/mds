@@ -39,8 +39,6 @@
 
 @fig-differentiable-quotients draws both difference quotients.
 
-{{< slidebreak >}}
-
 {{< include /mds/_subfiles/derivatives/_fig-differentiable-quotients.qmd >}}
 
 :::
