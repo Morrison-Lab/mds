@@ -107,7 +107,8 @@ Two [functions](@mcs:def-function) on the numbers between $0$ and $1$, from @exm
 Only the solid line has [bounded](#def-bounded) values,
 which stay below $1$.
 The dashed line is at height $4$,
-and the thick segment marks where the dot-dashed curve is above it.
+and the thick segment marks the inputs
+where the dot-dashed curve is above it.
 That segment has positive [measure](#def-measure).
 A higher dashed line gives a shorter segment, still of positive measure.
 The plot cuts the dot-dashed curve off at height $10$.
