@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f and C are the letters of the essential supremum norm, whose definition this example applies, and g is a second function named here -->
+
 :::{#exm-linf-function-space}
 #### Bounded and unbounded functions
 
@@ -6,5 +8,9 @@ The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $
 so $f \in \mathcal{L}^\infty(S, \salg, \measure)$ by @def-linf-function-space.
 The function $g(s) = 1/s$ exceeds every $C$ on the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $(0, 1/C)$ of positive [measure](#def-measure),
 so $\norm{g}_\infty = \infty$ and $g \notin \mathcal{L}^\infty(S, \salg, \measure)$.
+
+@fig-linf-function-space draws $f$ and $g$, and marks the set for $C = 4$.
+
+{{< include /mds/_subfiles/measures/_fig-linf-function-space.qmd >}}
 
 :::

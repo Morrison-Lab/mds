@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f and c are the letters of the definition this example applies, and g is a second function named here -->
+
 :::{#exm-measurable-function}
 #### Measurable and not measurable
 
@@ -18,5 +20,9 @@ of @exm-sigma-algebra.
 With the $\sigma$-algebra of all subsets of $D$ instead,
 every set $\set{x \in D : g(x) \le c}$ is a subset of $D$,
 so every function $D \to \reals$, including $g$, is measurable.
+
+@fig-measurable-function draws $f$ and $g$, each with one value of $c$.
+
+{{< include /mds/_subfiles/measures/_fig-measurable-function.qmd >}}
 
 :::
