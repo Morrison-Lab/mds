@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#thm-geometric-series}
+#### The powers of a number between $-1$ and $1$ have a finite sum
+
+Let $x$ be a [real number](@mcs:def-real-numbers) whose [absolute value](#def-absolute-value) is less than one, $\abs{x} < 1$.
+Then the [series](#def-infinite-sum) of the [powers](#def-power) of $x$, called a *geometric series*, [converges](#def-convergent-series),
+and its [sum](#def-infinite-sum) is the [reciprocal](@mcs:def-reciprocal) of $1 - x$
+[@wikipedia_geometric_series]:
+
+$$
+\sumfrom{k}{0}{\infty} x^k = \frac{1}{1 - x}
+$$ {#eq-geometric-series}
+
+If the absolute value of $x$ is one or more,
+the series [diverges](#def-divergent-sequence).
+
+:::
+
+::: proof
+
+Let $s_n$ be the [sum](#def-summation) of the first $n$ terms, $1 + x + \cdots + x^{n-1}$.
+The terms of $x s_n$ are the same ones, moved one place along.
+So $s_n - x s_n$ keeps only the first term of $s_n$ and the last term of the moved copy:
+
+$$
+(1 - x) s_n = 1 - x^n
+$$ {#eq-prf-geometric-shift}
+
+Suppose that $\abs{x} < 1$.
+Then $x^n$ [converges](#def-convergent-sequence) to zero,
+so $s_n$ converges to $\frac{1}{1 - x}$.
+
+Now suppose that $\abs{x} \ge 1$.
+Then no term is closer to zero than $1$.
+So the terms do not go to zero,
+and [the series diverges](#lem-terms-vanish).
+
+:::

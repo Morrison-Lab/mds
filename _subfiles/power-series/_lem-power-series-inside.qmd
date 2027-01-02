@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#lem-power-series-inside}
+#### A power series converges absolutely closer to zero than any number at which it converges
+
+Suppose that the [power series](#def-power-series) with [coefficients](#def-polynomial-coefficient) $c_0, c_1, \ldots$ [converges](#def-convergent-series) at a number $x_1$ other than zero.
+Let $x$ be closer to zero than $x_1$: $\abs{x} < \abs{x_1}$.
+Then the power series is [absolutely convergent](#def-absolutely-convergent) at $x$:
+
+$$
+\sumfrom{k}{0}{\infty} \abs{c_k x^k} < \infty
+$$ {#eq-power-series-inside}
+
+:::
+
+::: proof
+
+The terms $c_k x_1^k$ [go to zero](#lem-terms-vanish).
+So from some [index](@mcs:def-index-set) on, their [absolute values](#def-absolute-value) are at most $1$.
+Only [finitely many](@mcs:def-finite-set) terms come before that index.
+So some number $M$ is at least $\abs{c_k x_1^k}$ [for every](@mcs:def-universal-quantifier) $k$.
+
+Let $q \eqdef \abs{x} / \abs{x_1}$,
+which is less than $1$.
+Then
+
+$$
+\ba
+\abs{c_k x^k}
+&= \abs{c_k x_1^k} \, q^k
+\\
+&\le M q^k.
+\ea
+$$ {#eq-prf-power-series-inside}
+
+The [series](#def-infinite-sum) of the terms $M q^k$ is $M$ times a [geometric series](#thm-geometric-series),
+so it [converges](#def-convergent-series).
+So [the series of the smaller terms](#thm-comparison-test) $\abs{c_k x^k}$ converges too.
+
+:::

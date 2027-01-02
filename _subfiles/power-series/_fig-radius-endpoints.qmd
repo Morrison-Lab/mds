@@ -1,0 +1,92 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+::: {#fig-radius-endpoints}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: radius-endpoints-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Four lines over 1 to 30 terms. At x = -1 the sums settle near
+#|   -0.7, and at x = 0.9 near 2.3. At x = 1 they rise slowly to 4.
+#|   At x = 1.1 they rise ever faster, past 8.
+term_numbers <- 1:30
+point_values <- c(-1, 0.9, 1, 1.1)
+point_rows <- tibble::tibble(point = point_values)
+endpoint_sums <- tibble::tibble(index = term_numbers) |>
+  dplyr::cross_join(point_rows) |>
+  dplyr::mutate(
+    partial_sum = cumsum(point^index / index),
+    .by = point
+  ) |>
+  dplyr::mutate(point = factor(point)) |>
+  labelled::set_variable_labels(
+    index = "Number of terms, n",
+    partial_sum = "Partial sum",
+    point = "Value of x"
+  )
+line_colours <- c("#0072B2", "#E69F00", "black", "#CC3377")
+endpoint_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = partial_sum,
+    colour = point,
+    linetype = point
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(values = line_colours) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: radius-endpoints-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Four lines over 1 to 30 terms. At x = -1 the sums settle near
+#|   -0.7, and at x = 0.9 near 2.3. At x = 1 they rise slowly to 4.
+#|   At x = 1.1 they rise ever faster, past 8.
+import itertools
+
+import matplotlib.pyplot as plt
+
+term_numbers = range(1, 31)
+point_styles = {
+    -1: ("-", "#0072B2"),
+    0.9: ("--", "#E69F00"),
+    1: (":", "black"),
+    1.1: ("-.", "#CC3377"),
+}
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+for point, (line_style, colour) in point_styles.items():
+    terms = [point**k / k for k in term_numbers]
+    running_sums = itertools.accumulate(terms)
+    partial_sums = list(running_sums)
+    ax.plot(
+        term_numbers,
+        partial_sums,
+        linestyle=line_style,
+        color=colour,
+        label=point,
+    )
+ax.set_xlabel("Number of terms, n")
+ax.set_ylabel("Partial sum")
+fig.legend(loc="outside lower center", ncols=4, title="Value of x")
+plt.show()
+```
+
+:::
+
+The first thirty [partial sums](#def-partial-sum) of $x + \frac{x^2}{2} + \frac{x^3}{3} + \cdots$ at four values of $x$.
+At $-1$ and $0.9$ they settle.
+At $1$ and $1.1$ they grow [without bound](#def-diverges-to-infinity).
+
+:::

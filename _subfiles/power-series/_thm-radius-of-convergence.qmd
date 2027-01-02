@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#thm-radius-of-convergence}
+#### A power series converges inside its radius of convergence and diverges outside it
+
+Let $R$ be the [radius of convergence](#def-radius-of-convergence) of a [power series](#def-power-series) with [coefficients](#def-polynomial-coefficient) $c_0, c_1, \ldots$.
+If $x$ is closer to zero than $R$, $\abs{x} < R$,
+then the [series](#def-infinite-sum) is [absolutely convergent](#def-absolutely-convergent)
+[@wikipedia_radius_of_convergence]:
+
+$$
+\sumfrom{k}{0}{\infty} \abs{c_k x^k} < \infty
+$$ {#eq-inside-radius}
+
+If $x$ is farther from zero than $R$, $\abs{x} > R$,
+then the series [diverges](#def-divergent-sequence).
+
+:::
+
+::: proof
+
+Suppose that $\abs{x} < R$.
+The [supremum](#def-supremum) $R$ is the smallest [upper bound](#def-upper-bound) of the [absolute values](#def-absolute-value) at which the [series](#def-infinite-sum) [converges](#def-convergent-series).
+So $\abs{x}$ is not an upper bound of them.
+So the series converges at some number $x_1$ that is farther from zero than $x$.
+So [it is absolutely convergent at $x$](#lem-power-series-inside).
+
+Now suppose that $\abs{x} > R$.
+If the series converged at $x$,
+then $\abs{x}$ would be one of those absolute values,
+and $R$ would not be an upper bound of them.
+So the series [diverges](#def-divergent-sequence) at $x$.
+
+:::

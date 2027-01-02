@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#exm-geometric-series}
+#### A decimal that repeats
+
+<!-- no-figure: after two terms the partial sums differ from the limit by less than a pixel -->
+
+In $0.121212\ldots$, two digits repeat.
+Each pair of digits is worth $\frac{1}{100}$ of the pair before it.
+So the number is $\frac{12}{100}$ times a [geometric series](#thm-geometric-series) with $x = \frac{1}{100}$:
+
+$$
+\ba
+0.121212\ldots
+&= \frac{12}{100} \cd \frac{1}{1 - \frac{1}{100}}
+\\
+&= \frac{4}{33}
+\ea
+$$ {#eq-repeating-decimal}
+
+Every decimal that repeats is a [fraction](#def-quotient) of two [integers](@mcs:def-integers), by the same steps.
+
+:::

@@ -43,6 +43,7 @@ page-xrefs:
       - algebra-polynomials.qmd
       - algebra-sequences.qmd
       - algebra-series.qmd
+      - algebra-power-series.qmd
       - algebra-exponentials.qmd
       - algebra-trigonometry.qmd
       - algebra-complex.qmd

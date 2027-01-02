@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#exm-power-series-inside}
+#### Convergence at $-1$ settles every $x$ between $-1$ and $1$
+
+<!-- no-figure: the example applies the lemma once, and has no numbers to plot -->
+
+Take the [power series](#def-power-series) with [coefficients](#def-polynomial-coefficient) $c_0 = 0$ and $c_k = \frac{1}{k}$ for $k \ge 1$:
+
+$$
+\sumto{k}{\infty} \frac{x^k}{k} = x + \frac{x^2}{2} + \frac{x^3}{3} + \cdots
+$$ {#eq-log-series}
+
+At $x = -1$ its terms are those of the [harmonic series with alternating signs](#exm-conditionally-convergent), each times $-1$.
+So it [converges](#def-convergent-series) at $-1$.
+So [it is absolutely convergent](#lem-power-series-inside) at every $x$ between $-1$ and $1$.
+At $x = \frac{1}{2}$ it is [the series compared with powers of one half](#exm-comparison-test).
+
+:::
