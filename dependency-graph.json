@@ -63,6 +63,10 @@
      "title": "Monotone Sequences and Subsequences"
     },
     {
+     "page": "algebra-series",
+     "title": "Convergence of Series"
+    },
+    {
      "page": "algebra-exponentials",
      "title": "Exponentials and Logarithms"
     },
@@ -1940,6 +1944,66 @@
    "div": "thm-monotone-convergence",
    "kind": "thm",
    "title": "Monotone convergence theorem: a bounded monotone sequence converges",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mds/algebra-series#def-absolutely-convergent",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "def-absolutely-convergent",
+   "kind": "def",
+   "title": "Absolutely convergent series",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/algebra-series#def-conditionally-convergent",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "def-conditionally-convergent",
+   "kind": "def",
+   "title": "Conditionally convergent series",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mds/algebra-series#def-convergent-series",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "def-convergent-series",
+   "kind": "def",
+   "title": "Convergent series",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/algebra-series#lem-terms-vanish",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "lem-terms-vanish",
+   "kind": "lem",
+   "title": "The terms of a convergent series converge to zero",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mds/algebra-series#thm-absolute-convergence",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "thm-absolute-convergence",
+   "kind": "thm",
+   "title": "An absolutely convergent series converges",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mds/algebra-series#thm-comparison-test",
+   "site": "mds",
+   "page": "algebra-series",
+   "div": "thm-comparison-test",
+   "kind": "thm",
+   "title": "Comparison test: a series with smaller non-negative terms also converges",
    "external": false,
    "position": 2
   },
@@ -5076,6 +5140,194 @@
   [
    "mds/algebra-sequences#thm-monotone-convergence",
    "mds/algebra-sequences#def-non-increasing"
+  ],
+  [
+   "mds/algebra-series#def-absolutely-convergent",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-series#def-absolutely-convergent",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-series#def-absolutely-convergent",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-series#def-absolutely-convergent",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-series#def-absolutely-convergent",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-series#def-conditionally-convergent",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-series#def-conditionally-convergent",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-series#def-conditionally-convergent",
+   "mds/algebra-series#def-absolutely-convergent"
+  ],
+  [
+   "mds/algebra-series#def-conditionally-convergent",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mds/algebra-polynomials#def-divergent-sequence"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/algebra-series#def-convergent-series",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/algebra-series#lem-terms-vanish",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-series#def-absolutely-convergent"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-series#thm-absolute-convergence",
+   "mds/algebra-series#thm-comparison-test"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-convexity#def-bounded"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-polynomials#def-non-decreasing"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-polynomials#lem-nonneg-series"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-sequences#thm-monotone-convergence"
+  ],
+  [
+   "mds/algebra-series#thm-comparison-test",
+   "mds/algebra-series#def-convergent-series"
   ],
   [
    "mds/algebra-sums#def-associative",

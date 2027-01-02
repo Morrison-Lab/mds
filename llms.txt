@@ -10,6 +10,7 @@
 - [Exponentials and Logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.llms.md)
 - [Polynomials, Affine Functions and Series](https://morrison-lab.github.io/mds/algebra-polynomials.llms.md)
 - [Monotone Sequences and Subsequences](https://morrison-lab.github.io/mds/algebra-sequences.llms.md)
+- [Convergence of Series](https://morrison-lab.github.io/mds/algebra-series.llms.md)
 - [Sums, Products and Quotients](https://morrison-lab.github.io/mds/algebra-sums.llms.md)
 - [Trigonometry](https://morrison-lab.github.io/mds/algebra-trigonometry.llms.md)
 - [Algebra](https://morrison-lab.github.io/mds/algebra.llms.md)
