@@ -10,7 +10,7 @@ where the fastest legal speed is $110$ kilometers per hour.
 A car passes the second one $5$ minutes, or $\frac{1}{12}$ of an hour, after the first.
 Let $f(t)$ be the distance that it has driven at time $t$,
 and let the car pass the cameras at times $a$ and $b$.
-Its average speed is
+Its [average speed](#def-difference-quotient) is
 
 $$
 \ba
