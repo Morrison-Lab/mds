@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:02:36 (PST)
+Last modified: 2027-01-01 15:48:51 (PST)
 
 The algebra notes are split across these pages:
 
@@ -12,6 +12,7 @@ The algebra notes are split across these pages:
 - The [Convexity, Infimum and Supremum](algebra-convexity.llms.md) page: [convex functions](algebra-convexity.llms.md#def-convex-function), and the [infimum](algebra-convexity.llms.md#def-infimum) and [supremum](algebra-convexity.llms.md#def-supremum).
 - The [Sums, Products and Quotients](algebra-sums.llms.md) page: sums, products and quotients, summation notation, limits of sums, and notational shorthands.
 - The [Polynomials, Affine Functions and Series](algebra-polynomials.llms.md) page: polynomials, affine and linear functions of one variable, limits of [sequences](https://morrison-lab.github.io/mcs/functions.html#def-sequence), and [series](algebra-polynomials.llms.md#def-infinite-sum).
+- The [Monotone Sequences and Subsequences](algebra-sequences.llms.md) page: the [monotone convergence theorem](algebra-sequences.llms.md#thm-monotone-convergence) and the [Bolzano–Weierstrass theorem](algebra-sequences.llms.md#thm-bolzano-weierstrass).
 - The [Exponentials and Logarithms](algebra-exponentials.llms.md) page: exponentials and logarithms.
 - The [Trigonometry](algebra-trigonometry.llms.md) page: cosine and sine on the unit circle, and the identities later pages use.
 - The [Complex Numbers](algebra-complex.llms.md) page: complex numbers and their arithmetic.

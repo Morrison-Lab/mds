@@ -59,6 +59,10 @@
      "title": "Polynomials, Affine Functions and Series"
     },
     {
+     "page": "algebra-sequences",
+     "title": "Monotone Sequences and Subsequences"
+    },
+    {
      "page": "algebra-exponentials",
      "title": "Exponentials and Logarithms"
     },
@@ -548,6 +552,16 @@
    "title": "Extended non-negative real numbers",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-extended-nonneg-reals"
+  },
+  {
+   "id": "mcs/subsets#def-index-set",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-index-set",
+   "kind": "def",
+   "title": "Index set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set"
   },
   {
    "id": "mcs/subsets#def-interval",
@@ -1868,6 +1882,66 @@
    "title": "Quadratic formula: the sign of the discriminant decides how many real numbers solve a quadratic equation",
    "external": false,
    "position": 17
+  },
+  {
+   "id": "mds/algebra-sequences#def-monotone-sequence",
+   "site": "mds",
+   "page": "algebra-sequences",
+   "div": "def-monotone-sequence",
+   "kind": "def",
+   "title": "Monotone sequence",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mds/algebra-sequences#def-non-increasing",
+   "site": "mds",
+   "page": "algebra-sequences",
+   "div": "def-non-increasing",
+   "kind": "def",
+   "title": "Non-increasing sequence",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/algebra-sequences#def-subsequence",
+   "site": "mds",
+   "page": "algebra-sequences",
+   "div": "def-subsequence",
+   "kind": "def",
+   "title": "Subsequence",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/algebra-sequences#lem-monotone-subsequence",
+   "site": "mds",
+   "page": "algebra-sequences",
+   "div": "lem-monotone-subsequence",
+   "kind": "lem",
+   "title": "Every sequence of real numbers has a monotone subsequence",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "site": "mds",
+   "page": "algebra-sequences",
+   "div": "thm-bolzano-weierstrass",
+   "kind": "thm",
+   "title": "Bolzano--Weierstrass theorem: a bounded sequence has a convergent subsequence",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mds/algebra-sequences#thm-monotone-convergence",
+   "site": "mds",
+   "page": "algebra-sequences",
+   "div": "thm-monotone-convergence",
+   "kind": "thm",
+   "title": "Monotone convergence theorem: a bounded monotone sequence converges",
+   "external": false,
+   "position": 2
   },
   {
    "id": "mds/algebra-sums#def-associative",
@@ -4850,6 +4924,158 @@
   [
    "mds/algebra-polynomials#thm-quadratic-formula",
    "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "mds/algebra-sequences#def-monotone-sequence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-sequences#def-monotone-sequence",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-sequences#def-monotone-sequence",
+   "mds/algebra-polynomials#def-non-decreasing"
+  ],
+  [
+   "mds/algebra-sequences#def-monotone-sequence",
+   "mds/algebra-sequences#def-non-increasing"
+  ],
+  [
+   "mds/algebra-sequences#def-non-increasing",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-sequences#def-non-increasing",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-sequences#def-subsequence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-sequences#def-subsequence",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "mds/algebra-sequences#def-subsequence",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mds/algebra-polynomials#def-non-decreasing"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mds/algebra-sequences#def-monotone-sequence"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mds/algebra-sequences#def-non-increasing"
+  ],
+  [
+   "mds/algebra-sequences#lem-monotone-subsequence",
+   "mds/algebra-sequences#def-subsequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mds/algebra-convexity#def-bounded"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mds/algebra-sequences#def-subsequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mds/algebra-sequences#lem-monotone-subsequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-bolzano-weierstrass",
+   "mds/algebra-sequences#thm-monotone-convergence"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mcs/sets#def-set"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-basics#thm-neg-ineq"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-convexity#def-bounded"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-convexity#def-bounded-above"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-polynomials#def-non-decreasing"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "mds/algebra-sequences#thm-monotone-convergence",
+   "mds/algebra-sequences#def-non-increasing"
   ],
   [
    "mds/algebra-sums#def-associative",
