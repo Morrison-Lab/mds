@@ -5,7 +5,8 @@
 
 <!-- no-figure: the example uses two readings, not the path between them -->
 
-Two cameras stand $10$ kilometers apart on a road where the fastest legal speed is $110$ kilometers per hour.
+Two cameras stand $10$ kilometers apart on a road
+where the fastest legal speed is $110$ kilometers per hour.
 A car passes the second one $5$ minutes, or $\frac{1}{12}$ of an hour, after the first.
 Let $f(t)$ be the distance that it has driven at time $t$,
 and let the car pass the cameras at times $a$ and $b$.

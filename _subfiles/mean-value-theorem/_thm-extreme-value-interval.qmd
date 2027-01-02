@@ -4,7 +4,8 @@
 #### Extreme value theorem: a continuous function on a closed interval has a largest and a smallest value
 
 Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) the [closed interval](@mcs:def-closed-interval) $[a, b]$.
-Then there are numbers $u$ and $v$ in $[a, b]$ where $f$ takes its smallest and its largest value
+Then there are numbers $u$ and $v$ in $[a, b]$
+where $f$ takes its smallest and its largest value
 [@wikipedia_extreme_value_theorem]:
 
 $$

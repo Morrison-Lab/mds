@@ -19,7 +19,8 @@ $$ {#eq-zero-derivative-extremum}
 ::: proof
 
 Suppose first that $f(c)$ is the largest value.
-Take a step $h$ so small that $c + h$ stays in the [interval](@mcs:def-interval).
+Take a step $h$
+so small that $c + h$ stays in the [interval](@mcs:def-interval).
 Then $f(c + h)$ is at most $f(c)$.
 So the [difference quotient](#def-difference-quotient)
 
