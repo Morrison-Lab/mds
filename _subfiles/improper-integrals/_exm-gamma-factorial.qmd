@@ -13,7 +13,8 @@ So [the recurrence](#thm-gamma-recurrence) gives
 - $\gammafn(4) = 3 \cd 2 \cd 1$.
 
 [For every](@mcs:def-universal-quantifier) [positive integer](@mcs:def-positive-integer) $n$,
-the value at $n + 1$ is the [factorial](@mcs:def-factorial) of $n$:
+the value at $n + 1$ is the [factorial](@mcs:def-factorial) of $n$,
+by [induction](@mcs:def-proof-by-induction) on the recurrence:
 
 $$
 \gammafn(n + 1) = n!

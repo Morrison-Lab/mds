@@ -5,7 +5,7 @@
 
 Let $f$ be a [function](@mcs:def-function) that is defined at every number past some number.
 A [real number](@mcs:def-real-numbers) $L$ is the **limit at infinity** of $f$,
-written $\lim_{x \to \infty} f(x) = L$,
+denoted $\lim_{x \to \infty} f(x) = L$,
 if [for every](@mcs:def-universal-quantifier) $\tolout > 0$ there is a number $N$ with
 [@wikipedia_limit_of_a_function]
 
