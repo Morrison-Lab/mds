@@ -1,0 +1,88 @@
+::: {#fig-taylor-log-radius}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: taylor-log-radius-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two panels of points against degrees 1 to 8. At x = -0.9 the
+#|   points swing above and below a dashed line near 0.64 and close in
+#|   on it. At x = -3 they swing ever farther from the dashed line, to
+#|   about 227 at degree 7 and about -593 at degree 8.
+point_values <- c(-0.9, -3)
+panel_names <- c("x = -0.9", "x = -3")
+point_rows <- tibble::tibble(
+  point = point_values,
+  panel = panel_names
+)
+polynomial_values <- tibble::tibble(degree = 1:8) |>
+  dplyr::cross_join(point_rows) |>
+  dplyr::mutate(
+    value = cumsum(-point^degree / degree),
+    limit = log(1 - point),
+    .by = panel
+  ) |>
+  labelled::set_variable_labels(
+    degree = "Degree",
+    value = "Value of the polynomial"
+  )
+polynomial_values |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = degree,
+    y = value
+  ) +
+  ggplot2::geom_hline(
+    mapping = ggplot2::aes(yintercept = limit),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(colour = "#0072B2") +
+  ggplot2::facet_wrap(
+    "panel",
+    scales = "free_y"
+  )
+```
+
+### Python
+
+```{python}
+#| label: taylor-log-radius-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels of points against degrees 1 to 8. At x = -0.9 the
+#|   points swing above and below a dashed line near 0.64 and close in
+#|   on it. At x = -3 they swing ever farther from the dashed line, to
+#|   about 227 at degree 7 and about -593 at degree 8.
+import itertools
+import math
+
+import matplotlib.pyplot as plt
+
+degrees = range(1, 9)
+fig, axes = plt.subplots(1, 2, figsize=(7, 3.5), layout="constrained")
+for ax, point in zip(axes, [-0.9, -3], strict=True):
+    terms = [-(point**k) / k for k in degrees]
+    running_sums = itertools.accumulate(terms)
+    polynomial_values = list(running_sums)
+    limit = math.log(1 - point)
+    ax.axhline(limit, color="black", linestyle="--")
+    ax.plot(degrees, polynomial_values, marker="o", color="#0072B2")
+    ax.set_title(f"x = {point}")
+    ax.set_xlabel("Degree")
+axes[0].set_ylabel("Value of the polynomial")
+plt.show()
+```
+
+:::
+
+The [Maclaurin polynomials](#def-maclaurin-polynomial) of $\logf{1 - \realvar}$ at two values of $\realvar$, by [degree](#def-polynomial-degree).
+The dashed height is the [logarithm](#def-natural-log).
+The two vertical scales differ.
+
+:::

@@ -1,0 +1,22 @@
+:::{#exm-taylor-log-radius}
+#### A higher degree can make the approximation worse
+
+Take the [Maclaurin polynomials](#def-maclaurin-polynomial) of $\logf{1 - \realvar}$ of higher and higher [degree](#def-polynomial-degree).
+They are the [partial sums](#def-partial-sum) of a [power series](#def-power-series):
+
+$$
+-\realvar - \frac{\realvar^2}{2} - \frac{\realvar^3}{3} - \frac{\realvar^4}{4} - \cdots
+$$ {#eq-taylor-log-series}
+
+[A series with the same terms and opposite signs](#exm-radius-endpoints) has [radius of convergence](#def-radius-of-convergence) $1$,
+so this one does too.
+At $\realvar = -3$ the [logarithm](#def-natural-log) is $\logf{4} \approx 1.39$.
+But $-3$ is outside the radius.
+So [the polynomials have no limit there](#thm-radius-of-convergence).
+Degrees 1 to 4 give $3$, $-1.5$, $7.5$, and $-12.75$.
+@fig-taylor-log-radius shows more degrees, both there and at $\realvar = -0.9$.
+That value is inside the radius.
+
+{{< include /mds/_subfiles/derivatives/_fig-taylor-log-radius.qmd >}}
+
+:::

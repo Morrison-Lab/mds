@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: f is a function and x its argument, n and k index the terms of a sum, s is a partial sum, p is the exponent in the terms, and M is a bound -->
+
+:::{#lem-sum-integral-bounds}
+#### An integral is between two sums of values when the function never goes up
+
+Let $n$ be an [integer](@mcs:def-integers) that is at least two, $n \ge 2$.
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[1, n]$ and never goes up.
+The [sum](#def-summation) of its values without the first one is at most its [integral](#def-riemann-integral):
+
+$$
+\sumfrom{k}{2}{n} \genfnf{k} \le \int_1^n \genfnf{x} \, \diffl x
+$$ {#eq-integral-above-sum}
+
+The integral is at most the sum without the last value:
+
+$$
+\int_1^n \genfnf{x} \, \diffl x \le \sumto{k}{n-1} \genfnf{k}
+$$ {#eq-integral-below-sum}
+
+:::
+
+::: proof
+
+Split $[1, n]$ into the [intervals](@mcs:def-closed-interval) from $k$ to $k + 1$.
+On each one, $\genfn$ is at least its value at the right end and at most its value at the left end.
+The interval has length $1$.
+So the [integral](#def-riemann-integral) over it is at least $\genfnf{k + 1}$ and at most $\genfnf{k}$.
+Adding these [bounds](@mcs:def-bound) for $k = 1, \ldots, n - 1$ gives the two [sums](#def-summation).
+
+:::

@@ -38,6 +38,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_exm-taylor-log-radius.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus-review/_exr-miller-taylor-log-product-exp.qmd >}}
 
 {{< slidebreak >}}

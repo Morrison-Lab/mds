@@ -70,14 +70,22 @@ polynomial_rows |>
 import matplotlib.pyplot as plt
 
 x_grid = [step / 100 for step in range(-120, 81)]
-curve_styles = {2: (":", "#E69F00"), 4: ("--", "#0072B2"), 8: ("-.", "#CC3377")}
+curve_styles = {
+    2: (":", "#E69F00"),
+    4: ("--", "#0072B2"),
+    8: ("-.", "#CC3377"),
+}
 
 fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 for terms, (line_style, colour) in curve_styles.items():
     heights = [(1 - x**terms) / (1 - x) for x in x_grid]
     curve_label = f"{terms} terms"
     ax.plot(
-        x_grid, heights, linestyle=line_style, color=colour, label=curve_label
+        x_grid,
+        heights,
+        linestyle=line_style,
+        color=colour,
+        label=curve_label,
     )
 inside = [x for x in x_grid if x > -1]
 limits = [1 / (1 - x) for x in inside]

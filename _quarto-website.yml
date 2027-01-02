@@ -94,6 +94,7 @@ website:
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
           - calculus-ftc.qmd
+          - calculus-integral-test.qmd
           - calculus-double-integrals.qmd
       - text: "Learning Math"
         href: learning-math.qmd
@@ -153,6 +154,7 @@ website:
           - calculus-taylor-series.qmd
           - calculus-integration.qmd
           - calculus-ftc.qmd
+          - calculus-integral-test.qmd
           - calculus-double-integrals.qmd
       - learning-math.qmd
       - dependency-tree.qmd

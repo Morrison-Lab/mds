@@ -62,6 +62,7 @@ page-xrefs:
       - calculus-taylor-series.qmd
       - calculus-integration.qmd
       - calculus-ftc.qmd
+      - calculus-integral-test.qmd
       - calculus-double-integrals.qmd
   # The Taylor series section and the exponential growth section moved from
   # calculus-derivatives.qmd to pages of their own, so links to their ids go on there.

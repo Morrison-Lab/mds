@@ -20,6 +20,8 @@ The calculus notes are split across these pages:
   antiderivatives and regularity conditions.
 - The [Fundamental Theorem of Calculus](calculus-ftc.qmd) page:
   [the theorem itself](calculus-ftc.qmd#thm-ftc) and the [gamma function](calculus-ftc.qmd#def-gamma-function).
+- The [Comparing Sums with Integrals](calculus-integral-test.qmd) page:
+  the [integral test](#thm-integral-test) for a [convergent series](#def-convergent-series). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - [Double Integrals and Fubini's Theorem](calculus-double-integrals.qmd):
   double integrals over rectangles and non-rectangular regions,
   and Fubini's and Tonelli's theorems.

@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: f is a function and x its argument, n and i index the terms of a sum, s is a partial sum, p is the exponent in the terms, and M is a bound -->
+
+:::{#exm-p-series}
+#### The sum of the reciprocals of a power
+
+Let $p > 0$, and let $\genfnf{x} = x^{-p}$.
+When $p = 1$,
+the [series](#def-infinite-sum) of the values is the [harmonic series](#exm-harmonic-series),
+which [diverges](#def-divergent-sequence).
+For any other $p$, [an antiderivative](#thm-integral-rules) gives
+
+$$
+\int_1^n x^{-p} \, \diffl x = \frac{1 - n^{1 - p}}{p - 1}.
+$$ {#eq-integral-p-series}
+
+- **The [exponent](#def-power-exponent) is more than $1$:** the [integrals](#def-riemann-integral) are all less than $\frac{1}{p - 1}$.
+  So [the series converges](#thm-integral-test).
+- **The exponent is less than $1$:** $n^{1 - p}$ grows [without bound](#def-diverges-to-infinity),
+  and so do the integrals.
+  So [the series diverges](#thm-integral-test).
+
+The [series of reciprocal squares](#exm-monotone-convergence) has $p = 2$,
+and it converges.
+@fig-p-series shows one series on each side of $p = 1$.
+
+{{< include /mds/_subfiles/integral-test/_fig-p-series.qmd >}}
+
+:::

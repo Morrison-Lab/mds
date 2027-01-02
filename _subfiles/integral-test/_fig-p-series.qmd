@@ -1,0 +1,89 @@
+<!-- check-literal-math-letters: ignore-file: f is a function and x its argument, n and i index the terms of a sum, s is a partial sum, p is the exponent in the terms, and M is a bound -->
+
+::: {#fig-p-series}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: p-series-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Three lines over 1 to 100 terms. With exponent 0.75 the sums
+#|   climb past 9. With exponent 1 they climb slowly to 5.2. With
+#|   exponent 1.5 they level off near 2.4.
+exponent_values <- c(0.75, 1, 1.5)
+exponent_rows <- tibble::tibble(exponent = exponent_values)
+power_sums <- tibble::tibble(index = 1:100) |>
+  dplyr::cross_join(exponent_rows) |>
+  dplyr::mutate(
+    partial_sum = cumsum(index^(-exponent)),
+    .by = exponent
+  ) |>
+  dplyr::mutate(exponent = factor(exponent)) |>
+  labelled::set_variable_labels(
+    index = "Number of terms, n",
+    partial_sum = "Partial sum",
+    exponent = "Exponent, p"
+  )
+line_colours <- c("#CC3377", "black", "#0072B2")
+power_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = partial_sum,
+    colour = exponent,
+    linetype = exponent
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(values = line_colours) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: p-series-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Three lines over 1 to 100 terms. With exponent 0.75 the sums
+#|   climb past 9. With exponent 1 they climb slowly to 5.2. With
+#|   exponent 1.5 they level off near 2.4.
+import itertools
+
+import matplotlib.pyplot as plt
+
+term_numbers = range(1, 101)
+exponent_styles = {
+    0.75: ("-", "#CC3377"),
+    1: (":", "black"),
+    1.5: ("--", "#0072B2"),
+}
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+for exponent, (line_style, colour) in exponent_styles.items():
+    terms = [i**-exponent for i in term_numbers]
+    running_sums = itertools.accumulate(terms)
+    partial_sums = list(running_sums)
+    ax.plot(
+        term_numbers,
+        partial_sums,
+        linestyle=line_style,
+        color=colour,
+        label=exponent,
+    )
+ax.set_xlabel("Number of terms, n")
+ax.set_ylabel("Partial sum")
+fig.legend(loc="outside lower center", ncols=3, title="Exponent, p")
+plt.show()
+```
+
+:::
+
+The first hundred [partial sums](#def-partial-sum) of $\sumto{i}{\infty} i^{-p}$ for three values of $p$.
+Only the [series](#def-infinite-sum) with $p = 1.5$ [converges](#def-convergent-series).
+
+:::

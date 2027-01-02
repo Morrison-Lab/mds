@@ -1,0 +1,109 @@
+<!-- check-literal-math-letters: ignore-file: f is a function and x its argument, n and i index the terms of a sum, s is a partial sum, p is the exponent in the terms, and M is a bound -->
+
+::: {#fig-sum-integral}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: sum-integral-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two panels with the curve 1 over x from 1 to 8 and seven bars of
+#|   width 1. In the first panel each bar takes the height of the curve
+#|   at its left end and sticks out above it. In the second each bar
+#|   takes the height at its right end and stays below the curve.
+panel_names <- c("Terms 1 to 7", "Terms 2 to 8")
+left_ends <- 1:7
+panel_rows <- tibble::tibble(
+  panel = panel_names,
+  shift = 0:1
+)
+bar_rows <- tibble::tibble(left = left_ends) |>
+  dplyr::cross_join(panel_rows) |>
+  dplyr::mutate(
+    right = left + 1,
+    height = 1 / (left + shift)
+  ) |>
+  labelled::set_variable_labels(height = "Height")
+x_grid <- seq(
+  1,
+  8,
+  by = 0.05
+)
+curve_rows <- tibble::tibble(x = x_grid) |>
+  dplyr::mutate(height = 1 / x) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    height = "Height"
+  )
+curve_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::geom_rect(
+    data = bar_rows,
+    mapping = ggplot2::aes(
+      xmin = left,
+      xmax = right,
+      ymin = 0,
+      ymax = height
+    ),
+    inherit.aes = FALSE,
+    fill = "#56B4E9",
+    colour = "white"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::facet_wrap("panel")
+```
+
+### Python
+
+```{python}
+#| label: sum-integral-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels with the curve 1 over x from 1 to 8 and seven bars of
+#|   width 1. In the first panel each bar takes the height of the curve
+#|   at its left end and sticks out above it. In the second each bar
+#|   takes the height at its right end and stays below the curve.
+import matplotlib.pyplot as plt
+
+left_ends = range(1, 8)
+x_grid = [1 + step / 20 for step in range(141)]
+curve = [1 / x for x in x_grid]
+panels = {"Terms 1 to 7": 0, "Terms 2 to 8": 1}
+
+fig, axes = plt.subplots(
+    1, 2, figsize=(7, 3.5), sharey=True, layout="constrained"
+)
+named_shifts = panels.items()
+for ax, (name, shift) in zip(axes, named_shifts, strict=True):
+    heights = [1 / (left + shift) for left in left_ends]
+    ax.bar(
+        left_ends,
+        heights,
+        width=1,
+        align="edge",
+        color="#56B4E9",
+        edgecolor="white",
+    )
+    ax.plot(x_grid, curve, color="black")
+    ax.set_title(name)
+    ax.set_xlabel("Value of x")
+axes[0].set_ylabel("Height")
+plt.show()
+```
+
+:::
+
+The curve $\frac{1}{x}$, and bars whose areas are terms of the [harmonic series](#exm-harmonic-series).
+The first seven terms cover the area under the curve from $1$ to $8$.
+Terms two to eight fit inside that area.
+
+:::

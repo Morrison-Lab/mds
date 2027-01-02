@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: f is a function and x its argument, n and i index the terms of a sum, s is a partial sum, p is the exponent in the terms, and M is a bound -->
+
+:::{#exm-harmonic-growth}
+#### The size of the first million terms of the harmonic series
+
+Let $\genfnf{x} = \frac{1}{x}$.
+Its [antiderivative](#thm-integral-rules) is the [logarithm](#def-natural-log).
+So [the integral](#thm-ftc-part2) is
+
+$$
+\int_1^n \frac{1}{x} \, \diffl x = \logf{n}.
+$$ {#eq-integral-reciprocal}
+
+Let $s_n$ be the [partial sum](#def-partial-sum) $1 + \frac{1}{2} + \cdots + \frac{1}{n}$.
+@lem-sum-integral-bounds says that $s_n$ without its first term is at most $\logf{n}$:
+
+$$
+s_n \le 1 + \logf{n}
+$$ {#eq-harmonic-upper}
+
+It also says that $s_n$ without its last term is at least $\logf{n}$:
+
+$$
+s_n > \logf{n}
+$$ {#eq-harmonic-lower}
+
+For a million terms, $\logf{n}$ is about $13.8$.
+So the [harmonic series](#exm-harmonic-series) adds up to between $13.8$ and $14.9$ after a million terms.
+@fig-sum-integral shows both [bounds](@mcs:def-bound) for eight terms.
+
+{{< include /mds/_subfiles/integral-test/_fig-sum-integral.qmd >}}
+
+:::
