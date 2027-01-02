@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 16:20:51 (PST)
+Last modified: 2027-01-01 16:39:36 (PST)
 
 This page moved to [Orthogonal Complements and the Fundamental Theorem](https://morrison-lab.github.io/lads/linear-algebra-orthogonal-complements.html) in the Linear Algebra for Data Science notes.
 

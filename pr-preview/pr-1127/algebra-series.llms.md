@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 16:20:51 (PST)
+Last modified: 2027-01-01 16:39:36 (PST)
 
 # 1 Series of real numbers
 
@@ -15,7 +15,7 @@ Last modified: 2027-01-01 16:20:51 (PST)
 > $$\sum_{i=1}^{\infty} a_i \stackrel{\text{def}}{=}\lim_{n \to \infty} s_n
 > \tag{1}$$
 >
-> Otherwise, the series [diverges](algebra-polynomials.llms.md#def-divergent-sequence). When no term is negative, the limit is the same one as in the [definition for non-negative terms](algebra-polynomials.llms.md#def-infinite-sum).
+> Otherwise, the series [diverges](algebra-polynomials.llms.md#def-divergent-sequence). A convergent series with no negative term has the same sum under the [definition for non-negative terms](algebra-polynomials.llms.md#def-infinite-sum). That definition also gives a sum to a divergent series with no negative term. Its sum is $\infty$.
 
 > **NOTE:**
 >
