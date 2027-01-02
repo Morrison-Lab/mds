@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration, and b is the upper limit of integration -->
+
+:::{#exm-improper-integral}
+#### An unbounded region with area one
+
+[An antiderivative](#thm-integral-rules) of $\frac{1}{x^2}$ is $-\frac{1}{x}$.
+So the [integral](#def-riemann-integral) from $1$ to $b$ is $1 - \frac{1}{b}$,
+and [the improper integral](#def-improper-integral) is its [limit](#def-limit-at-infinity):
+
+$$
+\int_1^\infty \frac{1}{x^2} \, \diffl x = 1
+$$ {#eq-improper-integral-square}
+
+@fig-improper-integral shows the region.
+It has no right end,
+and its [area](#def-riemann-integral) is $1$.
+
+{{< include /mds/_subfiles/improper-integrals/_fig-improper-integral.qmd >}}
+
+:::

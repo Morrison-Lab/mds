@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: s is the argument of the gamma function, u is the variable of integration, b and c are limits of integration, and n is a positive integer -->
+
+:::{#thm-gamma-recurrence}
+#### The gamma function at one more is its argument times its value
+
+Let $s$ be a positive number.
+Then the [gamma function](#def-gamma-function) at $s + 1$ is $s$ times its value at $s$
+[@wikipedia_gamma_function]:
+
+$$
+\gammafn(s + 1) = s\, \gammafn(s)
+$$ {#eq-gamma-recurrence}
+
+:::
+
+::: proof
+
+[Integrate by parts](#thm-integration-by-parts) from $c$ to $b$,
+with $0 < c$ and $c < b$:
+
+$$
+\int_c^b u^s \ef{-u} \, \diffl u = \sb{-u^s \ef{-u}}_c^b + s \int_c^b u^{s - 1} \ef{-u} \, \diffl u
+$$ {#eq-gamma-recurrence-parts}
+
+The bracket goes to zero at both ends:
+
+- **As $c$ falls to zero:** $c^s$ goes to zero.
+- **As $b$ grows:** let $n$ be a [positive integer](@mcs:def-positive-integer) larger than $s$.
+  Every term of [the Taylor series of $\ef{b}$](#def-taylor-series) is positive,
+  so $\ef{b}$ is more than $\frac{b^n}{n!}$.
+  So $b^s \ef{-b}$ is less than $n!\, b^{s - n}$,
+  which goes to zero.
+
+The two [integrals](#def-riemann-integral) go to $\gammafn(s + 1)$ and $\gammafn(s)$.
+
+:::

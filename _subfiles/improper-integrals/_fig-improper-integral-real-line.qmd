@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration -->
+
+::: {#fig-improper-integral-real-line}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: improper-integral-real-line-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: >-
+#|   A curve through the origin. To the right of zero it rises to one
+#|   half at x = 1 and then falls slowly toward zero. To the left it
+#|   is the same curve turned upside down. Both regions between the
+#|   curve and zero are shaded, and neither closes.
+x_grid <- seq(
+  -10,
+  10,
+  by = 0.02
+)
+tibble::tibble(
+  x = x_grid,
+  height = x / (1 + x^2)
+) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    height = "Value of f"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::geom_area(fill = "gray75") +
+  ggplot2::geom_line()
+```
+
+### Python
+
+```{python}
+#| label: improper-integral-real-line-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A curve through the origin. To the right of zero it rises to one
+#|   half at x = 1 and then falls slowly toward zero. To the left it
+#|   is the same curve turned upside down. Both regions between the
+#|   curve and zero are shaded, and neither closes.
+import matplotlib.pyplot as plt
+
+x_grid = [step / 50 for step in range(-500, 501)]
+heights = [x / (1 + x**2) for x in x_grid]
+
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+ax.fill_between(x_grid, heights, color="lightgray")
+ax.plot(x_grid, heights, color="black")
+ax.set_xlabel("Value of x")
+ax.set_ylabel("Value of f")
+plt.show()
+```
+
+:::
+
+The [function](@mcs:def-function) $\frac{x}{1 + x^2}$ from $-10$ to $10$.
+
+:::

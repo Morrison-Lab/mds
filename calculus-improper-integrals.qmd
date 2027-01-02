@@ -1,0 +1,95 @@
+---
+title: "Improper Integrals"
+format:
+  html: default
+  revealjs:
+    output-file: calculus-improper-integrals-slides.html
+  pdf:
+    output-file: calculus-improper-integrals-handout.pdf
+  docx:
+    output-file: calculus-improper-integrals.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Integrals up to infinity {#sec-improper-integrals}
+
+{{< include /mds/_subfiles/improper-integrals/_def-limit-at-infinity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-limit-at-infinity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_def-improper-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-improper-integral.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_thm-improper-power.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-improper-power.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_thm-improper-comparison.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-improper-comparison.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}
+
+# Integrals over the whole line {#sec-improper-real-line}
+
+{{< include /mds/_subfiles/improper-integrals/_def-improper-integral-real-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-improper-integral-real-line.qmd >}}
+
+# Unbounded functions {#sec-improper-open-end}
+
+{{< include /mds/_subfiles/improper-integrals/_def-improper-integral-open-end.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-improper-integral-open-end.qmd >}}
+
+# Parts rule up to infinity {#sec-improper-by-parts}
+
+{{< include /mds/_subfiles/improper-integrals/_thm-improper-by-parts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-improper-by-parts.qmd >}}
+
+# The gamma function {#sec-gamma-function}
+
+{{< include /mds/_subfiles/calculus/_sec_calculus_gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_rem-gamma-improper.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_thm-gamma-recurrence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/improper-integrals/_exm-gamma-factorial.qmd >}}

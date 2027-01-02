@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration, and c is the lower limit of integration -->
+
+:::{#exm-improper-integral-open-end}
+#### An infinitely tall region with a finite area
+
+<!-- no-figure: the region is the unbounded region of the first example turned on its side -->
+
+Let $f(x) = x^{-1/2}$.
+Its values have no [upper bound](#def-upper-bound) near zero.
+[An antiderivative](#thm-integral-rules) is $2 \sqrt{x}$.
+So the [integral](#def-riemann-integral) from $c$ to $1$ is $2 - 2\sqrt{c}$,
+and [the improper integral](#def-improper-integral-open-end) is the [right-hand limit](#def-right-hand-limit) at zero:
+
+$$
+\int_0^1 \frac{1}{\sqrt{x}} \, \diffl x = 2
+$$ {#eq-improper-integral-root}
+
+:::

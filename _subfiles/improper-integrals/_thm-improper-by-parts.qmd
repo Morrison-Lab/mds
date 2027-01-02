@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: u and v are functions, x is their argument, a and b are limits of integration, and L is the limit of the product -->
+
+:::{#thm-improper-by-parts}
+#### Integration by parts holds up to infinity when its two pieces have limits
+
+Let $u$ and $v$ be two [functions](@mcs:def-function) whose [derivatives](#def-derivative) are [continuous on](#def-continuous-on-interval) $[a, b]$ [for every](@mcs:def-universal-quantifier) $b > a$.
+Let $u(x)\, v(x)$ have the [limit at infinity](#def-limit-at-infinity) $L$.
+Let $u' v$ have an [improper integral](#def-improper-integral) from $a$ to infinity.
+Then $u v'$ has one too,
+equal to $L$ minus the product at $a$ and minus that [integral](#def-improper-integral):
+
+$$
+\ba
+&\int_a^\infty u(x)\, v'(x) \, \diffl x
+\\
+&\quad = L - u(a)\, v(a) - \int_a^\infty u'(x)\, v(x) \, \diffl x
+\ea
+$$ {#eq-improper-by-parts}
+
+:::
+
+::: proof
+
+[Integrate by parts](#thm-integration-by-parts) from $a$ to $b$,
+and take the [limit at infinity](#def-limit-at-infinity) of each term.
+
+:::

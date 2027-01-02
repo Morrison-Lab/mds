@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, and x is the variable of integration -->
+
+:::{#def-improper-integral-real-line}
+#### Integral over the real line
+
+Let $f$ be [integrable](#def-integrable) on every [closed interval](@mcs:def-closed-interval).
+The **integral over the real line** of $f$ is the [sum](#def-summation) of two [improper integrals](#def-improper-integral), one for each side of zero,
+when both exist
+[@larsonCalc11e, Section 8.8; @wikipedia_improper_integral]:
+
+$$
+\int_{-\infty}^\infty f(x) \, \diffl x \eqdef \int_0^\infty f(-x) \, \diffl x + \int_0^\infty f(x) \, \diffl x
+$$ {#eq-improper-integral-real-line}
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this phrase -->
+<!-- check-definition-expectation: allow -->
+
+:::

@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: n is a positive integer -->
+
+:::{#exm-gamma-factorial}
+#### The gamma function extends the factorial
+
+<!-- no-figure: the example is a list of values at whole numbers -->
+
+[The gamma function is $1$ at $1$](#exm-gamma-function-one).
+So [the recurrence](#thm-gamma-recurrence) gives
+
+- $\gammafn(2) = 1$,
+- $\gammafn(3) = 2 \cd 1$,
+- $\gammafn(4) = 3 \cd 2 \cd 1$.
+
+[For every](@mcs:def-universal-quantifier) [positive integer](@mcs:def-positive-integer) $n$,
+the value at $n + 1$ is the [factorial](@mcs:def-factorial) of $n$:
+
+$$
+\gammafn(n + 1) = n!
+$$ {#eq-gamma-factorial}
+
+:::

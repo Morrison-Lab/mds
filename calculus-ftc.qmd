@@ -31,7 +31,3 @@ format:
 # Densities and distribution functions {#sec-ftc-densities}
 
 {{< include mds/_subfiles/integrals-ftc/_sec-ftc-densities.qmd >}}
-
-# The gamma function {#sec-gamma-function}
-
-{{< include mds/_subfiles/calculus/_sec_calculus_gamma.qmd >}}

@@ -1,0 +1,67 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration -->
+
+::: {#fig-improper-integral}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: improper-integral-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: >-
+#|   The curve of one over x squared falls from 1 at x = 1 toward
+#|   zero. The region below it is shaded from x = 1 to the right
+#|   edge of the plot, where it is very thin.
+x_grid <- seq(
+  1,
+  10,
+  by = 0.01
+)
+tibble::tibble(
+  x = x_grid,
+  height = 1 / x^2
+) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    height = "One over x squared"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::geom_area(fill = "gray75") +
+  ggplot2::geom_line()
+```
+
+### Python
+
+```{python}
+#| label: improper-integral-python
+#| code-fold: true
+#| fig-alt: >-
+#|   The curve of one over x squared falls from 1 at x = 1 toward
+#|   zero. The region below it is shaded from x = 1 to the right
+#|   edge of the plot, where it is very thin.
+import matplotlib.pyplot as plt
+
+x_grid = [step / 100 for step in range(100, 1001)]
+heights = [1 / x**2 for x in x_grid]
+
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+ax.fill_between(x_grid, heights, color="lightgray")
+ax.plot(x_grid, heights, color="black")
+ax.set_xlabel("Value of x")
+ax.set_ylabel("One over x squared")
+plt.show()
+```
+
+:::
+
+The region under $\frac{1}{x^2}$ to the right of $x = 1$.
+It goes on past the right edge of the plot.
+
+:::

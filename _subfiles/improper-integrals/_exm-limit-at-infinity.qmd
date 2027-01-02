@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, x is its argument, and N is a bound on x -->
+
+:::{#exm-limit-at-infinity}
+#### A curve that stays near its limit
+
+Let $f(x) = 1 - \ef{-x}$.
+Its distance from $1$ is $\ef{-x}$.
+For a positive number $\tolout < 1$,
+that distance is less than $\tolout$ [for every](@mcs:def-universal-quantifier) $x$ past $N = -\logf{\tolout}$.
+So [the limit at infinity](#def-limit-at-infinity) is $1$.
+@fig-limit-at-infinity shows the case $\tolout = 0.1$.
+
+{{< include /mds/_subfiles/improper-integrals/_fig-limit-at-infinity.qmd >}}
+
+:::

@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration, and b is the upper limit of integration -->
+
+::: {#fig-improper-power}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: improper-power-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two curves start at 0 when b is 1. The solid curve, for one over
+#|   x squared, flattens just below 1. The dashed curve, for one over
+#|   x, passes 1 near b = 2.7 and is near 3 at b = 20, still rising.
+b_grid <- seq(
+  1,
+  20,
+  by = 0.05
+)
+integrand_names <- c("one over x squared", "one over x")
+integrand_rows <- tibble::tibble(integrand = integrand_names)
+tibble::tibble(b = b_grid) |>
+  dplyr::cross_join(integrand_rows) |>
+  dplyr::mutate(
+    area = dplyr::if_else(
+      integrand == "one over x",
+      log(b),
+      1 - 1 / b
+    ),
+    integrand = factor(integrand, levels = integrand_names)
+  ) |>
+  labelled::set_variable_labels(
+    b = "Upper limit b",
+    area = "Area from 1 to b",
+    integrand = "Area under"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = b,
+    y = area,
+    linetype = integrand
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: improper-power-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two curves start at 0 when b is 1. The solid curve, for one over
+#|   x squared, flattens just below 1. The dashed curve, for one over
+#|   x, passes 1 near b = 2.7 and is near 3 at b = 20, still rising.
+import math
+
+import matplotlib.pyplot as plt
+
+b_grid = [step / 20 for step in range(20, 401)]
+square_areas = [1 - 1 / b for b in b_grid]
+log_areas = [math.log(b) for b in b_grid]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(b_grid, square_areas, color="black", label="one over x squared")
+ax.plot(b_grid, log_areas, "--", color="black", label="one over x")
+ax.set_xlabel("Upper limit b")
+ax.set_ylabel("Area from 1 to b")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+:::
+
+The [area](#def-riemann-integral) under $\frac{1}{x^2}$ (solid) and under $\frac{1}{x}$ (dashed) from $1$ to $b$.
+
+:::

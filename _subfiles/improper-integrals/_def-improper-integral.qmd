@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, a and b are limits of integration, and x is the variable of integration -->
+
+:::{#def-improper-integral}
+#### Improper integral to infinity
+
+Let $f$ be [integrable](#def-integrable) on $[a, b]$ [for every](@mcs:def-universal-quantifier) $b > a$.
+The **improper integral** of $f$ from $a$ to infinity is the [limit at infinity](#def-limit-at-infinity) of its [integrals](#def-riemann-integral) from $a$ to $b$,
+when there is one
+[@larsonCalc11e, Section 8.8;
+@wikipedia_improper_integral;
+@wiktionary_improper_integral]:
+
+$$
+\int_a^\infty f(x) \, \diffl x \eqdef \lim_{b \to \infty} \int_a^b f(x) \, \diffl x
+$$ {#eq-improper-integral}
+
+When there is none,
+the improper integral does not exist.
+<!-- check-definition-expectation: allow -->
+
+:::

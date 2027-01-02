@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: s is the argument of the gamma function, and u is the variable of integration -->
+
+:::{#rem-gamma-improper}
+#### The gamma integral can be improper at both ends
+
+Every value of the [gamma function](#def-gamma-function) is an [improper integral to infinity](#def-improper-integral).
+For $s < 1$, the values $u^{s - 1}$ have no [upper bound](#def-upper-bound) near zero either.
+The part from $0$ to $1$ is then an [improper integral at an open end](#def-improper-integral-open-end).
+
+:::

@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration, b is the upper limit of integration, and p is the exponent -->
+
+:::{#thm-improper-power}
+#### The area under a negative power is finite exactly when it falls faster than one over the variable
+
+Let $p$ be a positive number.
+Then the [improper integral](#def-improper-integral) of $x^{-p}$ from $1$ to infinity [exists](@mcs:def-existential-quantifier) [if and only if](@mcs:def-iff) $p > 1$.
+In that case, it is the [reciprocal](@mcs:def-reciprocal) of $p - 1$
+[@larsonCalc11e, {Theorem 8.7}]:
+
+$$
+\int_1^\infty x^{-p} \, \diffl x = \frac{1}{p - 1}
+$$ {#eq-improper-power}
+
+:::
+
+::: proof
+
+- **For $p = 1$:** the [integral](#def-riemann-integral) from $1$ to $b$ is $\logf{b}$.
+  It has no [upper bound](#def-upper-bound).
+- **For $p \ne 1$:** [an antiderivative](#thm-integral-rules) gives
+
+  $$
+  \int_1^b x^{-p} \, \diffl x = \frac{1 - b^{1 - p}}{p - 1}.
+  $$ {#eq-improper-power-finite}
+
+  - If $p > 1$,
+    then $b^{1 - p}$ goes to zero,
+    which leaves $\frac{1}{p - 1}$.
+  - If $p < 1$,
+    then $b^{1 - p}$ has no upper bound.
+
+:::

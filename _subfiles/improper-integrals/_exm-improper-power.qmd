@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration, b is the upper limit of integration, and p is the exponent -->
+
+:::{#exm-improper-power}
+#### One area levels off and the other keeps growing
+
+From $1$ to $b$, the [area](#def-riemann-integral) under $\frac{1}{x^2}$ is $1 - \frac{1}{b}$.
+The one under $\frac{1}{x}$ is $\logf{b}$.
+@fig-improper-power draws both for $b$ up to $20$.
+[The first has a limit, and the second has none](#thm-improper-power).
+
+{{< include /mds/_subfiles/improper-integrals/_fig-improper-power.qmd >}}
+
+:::

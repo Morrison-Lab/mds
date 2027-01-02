@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, a, b and c are numbers, and x is the variable of integration -->
+
+:::{#def-improper-integral-open-end}
+#### Improper integral at an open end
+
+Let $f$ be [integrable](#def-integrable) on $[c, b]$ [for every](@mcs:def-universal-quantifier) $c$ strictly between $a$ and $b$.
+Let $f$ not be [bounded](#def-bounded) near $a$.
+The **improper integral at an open end** is the [right-hand limit](#def-right-hand-limit) of the [integrals](#def-riemann-integral) from $c$ to $b$,
+when there is one
+[@larsonCalc11e, Section 8.8; @wikipedia_improper_integral]:
+
+$$
+\int_a^b f(x) \, \diffl x \eqdef \lim_{c \to a^+} \int_c^b f(x) \, \diffl x
+$$ {#eq-improper-integral-open-end}
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this phrase -->
+<!-- check-definition-expectation: allow -->
+<!-- no-figure: the example's region is the first example's region on its side -->
+
+:::
