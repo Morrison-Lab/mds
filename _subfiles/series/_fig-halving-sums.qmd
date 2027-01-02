@@ -1,0 +1,81 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+::: {#fig-halving-sums}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: halving-sums-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Joined dots for n from 1 to 10. They start at 1, fall to 0.5,
+#|   rise to 0.75, and keep crossing a dashed line at two thirds,
+#|   each time by half as much.
+number_ticks <- c(2, 4, 6, 8, 10)
+halving_sums <- tibble::tibble(index = 1:10) |>
+  dplyr::mutate(
+    term = (-1 / 2)^(index - 1),
+    partial_sum = cumsum(term)
+  ) |>
+  labelled::set_variable_labels(
+    index = "Number of terms, n",
+    partial_sum = "Partial sum"
+  )
+
+halving_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = partial_sum
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 2 / 3,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(colour = "grey50") +
+  ggplot2::scale_x_continuous(breaks = number_ticks) +
+  ggplot2::geom_point(
+    colour = "#0072B2",
+    size = 2
+  )
+```
+
+### Python
+
+```{python}
+#| label: halving-sums-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Joined dots for n from 1 to 10. They start at 1, fall to 0.5,
+#|   rise to 0.75, and keep crossing a dashed line at two thirds,
+#|   each time by half as much.
+import itertools
+
+import matplotlib.pyplot as plt
+
+indices = range(1, 11)
+terms = [(-1 / 2) ** (i - 1) for i in indices]
+running_sums = itertools.accumulate(terms)
+partial_sums = list(running_sums)
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.axhline(2 / 3, linestyle="--", color="black")
+ax.plot(indices, partial_sums, "-", color="gray")
+ax.plot(indices, partial_sums, "o", color="#0072B2")
+ax.set_xlabel("Number of terms, n")
+ax.set_ylabel("Partial sum")
+plt.show()
+```
+
+:::
+
+The first ten [partial sums](#def-partial-sum) of the [series](#def-infinite-sum) $1 - \frac{1}{2} + \frac{1}{4} - \frac{1}{8} + \cdots$.
+They [converge](#def-convergent-sequence) to $\frac{2}{3}$ (dashed [line](@lads:def-hyperplane)). <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
+The horizontal axis is labeled at every second number,
+because more labels would crowd it.
+
+:::

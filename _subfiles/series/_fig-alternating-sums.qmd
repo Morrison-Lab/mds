@@ -1,0 +1,94 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+::: {#fig-alternating-sums}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: alternating-sums-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Dots for n from 1 to 30. After an odd number of terms the sums
+#|   are triangles that fall from 1. After an even number they are
+#|   round dots that rise from 0.5. Both close in on a dashed line
+#|   at 0.693.
+alternating_sums <- tibble::tibble(index = 1:30) |>
+  dplyr::mutate(
+    term = (-1)^(index + 1) / index,
+    partial_sum = cumsum(term),
+    parity = dplyr::if_else(
+      index %% 2 == 0,
+      "even",
+      "odd"
+    )
+  ) |>
+  labelled::set_variable_labels(
+    index = "Number of terms, n",
+    partial_sum = "Partial sum",
+    parity = "Number of terms"
+  )
+parity_colours <- c("#0072B2", "#D55E00")
+limit_value <- log(2)
+alternating_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = partial_sum,
+    colour = parity,
+    shape = parity
+  ) +
+  ggplot2::geom_hline(
+    yintercept = limit_value,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_colour_manual(values = parity_colours) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: alternating-sums-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Dots for n from 1 to 30. After an odd number of terms the sums
+#|   are triangles that fall from 1. After an even number they are
+#|   round dots that rise from 0.5. Both close in on a dashed line
+#|   at 0.693.
+import itertools
+import math
+
+import matplotlib.pyplot as plt
+
+terms = [(-1) ** (i + 1) / i for i in range(1, 31)]
+running_sums = itertools.accumulate(terms)
+partial_sums = list(running_sums)
+odd_counts = range(1, 31, 2)
+even_counts = range(2, 31, 2)
+odd_sums = partial_sums[0::2]
+even_sums = partial_sums[1::2]
+limit_value = math.log(2)
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.axhline(limit_value, linestyle="--", color="black")
+ax.plot(even_counts, even_sums, "o", color="#0072B2", label="even")
+ax.plot(odd_counts, odd_sums, "^", color="#D55E00", label="odd")
+ax.set_xlabel("Number of terms, n")
+ax.set_ylabel("Partial sum")
+fig.legend(loc="outside lower center", ncols=2, title="Number of terms")
+plt.show()
+```
+
+:::
+
+The first thirty [partial sums](#def-partial-sum) of $1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots$.
+The [sums](#def-summation) of an even number of terms (round dots) go up.
+The sums of an odd number (triangles) go down.
+Both [converge](#def-convergent-sequence) to $\logf{2}$ (dashed [line](@lads:def-hyperplane)). <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
+
+:::

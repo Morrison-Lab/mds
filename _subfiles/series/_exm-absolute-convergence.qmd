@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#exm-absolute-convergence}
+#### Every sequence of tosses gives a sum
+
+<!-- no-figure: the figure of five sequences of tosses is in the example that defines this series -->
+
+The [series](#def-infinite-sum) whose [signs come from a coin](#exm-absolutely-convergent) is [absolutely convergent](#def-absolutely-convergent).
+So [it converges](#thm-absolute-convergence) [for every](@mcs:def-universal-quantifier) [sequence](@mcs:def-sequence) of tosses.
+No [formula](@mcs:def-closed-form-expression) for the [partial sums](#def-partial-sum) is needed.
+The largest [sum](#def-infinite-sum) is $1$, for a sequence with only heads.
+The smallest is $-1$, for a sequence with only tails.
+
+:::

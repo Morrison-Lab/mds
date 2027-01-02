@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+:::{#exm-comparison-test}
+#### Comparing with powers of one half
+
+<!-- no-figure: the example compares terms one by one, and the partial sums of both series would lie on top of each other after a few terms -->
+
+The terms $\frac{1}{2^i}$ have the [partial sums](#def-partial-sum)
+
+$$
+\sumin \frac{1}{2^i} = 1 - \frac{1}{2^n},
+$$ {#eq-powers-of-half}
+
+which [converge](#def-convergent-sequence) to $1$.
+Dividing each term by its [index](@mcs:def-index-set) makes it no larger:
+
+$$
+\frac{1}{i \, 2^i} \le \frac{1}{2^i}
+$$ {#eq-powers-of-half-over-index}
+
+So [the series of the smaller terms converges](#thm-comparison-test),
+and its [sum](#def-infinite-sum) is at most $1$.
+The comparison does not give the sum itself.
+The first thirty terms add up to about $0.693$:
+
+$$
+\sumto{i}{30} \frac{1}{i \, 2^i} \approx 0.693
+$$ {#eq-thirty-terms}
+
+:::

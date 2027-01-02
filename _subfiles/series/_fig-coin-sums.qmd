@@ -1,0 +1,104 @@
+<!-- check-literal-math-letters: ignore-file: a, b and c are sequences, s, t, u and v are their partial sums, and n, N, k and i index their terms, as in the definitions of a sequence, a partial sum and a limit -->
+
+::: {#fig-coin-sums}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: coin-sums-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Five broken lines for n from 1 to 10. Each starts at one half or
+#|   minus one half and jumps up or down by half as much at each
+#|   step. After about seven steps every line is almost flat, at a
+#|   height between minus 1 and 1.
+number_ticks <- c(2, 4, 6, 8, 10)
+set.seed(2027)
+coin_signs <- c(-1, 1)
+run_names <- as.character(1:5)
+run_column <- rep(
+  run_names,
+  each = 10
+)
+index_column <- rep(
+  1:10,
+  times = 5
+)
+coin_sums <- tibble::tibble(
+  run = run_column,
+  index = index_column
+) |>
+  dplyr::mutate(
+    toss = sample(
+      coin_signs,
+      size = dplyr::n(),
+      replace = TRUE
+    ),
+    term = toss / 2^index
+  ) |>
+  dplyr::mutate(
+    partial_sum = cumsum(term),
+    .by = run
+  ) |>
+  labelled::set_variable_labels(
+    index = "Number of terms, n",
+    partial_sum = "Partial sum",
+    run = "Sequence of tosses"
+  )
+coin_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = index,
+    y = partial_sum,
+    colour = run,
+    linetype = run
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_x_continuous(breaks = number_ticks) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: coin-sums-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Five broken lines for n from 1 to 10. Each starts at one half or
+#|   minus one half and jumps up or down by half as much at each
+#|   step. After about seven steps every line is almost flat, at a
+#|   height between minus 1 and 1.
+import itertools
+import random
+
+import matplotlib.pyplot as plt
+
+random.seed(2027)
+indices = range(1, 11)
+line_styles = ["-", "--", "-.", ":", (0, (5, 1))]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+for run, line_style in enumerate(line_styles, start=1):
+    terms = [random.choice((-1, 1)) / 2**i for i in indices]
+    running_sums = itertools.accumulate(terms)
+    partial_sums = list(running_sums)
+    ax.plot(indices, partial_sums, linestyle=line_style, label=run)
+ax.set_xlabel("Number of terms, n")
+ax.set_ylabel("Partial sum")
+fig.legend(loc="outside lower center", ncols=5, title="Sequence of tosses")
+plt.show()
+```
+
+:::
+
+Five [sequences](@mcs:def-sequence) of simulated coin tosses.
+Each [line](@lads:def-hyperplane) joins the [partial sums](#def-partial-sum) of $\pm\frac{1}{2^i}$, with the signs from one sequence. <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
+Every line settles at its own [limit](#def-sequence-limit).
+The horizontal axis is labeled at every second number,
+because more labels would crowd it.
+
+:::
