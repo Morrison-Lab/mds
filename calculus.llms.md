@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:40:39 (PST)
+Last modified: 2027-01-01 18:55:07 (PST)
 
 The calculus notes are split across these pages:
 
@@ -12,6 +12,7 @@ The calculus notes are split across these pages:
 - The [Exponential Growth and Decay](calculus-exponential-growth.llms.md) page: [doubling time](calculus-exponential-growth.llms.md#def-doubling-time) and [half-life](calculus-exponential-growth.llms.md#def-half-life).
 - [Taylor Series](calculus-taylor-series.llms.md): Taylor and [Maclaurin polynomials](calculus-taylor-series.llms.md#def-maclaurin-polynomial), and [Taylor series](calculus-taylor-series.llms.md#def-taylor-series).
 - The [Antiderivatives and Integrability](calculus-integration.llms.md) page: antiderivatives and regularity conditions.
+- The [Mean Value Theorem](calculus-mean-value-theorem.llms.md) page: [the theorem itself](calculus-mean-value-theorem.llms.md#thm-mean-value), and what the [derivative](calculus-derivatives.llms.md#def-derivative) says about the whole function.
 - The [Fundamental Theorem of Calculus](calculus-ftc.llms.md) page: [the theorem itself](calculus-ftc.llms.md#thm-ftc) and the [gamma function](calculus-ftc.llms.md#def-gamma-function).
 - The [Comparing Sums with Integrals](calculus-integral-test.llms.md) page: the [integral test](calculus-integral-test.llms.md#thm-integral-test) for a [convergent series](algebra-series.llms.md#def-convergent-series).
 - [Double Integrals and Fubini’s Theorem](calculus-double-integrals.llms.md): double integrals over rectangles and non-rectangular regions, and Fubini’s and Tonelli’s theorems.

@@ -141,6 +141,10 @@
      "title": "Antiderivatives and Integrability"
     },
     {
+     "page": "calculus-mean-value-theorem",
+     "title": "Mean Value Theorem"
+    },
+    {
      "page": "calculus-ftc",
      "title": "The Fundamental Theorem of Calculus"
     },
@@ -175,6 +179,16 @@
  ],
  "groupNoun": "module",
  "nodes": [
+  {
+   "id": "lads/linear-algebra-affine-maps#def-hyperplane",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-hyperplane",
+   "kind": "def",
+   "title": "Hyperplane",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane"
+  },
   {
    "id": "lads/linear-algebra-inner-products#def-norm",
    "site": "lads",
@@ -244,6 +258,16 @@
    "title": "Inequality",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality"
+  },
+  {
+   "id": "mcs/equivalence-negation#def-contradiction",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "def-contradiction",
+   "kind": "def",
+   "title": "Contradiction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction"
   },
   {
    "id": "mcs/expressions-algorithms#def-expression",
@@ -3416,6 +3440,76 @@
    "position": 18
   },
   {
+   "id": "mds/calculus-mean-value-theorem#cor-antiderivatives-constant",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "cor-antiderivatives-constant",
+   "kind": "cor",
+   "title": "Two antiderivatives of a function differ by a constant",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#lem-rolle",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "lem-rolle",
+   "kind": "lem",
+   "title": "Rolle's theorem: the derivative is zero somewhere between two equal values",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "lem-zero-derivative-extremum",
+   "kind": "lem",
+   "title": "The derivative is zero at a largest or smallest value inside an interval",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#thm-derivative-sign",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "thm-derivative-sign",
+   "kind": "thm",
+   "title": "A function rises wherever its derivative is positive",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "thm-extreme-value-interval",
+   "kind": "thm",
+   "title": "Extreme value theorem: a continuous function on a closed interval has a largest and a smallest value",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#thm-mean-value",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "thm-mean-value",
+   "kind": "thm",
+   "title": "Mean value theorem: somewhere the derivative equals the average rate of change",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#thm-zero-derivative-constant",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "thm-zero-derivative-constant",
+   "kind": "thm",
+   "title": "A function is constant on an interval when its derivative is zero there",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "mds/calculus-taylor-series#def-maclaurin-polynomial",
    "site": "mds",
    "page": "calculus-taylor-series",
@@ -6577,6 +6671,14 @@
   ],
   [
    "mds/calculus-ftc#thm-ftc-part2",
+   "mds/calculus-ftc#def-accumulation-function"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
    "mds/calculus-integration#def-antiderivative"
   ],
   [
@@ -6586,6 +6688,10 @@
   [
    "mds/calculus-ftc#thm-ftc-part2",
    "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-ftc#thm-ftc-part2",
+   "mds/calculus-mean-value-theorem#cor-antiderivatives-constant"
   ],
   [
    "mds/calculus-ftc#thm-integral-even-function",
@@ -6838,6 +6944,194 @@
   [
    "mds/calculus-integration#thm-riemann-general",
    "mds/calculus-integration#def-riemann-sum-equal-width"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#cor-antiderivatives-constant",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#cor-antiderivatives-constant",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#cor-antiderivatives-constant",
+   "mds/calculus-integration#def-antiderivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#cor-antiderivatives-constant",
+   "mds/calculus-integration#thm-diff-implies-cont"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#cor-antiderivatives-constant",
+   "mds/calculus-mean-value-theorem#thm-zero-derivative-constant"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/algebra-polynomials#def-constant-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/calculus-derivatives#thm-deriv-const"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-rolle",
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#lem-zero-derivative-extremum",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-derivative-sign",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-derivative-sign",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-derivative-sign",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-derivative-sign",
+   "mds/calculus-mean-value-theorem#thm-mean-value"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/equivalence-negation#def-contradiction"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mcs/subsets#def-closed-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mds/algebra-sequences#def-subsequence"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mds/algebra-sequences#thm-bolzano-weierstrass"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "lads/linear-algebra-affine-maps#def-hyperplane"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-mean-value",
+   "mds/calculus-mean-value-theorem#lem-rolle"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-zero-derivative-constant",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-zero-derivative-constant",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-zero-derivative-constant",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-mean-value-theorem#thm-zero-derivative-constant",
+   "mds/calculus-mean-value-theorem#thm-mean-value"
   ],
   [
    "mds/calculus-taylor-series#def-maclaurin-polynomial",
