@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration -->
+
+:::{#exm-reversed-limits}
+#### An integral from two down to zero
+
+<!-- no-figure: the example computes one number -->
+
+The [integral](#def-riemann-integral) of $2x$ from $0$ to $2$ is the net [change](#def-signed-difference) in $x^2$,
+which is $4$.
+With [reversed limits](#def-reversed-limits), it is $-4$:
+
+$$
+\int_2^0 2x \, \diffl x = -4
+$$ {#eq-reversed-limits-square}
+
+The net change in $x^2$ from $x = 2$ to $x = 0$ is the same number.
+
+:::

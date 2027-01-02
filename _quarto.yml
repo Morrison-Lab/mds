@@ -63,6 +63,7 @@ page-xrefs:
       - calculus-integration.qmd
       - calculus-mean-value-theorem.qmd
       - calculus-ftc.qmd
+      - calculus-substitution-parts.qmd
       - calculus-integral-test.qmd
       - calculus-double-integrals.qmd
   # The Taylor series section and the exponential growth section moved from
@@ -77,6 +78,12 @@ page-xrefs:
   - index: calculus-integration.qmd
     pages:
       - calculus-ftc.qmd
+      - calculus-substitution-parts.qmd
+  # The substitution and integration-by-parts exercises moved off calculus-ftc.qmd
+  # (mds#1131), so links to them from before that move go on to their new page.
+  - index: calculus-ftc.qmd
+    pages:
+      - calculus-substitution-parts.qmd
   # algebra-sums.qmd was split (mds#156), so links to it from
   # before that split (index#id) go on to the page now holding #id.
   - index: algebra-sums.qmd

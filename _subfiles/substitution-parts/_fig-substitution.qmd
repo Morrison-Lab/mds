@@ -1,0 +1,106 @@
+<!-- check-literal-math-letters: ignore-file: x and u are the variables of integration in the example -->
+
+::: {#fig-substitution}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: substitution-r
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two shaded regions. On the left, a curve over x from -1 to 2
+#|   is below zero up to x = 0 and above zero after it, with equal
+#|   areas on the two sides of zero up to x = 1. On the right, a
+#|   falling curve over u from 1 to 4 is above zero.
+panel_names <- c("integral over x", "integral over u")
+x_grid <- seq(
+  -1,
+  2,
+  by = 0.01
+)
+u_grid <- seq(
+  1,
+  4,
+  by = 0.01
+)
+over_x <- tibble::tibble(
+  panel = panel_names[[1]],
+  value = x_grid
+)
+over_u <- tibble::tibble(
+  panel = panel_names[[2]],
+  value = u_grid
+)
+over_x |>
+  dplyr::bind_rows(over_u) |>
+  dplyr::mutate(
+    height = dplyr::if_else(
+      panel == "integral over x",
+      2 * value / (1 + value^2),
+      1 / (1 + value)
+    ),
+    panel = factor(panel, levels = panel_names)
+  ) |>
+  labelled::set_variable_labels(
+    value = "Value of x (left) or u (right)",
+    height = "Height of the integrand"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value,
+    y = height
+  ) +
+  ggplot2::geom_area(fill = "gray70") +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::facet_wrap(
+    facets = "panel",
+    scales = "free_x"
+  )
+```
+
+### Python
+
+```{python}
+#| label: substitution-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two shaded regions. On the left, a curve over x from -1 to 2
+#|   is below zero up to x = 0 and above zero after it, with equal
+#|   areas on the two sides of zero up to x = 1. On the right, a
+#|   falling curve over u from 1 to 4 is above zero.
+import matplotlib.pyplot as plt
+
+x_grid = [step / 100 for step in range(-100, 201)]
+u_grid = [step / 100 for step in range(100, 401)]
+x_heights = [2 * x / (1 + x**2) for x in x_grid]
+u_heights = [1 / (1 + u) for u in u_grid]
+
+fig, (x_ax, u_ax) = plt.subplots(
+    ncols=2, sharey=True, figsize=(7, 3.5), layout="constrained"
+)
+x_ax.fill_between(x_grid, x_heights, color="lightgray")
+x_ax.plot(x_grid, x_heights, color="black")
+x_ax.axhline(0, color="black", linewidth=0.8)
+x_ax.set_title("integral over x")
+x_ax.set_xlabel("Value of x")
+x_ax.set_ylabel("Height of the integrand")
+u_ax.fill_between(u_grid, u_heights, color="lightgray")
+u_ax.plot(u_grid, u_heights, color="black")
+u_ax.axhline(0, color="black", linewidth=0.8)
+u_ax.set_title("integral over u")
+u_ax.set_xlabel("Value of u")
+plt.show()
+```
+
+:::
+
+The [integrands](#def-integrand) $\frac{2x}{1 + x^2}$ (left) and $\frac{1}{1 + u}$ (right),
+where $u = x^2$.
+The shaded areas, counted as negative below zero, have the same total.
+
+:::

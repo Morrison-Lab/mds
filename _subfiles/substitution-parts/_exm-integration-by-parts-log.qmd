@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: u and v are two functions, and x is their argument -->
+
+:::{#exm-integration-by-parts-log}
+#### The integral of the natural logarithm
+
+The [natural logarithm](#def-natural-log) has no [antiderivative](#def-antiderivative) in [the table of rules](#thm-integral-rules).
+Its [derivative](#def-derivative) $\frac{1}{x}$ is simpler.
+So [integrate by parts](#thm-integration-by-parts) with $u(x) = \logf{x}$ and $v(x) = x$:
+
+$$
+\ba
+\int_1^2 \logf{x} \, \diffl x
+&= \sb{x \logf{x}}_1^2 - \int_1^2 \frac{1}{x} \cd x \, \diffl x
+\\
+&= 2 \logf{2} - 1
+\ea
+$$ {#eq-integration-by-parts-log}
+
+@fig-integration-by-parts draws the three numbers as areas.
+The rectangle is $2$ wide and $\logf{2}$ high.
+The curve splits it into the [integral](#def-riemann-integral) of $\logf{x}$,
+below the curve,
+and the integral of $1$ from $1$ to $2$,
+which is the area beside the curve.
+
+{{< include /mds/_subfiles/substitution-parts/_fig-integration-by-parts.qmd >}}
+
+:::

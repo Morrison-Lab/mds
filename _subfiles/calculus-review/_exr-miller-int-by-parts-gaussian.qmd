@@ -15,7 +15,7 @@ $$u = x^2, \qquad dv = x\exp{-\frac{x^2}{2}}\,dx$$
 
 Then $du = 2x\,dx$ and $v = -\exp{-x^2/2}$.
 
-Using integration by parts ($\int u\,dv = uv - \int v\,du$):
+Using [integration by parts](#thm-integration-by-parts) ($\int u\,dv = uv - \int v\,du$):
 
 $$\ba
 \int_a^b x^3 \exp{-\frac{x^2}{2}}\,dx &= \sb{-x^2 \exp{-\frac{x^2}{2}}}_a^b - \int_a^b \sb{-\exp{-\frac{x^2}{2}}}(2x\,dx)

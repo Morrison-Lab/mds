@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: x and u are variables of integration -->
+
+:::{#exm-substitution-falls-and-rises}
+#### The inner function may fall and then rise
+
+Take the [integral](#def-riemann-integral) of $\frac{2x}{1 + x^2}$ from $-1$ to $2$.
+Let $u = x^2$,
+with [derivative](#def-derivative) $2x$.
+It falls from $1$ to $0$,
+and then rises to $4$.
+[The substitution rule](#thm-substitution-rule) uses only its values at the two ends:
+
+$$
+\ba
+\int_{-1}^{2} \frac{2x}{1 + x^2} \, \diffl x
+&= \int_1^4 \frac{1}{1 + u} \, \diffl u
+\\
+&= \logf{5} - \logf{2}
+\ea
+$$ {#eq-substitution-falls-and-rises}
+
+@fig-substitution shows why the fall does no harm.
+On the left, the areas from $x = -1$ to $x = 1$ have opposite signs and add up to zero.
+What remains is the area from $x = 1$ to $x = 2$,
+where $u$ goes from $1$ to $4$.
+
+{{< include /mds/_subfiles/substitution-parts/_fig-substitution.qmd >}}
+
+:::

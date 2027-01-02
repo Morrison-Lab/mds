@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration -->
+
+:::{#exm-ftc-any-order}
+#### A negative integral of a positive function
+
+<!-- no-figure: the example computes one number -->
+
+The [exponential function](#def-exponential-function) is its own [antiderivative](#def-antiderivative).
+So [the integral from one down to zero](#lem-ftc-any-order) is negative:
+
+$$
+\int_1^0 \ef{x} \, \diffl x = 1 - \ef{1}
+$$ {#eq-ftc-any-order-exponential}
+
+:::

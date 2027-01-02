@@ -43,5 +43,6 @@ $$
 \end{aligned}
 $$
 
-*Remark:* When using $u$-substitution with definite integrals, the transformation $x \mapsto u(x)$ must be one-to-one on the domain of integration.
+*Remark:* [The substitution rule](#thm-substitution-rule) does not need a one-to-one transformation.
+@exm-substitution-falls-and-rises uses one that falls and then rises.
 :::

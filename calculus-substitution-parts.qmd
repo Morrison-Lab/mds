@@ -1,0 +1,51 @@
+---
+title: "Substitution and Integration by Parts"
+format:
+  html: default
+  revealjs:
+    output-file: calculus-substitution-parts-slides.html
+  pdf:
+    output-file: calculus-substitution-parts-handout.pdf
+  docx:
+    output-file: calculus-substitution-parts.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Limits in either order {#sec-reversed-limits}
+
+{{< include /mds/_subfiles/substitution-parts/_def-reversed-limits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/substitution-parts/_exm-reversed-limits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/substitution-parts/_lem-ftc-any-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/substitution-parts/_exm-ftc-any-order.qmd >}}
+
+# Substitution rule {#sec-substitution-parts}
+
+{{< include /mds/_subfiles/integrals-ftc/_sec-substitution-parts.qmd >}}
+
+# Parts rule {#sec-integration-by-parts}
+
+{{< include /mds/_subfiles/substitution-parts/_thm-integration-by-parts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/substitution-parts/_exm-integration-by-parts-log.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}

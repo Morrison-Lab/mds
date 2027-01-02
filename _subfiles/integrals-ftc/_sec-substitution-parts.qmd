@@ -1,3 +1,11 @@
+{{< include /mds/_subfiles/substitution-parts/_thm-substitution-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/substitution-parts/_exm-substitution-falls-and-rises.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/calculus-review/_exr-miller-int-log-substitution.qmd >}}
 
 {{< slidebreak >}}
@@ -11,7 +19,3 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/calculus-review/_exr-miller-int-by-parts-gaussian.qmd >}}

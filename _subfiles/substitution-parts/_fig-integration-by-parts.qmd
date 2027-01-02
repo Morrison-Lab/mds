@@ -1,0 +1,98 @@
+<!-- check-literal-math-letters: ignore-file: x is the argument of the logarithm in the example -->
+
+::: {#fig-integration-by-parts}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: integration-by-parts-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A rectangle 2 wide and about 0.69 high. The curve of the
+#|   natural logarithm runs from x = 1 on its bottom edge to its top
+#|   right corner. The region below the curve is light, and the
+#|   larger region to the left of the curve is dark.
+region_names <- c("below the curve", "beside the curve")
+region_colors <- c("gray85", "gray55")
+x_grid <- seq(
+  0.01,
+  2,
+  by = 0.01
+)
+region_rows <- tibble::tibble(region = region_names)
+tibble::tibble(x = x_grid) |>
+  dplyr::cross_join(region_rows) |>
+  dplyr::mutate(
+    log_x = log(x),
+    curve = pmax(log_x, 0),
+    bottom = dplyr::if_else(
+      region == "below the curve",
+      0,
+      curve
+    ),
+    top = dplyr::if_else(
+      region == "below the curve",
+      curve,
+      log(2)
+    )
+  ) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    curve = "Natural logarithm of x",
+    region = "Region"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = curve
+  ) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(
+      ymin = bottom,
+      ymax = top,
+      fill = region
+    )
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_fill_manual(values = region_colors) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: integration-by-parts-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A rectangle 2 wide and about 0.69 high. The curve of the
+#|   natural logarithm runs from x = 1 on its bottom edge to its top
+#|   right corner. The region below the curve is light, and the
+#|   larger region to the left of the curve is dark.
+import math
+
+import matplotlib.pyplot as plt
+
+x_grid = [step / 100 for step in range(1, 201)]
+log_values = [math.log(x) for x in x_grid]
+curve = [max(log_value, 0) for log_value in log_values]
+top = math.log(2)
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.fill_between(x_grid, curve, color="gainsboro", label="below the curve")
+ax.fill_between(x_grid, curve, top, color="gray", label="beside the curve")
+ax.plot(x_grid, curve, color="black")
+ax.set_xlabel("Value of x")
+ax.set_ylabel("Natural logarithm of x")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+:::
+
+The rectangle with corners $(0, 0)$ and $(2, \logf{2})$, split by the [graph](@mcs:def-graph) of the [natural logarithm](#def-natural-log) for $x$ from $1$ to $2$.
+
+:::

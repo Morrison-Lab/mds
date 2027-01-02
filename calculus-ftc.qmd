@@ -28,10 +28,6 @@ format:
 
 {{< include mds/_subfiles/integrals-ftc/_sec-integrals-odd-even.qmd >}}
 
-# Substitution and integration by parts {#sec-substitution-parts}
-
-{{< include mds/_subfiles/integrals-ftc/_sec-substitution-parts.qmd >}}
-
 # Densities and distribution functions {#sec-ftc-densities}
 
 {{< include mds/_subfiles/integrals-ftc/_sec-ftc-densities.qmd >}}

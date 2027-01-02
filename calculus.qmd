@@ -22,6 +22,8 @@ The calculus notes are split across these pages:
   [the theorem itself](#thm-mean-value), and what the [derivative](#def-derivative) says about the whole function. <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Fundamental Theorem of Calculus](calculus-ftc.qmd) page:
   [the theorem itself](calculus-ftc.qmd#thm-ftc) and the [gamma function](calculus-ftc.qmd#def-gamma-function).
+- The [Substitution and Integration by Parts](calculus-substitution-parts.qmd) page:
+  the [substitution rule](#thm-substitution-rule) and [integration by parts](#thm-integration-by-parts). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Comparing Sums with Integrals](calculus-integral-test.qmd) page:
   the [integral test](#thm-integral-test) for a [convergent series](#def-convergent-series). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - [Double Integrals and Fubini's Theorem](calculus-double-integrals.qmd):
