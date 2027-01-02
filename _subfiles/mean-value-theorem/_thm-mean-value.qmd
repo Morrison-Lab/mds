@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, a and b are the ends of the interval, c is a point inside it, and g is the gap between f and the line through its two end points -->
+
+:::{#thm-mean-value}
+#### Mean value theorem: somewhere the derivative equals the average rate of change
+
+Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$
+and [differentiable at](#def-differentiable) every number strictly between $a$ and $b$.
+Then there is a number $c$ strictly between $a$ and $b$
+where the [derivative](#def-derivative) of $f$ is its [average rate of change](#def-difference-quotient) over $[a, b]$
+[@wikipedia_mean_value_theorem]:
+
+$$
+f'(c) = \frac{f(b) - f(a)}{b - a}
+$$ {#eq-mean-value}
+
+:::
+
+::: proof
+
+Let $g$ be the gap between $f$ and the [line](@lads:def-hyperplane) <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant --> through $(a, f(a))$ and $(b, f(b))$:
+
+$$
+g(x) = f(x) - f(a) - \frac{f(b) - f(a)}{b - a} (x - a)
+$$ {#eq-mean-value-gap}
+
+It is [continuous on](#def-continuous-on-interval) $[a, b]$,
+and its [derivative](#def-derivative) strictly between $a$ and $b$ is
+
+$$
+g'(x) = f'(x) - \frac{f(b) - f(a)}{b - a}.
+$$ {#eq-mean-value-gap-derivative}
+
+The gap is zero at both ends.
+So [$g'(c) = 0$ for some $c$](#lem-rolle) strictly between $a$ and $b$.
+At that $c$, @eq-mean-value-gap-derivative gives @eq-mean-value.
+
+:::

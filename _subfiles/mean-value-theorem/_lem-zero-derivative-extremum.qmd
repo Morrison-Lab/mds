@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, a and b are the ends of the interval, c is the point where f is largest, x is any point of the interval, and h is the step of a difference quotient -->
+
+:::{#lem-zero-derivative-extremum}
+#### The derivative is zero at a largest or smallest value inside an interval
+
+Let $c$ be a number strictly between $a$ and $b$.
+Let $f$ be a [function](@mcs:def-function) on $[a, b]$ that is [differentiable at](#def-differentiable) $c$.
+If $f(c)$ is the largest value of $f$ on $[a, b]$,
+or the smallest,
+then the [derivative](#def-derivative) of $f$ at $c$ is zero
+[@wikipedia_fermats_theorem_stationary_points]:
+
+$$
+f'(c) = 0
+$$ {#eq-zero-derivative-extremum}
+
+:::
+
+::: proof
+
+Suppose first that $f(c)$ is the largest value.
+Take a step $h$
+so small that $c + h$ stays in the [interval](@mcs:def-interval).
+Then $f(c + h)$ is at most $f(c)$.
+So the [difference quotient](#def-difference-quotient)
+
+$$
+\diffquot{f}{c}{h}
+$$ {#eq-extremum-quotient}
+
+is at most zero for positive $h$,
+and at least zero for negative $h$.
+Its [limit](#def-limit) as $h \to 0$ is $f'(c)$.
+The positive steps show that this number is at most zero.
+The negative steps show that it is at least zero.
+So it is zero.
+
+If $f(c)$ is the smallest value of $f$,
+then $-f(c)$ is the largest value of $-f$.
+So the [derivative](#def-derivative) of $-f$ at $c$ is zero,
+and that of $f$ is too.
+
+:::

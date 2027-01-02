@@ -1,0 +1,94 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, as in the example -->
+
+::: {#fig-mean-value}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: mean-value-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   The cube of x rises from 0 at x = 0 to 8 at x = 2. A dashed
+#|   line joins the two ends. A dotted line with the same slope
+#|   touches the curve at one point, near x = 1.15.
+x_grid <- seq(
+  0,
+  2,
+  by = 0.01
+)
+average_rate <- 4
+touch_x <- 2 / sqrt(3)
+touch_point <- tibble::tibble(
+  x = touch_x,
+  height = touch_x^3
+)
+line_types <- c("solid", "dashed", "dotted")
+line_names <- c("x cubed", "line through the ends", "tangent line")
+line_rows <- tibble::tibble(line = line_names)
+tibble::tibble(x = x_grid) |>
+  dplyr::cross_join(line_rows) |>
+  dplyr::mutate(
+    height = dplyr::case_when(
+      line == "x cubed" ~ x^3,
+      line == "line through the ends" ~ average_rate * x,
+      line == "tangent line" ~ touch_x^3 + average_rate * (x - touch_x)
+    ),
+    line = factor(line, levels = line_names)
+  ) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    height = "Value",
+    line = "Line"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::geom_line(ggplot2::aes(linetype = line)) +
+  ggplot2::geom_point(data = touch_point) +
+  ggplot2::scale_linetype_manual(values = line_types) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: mean-value-python
+#| code-fold: true
+#| fig-alt: >-
+#|   The cube of x rises from 0 at x = 0 to 8 at x = 2. A dashed
+#|   line joins the two ends. A dotted line with the same slope
+#|   touches the curve at one point, near x = 1.15.
+import math
+
+import matplotlib.pyplot as plt
+
+x_grid = [step / 100 for step in range(201)]
+average_rate = 4
+touch_x = 2 / math.sqrt(3)
+curve = [x**3 for x in x_grid]
+ends = [average_rate * x for x in x_grid]
+tangent = [touch_x**3 + average_rate * (x - touch_x) for x in x_grid]
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.plot(x_grid, curve, color="black", label="x cubed")
+ax.plot(x_grid, ends, "--", color="black", label="line through the ends")
+ax.plot(x_grid, tangent, color="black", linestyle=":", label="tangent line")
+ax.plot(touch_x, touch_x**3, "o", color="black")
+ax.set_xlabel("Value of x")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=3)
+plt.show()
+```
+
+:::
+
+The cube of $x$ on $[0, 2]$, the [line](@lads:def-hyperplane) <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant --> through its two ends,
+and the [tangent line](#def-tangent-line) with the same [slope](#def-slope).
+
+:::

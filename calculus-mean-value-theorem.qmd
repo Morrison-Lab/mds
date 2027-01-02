@@ -1,0 +1,79 @@
+---
+title: "Mean Value Theorem"
+format:
+  html: default
+  revealjs:
+    output-file: calculus-mean-value-theorem-slides.html
+  pdf:
+    output-file: calculus-mean-value-theorem-handout.pdf
+  docx:
+    output-file: calculus-mean-value-theorem.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Largest and smallest values {#sec-extreme-values}
+
+{{< include /mds/_subfiles/mean-value-theorem/_thm-extreme-value-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-extreme-value-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_lem-zero-derivative-extremum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-zero-derivative-extremum.qmd >}}
+
+# Average and momentary rates of change {#sec-mean-value}
+
+{{< include /mds/_subfiles/mean-value-theorem/_lem-rolle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-rolle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_thm-mean-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-mean-value-cube.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-mean-value-cameras.qmd >}}
+
+# Functions known by their derivatives {#sec-mean-value-uses}
+
+{{< include /mds/_subfiles/mean-value-theorem/_thm-zero-derivative-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-zero-derivative-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_cor-antiderivatives-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-antiderivatives-constant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_thm-derivative-sign.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/mean-value-theorem/_exm-log-below-line.qmd >}}

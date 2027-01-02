@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: f is the function in each item and x is its argument -->
+
+:::{#exm-zero-derivative-extremum}
+#### The derivative need not be zero at an end
+
+<!-- no-figure: each value is read off a one-line formula -->
+
+- On $[0, 4]$, the [function](@mcs:def-function) $f(x) = x(4 - x)$ has its largest value $4$ at $x = 2$.
+  This number is inside the [interval](@mcs:def-interval),
+  and the [derivative](#def-derivative) $f'(x) = 4 - 2x$ is zero there.
+- On $[0, 1]$, the function $f(x) = x$ has its largest value at $x = 1$,
+  the right end.
+  Its derivative is $1$ everywhere.
+  [The lemma](#lem-zero-derivative-extremum) says nothing about the ends.
+
+:::

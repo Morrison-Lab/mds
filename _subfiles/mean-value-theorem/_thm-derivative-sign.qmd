@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, a and b are the ends of the interval, x and y are two points of it, and c is the point that the mean value theorem gives -->
+
+:::{#thm-derivative-sign}
+#### A function rises wherever its derivative is positive
+
+Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$.
+Let $x$ and $y$ be two numbers in $[a, b]$ with $x$ the smaller one, $x < y$.
+If the [derivative](#def-derivative) of $f$ is positive at every number strictly between $a$ and $b$,
+then $f$ is larger at $y$ than at $x$:
+
+$$
+f(x) < f(y)
+$$ {#eq-derivative-sign}
+
+If the derivative is negative at each of those numbers,
+then $f$ is smaller at $y$ than at $x$.
+
+:::
+
+::: proof
+
+The [mean value theorem](#thm-mean-value) on $[x, y]$ gives a number $c$ strictly between $x$ and $y$ with
+
+$$
+f(y) - f(x) = f'(c) (y - x).
+$$ {#eq-derivative-sign-step}
+
+Here $y - x$ is positive.
+So $f(y) - f(x)$ has the same sign as $f'(c)$.
+
+:::

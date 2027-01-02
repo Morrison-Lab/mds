@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: F and G are the two antiderivatives and x is their argument -->
+
+:::{#exm-antiderivatives-constant}
+#### Two ways to undo the same derivative
+
+<!-- no-figure: the two functions are parabolas one unit apart, as the last display says -->
+
+Both $F(x) = (x + 1)^2$ and $G(x) = x^2 + 2x$ are [antiderivatives](#def-antiderivative) of $2x + 2$.
+They look different,
+but [their gap is constant](#cor-antiderivatives-constant):
+
+$$
+F(x) - G(x) = 1
+$$ {#eq-antiderivative-gap}
+
+:::

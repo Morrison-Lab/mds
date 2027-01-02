@@ -1,0 +1,53 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, a and b are the ends of the interval, x, u and v are points of it, M is the supremum of the values, L is a limit, and n and k index sequences -->
+
+:::{#thm-extreme-value-interval}
+#### Extreme value theorem: a continuous function on a closed interval has a largest and a smallest value
+
+Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) the [closed interval](@mcs:def-closed-interval) $[a, b]$.
+Then there are numbers $u$ and $v$ in $[a, b]$
+where $f$ takes its smallest and its largest value
+[@wikipedia_extreme_value_theorem]:
+
+$$
+f(u) \le f(x)
+\quad \text{and} \quad
+f(x) \le f(v),
+\quad \all x \in [a, b]
+$$ {#eq-extreme-values}
+
+:::
+
+::: proof
+
+**The values have an [upper bound](#def-upper-bound).**
+Suppose that they have none.
+Then [for every](@mcs:def-universal-quantifier) [positive integer](@mcs:def-positive-integer) $n$ there is a number $x_n$ in $[a, b]$ with $f(x_n) > n$.
+[Some subsequence](#thm-bolzano-weierstrass) $(x_{n_k})$ [converges](#def-convergent-sequence) to a number $L$.
+Every $x_{n_k}$ is in the [closed interval](@mcs:def-closed-interval) $[a, b]$,
+so $L$ is too.
+The function is [continuous on](#def-continuous-on-interval) $[a, b]$,
+so the values $f(x_{n_k})$ converge to $f(L)$.
+But $f(x_{n_k}) > n_k$,
+so these values grow past every [bound](@mcs:def-bound).
+This [contradiction](@mcs:def-contradiction) shows that there is an upper bound.
+
+**Some value is the largest.**
+Let $M$ be the [supremum](#def-supremum) of the values.
+For every $n$,
+the number $M - \frac{1}{n}$ is less than $M$,
+so it is not an [upper bound](#def-upper-bound).
+So there is a number $x_n$ in $[a, b]$ with $f(x_n) > M - \frac{1}{n}$.
+As before,
+some [subsequence](#def-subsequence) $(x_{n_k})$ converges to a number $v$ in $[a, b]$,
+and the values $f(x_{n_k})$ converge to $f(v)$.
+Those values lie between $M - \frac{1}{n_k}$ and $M$,
+so they converge to $M$ as well.
+A [sequence](@mcs:def-sequence) has only one [limit](#def-sequence-limit),
+so $M$ is the value of $f$ at $v$.
+
+**Some value is the smallest.**
+The function $-f$ is [continuous on](#def-continuous-on-interval) $[a, b]$ too.
+It takes its largest value at some $u$,
+and $f$ takes its smallest value there.
+
+:::

@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, a and b are the ends of the interval, x is a point of it, and c is the point that the mean value theorem gives -->
+
+:::{#thm-zero-derivative-constant}
+#### A function is constant on an interval when its derivative is zero there
+
+Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$.
+If its [derivative](#def-derivative) $f'$ is zero at every number strictly between $a$ and $b$,
+then $f$ keeps its starting value:
+
+$$
+f(x) = f(a),
+\quad \all x \in [a, b]
+$$ {#eq-zero-derivative-constant}
+
+:::
+
+::: proof
+
+Take $x$ in $(a, b]$.
+The [mean value theorem](#thm-mean-value) on $[a, x]$ gives a number $c$ strictly between $a$ and $x$ with
+
+$$
+f(x) - f(a) = f'(c) (x - a).
+$$ {#eq-zero-derivative-step}
+
+Here $f'(c)$ is zero,
+so the two values are equal.
+
+:::
