@@ -6,7 +6,8 @@
 <!-- no-figure: the name is about ratios of numbers, not about a shape -->
 
 Let $a$ and $x$ be [real numbers](@mcs:def-real-numbers).
-The **geometric series** with first term $a$ and [ratio](#def-ratio) $x$ is the [series](#def-infinite-sum) that starts at $a$ and multiplies each term by $x$ to get the next one
+The **geometric series** with first term $a$ and [ratio](#def-ratio) $x$ is the [series](#def-infinite-sum) that starts at $a$,
+with each later term $x$ times the one before it
 [@wikipedia_geometric_series; @wiktionary_geometric_series]:
 
 $$

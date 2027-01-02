@@ -21,14 +21,15 @@ x_grid <- seq(
   0.8,
   by = 0.01
 )
-term_counts <- c(2, 4, 8)
-count_rows <- tibble::tibble(terms = term_counts)
+count_rows <- tibble::tribble(
+  ~terms, ~curve,
+  2, "2 terms",
+  4, "4 terms",
+  8, "8 terms"
+)
 polynomial_rows <- tibble::tibble(x = x_grid) |>
   dplyr::cross_join(count_rows) |>
-  dplyr::mutate(
-    height = (1 - x^terms) / (1 - x),
-    curve = paste(terms, "terms")
-  )
+  dplyr::mutate(height = (1 - x^terms) / (1 - x))
 limit_rows <- tibble::tibble(x = x_grid) |>
   dplyr::filter(x > -1) |>
   dplyr::mutate(
