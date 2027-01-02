@@ -67,6 +67,10 @@
      "title": "Convergence of Series"
     },
     {
+     "page": "algebra-power-series",
+     "title": "Power Series"
+    },
+    {
      "page": "algebra-exponentials",
      "title": "Exponentials and Logarithms"
     },
@@ -139,6 +143,10 @@
     {
      "page": "calculus-ftc",
      "title": "The Fundamental Theorem of Calculus"
+    },
+    {
+     "page": "calculus-integral-test",
+     "title": "Comparing Sums with Integrals"
     },
     {
      "page": "calculus-double-integrals",
@@ -528,6 +536,16 @@
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers"
   },
   {
+   "id": "mcs/sets#def-reciprocal",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-reciprocal",
+   "kind": "def",
+   "title": "Reciprocal (multiplicative inverse)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal"
+  },
+  {
    "id": "mcs/sets#def-set",
    "site": "mcs",
    "page": "sets",
@@ -536,6 +554,26 @@
    "title": "Set",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
+  },
+  {
+   "id": "mcs/subsets#def-bound",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-bound",
+   "kind": "def",
+   "title": "Lower bound and upper bound",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound"
+  },
+  {
+   "id": "mcs/subsets#def-closed-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-closed-interval",
+   "kind": "def",
+   "title": "Closed interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval"
   },
   {
    "id": "mcs/subsets#def-collection",
@@ -1888,6 +1926,66 @@
    "position": 17
   },
   {
+   "id": "mds/algebra-power-series#def-geometric-series",
+   "site": "mds",
+   "page": "algebra-power-series",
+   "div": "def-geometric-series",
+   "kind": "def",
+   "title": "Geometric series",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mds/algebra-power-series#def-power-series",
+   "site": "mds",
+   "page": "algebra-power-series",
+   "div": "def-power-series",
+   "kind": "def",
+   "title": "Power series",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/algebra-power-series#def-radius-of-convergence",
+   "site": "mds",
+   "page": "algebra-power-series",
+   "div": "def-radius-of-convergence",
+   "kind": "def",
+   "title": "Radius of convergence",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mds/algebra-power-series#lem-power-series-inside",
+   "site": "mds",
+   "page": "algebra-power-series",
+   "div": "lem-power-series-inside",
+   "kind": "lem",
+   "title": "A power series converges absolutely closer to zero than any number at which it converges",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/algebra-power-series#thm-geometric-series",
+   "site": "mds",
+   "page": "algebra-power-series",
+   "div": "thm-geometric-series",
+   "kind": "thm",
+   "title": "The powers of a number between $-1$ and $1$ have a finite sum",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "mds/algebra-power-series#thm-radius-of-convergence",
+   "site": "mds",
+   "page": "algebra-power-series",
+   "div": "thm-radius-of-convergence",
+   "kind": "thm",
+   "title": "A power series converges inside its radius of convergence and diverges outside it",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "mds/algebra-sequences#def-monotone-sequence",
    "site": "mds",
    "page": "algebra-sequences",
@@ -3106,6 +3204,26 @@
    "title": "The integral of an odd function over a symmetric interval is zero",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "site": "mds",
+   "page": "calculus-integral-test",
+   "div": "lem-sum-integral-bounds",
+   "kind": "lem",
+   "title": "An integral is between two sums of values when the function never goes up",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/calculus-integral-test#thm-integral-test",
+   "site": "mds",
+   "page": "calculus-integral-test",
+   "div": "thm-integral-test",
+   "kind": "thm",
+   "title": "Integral test: a series of non-increasing values converges exactly when the integrals stay bounded",
+   "external": false,
+   "position": 1
   },
   {
    "id": "mds/calculus-integration#def-antiderivative",
@@ -4990,6 +5108,194 @@
    "mds/algebra-sums#def-denominator"
   ],
   [
+   "mds/algebra-power-series#def-geometric-series",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-power-series#def-geometric-series",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-power-series#def-geometric-series",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "mds/algebra-power-series#def-power-series",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "mds/algebra-power-series#def-power-series",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-power-series#def-power-series",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "mds/algebra-power-series#def-power-series",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-power-series#def-power-series",
+   "mds/algebra-polynomials#def-polynomial"
+  ],
+  [
+   "mds/algebra-power-series#def-power-series",
+   "mds/algebra-polynomials#def-polynomial-coefficient"
+  ],
+  [
+   "mds/algebra-power-series#def-radius-of-convergence",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-power-series#def-radius-of-convergence",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "mds/algebra-power-series#def-radius-of-convergence",
+   "mds/algebra-polynomials#def-polynomial-coefficient"
+  ],
+  [
+   "mds/algebra-power-series#def-radius-of-convergence",
+   "mds/algebra-power-series#def-power-series"
+  ],
+  [
+   "mds/algebra-power-series#def-radius-of-convergence",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mcs/cardinality#def-finite-set"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mcs/subsets#def-index-set"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-polynomials#def-polynomial-coefficient"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-power-series#def-geometric-series"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-power-series#def-power-series"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-series#def-absolutely-convergent"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-series#lem-terms-vanish"
+  ],
+  [
+   "mds/algebra-power-series#lem-power-series-inside",
+   "mds/algebra-series#thm-comparison-test"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mcs/sets#def-reciprocal"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-polynomials#def-divergent-sequence"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-power-series#def-geometric-series"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-series#lem-terms-vanish"
+  ],
+  [
+   "mds/algebra-power-series#thm-geometric-series",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-polynomials#def-divergent-sequence"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-polynomials#def-polynomial-coefficient"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-power-series#def-power-series"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-power-series#def-radius-of-convergence"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-power-series#lem-power-series-inside"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-series#def-absolutely-convergent"
+  ],
+  [
+   "mds/algebra-power-series#thm-radius-of-convergence",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
    "mds/algebra-sequences#def-monotone-sequence",
    "mcs/functions#def-sequence"
   ],
@@ -6351,6 +6657,78 @@
   ],
   [
    "mds/calculus-ftc#thm-integral-odd-function",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mcs/subsets#def-closed-interval"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-integral-test#lem-sum-integral-bounds",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/algebra-polynomials#def-partial-sum"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/algebra-polynomials#lem-nonneg-series"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/algebra-sequences#thm-monotone-convergence"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/algebra-series#def-convergent-series"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/calculus-integral-test#lem-sum-integral-bounds"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-integral-test#thm-integral-test",
    "mds/calculus-integration#def-riemann-integral"
   ],
   [

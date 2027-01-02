@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 17:00:52 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 17:40:40 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-taylor-series" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Taylor polynomials and series</h2>
 </section><section class="slide level2"><div id="def-taylor-polynomial" class="theorem definition">
@@ -910,6 +910,99 @@ Figure&nbsp;2: The <a href="./algebra-exponentials.html#def-natural-log">logarit
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-miller-taylor-log-one-minus-x" class="quarto-xref">Exercise&nbsp;12</a>, worked in <a href="#/sol-miller-taylor-log-one-minus-x" class="quarto-xref">Solution&nbsp;12</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-taylor-log-radius" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (A higher degree can make the approximation worse)</strong></span> Take the <a href="#/def-maclaurin-polynomial">Maclaurin polynomials</a> of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}}\)</span> of higher and higher <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a>. They are the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of a <a href="./algebra-power-series.html#def-power-series">power series</a>:</p>
+<p><span id="eq-taylor-log-series"><span class="math display">\[
+-x- \frac{x^2}{2} - \frac{x^3}{3} - \frac{x^4}{4} - \cdots
+\tag{2}\]</span></span></p>
+<p><a href="./algebra-power-series.html#exm-radius-endpoints">A series with the same terms and opposite signs</a> has <a href="./algebra-power-series.html#def-radius-of-convergence">radius of convergence</a> <span class="math inline">\(1\)</span>, so this one does too. At <span class="math inline">\(x= -3\)</span> the <a href="./algebra-exponentials.html#def-natural-log">logarithm</a> is <span class="math inline">\({\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}} \approx 1.39\)</span>. But <span class="math inline">\(-3\)</span> is outside the radius. So <a href="./algebra-power-series.html#thm-radius-of-convergence">the polynomials have no limit there</a>. Degrees 1 to 4 give <span class="math inline">\(3\)</span>, <span class="math inline">\(-1.5\)</span>, <span class="math inline">\(7.5\)</span>, and <span class="math inline">\(-12.75\)</span>. <a href="#/fig-taylor-log-radius" class="quarto-xref">Figure&nbsp;3</a> shows more degrees, both there and at <span class="math inline">\(x= -0.9\)</span>. That value is inside the radius.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>point_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.9</span>, <span class="sc">-</span><span class="dv">3</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>panel_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x = -0.9"</span>, <span class="st">"x = -3"</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>point_rows <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">point =</span> point_values,</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">panel =</span> panel_names</span>
+<span id="cb4-6"><a aria-label="6"></a>)</span>
+<span id="cb4-7"><a aria-label="7"></a>polynomial_values <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(point_rows) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>    <span class="at">value =</span> <span class="fu">cumsum</span>(<span class="sc">-</span>point<span class="sc">^</span>degree <span class="sc">/</span> degree),</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="at">limit =</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> point),</span>
+<span id="cb4-12"><a aria-label="12"></a>    <span class="at">.by =</span> panel</span>
+<span id="cb4-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="at">degree =</span> <span class="st">"Degree"</span>,</span>
+<span id="cb4-16"><a aria-label="16"></a>    <span class="at">value =</span> <span class="st">"Value of the polynomial"</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  )</span>
+<span id="cb4-18"><a aria-label="18"></a>polynomial_values <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-21"><a aria-label="21"></a>    <span class="at">x =</span> degree,</span>
+<span id="cb4-22"><a aria-label="22"></a>    <span class="at">y =</span> value</span>
+<span id="cb4-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb4-25"><a aria-label="25"></a>    <span class="at">mapping =</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">yintercept =</span> limit),</span>
+<span id="cb4-26"><a aria-label="26"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb4-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb4-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb4-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb4-31"><a aria-label="31"></a>    <span class="st">"panel"</span>,</span>
+<span id="cb4-32"><a aria-label="32"></a>    <span class="at">scales =</span> <span class="st">"free_y"</span></span>
+<span id="cb4-33"><a aria-label="33"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> itertools</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> math</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a>degrees <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">9</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a><span class="cf">for</span> ax, point <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="op">-</span><span class="fl">0.9</span>, <span class="op">-</span><span class="dv">3</span>], strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb5-9"><a aria-label="9"></a>    terms <span class="op">=</span> [<span class="op">-</span>(point<span class="op">**</span>k) <span class="op">/</span> k <span class="cf">for</span> k <span class="kw">in</span> degrees]</span>
+<span id="cb5-10"><a aria-label="10"></a>    running_sums <span class="op">=</span> itertools.accumulate(terms)</span>
+<span id="cb5-11"><a aria-label="11"></a>    polynomial_values <span class="op">=</span> <span class="bu">list</span>(running_sums)</span>
+<span id="cb5-12"><a aria-label="12"></a>    limit <span class="op">=</span> math.log(<span class="dv">1</span> <span class="op">-</span> point)</span>
+<span id="cb5-13"><a aria-label="13"></a>    ax.axhline(limit, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb5-14"><a aria-label="14"></a>    ax.plot(degrees, polynomial_values, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb5-15"><a aria-label="15"></a>    ax.set_title(<span class="ss">f"x = </span><span class="sc">{</span>point<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-16"><a aria-label="16"></a>    ax.set_xlabel(<span class="st">"Degree"</span>)</span>
+<span id="cb5-17"><a aria-label="17"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Value of the polynomial"</span>)</span>
+<span id="cb5-18"><a aria-label="18"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-taylor-log-radius" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-taylor-log-radius-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The <a href="#/def-maclaurin-polynomial">Maclaurin polynomials</a> of <span class="math inline">\({\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}}\)</span> at two values of <span class="math inline">\(x\)</span>, by <a href="./algebra-polynomials.html#def-polynomial-degree">degree</a>. The dashed height is the <a href="./algebra-exponentials.html#def-natural-log">logarithm</a>. The two vertical scales differ.
+</figcaption><div aria-describedby="fig-taylor-log-radius-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="calculus-taylor-series_files/figure-revealjs/taylor-log-radius-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: The Maclaurin polynomials of {\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}} at two values of x, by degree. The dashed height is the logarithm. The two vertical scales differ."><img data-src="calculus-taylor-series_files/figure-revealjs/taylor-log-radius-r-1.png" alt="Two panels of points against degrees 1 to 8. At x = -0.9 the points swing above and below a dashed line near 0.64 and close in on it. At x = -3 they swing ever farther from the dashed line, to about 227 at degree 7 and about -593 at degree 8." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="calculus-taylor-series_files/figure-revealjs/taylor-log-radius-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The Maclaurin polynomials of {\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}} at two values of x, by degree. The dashed height is the logarithm. The two vertical scales differ."><img data-src="calculus-taylor-series_files/figure-revealjs/taylor-log-radius-python-1.png" alt="Two panels of points against degrees 1 to 8. At x = -0.9 the points swing above and below a dashed line near 0.64 and close in on it. At x = -3 they swing ever farther from the dashed line, to about 227 at degree 7 and about -593 at degree 8." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="exr-miller-taylor-log-product-exp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 13 (Taylor series of <span class="math inline">\(\log((1 - x)e^x)\)</span>)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Question 1.1.28.</p>

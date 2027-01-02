@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:00:51 (PST)
+Last modified: 2027-01-01 17:40:39 (PST)
 
 The calculus notes are split across these pages:
 
@@ -13,6 +13,7 @@ The calculus notes are split across these pages:
 - [Taylor Series](calculus-taylor-series.llms.md): Taylor and [Maclaurin polynomials](calculus-taylor-series.llms.md#def-maclaurin-polynomial), and [Taylor series](calculus-taylor-series.llms.md#def-taylor-series).
 - The [Antiderivatives and Integrability](calculus-integration.llms.md) page: antiderivatives and regularity conditions.
 - The [Fundamental Theorem of Calculus](calculus-ftc.llms.md) page: [the theorem itself](calculus-ftc.llms.md#thm-ftc) and the [gamma function](calculus-ftc.llms.md#def-gamma-function).
+- The [Comparing Sums with Integrals](calculus-integral-test.llms.md) page: the [integral test](calculus-integral-test.llms.md#thm-integral-test) for a [convergent series](algebra-series.llms.md#def-convergent-series).
 - [Double Integrals and Fubini’s Theorem](calculus-double-integrals.llms.md): double integrals over rectangles and non-rectangular regions, and Fubini’s and Tonelli’s theorems.
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.

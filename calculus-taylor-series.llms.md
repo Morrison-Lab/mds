@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:00:51 (PST)
+Last modified: 2027-01-01 17:40:39 (PST)
 
 # 1 Taylor polynomials and series
 
@@ -641,6 +641,88 @@ Last modified: 2027-01-01 17:00:51 (PST)
 > **NOTE:**
 >
 > *Proof*. This is the solution to [Exercise 12](#exr-miller-taylor-log-one-minus-x), worked in [Solution 12](#sol-miller-taylor-log-one-minus-x).
+
+> **NOTE:**
+>
+> **Example 5 (A higher degree can make the approximation worse)** Take the [Maclaurin polynomials](#def-maclaurin-polynomial) of ${\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}}$ of higher and higher [degree](algebra-polynomials.llms.md#def-polynomial-degree). They are the [partial sums](algebra-polynomials.llms.md#def-partial-sum) of a [power series](algebra-power-series.llms.md#def-power-series):
+>
+> $$-x- \frac{x^2}{2} - \frac{x^3}{3} - \frac{x^4}{4} - \cdots
+> \tag{2}$$
+>
+> [A series with the same terms and opposite signs](algebra-power-series.llms.md#exm-radius-endpoints) has [radius of convergence](algebra-power-series.llms.md#def-radius-of-convergence) $1$, so this one does too. At $x= -3$ the [logarithm](algebra-exponentials.llms.md#def-natural-log) is ${\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}} \approx 1.39$. But $-3$ is outside the radius. So [the polynomials have no limit there](algebra-power-series.llms.md#thm-radius-of-convergence). Degrees 1 to 4 give $3$, $-1.5$, $7.5$, and $-12.75$. [Figure 3](#fig-taylor-log-radius) shows more degrees, both there and at $x= -0.9$. That value is inside the radius.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > point_values <- c(-0.9, -3)
+> > panel_names <- c("x = -0.9", "x = -3")
+> > point_rows <- tibble::tibble(
+> >   point = point_values,
+> >   panel = panel_names
+> > )
+> > polynomial_values <- tibble::tibble(degree = 1:8) |>
+> >   dplyr::cross_join(point_rows) |>
+> >   dplyr::mutate(
+> >     value = cumsum(-point^degree / degree),
+> >     limit = log(1 - point),
+> >     .by = panel
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     degree = "Degree",
+> >     value = "Value of the polynomial"
+> >   )
+> > polynomial_values |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = degree,
+> >     y = value
+> >   ) +
+> >   ggplot2::geom_hline(
+> >     mapping = ggplot2::aes(yintercept = limit),
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::geom_point(colour = "#0072B2") +
+> >   ggplot2::facet_wrap(
+> >     "panel",
+> >     scales = "free_y"
+> >   )
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import itertools
+> > import math
+> >
+> > import matplotlib.pyplot as plt
+> >
+> > degrees = range(1, 9)
+> > fig, axes = plt.subplots(1, 2, figsize=(7, 3.5), layout="constrained")
+> > for ax, point in zip(axes, [-0.9, -3], strict=True):
+> >     terms = [-(point**k) / k for k in degrees]
+> >     running_sums = itertools.accumulate(terms)
+> >     polynomial_values = list(running_sums)
+> >     limit = math.log(1 - point)
+> >     ax.axhline(limit, color="black", linestyle="--")
+> >     ax.plot(degrees, polynomial_values, marker="o", color="#0072B2")
+> >     ax.set_title(f"x = {point}")
+> >     ax.set_xlabel("Degree")
+> > axes[0].set_ylabel("Value of the polynomial")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels of points against degrees 1 to 8. At x = -0.9 the points swing above and below a dashed line near 0.64 and close in on it. At x = -3 they swing ever farther from the dashed line, to about 227 at degree 7 and about -593 at degree 8.](calculus-taylor-series_files/figure-html/taylor-log-radius-r-1.png)](calculus-taylor-series_files/figure-html/taylor-log-radius-r-1.png "Figure 3: The Maclaurin polynomials of {\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}} at two values of x, by degree. The dashed height is the logarithm. The two vertical scales differ.")
+> >
+> > ## Python
+> >
+> > [![Two panels of points against degrees 1 to 8. At x = -0.9 the points swing above and below a dashed line near 0.64 and close in on it. At x = -3 they swing ever farther from the dashed line, to about 227 at degree 7 and about -593 at degree 8.](calculus-taylor-series_files/figure-html/taylor-log-radius-python-1.png)](calculus-taylor-series_files/figure-html/taylor-log-radius-python-1.png "Figure 3: The Maclaurin polynomials of {\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}} at two values of x, by degree. The dashed height is the logarithm. The two vertical scales differ.")
+> >
+> > Figure 3: The [Maclaurin polynomials](#def-maclaurin-polynomial) of ${\operatorname{log}\mathopen{}\left\{1 - x\right\}\mathclose{}}$ at two values of $x$, by [degree](algebra-polynomials.llms.md#def-polynomial-degree). The dashed height is the [logarithm](algebra-exponentials.llms.md#def-natural-log). The two vertical scales differ.
 
 > **NOTE:**
 >

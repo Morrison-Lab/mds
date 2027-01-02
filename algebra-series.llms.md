@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:00:51 (PST)
+Last modified: 2027-01-01 17:40:39 (PST)
 
 # 1 Series of real numbers
 
