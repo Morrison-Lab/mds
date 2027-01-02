@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, a and b are the ends of the interval, and c is a point inside it -->
+
+:::{#lem-rolle}
+#### Rolle's theorem: a function that returns to its starting value has a zero derivative on the way
+
+Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$
+and [differentiable at](#def-differentiable) every number strictly between $a$ and $b$.
+If $f$ has equal values at the two ends, $f(a) = f(b)$,
+then its [derivative](#def-derivative) is zero at some number $c$ strictly between $a$ and $b$
+[@wikipedia_mean_value_theorem]:
+
+$$
+f'(c) = 0
+$$ {#eq-rolle}
+
+:::
+
+::: proof
+
+[The function has a largest and a smallest value](#thm-extreme-value-interval) on $[a, b]$.
+If either one is taken at a number $c$ strictly between $a$ and $b$,
+then [the derivative is zero at $c$](#lem-zero-derivative-extremum).
+
+Otherwise both are taken only at the ends,
+where the values are equal.
+So the largest and the smallest value are the same,
+and $f$ is a [constant function](#def-constant-function).
+Then [its derivative is zero](#thm-deriv-const) at every $c$ strictly between $a$ and $b$.
+
+:::

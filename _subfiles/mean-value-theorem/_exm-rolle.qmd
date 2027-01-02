@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: f is the function in each item and x is its argument -->
+
+:::{#exm-rolle}
+#### One corner is enough to break the theorem
+
+<!-- no-figure: each value is read off a one-line formula -->
+
+- The [function](@mcs:def-function) $f(x) = x^3 - x$ is $0$ at $x = -1$ and at $x = 1$.
+  Its [derivative](#def-derivative) $3x^2 - 1$ is zero at $\frac{1}{\sqrt{3}}$ and at $-\frac{1}{\sqrt{3}}$,
+  both between $-1$ and $1$.
+- The [absolute value](#def-absolute-value) $f(x) = \abs{x}$ is $1$ at $x = -1$ and at $x = 1$.
+  Its derivative is $-1$ to the left of zero and $1$ to the right,
+  so it is never zero.
+  [Rolle's theorem](#lem-rolle) does not apply,
+  because there is no derivative at zero.
+
+:::

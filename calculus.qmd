@@ -18,6 +18,8 @@ The calculus notes are split across these pages:
   and [Taylor series](calculus-taylor-series.qmd#def-taylor-series).
 - The [Antiderivatives and Integrability](calculus-integration.qmd) page:
   antiderivatives and regularity conditions.
+- The [Mean Value Theorem](calculus-mean-value-theorem.qmd) page:
+  [the theorem itself](#thm-mean-value), and what the [derivative](#def-derivative) says about the whole function. <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Fundamental Theorem of Calculus](calculus-ftc.qmd) page:
   [the theorem itself](calculus-ftc.qmd#thm-ftc) and the [gamma function](calculus-ftc.qmd#def-gamma-function).
 - The [Comparing Sums with Integrals](calculus-integral-test.qmd) page:

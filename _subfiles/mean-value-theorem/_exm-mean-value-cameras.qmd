@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: f is the distance that the car has driven, and a and b are two times -->
+
+:::{#exm-mean-value-cameras}
+#### Two cameras can prove that a car was speeding
+
+<!-- no-figure: the example uses two readings, not the path between them -->
+
+Two cameras stand $10$ kilometers apart on a road with a speed limit of $110$ kilometers per hour.
+A car passes the second one $5$ minutes, or $\frac{1}{12}$ of an hour, after the first.
+Let $f(t)$ be the distance that it has driven at time $t$,
+and let the car pass the cameras at times $a$ and $b$.
+Its average speed is
+
+$$
+\frac{f(b) - f(a)}{b - a} = \frac{10}{1/12} = 120
+$$ {#eq-camera-average}
+
+kilometers per hour.
+The speed at a moment is the [derivative](#def-derivative) of the distance.
+So by the [mean value theorem](#thm-mean-value),
+the car was driving at exactly $120$ kilometers per hour at some moment between the cameras,
+even if it was under the limit at both.
+
+:::

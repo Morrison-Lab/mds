@@ -1,0 +1,78 @@
+::: {#fig-log-below-line}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: log-below-line-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   A solid line, x - 1, touches the dashed curve of log x at
+#|   x = 1, where both are zero. The line is above the curve at
+#|   every other x from 0.1 to 4.
+x_grid <- seq(
+  0.1,
+  4,
+  by = 0.01
+)
+line_names <- c("x - 1", "log x")
+line_rows <- tibble::tibble(line = line_names)
+tibble::tibble(x = x_grid) |>
+  dplyr::cross_join(line_rows) |>
+  dplyr::mutate(
+    height = dplyr::if_else(
+      line == "log x",
+      log(x),
+      x - 1
+    ),
+    line = factor(line, levels = line_names)
+  ) |>
+  labelled::set_variable_labels(
+    x = "x",
+    height = "Value",
+    line = "Line"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height,
+    linetype = line
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: log-below-line-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A solid line, x - 1, touches the dashed curve of log x at
+#|   x = 1, where both are zero. The line is above the curve at
+#|   every other x from 0.1 to 4.
+import math
+
+import matplotlib.pyplot as plt
+
+x_grid = [step / 100 for step in range(10, 401)]
+straight = [x - 1 for x in x_grid]
+logarithm = [math.log(x) for x in x_grid]
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.plot(x_grid, straight, color="black", label="x - 1")
+ax.plot(x_grid, logarithm, color="black", linestyle="--", label="log x")
+ax.set_xlabel("x")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+:::
+
+The [natural logarithm](#def-natural-log) and $x - 1$ for $x$ from $0.1$ to $4$.
+
+:::

@@ -10,3 +10,18 @@ $$\int_{\lowend}^{\highend} \genfnf{\realvar}\,\diffl\realvar = \antiderivf{\hig
 [@calclifesaver, Chapter 18; @larsonCalc11e, Theorem 4.9, p. 282]
 
 :::
+
+::: proof
+
+Let $G$ be the [accumulation function](#def-accumulation-function) of $\genfn$ from $\lowend$. <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+Then [$G$ is also an antiderivative of $\genfn$](#thm-ftc-part1) on $[\lowend, \highend]$. <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+So [$\antideriv - G$ is constant](#cor-antiderivatives-constant): <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+
+<!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+$$
+\antiderivf{\highend} - \antiderivf{\lowend} = G(\highend) - G(\lowend)
+$$ {#eq-ftc-part2-gap}
+
+By the definition of $G$, $G(\lowend)$ is zero and $G(\highend)$ is the [integral](#def-riemann-integral) of $\genfn$ over $[\lowend, \highend]$. <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+
+:::

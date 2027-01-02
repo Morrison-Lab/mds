@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: f is the function in each item and x is its argument -->
+
+:::{#exm-extreme-value-interval}
+#### The interval must include its ends
+
+<!-- no-figure: each value is read off a one-line formula -->
+
+- On $[-1, 2]$, the [function](@mcs:def-function) $f(x) = x^2$ has its smallest value $0$ at $x = 0$.
+  Its largest value is $4$, at $x = 2$.
+- On $(0, 1]$, the function $f(x) = \frac{1}{x}$ has no largest value:
+  it grows past every [bound](@mcs:def-bound) as $x$ gets close to $0$.
+  [The theorem](#thm-extreme-value-interval) does not apply,
+  because this [interval](@mcs:def-interval) leaves out its left end.
+
+:::

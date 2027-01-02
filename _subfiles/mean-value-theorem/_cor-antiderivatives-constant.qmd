@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, F and G are two antiderivatives of it, and a and b are the ends of the interval -->
+
+:::{#cor-antiderivatives-constant}
+#### Two antiderivatives of a function differ by a constant
+
+Let $F$ and $G$ be two [antiderivatives](#def-antiderivative) of the same [function](@mcs:def-function) $f$ on $[a, b]$.
+Since [a function with a zero derivative is constant](#thm-zero-derivative-constant),
+the gap between $F$ and $G$ is the same everywhere:
+
+$$
+F(x) - G(x) = F(a) - G(a),
+\quad \all x \in [a, b]
+$$ {#eq-antiderivatives-constant}
+
+:::
+
+::: proof
+
+The [derivative](#def-derivative) of $F - G$ is $f - f$,
+which is zero on $[a, b]$.
+Also, [$F - G$ is continuous](#thm-diff-implies-cont).
+So [it is constant](#thm-zero-derivative-constant).
+
+:::

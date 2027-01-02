@@ -61,6 +61,7 @@ page-xrefs:
       - calculus-exponential-growth.qmd
       - calculus-taylor-series.qmd
       - calculus-integration.qmd
+      - calculus-mean-value-theorem.qmd
       - calculus-ftc.qmd
       - calculus-integral-test.qmd
       - calculus-double-integrals.qmd

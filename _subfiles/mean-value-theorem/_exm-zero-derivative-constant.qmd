@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: f is the function and x is its argument -->
+
+:::{#exm-zero-derivative-constant}
+#### The squares of sine and cosine add up to one
+
+<!-- no-figure: the function is constant, so its graph is a level line -->
+
+Let $f(x) = \sqf{\sinf{x}} + \sqf{\cosf{x}}$.
+By the [chain rule](#thm-chain-rule), its [derivative](#def-derivative) is
+
+$$
+f'(x) = 2 \, \sinf{x} \, \cosf{x} - 2 \, \cosf{x} \, \sinf{x} = 0.
+$$ {#eq-sine-cosine-derivative}
+
+So [$f$ is constant](#thm-zero-derivative-constant) on every [closed interval](@mcs:def-closed-interval).
+Its value at $0$ is $1$,
+so its value is $1$ everywhere.
+
+:::

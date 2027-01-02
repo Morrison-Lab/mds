@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, x is its argument, and c is the point that the mean value theorem gives -->
+
+:::{#exm-log-below-line}
+#### The natural logarithm lies below a line
+
+The [natural logarithm](#def-natural-log) has [derivative](#def-derivative) $\frac{1}{x}$,
+which is positive for every $x > 0$.
+So [it rises](#thm-derivative-sign).
+How fast it rises also matters.
+For every positive $x$,
+
+$$
+\logf{x} \le x - 1.
+$$ {#eq-log-below-line}
+
+Both sides are zero at $x = 1$.
+Let $f(x) = x - 1 - \logf{x}$,
+with derivative $1 - \frac{1}{x}$.
+
+- **For $x > 1$:** the derivative is positive,
+  so [$f$ rises from zero](#thm-derivative-sign).
+- **For $x < 1$:** the derivative is negative,
+  so [$f$ falls to zero](#thm-derivative-sign).
+
+In both cases $f(x)$ is positive.
+@fig-log-below-line shows the gap.
+
+{{< include /mds/_subfiles/mean-value-theorem/_fig-log-below-line.qmd >}}
+
+:::
