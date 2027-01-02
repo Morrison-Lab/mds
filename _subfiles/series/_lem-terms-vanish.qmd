@@ -15,7 +15,8 @@ $$ {#eq-terms-vanish}
 
 ::: proof
 
-Let $L$ be the [sum](#def-infinite-sum) of the [series](#def-infinite-sum), and let $\tolout > 0$.
+Let $L$ be the [sum](#def-infinite-sum) of the [series](#def-infinite-sum),
+and let $\tolout > 0$.
 The [partial sums](#def-partial-sum) $s_n$ [converge](#def-convergent-sequence) to $L$.
 So from some [index](@mcs:def-index-set) on, $s_n$ and $s_{n-1}$ are both within $\frac{\tolout}{2}$ of $L$.
 Each term $a_n$ is the [difference](#def-signed-difference) $s_n - s_{n-1}$,

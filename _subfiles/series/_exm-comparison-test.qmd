@@ -21,6 +21,10 @@ $$ {#eq-powers-of-half-over-index}
 So [the series of the smaller terms converges](#thm-comparison-test),
 and its [sum](#def-infinite-sum) is at most $1$.
 The comparison does not give the sum itself.
-Adding the first thirty terms shows that it is about $0.693$.
+The first thirty terms add up to about $0.693$:
+
+$$
+\sumto{i}{30} \frac{1}{i \, 2^i} \approx 0.693
+$$ {#eq-thirty-terms}
 
 :::

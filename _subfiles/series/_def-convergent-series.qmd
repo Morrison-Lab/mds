@@ -15,5 +15,6 @@ $$
 $$ {#eq-convergent-series}
 
 Otherwise, the series [diverges](#def-divergent-sequence).
+When no term is negative, the limit is the same one as in the [definition for non-negative terms](#def-infinite-sum).
 
 :::

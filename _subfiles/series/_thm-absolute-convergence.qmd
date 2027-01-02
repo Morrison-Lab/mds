@@ -32,7 +32,8 @@ So [the series of the terms $b_i$ converges](#thm-comparison-test).
 Let $s_n$, $u_n$, and $v_n$ be the partial sums for the terms $a_i$, $b_i$, and $\abs{a_i}$.
 Each $a_i$ is $b_i - \abs{a_i}$.
 So each $s_n$ is $u_n - v_n$.
-Let $U$ and $V$ be the [limits](#def-sequence-limit) of $(u_n)$ and $(v_n)$, and let $\tolout > 0$.
+Let $U$ and $V$ be the [limits](#def-sequence-limit) of $(u_n)$ and $(v_n)$,
+and let $\tolout > 0$.
 From some [index](@mcs:def-index-set) on, $u_n$ is within $\frac{\tolout}{2}$ of $U$,
 and $v_n$ is within $\frac{\tolout}{2}$ of $V$:
 
