@@ -77,9 +77,7 @@ tangent = [touch_x**3 + average_rate * (x - touch_x) for x in x_grid]
 
 fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 ax.plot(x_grid, curve, color="black", label="x cubed")
-ax.plot(
-    x_grid, ends, color="black", linestyle="--", label="line through the ends"
-)
+ax.plot(x_grid, ends, "--", color="black", label="line through the ends")
 ax.plot(x_grid, tangent, color="black", linestyle=":", label="tangent line")
 ax.plot(touch_x, touch_x**3, "o", color="black")
 ax.set_xlabel("Value of x")

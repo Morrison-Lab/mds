@@ -12,6 +12,6 @@
   Its derivative is $-1$ to the left of zero and $1$ to the right,
   so it is never zero.
   [Rolle's theorem](#lem-rolle) does not apply,
-  because there is no derivative at zero.
+  since $f$ has no derivative at zero.
 
 :::

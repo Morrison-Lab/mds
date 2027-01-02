@@ -5,7 +5,8 @@
 
 Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$
 and [differentiable at](#def-differentiable) every number strictly between $a$ and $b$.
-If $f$ has equal values at the two ends, $f(a) = f(b)$,
+If $f$ has equal values at the two ends,
+$f(a) = f(b)$,
 then its [derivative](#def-derivative) $f'$ is zero at some number $c$ strictly between $a$ and $b$
 [@wikipedia_mean_value_theorem]:
 
