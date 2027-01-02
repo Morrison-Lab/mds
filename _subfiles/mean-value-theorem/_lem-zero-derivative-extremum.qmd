@@ -20,19 +20,19 @@ $$ {#eq-zero-derivative-extremum}
 
 Suppose first that $f(c)$ is the largest value.
 Take a step $h$ so small that $c + h$ stays in the [interval](@mcs:def-interval).
-Then $f(c + h) - f(c) \le 0$.
+Then $f(c + h)$ is at most $f(c)$.
 So the [difference quotient](#def-difference-quotient)
 
 $$
 \diffquot{f}{c}{h}
 $$ {#eq-extremum-quotient}
 
-is at most zero when $h > 0$,
-and at least zero when $h < 0$.
+is at most zero for positive $h$,
+and at least zero for negative $h$.
 Its [limit](#def-limit) as $h \to 0$ is $f'(c)$.
-The positive steps give $f'(c) \le 0$,
-and the negative steps give $f'(c) \ge 0$.
-So $f'(c) = 0$.
+The positive steps show that this number is at most zero.
+The negative steps show that it is at least zero.
+So it is zero.
 
 If $f(c)$ is the smallest value of $f$,
 then $-f(c)$ is the largest value of $-f$.

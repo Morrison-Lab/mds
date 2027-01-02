@@ -4,8 +4,8 @@
 #### Two antiderivatives of a function differ by a constant
 
 Let $F$ and $G$ be two [antiderivatives](#def-antiderivative) of the same [function](@mcs:def-function) $f$ on $[a, b]$.
-Since [a function with a zero derivative is constant](#thm-zero-derivative-constant),
-the gap between $F$ and $G$ is the same everywhere:
+Then their gap is the same everywhere,
+as [a function is constant when its derivative $F' - G'$ is zero](#thm-zero-derivative-constant):
 
 $$
 F(x) - G(x) = F(a) - G(a),

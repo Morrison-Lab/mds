@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, as in the example -->
+
 ::: {#fig-log-below-line}
 
 ::: {.panel-tabset group="language"}
@@ -31,7 +33,7 @@ tibble::tibble(x = x_grid) |>
     line = factor(line, levels = line_names)
   ) |>
   labelled::set_variable_labels(
-    x = "x",
+    x = "Value of x",
     height = "Value",
     line = "Line"
   ) |>
@@ -65,7 +67,7 @@ logarithm = [math.log(x) for x in x_grid]
 fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 ax.plot(x_grid, straight, color="black", label="x - 1")
 ax.plot(x_grid, logarithm, color="black", linestyle="--", label="log x")
-ax.set_xlabel("x")
+ax.set_xlabel("Value of x")
 ax.set_ylabel("Value")
 fig.legend(loc="outside lower center", ncols=2)
 plt.show()

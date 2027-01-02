@@ -5,20 +5,25 @@
 
 <!-- no-figure: the example uses two readings, not the path between them -->
 
-Two cameras stand $10$ kilometers apart on a road with a speed limit of $110$ kilometers per hour.
+Two cameras stand $10$ kilometers apart on a road where the fastest legal speed is $110$ kilometers per hour.
 A car passes the second one $5$ minutes, or $\frac{1}{12}$ of an hour, after the first.
 Let $f(t)$ be the distance that it has driven at time $t$,
 and let the car pass the cameras at times $a$ and $b$.
 Its average speed is
 
 $$
-\frac{f(b) - f(a)}{b - a} = \frac{10}{1/12} = 120
+\ba
+\frac{f(b) - f(a)}{b - a}
+&= \frac{10}{1/12}
+\\
+&= 120
+\ea
 $$ {#eq-camera-average}
 
 kilometers per hour.
-The speed at a moment is the [derivative](#def-derivative) of the distance.
+The speed at a moment is the [derivative](#def-derivative) $f'(t)$ of the distance.
 So by the [mean value theorem](#thm-mean-value),
 the car was driving at exactly $120$ kilometers per hour at some moment between the cameras,
-even if it was under the limit at both.
+even if it was slower at both.
 
 :::

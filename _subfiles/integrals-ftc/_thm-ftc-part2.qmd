@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: G is a second antiderivative, beside the one that the theorem names -->
+
 :::{#thm-ftc-part2}
 #### Fundamental Theorem of Calculus, Part 2 (evaluation theorem)
 
@@ -13,15 +15,14 @@ $$\int_{\lowend}^{\highend} \genfnf{\realvar}\,\diffl\realvar = \antiderivf{\hig
 
 ::: proof
 
-Let $G$ be the [accumulation function](#def-accumulation-function) of $\genfn$ from $\lowend$. <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
-Then [$G$ is also an antiderivative of $\genfn$](#thm-ftc-part1) on $[\lowend, \highend]$. <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
-So [$\antideriv - G$ is constant](#cor-antiderivatives-constant): <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+Let $G$ be the [accumulation function](#def-accumulation-function) of $\genfn$ from $\lowend$.
+Then [$G$ is also an antiderivative of $\genfn$](#thm-ftc-part1) on $[\lowend, \highend]$.
+So [$\antideriv - G$ is constant](#cor-antiderivatives-constant):
 
-<!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
 $$
 \antiderivf{\highend} - \antiderivf{\lowend} = G(\highend) - G(\lowend)
 $$ {#eq-ftc-part2-gap}
 
-By the definition of $G$, $G(\lowend)$ is zero and $G(\highend)$ is the [integral](#def-riemann-integral) of $\genfn$ over $[\lowend, \highend]$. <!-- check-literal-math-letters: allow: G is a second antiderivative beside the one in the theorem -->
+By the definition of $G$, $G(\lowend)$ is zero and $G(\highend)$ is the [integral](#def-riemann-integral) of $\genfn$ over $[\lowend, \highend]$.
 
 :::

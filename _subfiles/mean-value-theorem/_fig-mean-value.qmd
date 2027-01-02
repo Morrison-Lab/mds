@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, as in the example -->
+
 ::: {#fig-mean-value}
 
 ::: {.panel-tabset group="language"}
@@ -38,7 +40,7 @@ tibble::tibble(x = x_grid) |>
     line = factor(line, levels = line_names)
   ) |>
   labelled::set_variable_labels(
-    x = "x",
+    x = "Value of x",
     height = "Value",
     line = "Line"
   ) |>
@@ -80,7 +82,7 @@ ax.plot(
 )
 ax.plot(x_grid, tangent, color="black", linestyle=":", label="tangent line")
 ax.plot(touch_x, touch_x**3, "o", color="black")
-ax.set_xlabel("x")
+ax.set_xlabel("Value of x")
 ax.set_ylabel("Value")
 fig.legend(loc="outside lower center", ncols=3)
 plt.show()

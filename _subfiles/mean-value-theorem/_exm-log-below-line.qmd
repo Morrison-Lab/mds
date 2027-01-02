@@ -4,7 +4,7 @@
 #### The natural logarithm lies below a line
 
 The [natural logarithm](#def-natural-log) has [derivative](#def-derivative) $\frac{1}{x}$,
-which is positive for every $x > 0$.
+which is positive [for every](@mcs:def-universal-quantifier) $x > 0$.
 So [it rises](#thm-derivative-sign).
 How fast it rises also matters.
 For every positive $x$,

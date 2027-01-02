@@ -4,7 +4,7 @@
 #### A function rises wherever its derivative is positive
 
 Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$,
-and let $x$ and $y$ be numbers in $[a, b]$ with $x < y$.
+and let $x$ and $y$ be two numbers in $[a, b]$, with $x$ the smaller one, $x < y$.
 If the [derivative](#def-derivative) of $f$ is positive at every number strictly between $a$ and $b$,
 then $f$ is larger at $y$ than at $x$:
 

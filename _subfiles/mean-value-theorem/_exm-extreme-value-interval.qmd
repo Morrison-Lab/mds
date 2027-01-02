@@ -10,6 +10,6 @@
 - On $(0, 1]$, the function $f(x) = \frac{1}{x}$ has no largest value:
   it grows past every [bound](@mcs:def-bound) as $x$ gets close to $0$.
   [The theorem](#thm-extreme-value-interval) does not apply,
-  because this [interval](@mcs:def-interval) leaves out its left end.
+  since this [interval](@mcs:def-interval) leaves out its left end.
 
 :::
