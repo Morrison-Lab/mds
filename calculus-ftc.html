@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./calculus-integral-test.html" rel="next">
+<link href="./calculus-substitution-parts.html" rel="next">
 <link href="./calculus-mean-value-theorem.html" rel="prev">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -219,26 +219,6 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -248,6 +228,56 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -269,26 +299,6 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -309,35 +319,25 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
   border-left-color: #757575;
 }
-div.callout-fig.callout-style-default .callout-header {
+div.callout-tbl.callout-style-default .callout-header {
   background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -690,6 +690,10 @@ window.Quarto = {
  <span class="dropdown-text">The Fundamental Theorem of Calculus</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./calculus-substitution-parts.html">
+ <span class="dropdown-text">Substitution and Integration by Parts</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./calculus-integral-test.html">
  <span class="dropdown-text">Comparing Sums with Integrals</span></a>
   </li>  
@@ -932,6 +936,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./calculus-substitution-parts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Substitution and Integration by Parts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./calculus-integral-test.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Comparing Sums with Integrals</span></a>
   </div>
@@ -968,9 +978,8 @@ window.Quarto = {
   <li><a href="#sec-ftc" id="toc-sec-ftc" class="nav-link" data-scroll-target="#sec-ftc"><span class="header-section-number">2</span> The two parts of the theorem</a></li>
   <li><a href="#sec-evaluating-definite-integrals" id="toc-sec-evaluating-definite-integrals" class="nav-link" data-scroll-target="#sec-evaluating-definite-integrals"><span class="header-section-number">3</span> Evaluating definite integrals</a></li>
   <li><a href="#sec-integrals-odd-even" id="toc-sec-integrals-odd-even" class="nav-link" data-scroll-target="#sec-integrals-odd-even"><span class="header-section-number">4</span> Integrals of odd and even functions</a></li>
-  <li><a href="#sec-substitution-parts" id="toc-sec-substitution-parts" class="nav-link" data-scroll-target="#sec-substitution-parts"><span class="header-section-number">5</span> Substitution and integration by parts</a></li>
-  <li><a href="#sec-ftc-densities" id="toc-sec-ftc-densities" class="nav-link" data-scroll-target="#sec-ftc-densities"><span class="header-section-number">6</span> Densities and distribution functions</a></li>
-  <li><a href="#sec-gamma-function" id="toc-sec-gamma-function" class="nav-link" data-scroll-target="#sec-gamma-function"><span class="header-section-number">7</span> The gamma function</a></li>
+  <li><a href="#sec-ftc-densities" id="toc-sec-ftc-densities" class="nav-link" data-scroll-target="#sec-ftc-densities"><span class="header-section-number">5</span> Densities and distribution functions</a></li>
+  <li><a href="#sec-gamma-function" id="toc-sec-gamma-function" class="nav-link" data-scroll-target="#sec-gamma-function"><span class="header-section-number">6</span> The gamma function</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/mds/edit/main/calculus-ftc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/mds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/mds/blob/main/calculus-ftc.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="calculus-ftc-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="calculus-ftc-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="calculus-ftc.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
@@ -987,7 +996,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 18:55:07 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 19:25:05 (PST)</p>
     </div>
   </div>
   
@@ -1139,7 +1148,7 @@ Figure&nbsp;1: The accumulation function of the constant 2 at 1.5 is the shaded 
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-ftc-at-continuity-point" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (An accumulation function has the integrand as its derivative wherever the integrand is continuous)</strong></span> Let <span class="math inline">\(g\)</span> be <a href="./calculus-integration.html#def-integrable">Riemann integrable on</a> <span class="math inline">\([\alpha, \beta]\)</span>, and let <span class="math inline">\(G\)</span> be its <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> from <span class="math inline">\(\alpha\)</span>. Let <span class="math inline">\(x\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> of <span class="math inline">\([\alpha, \beta]\)</span> at which <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous">continuous</a> (<a href="./calculus-derivatives.html#def-one-sided-limit">from one side</a> only, if <span class="math inline">\(x\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">endpoint</a>). Then <span class="math inline">\(G\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> <span class="math inline">\(x\)</span> (<a href="./calculus-derivatives.html#def-one-sided-derivative">from that side</a> only, at an endpoint), and its <a href="./calculus-derivatives.html#def-derivative">derivative</a> there is the value of the <a href="./calculus-integration.html#def-integrand">integrand</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (An accumulation function has the integrand as its derivative wherever the integrand is continuous)</strong></span> Let <span class="math inline">\(g\)</span> be <a href="./calculus-integration.html#def-integrable">Riemann integrable on</a> <span class="math inline">\([\alpha, \beta]\)</span>, and let <span class="math inline">\(G\)</span> be its <a href="#def-accumulation-function">accumulation function</a> from <span class="math inline">\(\alpha\)</span>. Let <span class="math inline">\(x\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> of <span class="math inline">\([\alpha, \beta]\)</span> at which <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous">continuous</a> (<a href="./calculus-derivatives.html#def-one-sided-limit">from one side</a> only, if <span class="math inline">\(x\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">endpoint</a>). Then <span class="math inline">\(G\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable at</a> <span class="math inline">\(x\)</span> (<a href="./calculus-derivatives.html#def-one-sided-derivative">from that side</a> only, at an endpoint), and its <a href="./calculus-derivatives.html#def-derivative">derivative</a> there is the value of the <a href="./calculus-integration.html#def-integrand">integrand</a>:</p>
 <p><span id="eq-ftc-at-continuity-point"><span class="math display">\[G'\mathopen{}\left(x\right)\mathclose{} = {g\mathopen{}\left(x\right)\mathclose{}} \tag{4}\]</span></span></p>
 <p><span class="citation" data-cites="rudin1976principles"><a href="#ref-rudin1976principles" role="doc-biblioref">[1, Theorem 6.20, p.&nbsp;133]</a></span></p>
 </div>
@@ -1200,7 +1209,7 @@ Figure&nbsp;1: The accumulation function of the constant 2 at 1.5 is the shaded 
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-ftc-at-jump" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The accumulation function of a step has a corner at the jump)</strong></span> Let <span class="math inline">\(g\)</span> be the function on <span class="math inline">\([0, 2]\)</span> with <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 0\)</span> for <span class="math inline">\(u&lt; 1\)</span> and <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 1\)</span> for <span class="math inline">\(u\ge 1\)</span>. It has a <a href="./calculus-integration.html#def-jump-discontinuity">jump discontinuity</a> at <span class="math inline">\(1\)</span>. It is <a href="./algebra-convexity.html#def-bounded">bounded</a>, and <span class="math inline">\(1\)</span> is its only discontinuity, so it is <a href="./calculus-integration.html#def-integrable">integrable</a> <span class="citation" data-cites="rudin1976principles"><a href="#ref-rudin1976principles" role="doc-biblioref">[1, Theorem 6.10]</a></span>. Its <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span> is</p>
+<p><span class="theorem-title"><strong>Example 2 (The accumulation function of a step has a corner at the jump)</strong></span> Let <span class="math inline">\(g\)</span> be the function on <span class="math inline">\([0, 2]\)</span> with <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 0\)</span> for <span class="math inline">\(u&lt; 1\)</span> and <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 1\)</span> for <span class="math inline">\(u\ge 1\)</span>. It has a <a href="./calculus-integration.html#def-jump-discontinuity">jump discontinuity</a> at <span class="math inline">\(1\)</span>. It is <a href="./algebra-convexity.html#def-bounded">bounded</a>, and <span class="math inline">\(1\)</span> is its only discontinuity, so it is <a href="./calculus-integration.html#def-integrable">integrable</a> <span class="citation" data-cites="rudin1976principles"><a href="#ref-rudin1976principles" role="doc-biblioref">[1, Theorem 6.10]</a></span>. Its <a href="#def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span> is</p>
 <p><span id="eq-exm-ftc-at-jump"><span class="math display">\[{G\mathopen{}\left(x\right)\mathclose{}} = \begin{cases}
 0 &amp; \text{if } x\in [0, 1] \\
 x- 1 &amp; \text{if } x\in (1, 2]
@@ -1246,7 +1255,7 @@ x- 1 &amp; \text{if } x\in (1, 2]
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ftc-at-jump" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ftc-at-jump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: A step and its <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a>. The open dot marks the value that <span class="math inline">\(g\)</span> approaches from the left at <span class="math inline">\(1\)</span>, and the filled dot marks <span class="math inline">\({g\mathopen{}\left(1\right)\mathclose{}} = 1\)</span>.
+Figure&nbsp;2: A step and its <a href="#def-accumulation-function">accumulation function</a>. The open dot marks the value that <span class="math inline">\(g\)</span> approaches from the left at <span class="math inline">\(1\)</span>, and the filled dot marks <span class="math inline">\({g\mathopen{}\left(1\right)\mathclose{}} = 1\)</span>.
 </figcaption><div aria-describedby="fig-ftc-at-jump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1280,7 +1289,7 @@ Figure&nbsp;2: A step and its <a href="./calculus-ftc.html#def-accumulation-func
 <div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-ftc-part1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on a closed interval</a> <span class="math inline">\([\alpha, \beta]\)</span>. Then the <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> <span class="math inline">\(G\)</span> of <span class="math inline">\(g\)</span> from <span class="math inline">\(\alpha\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable on</a> <span class="math inline">\([\alpha, \beta]\)</span>, and its <a href="./calculus-derivatives.html#def-derivative">derivative</a> is <span class="math inline">\(g\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on a closed interval</a> <span class="math inline">\([\alpha, \beta]\)</span>. Then the <a href="#def-accumulation-function">accumulation function</a> <span class="math inline">\(G\)</span> of <span class="math inline">\(g\)</span> from <span class="math inline">\(\alpha\)</span> is <a href="./calculus-derivatives.html#def-differentiable">differentiable on</a> <span class="math inline">\([\alpha, \beta]\)</span>, and its <a href="./calculus-derivatives.html#def-derivative">derivative</a> is <span class="math inline">\(g\)</span>:</p>
 <p><span id="eq-ftc-deriv-of-integral"><span class="math display">\[\frac{\partial}{\partial x}{G\mathopen{}\left(x\right)\mathclose{}} = {g\mathopen{}\left(x\right)\mathclose{}},
 \quad \forall x\in [\alpha, \beta] \tag{9}\]</span></span></p>
 <p><span class="citation" data-cites="larsonCalc11e"><a href="#ref-larsonCalc11e" role="doc-biblioref">[2, Theorem 4.11, p.&nbsp;288]</a></span></p>
@@ -1339,7 +1348,7 @@ Figure&nbsp;2: A step and its <a href="./calculus-ftc.html#def-accumulation-func
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(G\)</span> be the <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> of <span class="math inline">\(g\)</span> from <span class="math inline">\(\alpha\)</span>, and let <span class="math inline">\(x\in (\alpha, \beta]\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(G\)</span> be the <a href="#def-accumulation-function">accumulation function</a> of <span class="math inline">\(g\)</span> from <span class="math inline">\(\alpha\)</span>, and let <span class="math inline">\(x\in (\alpha, \beta]\)</span>.</p>
 <p><span id="eq-ftc-deriv-of-integral-written-out-steps"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial x}\int_{\alpha}^{x} {g\mathopen{}\left(u\right)\mathclose{}}\,du
@@ -1482,7 +1491,7 @@ Figure&nbsp;3: The <a href="./calculus-integration.html#def-integrand">integrand
 <div id="callout-14" class="callout-14-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-ftc-part2-any-antiderivative" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Part 2 allows any antiderivative). </span>By <a href="#thm-ftc-part1" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> of a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g\)</span> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span> is one <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> of <span class="math inline">\(g\)</span>. Every other antiderivative gives the same difference in <a href="#eq-ftc-part2" class="quarto-xref">Equation&nbsp;13</a>.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Part 2 allows any antiderivative). </span>By <a href="#thm-ftc-part1" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="#def-accumulation-function">accumulation function</a> of a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g\)</span> that is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span> is one <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> of <span class="math inline">\(g\)</span>. Every other antiderivative gives the same difference in <a href="#eq-ftc-part2" class="quarto-xref">Equation&nbsp;13</a>.</p>
 </div>
 </div>
 </div>
@@ -1576,7 +1585,7 @@ Figure&nbsp;3: The <a href="./calculus-integration.html#def-integrand">integrand
 <div id="exm-ftc-part1-accumulation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (FTC Part 1 visualized: accumulation function for <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span>)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-example-placement: allow: the page now puts it right after the two parts of the theorem, whose first part it shows -->
-<p>Take <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span> on <span class="math inline">\([0, 2]\)</span>. For <span class="math inline">\(x\in (0, 2]\)</span>, the <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span> is</p>
+<p>Take <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span> on <span class="math inline">\([0, 2]\)</span>. For <span class="math inline">\(x\in (0, 2]\)</span>, the <a href="#def-accumulation-function">accumulation function</a> from <span class="math inline">\(0\)</span> is</p>
 <p><span id="eq-accumulation-linear"><span class="math display">\[
 \begin{aligned}
 {G\mathopen{}\left(x\right)\mathclose{}}
@@ -1610,7 +1619,7 @@ G'\mathopen{}\left(x\right)\mathclose{}
 <div class="callout-body-container">
 <div id="fig-ftc-part1" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ftc-part1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span> and its <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a> <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>.
+Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand</a> <span class="math inline">\({g\mathopen{}\left(u\right)\mathclose{}} = 2u\)</span> and its <a href="#def-accumulation-function">accumulation function</a> <span class="math inline">\({G\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>.
 </figcaption><div aria-describedby="fig-ftc-part1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-ftc-part1" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -1688,7 +1697,7 @@ Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ftc-part1-right" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-ftc-part1-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) The <a href="./calculus-ftc.html#def-accumulation-function">accumulation function</a>. The <a href="./calculus-derivatives.html#def-tangent-line">tangent line</a> at each marked <span class="math inline">\(x\)</span> has <a href="./algebra-polynomials.html#def-slope">slope</a> <span class="math inline">\(2x\)</span>.
+(b) The <a href="#def-accumulation-function">accumulation function</a>. The <a href="./calculus-derivatives.html#def-tangent-line">tangent line</a> at each marked <span class="math inline">\(x\)</span> has <a href="./algebra-polynomials.html#def-slope">slope</a> <span class="math inline">\(2x\)</span>.
 </figcaption><div aria-describedby="fig-ftc-part1-right-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1726,7 +1735,7 @@ Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand
 <div id="callout-19" class="callout-19-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-ftc-names" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Books number the two parts differently). </span>In <span class="citation" data-cites="larsonCalc11e">Larson and Edwards <a href="#ref-larsonCalc11e" role="doc-biblioref">[2, <span class="nocase">p.&nbsp;282</span>]</a></span>, the Fundamental Theorem of Calculus is <a href="./calculus-ftc.html#thm-ftc-part2">the evaluation theorem</a>, <!-- check-term-links: allow: the name the book gives this result --> and the Second Fundamental Theorem of Calculus on p.&nbsp;288 is <a href="./calculus-ftc.html#thm-ftc-part1">the derivative of an integral</a>. So the first part here comes second in that book.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Books number the two parts differently). </span>In <span class="citation" data-cites="larsonCalc11e">Larson and Edwards <a href="#ref-larsonCalc11e" role="doc-biblioref">[2, <span class="nocase">p.&nbsp;282</span>]</a></span>, the Fundamental Theorem of Calculus is <a href="#thm-ftc-part2">the evaluation theorem</a>, <!-- check-term-links: allow: the name the book gives this result --> and the Second Fundamental Theorem of Calculus on p.&nbsp;288 is <a href="#thm-ftc-part1">the derivative of an integral</a>. So the first part here comes second in that book.</p>
 </div>
 </div>
 </div>
@@ -1806,7 +1815,7 @@ Figure&nbsp;4: The <a href="./calculus-integration.html#def-integrand">integrand
 <div id="callout-22" class="callout-22-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-evaluation-bracket-ftc" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (The evaluation bracket and the Fundamental Theorem of Calculus). </span>With the <a href="./calculus-ftc.html#thm-ftc-part2">evaluation theorem</a>, if <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span>, any <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> <span class="math inline">\(G\)</span> of <span class="math inline">\(g\)</span> on <span class="math inline">\([\alpha, \beta]\)</span> gives</p>
+<p><span class="proof-title"><em>Remark 4</em> (The evaluation bracket and the Fundamental Theorem of Calculus). </span>With the <a href="#thm-ftc-part2">evaluation theorem</a>, if <span class="math inline">\(g\)</span> is <a href="./calculus-integration.html#def-continuous-on-interval">continuous on</a> <span class="math inline">\([\alpha, \beta]\)</span>, any <a href="./calculus-integration.html#def-antiderivative">antiderivative</a> <span class="math inline">\(G\)</span> of <span class="math inline">\(g\)</span> on <span class="math inline">\([\alpha, \beta]\)</span> gives</p>
 <p><span id="eq-evaluation-bracket-ftc"><span class="math display">\[\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{20}\]</span></span></p>
 </div>
 </div>
@@ -2408,318 +2417,10 @@ F(0) - F(-a) &amp;= G(0) - G(-a) \\
 </div>
 </div>
 </div>
-</section><section id="sec-substitution-parts" class="level1" data-number="5"><h1 data-number="5">
-<span class="header-section-number">5</span> Substitution and integration by parts</h1>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-log-substitution" class="quarto-xref">Exercise&nbsp;6</a> (Substitution leading to a natural logarithm)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-miller-int-log-substitution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Substitution leading to a natural logarithm)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.36.</p>
-<p>Evaluate the integral:</p>
-<p><span id="eqn-ecc19f11" class="equation-anchor-auto"><span class="math display">\[\int_0^1 \frac{x}{1 + x^2}\,dx\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-log-substitution" class="quarto-xref">Solution&nbsp;6</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-miller-int-log-substitution" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>Let <span class="math inline">\(u = 1 + x^2\)</span>. Then <span class="math inline">\(du = 2x\,dx\)</span>, so <span class="math inline">\(x\,dx = \frac{1}{2}du\)</span>.</p>
-<p>Transform the limits of integration:</p>
-<ul>
-<li>
-<p>When <span class="math inline">\(x = 0\)</span>:</p>
-<p><span id="eqn-5615da42" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-u &amp;= 1 + 0^2 \\
-&amp;= 1.
-\end{aligned}
-\]</span></span></p>
-</li>
-<li>
-<p>When <span class="math inline">\(x = 1\)</span>:</p>
-<p><span id="eqn-3a2c13be" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-u &amp;= 1 + 1^2 \\
-&amp;= 2.
-\end{aligned}
-\]</span></span></p>
-</li>
-</ul>
-<p>Applying the substitution:</p>
-<p><span id="eqn-09017171" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\int_0^1 \frac{x}{1 + x^2}\,dx
-&amp;= \frac{1}{2}\int_1^2 \frac{du}{u} \\
-&amp;= \frac{1}{2}\mathopen{}\left[\log u\right]\mathclose{}_1^2 \\
-&amp;= \frac{1}{2}(\log 2 - \log 1) \\
-&amp;= \frac{\log 2}{2}
-\end{aligned}
-\]</span></span></p>
-<p><em>Remark:</em> When using <span class="math inline">\(u\)</span>-substitution with definite integrals, the transformation <span class="math inline">\(x \mapsto u(x)\)</span> must be one-to-one on the domain of integration.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-power-substitution" class="quarto-xref">Exercise&nbsp;7</a> (Substitution with a polynomial power)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-43" class="callout-43-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-miller-int-power-substitution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Substitution with a polynomial power)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.37.</p>
-<p>Evaluate the integral:</p>
-<p><span id="eqn-cb72761b" class="equation-anchor-auto"><span class="math display">\[\int_0^3 (x^3 + 3x)^8 (x^2 + 1)\,dx\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-power-substitution" class="quarto-xref">Solution&nbsp;7</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-44" class="callout-44-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-miller-int-power-substitution" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>Let <span class="math inline">\(u = x^3 + 3x\)</span>. Then:</p>
-<p><span id="eqn-565f500c" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-du
-&amp;= (3x^2 + 3)\,dx \\
-&amp;= 3(x^2 + 1)\,dx \\
-\implies (x^2 + 1)\,dx
-&amp;= \frac{du}{3}
-\end{aligned}
-\]</span></span></p>
-<p>Limits:</p>
-<ul>
-<li><p>When <span class="math inline">\(x = 0\)</span>: <span class="math inline">\(u = 0\)</span>.</p></li>
-<li>
-<p>When <span class="math inline">\(x = 3\)</span>:</p>
-<p><span id="eqn-d4f3d8d8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-u &amp;= 3^3 + 3(3) \\
-&amp;= 27 + 9 \\
-&amp;= 36.
-\end{aligned}
-\]</span></span></p>
-</li>
-</ul>
-<p>Substitute:</p>
-<p><span id="eqn-47c4c676" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\int_0^3 (x^3 + 3x)^8 (x^2 + 1)\,dx
-&amp;= \frac{1}{3}\int_0^{36} u^8\,du \\
-&amp;= \frac{1}{3}\mathopen{}\left[\frac{u^9}{9}\right]\mathclose{}_0^{36} \\
-&amp;= \frac{36^9}{27}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-trig-substitution" class="quarto-xref">Exercise&nbsp;8</a> (Substitution with a trigonometric integrand)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-45" class="callout-45-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-miller-int-trig-substitution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Substitution with a trigonometric integrand)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.38.</p>
-<p>Evaluate the integral:</p>
-<p><span id="eqn-58e524e5" class="equation-anchor-auto"><span class="math display">\[\int_0^2 x\cos(3x^2)\,dx\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-trig-substitution" class="quarto-xref">Solution&nbsp;8</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-46" class="callout-46-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-miller-int-trig-substitution" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(u = 3x^2\)</span>. Then <span class="math inline">\(du = 6x\,dx\)</span>, meaning <span class="math inline">\(x\,dx = \frac{du}{6}\)</span>.</p>
-<p>Limits:</p>
-<ul>
-<li><p>When <span class="math inline">\(x = 0\)</span>: <span class="math inline">\(u = 0\)</span>.</p></li>
-<li>
-<p>When <span class="math inline">\(x = 2\)</span>:</p>
-<p><span id="eqn-a41cb9ce" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-u &amp;= 3(2^2) \\
-&amp;= 12.
-\end{aligned}
-\]</span></span></p>
-</li>
-</ul>
-<p>Substitute:</p>
-<p><span id="eqn-2d667de2" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\int_0^2 x\cos(3x^2)\,dx
-&amp;= \frac{1}{6}\int_0^{12} \cos u\,du \\
-&amp;= \frac{1}{6}\mathopen{}\left[\sin u\right]\mathclose{}_0^{12} \\
-&amp;= \frac{\sin 12}{6}
-\end{aligned}
-\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-rayleigh-normal-kernel" class="quarto-xref">Exercise&nbsp;9</a> (Improper Gaussian-kernel integral)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-miller-int-rayleigh-normal-kernel" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Improper Gaussian-kernel integral)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.39.</p>
-<p>Evaluate the improper integral:</p>
-<p><span id="eqn-44e516ac" class="equation-anchor-auto"><span class="math display">\[\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-rayleigh-normal-kernel" class="quarto-xref">Solution&nbsp;9</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-48" class="callout-48-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-miller-int-rayleigh-normal-kernel" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>Let <span class="math inline">\(u = x^2/4\)</span>. Then <span class="math inline">\(du = \frac{x}{2}\,dx\)</span>, so <span class="math inline">\(x\,dx = 2\,du\)</span>.</p>
-<p>Limits:</p>
-<ul>
-<li>As <span class="math inline">\(x \to 0\)</span>: <span class="math inline">\(u \to 0\)</span>.</li>
-<li>As <span class="math inline">\(x \to \infty\)</span>: <span class="math inline">\(u \to \infty\)</span>.</li>
-</ul>
-<p>Substitute:</p>
-<p><span id="eqn-827f34d5" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx
-&amp;= 2\int_0^\infty e^{-u}\,du \\
-&amp;= 2\mathopen{}\left[-e^{-u}\right]\mathclose{}_0^\infty \\
-&amp;= 2\mathopen{}\left(0 - (-1)\right)\mathclose{} \\
-&amp;= 2
-\end{aligned}
-\]</span></span></p>
-<p><em>Remark:</em> Integrals of this structure arise directly in calculating moments and normalization constants for Gaussian and Rayleigh probability distributions.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-by-parts-gaussian" class="quarto-xref">Exercise&nbsp;10</a> (Integration by parts with an exponential factor)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-49" class="callout-49-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-miller-int-by-parts-gaussian" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Integration by parts with an exponential factor)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.40.</p>
-<p>Evaluate the integral:</p>
-<p><span id="eqn-d9f06bac" class="equation-anchor-auto"><span class="math display">\[\int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-by-parts-gaussian" class="quarto-xref">Solution&nbsp;10</a>
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-50" class="callout-50-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="sol-miller-int-by-parts-gaussian" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>Factor the integrand as <span class="math inline">\(x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}\)</span>. Set:</p>
-<p><span id="eqn-0b433651" class="equation-anchor-auto"><span class="math display">\[u = x^2, \qquad dv = x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx\]</span></span></p>
-<p>Then <span class="math inline">\(du = 2x\,dx\)</span> and <span class="math inline">\(v = -{\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\)</span>.</p>
-<p>Using integration by parts (<span class="math inline">\(\int u\,dv = uv - \int v\,du\)</span>):</p>
-<p><span id="eqn-2a039363" class="equation-anchor-auto"><span class="math display">\[\begin{aligned}
-\int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx &amp;= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b - \int_a^b \mathopen{}\left[-{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}(2x\,dx)
-\\
-&amp;= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b + 2\int_a^b x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx
-\\
-&amp;= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b + 2\mathopen{}\left[-{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b
-\\
-&amp;= \mathopen{}\left[-(x^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b
-\\
-&amp;= (a^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{a^2}{2}\right\}\mathclose{}} - (b^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{b^2}{2}\right\}\mathclose{}}
-\end{aligned}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-</section><section id="sec-ftc-densities" class="level1" data-number="6"><h1 data-number="6">
-<span class="header-section-number">6</span> Densities and distribution functions</h1>
+</section><section id="sec-ftc-densities" class="level1" data-number="5"><h1 data-number="5">
+<span class="header-section-number">5</span> Densities and distribution functions</h1>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2728,7 +2429,7 @@ u &amp;= 3(2^2) \\
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-51" class="callout-51-contents callout-collapse collapse show">
+<div id="callout-41" class="callout-41-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-ftc-cdf-pdf" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (CDF and PDF of the exponential distribution)</strong></span> In what follows, <span class="math inline">\(f\)</span> denotes the PDF and <span class="math inline">\(F\)</span> the CDF — the same letters as the antiderivative pair in <a href="./calculus-integration.html#def-antiderivative">Definition&nbsp;1 in Antiderivatives and Integrability</a>, because the FTC will show <span class="math inline">\(F\)</span> is exactly an antiderivative of <span class="math inline">\(f\)</span>.</p>
@@ -2885,19 +2586,19 @@ Figure&nbsp;6: Exponential distribution with <span class="math inline">\({\lambd
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-uniform-convolution" class="quarto-xref">Exercise&nbsp;11</a> (Convolution of two uniform densities)
+<span class="screen-reader-only">Exr</span><a href="#exr-miller-int-uniform-convolution" class="quarto-xref">Exercise&nbsp;6</a> (Convolution of two uniform densities)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
+<div id="callout-42" class="callout-42-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-miller-int-uniform-convolution" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11 (Convolution of two uniform densities)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.41.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Convolution of two uniform densities)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#ref-problifesavercalc" role="doc-biblioref">[4]</a></span>, Question 1.1.41.</p>
 <p>Let <span class="math inline">\(f(x) = \mathbb{1}_{[0, 1]}(x)\)</span> be the indicator of the unit interval:</p>
 <p><span id="eqn-29c51878" class="equation-anchor-auto"><span class="math display">\[f(x) = \begin{cases} 1 &amp; \text{if } x \in [0, 1] \\ 0 &amp; \text{otherwise} \end{cases}\]</span></span></p>
 <p>Evaluate the convolution:</p>
@@ -2908,19 +2609,19 @@ Figure&nbsp;6: Exponential distribution with <span class="math inline">\({\lambd
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-uniform-convolution" class="quarto-xref">Solution&nbsp;11</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-miller-int-uniform-convolution" class="quarto-xref">Solution&nbsp;6</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-53" class="callout-53-contents callout-collapse collapse">
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-miller-int-uniform-convolution" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>The integrand <span class="math inline">\(f(t)f(x - t)\)</span> equals <span class="math inline">\(1\)</span> when both <span class="math inline">\(t \in [0, 1]\)</span> and <span class="math inline">\(x - t \in [0, 1]\)</span>, and equals <span class="math inline">\(0\)</span> otherwise.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The integrand <span class="math inline">\(f(t)f(x - t)\)</span> equals <span class="math inline">\(1\)</span> when both <span class="math inline">\(t \in [0, 1]\)</span> and <span class="math inline">\(x - t \in [0, 1]\)</span>, and equals <span class="math inline">\(0\)</span> otherwise.</p>
 <p>The condition <span class="math inline">\(0 \le x - t \le 1\)</span> rearranges to:</p>
 <p><span id="eqn-d40c49ae" class="equation-anchor-auto"><span class="math display">\[x - 1 \le t \le x\]</span></span></p>
 <p>For this interval to overlap with <span class="math inline">\(t \in [0, 1]\)</span>, we must have <span class="math inline">\(x \ge 0\)</span> and <span class="math inline">\(x - 1 \le 1\)</span>, meaning <span class="math inline">\(0 \le x \le 2\)</span>. Outside <span class="math inline">\([0, 2]\)</span>, <span class="math inline">\((f * f)(x) = 0\)</span>.</p>
@@ -2956,7 +2657,7 @@ Figure&nbsp;6: Exponential distribution with <span class="math inline">\({\lambd
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2965,7 +2666,7 @@ Figure&nbsp;6: Exponential distribution with <span class="math inline">\({\lambd
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
+<div id="callout-44" class="callout-44-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-int-uniform-convolution" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Convolution of two uniform densities)</strong></span> Let <span class="math inline">\(f(x) = \mathbb{1}_{[0, 1]}(x)\)</span> be the indicator of the unit interval. Then for every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
@@ -2982,7 +2683,7 @@ x &amp; \text{if } 0 \le x \le 1 \\
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2991,10 +2692,10 @@ x &amp; \text{if } 0 \le x \le 1 \\
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse">
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#exr-miller-int-uniform-convolution" class="quarto-xref">Exercise&nbsp;11</a>, worked in <a href="#sol-miller-int-uniform-convolution" class="quarto-xref">Solution&nbsp;11</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#exr-miller-int-uniform-convolution" class="quarto-xref">Exercise&nbsp;6</a>, worked in <a href="#sol-miller-int-uniform-convolution" class="quarto-xref">Solution&nbsp;6</a>.</p>
 <p>The integrand <span class="math inline">\(f(t)f(x - t)\)</span> equals <span class="math inline">\(1\)</span> when both <span class="math inline">\(t \in [0, 1]\)</span> and <span class="math inline">\(x - t \in [0, 1]\)</span>, and <span class="math inline">\(0\)</span> otherwise. The second condition is <span class="math inline">\(x - 1 \le t \le x\)</span>, so the integrand is <span class="math inline">\(1\)</span> exactly on the overlap <span class="math inline">\([\max(0, x - 1), \min(1, x)]\)</span>, and the integral is the length of that overlap.</p>
 <ul>
 <li>If <span class="math inline">\(x &lt; 0\)</span> or <span class="math inline">\(x &gt; 2\)</span>, the overlap is empty, so <span class="math inline">\((f * f)(x) = 0\)</span>.</li>
@@ -3005,10 +2706,10 @@ x &amp; \text{if } 0 \le x \le 1 \\
 </div>
 </div>
 </div>
-</section><section id="sec-gamma-function" class="level1" data-number="7"><h1 data-number="7">
-<span class="header-section-number">7</span> The gamma function</h1>
+</section><section id="sec-gamma-function" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> The gamma function</h1>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3017,7 +2718,7 @@ x &amp; \text{if } 0 \le x \le 1 \\
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
+<div id="callout-46" class="callout-46-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-gamma-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Gamma function)</strong></span> The <strong>gamma function</strong> <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined for each <span class="math inline">\(s &gt; 0\)</span> by:</p>
@@ -3060,7 +2761,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3069,7 +2770,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
+<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-gamma-function-one" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (The gamma function at 1)</strong></span> At <span class="math inline">\(s = 1\)</span>, the <a href="#def-gamma-function">gamma function</a> is <span class="math inline">\(1\)</span>:</p>
@@ -3596,6 +3297,18 @@ window.addEventListener("hashchange", function () {
   window.clearTimeout(revealTimer);
   revealEquationHashTarget();
 });
+</script><script>
+(function () {
+  var moved = {"a-negative-integral-of-a-positive-function":"calculus-substitution-parts.html","an-integral-from-two-down-to-zero":"calculus-substitution-parts.html","def-reversed-limits":"calculus-substitution-parts.html","eq-ftc-any-order":"calculus-substitution-parts.html","eq-ftc-any-order-exponential":"calculus-substitution-parts.html","eq-integration-by-parts":"calculus-substitution-parts.html","eq-integration-by-parts-log":"calculus-substitution-parts.html","eq-integration-by-parts-sum":"calculus-substitution-parts.html","eq-reversed-limits":"calculus-substitution-parts.html","eq-reversed-limits-square":"calculus-substitution-parts.html","eq-substitution-falls-and-rises":"calculus-substitution-parts.html","eq-substitution-rule":"calculus-substitution-parts.html","eq-substitution-rule-change":"calculus-substitution-parts.html","exm-ftc-any-order":"calculus-substitution-parts.html","exm-integration-by-parts-log":"calculus-substitution-parts.html","exm-reversed-limits":"calculus-substitution-parts.html","exm-substitution-falls-and-rises":"calculus-substitution-parts.html","exr-miller-int-by-parts-gaussian":"calculus-substitution-parts.html","exr-miller-int-log-substitution":"calculus-substitution-parts.html","exr-miller-int-power-substitution":"calculus-substitution-parts.html","exr-miller-int-rayleigh-normal-kernel":"calculus-substitution-parts.html","exr-miller-int-trig-substitution":"calculus-substitution-parts.html","fig-integration-by-parts":"calculus-substitution-parts.html","fig-substitution":"calculus-substitution-parts.html","improper-gaussian-kernel-integral":"calculus-substitution-parts.html","integration-by-parts-an-integral-moves-the-derivative-from-one-factor-to-the-other":"calculus-substitution-parts.html","integration-by-parts-python":"calculus-substitution-parts.html","integration-by-parts-r":"calculus-substitution-parts.html","integration-by-parts-with-an-exponential-factor":"calculus-substitution-parts.html","lem-ftc-any-order":"calculus-substitution-parts.html","python-1":"calculus-substitution-parts.html","r-1":"calculus-substitution-parts.html","reversed-limits-of-integration":"calculus-substitution-parts.html","sec-integration-by-parts":"calculus-substitution-parts.html","sec-reversed-limits":"calculus-substitution-parts.html","sec-substitution-parts":"calculus-substitution-parts.html","sol-miller-int-by-parts-gaussian":"calculus-substitution-parts.html","sol-miller-int-log-substitution":"calculus-substitution-parts.html","sol-miller-int-power-substitution":"calculus-substitution-parts.html","sol-miller-int-rayleigh-normal-kernel":"calculus-substitution-parts.html","sol-miller-int-trig-substitution":"calculus-substitution-parts.html","substitution-leading-to-a-natural-logarithm":"calculus-substitution-parts.html","substitution-python":"calculus-substitution-parts.html","substitution-r":"calculus-substitution-parts.html","substitution-rule-an-integral-over-the-variable-equals-one-over-the-inner-function":"calculus-substitution-parts.html","substitution-with-a-polynomial-power":"calculus-substitution-parts.html","substitution-with-a-trigonometric-integrand":"calculus-substitution-parts.html","the-inner-function-may-fall-and-then-rise":"calculus-substitution-parts.html","the-integral-is-the-net-change-in-an-antiderivative-for-limits-in-either-order":"calculus-substitution-parts.html","the-integral-of-the-natural-logarithm":"calculus-substitution-parts.html","thm-integration-by-parts":"calculus-substitution-parts.html","thm-substitution-rule":"calculus-substitution-parts.html"};
+  function follow() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id && !document.getElementById(id) && moved[id]) {
+      location.replace(moved[id] + location.hash);
+    }
+  }
+  follow();
+  window.addEventListener('hashchange', follow);
+})();
 </script></section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-accumulation-function"><span class="quarto-xref">Definition&nbsp;1</span> (Accumulation function)</a></li>
@@ -4817,8 +4530,8 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./calculus-integral-test.html" class="pagination-link" aria-label="Comparing Sums with Integrals">
-        <span class="nav-page-text">Comparing Sums with Integrals</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./calculus-substitution-parts.html" class="pagination-link" aria-label="Substitution and Integration by Parts">
+        <span class="nav-page-text">Substitution and Integration by Parts</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
@@ -4852,17 +4565,13 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/integrals-ftc/_sec-integrals-odd-even.qmd &gt;}}</span>
 <span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Substitution and integration by parts {#sec-substitution-parts}</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Densities and distribution functions {#sec-ftc-densities}</span></span>
 <span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/integrals-ftc/_sec-substitution-parts.qmd &gt;}}</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/integrals-ftc/_sec-ftc-densities.qmd &gt;}}</span>
 <span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># Densities and distribution functions {#sec-ftc-densities}</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># The gamma function {#sec-gamma-function}</span></span>
 <span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/integrals-ftc/_sec-ftc-densities.qmd &gt;}}</span>
-<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a><span class="fu"># The gamma function {#sec-gamma-function}</span></span>
-<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/calculus/_sec_calculus_gamma.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include mds/_subfiles/calculus/_sec_calculus_gamma.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

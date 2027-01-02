@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:55:07 (PST)
+Last modified: 2027-01-01 19:25:05 (PST)
 
 # 1 The accumulation function
 
@@ -98,7 +98,7 @@ Last modified: 2027-01-01 18:55:07 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (An accumulation function has the integrand as its derivative wherever the integrand is continuous)** Let $g$ be [Riemann integrable on](calculus-integration.llms.md#def-integrable) $[\alpha, \beta]$, and let $G$ be its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $\alpha$. Let $x$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $[\alpha, \beta]$ at which $g$ is [continuous](calculus-integration.llms.md#def-continuous) ([from one side](calculus-derivatives.llms.md#def-one-sided-limit) only, if $x$ is an [endpoint](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)). Then $G$ is [differentiable at](calculus-derivatives.llms.md#def-differentiable) $x$ ([from that side](calculus-derivatives.llms.md#def-one-sided-derivative) only, at an endpoint), and its [derivative](calculus-derivatives.llms.md#def-derivative) there is the value of the [integrand](calculus-integration.llms.md#def-integrand):
+> **Theorem 1 (An accumulation function has the integrand as its derivative wherever the integrand is continuous)** Let $g$ be [Riemann integrable on](calculus-integration.llms.md#def-integrable) $[\alpha, \beta]$, and let $G$ be its [accumulation function](#def-accumulation-function) from $\alpha$. Let $x$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $[\alpha, \beta]$ at which $g$ is [continuous](calculus-integration.llms.md#def-continuous) ([from one side](calculus-derivatives.llms.md#def-one-sided-limit) only, if $x$ is an [endpoint](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)). Then $G$ is [differentiable at](calculus-derivatives.llms.md#def-differentiable) $x$ ([from that side](calculus-derivatives.llms.md#def-one-sided-derivative) only, at an endpoint), and its [derivative](calculus-derivatives.llms.md#def-derivative) there is the value of the [integrand](calculus-integration.llms.md#def-integrand):
 >
 > $$G'\mathopen{}\left(x\right)\mathclose{} = {g\mathopen{}\left(x\right)\mathclose{}} \tag{4}$$
 >
@@ -137,7 +137,7 @@ Last modified: 2027-01-01 18:55:07 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (The accumulation function of a step has a corner at the jump)** Let $g$ be the function on $[0, 2]$ with ${g\mathopen{}\left(u\right)\mathclose{}} = 0$ for $u< 1$ and ${g\mathopen{}\left(u\right)\mathclose{}} = 1$ for $u\ge 1$. It has a [jump discontinuity](calculus-integration.llms.md#def-jump-discontinuity) at $1$. It is [bounded](algebra-convexity.llms.md#def-bounded), and $1$ is its only discontinuity, so it is [integrable](calculus-integration.llms.md#def-integrable) [\[1, Theorem 6.10\]](#ref-rudin1976principles). Its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
+> **Example 2 (The accumulation function of a step has a corner at the jump)** Let $g$ be the function on $[0, 2]$ with ${g\mathopen{}\left(u\right)\mathclose{}} = 0$ for $u< 1$ and ${g\mathopen{}\left(u\right)\mathclose{}} = 1$ for $u\ge 1$. It has a [jump discontinuity](calculus-integration.llms.md#def-jump-discontinuity) at $1$. It is [bounded](algebra-convexity.llms.md#def-bounded), and $1$ is its only discontinuity, so it is [integrable](calculus-integration.llms.md#def-integrable) [\[1, Theorem 6.10\]](#ref-rudin1976principles). Its [accumulation function](#def-accumulation-function) from $0$ is
 >
 > $${G\mathopen{}\left(x\right)\mathclose{}} = \begin{cases}
 > 0 & \text{if } x\in [0, 1] \\
@@ -187,11 +187,11 @@ Last modified: 2027-01-01 18:55:07 (PST)
 > >
 > > [![Two panels against the input from 0 to 2. The first shows a step that is 0 before 1 and 1 from 1 on. The second shows a line that stays at 0 until 1, turns a corner there, and rises to 1 at the input 2.](calculus-ftc_files/figure-html/ftc-at-jump-code-1.png)](calculus-ftc_files/figure-html/ftc-at-jump-code-1.png "Figure 2: A step and its accumulation function. The open dot marks the value that g approaches from the left at 1, and the filled dot marks {g\mathopen{}\left(1\right)\mathclose{}} = 1.")
 > >
-> > Figure 2: A step and its [accumulation function](calculus-ftc.llms.md#def-accumulation-function). The open dot marks the value that $g$ approaches from the left at $1$, and the filled dot marks ${g\mathopen{}\left(1\right)\mathclose{}} = 1$.
+> > Figure 2: A step and its [accumulation function](#def-accumulation-function). The open dot marks the value that $g$ approaches from the left at $1$, and the filled dot marks ${g\mathopen{}\left(1\right)\mathclose{}} = 1$.
 
 > **NOTE:**
 >
-> **Theorem 2 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. Then the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) $G$ of $g$ from $\alpha$ is [differentiable on](calculus-derivatives.llms.md#def-differentiable) $[\alpha, \beta]$, and its [derivative](calculus-derivatives.llms.md#def-derivative) is $g$:
+> **Theorem 2 (Fundamental Theorem of Calculus, Part 1 (derivative of an integral))** Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$. Then the [accumulation function](#def-accumulation-function) $G$ of $g$ from $\alpha$ is [differentiable on](calculus-derivatives.llms.md#def-differentiable) $[\alpha, \beta]$, and its [derivative](calculus-derivatives.llms.md#def-derivative) is $g$:
 >
 > $$\frac{\partial}{\partial x}{G\mathopen{}\left(x\right)\mathclose{}} = {g\mathopen{}\left(x\right)\mathclose{}},
 > \quad \forall x\in [\alpha, \beta] \tag{9}$$
@@ -211,7 +211,7 @@ Last modified: 2027-01-01 18:55:07 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Let $G$ be the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) of $g$ from $\alpha$, and let $x\in (\alpha, \beta]$.
+> *Proof*. Let $G$ be the [accumulation function](#def-accumulation-function) of $g$ from $\alpha$, and let $x\in (\alpha, \beta]$.
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial x}\int_{\alpha}^{x} {g\mathopen{}\left(u\right)\mathclose{}}\,du
@@ -290,7 +290,7 @@ Last modified: 2027-01-01 18:55:07 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Part 2 allows any antiderivative). By [Theorem 2](#thm-ftc-part1), the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$ is one [antiderivative](calculus-integration.llms.md#def-antiderivative) of $g$. Every other antiderivative gives the same difference in [Equation 13](#eq-ftc-part2).
+> *Remark 2* (Part 2 allows any antiderivative). By [Theorem 2](#thm-ftc-part1), the [accumulation function](#def-accumulation-function) of a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ that is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$ is one [antiderivative](calculus-integration.llms.md#def-antiderivative) of $g$. Every other antiderivative gives the same difference in [Equation 13](#eq-ftc-part2).
 
 > **NOTE:**
 >
@@ -331,7 +331,7 @@ Last modified: 2027-01-01 18:55:07 (PST)
 >
 > **Example 5 (FTC Part 1 visualized: accumulation function for** ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$)
 >
-> Take ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ on $[0, 2]$. For $x\in (0, 2]$, the [accumulation function](calculus-ftc.llms.md#def-accumulation-function) from $0$ is
+> Take ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ on $[0, 2]$. For $x\in (0, 2]$, the [accumulation function](#def-accumulation-function) from $0$ is
 >
 > $$\begin{aligned}
 > {G\mathopen{}\left(x\right)\mathclose{}}
@@ -433,13 +433,13 @@ Last modified: 2027-01-01 18:55:07 (PST)
 > >
 > > [![A parabola that rises from the origin, with a point and a short tangent segment at 1, 1.5 and 2. Each segment is steeper than the one before.](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png)](calculus-ftc_files/figure-html/ftc-part1-right-code-1.png "Figure 4 (b): The accumulation function. The tangent line at each marked x has slope 2x.")
 > >
-> > \(b\) The [accumulation function](calculus-ftc.llms.md#def-accumulation-function). The [tangent line](calculus-derivatives.llms.md#def-tangent-line) at each marked $x$ has [slope](algebra-polynomials.llms.md#def-slope) $2x$.
+> > \(b\) The [accumulation function](#def-accumulation-function). The [tangent line](calculus-derivatives.llms.md#def-tangent-line) at each marked $x$ has [slope](algebra-polynomials.llms.md#def-slope) $2x$.
 > >
-> > Figure 4: The [integrand](calculus-integration.llms.md#def-integrand) ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ and its [accumulation function](calculus-ftc.llms.md#def-accumulation-function) ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$.
+> > Figure 4: The [integrand](calculus-integration.llms.md#def-integrand) ${g\mathopen{}\left(u\right)\mathclose{}} = 2u$ and its [accumulation function](#def-accumulation-function) ${G\mathopen{}\left(x\right)\mathclose{}} = x^2$.
 
 > **NOTE:**
 >
-> *Remark 3* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](calculus-ftc.llms.md#thm-ftc-part1). So the first part here comes second in that book.
+> *Remark 3* (Books number the two parts differently). In Larson and Edwards [\[2, p. 282\]](#ref-larsonCalc11e), the Fundamental Theorem of Calculus is [the evaluation theorem](#thm-ftc-part2), and the Second Fundamental Theorem of Calculus on p. 288 is [the derivative of an integral](#thm-ftc-part1). So the first part here comes second in that book.
 
 The two parts of the FTC together express that **differentiation and integration are inverse operations**:
 
@@ -479,7 +479,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> *Remark 4* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](calculus-ftc.llms.md#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
+> *Remark 4* (The evaluation bracket and the Fundamental Theorem of Calculus). With the [evaluation theorem](#thm-ftc-part2), if $g$ is [continuous on](calculus-integration.llms.md#def-continuous-on-interval) $[\alpha, \beta]$, any [antiderivative](calculus-integration.llms.md#def-antiderivative) $G$ of $g$ on $[\alpha, \beta]$ gives
 >
 > $$\int_{\alpha}^{\beta} {g\mathopen{}\left(u\right)\mathclose{}}\,du= \mathopen{}\left[{G\mathopen{}\left(u\right)\mathclose{}}\right]\mathclose{}_{u=\alpha}^{u=\beta} \tag{20}$$
 
@@ -834,181 +834,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > &= 232
 > \end{aligned}$$
 
-# 5 Substitution and integration by parts
-
-> **NOTE:**
->
-> **Exercise 6 (Substitution leading to a natural logarithm)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.36.
->
-> Evaluate the integral:
->
-> $$\int_0^1 \frac{x}{1 + x^2}\,dx$$
-
-> **NOTE:**
->
-> *Solution 6*. Let $u = 1 + x^2$. Then $du = 2x\,dx$, so $x\,dx = \frac{1}{2}du$.
->
-> Transform the limits of integration:
->
-> - When $x = 0$:
->
->   $$\begin{aligned}
->   u &= 1 + 0^2 \\
->   &= 1.
->   \end{aligned}$$
->
-> - When $x = 1$:
->
->   $$\begin{aligned}
->   u &= 1 + 1^2 \\
->   &= 2.
->   \end{aligned}$$
->
-> Applying the substitution:
->
-> $$\begin{aligned}
-> \int_0^1 \frac{x}{1 + x^2}\,dx
-> &= \frac{1}{2}\int_1^2 \frac{du}{u} \\
-> &= \frac{1}{2}\mathopen{}\left[\log u\right]\mathclose{}_1^2 \\
-> &= \frac{1}{2}(\log 2 - \log 1) \\
-> &= \frac{\log 2}{2}
-> \end{aligned}$$
->
-> *Remark:* When using $u$-substitution with definite integrals, the transformation $x \mapsto u(x)$ must be one-to-one on the domain of integration.
-
-> **NOTE:**
->
-> **Exercise 7 (Substitution with a polynomial power)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.37.
->
-> Evaluate the integral:
->
-> $$\int_0^3 (x^3 + 3x)^8 (x^2 + 1)\,dx$$
-
-> **NOTE:**
->
-> *Solution 7*. Let $u = x^3 + 3x$. Then:
->
-> $$\begin{aligned}
-> du
-> &= (3x^2 + 3)\,dx \\
-> &= 3(x^2 + 1)\,dx \\
-> \implies (x^2 + 1)\,dx
-> &= \frac{du}{3}
-> \end{aligned}$$
->
-> Limits:
->
-> - When $x = 0$: $u = 0$.
->
-> - When $x = 3$:
->
->   $$\begin{aligned}
->   u &= 3^3 + 3(3) \\
->   &= 27 + 9 \\
->   &= 36.
->   \end{aligned}$$
->
-> Substitute:
->
-> $$\begin{aligned}
-> \int_0^3 (x^3 + 3x)^8 (x^2 + 1)\,dx
-> &= \frac{1}{3}\int_0^{36} u^8\,du \\
-> &= \frac{1}{3}\mathopen{}\left[\frac{u^9}{9}\right]\mathclose{}_0^{36} \\
-> &= \frac{36^9}{27}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Exercise 8 (Substitution with a trigonometric integrand)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.38.
->
-> Evaluate the integral:
->
-> $$\int_0^2 x\cos(3x^2)\,dx$$
-
-> **NOTE:**
->
-> *Solution 8*. Let $u = 3x^2$. Then $du = 6x\,dx$, meaning $x\,dx = \frac{du}{6}$.
->
-> Limits:
->
-> - When $x = 0$: $u = 0$.
->
-> - When $x = 2$:
->
->   $$\begin{aligned}
->   u &= 3(2^2) \\
->   &= 12.
->   \end{aligned}$$
->
-> Substitute:
->
-> $$\begin{aligned}
-> \int_0^2 x\cos(3x^2)\,dx
-> &= \frac{1}{6}\int_0^{12} \cos u\,du \\
-> &= \frac{1}{6}\mathopen{}\left[\sin u\right]\mathclose{}_0^{12} \\
-> &= \frac{\sin 12}{6}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Exercise 9 (Improper Gaussian-kernel integral)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.39.
->
-> Evaluate the improper integral:
->
-> $$\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx$$
-
-> **NOTE:**
->
-> *Solution 9*. Let $u = x^2/4$. Then $du = \frac{x}{2}\,dx$, so $x\,dx = 2\,du$.
->
-> Limits:
->
-> - As $x \to 0$: $u \to 0$.
-> - As $x \to \infty$: $u \to \infty$.
->
-> Substitute:
->
-> $$\begin{aligned}
-> \int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx
-> &= 2\int_0^\infty e^{-u}\,du \\
-> &= 2\mathopen{}\left[-e^{-u}\right]\mathclose{}_0^\infty \\
-> &= 2\mathopen{}\left(0 - (-1)\right)\mathclose{} \\
-> &= 2
-> \end{aligned}$$
->
-> *Remark:* Integrals of this structure arise directly in calculating moments and normalization constants for Gaussian and Rayleigh probability distributions.
-
-> **NOTE:**
->
-> **Exercise 10 (Integration by parts with an exponential factor)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.40.
->
-> Evaluate the integral:
->
-> $$\int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx$$
-
-> **NOTE:**
->
-> *Solution 10*. Factor the integrand as $x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}$. Set:
->
-> $$u = x^2, \qquad dv = x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx$$
->
-> Then $du = 2x\,dx$ and $v = -{\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}$.
->
-> Using integration by parts ($\int u\,dv = uv - \int v\,du$):
->
-> $$\begin{aligned}
-> \int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx &= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b - \int_a^b \mathopen{}\left[-{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}(2x\,dx)
-> \\
-> &= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b + 2\int_a^b x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx
-> \\
-> &= \mathopen{}\left[-x^2 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b + 2\mathopen{}\left[-{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b
-> \\
-> &= \mathopen{}\left[-(x^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\right]\mathclose{}_a^b
-> \\
-> &= (a^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{a^2}{2}\right\}\mathclose{}} - (b^2 + 2){\operatorname{exp}\mathopen{}\left\{-\frac{b^2}{2}\right\}\mathclose{}}
-> \end{aligned}$$
-
-# 6 Densities and distribution functions
+# 5 Densities and distribution functions
 
 > **NOTE:**
 >
@@ -1137,7 +963,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> **Exercise 11 (Convolution of two uniform densities)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.41.
+> **Exercise 6 (Convolution of two uniform densities)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.41.
 >
 > Let $f(x) = \mathbb{1}_{[0, 1]}(x)$ be the indicator of the unit interval:
 >
@@ -1151,7 +977,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> *Solution 11*. The integrand $f(t)f(x - t)$ equals $1$ when both $t \in [0, 1]$ and $x - t \in [0, 1]$, and equals $0$ otherwise.
+> *Solution 6*. The integrand $f(t)f(x - t)$ equals $1$ when both $t \in [0, 1]$ and $x - t \in [0, 1]$, and equals $0$ otherwise.
 >
 > The condition $0 \le x - t \le 1$ rearranges to:
 >
@@ -1197,7 +1023,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 11](#exr-miller-int-uniform-convolution), worked in [Solution 11](#sol-miller-int-uniform-convolution).
+> *Proof*. This is the solution to [Exercise 6](#exr-miller-int-uniform-convolution), worked in [Solution 6](#sol-miller-int-uniform-convolution).
 >
 > The integrand $f(t)f(x - t)$ equals $1$ when both $t \in [0, 1]$ and $x - t \in [0, 1]$, and $0$ otherwise. The second condition is $x - 1 \le t \le x$, so the integrand is $1$ exactly on the overlap $[\max(0, x - 1), \min(1, x)]$, and the integral is the length of that overlap.
 >
@@ -1205,7 +1031,7 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > - If $0 \le x \le 1$, the overlap is $[0, x]$, so $(f * f)(x) = \int_0^x 1\,dt = x$.
 > - If $1 < x \le 2$, the overlap is $[x - 1, 1]$, so $(f * f)(x) = \int_{x-1}^1 1\,dt = 2 - x$.
 
-# 7 The gamma function
+# 6 The gamma function
 
 > **NOTE:**
 >

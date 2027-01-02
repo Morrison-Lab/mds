@@ -149,6 +149,10 @@
      "title": "The Fundamental Theorem of Calculus"
     },
     {
+     "page": "calculus-substitution-parts",
+     "title": "Substitution and Integration by Parts"
+    },
+    {
      "page": "calculus-integral-test",
      "title": "Comparing Sums with Integrals"
     },
@@ -3508,6 +3512,46 @@
    "title": "A function is constant on an interval when its derivative is zero there",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "mds/calculus-substitution-parts#def-reversed-limits",
+   "site": "mds",
+   "page": "calculus-substitution-parts",
+   "div": "def-reversed-limits",
+   "kind": "def",
+   "title": "Reversed limits of integration",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "site": "mds",
+   "page": "calculus-substitution-parts",
+   "div": "lem-ftc-any-order",
+   "kind": "lem",
+   "title": "The integral is the net change in an antiderivative for limits in either order",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "site": "mds",
+   "page": "calculus-substitution-parts",
+   "div": "thm-integration-by-parts",
+   "kind": "thm",
+   "title": "Integration by parts: an integral moves the derivative from one factor to the other",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/calculus-substitution-parts#thm-substitution-rule",
+   "site": "mds",
+   "page": "calculus-substitution-parts",
+   "div": "thm-substitution-rule",
+   "kind": "thm",
+   "title": "Substitution rule: an integral over the variable equals one over the inner function",
+   "external": false,
+   "position": 2
   },
   {
    "id": "mds/calculus-taylor-series#def-maclaurin-polynomial",
@@ -7132,6 +7176,122 @@
   [
    "mds/calculus-mean-value-theorem#thm-zero-derivative-constant",
    "mds/calculus-mean-value-theorem#thm-mean-value"
+  ],
+  [
+   "mds/calculus-substitution-parts#def-reversed-limits",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-substitution-parts#def-reversed-limits",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mds/calculus-ftc#thm-ftc-part2"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mds/calculus-integration#def-antiderivative"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-substitution-parts#lem-ftc-any-order",
+   "mds/calculus-substitution-parts#def-reversed-limits"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/calculus-derivatives#thm-product-rule"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/calculus-ftc#cor-ftc-integral-of-deriv"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-integration-by-parts",
+   "mds/calculus-integration#thm-integral-rules"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/algebra-polynomials#def-constant-function"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-ftc#thm-ftc-part2"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-mean-value-theorem#thm-extreme-value-interval"
+  ],
+  [
+   "mds/calculus-substitution-parts#thm-substitution-rule",
+   "mds/calculus-substitution-parts#lem-ftc-any-order"
   ],
   [
    "mds/calculus-taylor-series#def-maclaurin-polynomial",

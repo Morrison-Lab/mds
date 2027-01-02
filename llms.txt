@@ -22,6 +22,7 @@
 - [Comparing Sums with Integrals](https://morrison-lab.github.io/mds/calculus-integral-test.llms.md)
 - [Antiderivatives and Integrability](https://morrison-lab.github.io/mds/calculus-integration.llms.md)
 - [Mean Value Theorem](https://morrison-lab.github.io/mds/calculus-mean-value-theorem.llms.md)
+- [Substitution and Integration by Parts](https://morrison-lab.github.io/mds/calculus-substitution-parts.llms.md)
 - [Taylor Series](https://morrison-lab.github.io/mds/calculus-taylor-series.llms.md)
 - [Calculus](https://morrison-lab.github.io/mds/calculus.llms.md)
 - [Dependency Tree](https://morrison-lab.github.io/mds/dependency-tree.llms.md)
