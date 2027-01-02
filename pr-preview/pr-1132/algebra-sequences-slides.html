@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex">
+<script src="site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Math for Data Science – Monotone Sequences and Subsequences</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script type="text/plain" cookie-consent="tracking">
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VLDZY2T3JF', { 'anonymize_ip': true});
+  </script><script type="text/javascript" charset="UTF-8">
+  document.addEventListener('DOMContentLoaded', function () {
+  cookieconsent.run({
+    "notice_banner_type":"simple",
+    "consent_type":"express",
+    "palette":"light",
+    "language":"en",
+    "page_load_consent_levels":["strictly-necessary"],
+    "notice_banner_reject_button_hide":false,
+    "preferences_center_close_button_hide":false,
+    "website_name":""
+    ,
+  "language":"en"
+    });
+  });
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Monotone Sequences and Subsequences</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2027-01-01 19:04:41 (PST)</p>
+</section><section class="slide level2"></section><section id="sec-monotone-sequences" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Monotone sequences</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="def-non-increasing" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Non-increasing sequence)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> <span class="math inline">\(a_1, a_2, \ldots\)</span> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> is <strong>non-increasing</strong> if each term is at most as large as the one before it <span class="citation" data-cites="wikipedia_sequence wiktionary_nonincreasing"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span id="eq-non-increasing"><span class="math display">\[
+a_{n+1} \le a_n \quad \text{for every } n \in {\mathbb{Z}_{&gt; 0}}
+\tag{1}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="def-monotone-sequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Monotone sequence)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the two conditions it joins are displayed in the definitions it links -->
+<p>A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> is <strong>monotone</strong> if it is <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a> or <a href="#/def-non-increasing">non-increasing</a> <span class="citation" data-cites="wikipedia_sequence wiktionary_monotonic"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="exm-monotone-sequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Two monotone sequences and one that is not)</strong></span> <a href="#/fig-monotone-sequence" class="quarto-xref">Figure&nbsp;1</a> shows three <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequences</a>:</p>
+<ul>
+<li>
+<span class="math inline">\(a_n = 1 - \frac{1}{n}\)</span> is <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a>.</li>
+<li>
+<span class="math inline">\(a_n = \frac{1}{n}\)</span> is <a href="#/def-non-increasing">non-increasing</a>.</li>
+<li>
+<span class="math inline">\(a_n = \frac{(-1)^n}{n}\)</span> is not <a href="#/def-monotone-sequence">monotone</a>. Its first three terms are <span class="math inline">\(-1\)</span>, <span class="math inline">\(\frac{1}{2}\)</span>, and <span class="math inline">\(-\frac{1}{3}\)</span>, which go up and then down.</li>
+</ul>
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>kinds <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="st">"non-decreasing"</span>,</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">"non-increasing"</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"not monotone"</span></span>
+<span id="cb1-5"><a aria-label="5"></a>)</span>
+<span id="cb1-6"><a aria-label="6"></a>sequence_terms <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb1-7"><a aria-label="7"></a>  <span class="at">kind =</span> kinds,</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="at">index =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span></span>
+<span id="cb1-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">kind =</span> <span class="fu">factor</span>(kind, <span class="at">levels =</span> kinds),</span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="at">term =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
+<span id="cb1-13"><a aria-label="13"></a>      kind <span class="sc">==</span> <span class="st">"non-decreasing"</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> index,</span>
+<span id="cb1-14"><a aria-label="14"></a>      kind <span class="sc">==</span> <span class="st">"non-increasing"</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">/</span> index,</span>
+<span id="cb1-15"><a aria-label="15"></a>      <span class="at">.default =</span> (<span class="sc">-</span><span class="dv">1</span>)<span class="sc">^</span>index <span class="sc">/</span> index</span>
+<span id="cb1-16"><a aria-label="16"></a>    )</span>
+<span id="cb1-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-18"><a aria-label="18"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="at">index =</span> <span class="st">"Index, n"</span>,</span>
+<span id="cb1-20"><a aria-label="20"></a>    <span class="at">term =</span> <span class="st">"Term of the sequence"</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  )</span>
+<span id="cb1-22"><a aria-label="22"></a></span>
+<span id="cb1-23"><a aria-label="23"></a>index_ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">12</span>)</span>
+<span id="cb1-24"><a aria-label="24"></a>sequence_terms <span class="sc">|&gt;</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb1-27"><a aria-label="27"></a>    <span class="at">x =</span> index,</span>
+<span id="cb1-28"><a aria-label="28"></a>    <span class="at">y =</span> term</span>
+<span id="cb1-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb1-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> index_ticks) <span class="sc">+</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"kind"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">13</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>sequences <span class="op">=</span> {</span>
+<span id="cb2-5"><a aria-label="5"></a>    <span class="st">"non-decreasing"</span>: [<span class="dv">1</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> indices],</span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="st">"non-increasing"</span>: [<span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> indices],</span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="st">"not monotone"</span>: [(<span class="op">-</span><span class="dv">1</span>) <span class="op">**</span> n <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> indices],</span>
+<span id="cb2-8"><a aria-label="8"></a>}</span>
+<span id="cb2-9"><a aria-label="9"></a></span>
+<span id="cb2-10"><a aria-label="10"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb2-11"><a aria-label="11"></a>    ncols<span class="op">=</span><span class="dv">3</span>, sharey<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb2-12"><a aria-label="12"></a>)</span>
+<span id="cb2-13"><a aria-label="13"></a>panels <span class="op">=</span> sequences.items()</span>
+<span id="cb2-14"><a aria-label="14"></a><span class="cf">for</span> ax, (kind, terms) <span class="kw">in</span> <span class="bu">zip</span>(axes, panels, strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb2-15"><a aria-label="15"></a>    ax.plot(indices, terms, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb2-16"><a aria-label="16"></a>    ax.set_title(kind)</span>
+<span id="cb2-17"><a aria-label="17"></a>    ax.set_xlabel(<span class="st">"Index, n"</span>)</span>
+<span id="cb2-18"><a aria-label="18"></a>    ax.set_xticks([<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">12</span>])</span>
+<span id="cb2-19"><a aria-label="19"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Term of the sequence"</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-monotone-sequence" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-monotone-sequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The first twelve terms of <span class="math inline">\(1 - \frac{1}{n}\)</span> (left), <span class="math inline">\(\frac{1}{n}\)</span> (middle), and <span class="math inline">\(\frac{(-1)^n}{n}\)</span> (right). The first two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequences</a> are <a href="#/def-monotone-sequence">monotone</a>, and the third is not. The horizontal axis is labeled at every fourth <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set" class="cross-site-xref">index</a>, because more labels would overlap.
+</figcaption><div aria-describedby="fig-monotone-sequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/monotone-sequence-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The first twelve terms of 1 - \frac{1}{n} (left), \frac{1}{n} (middle), and \frac{(-1)^n}{n} (right). The first two sequences are monotone, and the third is not. The horizontal axis is labeled at every fourth index, because more labels would overlap."><img data-src="algebra-sequences_files/figure-html/monotone-sequence-r-1.png" alt="Three panels of dots for n from 1 to 12. In the first, the dots rise from 0 toward 1. In the second, they fall from 1 toward 0. In the third, they jump between negative and positive values that shrink toward 0." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/monotone-sequence-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The first twelve terms of 1 - \frac{1}{n} (left), \frac{1}{n} (middle), and \frac{(-1)^n}{n} (right). The first two sequences are monotone, and the third is not. The horizontal axis is labeled at every fourth index, because more labels would overlap."><img data-src="algebra-sequences_files/figure-html/monotone-sequence-python-1.png" alt="Three panels of dots for n from 1 to 12. In the first, the dots rise from 0 toward 1. In the second, they fall from 1 toward 0. In the third, they jump between negative and positive values that shrink toward 0." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="thm-monotone-convergence" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Monotone convergence theorem: a bounded monotone sequence converges)</strong></span> Let <span class="math inline">\((a_n)\)</span> be a <a href="./algebra-convexity.html#def-bounded">bounded</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a> <span class="citation" data-cites="wikipedia_monotone_convergence_theorem"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+<ul>
+<li>
+<p>If <span class="math inline">\((a_n)\)</span> is <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a>, it <a href="./algebra-polynomials.html#def-convergent-sequence">converges</a> to the <a href="./algebra-convexity.html#def-supremum">supremum</a> of its terms:</p>
+<p><span id="eq-monotone-convergence-sup"><span class="math display">\[
+\lim_{n \to \infty} a_n = \sup \mathopen{}\left\{a_n : n \in {\mathbb{Z}_{&gt; 0}}\right\}\mathclose{}
+\tag{2}\]</span></span></p>
+</li>
+<li>
+<p>If <span class="math inline">\((a_n)\)</span> is <a href="#/def-non-increasing">non-increasing</a>, it converges to the <a href="./algebra-convexity.html#def-infimum">infimum</a> of its terms:</p>
+<p><span id="eq-monotone-convergence-inf"><span class="math display">\[
+\lim_{n \to \infty} a_n = \inf \mathopen{}\left\{a_n : n \in {\mathbb{Z}_{&gt; 0}}\right\}\mathclose{}
+\tag{3}\]</span></span></p>
+</li>
+</ul>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose first that <span class="math inline">\((a_n)\)</span> is <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a>. Its terms form a nonempty <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> that is <a href="./algebra-convexity.html#def-bounded-above">bounded above</a>, so they have a <a href="./algebra-convexity.html#def-supremum">supremum</a> <span class="math inline">\(L\)</span>. Let <span class="math inline">\(\varepsilon&gt; 0\)</span>. The supremum is the smallest <a href="./algebra-convexity.html#def-upper-bound">upper bound</a> of the terms, so the smaller number <span class="math inline">\(L - \varepsilon\)</span> is not an upper bound, and some term <span class="math inline">\(a_N\)</span> is larger than <span class="math inline">\(L - \varepsilon\)</span>. For every <span class="math inline">\(n \ge N\)</span>:</p>
+<p><span id="eq-prf-monotone-convergence"><span class="math display">\[
+\begin{aligned}
+L - \varepsilon
+&amp;&lt; a_N
+&amp;&amp; \text{(choice of } N \text{)} \\
+&amp;\le a_n
+&amp;&amp; \text{(the terms never go down)} \\
+&amp;\le L
+&amp;&amp; \text{(} L \text{ is an upper bound)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<!-- check-ball-neighborhoods: allow: this is the condition in the definition of the limit of a sequence -->
+<p>So <span class="math inline">\(\mathopen{}\left|a_n - L\right|\mathclose{} &lt; \varepsilon\)</span> for every <span class="math inline">\(n \ge N\)</span>. By the definition of a <a href="./algebra-polynomials.html#def-sequence-limit">limit</a>, the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> <a href="./algebra-polynomials.html#def-convergent-sequence">converges</a> to <span class="math inline">\(L\)</span>.</p>
+<p>Now suppose that <span class="math inline">\((a_n)\)</span> is <a href="#/def-non-increasing">non-increasing</a>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> <span class="math inline">\((-a_n)\)</span> is non-decreasing and <a href="./algebra-convexity.html#def-bounded">bounded</a>, so it <a href="./algebra-polynomials.html#def-convergent-sequence">converges</a> to the supremum <span class="math inline">\(M\)</span> of its terms. For every <span class="math inline">\(n\)</span>, <span class="math inline">\(\mathopen{}\left|a_n - (-M)\right|\mathclose{} = \mathopen{}\left|(-a_n) - M\right|\mathclose{}\)</span>, so <span class="math inline">\((a_n)\)</span> converges to <span class="math inline">\(-M\)</span>. <a href="./algebra-basics.html#thm-neg-ineq">Negating both sides of an inequality reverses it</a>, so <span class="math inline">\(-M\)</span> is the largest <a href="./algebra-convexity.html#def-lower-bound">lower bound</a> of the terms <span class="math inline">\(a_n\)</span>, which is their <a href="./algebra-convexity.html#def-infimum">infimum</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="exm-monotone-convergence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The sum of the reciprocals of the squares converges)</strong></span> Let <span class="math inline">\(s_n\)</span> be the <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> <span class="math inline">\(\frac{1}{i^2}\)</span>:</p>
+<p><span id="eq-reciprocal-squares"><span class="math display">\[
+s_n \stackrel{\text{def}}{=}\sum_{i=1}^n\frac{1}{i^2}
+\tag{5}\]</span></span></p>
+<p>Each step adds a positive term, so <span class="math inline">\((s_n)\)</span> is <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a>, and every <span class="math inline">\(s_n\)</span> is at least <span class="math inline">\(s_1 = 1\)</span>. For <span class="math inline">\(i \ge 2\)</span>, the term <span class="math inline">\(\frac{1}{i^2}\)</span> is less than <span class="math inline">\(\frac{1}{i - 1} - \frac{1}{i}\)</span>:</p>
+<p><span id="eq-reciprocal-squares-term"><span class="math display">\[
+\begin{aligned}
+\frac{1}{i^2}
+&amp;&lt; \frac{1}{i (i - 1)}
+&amp;&amp; \text{(smaller denominator)} \\
+&amp;= \frac{i - (i - 1)}{i (i - 1)}
+&amp;&amp; \text{(} i - (i - 1) = 1 \text{)} \\
+&amp;= \frac{1}{i - 1} - \frac{1}{i}
+&amp;&amp; \text{(split the fraction)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>Putting <span class="math inline">\(\frac{1}{i - 1} - \frac{1}{i}\)</span> in place of each term after the first gives an <a href="./algebra-convexity.html#def-upper-bound">upper bound</a>:</p>
+<p><span id="eq-reciprocal-squares-telescope"><span class="math display">\[
+s_n \le 1 + \mathopen{}\left(\frac{1}{1} - \frac{1}{2}\right)\mathclose{} + \cdots + \mathopen{}\left(\frac{1}{n - 1} - \frac{1}{n}\right)\mathclose{}
+\tag{7}\]</span></span></p>
+<p>The right-hand side adds each of <span class="math inline">\(\frac{1}{2}, \ldots, \frac{1}{n - 1}\)</span> once and subtracts it once, so only <span class="math inline">\(\frac{1}{1}\)</span> and <span class="math inline">\(\frac{1}{n}\)</span> remain:</p>
+<p><span id="eq-reciprocal-squares-bound"><span class="math display">\[
+s_n \le 1 + 1 - \frac{1}{n}
+\tag{8}\]</span></span></p>
+<p>Since <span class="math inline">\(\frac{1}{n} &gt; 0\)</span>, every <span class="math inline">\(s_n\)</span> is less than <span class="math inline">\(2\)</span>. So <span class="math inline">\((s_n)\)</span> is <a href="./algebra-convexity.html#def-bounded">bounded</a>, and <a href="#/thm-monotone-convergence">it converges</a>. <a href="#/thm-monotone-convergence">That theorem</a> does not give a <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">formula</a> for the <a href="./algebra-polynomials.html#def-sequence-limit">limit</a>. Euler found that it is <span class="math inline">\(\frac{\pi^2}{6} \approx 1.645\)</span> <span class="citation" data-cites="wikipedia_basel_problem"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. <a href="#/fig-monotone-convergence" class="quarto-xref">Figure&nbsp;2</a> shows the partial sums approaching it.</p>
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>partial_sums <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">index =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="at">term =</span> <span class="dv">1</span> <span class="sc">/</span> index<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="at">partial_sum =</span> <span class="fu">cumsum</span>(term)</span>
+<span id="cb3-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="at">index =</span> <span class="st">"Number of terms, n"</span>,</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">partial_sum =</span> <span class="st">"Partial sum"</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  )</span>
+<span id="cb3-10"><a aria-label="10"></a></span>
+<span id="cb3-11"><a aria-label="11"></a>partial_sums <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb3-14"><a aria-label="14"></a>    <span class="at">x =</span> index,</span>
+<span id="cb3-15"><a aria-label="15"></a>    <span class="at">y =</span> partial_sum</span>
+<span id="cb3-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">yintercept =</span> pi<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">6</span>,</span>
+<span id="cb3-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb3-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb3-22"><a aria-label="22"></a>    <span class="at">yintercept =</span> <span class="dv">2</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">linetype =</span> <span class="st">"dotted"</span></span>
+<span id="cb3-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> itertools</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> math</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a>indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">31</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a>terms <span class="op">=</span> [<span class="dv">1</span> <span class="op">/</span> i<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> i <span class="kw">in</span> indices]</span>
+<span id="cb4-8"><a aria-label="8"></a>running_sums <span class="op">=</span> itertools.accumulate(terms)</span>
+<span id="cb4-9"><a aria-label="9"></a>partial_sums <span class="op">=</span> <span class="bu">list</span>(running_sums)</span>
+<span id="cb4-10"><a aria-label="10"></a></span>
+<span id="cb4-11"><a aria-label="11"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-12"><a aria-label="12"></a>ax.axhline(math.pi<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">6</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb4-13"><a aria-label="13"></a>ax.axhline(<span class="dv">2</span>, linestyle<span class="op">=</span><span class="st">":"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb4-14"><a aria-label="14"></a>ax.plot(indices, partial_sums, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb4-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"Number of terms, n"</span>)</span>
+<span id="cb4-16"><a aria-label="16"></a>ax.set_ylabel(<span class="st">"Partial sum"</span>)</span>
+<span id="cb4-17"><a aria-label="17"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-monotone-convergence" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-monotone-convergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The first thirty <a href="./algebra-polynomials.html#def-partial-sum">partial sums</a> of <span class="math inline">\(\frac{1}{i^2}\)</span> (dots). They never go down and stay below the <a href="./algebra-convexity.html#def-upper-bound">upper bound</a> <span class="math inline">\(2\)</span> (dotted <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">line</a>), <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant --> so they <a href="./algebra-polynomials.html#def-convergent-sequence">converge</a>. The dashed line is their <a href="./algebra-polynomials.html#def-sequence-limit">limit</a>, <span class="math inline">\(\frac{\pi^2}{6}\)</span>.
+</figcaption><div aria-describedby="fig-monotone-convergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/monotone-convergence-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The first thirty partial sums of \frac{1}{i^2} (dots). They never go down and stay below the upper bound 2 (dotted line),  so they converge. The dashed line is their limit, \frac{\pi^2}{6}."><img data-src="algebra-sequences_files/figure-html/monotone-convergence-r-3.png" alt="Dots for n from 1 to 30 rise from 1, quickly at first and then slowly, and stay below a dashed line at 1.645. A dotted line at 2 lies above both." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/monotone-convergence-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The first thirty partial sums of \frac{1}{i^2} (dots). They never go down and stay below the upper bound 2 (dotted line),  so they converge. The dashed line is their limit, \frac{\pi^2}{6}."><img data-src="algebra-sequences_files/figure-html/monotone-convergence-python-1.png" alt="Dots for n from 1 to 30 rise from 1, quickly at first and then slowly, and stay below a dashed line at 1.645. A dotted line at 2 lies above both." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-subsequences" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Convergent subsequences</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="def-subsequence" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Subsequence)</strong></span> Let <span class="math inline">\(a_1, a_2, \ldots\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a>, and let <span class="math inline">\(n_1, n_2, \ldots\)</span> be <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> with <span class="math inline">\(n_k &lt; n_{k+1}\)</span> for every <span class="math inline">\(k\)</span>. The <strong>subsequence</strong> of <span class="math inline">\((a_n)\)</span> with <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set" class="cross-site-xref">indices</a> <span class="math inline">\(n_1, n_2, \ldots\)</span> is the sequence of the terms with those indices, in the same order <span class="citation" data-cites="wikipedia_subsequence wiktionary_subsequence"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p><span id="eq-subsequence"><span class="math display">\[
+(a_{n_k}) \stackrel{\text{def}}{=}a_{n_1}, a_{n_2}, a_{n_3}, \ldots
+\tag{9}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="exm-subsequence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The even-numbered terms)</strong></span> Let <span class="math inline">\(a_n = \frac{1}{n}\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set" class="cross-site-xref">indices</a> <span class="math inline">\(n_k = 2k\)</span> give the <a href="#/def-subsequence">subsequence</a> of its even-numbered terms:</p>
+<p><span id="eq-exm-subsequence"><span class="math display">\[
+(a_{n_k}) = \frac{1}{2}, \frac{1}{4}, \frac{1}{6}, \ldots
+\tag{10}\]</span></span></p>
+<p><a href="#/fig-subsequence" class="quarto-xref">Figure&nbsp;3</a> marks them.</p>
+<p>The list <span class="math inline">\(\frac{1}{4}, \frac{1}{2}, \frac{1}{6}, \ldots\)</span> is not a subsequence of <span class="math inline">\((a_n)\)</span>, because its first two terms are in the opposite order.</p>
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>marked_terms <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">index =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">16</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-3"><a aria-label="3"></a>    <span class="at">term =</span> <span class="dv">1</span> <span class="sc">/</span> index,</span>
+<span id="cb5-4"><a aria-label="4"></a>    <span class="at">kind =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb5-5"><a aria-label="5"></a>      index <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb5-6"><a aria-label="6"></a>      <span class="st">"in the subsequence"</span>,</span>
+<span id="cb5-7"><a aria-label="7"></a>      <span class="st">"not in the subsequence"</span></span>
+<span id="cb5-8"><a aria-label="8"></a>    )</span>
+<span id="cb5-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a aria-label="10"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb5-11"><a aria-label="11"></a>    <span class="at">index =</span> <span class="st">"Index, n"</span>,</span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="at">term =</span> <span class="st">"Term of the sequence"</span>,</span>
+<span id="cb5-13"><a aria-label="13"></a>    <span class="at">kind =</span> <span class="st">"Terms"</span></span>
+<span id="cb5-14"><a aria-label="14"></a>  )</span>
+<span id="cb5-15"><a aria-label="15"></a></span>
+<span id="cb5-16"><a aria-label="16"></a>term_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb5-17"><a aria-label="17"></a>marked_terms <span class="sc">|&gt;</span></span>
+<span id="cb5-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-20"><a aria-label="20"></a>    <span class="at">x =</span> index,</span>
+<span id="cb5-21"><a aria-label="21"></a>    <span class="at">y =</span> term,</span>
+<span id="cb5-22"><a aria-label="22"></a>    <span class="at">colour =</span> kind,</span>
+<span id="cb5-23"><a aria-label="23"></a>    <span class="at">shape =</span> kind</span>
+<span id="cb5-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> term_colours) <span class="sc">+</span></span>
+<span id="cb5-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a aria-label="2"></a></span>
+<span id="cb6-3"><a aria-label="3"></a>even_indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">17</span>, <span class="dv">2</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>odd_indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>, <span class="dv">2</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>even_terms <span class="op">=</span> [<span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> even_indices]</span>
+<span id="cb6-6"><a aria-label="6"></a>odd_terms <span class="op">=</span> [<span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> odd_indices]</span>
+<span id="cb6-7"><a aria-label="7"></a></span>
+<span id="cb6-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a>ax.plot(</span>
+<span id="cb6-10"><a aria-label="10"></a>    even_indices, even_terms, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"in the subsequence"</span></span>
+<span id="cb6-11"><a aria-label="11"></a>)</span>
+<span id="cb6-12"><a aria-label="12"></a>ax.plot(</span>
+<span id="cb6-13"><a aria-label="13"></a>    odd_indices,</span>
+<span id="cb6-14"><a aria-label="14"></a>    odd_terms,</span>
+<span id="cb6-15"><a aria-label="15"></a>    <span class="st">"^"</span>,</span>
+<span id="cb6-16"><a aria-label="16"></a>    color<span class="op">=</span><span class="st">"#D55E00"</span>,</span>
+<span id="cb6-17"><a aria-label="17"></a>    label<span class="op">=</span><span class="st">"not in the subsequence"</span>,</span>
+<span id="cb6-18"><a aria-label="18"></a>)</span>
+<span id="cb6-19"><a aria-label="19"></a>ax.set_xlabel(<span class="st">"Index, n"</span>)</span>
+<span id="cb6-20"><a aria-label="20"></a>ax.set_ylabel(<span class="st">"Term of the sequence"</span>)</span>
+<span id="cb6-21"><a aria-label="21"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>, title<span class="op">=</span><span class="st">"Terms"</span>)</span>
+<span id="cb6-22"><a aria-label="22"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-subsequence" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-subsequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The first 16 terms of <span class="math inline">\(\frac{1}{n}\)</span>. The round dots are the even-numbered terms, which form a <a href="#/def-subsequence">subsequence</a>.
+</figcaption><div aria-describedby="fig-subsequence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/subsequence-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The first 16 terms of \frac{1}{n}. The round dots are the even-numbered terms, which form a subsequence."><img data-src="algebra-sequences_files/figure-html/subsequence-r-3.png" alt="Terms 1/n for n from 1 to 16, falling from 1 toward 0. The even-numbered terms, drawn as round dots, are the subsequence. The odd-numbered terms are triangles." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/subsequence-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The first 16 terms of \frac{1}{n}. The round dots are the even-numbered terms, which form a subsequence."><img data-src="algebra-sequences_files/figure-html/subsequence-python-1.png" alt="Terms 1/n for n from 1 to 16, falling from 1 toward 0. The even-numbered terms, drawn as round dots, are the subsequence. The odd-numbered terms are triangles." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="lem-monotone-subsequence" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (Every sequence of real numbers has a monotone subsequence)</strong></span> Let <span class="math inline">\((a_n)\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. Then there are <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(n_1, n_2, \ldots\)</span> with <span class="math inline">\(n_k &lt; n_{k+1}\)</span> for every <span class="math inline">\(k\)</span>, and whose <a href="#/def-subsequence">subsequence</a> is <a href="#/def-monotone-sequence">monotone</a> <span class="citation" data-cites="wikipedia_bolzano_weierstrass_theorem"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
+<p><span id="eq-monotone-subsequence"><span class="math display">\[
+\begin{aligned}
+a_{n_1} \ge a_{n_2} \ge a_{n_3} \ge \cdots
+&amp;\quad \text{or} \\
+a_{n_1} \le a_{n_2} \le a_{n_3} \le \cdots
+\end{aligned}
+\tag{11}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Say that the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-index-set" class="cross-site-xref">index</a> <span class="math inline">\(n\)</span> is a <em>peak</em> if no later term is larger: <span class="math inline">\(a_n \ge a_m\)</span> for every <span class="math inline">\(m &gt; n\)</span>.</p>
+<ul>
+<li>
+<strong>Infinitely many peaks.</strong> Let <span class="math inline">\(n_1, n_2, \ldots\)</span> be the peaks in increasing order. Each <span class="math inline">\(n_k\)</span> is a peak and <span class="math inline">\(n_{k+1}\)</span> comes later, so the term <span class="math inline">\(a_{n_{k+1}}\)</span> is at most as large as <span class="math inline">\(a_{n_k}\)</span>. The <a href="#/def-subsequence">subsequence</a> <span class="math inline">\((a_{n_k})\)</span> is <a href="#/def-non-increasing">non-increasing</a>.</li>
+<li>
+<strong><a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set" class="cross-site-xref">Finitely many</a> peaks, or none.</strong> Let <span class="math inline">\(n_1\)</span> be an index after the last peak. It is not a peak, so a later index <span class="math inline">\(n_2\)</span> has <span class="math inline">\(a_{n_2} &gt; a_{n_1}\)</span>. The index <span class="math inline">\(n_2\)</span> also comes after the last peak, so a later index <span class="math inline">\(n_3\)</span> has <span class="math inline">\(a_{n_3} &gt; a_{n_2}\)</span>. Going on in this way gives a <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a> subsequence.</li>
+</ul>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="exm-peaks" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The peaks of an alternating sequence)</strong></span> Let <span class="math inline">\(a_n = \frac{(-1)^n}{n}\)</span>. <a href="#/fig-peaks" class="quarto-xref">Figure&nbsp;4</a> marks the peaks from <a href="#/lem-monotone-subsequence">the proof</a>:</p>
+<ul>
+<li>When <span class="math inline">\(n\)</span> is even, <span class="math inline">\(a_n = \frac{1}{n}\)</span>. Every later term is smaller, so <span class="math inline">\(n\)</span> is a peak.</li>
+<li>When <span class="math inline">\(n\)</span> is odd, <span class="math inline">\(a_n = -\frac{1}{n}\)</span>. The next term is positive, so <span class="math inline">\(n\)</span> is not a peak.</li>
+</ul>
+<p>There are infinitely many peaks, <span class="math inline">\(2, 4, 6, \ldots\)</span>, and the terms there are a <a href="#/def-non-increasing">non-increasing</a> <a href="#/def-subsequence">subsequence</a>:</p>
+<p><span id="eq-exm-peaks"><span class="math display">\[
+(a_{n_k}) = \frac{1}{2}, \frac{1}{4}, \frac{1}{6}, \ldots
+\tag{12}\]</span></span></p>
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>marked_terms <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">index =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">16</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-3"><a aria-label="3"></a>    <span class="at">term =</span> (<span class="sc">-</span><span class="dv">1</span>)<span class="sc">^</span>index <span class="sc">/</span> index,</span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="at">kind =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>      index <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb7-6"><a aria-label="6"></a>      <span class="st">"peak"</span>,</span>
+<span id="cb7-7"><a aria-label="7"></a>      <span class="st">"not a peak"</span></span>
+<span id="cb7-8"><a aria-label="8"></a>    )</span>
+<span id="cb7-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb7-11"><a aria-label="11"></a>    <span class="at">index =</span> <span class="st">"Index, n"</span>,</span>
+<span id="cb7-12"><a aria-label="12"></a>    <span class="at">term =</span> <span class="st">"Term of the sequence"</span>,</span>
+<span id="cb7-13"><a aria-label="13"></a>    <span class="at">kind =</span> <span class="st">"Terms"</span></span>
+<span id="cb7-14"><a aria-label="14"></a>  )</span>
+<span id="cb7-15"><a aria-label="15"></a></span>
+<span id="cb7-16"><a aria-label="16"></a>term_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb7-17"><a aria-label="17"></a>marked_terms <span class="sc">|&gt;</span></span>
+<span id="cb7-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-20"><a aria-label="20"></a>    <span class="at">x =</span> index,</span>
+<span id="cb7-21"><a aria-label="21"></a>    <span class="at">y =</span> term,</span>
+<span id="cb7-22"><a aria-label="22"></a>    <span class="at">colour =</span> kind,</span>
+<span id="cb7-23"><a aria-label="23"></a>    <span class="at">shape =</span> kind</span>
+<span id="cb7-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> term_colours) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a>even_indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">17</span>, <span class="dv">2</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a>odd_indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>, <span class="dv">2</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>even_terms <span class="op">=</span> [<span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> even_indices]</span>
+<span id="cb8-6"><a aria-label="6"></a>odd_terms <span class="op">=</span> [<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> odd_indices]</span>
+<span id="cb8-7"><a aria-label="7"></a></span>
+<span id="cb8-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-9"><a aria-label="9"></a>ax.plot(even_indices, even_terms, <span class="st">"^"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"peak"</span>)</span>
+<span id="cb8-10"><a aria-label="10"></a>ax.plot(odd_indices, odd_terms, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"not a peak"</span>)</span>
+<span id="cb8-11"><a aria-label="11"></a>ax.set_xlabel(<span class="st">"Index, n"</span>)</span>
+<span id="cb8-12"><a aria-label="12"></a>ax.set_ylabel(<span class="st">"Term of the sequence"</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>, title<span class="op">=</span><span class="st">"Terms"</span>)</span>
+<span id="cb8-14"><a aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-peaks" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-peaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The first 16 terms of <span class="math inline">\(\frac{(-1)^n}{n}\)</span>. No term to the right of a triangle is higher than it, so the triangles mark the peaks.
+</figcaption><div aria-describedby="fig-peaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/peaks-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: The first 16 terms of \frac{(-1)^n}{n}. No term to the right of a triangle is higher than it, so the triangles mark the peaks."><img data-src="algebra-sequences_files/figure-html/peaks-r-3.png" alt="Terms for n from 1 to 16. The peaks, drawn as triangles, are the positive terms at even n, and fall from 1/2 toward 0. The other terms, drawn as round dots, are negative and rise from minus 1 toward 0." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/peaks-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: The first 16 terms of \frac{(-1)^n}{n}. No term to the right of a triangle is higher than it, so the triangles mark the peaks."><img data-src="algebra-sequences_files/figure-html/peaks-python-1.png" alt="Terms for n from 1 to 16. The peaks, drawn as triangles, are the positive terms at even n, and fall from 1/2 toward 0. The other terms, drawn as round dots, are negative and rise from minus 1 toward 0." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="thm-bolzano-weierstrass" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Bolzano–Weierstrass theorem: a bounded sequence has a convergent subsequence)</strong></span> Let <span class="math inline">\((a_n)\)</span> be a <a href="./algebra-convexity.html#def-bounded">bounded</a> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real numbers</a>. Then there are <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integers</a> <span class="math inline">\(n_1, n_2, \ldots\)</span> with <span class="math inline">\(n_k &lt; n_{k+1}\)</span> for every <span class="math inline">\(k\)</span>, and a real number <span class="math inline">\(L\)</span> such that the <a href="#/def-subsequence">subsequence</a> <span class="math inline">\((a_{n_k})\)</span> <a href="./algebra-polynomials.html#def-convergent-sequence">converges</a> to <span class="math inline">\(L\)</span> <span class="citation" data-cites="wikipedia_bolzano_weierstrass_theorem"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
+<p><span id="eq-bolzano-weierstrass"><span class="math display">\[
+\lim_{k \to \infty} a_{n_k} = L
+\tag{13}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/lem-monotone-subsequence">The sequence has a monotone subsequence</a>. The terms of that <a href="#/def-subsequence">subsequence</a> are terms of <span class="math inline">\((a_n)\)</span>, so the subsequence is <a href="./algebra-convexity.html#def-bounded">bounded</a> too. <a href="#/thm-monotone-convergence">A bounded monotone sequence converges</a>, so the subsequence <a href="./algebra-polynomials.html#def-convergent-sequence">converges</a>.</p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit --><div id="exm-bolzano-weierstrass" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (A sequence with two limits inside it)</strong></span> Let <span class="math inline">\(a_n = (-1)^n \mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}\)</span>. Every term lies between <span class="math inline">\(-2\)</span> and <span class="math inline">\(2\)</span>, so the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> is <a href="./algebra-convexity.html#def-bounded">bounded</a>. It <a href="./algebra-polynomials.html#def-divergent-sequence">diverges</a>, because its terms keep jumping between numbers above <span class="math inline">\(1\)</span> and numbers below <span class="math inline">\(-1\)</span>.</p>
+<p><a href="#/thm-bolzano-weierstrass">It still has a convergent subsequence</a>. <a href="#/fig-bolzano-weierstrass" class="quarto-xref">Figure&nbsp;5</a> shows two:</p>
+<ul>
+<li>The even-numbered terms are the numbers <span class="math inline">\(1 + \frac{1}{2k}\)</span>. They are <a href="#/def-non-increasing">non-increasing</a> and <a href="./algebra-polynomials.html#def-convergent-sequence">converge</a> to <span class="math inline">\(1\)</span>.</li>
+<li>The odd-numbered terms are the numbers <span class="math inline">\(-1 - \frac{1}{2k - 1}\)</span>. They are <a href="./algebra-polynomials.html#def-non-decreasing">non-decreasing</a> and converge to <span class="math inline">\(-1\)</span>.</li>
+</ul>
+<p>So different <a href="#/def-subsequence">subsequences</a> can have different <a href="./algebra-polynomials.html#def-sequence-limit">limits</a>.</p>
+<!-- check-literal-math-letters: ignore-file: a is the sequence and n, N, k, i and m index its terms, as in the definitions of a sequence and its limit -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>jumping_terms <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">index =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="at">term =</span> (<span class="sc">-</span><span class="dv">1</span>)<span class="sc">^</span>index <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> index),</span>
+<span id="cb9-4"><a aria-label="4"></a>    <span class="at">parity =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb9-5"><a aria-label="5"></a>      index <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb9-6"><a aria-label="6"></a>      <span class="st">"even-numbered"</span>,</span>
+<span id="cb9-7"><a aria-label="7"></a>      <span class="st">"odd-numbered"</span></span>
+<span id="cb9-8"><a aria-label="8"></a>    )</span>
+<span id="cb9-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb9-11"><a aria-label="11"></a>    <span class="at">index =</span> <span class="st">"Index, n"</span>,</span>
+<span id="cb9-12"><a aria-label="12"></a>    <span class="at">term =</span> <span class="st">"Term of the sequence"</span>,</span>
+<span id="cb9-13"><a aria-label="13"></a>    <span class="at">parity =</span> <span class="st">"Terms"</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  )</span>
+<span id="cb9-15"><a aria-label="15"></a></span>
+<span id="cb9-16"><a aria-label="16"></a>limits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb9-17"><a aria-label="17"></a>term_colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb9-18"><a aria-label="18"></a>jumping_terms <span class="sc">|&gt;</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-21"><a aria-label="21"></a>    <span class="at">x =</span> index,</span>
+<span id="cb9-22"><a aria-label="22"></a>    <span class="at">y =</span> term,</span>
+<span id="cb9-23"><a aria-label="23"></a>    <span class="at">colour =</span> parity,</span>
+<span id="cb9-24"><a aria-label="24"></a>    <span class="at">shape =</span> parity</span>
+<span id="cb9-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb9-27"><a aria-label="27"></a>    <span class="at">yintercept =</span> limits,</span>
+<span id="cb9-28"><a aria-label="28"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb9-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> term_colours) <span class="sc">+</span></span>
+<span id="cb9-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-2"><a aria-label="2"></a></span>
+<span id="cb10-3"><a aria-label="3"></a>even_indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">25</span>, <span class="dv">2</span>)</span>
+<span id="cb10-4"><a aria-label="4"></a>odd_indices <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">24</span>, <span class="dv">2</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a>even_terms <span class="op">=</span> [<span class="dv">1</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> even_indices]</span>
+<span id="cb10-6"><a aria-label="6"></a>odd_terms <span class="op">=</span> [<span class="op">-</span><span class="dv">1</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">/</span> n <span class="cf">for</span> n <span class="kw">in</span> odd_indices]</span>
+<span id="cb10-7"><a aria-label="7"></a></span>
+<span id="cb10-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb10-9"><a aria-label="9"></a>ax.axhline(<span class="dv">1</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a>ax.axhline(<span class="op">-</span><span class="dv">1</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb10-11"><a aria-label="11"></a>ax.plot(</span>
+<span id="cb10-12"><a aria-label="12"></a>    even_indices, even_terms, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"even-numbered"</span></span>
+<span id="cb10-13"><a aria-label="13"></a>)</span>
+<span id="cb10-14"><a aria-label="14"></a>ax.plot(odd_indices, odd_terms, <span class="st">"^"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"odd-numbered"</span>)</span>
+<span id="cb10-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"Index, n"</span>)</span>
+<span id="cb10-16"><a aria-label="16"></a>ax.set_ylabel(<span class="st">"Term of the sequence"</span>)</span>
+<span id="cb10-17"><a aria-label="17"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>, title<span class="op">=</span><span class="st">"Terms"</span>)</span>
+<span id="cb10-18"><a aria-label="18"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-bolzano-weierstrass" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bolzano-weierstrass-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The first 24 terms of <span class="math inline">\((-1)^n \mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> <a href="./algebra-polynomials.html#def-divergent-sequence">diverges</a>, but its even-numbered terms (round dots) <a href="./algebra-polynomials.html#def-convergent-sequence">converge</a> to <span class="math inline">\(1\)</span> and its odd-numbered terms (triangles) converge to <span class="math inline">\(-1\)</span>. The dashed <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">lines</a> are the two <a href="./algebra-polynomials.html#def-sequence-limit">limits</a>. <!-- check-forward-crossrefs: allow: this link only says which sense of "line" is meant -->
+</figcaption><div aria-describedby="fig-bolzano-weierstrass-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/bolzano-weierstrass-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: The first 24 terms of (-1)^n \mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}. The sequence diverges, but its even-numbered terms (round dots) converge to 1 and its odd-numbered terms (triangles) converge to -1. The dashed lines are the two limits. "><img data-src="algebra-sequences_files/figure-html/bolzano-weierstrass-r-3.png" alt="Terms for n from 1 to 24. The even-numbered terms, drawn as round dots, fall from 1.5 toward a dashed line at 1. The odd-numbered terms, drawn as triangles, rise from minus 2 toward a dashed line at minus 1." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="algebra-sequences_files/figure-html/bolzano-weierstrass-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: The first 24 terms of (-1)^n \mathopen{}\left(1 + \frac{1}{n}\right)\mathclose{}. The sequence diverges, but its even-numbered terms (round dots) converge to 1 and its odd-numbered terms (triangles) converge to -1. The dashed lines are the two limits. "><img data-src="algebra-sequences_files/figure-html/bolzano-weierstrass-python-1.png" alt="Terms for n from 1 to 24. The even-numbered terms, drawn as round dots, fall from 1.5 toward a dashed line at 1. The odd-numbered terms, drawn as triangles, rise from minus 2 toward a dashed line at minus 1." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+
+<script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-wikipedia_sequence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Sequence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Sequence">https://en.wikipedia.org/wiki/Sequence</a>
+</div>
+</div>
+<div id="ref-wiktionary_nonincreasing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Nonincreasing — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/nonincreasing">https://en.wiktionary.org/wiki/nonincreasing</a>
+</div>
+</div>
+<div id="ref-wiktionary_monotonic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Monotonic — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/monotonic">https://en.wiktionary.org/wiki/monotonic</a>
+</div>
+</div>
+<div id="ref-wikipedia_monotone_convergence_theorem" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Monotone convergence theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Monotone_convergence_theorem">https://en.wikipedia.org/wiki/Monotone_convergence_theorem</a>
+</div>
+</div>
+<div id="ref-wikipedia_basel_problem" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“<span>Basel</span> problem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Basel_problem">https://en.wikipedia.org/wiki/Basel_problem</a>
+</div>
+</div>
+<div id="ref-wikipedia_subsequence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Subsequence — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Subsequence">https://en.wikipedia.org/wiki/Subsequence</a>
+</div>
+</div>
+<div id="ref-wiktionary_subsequence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Subsequence — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/subsequence">https://en.wiktionary.org/wiki/subsequence</a>
+</div>
+</div>
+<div id="ref-wikipedia_bolzano_weierstrass_theorem" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“<span>Bolzano–Weierstrass</span> theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Bolzano%E2%80%93Weierstrass_theorem">https://en.wikipedia.org/wiki/Bolzano%E2%80%93Weierstrass_theorem</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
+    // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      if (folds.length !== panes.length) {
+        // Quarto hoists the folds in document order and leaves each chunk's output behind in a
+        // code-less `div.cell`. A chunk with several outputs gives several folds with one summary,
+        // so group consecutive folds by language and summary: the i-th group is the i-th chunk.
+        var summary = function (fold) {
+          var s = fold.querySelector("summary");
+          return s ? s.textContent.trim() : "";
+        };
+        var groups = [];
+        folds.forEach(function (fold) {
+          var last = groups[groups.length - 1];
+          var key = language(fold) + "\n" + summary(fold);
+          if (last && last.key === key) {
+            last.folds.push(fold);
+          } else {
+            groups.push({ key: key, folds: [fold] });
+          }
+        });
+        var cells = [];
+        panes.forEach(function (pane) {
+          pane.querySelectorAll("div.cell").forEach(function (cell) {
+            if (!cell.querySelector("details.code-fold, .cell-code")) {
+              cells.push(cell);
+            }
+          });
+        });
+        if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
+          return;
+        }
+        groups.forEach(function (group, i) {
+          var cell = cells[i];
+          var outputs = Array.prototype.slice.call(cell.children);
+          if (outputs.length === group.folds.length) {
+            // One fold per output: put each fold back just above the output it made.
+            group.folds.forEach(function (fold, j) {
+              cell.insertBefore(fold, outputs[j]);
+            });
+          } else {
+            // Otherwise stack the chunk's folds, in order, above all of its output.
+            group.folds.slice().reverse().forEach(function (fold) {
+              cell.insertBefore(fold, cell.firstChild);
+            });
+          }
+        });
+        return;
+      }
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+
+    // Fit each plotly figure made in Python to its tab or slide when that opens.
+    // Plotly draws a figure in a hidden tab at 700 pixels, its default width,
+    // and redraws it only on a window resize, so this sends one when the hidden part appears.
+    // The event reaches each figure's own copy of plotly.js,
+    // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
+    // R's figures need nothing here: htmlwidgets resizes them already.
+    (function () {
+      var refit = function () {
+        var shown = Array.prototype.some.call(
+          document.querySelectorAll(".plotly-graph-div"),
+          function (figure) {
+            return figure.offsetWidth > 0;
+          }
+        );
+        if (shown) {
+          window.dispatchEvent(new Event("resize"));
+        }
+      };
+      // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
+      document.addEventListener("shown.bs.tab", refit);
+      document.addEventListener("slideenter", refit);
+    })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/mds\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+</body></html>
