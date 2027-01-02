@@ -15,7 +15,8 @@ $$
 $$ {#eq-convergent-series}
 
 Otherwise, the series [diverges](#def-divergent-sequence).
-When no term is negative,
-the limit is the same one as in the [definition for non-negative terms](#def-infinite-sum).
+A convergent series with no negative term has the same sum under the [definition for non-negative terms](#def-infinite-sum).
+That definition also gives a sum to a divergent series with no negative term.
+Its sum is $\infty$.
 
 :::
