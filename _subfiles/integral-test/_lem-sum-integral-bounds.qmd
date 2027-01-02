@@ -23,7 +23,7 @@ $$ {#eq-integral-below-sum}
 
 Split $[1, n]$ into the [intervals](@mcs:def-closed-interval) from $k$ to $k + 1$.
 On each one, $\genfn$ is at least its value at the right end and at most its value at the left end.
-The interval goes from $k$ to $k + 1$, so it is $1$ wide.
+The interval is $1$ wide.
 So the [integral](#def-riemann-integral) over it is at least $\genfnf{k + 1}$ and at most $\genfnf{k}$.
 Adding these [bounds](@mcs:def-bound) for $k = 1, \ldots, n - 1$ gives the two [sums](#def-summation).
 

@@ -4,7 +4,7 @@
 #### The powers of a number between $-1$ and $1$ have a finite sum
 
 Let $x$ be a [real number](@mcs:def-real-numbers) whose [absolute value](#def-absolute-value) is less than one, $\abs{x} < 1$.
-Then the [series](#def-infinite-sum) of the [powers](#def-power) of $x$, called a *geometric series*, [converges](#def-convergent-series),
+Then the [geometric series](#def-geometric-series) of the [powers](#def-power) of $x$ [converges](#def-convergent-series),
 and its [sum](#def-infinite-sum) is the [reciprocal](@mcs:def-reciprocal) of $1 - x$
 [@wikipedia_geometric_series]:
 
@@ -13,7 +13,7 @@ $$
 $$ {#eq-geometric-series}
 
 If the absolute value of $x$ is one or more,
-the series [diverges](#def-divergent-sequence).
+the [series](#def-infinite-sum) [diverges](#def-divergent-sequence).
 
 :::
 

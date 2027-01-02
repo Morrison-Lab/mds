@@ -21,12 +21,15 @@ so [the partial sums never go down](#lem-nonneg-series).
 
 Suppose that the [integrals](#def-riemann-integral) have the [upper bound](#def-upper-bound) $M$.
 [The sum without its first value is at most the integral](#lem-sum-integral-bounds).
-So every $s_n$ is at most $\genfnf{1} + M$.
+So every $s_n$ with $n \ge 2$ is at most $\genfnf{1} + M$.
 So [the partial sums converge](#thm-monotone-convergence).
 
-Now suppose that the [series](#def-infinite-sum) [converges](#def-convergent-series), and let $M$ be its [sum](#def-infinite-sum).
+Now suppose that the [series](#def-infinite-sum) [converges](#def-convergent-series),
+and let $M$ be its [sum](#def-infinite-sum).
 [The integral is at most the sum without its last value](#lem-sum-integral-bounds).
 That partial sum is at most $M$.
-So $M$ is an upper bound of the integrals.
+So $M$ is an upper bound of the integrals with $n \ge 2$.
+The integral from $1$ to $1$ is zero,
+and $M$ is not negative.
 
 :::

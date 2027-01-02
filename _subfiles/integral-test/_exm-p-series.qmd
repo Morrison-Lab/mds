@@ -3,7 +3,8 @@
 :::{#exm-p-series}
 #### The sum of the reciprocals of a power
 
-Let $p > 0$, and let $\genfnf{x} = x^{-p}$.
+Let $p > 0$.
+Let $\genfnf{x} = x^{-p}$.
 When $p = 1$,
 the [series](#def-infinite-sum) of the values is the [harmonic series](#exm-harmonic-series),
 which [diverges](#def-divergent-sequence).

@@ -28,6 +28,14 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/power-series/_def-geometric-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-repeating-decimal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/power-series/_thm-geometric-series.qmd >}}
 
 {{< slidebreak >}}

@@ -1,13 +1,12 @@
 <!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
 
 :::{#exm-geometric-series}
-#### A decimal that repeats
+#### A repeating decimal is a fraction
 
 <!-- no-figure: after two terms the partial sums differ from the limit by less than a pixel -->
 
-In $0.121212\ldots$, two digits repeat.
-Each pair of digits is worth $\frac{1}{100}$ of the pair before it.
-So the number is $\frac{12}{100}$ times a [geometric series](#thm-geometric-series) with $x = \frac{1}{100}$:
+The number $0.121212\ldots$ is [a geometric series](#exm-repeating-decimal).
+It is $\frac{12}{100}$ times the [series](#def-infinite-sum) of the [powers](#def-power) of $\frac{1}{100}$:
 
 $$
 \ba

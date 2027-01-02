@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: k indexes the terms of a series -->
+
+:::{#exm-repeating-decimal}
+#### A decimal that repeats
+
+<!-- no-figure: after two terms the partial sums differ from the limit by less than a pixel -->
+
+In $0.121212\ldots$, two digits repeat.
+Each pair of digits is worth $\frac{1}{100}$ of the pair before it.
+So the number is a [geometric series](#def-geometric-series) with first term $\frac{12}{100}$ and [ratio](#def-ratio) $\frac{1}{100}$:
+
+$$
+0.121212\ldots = \sumfrom{k}{0}{\infty} \frac{12}{100} \paren{\frac{1}{100}}^k
+$$ {#eq-repeating-decimal-series}
+
+:::

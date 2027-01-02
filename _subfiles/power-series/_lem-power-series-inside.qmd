@@ -33,7 +33,7 @@ $$
 \ea
 $$ {#eq-prf-power-series-inside}
 
-The [series](#def-infinite-sum) of the terms $M q^k$ is $M$ times a [geometric series](#thm-geometric-series),
+The [series](#def-infinite-sum) of the terms $M q^k$ is $M$ times a [geometric series](#def-geometric-series),
 so it [converges](#def-convergent-series).
 So [the series of the smaller terms](#thm-comparison-test) $\abs{c_k x^k}$ converges too.
 
