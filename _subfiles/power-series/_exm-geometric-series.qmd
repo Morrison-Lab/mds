@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#exm-geometric-series}
+#### A repeating decimal is a fraction
+
+<!-- no-figure: after two terms the partial sums differ from the limit by less than a pixel -->
+
+The number $0.121212\ldots$ is [a geometric series](#exm-repeating-decimal).
+It is $\frac{12}{100}$ times the [series](#def-infinite-sum) of the [powers](#def-power) of $\frac{1}{100}$:
+
+$$
+\ba
+0.121212\ldots
+&= \frac{12}{100} \cd \frac{1}{1 - \frac{1}{100}}
+\\
+&= \frac{4}{33}
+\ea
+$$ {#eq-repeating-decimal}
+
+Every decimal that repeats is a [fraction](#def-quotient) of two [integers](@mcs:def-integers), by the same steps.
+
+:::

@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#exm-radius-endpoints}
+#### The theorem leaves out the two ends
+
+The [power series](#def-power-series) in @eq-log-series [converges](#def-convergent-series) at $x = -1$.
+At $x = 1$ it is the [harmonic series](#exm-harmonic-series),
+which [diverges](#def-divergent-sequence).
+[A series diverges outside its radius and converges inside it](#thm-radius-of-convergence).
+So the [radius of convergence](#def-radius-of-convergence) is exactly $1$.
+Both ends of the [interval](@mcs:def-interval) are at distance $1$ from zero,
+and the series converges at only one of them.
+@fig-radius-endpoints shows the [partial sums](#def-partial-sum) at both ends, at one [point](@lads:def-real-coordinate-space) inside, and at one outside. <!-- check-forward-crossrefs: allow: this link only says which sense of "point" is meant -->
+
+{{< include /mds/_subfiles/power-series/_fig-radius-endpoints.qmd >}}
+
+:::

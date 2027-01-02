@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#exm-power-series}
+#### Polynomials that grow without end
+
+Let every [coefficient](#def-polynomial-coefficient) be $1$.
+Then the [power series](#def-power-series) is
+
+$$
+\sumfrom{k}{0}{\infty} x^k = 1 + x + x^2 + x^3 + \cdots
+$$ {#eq-all-ones}
+
+Its [partial sums](#def-partial-sum) are [polynomials](#def-polynomial): $1$, then $1 + x$, then $1 + x + x^2$, and so on.
+@fig-geometric-polynomials shows three of them.
+Between $-1$ and $1$ they close in on one curve.
+To the left of $-1$ they move apart.
+
+{{< include /mds/_subfiles/power-series/_fig-geometric-polynomials.qmd >}}
+
+:::

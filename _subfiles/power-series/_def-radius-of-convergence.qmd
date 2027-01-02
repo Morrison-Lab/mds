@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#def-radius-of-convergence}
+#### Radius of convergence
+
+The **radius of convergence** of a [power series](#def-power-series) with [coefficients](#def-polynomial-coefficient) $c_0, c_1, \ldots$ is the [supremum](#def-supremum) of the [absolute values](#def-absolute-value) of the numbers $x$ at which it [converges](#def-convergent-series)
+[@wikipedia_radius_of_convergence; @wiktionary_radius_of_convergence]:
+
+$$
+R \eqdef \sup \cb{\abs{x} : \sumfrom{k}{0}{\infty} c_k x^k \text{ converges}}
+$$ {#eq-radius-of-convergence}
+
+When these absolute values have no [upper bound](#def-upper-bound),
+$R$ is $\infty$.
+
+:::

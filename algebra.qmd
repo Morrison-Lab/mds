@@ -21,6 +21,8 @@ The algebra notes are split across these pages:
   the [monotone convergence theorem](#thm-monotone-convergence) and the [Bolzano--Weierstrass theorem](#thm-bolzano-weierstrass). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Convergence of Series](algebra-series.qmd) page:
   the [comparison test](#thm-comparison-test) and [absolute convergence](#thm-absolute-convergence). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
+- The [Power Series](algebra-power-series.qmd) page:
+  the [geometric series](#def-geometric-series) and the [radius of convergence](#def-radius-of-convergence). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 - The [Exponentials and Logarithms](algebra-exponentials.qmd) page:
   exponentials and logarithms.
 - The [Trigonometry](algebra-trigonometry.qmd) page:

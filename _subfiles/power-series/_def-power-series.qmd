@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#def-power-series}
+#### Power series
+
+Let $c_0, c_1, \ldots$ be a [sequence](@mcs:def-sequence) of [real numbers](@mcs:def-real-numbers),
+and let $x$ be a real number.
+A **power series** in $x$ is a [series](#def-infinite-sum) whose terms are the [powers](#def-power) of $x$ times the numbers $c_k$
+[@wikipedia_power_series; @wiktionary_power_series]:
+
+$$
+f(x) \eqdef \sumfrom{k}{0}{\infty} c_k x^k
+$$ {#eq-power-series}
+
+The numbers $c_k$ are its [coefficients](#def-polynomial-coefficient), as in a [polynomial](#def-polynomial).
+
+:::

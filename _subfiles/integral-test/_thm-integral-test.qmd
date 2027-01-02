@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: f is a function and x its argument, n and i index the terms of a sum, s is a partial sum, p is the exponent in the terms, and M is a bound -->
+
+:::{#thm-integral-test}
+#### Integral test: a series of non-increasing values converges exactly when the integrals stay bounded
+
+Let $\genfn$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[1, n]$ [for every](@mcs:def-universal-quantifier) $n$, is never negative, and never goes up.
+Then the [series](#def-infinite-sum) of the values $\genfnf{1}, \genfnf{2}, \ldots$ [converges](#def-convergent-series) [if and only if](@mcs:def-iff) the [integrals](#def-riemann-integral) from $1$ to $n$ have one [upper bound](#def-upper-bound) $M$ for every $n$
+[@wikipedia_integral_test]:
+
+$$
+\int_1^n \genfnf{x} \, \diffl x \le M \quad \text{for every } n
+$$ {#eq-integral-test}
+
+:::
+
+::: proof
+
+Let $s_n$ be the [partial sums](#def-partial-sum) of the values.
+No value is negative,
+so [the partial sums never go down](#lem-nonneg-series).
+
+Suppose that the [integrals](#def-riemann-integral) have the [upper bound](#def-upper-bound) $M$.
+[The sum without its first value is at most the integral](#lem-sum-integral-bounds).
+So every $s_n$ with $n \ge 2$ is at most $\genfnf{1} + M$.
+So [the partial sums converge](#thm-monotone-convergence).
+
+Now suppose that the [series](#def-infinite-sum) [converges](#def-convergent-series),
+and let $M$ be its [sum](#def-infinite-sum).
+[The integral is at most the sum without its last value](#lem-sum-integral-bounds).
+That partial sum is at most $M$.
+So $M$ is an upper bound of the integrals with $n \ge 2$.
+The integral from $1$ to $1$ is zero,
+and $M$ is not negative.
+
+:::

@@ -1,0 +1,35 @@
+---
+title: "Comparing Sums with Integrals"
+format:
+  html: default
+  revealjs:
+    output-file: calculus-integral-test-slides.html
+  pdf:
+    output-file: calculus-integral-test-handout.pdf
+  docx:
+    output-file: calculus-integral-test.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Bounds on a sum {#sec-sum-integral-bounds}
+
+{{< include /mds/_subfiles/integral-test/_lem-sum-integral-bounds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/integral-test/_exm-harmonic-growth.qmd >}}
+
+# Integral test {#sec-integral-test}
+
+{{< include /mds/_subfiles/integral-test/_thm-integral-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/integral-test/_exm-p-series.qmd >}}

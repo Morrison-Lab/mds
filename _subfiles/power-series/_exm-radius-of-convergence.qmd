@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+:::{#exm-radius-of-convergence}
+#### Three radii
+
+The [factorials](@mcs:def-factorial) $k!$ give [power series](#def-power-series) with the smallest and the largest [radius of convergence](#def-radius-of-convergence).
+
+- **Every [coefficient](#def-polynomial-coefficient) is $1$:** [the series converges](#thm-geometric-series) when $\abs{x} < 1$ and [diverges](#def-divergent-sequence) otherwise.
+  So $R = 1$.
+- **The coefficients are $k!$:** the term $k! \, x^k$ is $k x$ times the term before it.
+  Unless $x$ is zero,
+  $k \abs{x}$ is more than $1$ from some $k$ on,
+  and the terms then move away from zero.
+  So [the series diverges](#lem-terms-vanish) at every $x$ other than zero.
+  So $R = 0$.
+- **The coefficients are $\frac{1}{k!}$:** the term $\frac{x^k}{k!}$ is $\frac{x}{k}$ times the term before it.
+  From some $k$ on, each term is at most half the size of the one before it.
+  So [a comparison](#thm-comparison-test) with the [powers](#def-power) of $\frac{1}{2}$ shows that the series [converges](#def-convergent-series) at every $x$.
+  So $R = \infty$.
+
+@fig-term-sizes shows the terms of all three at $x = \frac{1}{2}$.
+
+{{< include /mds/_subfiles/power-series/_fig-term-sizes.qmd >}}
+
+:::

@@ -1,0 +1,105 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+::: {#fig-geometric-polynomials}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: geometric-polynomials-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Curves over x from -1.2 to 0.8. Sums of 2, 4 and 8 terms lie
+#|   ever closer to a solid curve between -1 and 0.8. Near 0.8 the
+#|   sum of 8 terms is still below it. Left of -1 the solid curve
+#|   stops, and the sum of 8 terms falls away from the others.
+x_grid <- seq(
+  -1.2,
+  0.8,
+  by = 0.01
+)
+count_rows <- tibble::tribble(
+  ~terms, ~curve,
+  2, "2 terms",
+  4, "4 terms",
+  8, "8 terms"
+)
+polynomial_rows <- tibble::tibble(x = x_grid) |>
+  dplyr::cross_join(count_rows) |>
+  dplyr::mutate(height = (1 - x^terms) / (1 - x))
+limit_rows <- tibble::tibble(x = x_grid) |>
+  dplyr::filter(x > -1) |>
+  dplyr::mutate(
+    height = 1 / (1 - x),
+    curve = "limit"
+  )
+curve_colours <- c("#E69F00", "#0072B2", "#CC3377", "black")
+curve_types <- c("dotted", "dashed", "dotdash", "solid")
+polynomial_rows |>
+  dplyr::bind_rows(limit_rows) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    height = "Sum",
+    curve = "Curve"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height,
+    colour = curve,
+    linetype = curve
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(values = curve_colours) +
+  ggplot2::scale_linetype_manual(values = curve_types) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: geometric-polynomials-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Curves over x from -1.2 to 0.8. Sums of 2, 4 and 8 terms lie
+#|   ever closer to a solid curve between -1 and 0.8. Near 0.8 the
+#|   sum of 8 terms is still below it. Left of -1 the solid curve
+#|   stops, and the sum of 8 terms falls away from the others.
+import matplotlib.pyplot as plt
+
+x_grid = [step / 100 for step in range(-120, 81)]
+curve_styles = {
+    2: (":", "#E69F00"),
+    4: ("--", "#0072B2"),
+    8: ("-.", "#CC3377"),
+}
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+for terms, (line_style, colour) in curve_styles.items():
+    heights = [(1 - x**terms) / (1 - x) for x in x_grid]
+    curve_label = f"{terms} terms"
+    ax.plot(
+        x_grid,
+        heights,
+        linestyle=line_style,
+        color=colour,
+        label=curve_label,
+    )
+inside = [x for x in x_grid if x > -1]
+limits = [1 / (1 - x) for x in inside]
+ax.plot(inside, limits, color="black", label="limit")
+ax.set_xlabel("Value of x")
+ax.set_ylabel("Sum")
+fig.legend(loc="outside lower center", ncols=4)
+plt.show()
+```
+
+:::
+
+The [sums](#def-summation) of the first two, four, and eight terms of $1 + x + x^2 + \cdots$,
+and their [limit](#def-sequence-limit) for $x$ between $-1$ and $1$.
+
+:::

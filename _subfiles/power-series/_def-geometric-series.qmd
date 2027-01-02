@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: a is the first term, x is the number that each term is multiplied by, and k indexes the terms -->
+
+:::{#def-geometric-series}
+#### Geometric series
+
+<!-- no-figure: the name is about ratios of numbers, not about a shape -->
+
+Let $a$ and $x$ be [real numbers](@mcs:def-real-numbers).
+The **geometric series** with first term $a$ and [ratio](#def-ratio) $x$ is the [series](#def-infinite-sum) that starts at $a$,
+with each later term $x$ times the one before it
+[@wikipedia_geometric_series; @wiktionary_geometric_series]:
+
+$$
+\sumfrom{k}{0}{\infty} a x^k \eqdef a + a x + a x^2 + \cdots
+$$ {#eq-def-geometric-series}
+
+:::

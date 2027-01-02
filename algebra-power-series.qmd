@@ -1,0 +1,67 @@
+---
+title: "Power Series"
+format:
+  html: default
+  revealjs:
+    output-file: algebra-power-series-slides.html
+  pdf:
+    output-file: algebra-power-series-handout.pdf
+  docx:
+    output-file: algebra-power-series.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- "matplotlib"
+reticulate::py_require(py_packages)
+```
+
+# Sums of powers {#sec-sums-of-powers}
+
+{{< include /mds/_subfiles/power-series/_def-power-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-power-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_def-geometric-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-repeating-decimal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_thm-geometric-series.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-geometric-series.qmd >}}
+
+# Radius of convergence of a power series {#sec-radius-of-convergence}
+
+{{< include /mds/_subfiles/power-series/_lem-power-series-inside.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-power-series-inside.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_def-radius-of-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-radius-of-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_thm-radius-of-convergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/power-series/_exm-radius-endpoints.qmd >}}

@@ -1,0 +1,99 @@
+<!-- check-literal-math-letters: ignore-file: x is a real variable, c and a are sequences, k and n index their terms, s is a partial sum, q and M are numbers that bound the terms, and R is the radius of convergence -->
+
+::: {#fig-term-sizes}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: term-sizes-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 4
+#| fig-alt: >-
+#|   Three lines of term sizes on a log axis, for k from 0 to 12. With
+#|   coefficients 1 the line falls steadily. With 1 over k factorial
+#|   it falls ever faster. With k factorial it dips to 0.5, then
+#|   rises past 100000.
+power_column <- rep(
+  0:12,
+  times = 3
+)
+coefficient_names <- c("1", "k!", "1/k!")
+name_column <- rep(
+  coefficient_names,
+  each = 13
+)
+term_sizes <- tibble::tibble(
+  k = power_column,
+  coefficient = name_column
+) |>
+  dplyr::mutate(
+    size = dplyr::case_match(
+      coefficient,
+      "1" ~ 0.5^k,
+      "k!" ~ factorial(k) * 0.5^k,
+      "1/k!" ~ 0.5^k / factorial(k)
+    )
+  ) |>
+  labelled::set_variable_labels(
+    k = "Power, k",
+    size = "Size of the term",
+    coefficient = "Coefficient"
+  )
+term_sizes |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = k,
+    y = size,
+    colour = coefficient,
+    shape = coefficient
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_y_log10() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: term-sizes-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Three lines of term sizes on a log axis, for k from 0 to 12. With
+#|   coefficients 1 the line falls steadily. With 1 over k factorial
+#|   it falls ever faster. With k factorial it dips to 0.5, then
+#|   rises past 100000.
+import math
+
+import matplotlib.pyplot as plt
+
+powers = range(13)
+factorials = [math.factorial(k) for k in powers]
+halves = [0.5**k for k in powers]
+term_sizes = {
+    "1": halves,
+    "k!": [halves[k] * factorials[k] for k in powers],
+    "1/k!": [halves[k] / factorials[k] for k in powers],
+}
+markers = ["o", "^", "s"]
+named_sizes = term_sizes.items()
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+for (name, sizes), marker in zip(named_sizes, markers, strict=True):
+    ax.plot(powers, sizes, marker=marker, label=name)
+ax.set_yscale("log")
+ax.set_xlabel("Power, k")
+ax.set_ylabel("Size of the term")
+fig.legend(loc="outside lower center", ncols=3, title="Coefficient")
+plt.show()
+```
+
+:::
+
+The terms of three [power series](#def-power-series) at $x = \frac{1}{2}$, on a [log](#def-logarithm) axis. <!-- check-forward-crossrefs: allow: the log axis only sets how the sizes are drawn -->
+With the [coefficients](#def-polynomial-coefficient) $k!$, the terms stop falling and grow.
+
+:::
