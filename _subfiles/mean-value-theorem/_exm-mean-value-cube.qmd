@@ -4,7 +4,7 @@
 #### A tangent line with the slope of the whole climb
 
 Let $f(x) = x^3$ on $[0, 2]$.
-Its [average rate of change](#def-average-rate-of-change) is
+Its [average rate of change](#def-difference-quotient) is
 
 $$
 \frac{f(2) - f(0)}{2 - 0} = 4.

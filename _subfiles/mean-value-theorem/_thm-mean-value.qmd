@@ -5,7 +5,7 @@
 
 Let $f$ be a [function](@mcs:def-function) that is [continuous on](#def-continuous-on-interval) $[a, b]$
 and [differentiable at](#def-differentiable) every number strictly between $a$ and $b$.
-Then there is a number $c$ strictly between $a$ and $b$ where the [derivative](#def-derivative) of $f$ is its [average rate of change](#def-average-rate-of-change) over $[a, b]$
+Then there is a number $c$ strictly between $a$ and $b$ where the [derivative](#def-derivative) of $f$ is its [average rate of change](#def-difference-quotient) over $[a, b]$
 [@wikipedia_mean_value_theorem]:
 
 $$
