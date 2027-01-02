@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, x is its argument, L is the limit, and N is a bound on x -->
+
+:::{#def-limit-at-infinity}
+#### Limit of a function at infinity
+
+Let $f$ be a [function](@mcs:def-function) that is defined at every number past some number.
+A [real number](@mcs:def-real-numbers) $L$ is the **limit at infinity** of $f$,
+denoted $\lim_{x \to \infty} f(x) = L$,
+if [for every](@mcs:def-universal-quantifier) $\tolout > 0$ there is a number $N$ with
+[@wikipedia_limit_of_a_function]
+
+$$
+f(x) \in \ball{L}{\tolout}, \quad \all x > N.
+$$ {#eq-limit-at-infinity}
+
+So past $N$, every value of $f$ is less than $\tolout$ away from $L$.
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this phrase -->
+
+:::

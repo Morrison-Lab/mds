@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: x is the variable of integration -->
+
+:::{#exm-improper-comparison}
+#### The bell curve has a finite area
+
+<!-- no-figure: the example only bounds one number -->
+
+No [formula](@mcs:def-closed-form-expression) built from the usual [functions](@mcs:def-function) is an [antiderivative](#def-antiderivative) of $\ef{-x^2}$.
+For $x \ge 1$, its values are at most $\ef{-x}$,
+because $x^2 \ge x$ there.
+The [improper integral](#def-improper-integral) of $\ef{-x}$ from $1$ to infinity is $\ef{-1}$.
+So [the one for the bell curve exists](#thm-improper-comparison):
+
+$$
+\int_1^\infty \ef{-x^2} \, \diffl x \le \ef{-1}
+$$ {#eq-improper-comparison-bell}
+
+:::

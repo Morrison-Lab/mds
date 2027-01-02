@@ -15,7 +15,3 @@
 {{< slidebreak >}}
 
 {{< include /mds/_subfiles/calculus-review/_exr-miller-int-trig-substitution.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/calculus-review/_exr-miller-int-rayleigh-normal-kernel.qmd >}}

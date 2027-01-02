@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: u and v are functions, and x is their argument -->
+
+:::{#exm-improper-by-parts}
+#### An exponential factor makes the area under a growing line finite
+
+<!-- no-figure: the example computes one number -->
+
+Let $u(x) = x$ and let $v(x) = -\ef{-x}$.
+Their product goes to zero,
+because the [exponential function](#def-exponential-function) grows faster than $x$.
+So [integration by parts](#thm-improper-by-parts) gives
+
+$$
+\ba
+\int_0^\infty x \ef{-x} \, \diffl x
+&= 0 - 0 + \int_0^\infty \ef{-x} \, \diffl x
+\\
+&= 1
+\ea
+$$ {#eq-improper-by-parts-exponential}
+
+:::

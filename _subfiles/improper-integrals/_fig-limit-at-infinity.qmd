@@ -1,0 +1,86 @@
+<!-- check-literal-math-letters: ignore-file: x is the argument, and N is a bound on it -->
+
+::: {#fig-limit-at-infinity}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: limit-at-infinity-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A curve rises from 0 at x = 0 toward 1 and flattens. A gray band
+#|   covers heights from 0.9 to 1.1. The curve enters the band at a
+#|   dashed vertical line near x = 2.3 and stays inside it.
+tolerance <- 0.1
+x_bound <- -log(tolerance)
+x_grid <- seq(
+  0,
+  6,
+  by = 0.01
+)
+tibble::tibble(
+  x = x_grid,
+  height = 1 - exp(-x)
+) |>
+  labelled::set_variable_labels(
+    x = "Value of x",
+    height = "Value of f"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = height
+  ) +
+  ggplot2::annotate(
+    geom = "rect",
+    xmin = 0,
+    xmax = 6,
+    ymin = 1 - tolerance,
+    ymax = 1 + tolerance,
+    fill = "gray80"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    xintercept = x_bound,
+    linetype = "dashed"
+  )
+```
+
+### Python
+
+```{python}
+#| label: limit-at-infinity-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A curve rises from 0 at x = 0 toward 1 and flattens. A gray band
+#|   covers heights from 0.9 to 1.1. The curve enters the band at a
+#|   dashed vertical line near x = 2.3 and stays inside it.
+import math
+
+import matplotlib.pyplot as plt
+
+tolerance = 0.1
+x_bound = -math.log(tolerance)
+x_grid = [step / 100 for step in range(601)]
+heights = [1 - math.exp(-x) for x in x_grid]
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.axhspan(1 - tolerance, 1 + tolerance, color="lightgray")
+ax.plot(x_grid, heights, color="black")
+ax.axvline(x_bound, color="black", linestyle="--")
+ax.set_xlabel("Value of x")
+ax.set_ylabel("Value of f")
+plt.show()
+```
+
+:::
+
+The [function](@mcs:def-function) $1 - \ef{-x}$.
+To the right of the dashed mark,
+its values stay within $0.1$ of $1$ (gray band).
+
+:::

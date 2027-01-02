@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, x is the variable of integration, and b is a limit of integration -->
+
+:::{#exm-improper-integral-real-line}
+#### Two infinite areas do not cancel out
+
+Let $f(x) = \frac{x}{1 + x^2}$.
+It is an [odd function](#def-odd-function),
+so [its integral from $-b$ to $b$ is zero](#thm-integral-odd-function) [for every](@mcs:def-universal-quantifier) $b$.
+Its [integral over the real line](#def-improper-integral-real-line) still does not exist.
+The part from $0$ to $b$ is $\frac{1}{2} \logf{1 + b^2}$,
+which has no [upper bound](#def-upper-bound).
+The [limit](#def-limit-at-infinity) would also depend on how the two ends move:
+
+$$
+\int_{-b}^{2b} f(x) \, \diffl x = \frac{1}{2} \logf{\frac{1 + 4 b^2}{1 + b^2}}
+$$ {#eq-improper-integral-uneven}
+
+With the right end twice as far out,
+it is $\logf{2}$ rather than zero.
+@fig-improper-integral-real-line shows the two [areas](#def-riemann-integral).
+
+{{< include /mds/_subfiles/improper-integrals/_fig-improper-integral-real-line.qmd >}}
+
+:::

@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: f and g are functions, x is their argument, a and b are limits of integration, A is the integral up to b, L is the limit, and c is a number -->
+
+:::{#thm-improper-comparison}
+#### An improper integral exists when a larger one does
+
+Let $f$ and $g$ be two [functions](@mcs:def-function) that are [integrable](#def-integrable) on $[a, b]$ [for every](@mcs:def-universal-quantifier) $b > a$.
+Let no value of $f$ be negative or larger than the value of $g$ at the same number.
+If $g$ has an [improper integral](#def-improper-integral) from $a$ to infinity,
+then $f$ has one that is at most as large:
+
+$$
+\int_a^\infty f(x) \, \diffl x \le \int_a^\infty g(x) \, \diffl x
+$$ {#eq-improper-comparison}
+
+:::
+
+::: proof
+
+Let $A(b)$ be the [integral](#def-riemann-integral) of $f$ from $a$ to $b$.
+No value of $f$ is negative,
+so $A(b)$ never falls as $b$ grows.
+It is at most the [improper integral](#def-improper-integral) of $g$.
+So [its values have a least upper bound](#thm-completeness) $L$,
+which is at most that integral too.
+
+Take $\tolout > 0$.
+Some value $A(c)$ is more than $L - \tolout$,
+because $L - \tolout$ is not an [upper bound](#def-upper-bound).
+Every later value is between $A(c)$ and $L$.
+So $L$ is the [limit at infinity](#def-limit-at-infinity) of $A(b)$.
+
+:::

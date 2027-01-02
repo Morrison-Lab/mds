@@ -64,6 +64,7 @@ page-xrefs:
       - calculus-mean-value-theorem.qmd
       - calculus-ftc.qmd
       - calculus-substitution-parts.qmd
+      - calculus-improper-integrals.qmd
       - calculus-integral-test.qmd
       - calculus-double-integrals.qmd
   # The Taylor series section and the exponential growth section moved from
@@ -79,11 +80,14 @@ page-xrefs:
     pages:
       - calculus-ftc.qmd
       - calculus-substitution-parts.qmd
-  # The substitution and integration-by-parts exercises moved off calculus-ftc.qmd
-  # (mds#1131), so links to them from before that move go on to their new page.
+      - calculus-improper-integrals.qmd
+  # The substitution and integration-by-parts exercises and the gamma function
+  # moved off calculus-ftc.qmd (mds#1131), so links to them from before that
+  # move go on to their new pages.
   - index: calculus-ftc.qmd
     pages:
       - calculus-substitution-parts.qmd
+      - calculus-improper-integrals.qmd
   # algebra-sums.qmd was split (mds#156), so links to it from
   # before that split (index#id) go on to the page now holding #id.
   - index: algebra-sums.qmd
