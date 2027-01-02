@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:25:05 (PST)
+Last modified: 2027-01-01 20:03:18 (PST)
 
 # 1 Limits in either order
 
@@ -288,35 +288,6 @@ Last modified: 2027-01-01 19:25:05 (PST)
 > &= \frac{\sin 12}{6}
 > \end{aligned}$$
 
-> **NOTE:**
->
-> **Exercise 4 (Improper Gaussian-kernel integral)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.39.
->
-> Evaluate the improper integral:
->
-> $$\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx$$
-
-> **NOTE:**
->
-> *Solution 4*. Let $u = x^2/4$. Then $du = \frac{x}{2}\,dx$, so $x\,dx = 2\,du$.
->
-> Limits:
->
-> - As $x \to 0$: $u \to 0$.
-> - As $x \to \infty$: $u \to \infty$.
->
-> Substitute:
->
-> $$\begin{aligned}
-> \int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx
-> &= 2\int_0^\infty e^{-u}\,du \\
-> &= 2\mathopen{}\left[-e^{-u}\right]\mathclose{}_0^\infty \\
-> &= 2\mathopen{}\left(0 - (-1)\right)\mathclose{} \\
-> &= 2
-> \end{aligned}$$
->
-> *Remark:* Integrals of this structure arise directly in calculating moments and normalization constants for Gaussian and Rayleigh probability distributions.
-
 # 3 Parts rule
 
 > **NOTE:**
@@ -434,7 +405,7 @@ Last modified: 2027-01-01 19:25:05 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Integration by parts with an exponential factor)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.40.
+> **Exercise 4 (Integration by parts with an exponential factor)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.40.
 >
 > Evaluate the integral:
 >
@@ -442,7 +413,7 @@ Last modified: 2027-01-01 19:25:05 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. Factor the integrand as $x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}$. Set:
+> *Solution 4*. Factor the integrand as $x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}$. Set:
 >
 > $$u = x^2, \qquad dv = x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx$$
 >

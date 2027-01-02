@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:25:05 (PST)
+Last modified: 2027-01-01 20:03:18 (PST)
 
 This page moved to [Optimality Conditions in Several Variables](https://morrison-lab.github.io/vcods/optimization-optimality.html) in the Vector Calculus and Optimization for Data Science notes.
 

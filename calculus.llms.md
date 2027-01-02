@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:25:05 (PST)
+Last modified: 2027-01-01 20:03:18 (PST)
 
 The calculus notes are split across these pages:
 
@@ -13,8 +13,9 @@ The calculus notes are split across these pages:
 - [Taylor Series](calculus-taylor-series.llms.md): Taylor and [Maclaurin polynomials](calculus-taylor-series.llms.md#def-maclaurin-polynomial), and [Taylor series](calculus-taylor-series.llms.md#def-taylor-series).
 - The [Antiderivatives and Integrability](calculus-integration.llms.md) page: antiderivatives and regularity conditions.
 - The [Mean Value Theorem](calculus-mean-value-theorem.llms.md) page: [the theorem itself](calculus-mean-value-theorem.llms.md#thm-mean-value), and what the [derivative](calculus-derivatives.llms.md#def-derivative) says about the whole function.
-- The [Fundamental Theorem of Calculus](calculus-ftc.llms.md) page: [the theorem itself](calculus-ftc.llms.md#thm-ftc) and the [gamma function](calculus-ftc.llms.md#def-gamma-function).
+- The [Fundamental Theorem of Calculus](calculus-ftc.llms.md) page: [the theorem itself](calculus-ftc.llms.md#thm-ftc), and how to evaluate an [integral](calculus-integration.llms.md#def-riemann-integral) with it.
 - The [Substitution and Integration by Parts](calculus-substitution-parts.llms.md) page: the [substitution rule](calculus-substitution-parts.llms.md#thm-substitution-rule) and [integration by parts](calculus-substitution-parts.llms.md#thm-integration-by-parts).
+- The [Improper Integrals](calculus-improper-integrals.llms.md) page: [integrals up to infinity](calculus-improper-integrals.llms.md#def-improper-integral) and the [gamma function](calculus-improper-integrals.llms.md#def-gamma-function).
 - The [Comparing Sums with Integrals](calculus-integral-test.llms.md) page: the [integral test](calculus-integral-test.llms.md#thm-integral-test) for a [convergent series](algebra-series.llms.md#def-convergent-series).
 - [Double Integrals and Fubini’s Theorem](calculus-double-integrals.llms.md): double integrals over rectangles and non-rectangular regions, and Fubini’s and Tonelli’s theorems.
 

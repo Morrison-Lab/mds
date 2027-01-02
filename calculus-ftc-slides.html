@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 19:25:05 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 20:03:17 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-accumulation-function" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The accumulation function</h2>
 </section><section class="slide level2"><div id="def-accumulation-function" class="theorem definition">
@@ -1327,7 +1327,7 @@ Figure&nbsp;6: Exponential distribution with <span class="math inline">\({\lambd
 <p><span id="eqn-923f274c" class="equation-anchor-auto"><span class="math display">\[(f * f)(x) = \begin{cases} x &amp; \text{if } 0 \le x \le 1 \\ 2 - x &amp; \text{if } 1 &lt; x \le 2 \\ 0 &amp; \text{otherwise} \end{cases}\]</span></span></p>
 <p><em>Remark:</em> In probability theory, if <span class="math inline">\(X_1, X_2 \sim \text{Uniform}(0, 1)\)</span> independently, the probability density function of their sum <span class="math inline">\(S = X_1 + X_2\)</span> is the convolution of their individual densities, producing this symmetric triangular distribution on <span class="math inline">\([0, 2]\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="thm-int-uniform-convolution" class="theorem">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="thm-int-uniform-convolution" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Convolution of two uniform densities)</strong></span> Let <span class="math inline">\(f(x) = \mathbb{1}_{[0, 1]}(x)\)</span> be the indicator of the unit interval. Then for every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
 <p><span id="eqn-c4677b25" class="equation-anchor-auto"><span class="math display">\[
 (f * f)(x) = \int_{-\infty}^\infty f(t)f(x - t)\,dt
@@ -1346,62 +1346,6 @@ x &amp; \text{if } 0 \le x \le 1 \\
 <li>If <span class="math inline">\(0 \le x \le 1\)</span>, the overlap is <span class="math inline">\([0, x]\)</span>, so <span class="math inline">\((f * f)(x) = \int_0^x 1\,dt = x\)</span>.</li>
 <li>If <span class="math inline">\(1 &lt; x \le 2\)</span>, the overlap is <span class="math inline">\([x - 1, 1]\)</span>, so <span class="math inline">\((f * f)(x) = \int_{x-1}^1 1\,dt = 2 - x\)</span>.</li>
 </ul>
-</div>
-</section><section id="sec-gamma-function" class="slide level2" data-number="6"><h2>
-<span class="header-section-number">6</span> The gamma function</h2>
-</section><section class="slide level2"><div id="def-gamma-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Gamma function)</strong></span> The <strong>gamma function</strong> <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> defined for each <span class="math inline">\(s &gt; 0\)</span> by:</p>
-<p><span id="eq-gamma-function"><span class="math display">\[\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{33}\]</span></span></p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>s_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.2</span>, <span class="fl">4.5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
-<span id="cb10-2"><a aria-label="2"></a>gamma_values <span class="ot">&lt;-</span> <span class="fu">gamma</span>(s_values)</span>
-<span id="cb10-3"><a aria-label="3"></a>curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> s_values, <span class="at">gamma =</span> gamma_values)</span>
-<span id="cb10-4"><a aria-label="4"></a></span>
-<span id="cb10-5"><a aria-label="5"></a>curve <span class="sc">|&gt;</span></span>
-<span id="cb10-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb10-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> s, <span class="at">y =</span> gamma) <span class="sc">+</span></span>
-<span id="cb10-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb10-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-gamma-function" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of the <a href="#/def-gamma-function">gamma function</a> <span class="math inline">\(\Gamma\)</span> on <span class="math inline">\([0.2, 4.5]\)</span>.
-</figcaption><div aria-describedby="fig-gamma-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;7: The graph of the gamma function \Gamma on [0.2, 4.5]."><img data-src="calculus-ftc_files/figure-revealjs/gamma-function-plot-1.png" alt="The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4." width="432"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</section><section class="slide level2 smaller scrollable" id="references"><div id="exm-gamma-function-one" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (The gamma function at 1)</strong></span> At <span class="math inline">\(s = 1\)</span>, the <a href="#/def-gamma-function">gamma function</a> is <span class="math inline">\(1\)</span>:</p>
-<p><span id="eq-gamma-function-one"><span class="math display">\[
-\begin{aligned}
-\Gamma(1)
-&amp;= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-&amp;&amp; (\text{}\href{#eq-gamma-function}{\text{Equation~33}}\text{ at } s = 1) \\
-&amp;= \int_0^\infty u^{0} \text{e}^{-u} \, du
-&amp;&amp; (1 - 1 = 0) \\
-&amp;= \int_0^\infty \text{e}^{-u} \, du
-&amp;&amp; (u^{0} = 1) \\
-&amp;= \lim_{b \to \infty} \int_0^b \text{e}^{-u} \, du
-&amp;&amp; (\text{definition of an improper integral}) \\
-&amp;= \lim_{b \to \infty} \mathopen{}\left[-\text{e}^{-u}\right]\mathclose{}_0^b
-&amp;&amp; (\text{an antiderivative of } \text{e}^{-u} \text{ is } -\text{e}^{-u}) \\
-&amp;= \lim_{b \to \infty} \mathopen{}\left(-\text{e}^{-b} + \text{e}^{0}\right)\mathclose{}
-&amp;&amp; (\text{evaluating at the limits}) \\
-&amp;= \lim_{b \to \infty} \mathopen{}\left(1 - \text{e}^{-b}\right)\mathclose{}
-&amp;&amp; (\text{e}^{0} = 1) \\
-&amp;= 1
-&amp;&amp; (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
-\end{aligned}
-\tag{34}\]</span></span></p>
-<p><a href="#/fig-gamma-function" class="quarto-xref">Figure&nbsp;7</a> shows this value: the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(\Gamma\)</span> passes through <span class="math inline">\((1, 1)\)</span>.</p>
-<!-- no-figure: the definition's figure, @fig-gamma-function, graphs the gamma function through this point -->
 </div>
 
 

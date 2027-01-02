@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 19:25:05 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 20:03:17 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-reversed-limits" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Limits in either order</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f is a function, a and b are the ends of an interval, and x is the variable of integration --><div id="def-reversed-limits" class="theorem definition">
@@ -645,30 +645,6 @@ u &amp;= 3(2^2) \\
 \end{aligned}
 \]</span></span></p>
 </div>
-</section><section class="slide level2"><div id="exr-miller-int-rayleigh-normal-kernel" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Improper Gaussian-kernel integral)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, Question 1.1.39.</p>
-<p>Evaluate the improper integral:</p>
-<p><span id="eqn-44e516ac" class="equation-anchor-auto"><span class="math display">\[\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx\]</span></span></p>
-</div>
-<div id="sol-miller-int-rayleigh-normal-kernel" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Let <span class="math inline">\(u = x^2/4\)</span>. Then <span class="math inline">\(du = \frac{x}{2}\,dx\)</span>, so <span class="math inline">\(x\,dx = 2\,du\)</span>.</p>
-<p>Limits:</p>
-<ul>
-<li>As <span class="math inline">\(x \to 0\)</span>: <span class="math inline">\(u \to 0\)</span>.</li>
-<li>As <span class="math inline">\(x \to \infty\)</span>: <span class="math inline">\(u \to \infty\)</span>.</li>
-</ul>
-<p>Substitute:</p>
-<p><span id="eqn-827f34d5" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\int_0^\infty x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{4}\right\}\mathclose{}}\,dx
-&amp;= 2\int_0^\infty e^{-u}\,du \\
-&amp;= 2\mathopen{}\left[-e^{-u}\right]\mathclose{}_0^\infty \\
-&amp;= 2\mathopen{}\left(0 - (-1)\right)\mathclose{} \\
-&amp;= 2
-\end{aligned}
-\]</span></span></p>
-<p><em>Remark:</em> Integrals of this structure arise directly in calculating moments and normalization constants for Gaussian and Rayleigh probability distributions.</p>
-</div>
 </section><section id="sec-integration-by-parts" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Parts rule</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: u and v are two functions, x is their argument, and a and b are the limits of integration --><div id="thm-integration-by-parts" class="theorem">
@@ -794,12 +770,12 @@ Figure&nbsp;2: The rectangle with corners <span class="math inline">\((0, 0)\)</
 </div>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exr-miller-int-by-parts-gaussian" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Integration by parts with an exponential factor)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, Question 1.1.40.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Integration by parts with an exponential factor)</strong></span> Adapted from <span class="citation" data-cites="problifesavercalc">Miller <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, Question 1.1.40.</p>
 <p>Evaluate the integral:</p>
 <p><span id="eqn-d9f06bac" class="equation-anchor-auto"><span class="math display">\[\int_a^b x^3 {\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx\]</span></span></p>
 </div>
 <div id="sol-miller-int-by-parts-gaussian" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>Factor the integrand as <span class="math inline">\(x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}\)</span>. Set:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>Factor the integrand as <span class="math inline">\(x^2 \cdot\mathopen{}\left(x {\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\right)\mathclose{}\)</span>. Set:</p>
 <p><span id="eqn-0b433651" class="equation-anchor-auto"><span class="math display">\[u = x^2, \qquad dv = x{\operatorname{exp}\mathopen{}\left\{-\frac{x^2}{2}\right\}\mathclose{}}\,dx\]</span></span></p>
 <p>Then <span class="math inline">\(du = 2x\,dx\)</span> and <span class="math inline">\(v = -{\operatorname{exp}\mathopen{}\left\{-x^2/2\right\}\mathclose{}}\)</span>.</p>
 <p>Using <a href="#/thm-integration-by-parts">integration by parts</a> (<span class="math inline">\(\int u\,dv = uv - \int v\,du\)</span>):</p>

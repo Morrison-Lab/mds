@@ -153,6 +153,10 @@
      "title": "Substitution and Integration by Parts"
     },
     {
+     "page": "calculus-improper-integrals",
+     "title": "Improper Integrals"
+    },
+    {
      "page": "calculus-integral-test",
      "title": "Comparing Sums with Integrals"
     },
@@ -402,6 +406,16 @@
    "title": "Logarithm",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm"
+  },
+  {
+   "id": "mcs/predicates-quantifiers#def-existential-quantifier",
+   "site": "mcs",
+   "page": "predicates-quantifiers",
+   "div": "def-existential-quantifier",
+   "kind": "def",
+   "title": "Existential quantifier",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-existential-quantifier"
   },
   {
    "id": "mcs/predicates-quantifiers#def-universal-quantifier",
@@ -3164,16 +3178,6 @@
    "position": 6
   },
   {
-   "id": "mds/calculus-ftc#def-gamma-function",
-   "site": "mds",
-   "page": "calculus-ftc",
-   "div": "def-gamma-function",
-   "kind": "def",
-   "title": "Gamma function",
-   "external": false,
-   "position": 10
-  },
-  {
    "id": "mds/calculus-ftc#thm-ftc-at-continuity-point",
    "site": "mds",
    "page": "calculus-ftc",
@@ -3232,6 +3236,96 @@
    "title": "The integral of an odd function over a symmetric interval is zero",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "Gamma function",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-improper-integral",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-improper-integral",
+   "kind": "def",
+   "title": "Improper integral to infinity",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-improper-integral-open-end",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-improper-integral-open-end",
+   "kind": "def",
+   "title": "Improper integral at an end where the function is not bounded",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-improper-integral-real-line",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-improper-integral-real-line",
+   "kind": "def",
+   "title": "Integral over the real line",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-limit-at-infinity",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-limit-at-infinity",
+   "kind": "def",
+   "title": "Limit of a function at infinity",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "thm-gamma-recurrence",
+   "kind": "thm",
+   "title": "The gamma function at one more is its argument times its value",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "thm-improper-by-parts",
+   "kind": "thm",
+   "title": "Integration by parts holds up to infinity when its two pieces have limits",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "mds/calculus-improper-integrals#thm-improper-comparison",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "thm-improper-comparison",
+   "kind": "thm",
+   "title": "An improper integral exists when a larger one does",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "mds/calculus-improper-integrals#thm-improper-power",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "thm-improper-power",
+   "kind": "thm",
+   "title": "The area under a negative power is finite exactly when it falls faster than one over the variable",
+   "external": false,
+   "position": 2
   },
   {
    "id": "mds/calculus-integral-test#lem-sum-integral-bounds",
@@ -6590,14 +6684,6 @@
    "mds/algebra-sums#def-limits-of-integration"
   ],
   [
-   "mds/calculus-ftc#def-gamma-function",
-   "mcs/functions#def-function"
-  ],
-  [
-   "mds/calculus-ftc#def-gamma-function",
-   "mcs/functions#def-graph"
-  ],
-  [
    "mds/calculus-ftc#thm-ftc-at-continuity-point",
    "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
@@ -6808,6 +6894,178 @@
   [
    "mds/calculus-ftc#thm-integral-odd-function",
    "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-gamma-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-gamma-function",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral",
+   "mds/calculus-improper-integrals#def-limit-at-infinity"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-open-end",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-open-end",
+   "mds/algebra-convexity#def-bounded"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-open-end",
+   "mds/calculus-derivatives#def-right-hand-limit"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-open-end",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-open-end",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-real-line",
+   "mcs/subsets#def-closed-interval"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-real-line",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-real-line",
+   "mds/calculus-improper-integrals#def-improper-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-improper-integral-real-line",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-limit-at-infinity",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-limit-at-infinity",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-improper-integrals#def-limit-at-infinity",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "mds/calculus-improper-integrals#def-gamma-function"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "mds/calculus-substitution-parts#thm-integration-by-parts"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-gamma-recurrence",
+   "mds/calculus-taylor-series#def-taylor-series"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mds/calculus-improper-integrals#def-improper-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mds/calculus-improper-integrals#def-limit-at-infinity"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-by-parts",
+   "mds/calculus-substitution-parts#thm-integration-by-parts"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mcs/functions#def-function"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mcs/predicates-quantifiers#def-universal-quantifier"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mds/algebra-convexity#thm-completeness"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mds/calculus-improper-integrals#def-improper-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mds/calculus-improper-integrals#def-limit-at-infinity"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mds/calculus-integration#def-integrable"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-comparison",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-power",
+   "mcs/predicates-quantifiers#def-existential-quantifier"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-power",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-power",
+   "mcs/sets#def-reciprocal"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-power",
+   "mds/calculus-improper-integrals#def-improper-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-power",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "mds/calculus-improper-integrals#thm-improper-power",
+   "mds/calculus-integration#thm-integral-rules"
   ],
   [
    "mds/calculus-integral-test#lem-sum-integral-bounds",

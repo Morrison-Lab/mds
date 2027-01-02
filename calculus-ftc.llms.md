@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:25:05 (PST)
+Last modified: 2027-01-01 20:03:18 (PST)
 
 # 1 The accumulation function
 
@@ -1031,66 +1031,10 @@ The standard form of the FTC assumes that $g$ is [continuous on](calculus-integr
 > - If $0 \le x \le 1$, the overlap is $[0, x]$, so $(f * f)(x) = \int_0^x 1\,dt = x$.
 > - If $1 < x \le 2$, the overlap is $[x - 1, 1]$, so $(f * f)(x) = \int_{x-1}^1 1\,dt = 2 - x$.
 
-# 6 The gamma function
-
-> **NOTE:**
->
-> **Definition 3 (Gamma function)** The **gamma function** $\Gamma$ is the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined for each $s > 0$ by:
->
-> $$\Gamma(s) \stackrel{\text{def}}{=}\int_0^\infty u^{s - 1} \text{e}^{-u} \, du \tag{33}$$
->
-> > **NOTE:**
-> >
-> > Show code
-> >
-> > ``` downlit
-> > s_values <- seq(0.2, 4.5, length.out = 401)
-> > gamma_values <- gamma(s_values)
-> > curve <- tibble::tibble(s = s_values, gamma = gamma_values)
-> >
-> > curve |>
-> >   ggplot2::ggplot() +
-> >   ggplot2::aes(x = s, y = gamma) +
-> >   ggplot2::geom_line() +
-> >   ggplot2::theme_minimal()
-> > ```
-> >
-> > [![The graph of the gamma function for s from 0.2 to 4.5. The curve starts high near s = 0.2, falls to a minimum of about 0.89 near s = 1.46, passes through the points (1, 1) and (2, 1), and then rises steeply, reaching 6 at s = 4.](calculus-ftc_files/figure-html/gamma-function-plot-1.png)](calculus-ftc_files/figure-html/gamma-function-plot-1.png "Figure 7: The graph of the gamma function \Gamma on [0.2, 4.5].")
-> >
-> > Figure 7: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [gamma function](#def-gamma-function) $\Gamma$ on $[0.2, 4.5]$.
-
-> **NOTE:**
->
-> **Example 11 (The gamma function at 1)** At $s = 1$, the [gamma function](#def-gamma-function) is $1$:
->
-> $$\begin{aligned}
-> \Gamma(1)
-> &= \int_0^\infty u^{1 - 1} \text{e}^{-u} \, du
-> && (\text{}\href{#eq-gamma-function}{\text{Equation~33}}\text{ at } s = 1) \\
-> &= \int_0^\infty u^{0} \text{e}^{-u} \, du
-> && (1 - 1 = 0) \\
-> &= \int_0^\infty \text{e}^{-u} \, du
-> && (u^{0} = 1) \\
-> &= \lim_{b \to \infty} \int_0^b \text{e}^{-u} \, du
-> && (\text{definition of an improper integral}) \\
-> &= \lim_{b \to \infty} \mathopen{}\left[-\text{e}^{-u}\right]\mathclose{}_0^b
-> && (\text{an antiderivative of } \text{e}^{-u} \text{ is } -\text{e}^{-u}) \\
-> &= \lim_{b \to \infty} \mathopen{}\left(-\text{e}^{-b} + \text{e}^{0}\right)\mathclose{}
-> && (\text{evaluating at the limits}) \\
-> &= \lim_{b \to \infty} \mathopen{}\left(1 - \text{e}^{-b}\right)\mathclose{}
-> && (\text{e}^{0} = 1) \\
-> &= 1
-> && (\text{e}^{-b} \to 0 \text{ as } b \to \infty)
-> \end{aligned}
-> \tag{34}$$
->
-> [Figure 7](#fig-gamma-function) shows this value: the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $\Gamma$ passes through $(1, 1)$.
-
 # Definitions on this page
 
 - [Definition 1 (Accumulation function)](#def-accumulation-function)
 - [Definition 2 (Evaluation bracket)](#def-evaluation-bracket)
-- [Definition 3 (Gamma function)](#def-gamma-function)
 
 Back to top
 
