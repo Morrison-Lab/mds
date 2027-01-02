@@ -95,6 +95,7 @@ website:
           - calculus-integration.qmd
           - calculus-mean-value-theorem.qmd
           - calculus-ftc.qmd
+          - calculus-substitution-parts.qmd
           - calculus-integral-test.qmd
           - calculus-double-integrals.qmd
       - text: "Learning Math"
@@ -156,6 +157,7 @@ website:
           - calculus-integration.qmd
           - calculus-mean-value-theorem.qmd
           - calculus-ftc.qmd
+          - calculus-substitution-parts.qmd
           - calculus-integral-test.qmd
           - calculus-double-integrals.qmd
       - learning-math.qmd

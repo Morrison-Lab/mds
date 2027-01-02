@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: u and v are two functions, x is their argument, and a and b are the limits of integration -->
+
+:::{#thm-integration-by-parts}
+#### Integration by parts: an integral moves the derivative from one factor to the other
+
+Let $u$ and $v$ be two [functions](@mcs:def-function) whose [derivatives](#def-derivative) $u'$ and $v'$ are [continuous on](#def-continuous-on-interval) $[a, b]$.
+Then the [integral](#def-riemann-integral) of $u v'$ is the net [change](#def-signed-difference) in $u v$ minus the integral of $u' v$
+[@wikipedia_integration_by_parts; @larsonCalc11e, {Theorem 8.1}]:
+
+$$
+\int_a^b u(x)\, v'(x) \, \diffl x = \sb{u(x)\, v(x)}_a^b - \int_a^b u'(x)\, v(x) \, \diffl x
+$$ {#eq-integration-by-parts}
+
+:::
+
+::: proof
+
+By the [product rule](#thm-product-rule),
+the [derivative](#def-derivative) of $u v$ is $u v' + u' v$.
+So [its integral is the net change in $u v$](#cor-ftc-integral-of-deriv):
+
+$$
+\int_a^b \paren{u(x)\, v'(x) + u'(x)\, v(x)} \, \diffl x = \sb{u(x)\, v(x)}_a^b
+$$ {#eq-integration-by-parts-sum}
+
+[The integral of a sum is the sum of the integrals](#thm-integral-rules).
+Subtract the second one from both sides.
+
+:::

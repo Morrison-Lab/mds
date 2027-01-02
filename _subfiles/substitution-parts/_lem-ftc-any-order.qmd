@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, F is an antiderivative of it, a and b are two numbers in an interval, and x is the variable of integration -->
+
+:::{#lem-ftc-any-order}
+#### The integral is the net change in an antiderivative for limits in either order
+
+Let $f$ be a [function](@mcs:def-function) that is [continuous on a closed interval](#def-continuous-on-interval).
+Let $F$ be an [antiderivative](#def-antiderivative) of $f$ there.
+Let $a$ and $b$ be two numbers in that [interval](@mcs:def-interval), in either order.
+Then the [integral](#def-riemann-integral) from $a$ to $b$ is the net [change](#def-signed-difference) in $F$:
+
+$$
+\int_a^b f(x) \, \diffl x = F(b) - F(a)
+$$ {#eq-ftc-any-order}
+
+:::
+
+::: proof
+
+- **For $a < b$:** [the second part of the fundamental theorem](#thm-ftc-part2) says so.
+- **For $a = b$:** both sides are zero.
+- **For $a > b$:** the theorem gives $F(a) - F(b)$ for the [integral](#def-riemann-integral) from $b$ to $a$.
+  [Reversing the limits](#def-reversed-limits) reverses its sign.
+
+:::

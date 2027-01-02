@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, g is the inner function, F is an antiderivative of f, a and b are the limits of integration, x and u are variables of integration, and m and M are the smallest and largest values of g -->
+
+:::{#thm-substitution-rule}
+#### Substitution rule: an integral over the variable equals one over the inner function
+
+Let $g$ be a [function](@mcs:def-function) whose [derivative](#def-derivative) $g'$ is [continuous on](#def-continuous-on-interval) $[a, b]$.
+Let $f$ be a function that is continuous on an [interval](@mcs:def-interval) that holds every value of $g$.
+Then the [integral](#def-riemann-integral) of $f(g(x))\, g'(x)$ from $a$ to $b$ is the integral of $f$ from $g(a)$ to $g(b)$
+[@wikipedia_integration_by_substitution; @larsonCalc11e, {Theorem 4.15}]:
+
+$$
+\int_a^b f(g(x)) \, g'(x) \, \diffl x = \int_{g(a)}^{g(b)} f(u) \, \diffl u
+$$ {#eq-substitution-rule}
+
+:::
+
+::: proof
+
+[The function $g$ has a smallest value $m$ and a largest value $M$](#thm-extreme-value-interval).
+If $m = M$,
+then $g$ is a [constant function](#def-constant-function),
+and both sides are zero.
+
+Otherwise, [$f$ has an antiderivative $F$](#thm-ftc-part1) on $[m, M]$.
+By the [chain rule](#thm-chain-rule),
+the [derivative](#def-derivative) of $F(g(x))$ is $f(g(x))\, g'(x)$.
+So [the left side is its net change](#thm-ftc-part2):
+
+$$
+\int_a^b f(g(x)) \, g'(x) \, \diffl x = F(g(b)) - F(g(a))
+$$ {#eq-substitution-rule-change}
+
+[The right side is the same number](#lem-ftc-any-order).
+
+:::

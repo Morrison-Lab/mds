@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: f is a function, a and b are the ends of an interval, and x is the variable of integration -->
+
+:::{#def-reversed-limits}
+#### Reversed limits of integration
+
+Let $f$ be [integrable](#def-integrable) on $[a, b]$.
+The [integral](#def-riemann-integral) of $f$ with **reversed limits**, from $b$ down to $a$, is minus the integral from $a$ to $b$
+[@wikipedia_integral; @larsonCalc11e, Section 4.3]:
+
+$$
+\int_b^a f(x) \, \diffl x \eqdef -\int_a^b f(x) \, \diffl x
+$$ {#eq-reversed-limits}
+
+The integral from $a$ to $a$ is zero.
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this phrase -->
+<!-- check-definition-expectation: allow -->
+<!-- no-figure: the two integrals have one graph, and only the sign of the number changes -->
+
+:::
